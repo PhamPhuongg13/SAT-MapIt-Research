@@ -82,7 +82,7 @@ return (
 ### Công thức gốc
 
 $$
-V=\{z_k\in L:f_c(v_i)<f_c(z_k)<f_c(w_j)\}
+V=\left\{z_k\in L:f_c(v_i)<f_c(z_k)<f_c(w_j)\right\}
 $$
 
 Trong đó:
@@ -164,7 +164,7 @@ Công thức hiệu chỉnh:
 
 $$
 \boxed{
-V'=\{z_k\in L:p_k=p_s,\ 0<D_k<D\}
+V'=\left\{z_k\in L:p_k=p_s,\ 0<D_k<D\right\}
 }
 $$
 
