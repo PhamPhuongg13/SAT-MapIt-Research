@@ -4,7 +4,9 @@
 
 - Eq. (6): Section 4.2, PDF p. 10.
 - Eq. (18): Section 4.2, PDF p. 12.
-- Paper/official dùng forward folding; reproduction dùng reverse folding.
+- Table 2, Eq. (3), Figure 3 và satisfying literals của paper dùng reverse folding.
+- Printed Eq. (18) có dạng đúng cho forward labels; official dùng forward folding.
+- Reproduction dùng reverse folding.
 
 Với reproduction:
 
@@ -55,7 +57,7 @@ Official dùng điều kiện tương đương `it_s < it_d` với chênh một 
 
 ## Eq. (18) - Back dependency
 
-Paper forward convention, $d=1$:
+Printed paper equation, $d=1$:
 
 $$
 \begin{cases}
@@ -64,7 +66,17 @@ c_d>c_s,&it_s>it_d.
 \end{cases}\tag{18}
 $$
 
-Với “at most one iteration apart”, công thức đúng trong forward convention. Reproduction copy nguyên công thức sau khi đổi sang reverse convention:
+Với “at most one iteration apart”, công thức này đúng trong **forward convention**. Tuy nhiên paper running example dùng reverse labels. Back edge $7\to3$ trong satisfying assignment có:
+
+$$II=3,\quad(c_s,it_s)=(0,0),\quad(c_d,it_d)=(1,1),\quad d=1.$$
+
+Reverse true delay là:
+
+$$\Delta=(it_s-it_d+d)II+c_d-c_s=1.$$
+
+Mapping hợp lệ, nhưng nhánh $c_d>c_s$ của printed Eq. (18) đòi $it_s>it_d$, tức $0>1$, nên từ chối. Đây là **false rejection từ chính running example** và chứng minh printed paper formulation không nhất quán với convention mà Table 2/Eq. (3) sử dụng.
+
+Reproduction cũng copy nguyên printed equation trong reverse convention:
 
 - False acceptance: $II=3$, source `(0,1)`, destination `(1,0)`, $\Delta t=7>II$.
 - False rejection: source `(0,0)`, destination `(1,1)`, $\Delta t=1$.
@@ -78,7 +90,25 @@ it_s=it_d-1,&c_d>c_s.
 \end{cases}
 $$
 
-Verified implementation dùng general rule cho mọi $d\ge0$ và override toàn `encode_C3`. **Status:** paper/official `PROVEN_CORRECT` trong forward subset; reproduction original/corrected `COUNTEREXAMPLE_FOUND`; verified `CORRECTED_AND_PROVEN`.
+Forward formula tổng quát là:
+
+$$
+\begin{cases}
+it_s=it_d+d,&c_d>c_s,\\
+it_s=it_d+d-1,&c_d\le c_s.
+\end{cases}
+$$
+
+Reverse formula tổng quát là:
+
+$$
+\begin{cases}
+it_s=it_d-d,&c_d>c_s,\\
+it_s=it_d+1-d,&c_d\le c_s.
+\end{cases}
+$$
+
+Verified implementation dùng reverse general rule cho mọi $d\ge0$ và override toàn `encode_C3`. **Status:** printed paper `COUNTEREXAMPLE_FOUND`; official forward implementation `PROVEN_CORRECT` cho temporal subset; reproduction original/corrected `COUNTEREXAMPLE_FOUND`; verified `CORRECTED_AND_PROVEN`.
 
 ## Boundaries và limitations
 

@@ -181,7 +181,7 @@ Denominator phải dương; zero-distance recurrence không có finite II trong 
 | (12) | A explicitly restricted to temporal candidates and connectivity | CORRECTED_AND_PROVEN |
 | (14) | Same-PE internal storage, subject to C2 and later RA | PROVEN_CORRECT |
 | (17) | Protected real-time steps, cyclic by construction | CORRECTED_AND_PROVEN |
-| (18) | General distance relation under reverse convention | CORRECTED_AND_PROVEN |
+| (18) | General distance relation under reverse convention; printed paper equation rejects running edge 7→3 | CORRECTED_AND_PROVEN |
 
 ## 11. Source references
 

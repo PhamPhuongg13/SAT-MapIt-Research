@@ -166,6 +166,7 @@ SAT_MAPIT_OFFICIAL_DIR=/tmp/sat-mapit-official .venv/bin/python -m pytest -vv
 |---|---|
 | Eq. (4)/(5)/(6)/(17) displayed definitions | Paper notation/formulation issue |
 | Back-edge non-wrap preservation ranges | Official implementation issue |
+| Printed Eq. (18) với reverse labels của Table 2 | Paper formulation issue |
 | Reverse Eq. (18), old KMS missing candidates | Reproduction issue |
 | Unit latency, delay ≤ II, register-oblivious zeta1 | Modeling restriction |
 

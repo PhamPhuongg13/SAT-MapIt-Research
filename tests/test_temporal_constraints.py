@@ -50,6 +50,27 @@ def test_eq18_reproduction_false_rejection_after_convention_change():
     assert cgra_verified.is_timing_valid(1, 2, var_info, 1)
 
 
+def test_printed_eq18_rejects_running_example_backedge_under_paper_table2_labels():
+    # Paper Table 2 / satisfying assignment: 7 -> 3, d=1.
+    II = 3
+    cs, its, cd, itd = 0, 0, 1, 1
+    printed_eq18_accepts = (cd <= cs and its == itd) or (cd > cs and its > itd)
+    reverse_delay = (its - itd + 1) * II + cd - cs
+    assert reverse_delay == 1
+    assert not printed_eq18_accepts
+    assert cgra_verified.is_timing_valid(1, 2, info(cs, its, cd, itd), 1)
+
+
+def test_eq18_formulas_are_convention_specific():
+    # For c_d > c_s and d=1, forward requires it_s=it_d+1;
+    # reverse requires it_s=it_d-1.
+    II, cs, cd = 3, 0, 1
+    forward_its, forward_itd = 1, 0
+    reverse_its, reverse_itd = 0, 1
+    assert (forward_itd - forward_its + 1) * II + cd - cs == 1
+    assert (reverse_its - reverse_itd + 1) * II + cd - cs == 1
+
+
 def test_same_cycle_and_II_one_boundaries():
     assert cgra_verified.is_timing_valid(1, 2, info(0, 1, 0, 0), 0)
     assert cgra_verified.is_timing_valid(1, 2, info(0, 0, 0, 0), 1)

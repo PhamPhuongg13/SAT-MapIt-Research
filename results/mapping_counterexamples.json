@@ -1,0 +1,77 @@
+{
+  "counterexamples": [
+    {
+      "id": "paper_eq18_running_example_false_rejection",
+      "classification": [
+        "PAPER_FORMULATION_ISSUE",
+        "REPRODUCTION_ISSUE"
+      ],
+      "source": "Paper Section 4.2 Eq. (18), Table 2, Figure 3, satisfying literals",
+      "edge": [7, 3, 1],
+      "ii": 3,
+      "source_literal": {"cycle": 0, "iteration": 0, "absolute_time": 2},
+      "destination_literal": {"cycle": 1, "iteration": 1, "absolute_time": 0},
+      "true_delay": 1,
+      "expected": "ACCEPT",
+      "printed_eq18": "REJECT",
+      "verified_reverse_relation": "ACCEPT",
+      "correction": {
+        "forward": "if cd>cs: its=itd+d; else: its=itd+d-1",
+        "reverse": "if cd>cs: its=itd-d; else: its=itd+1-d"
+      }
+    },
+    {
+      "id": "critical_path_kms_false_unsat",
+      "classification": [
+        "PAPER_UNPROVEN_CLAIM",
+        "OFFICIAL_IMPLEMENTATION_ISSUE",
+        "REPRODUCTION_ISSUE"
+      ],
+      "nodes": ["A", "B", "C", "D", "E"],
+      "edges": [
+        ["A", "B", 0],
+        ["A", "C", 0],
+        ["A", "D", 0],
+        ["A", "E", 0]
+      ],
+      "connections": {
+        "0": [1, 2],
+        "1": [0],
+        "2": [0]
+      },
+      "ii": 2,
+      "critical_path_horizon": 2,
+      "critical_path_ms": {
+        "A": [0],
+        "B": [1],
+        "C": [1],
+        "D": [1],
+        "E": [1]
+      },
+      "expected": "SAT",
+      "actual_restricted": {
+        "original_reproduction": "UNSAT",
+        "verified_reproduction": "UNSAT",
+        "official_82c30993": "UNSAT",
+        "lite_65f042e4": "RESTRICTED_DOMAIN_REPRODUCED"
+      },
+      "witness": {
+        "A": [0, 0],
+        "B": [1, 1],
+        "C": [2, 1],
+        "D": [1, 2],
+        "E": [2, 2]
+      },
+      "witness_validation": {
+        "c1": true,
+        "c2": true,
+        "timing_delays": [1, 1, 2, 2],
+        "connectivity": true,
+        "preservation": true
+      },
+      "minimal_observed_horizon": 3,
+      "conservative_proven_horizon": 18,
+      "correction": "Use the proven sufficient finite horizon and all integer times in that horizon."
+    }
+  ]
+}
