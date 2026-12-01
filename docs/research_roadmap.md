@@ -1,5 +1,18 @@
 # Research Roadmap
 
+## Research checkpoint
+
+| Milestone | Status |
+| --- | --- |
+| Mathematical Correctness Audit Round 1 | COMPLETED |
+| Mathematical Correctness Audit Round 2 | COMPLETED |
+| Research Supervisor Review | APPROVED |
+| Mathematical Correctness Lock | APPROVED WITH EXPLICIT MODELING LIMITATIONS |
+| Consolidated Research Report | COMPLETED |
+| Optimization | NOT STARTED |
+
+The official consolidated report is [SAT-MapIt — Tổng kết kiểm chứng tính đúng đắn](SAT_MapIt_Correctness_Research_Report.md). Detailed audit reports, proofs, counterexamples, and execution logs are retained for reproducibility.
+
 1. Reproduce SAT-MapIt.
 2. Verify SAT encoding correctness.
 3. Investigate potential correctness issues.

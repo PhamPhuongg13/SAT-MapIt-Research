@@ -16,7 +16,7 @@ This repository is an ongoing reproduction and correctness-verification effort. 
 
 ## Current implementation status
 
-The initial Python implementation is preserved as copied from the development workspace in `src/cgra.py`. It imports `python-sat` (`pysat`). The implementation is under reproduction and correctness review; its behavior has not yet been independently validated against the paper.
+The initial Python implementation remains preserved in `src/cgra.py`. Mathematical Correctness Audit Round 1 and Round 2 are complete, and the corrected fixed-domain formulation in `src/cgra_verified.py` is approved with explicit modeling limitations. Optimization has not started.
 
 ## Installation and usage
 
@@ -47,10 +47,12 @@ SAT-MapIt-Research/
 
 ## Research documentation
 
-- [Correctness analysis](docs/correctness_analysis.md)
+- [Official Mathematical Correctness Research Report](docs/SAT_MapIt_Correctness_Research_Report.md)
 - [Research roadmap](docs/research_roadmap.md)
 - [Paper notes](docs/paper_notes.md)
 
+The preliminary correctness analysis and detailed audit reports remain preserved for reproducibility.
+
 ## Current limitations
 
-The implementation is an early research artifact. Correctness, completeness, scalability, and performance have not been established. The repository does not yet provide a systematic test suite, benchmark corpus, register allocation, or minimum-II search.
+The correctness lock applies only to fixed-domain, unit-latency, one-period-delay, register-oblivious SAT mapping. Global KMS completeness, finite register allocation, multi-hop routing, hardware executability, minimum-II optimality, scalability, and performance remain outside the approved scope.
