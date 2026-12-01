@@ -1,7 +1,8 @@
 # SAT-MapIt Mathematical Correctness Audit - Final Report
 
 > Round 2 closure bổ sung và thay thế các open conclusions của Round 1 tại
-> `docs/audit/CLOSURE_REPORT.md` và `docs/audit/VERIFIED_FORMULATION.md`.
+> [`../CLOSURE_REPORT.md`](../CLOSURE_REPORT.md) và
+> [`../VERIFIED_FORMULATION.md`](../VERIFIED_FORMULATION.md).
 
 ## Kết luận
 
