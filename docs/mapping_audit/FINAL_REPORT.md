@@ -11,6 +11,7 @@ Stage 2 sửa candidate-domain bằng một sufficient finite horizon có proof.
 | Component | Paper | Official Code | Reproduction | Counterexample | Correction | Status |
 |---|---|---|---|---|---|---|
 | Paper folding/Table 2 | Reverse, phase `H` | Forward indexing | Reverse indexing | Không | Convention-specific inverse fold | PROVEN_CORRECT |
+| Eq. (18) | Forward-shaped equation conflicts with reverse example | Forward temporal branch consistent | Old reverse branch wrong | Running edge 7→3 | General convention-specific relation | CORRECTED_AND_PROVEN |
 | ASAP | Described informally | LLVM-phi traversal | Zero-distance DAG topo | Zero-distance cycles outside domain | Explicit DAG semantics | PROVEN_CORRECT |
 | ALAP/MS | Critical-path deadline | Critical-path deadline | Caller deadline | Infeasible/too-short deadline | Separate deadline completeness from global completeness | PROVEN_CORRECT within deadline |
 | `II>H` KMS | Not explicit | Slack duplication present | Stage 1 corrected | Stage 1 issue closed | Extended MS interval | CORRECTED_AND_PROVEN |
@@ -23,8 +24,8 @@ Stage 2 sửa candidate-domain bằng một sufficient finite horizon có proof.
 
 ## Direct answers
 
-1. **Paper sai/thiếu ở đâu?** Claim KMS là superset của all possible mappings không có horizon condition và sai nếu dùng critical-path MS cho global fixed-II existence. Paper cũng không formalize convention equivalence và sufficient horizon.
-2. **Official code sai ở đâu?** Ngoài back-edge issue Stage 1, Stage 2 xác nhận schedule construction dùng critical-path horizon nên false UNSAT trên counterexample. Constraint engine nhận extended domain, vì vậy divergence nằm ở candidate generation. Generic cyclic ASAP/ALAP còn phụ thuộc LLVM-phi assumptions.
+1. **Paper sai/thiếu ở đâu?** Claim KMS là superset của all possible mappings không có horizon condition và sai nếu dùng critical-path MS cho global fixed-II existence. Printed Eq. (18) cũng không nhất quán với reverse labels của Table 2/running example.
+2. **Official code sai ở đâu?** Ngoài back-edge issue Stage 1, Stage 2 xác nhận schedule construction dùng critical-path horizon nên false UNSAT trên counterexample. Direct official pipeline adapter gọi schedule construction và constraints, không thay logic tác giả. Constraint engine nhận extended domain, vì vậy divergence nằm ở candidate generation. Generic cyclic ASAP/ALAP còn phụ thuộc LLVM-phi assumptions.
 3. **Reproduction sai ở đâu?** Original và Stage 1 verified cùng giới hạn critical-path horizon khi `II≤H`; correction `II>H` không giải quyết resource-induced extension ở `II=H`.
 4. **Đã sửa gì?** Sufficient finite horizon, complete time domain, fixed-II solver, safe decoder và independent validator.
 5. **Chưa đủ bằng chứng gì?** Correctness khi bỏ delay upper bound, multi-cycle latency, finite registers, routing, operation restrictions và arbitrary official input conventions.
@@ -37,9 +38,9 @@ Stage 2 sửa candidate-domain bằng một sufficient finite horizon có proof.
 
 ## Execution results
 
-- Tests: **143 PASS, 0 FAIL, 0 SKIP** với pinned official và Lite checkouts.
+- Tests: **149 PASS, 0 FAIL, 0 SKIP** với pinned official và Lite checkouts.
 - Stage 1 regression: **114/114 PASS**.
-- New Stage 2: **29/29 PASS**.
+- Stage 2 + closure additions: **35/35 PASS** ngoài 114-test checkpoint.
 - Fixed mappings: 130 prior + 216 new fixed assignments.
 - Result files: `results/mapping_audit_results.json`, `results/mapping_counterexamples.json`, `results/mapping_test_execution.log`.
 

@@ -13,23 +13,27 @@
     "direct_connectivity": true
   },
   "execution": {
-    "collected": 143,
-    "passed": 143,
+    "collected": 149,
+    "passed": 149,
     "failed": 0,
     "skipped": 0,
     "stage1_regression": 114,
-    "stage2_new": 29,
+    "stage2_new": 35,
+    "closure_new": 6,
     "prior_fixed_mappings": 130,
     "new_fixed_mappings": 216
   },
   "findings": {
-    "paper_running_example": "PROVEN_CORRECT",
+    "paper_running_example_mapping": "PROVEN_CORRECT",
+    "paper_eq18_with_table2_labels": "COUNTEREXAMPLE_FOUND",
     "asap_alap_ms_given_deadline": "PROVEN_CORRECT",
     "critical_path_kms_global_completeness": "COUNTEREXAMPLE_FOUND",
     "stage2_sufficient_horizon": "CORRECTED_AND_PROVEN",
     "fixed_ii_mapper_stated_model": "CORRECTED_AND_PROVEN",
-    "official_restricted_horizon": "FALSE_UNSAT",
-    "lite_restricted_horizon": "FALSE_UNSAT_CANDIDATE_DOMAIN"
+    "official_schedule_to_constraints_restricted_horizon": "FALSE_UNSAT",
+    "official_evidence_level": "FIXED_II_COMPONENT_PIPELINE",
+    "lite_restricted_horizon": "FALSE_UNSAT_CANDIDATE_DOMAIN",
+    "lite_evidence_level": "KMS_CONSTRUCTION_ONLY"
   },
   "mandatory_counterexample": {
     "ii": 2,

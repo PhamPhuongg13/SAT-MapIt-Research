@@ -39,6 +39,7 @@ Decoder chỉ xét variable IDs có trong `var_info`; auxiliary variables bị l
 - CNF equivalence trong mỗi fixed domain kế thừa Stage 1 proofs và 130 differential mappings.
 - Stage 2 thêm 216 fixed absolute mappings được fix bằng assumptions và so hai chiều với independent validator.
 - Sufficient-horizon theorem nâng domain completeness thành existence completeness cho stated model.
+- `build_complete_time_domain` dùng nguyên interval `[0,H^*-1]`; không có ASAP/ALAP pruning.
 - Mỗi SAT model được decode rồi validate độc lập; invalid decode gây assertion thay vì được trả cho caller.
 
 ## Limitations

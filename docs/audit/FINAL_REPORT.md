@@ -5,7 +5,7 @@
 
 ## Kết luận
 
-Audit đã phân loại toàn bộ 18 numbered equations và ASAP/ALAP/MS/KMS, CNF encoders, temporal relation, connectivity, data preservation, constraint composition. Literal reading của paper không hoàn toàn đúng: Eq. (4), (5), (6), diễn giải Eq. (10), Eq. (17) có counterexample. Official code tránh phần lớn lỗi hiển thị nhưng có divergence ở recurrence lower bound tổng quát và same-PE/full-period preservation. Reproduction có thêm bug Eq. (18) do đổi folding convention mà không đổi chiều iteration, và KMS domain không complete khi `II > schedule length`.
+Audit đã phân loại toàn bộ 18 numbered equations và ASAP/ALAP/MS/KMS, CNF encoders, temporal relation, connectivity, data preservation, constraint composition. Literal reading của paper không hoàn toàn đúng: Eq. (4), (5), (6), diễn giải Eq. (10), Eq. (17), và Eq. (18) có counterexample. Eq. (18) in ra có dạng forward nhưng Table 2/Eq. (3) dùng reverse labels. Official code tránh phần lớn lỗi hiển thị nhưng có divergence ở recurrence lower bound tổng quát và same-PE/full-period preservation. Reproduction cũng copy sai Eq. (18) vào reverse convention, và KMS domain không complete khi `II > schedule length`.
 
 `src/cgra_verified.py` chứa các correction đã có proof; `src/cgra_original.py` và `src/cgra_corrected.py` được giữ nguyên.
 
@@ -30,7 +30,7 @@ Audit đã phân loại toàn bộ 18 numbered equations và ASAP/ALAP/MS/KMS, C
 | (15) | Correct same-PE subset | Inline | `f_n == 1` | Set equivalence | None | PROVEN_CORRECT |
 | (16) | Correct no-overwriter formula | Empty-slot conditions | Tseitin negatives | De Morgan + Tseitin proof | None | PROVEN_CORRECT |
 | (17) | Linear interval fails wrap | Wrap handled cross-PE | Original wrong; corrected modulo | Real-clock oracle, `II=1..6` | Modulo open interval; zero→II | CORRECTED_AND_PROVEN |
-| (18) | Correct forward convention, d=1 | Matches forward | Wrong after reverse folding | False accept/reject + exhaustive oracle | General reverse relation by d | CORRECTED_AND_PROVEN |
+| (18) | Forward-shaped equation conflicts with reverse Table 2 labels | Correct forward temporal branch | Wrong in reverse reproduction | Running edge 7→3 + false accept/reject + oracle | Convention-specific general relation by d | CORRECTED_AND_PROVEN |
 
 ## Quantitative summary
 
@@ -38,7 +38,7 @@ Audit đã phân loại toàn bộ 18 numbered equations và ASAP/ALAP/MS/KMS, C
 - Directly proven: **8**.
 - Corrected and proven: **10**.
 - Ambiguous displayed specification remaining in verified formulation: **0**.
-- Paper formula/semantic statements with counterexample: **5**.
+- Paper formula/semantic statements with counterexample: **6**.
 - Additional reproduction formula bug: **1** (Eq. (18)).
 - Additional reproduction domain counterexample: **1** (KMS when `II > H`).
 - Official code divergences: **2**.

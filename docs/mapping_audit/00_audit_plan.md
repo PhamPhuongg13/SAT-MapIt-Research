@@ -29,7 +29,8 @@ Fixed `II`, unit latency, homogeneous unit-capacity PEs, non-negative iteration 
 
 | Hạng mục | Trạng thái |
 |---|---|
-| Task A — paper example | PROVEN_CORRECT trong extracted model |
+| Task A — paper mapping example | PROVEN_CORRECT trong extracted model |
+| Printed Eq. (18) với Table 2 labels | COUNTEREXAMPLE_FOUND |
 | Task B — ASAP/ALAP/MS | PROVEN_CORRECT cho zero-distance DAG và deadline đã cho |
 | Original critical-path horizon | COUNTEREXAMPLE_FOUND |
 | Paper KMS global-superset claim | PAPER_UNPROVEN_CLAIM + counterexample theo formalized semantics |
@@ -37,6 +38,6 @@ Fixed `II`, unit latency, homogeneous unit-capacity PEs, non-negative iteration 
 | Independent validator/oracle | IMPLEMENTED_AND_TESTED |
 | Fixed-II CNF → solve → decode → validate | CORRECTED_AND_PROVEN trong stated scope |
 | Official fixed-II restricted-domain reproduction | FALSE_UNSAT reproduced |
-| Full regression | 143/143 PASS |
+| Full closure regression | 149/149 PASS |
 
 Không thay đổi `src/cgra_original.py`, `src/cgra_corrected.py`, `src/cgra_verified.py`.

@@ -51,6 +51,7 @@
     "tseitin_conjunction": "PROVEN_CORRECT",
     "full_fixed_domain_composition": "PROVEN_CORRECT",
     "official_backedge_preservation": "COUNTEREXAMPLE_FOUND",
+    "paper_eq18_with_table2_reverse_labels": "COUNTEREXAMPLE_FOUND",
     "official_backedge_integration_executed": true,
     "clean_environment_requirements_verified": true,
     "fixed_mappings_differentially_checked": 130
@@ -60,7 +61,7 @@
     "directly_proven": 8,
     "corrected_and_proven": 10,
     "ambiguous_specification": 0,
-    "paper_formula_or_semantic_counterexamples": 5,
+    "paper_formula_or_semantic_counterexamples": 6,
     "reproduction_specific_formula_bugs": 1,
     "reproduction_domain_counterexamples": 1,
     "official_code_divergences": 3,

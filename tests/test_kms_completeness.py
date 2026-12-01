@@ -1,7 +1,12 @@
 from pysat.solvers import Solver
 
 from src import cgra_original, cgra_verified
-from src.cgra_fixed_ii_verified import component_tree_bounds, sufficient_horizon
+from src.cgra_fixed_ii_verified import (
+    build_complete_time_domain,
+    component_tree_bounds,
+    edge_relative_bound,
+    sufficient_horizon,
+)
 from src.fixed_ii_reference import exhaustive_witness, validate_mapping
 
 
@@ -48,3 +53,25 @@ def test_componentwise_multiple_of_ii_translation_preserves_semantics():
     shifted = {"a": (0, 4), "b": (1, 5), "x": (1, -2), "y": (0, -1)}
     assert validate_mapping(nodes, edges, connections, 2, mapping)[0]
     assert validate_mapping(nodes, edges, connections, 2, shifted)[0]
+    assert {(pe, t % 2) for pe, t in mapping.values()} == {
+        (pe, t % 2) for pe, t in shifted.values()
+    }
+
+
+def test_sufficient_horizon_edge_cases_match_the_proof():
+    nodes = ["a", "b", "isolated"]
+    edges = [("a", "b", 3), ("a", "b", 1), ("b", "b", 2)]
+    II = 4
+    assert edge_relative_bound(3, II) == 11
+    assert component_tree_bounds(nodes, edges, II) == [(("a", "b"), 11), (("isolated",), 0)]
+    assert sufficient_horizon(nodes, edges, II) == 26
+    domain, horizon = build_complete_time_domain(nodes, edges, II)
+    assert horizon == 26
+    assert all(times == list(range(26)) for times in domain.values())
+
+
+def test_self_loops_isolated_nodes_and_empty_graph_horizons():
+    assert component_tree_bounds(["x"], [("x", "x", 5)], 3) == [(('x',), 0)]
+    assert sufficient_horizon(["x"], [("x", "x", 5)], 3) == 3
+    assert sufficient_horizon(["x", "y"], [], 3) == 3
+    assert build_complete_time_domain([], [], 3) == ({}, 0)

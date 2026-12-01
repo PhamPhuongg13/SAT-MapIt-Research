@@ -27,13 +27,13 @@ flowchart TD
 
 | Câu hỏi | Kết luận |
 | --- | --- |
-| Paper có sai không? | **Có vấn đề khi đọc theo đúng công thức in ra:** Eq. (4), (5), (6), (17); thêm diễn giải sai về thời gian chờ ở Eq. (10). |
+| Paper có sai không? | **Có vấn đề khi đọc theo đúng công thức in ra:** Eq. (4), (5), (6), (17), (18); thêm diễn giải sai về thời gian chờ ở Eq. (10) và claim KMS global superset thiếu điều kiện horizon. |
 | Code của tác giả có sai không? | **Có lỗi đã xác nhận bằng thực thi** ở nhánh bảo toàn dữ liệu của back dependency. Các lỗi trình bày trong paper không nhất thiết tồn tại trong code. |
 | Bản reproduction ban đầu có sai không? | Có: timing Eq. (6), bảo toàn dữ liệu Eq. (17), đổi quy ước iteration nhưng chưa đổi Eq. (18), và thiếu miền ứng viên KMS khi II > H. |
 | Các lỗi trong mô hình đã chọn đã có hướng sửa chưa? | Có. `src/cgra_verified.py` là bản implementation hiệu chỉnh dùng làm nền tảng. |
-| Có thể tuyên bố thuật toán SAT-MapIt hoàn toàn đúng chưa? | Không. Global KMS completeness, finite registers, routing và optimality toàn thuật toán chưa được chứng minh. |
+| Có thể tuyên bố thuật toán SAT-MapIt hoàn toàn đúng chưa? | Không. Corrected fixed-II mapper đã có existence-completeness proof trong stated model; finite registers, routing, latency tổng quát và optimality toàn thuật toán chưa được chứng minh. |
 
-**Bằng chứng:** 114/114 pytest items PASS theo log Round 2; trong đó có kiểm định official code tại commit cố định. 130 fixed mappings được đối chiếu CNF với oracle độc lập. Đây là hai đơn vị đếm khác nhau, không phải 244 testcase độc lập. Chứng minh toán học và phạm vi giả thiết mới là căn cứ cho kết luận tổng quát.
+**Bằng chứng closure:** 149/149 pytest items PASS; official fixed-II schedule-to-constraints pipeline và Lite KMS chạy tại pinned commits. 130 fixed mappings Stage 1 và 216 fixed mappings Stage 2 được đối chiếu với oracle. Đây là các đơn vị coverage khác nhau; proof và phạm vi giả thiết mới là căn cứ cho kết luận tổng quát.
 
 ---
 
@@ -100,13 +100,13 @@ Không nên nói “paper sai 10 công thức”. Nhóm này bao gồm cả lỗ
 | (10) | Modulo đúng, diễn giải là thời gian chờ không luôn đúng | Xử lý riêng residue 0, chưa đầy đủ mọi trường hợp | Tách modulo residue và true delay |
 | (12) | Không ghi temporal filter ngay trong tập A | Lọc timing trước | Viết rõ P_e, A_e, B_e |
 | (17) | Khoảng tuyến tính sai khi wrap-around; same-PE predicate nằm trong prose | Ordinary wrap được xử lý; nhánh back-edge non-wrap có lỗi riêng | Dùng các bước thời gian tuần hoàn thực |
-| (18) | Đúng cho d = 1 theo forward convention và giới hạn lệch iteration | Dùng forward convention; không khẳng định đúng cho mọi d | Code cũ dùng reverse convention nhưng chép nguyên Eq. (18); đã sửa |
+| (18) | Có dạng forward nhưng Table 2/Eq. (3) dùng reverse; từ chối edge 7→3 của running example | Official dùng forward convention nhất quán cho temporal branch | Code cũ dùng reverse convention nhưng chép nguyên Eq. (18); đã sửa |
 
 Ngoài 18 equation còn có lỗi miền KMS của reproduction khi II > H, được xử lý riêng ở mục 7.
 
 ---
 
-## 5. Các vấn đề trong paper — 5 phát hiện
+## 5. Các vấn đề trong paper — 6 phát hiện
 
 Các phản ví dụ dưới đây minh họa tính đúng/sai của điều kiện được xét. Chúng không tự động chứng minh toàn bộ paper hoặc official solver sai. Nguồn paper: Section 4.2, trang 8:10–8:12 của bản ACM (DOI ở cuối tài liệu).
 
@@ -264,7 +264,24 @@ $$
 
 Chứng minh: bước thời gian thứ $k$ sau source có đúng phase $(c_s+k)\bmod II$. Mọi bước giữa hai endpoint tương ứng một phase cần bảo vệ; và do $\Delta\le II$, không có phase trung gian lặp lại. Với ví dụ này, $Q=\{0\}$, nên X bị cấm.
 
-**Kết luận về paper:** Eq. (4), (5) có thiếu sót ở định nghĩa tập; Eq. (6), (17) có phản ví dụ timing/preservation; Eq. (10) sai ở diễn giải true wait chứ không sai phép modulo. Eq. (8), (9), (12) được viết lại để làm rõ semantics. Không đánh đồng mọi lỗi với lỗi implementation thực thi.
+### 5.6. Eq. (18) — Không nhất quán với reverse labels của running example
+
+Printed Eq. (18) yêu cầu:
+
+$$
+\begin{cases}
+c_d\le c_s,&it_s=it_d,\\
+c_d>c_s,&it_s>it_d.
+\end{cases}
+$$
+
+Nhưng Table 2, Eq. (3), Figure 3 và satisfying literals dùng reverse folding. Back edge $7\to3$ có source `(c=0,it=0,t=2)`, destination `(c=1,it=1,t=0)`, `d=1`, `II=3`. True delay là:
+
+$$\Delta=0+3-2=1.$$
+
+Dependency hợp lệ, trong khi printed Eq. (18) từ chối vì `0 > 1` sai. Công thức in ra đúng nếu đọc bằng forward labels, nhưng paper không dùng forward labels trong chính example đó. Đây là paper formulation inconsistency, không phải lỗi của official temporal branch vì official sinh forward KMS.
+
+**Kết luận về paper:** Eq. (4), (5) có thiếu sót ở định nghĩa tập; Eq. (6), (17), (18) có phản ví dụ timing/preservation/convention; Eq. (10) sai ở diễn giải true wait chứ không sai phép modulo. Eq. (8), (9), (12) được viết lại để làm rõ semantics. Không đánh đồng mọi lỗi với lỗi implementation thực thi.
 
 ---
 
@@ -339,7 +356,7 @@ Phát hiện mục 6.1 là bằng chứng mạnh nhất hiện có về lỗi ch
 
 ### 7.1. Eq. (18) — Đổi convention nhưng không đổi công thức
 
-Official dùng forward labels, reproduction dùng reverse labels. Cả hai biểu diễn được lịch thời gian, nhưng thứ tự nhãn trái ngược nhau.
+Paper running example và reproduction dùng reverse labels; official code dùng forward labels. Cả hai convention biểu diễn được lịch thời gian, nhưng thứ tự nhãn trái ngược nhau. Printed Eq. (18) có dạng forward nên vừa sai với example của paper, vừa sai khi reproduction chép nguyên sang reverse convention.
 
 | Convention | Công thức thời gian | Chiều iteration khi thời gian tăng |
 | --- | --- | --- |
@@ -368,7 +385,7 @@ Chứng minh ngắn: $c_d-c_s$ nằm giữa $-(II-1)$ và $II-1$. Nếu hiệu c
 | $c_d>c_s$ | $it_s=it_d$ | $it_s=it_d-1$ |
 | $c_d\le c_s$ | $it_s=it_d+1$ | $it_s=it_d$ |
 
-Ví dụ reverse: $II=3$, source $(0,1)$, destination $(1,0)$, $d=1$. Code cũ nhận do $it_s>it_d$; thực tế $\Delta=7>3$, vi phạm mô hình. Bản verified từ chối. Đảo hai iteration labels cho $\Delta=1$, code cũ lại từ chối còn verified nhận. Eq. (18) paper đúng với forward convention và d=1; không nên gọi đây là lỗi paper.
+Ví dụ reverse: $II=3$, source $(0,1)$, destination $(1,0)$, $d=1$. Code cũ nhận do $it_s>it_d$; thực tế $\Delta=7>3$, vi phạm mô hình. Bản verified từ chối. Đảo hai iteration labels cho $\Delta=1$, code cũ lại từ chối còn verified nhận. Chính edge $7\to3$ của running example là trường hợp thứ hai, nên kết luận Stage 1 “Eq. (18) paper đúng” được đính chính.
 
 ### 7.2. KMS — Folding đúng nhưng miền ứng viên thiếu
 
@@ -529,14 +546,14 @@ Chiều từ trái sang phải là soundness; chiều ngược là completeness 
 
 ### 9.1. Kết quả kiểm thử
 
-| | Round 1 | Round 2 |
-| --- | ---: | ---: |
-| Numbered equations đã phân loại | 18 | 18 |
-| PROVEN_CORRECT | 10 | 8 |
-| CORRECTED_AND_PROVEN | 7 | 10 |
-| AMBIGUOUS_SPECIFICATION | 1 | 0 |
-| Pytest items PASS | 98 | 114 |
-| Fixed mappings đối chiếu | 64 | 130 |
+| | Round 1 | Round 2 formula closure | Stage 2 fixed-II closure |
+| --- | ---: | ---: | ---: |
+| Numbered equations đã phân loại | 18 | 18 | 18 |
+| PROVEN_CORRECT | 10 | 8 | 8 |
+| CORRECTED_AND_PROVEN | 7 | 10 | 10 |
+| AMBIGUOUS_SPECIFICATION | 1 | 0 | 0 |
+| Pytest items PASS | 98 | 114 | 149 |
+| Fixed mappings đối chiếu | 64 | 130 | 130 + 216 |
 
 Thay đổi 10 → 8 công thức đúng trực tiếp là do phân loại lại sau làm rõ và hiệu chỉnh, không phải phát hiện thêm hai lỗi chắc chắn trong paper. Round 2 bao phủ thêm II=1, self-loop, back edge, nhiều iteration, wrap, full-period, directed connectivity, fan-in và fan-out. Các test hữu hạn củng cố proof, không thay thế proof.
 
@@ -548,14 +565,18 @@ python3 -m venv .venv
 
 git clone https://github.com/CristianTirelli/SAT-MapIt.git /tmp/sat-mapit-official
 git -C /tmp/sat-mapit-official checkout --detach 82c30993b087fb1b836f7e5d485bcc6db04b6fe7
-SAT_MAPIT_OFFICIAL_DIR=/tmp/sat-mapit-official .venv/bin/python -m pytest -vv
+git clone https://github.com/CristianTirelli/SAT-MapIt-Lite.git /tmp/sat-mapit-lite
+git -C /tmp/sat-mapit-lite checkout --detach 65f042e4f1e8cf488b366cbc58a5daeea9a308f4
+SAT_MAPIT_OFFICIAL_DIR=/tmp/sat-mapit-official \
+SAT_MAPIT_LITE_DIR=/tmp/sat-mapit-lite \
+.venv/bin/python -m pytest -vv
 ```
 
-Nếu không có official checkout, integration test sẽ skip; không được ghi 114/114 nếu lần chạy thực tế có skip. Các dependency theo file requirements của repo; không tuyên bố môi trường được khóa tuyệt đối vì `python-sat` trong requirements gốc chưa pin version.
+Nếu thiếu một pinned checkout, integration tương ứng sẽ skip; không được ghi 149/149 nếu lần chạy thực tế có skip. Các dependency theo file requirements của repo; không tuyên bố môi trường được khóa tuyệt đối vì `python-sat` trong requirements gốc chưa pin version.
 
 ### 9.3. Giới hạn của kết quả
 
-- Global scheduling completeness (miền KMS có chứa một mapping nếu mapping hợp lệ bất kỳ tồn tại hay không).
+- Original critical-path KMS không globally complete. Corrected finite horizon đã có existence-completeness proof chỉ trong stated fixed-II model.
 - Multi-cycle operation latency, dependency delay dài hơn II, kiến trúc heterogeneous.
 - Finite register allocation, multi-hop routing và tính khả thi trên phần cứng thật.
 - Chiến lược tìm II nhỏ nhất và tối ưu runtime/CNF. Tất cả đều ngoài phạm vi giai đoạn này.

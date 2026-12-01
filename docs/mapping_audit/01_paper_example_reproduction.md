@@ -42,7 +42,17 @@ $$c=(t-H)\bmod II,\qquad it=\left\lfloor\frac{H-1-t}{II}\right\rfloor,$$
 
 $$t=H-(it+1)II+c.$$
 
-Vì vậy node 3 ở absolute time `t=0` trở thành `(c=1,it=1)`, đúng Table 2 và Eq. (3). Đây không phải contradiction. Reproduction dùng cùng reverse convention. Official `mapper.py:186-197` dùng forward convention `c=t mod II`, `it=floor(t/II)`; temporal branches của official cũng theo forward labels. Hai representation khác nhau bởi phase/iteration relabeling, không tự thân là correctness issue.
+Vì vậy node 3 ở absolute time `t=0` trở thành `(c=1,it=1)`, đúng Table 2 và Eq. (3). Reproduction dùng cùng reverse convention. Official `mapper.py:186-197` dùng forward convention `c=t mod II`, `it=floor(t/II)`; temporal branches của official cũng theo forward labels. Hai representation khác nhau bởi phase/iteration relabeling, không tự thân là correctness issue, nhưng công thức temporal phải đổi theo convention.
+
+## Eq. (18) reconciliation
+
+Printed Eq. (18) có nhánh $c_d>c_s\Rightarrow it_s>it_d$. Back edge $7\to3$ trong chính satisfying assignment có:
+
+$$II=3,\quad(c_s,it_s,t_s)=(0,0,2),\quad(c_d,it_d,t_d)=(1,1,0).$$
+
+$$\Delta=t_d+II-t_s=1.$$
+
+Dependency hợp lệ nhưng printed Eq. (18) từ chối vì `0 > 1` sai. Equation có dạng đúng cho forward labels của official, không đúng cho reverse labels của Table 2. Reverse correction cho `d=1`, nhánh `c_d>c_s`, là `it_s=it_d-1`.
 
 ## Paper assignment
 
@@ -66,6 +76,8 @@ Mapping khớp Figure 3(b). Independent validator xác nhận C1, C2, timing, 2�
 
 ## Evidence
 
-- `tests/test_paper_running_example.py`: 3 tests PASS.
+- `tests/test_paper_running_example.py`: implementation thực sự chạy `DFG → ASAP/ALAP → MS → KMS → literals → C1/C2/C3`, tái hiện toàn bộ Tables 1–2, xác nhận paper assignment thuộc generated domain và được oracle chấp nhận.
+- `tests/test_temporal_constraints.py`: regression cho edge 7→3 xác nhận printed Eq. (18) false rejection và verified relation nhận mapping.
 - Status: **PROVEN_CORRECT** cho running example đã extract và stated model.
+- Printed Eq. (18): **COUNTEREXAMPLE_FOUND**.
 - Giới hạn: Figure không ghi numeric distance cạnh đỏ; audit dùng distance 1 như paper prose/example và official DFG convention.

@@ -1,6 +1,16 @@
 from pysat.solvers import Solver
 
-from src.cgra_verified import encode_C1, encode_C2, encode_C3, inverse_fold
+from src.cgra_verified import (
+    build_ASAP_ALAP,
+    build_KMS,
+    build_L,
+    build_MS,
+    build_var_info,
+    encode_C1,
+    encode_C2,
+    encode_C3,
+    inverse_fold,
+)
 from src.fixed_ii_reference import validate_mapping
 
 
@@ -19,6 +29,20 @@ PAPER_FOLDED = {
     11: (1, 0, 0), 6: (2, 0, 0), 7: (3, 0, 0),
     2: (0, 1, 0), 1: (1, 1, 1), 8: (2, 1, 0), 3: (3, 1, 1),
     9: (0, 2, 0), 10: (1, 2, 1), 4: (2, 2, 1), 5: (3, 2, 1),
+}
+
+PAPER_KMS = {
+    1: {(0, 0), (1, 1), (2, 1)},
+    2: {(0, 0), (1, 0), (1, 1), (2, 1)},
+    3: {(1, 1)},
+    4: {(1, 1), (2, 1)},
+    5: {(2, 1)},
+    6: {(0, 0)},
+    7: {(0, 0), (2, 1)},
+    8: {(1, 0)},
+    9: {(2, 0)},
+    10: {(0, 0), (1, 0), (2, 1)},
+    11: {(0, 0), (1, 0), (2, 0)},
 }
 
 
@@ -60,3 +84,42 @@ def test_paper_assignment_is_accepted_by_verified_constraints():
     c3, _ = encode_C3(L, var_info, EDGES, connections, 3, next_var)
     with Solver(name="g3", bootstrap_with=clauses + c3) as solver:
         assert solver.solve()
+
+
+def test_implementation_pipeline_reproduces_full_tables_and_accepts_paper_assignment():
+    latency = {node: 1 for node in NODES}
+    connections = {0: {1, 2}, 1: {0, 3}, 2: {0, 3}, 3: {1, 2}}
+    asap, alap = build_ASAP_ALAP(NODES, EDGES, latency, T=5)
+    assert asap == ASAP
+    assert alap == ALAP
+    ms, horizon = build_MS(NODES, asap, alap)
+    assert horizon == 5
+    assert ms == {node: list(range(ASAP[node], ALAP[node] + 1)) for node in NODES}
+    assert {node: set(points) for node, points in build_KMS(ms, 3, horizon).items()} == PAPER_KMS
+
+    var_info = build_var_info(NODES, EDGES, latency, connections, II=3, T=5)
+    L = build_L(var_info, NODES)
+    selected = set()
+    for node, (pe, cycle, iteration) in PAPER_FOLDED.items():
+        matches = [
+            variable for variable in L[node]
+            if var_info[variable] == (node, pe, cycle, iteration)
+        ]
+        assert len(matches) == 1
+        selected.add(matches[0])
+
+    next_var = max(var_info) + 1
+    clauses, next_var = encode_C1(L, next_var)
+    clauses += encode_C2(L, var_info, 3, NODES)
+    c3, _ = encode_C3(L, var_info, EDGES, connections, 3, next_var)
+    assumptions = [
+        variable if variable in selected else -variable for variable in var_info
+    ]
+    with Solver(name="g3", bootstrap_with=clauses + c3) as solver:
+        assert solver.solve(assumptions=assumptions)
+
+    mapping = {
+        node: (pe, inverse_fold(cycle, iteration, 3, horizon))
+        for node, (pe, cycle, iteration) in PAPER_FOLDED.items()
+    }
+    assert validate_mapping(NODES, EDGES, connections, 3, mapping) == (True, [])

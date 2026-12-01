@@ -40,6 +40,14 @@
     "classification": "false_acceptance"
   },
   {
+    "id": "paper_eq18_running_example_false_rejection",
+    "target": "Paper Eq. (18) under Table 2 reverse labels",
+    "input": {"II": 3, "edge": [7, 3, 1], "source": [0, 0, 2], "destination": [1, 1, 0]},
+    "expected_delay": 1,
+    "actual": "printed branch c_d>c_s requires 0>1 and rejects the paper's own satisfying assignment",
+    "classification": "false_rejection"
+  },
+  {
     "id": "reproduction_eq18_false_acceptance",
     "target": "src/cgra_original.py and src/cgra_corrected.py Eq. (18)",
     "input": {"II": 3, "source": [0, 1], "destination": [1, 0], "distance": 1},

@@ -83,6 +83,8 @@ $$F_{full}(II)\ne\varnothing\iff F_{H^*}(II)\ne\varnothing.$$
 
 Proof áp dụng cho stated unit-latency model, không phụ thuộc critical-path horizon. Bound bảo thủ và không có tightness claim.
 
+Implementation `build_complete_time_domain` sinh trực tiếp **mọi** thời điểm `0..H*-1` cho từng node. Nó không gọi ASAP/ALAP để thu hẹp miền. Closure regression đối chiếu proof và code cho disconnected components, isolated nodes, distance lớn hơn 1, multiple parallel/recurrence edges, self-loops, cross-component resource slots và empty DFG. Dùng ASAP/ALAP với deadline mới có thể giảm domain nhưng chưa được chứng minh/triển khai ở closure này.
+
 ## Status
 
 - Paper prose “KMS … superset of all possible mappings” nếu hiểu global: **PAPER_UNPROVEN_CLAIM / COUNTEREXAMPLE_FOUND**.
