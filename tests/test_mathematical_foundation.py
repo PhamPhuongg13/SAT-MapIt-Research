@@ -3,7 +3,14 @@ import itertools
 import pytest
 
 from src.cgra_corrected import build_ASAP_ALAP, build_KMS, build_MS
-from src.cgra_verified import inverse_fold, minimum_II_lower_bound
+from src.cgra_verified import (
+    build_KMS as verified_build_KMS,
+    build_var_info as verified_build_var_info,
+    inverse_fold,
+    minimum_II_lower_bound,
+    recurrence_cycles,
+    recurrence_lower_bound_from_graph,
+)
 
 
 @pytest.mark.parametrize("II", range(1, 7))
@@ -52,3 +59,51 @@ def test_reproduction_KMS_is_incomplete_when_II_exceeds_schedule_length():
     exposed_assignments = list(itertools.product(kms["a"], kms["b"]))
     assert all(a[0] == b[0] for a, b in exposed_assignments)
     assert [(0, 0), (1, 0)] not in exposed_assignments
+
+
+def test_verified_KMS_extends_deadline_slack_when_II_exceeds_H():
+    kms = verified_build_KMS({"a": [0], "b": [0]}, II=2, H=1)
+    assert {cycle for cycle, _ in kms["a"]} == {0, 1}
+    assert {cycle for cycle, _ in kms["b"]} == {0, 1}
+
+
+def test_verified_literal_domain_exposes_both_cycles_when_II_exceeds_H():
+    var_info = verified_build_var_info(
+        ["a", "b"], [], {"a": 1, "b": 1}, {0: set()}, II=2, T=1
+    )
+    for node in ("a", "b"):
+        assert {
+            cycle for mapped_node, _, cycle, _ in var_info.values()
+            if mapped_node == node
+        } == {0, 1}
+
+
+def test_verified_KMS_equals_extended_mobility_interval():
+    MS, H, II = {"n": [1, 2]}, 3, 5
+    kms = verified_build_KMS(MS, II, H)
+    reconstructed = {inverse_fold(c, it, II, H) for c, it in kms["n"]}
+    assert reconstructed == {1, 2, 3, 4}
+    assert reconstructed == set(range(1, 2 + (II - H) + 1))
+
+
+def test_verified_KMS_is_unchanged_when_II_does_not_exceed_H():
+    MS = {"n": [0, 1, 2, 3]}
+    assert verified_build_KMS(MS, II=2, H=4) == build_KMS(MS, II=2, H=4)
+
+
+def test_recurrence_bound_uses_whole_cycle_not_individual_edge():
+    nodes = ["a", "b"]
+    edges = [("a", "b", 0), ("b", "a", 1)]
+    latency = {"a": 2, "b": 3}
+    assert recurrence_cycles(nodes, edges, latency) == [(5, 1)]
+    assert recurrence_lower_bound_from_graph(nodes, edges, latency) == 5
+
+
+def test_self_loop_recurrence_bound_and_zero_distance_rejection():
+    assert recurrence_lower_bound_from_graph(
+        ["x"], [("x", "x", 2)], {"x": 5}
+    ) == 3
+    with pytest.raises(ValueError, match="zero-distance recurrence"):
+        recurrence_lower_bound_from_graph(
+            ["x"], [("x", "x", 0)], {"x": 1}
+        )

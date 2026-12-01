@@ -2,6 +2,7 @@ import pytest
 
 from src.cgra_corrected import build_V as corrected_build_V
 from src.cgra_original import build_V as original_build_V
+from src.cgra_verified import build_V as verified_build_V
 from tests.reference_oracle import intermediate_cycles_by_simulation, output_preserved
 
 
@@ -22,6 +23,8 @@ def test_corrected_V_matches_real_time_simulation_for_all_cycle_pairs(II):
             expected_cycles = set(intermediate_cycles_by_simulation(cs, delay, II))
             actual_cycles = {info[v][2] for v in corrected_build_V(1, 2, info, II)}
             assert actual_cycles == expected_cycles
+            verified_cycles = {info[v][2] for v in verified_build_V(1, 2, info, II)}
+            assert verified_cycles == expected_cycles
 
 
 def test_eq17_minimal_wraparound_counterexample():

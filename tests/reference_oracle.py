@@ -18,6 +18,47 @@ def temporal_valid(source, destination, distance, II, H, latency=1):
     return latency <= delay <= II
 
 
+def connection_kind(source_pe, destination_pe, connections):
+    """Independent 0/1/2 classification; same PE is topology-independent."""
+    if source_pe == destination_pe:
+        return 1
+    if destination_pe in connections.get(source_pe, set()):
+        return 2
+    return 0
+
+
+def temporal_candidate_pairs(edge, L, var_info, II, H):
+    source, destination, distance = edge
+    pairs = []
+    for x in L[source]:
+        for y in L[destination]:
+            sx, sy = var_info[x], var_info[y]
+            if temporal_valid(
+                (sx[1], sx[2], sx[3]),
+                (sy[1], sy[2], sy[3]),
+                distance,
+                II,
+                H,
+            ):
+                pairs.append((x, y))
+    return pairs
+
+
+def connectivity_sets(edge, L, var_info, connections, II, H):
+    candidates = temporal_candidate_pairs(edge, L, var_info, II, H)
+    A = [
+        pair
+        for pair in candidates
+        if connection_kind(var_info[pair[0]][1], var_info[pair[1]][1], connections) > 0
+    ]
+    B = [
+        pair
+        for pair in candidates
+        if connection_kind(var_info[pair[0]][1], var_info[pair[1]][1], connections) == 1
+    ]
+    return candidates, A, B
+
+
 def exactly_one(selected, domain):
     return sum(variable in selected for variable in domain) == 1
 
@@ -53,7 +94,7 @@ def mapping_semantics(selected, L, var_info, edges, connections, II, H):
         sx, sy = var_info[x], var_info[y]
         if not temporal_valid((sx[1], sx[2], sx[3]), (sy[1], sy[2], sy[3]), distance, II, H):
             return False
-        if sy[1] != sx[1] and sy[1] not in connections[sx[1]]:
+        if connection_kind(sx[1], sy[1], connections) == 0:
             return False
         delay = dependency_delay(
             (sx[1], sx[2], sx[3]), (sy[1], sy[2], sy[3]), distance, II, H

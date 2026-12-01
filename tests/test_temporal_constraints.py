@@ -29,6 +29,15 @@ def test_eq6_original_false_acceptance_and_correction():
     assert not cgra_verified.is_timing_valid(1, 2, var_info, 0)
 
 
+def test_paper_eq6_false_acceptance_uses_forward_indexing():
+    II = 3
+    cs, its, cd, itd = 2, 1, 0, 0
+    paper_accepts = cd <= cs and its != itd
+    forward_delay = (itd - its) * II + cd - cs
+    assert paper_accepts
+    assert forward_delay == -5
+
+
 def test_eq18_reproduction_false_acceptance_after_convention_change():
     var_info = info(cs=0, its=1, cd=1, itd=0)
     assert cgra_corrected.is_timing_valid(1, 2, var_info, 1)

@@ -66,9 +66,30 @@
   {
     "id": "official_zero_distance_same_pe",
     "target": "Official SAT-MapIt distance==0 branches",
-    "input": {"modulo_distance": 0, "source_pe_equals_destination_pe": true},
-    "expected": "Eq. (14) same-PE internal-register alternative remains available",
+    "input": {"II": 1, "self_loop_distance": 1, "source_equals_destination_literal": true},
+    "expected": "self-loop recurrence uses one selected literal and is valid under C1/C2; Eq. (14) or true-delay gamma remains available",
     "actual": "official code executes continue and omits the pair",
     "classification": "potential_false_rejection"
+  },
+  {
+    "id": "official_backedge_nonwrap_uses_wrap_ranges",
+    "target": "Official mapper/mapper.py:466-485 at 82c30993b087fb1b836f7e5d485bcc6db04b6fe7",
+    "input": {
+      "II": 4,
+      "source_cycle": 0,
+      "destination_cycle": 2,
+      "source_iteration_forward": 1,
+      "destination_iteration_forward": 0,
+      "edge_distance": 1,
+      "source_pe": 0,
+      "destination_pe": 1
+    },
+    "true_delay": 2,
+    "expected_protected_cycles": [1],
+    "actual_protected_cycles": [0, 1, 2, 3],
+    "expected_result": "SAT with C1, C2 and an additional valid ordinary dependency",
+    "actual_result": "UNSAT in pinned official Z3 execution",
+    "classification": "false_rejection",
+    "evidence": "tests/test_official_backedge_integration.py"
   }
 ]

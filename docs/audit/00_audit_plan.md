@@ -56,6 +56,18 @@ Equation numbering và ký hiệu đã được kiểm tra bằng cả text extr
 
 Checkpoint hoàn tất: 98/98 tests PASS; xem `results/test_execution.log` và `docs/audit/FINAL_REPORT.md`.
 
+## Round 2 closure checkpoint
+
+- [x] Reproduce official back-edge preservation false UNSAT tại pinned SHA bằng Z3 execution.
+- [x] Correct KMS construction khi `II > H` và giới hạn completeness claim.
+- [x] Close Eq. (2), (9), (10), (12), (14), gồm self-loop và `II=1`.
+- [x] Re-run Group 1 regressions với indexing conventions tách biệt.
+- [x] Add 66 extended fixed mappings; tổng differential assignments 130.
+- [x] Add clean-checkout requirements và official integration instructions.
+- [x] Produce `VERIFIED_FORMULATION.md` và `CLOSURE_REPORT.md`.
+
+Round 2 result: 114/114 tests PASS khi official integration được enable.
+
 ## Phát hiện checkpoint
 
 - Paper Eq. (4) hiển thị một tập cặp không đủ để encode at-most-one; official và reproduction dùng mọi cặp literal.
