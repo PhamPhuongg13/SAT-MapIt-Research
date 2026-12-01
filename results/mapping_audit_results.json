@@ -1,0 +1,42 @@
+{
+  "audit": "fixed-II mapping correctness",
+  "date": "2026-12-01",
+  "checkpoint_sha": "aadebbaf61fdd4b3af3cb1aab255a6eb746619cf",
+  "official_sha": "82c30993b087fb1b836f7e5d485bcc6db04b6fe7",
+  "lite_sha": "65f042e4f1e8cf488b366cbc58a5daeea9a308f4",
+  "branch": "research/fixed-ii-mapping-correctness",
+  "scope": {
+    "fixed_ii": true,
+    "unit_latency": true,
+    "register_oblivious": true,
+    "true_delay_interval": "[1, II]",
+    "direct_connectivity": true
+  },
+  "execution": {
+    "collected": 143,
+    "passed": 143,
+    "failed": 0,
+    "skipped": 0,
+    "stage1_regression": 114,
+    "stage2_new": 29,
+    "prior_fixed_mappings": 130,
+    "new_fixed_mappings": 216
+  },
+  "findings": {
+    "paper_running_example": "PROVEN_CORRECT",
+    "asap_alap_ms_given_deadline": "PROVEN_CORRECT",
+    "critical_path_kms_global_completeness": "COUNTEREXAMPLE_FOUND",
+    "stage2_sufficient_horizon": "CORRECTED_AND_PROVEN",
+    "fixed_ii_mapper_stated_model": "CORRECTED_AND_PROVEN",
+    "official_restricted_horizon": "FALSE_UNSAT",
+    "lite_restricted_horizon": "FALSE_UNSAT_CANDIDATE_DOMAIN"
+  },
+  "mandatory_counterexample": {
+    "ii": 2,
+    "critical_horizon": 2,
+    "first_witness_horizon": 3,
+    "proven_sufficient_horizon": 18,
+    "restricted_result": "UNSAT",
+    "corrected_result": "SAT"
+  }
+}
