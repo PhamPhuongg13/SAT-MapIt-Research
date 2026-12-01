@@ -1,0 +1,74 @@
+[
+  {
+    "id": "paper_eq4_incomplete_amo",
+    "target": "Paper Eq. (4)",
+    "input": ["x[n,0,0,0]=true", "x[n,0,1,1]=true"],
+    "expected": "reject because one node has two selected mappings",
+    "actual": "paper M(n) omits the pair because p1=p2",
+    "classification": "false_acceptance"
+  },
+  {
+    "id": "paper_eq5_missing_resource_filter",
+    "target": "Paper Eq. (5)",
+    "input": ["x[n,0,0,0]=true", "x[m,1,1,0]=true"],
+    "expected": "accept because PE/cycle slots differ",
+    "actual": "displayed V(n,m) forbids every lexicographic pair",
+    "classification": "false_rejection"
+  },
+  {
+    "id": "eq6_wrong_iteration_direction",
+    "target": "Paper Eq. (6) and reproduction original",
+    "input": {"II": 3, "source": [2, 0], "destination": [0, 1], "distance": 0},
+    "expected_delay": -5,
+    "actual": "accepted by it_s != it_d",
+    "classification": "false_acceptance"
+  },
+  {
+    "id": "eq10_zero_residue",
+    "target": "Paper statement after Eq. (10)",
+    "input": {"II": 4, "source_cycle": 2, "destination_cycle": 2, "true_delay": 4},
+    "expected": 4,
+    "actual": 0,
+    "classification": "semantic_misinterpretation"
+  },
+  {
+    "id": "eq17_wraparound",
+    "target": "Paper Eq. (17) and reproduction original",
+    "input": {"II": 3, "source_cycle": 2, "destination_cycle": 1},
+    "expected_protected_cycles": [0],
+    "actual_protected_cycles": [],
+    "classification": "false_acceptance"
+  },
+  {
+    "id": "reproduction_eq18_false_acceptance",
+    "target": "src/cgra_original.py and src/cgra_corrected.py Eq. (18)",
+    "input": {"II": 3, "source": [0, 1], "destination": [1, 0], "distance": 1},
+    "expected_delay": 7,
+    "actual": "accepted although delay exceeds II",
+    "classification": "false_acceptance"
+  },
+  {
+    "id": "reproduction_eq18_false_rejection",
+    "target": "src/cgra_original.py and src/cgra_corrected.py Eq. (18)",
+    "input": {"II": 3, "source": [0, 0], "destination": [1, 1], "distance": 1},
+    "expected_delay": 1,
+    "actual": "rejected after forward relation was copied into reverse convention",
+    "classification": "false_rejection"
+  },
+  {
+    "id": "reproduction_kms_ii_gt_h",
+    "target": "Reproduction KMS domain completeness",
+    "input": {"MS": {"a": [0], "b": [0]}, "H": 1, "II": 2, "PEs": 1},
+    "expected": "a and b can occupy two distinct modulo cycles",
+    "actual": "both domains expose only cycle 1, so C2 forces UNSAT",
+    "classification": "false_unsat_domain"
+  },
+  {
+    "id": "official_zero_distance_same_pe",
+    "target": "Official SAT-MapIt distance==0 branches",
+    "input": {"modulo_distance": 0, "source_pe_equals_destination_pe": true},
+    "expected": "Eq. (14) same-PE internal-register alternative remains available",
+    "actual": "official code executes continue and omits the pair",
+    "classification": "potential_false_rejection"
+  }
+]

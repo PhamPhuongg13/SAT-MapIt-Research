@@ -1,0 +1,56 @@
+import pytest
+from pysat.solvers import Solver
+
+from src import cgra_corrected, cgra_original, cgra_verified
+from tests.reference_oracle import temporal_valid
+
+
+def info(cs, its, cd, itd):
+    return {1: ("s", 0, cs, its), 2: ("d", 1, cd, itd)}
+
+
+@pytest.mark.parametrize("II", range(1, 7))
+@pytest.mark.parametrize("distance", range(0, 4))
+def test_verified_temporal_relation_matches_real_time_oracle(II, distance):
+    H = 11
+    for cs in range(II):
+        for cd in range(II):
+            for its in range(-3, 5):
+                for itd in range(-3, 5):
+                    var_info = info(cs, its, cd, itd)
+                    expected = temporal_valid((0, cs, its), (1, cd, itd), distance, II, H)
+                    assert cgra_verified.is_timing_valid(1, 2, var_info, distance) == expected
+
+
+def test_eq6_original_false_acceptance_and_correction():
+    var_info = info(cs=2, its=0, cd=0, itd=1)
+    assert cgra_original.is_timing_valid(1, 2, var_info, 0)
+    assert not cgra_corrected.is_timing_valid(1, 2, var_info, 0)
+    assert not cgra_verified.is_timing_valid(1, 2, var_info, 0)
+
+
+def test_eq18_reproduction_false_acceptance_after_convention_change():
+    var_info = info(cs=0, its=1, cd=1, itd=0)
+    assert cgra_corrected.is_timing_valid(1, 2, var_info, 1)
+    assert not cgra_verified.is_timing_valid(1, 2, var_info, 1)
+
+
+def test_eq18_reproduction_false_rejection_after_convention_change():
+    var_info = info(cs=0, its=0, cd=1, itd=1)
+    assert not cgra_corrected.is_timing_valid(1, 2, var_info, 1)
+    assert cgra_verified.is_timing_valid(1, 2, var_info, 1)
+
+
+def test_same_cycle_and_II_one_boundaries():
+    assert cgra_verified.is_timing_valid(1, 2, info(0, 1, 0, 0), 0)
+    assert cgra_verified.is_timing_valid(1, 2, info(0, 0, 0, 0), 1)
+
+
+def test_verified_C3_uses_corrected_eq18_relation():
+    var_info = info(cs=0, its=1, cd=1, itd=0)
+    L = {"s": [1], "d": [2]}
+    clauses, _ = cgra_verified.encode_C3(
+        L, var_info, [("s", "d", 1)], {0: {0, 1}, 1: {0, 1}}, II=3, next_var=3
+    )
+    with Solver(name="glucose3", bootstrap_with=clauses) as solver:
+        assert not solver.solve(assumptions=[1, 2])

@@ -1,0 +1,63 @@
+{
+  "audit_date": "2026-12-01",
+  "scope": "mathematical_correctness_only",
+  "branch": "research/mathematical-correctness-audit",
+  "commits": {
+    "research_base": "523978670e379bac5c2d11c19b45baa59aee53a8",
+    "sat_mapit_official": "82c30993b087fb1b836f7e5d485bcc6db04b6fe7",
+    "sat_mapit_lite_official": "65f042e4f1e8cf488b366cbc58a5daeea9a308f4"
+  },
+  "paper": {
+    "doi": "10.1145/3663675",
+    "audit_copy": "arXiv:2402.12834",
+    "pages": 26,
+    "workspace_pdf_initially_present": false
+  },
+  "tests": {
+    "collected": 98,
+    "passed": 98,
+    "failed": 0,
+    "command": ".venv/bin/python -m pytest -vv",
+    "log": "results/test_execution.log"
+  },
+  "equations": {
+    "1": "PROVEN_CORRECT",
+    "2": "PROVEN_CORRECT",
+    "3": "PROVEN_CORRECT",
+    "4": "CORRECTED_AND_PROVEN",
+    "5": "CORRECTED_AND_PROVEN",
+    "6": "CORRECTED_AND_PROVEN",
+    "7": "PROVEN_CORRECT",
+    "8": "CORRECTED_AND_PROVEN",
+    "9": "PROVEN_CORRECT",
+    "10": "CORRECTED_AND_PROVEN",
+    "11": "PROVEN_CORRECT",
+    "12": "AMBIGUOUS_SPECIFICATION",
+    "13": "PROVEN_CORRECT",
+    "14": "PROVEN_CORRECT",
+    "15": "PROVEN_CORRECT",
+    "16": "PROVEN_CORRECT",
+    "17": "CORRECTED_AND_PROVEN",
+    "18": "CORRECTED_AND_PROVEN"
+  },
+  "non_equation_results": {
+    "ASAP_ALAP": "PROVEN_CORRECT",
+    "MS_interval_construction": "PROVEN_CORRECT",
+    "folding_inverse": "PROVEN_CORRECT",
+    "reproduction_KMS_domain_completeness": "COUNTEREXAMPLE_FOUND",
+    "sequential_counter_projection": "PROVEN_CORRECT",
+    "tseitin_conjunction": "PROVEN_CORRECT",
+    "full_fixed_domain_composition": "PROVEN_CORRECT"
+  },
+  "summary": {
+    "equations_audited": 18,
+    "directly_proven": 10,
+    "corrected_and_proven": 7,
+    "ambiguous_specification": 1,
+    "paper_formula_or_semantic_counterexamples": 5,
+    "reproduction_specific_formula_bugs": 1,
+    "reproduction_domain_counterexamples": 1,
+    "official_code_divergences": 2,
+    "checkpoint_files": 19
+  }
+}
