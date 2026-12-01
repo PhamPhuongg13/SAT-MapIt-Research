@@ -16,7 +16,7 @@ This repository is an ongoing reproduction and correctness-verification effort. 
 
 ## Current implementation status
 
-The initial Python implementation remains preserved in `src/cgra.py`. Mathematical Correctness Audit Round 1 and Round 2 are complete, and the corrected fixed-domain formulation in `src/cgra_verified.py` is approved with explicit modeling limitations. Optimization has not started.
+The initial Python implementation remains preserved in `src/cgra.py`. Stage 1 mathematical correctness and Stage 2 fixed-II mapping correctness are complete and approved. `src/cgra_verified.py` contains the verified fixed-domain formulation; `src/cgra_fixed_ii_verified.py` contains the corrected fixed-II mapper with a proven sufficient finite horizon. Optimization has not started.
 
 ## Installation and usage
 
@@ -39,20 +39,25 @@ The current script contains its own example invocation. Its inputs and output ar
 ```text
 SAT-MapIt-Research/
 ├── src/cgra.py             Initial SAT-MapIt reproduction implementation
-├── docs/                   Research notes, analysis, and roadmap
-├── tests/                  Reserved for correctness tests
-├── benchmarks/             Reserved for benchmark inputs and harnesses
-└── results/                Reserved for experiment results
+├── docs/
+│   ├── 01_mathematical_correctness/  Stage 1 reports and audit evidence
+│   ├── 02_mapping_correctness/       Stage 2 reports and audit evidence
+│   └── README.md                     Documentation index
+├── tests/                            Executable correctness tests
+├── benchmarks/                       Reserved benchmark inputs
+└── results/                          Execution logs and machine-readable evidence
 ```
 
 ## Research documentation
 
-- [Official Mathematical Correctness Research Report](docs/SAT_MapIt_Correctness_Research_Report.md)
+- [Documentation index](docs/README.md)
+- [Stage 1 — Mathematical Correctness Report](docs/01_mathematical_correctness/RESEARCH_REPORT.md)
+- [Stage 2 — Fixed-II Mapping Correctness Report](docs/02_mapping_correctness/RESEARCH_REPORT.md)
 - [Research roadmap](docs/research_roadmap.md)
 - [Paper notes](docs/paper_notes.md)
 
-The preliminary correctness analysis and detailed audit reports remain preserved for reproducibility.
+Preliminary analyses, detailed audit reports, counterexamples and closure reports remain preserved under each stage's `audit/` directory.
 
 ## Current limitations
 
-The correctness lock applies only to fixed-domain, unit-latency, one-period-delay, register-oblivious SAT mapping. Global KMS completeness, finite register allocation, multi-hop routing, hardware executability, minimum-II optimality, scalability, and performance remain outside the approved scope.
+The Stage 2 correctness guarantee applies only to fixed-II, unit-latency, direct-connectivity, one-period-delay, register-oblivious SAT mapping. The original critical-path KMS is not globally complete; the corrected mapper is existence-complete in the stated model through a proven sufficient horizon. Finite register allocation, multi-hop routing, hardware executability, minimum-II optimality, scalability, and performance remain outside the approved scope.

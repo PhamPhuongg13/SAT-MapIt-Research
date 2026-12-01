@@ -1,5 +1,10 @@
 # SAT-MapIt — Correctness Issues
 
+> Historical Stage 1 working analysis. Các issue dưới đây được giữ nguyên làm
+> evidence trail; trạng thái cuối cùng và đính chính Eq. (18) nằm trong
+> [Stage 1 research report](../RESEARCH_REPORT.md) và
+> [verified formulation](../VERIFIED_FORMULATION.md).
+
 ## 1. Equation (6) — Temporal Ordering
 
 ### Công thức gốc

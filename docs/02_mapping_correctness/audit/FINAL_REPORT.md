@@ -1,5 +1,9 @@
 # SAT-MapIt Stage 2 — Fixed-II Mapping Correctness Audit
 
+> Audit snapshot tại thời điểm Stage 2 implementation hoàn tất. Bản tổng hợp
+> đã nghiệm thu nằm trong [Stage 2 research report](../RESEARCH_REPORT.md) và
+> [closure report](../CLOSURE_REPORT.md).
+
 ## Executive conclusion
 
 Fixed-domain Boolean formulation của Stage 1 vẫn sound và complete trong scope đã khóa. Tuy nhiên, critical-path MS/KMS không globally existence-complete: có fixed `II` feasible mapping nhưng original, verified Stage 1 và official KMS đều trả UNSAT vì không sinh đủ time candidates. Counterexample 5 nodes/3 PEs/`II=2` đã được chạy thực tế.
@@ -63,7 +67,7 @@ SAT_MAPIT_LITE_DIR=/tmp/sat-mapit-lite \
 - `src/cgra_fixed_ii_verified.py`
 - `src/fixed_ii_reference.py`
 - 5 requested Stage 2 test modules
-- 7 documents trong `docs/mapping_audit/`
+- 7 detailed documents trong `docs/02_mapping_correctness/audit/`
 - 3 result artifacts trong `results/`
 
 Baselines `cgra_original.py`, `cgra_corrected.py`, `cgra_verified.py` không thay đổi. Không merge main, không RA/minimum-II/optimization.

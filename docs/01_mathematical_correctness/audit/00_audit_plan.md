@@ -54,7 +54,7 @@ Equation numbering và ký hiệu đã được kiểm tra bằng cả text extr
 - [x] Stage F: exhaustive small composition audit.
 - [x] Chạy full regression, lưu JSON/log, hoàn thiện báo cáo Stage A-F và `FINAL_REPORT.md`.
 
-Checkpoint hoàn tất: 98/98 tests PASS; xem `results/test_execution.log` và `docs/audit/FINAL_REPORT.md`.
+Checkpoint hoàn tất: 98/98 tests PASS; xem `../../../results/test_execution.log` và [FINAL_REPORT.md](FINAL_REPORT.md).
 
 ## Round 2 closure checkpoint
 
