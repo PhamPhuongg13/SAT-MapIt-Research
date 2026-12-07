@@ -149,8 +149,8 @@
       ],
       "failure_evidence": [
         "E   assert False is True",
-        "E    +  where False = <function is_overlap at 0x1032c12d0>((0, 2), (3, 5), 4)",
-        "E    +    where <function is_overlap at 0x1032c12d0> = vra.is_overlap",
+        "E    +  where False = <function is_overlap at 0x1029312d0>((0, 2), (3, 5), 4)",
+        "E    +    where <function is_overlap at 0x1029312d0> = vra.is_overlap",
         "FAILED tests/register_allocation/test_mutation_targets.py::test_mutation_targets_overlap_and_symmetry"
       ]
     },
@@ -164,8 +164,8 @@
       ],
       "failure_evidence": [
         "E   assert False is True",
-        "E    +  where False = <function is_overlap at 0x104a452d0>((0, 2), (3, 5), 4)",
-        "E    +    where <function is_overlap at 0x104a452d0> = vra.is_overlap",
+        "E    +  where False = <function is_overlap at 0x1068c12d0>((0, 2), (3, 5), 4)",
+        "E    +    where <function is_overlap at 0x1068c12d0> = vra.is_overlap",
         "FAILED tests/register_allocation/test_mutation_targets.py::test_mutation_targets_overlap_and_symmetry"
       ]
     },
@@ -179,8 +179,8 @@
       ],
       "failure_evidence": [
         "E   assert False is True",
-        "E    +  where False = <function is_overlap at 0x105f7d2d0>((3, 5), (0, 2), 4)",
-        "E    +    where <function is_overlap at 0x105f7d2d0> = vra.is_overlap",
+        "E    +  where False = <function is_overlap at 0x1048c12d0>((3, 5), (0, 2), 4)",
+        "E    +    where <function is_overlap at 0x1048c12d0> = vra.is_overlap",
         "FAILED tests/register_allocation/test_mutation_targets.py::test_mutation_targets_overlap_and_symmetry"
       ]
     },
@@ -445,10 +445,10 @@
       529,
       568
     ],
-    "total_branch_instructions": 199,
-    "total_branch_outcomes": 398,
-    "covered_branch_outcomes": 352,
-    "branch_coverage_pct": 88.44,
+    "total_branch_instructions": 200,
+    "total_branch_outcomes": 400,
+    "covered_branch_outcomes": 353,
+    "branch_coverage_pct": 88.25,
     "partially_covered_branches": [
       {
         "function": "compute_dependency_delay",
@@ -576,6 +576,16 @@
         "offset": 144,
         "opname": "POP_JUMP_IF_TRUE",
         "source": "if u not in normalized_mapping or v not in normalized_mapping:",
+        "missing_outcomes": [
+          "RIGHT"
+        ]
+      },
+      {
+        "function": "validate_edges",
+        "lineno": 212,
+        "offset": 864,
+        "opname": "POP_JUMP_IF_TRUE",
+        "source": "if hw.rw_order == \"write_before_read\" and not hw.ir_preserves_or and (pe_s in kernel[cycle_d] or not hw.nop_preserves_or):",
         "missing_outcomes": [
           "RIGHT"
         ]
@@ -836,5 +846,5 @@
       }
     ]
   },
-  "elapsed_s": 10.843
+  "elapsed_s": 11.205
 }

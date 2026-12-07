@@ -50,7 +50,7 @@ We performed a research-grade mathematical, architectural, algorithmic, and empi
 | **Randomized fuzzing (`overlap` / `coloring` / `E2E`)** | **10,000 + 10,000 + 5,000 cases**, 0 verified mismatches, 0 sim failures (`3` orig FP, `12` orig FN) | `evidence/fuzz_campaigns.json` |
 | **Confirmed counterexamples** | **9** (`RA-CE-001`..`RA-CE-009`), all with pinned-Official checks (where applicable), Stage-2 validation, JSON specs, and executable pytest node IDs | `counterexamples/RA-CE-*.json` |
 | **Critical non-equivalent mutants killed** | **26 / 26 (100.0%)** (`baseline_unmodified = PASSED`, `imported_path_verified = True`) | `evidence/mutation_results.json` |
-| **Verified RA code & branch coverage** | **96.46% executable lines (382/396); 88.44% two-outcome bytecode branch outcomes (352/398)** via Python 3.15 `sys.monitoring` + `dis` | `evidence/mutation_results.json` |
+| **Verified RA code & branch coverage** | **96.46% executable lines (382/396); 88.25% two-outcome bytecode branch outcomes (353/400)** via Python 3.15 `sys.monitoring` + `dis` | `evidence/mutation_results.json` |
 | **Unresolved / Out-of-Scope items** | Prologue/epilogue/init/fini cross-phase RA; dynamic Verilog RTL simulation of OpenEdgeCGRA (`4a179fc` static RTL inspected only); multi-cycle latency / $\Delta > II$. | `audit/00_source_and_architecture_audit.md`, `audit/07_register_assignment_correctness.md` |
 
 ---

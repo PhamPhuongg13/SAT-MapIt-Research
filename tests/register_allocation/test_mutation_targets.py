@@ -1,4 +1,4 @@
-"""Targeted unit/regression tests covering all 24 critical mutation targets (RA-13)."""
+"""Targeted unit/regression tests covering all 26 critical mutation targets (RA-13)."""
 
 from src import register_allocator_verified as vra
 from tests.register_allocation.oracles import is_valid_coloring

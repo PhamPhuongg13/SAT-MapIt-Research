@@ -76,13 +76,13 @@
     }
   },
   "register_count": 1,
-  "hardware_model": "Model M_isa (RBW, single_destination, nop_preserves_or)",
-  "expected_result": "SAT under M_abstract; INFEASIBLE under M_isa (single_destination)",
-  "official_result": "SAT (assigns outreg[0]=0 while node 3 reads PE0 ROUT -> corrupts data under M_isa)",
-  "original_repro_result": "SAT (same corrupt witness under M_isa)",
-  "learning_result": "SAT (valid under M_abstract; corrupt witness under M_isa)",
-  "verified_result": "SAT under M_abstract; INFEASIBLE (SIMULTANEOUS_OR_IR_UNSUPPORTED_IN_SINGLE_DEST) under M_isa",
-  "oracle_result": "SAT under M_abstract; INFEASIBLE under M_isa",
+  "hardware_model": "M_isa_conservative / M_isa_general (RBW, single_destination, nop_preserves_or)",
+  "expected_result": "PROVEN_FEASIBLE under M_abstract; PROVEN_INFEASIBLE under M_isa_general (CONSERVATIVE_REJECT under M_isa_conservative)",
+  "official_result": "SAT (assigns outreg[0]=0 while node 3 reads PE0 ROUT -> corrupts data under single_destination ISA)",
+  "original_repro_result": "SAT (same corrupt witness under single_destination ISA)",
+  "learning_result": "SAT (valid under M_abstract; corrupt witness under single_destination ISA)",
+  "verified_result": "PROVEN_FEASIBLE under M_abstract; CONSERVATIVE_REJECT (SIMULTANEOUS_OR_IR_CONSERVATIVE_CONFLICT) under M_isa_conservative; PROVEN_INFEASIBLE under M_isa_general",
+  "oracle_result": "PROVEN_FEASIBLE under M_abstract; PROVEN_INFEASIBLE under single_destination (BF and Z3)",
   "valid_witness": {
     "M_abstract_outregs": {
       "0": 0,
@@ -93,6 +93,6 @@
     }
   },
   "reproduction_command": "SAT_MAPIT_OFFICIAL_DIR=/tmp/sat-mapit-official .venv/bin/python -m pytest tests/register_allocation/test_counterexamples.py::test_ra_ce_006_single_destination_isa_simultaneous_or_ir",
-  "minimality_status": "Minimal 5-node 2-PE valid Stage-2 mapping distinguishing M_abstract from M_isa",
-  "research_impact": "Proves OpenEdgeCGRA single-destination ISA cannot execute all Stage-2 valid mappings even with R>=1."
+  "minimality_status": "Minimal 5-node 2-PE valid Stage-2 mapping distinguishing M_abstract from single_destination ISA models",
+  "research_impact": "Proves SAT-MapIt's single-destination instruction.py assembly encoding cannot represent all Stage-2 valid mappings even with R>=1 (whereas OpenEdgeCGRA RTL 4a179fc physically implements M_abstract / always_write_or)."
 }

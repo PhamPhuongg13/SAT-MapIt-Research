@@ -209,7 +209,7 @@ def validate_edges(normalized_mapping, edges, kernel, II, connections=None, conv
                             f"Cross-PE OR preservation violated for edge {edge!r}: "
                             f"node {kernel[cyc][pe_s]} overwrites PE {pe_s} at cycle {cyc}"
                         )
-            if hw.rw_order == "write_before_read" and (pe_s in kernel[cycle_d] or not hw.nop_preserves_or):
+            if hw.rw_order == "write_before_read" and not hw.ir_preserves_or and (pe_s in kernel[cycle_d] or not hw.nop_preserves_or):
                 raise ValueError(
                     f"Cross-PE OR preservation violated under write_before_read for edge {edge!r}"
                 )
