@@ -1,0 +1,146 @@
+{
+  "campaign": "mutation_and_coverage",
+  "total_mutants": 24,
+  "killed": 24,
+  "survived": 0,
+  "invalid": 0,
+  "timeout": 0,
+  "mutation_score_pct": 100.0,
+  "mutants": [
+    {
+      "mutant": "M01_drop_modulo_intermediate",
+      "status": "KILLED",
+      "returncode": 1
+    },
+    {
+      "mutant": "M02_wrong_intermediate_range",
+      "status": "KILLED",
+      "returncode": 1
+    },
+    {
+      "mutant": "M03_need_register_return_false",
+      "status": "KILLED",
+      "returncode": 1
+    },
+    {
+      "mutant": "M04_drop_same_pe_check",
+      "status": "KILLED",
+      "returncode": 1
+    },
+    {
+      "mutant": "M05_use_cycle_d_on_wrap",
+      "status": "KILLED",
+      "returncode": 1
+    },
+    {
+      "mutant": "M06_merge_min_instead_of_max",
+      "status": "KILLED",
+      "returncode": 1
+    },
+    {
+      "mutant": "M07_no_live_range_merge",
+      "status": "KILLED",
+      "returncode": 1
+    },
+    {
+      "mutant": "M08_overlap_current_period_only",
+      "status": "KILLED",
+      "returncode": 1
+    },
+    {
+      "mutant": "M09_drop_prev_period_shift",
+      "status": "KILLED",
+      "returncode": 1
+    },
+    {
+      "mutant": "M10_drop_next_period_shift",
+      "status": "KILLED",
+      "returncode": 1
+    },
+    {
+      "mutant": "M11_non_strict_overlap_inequality",
+      "status": "KILLED",
+      "returncode": 1
+    },
+    {
+      "mutant": "M12_drop_interference_edge",
+      "status": "KILLED",
+      "returncode": 1
+    },
+    {
+      "mutant": "M13_add_false_interference_edge",
+      "status": "KILLED",
+      "returncode": 1
+    },
+    {
+      "mutant": "M14_one_way_interference_edge",
+      "status": "KILLED",
+      "returncode": 1
+    },
+    {
+      "mutant": "M15_allow_reg_equal_count",
+      "status": "KILLED",
+      "returncode": 1
+    },
+    {
+      "mutant": "M16_ignore_neighbor_color",
+      "status": "KILLED",
+      "returncode": 1
+    },
+    {
+      "mutant": "M17_drop_backtracking",
+      "status": "KILLED",
+      "returncode": 1
+    },
+    {
+      "mutant": "M18_degree_plus_1_as_chromatic",
+      "status": "KILLED",
+      "returncode": 1
+    },
+    {
+      "mutant": "M19_wrong_assigned_source_reg",
+      "status": "KILLED",
+      "returncode": 1
+    },
+    {
+      "mutant": "M20_wrong_iteration_delay_sign",
+      "status": "KILLED",
+      "returncode": 1
+    },
+    {
+      "mutant": "M21_drop_register_write_outreg",
+      "status": "KILLED",
+      "returncode": 1
+    },
+    {
+      "mutant": "M22_always_assign_or_drop_ir_read",
+      "status": "KILLED",
+      "returncode": 1
+    },
+    {
+      "mutant": "M23_shared_mutable_allocation_state",
+      "status": "KILLED",
+      "returncode": 1
+    },
+    {
+      "mutant": "M24_return_success_with_uncolored_vertex",
+      "status": "KILLED",
+      "returncode": 1
+    }
+  ],
+  "coverage": {
+    "executable_lines": 273,
+    "covered_lines": 270,
+    "line_coverage_pct": 98.9,
+    "branch_header_lines": 96,
+    "covered_branch_headers": 96,
+    "branch_header_coverage_pct": 100.0,
+    "uncovered_lines": [
+      332,
+      350,
+      355
+    ],
+    "uncovered_branch_headers": []
+  },
+  "elapsed_s": 15.658
+}

@@ -1,0 +1,71 @@
+{
+  "id": "RA-CE-007",
+  "title": "Official RegisterAllocator shares mutable class-level interference_graphs dict and allocates range(rf_size, -1, -1)",
+  "classification": "CONFIRMED",
+  "bug_category": "Official implementation bug",
+  "severity": "MEDIUM",
+  "source_references": [
+    "official:mapper/RegisterAllocator.py:8,87",
+    "src/register_allocator_original.py:104,183"
+  ],
+  "dfg_nodes": [
+    0,
+    1,
+    2,
+    10
+  ],
+  "dfg_edges": [
+    [
+      0,
+      2,
+      0
+    ]
+  ],
+  "II": 3,
+  "mapping": {
+    "call1": {
+      "0": [
+        0,
+        0,
+        0
+      ],
+      "1": [
+        0,
+        1,
+        0
+      ],
+      "2": [
+        0,
+        2,
+        0
+      ]
+    },
+    "call2": {
+      "10": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "iteration_convention": "reverse",
+  "pe_configuration": {
+    "grid_rows": 1,
+    "grid_cols": 1,
+    "connections": {
+      "0": []
+    }
+  },
+  "register_count": 2,
+  "hardware_model": "Model M_abstract",
+  "expected_result": "Second allocator instance has empty interference_graphs",
+  "official_result": "Second instance inherits PE 0 interval from first instance via class attribute",
+  "original_repro_result": "Same state contamination",
+  "learning_result": "Isolated (pure functions)",
+  "verified_result": "Isolated (no class/global state)",
+  "oracle_result": "Isolated",
+  "valid_witness": null,
+  "reproduction_command": ".venv/bin/python -m pytest tests/register_allocation/test_counterexamples.py -k RA-CE-007",
+  "minimality_status": "Minimal sequential invocation",
+  "research_impact": "Multi-call or iterative-II search leaks interference graphs across instances."
+}

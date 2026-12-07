@@ -1,0 +1,98 @@
+{
+  "id": "RA-CE-006",
+  "title": "Simultaneous cross-PE OR and same-PE IR from single producer violates Single-Destination ISA (instruction.py)",
+  "classification": "CONFIRMED",
+  "bug_category": "Architecture assumption / ISA mismatch",
+  "severity": "CRITICAL",
+  "source_references": [
+    "official:mapper/instruction.py:38-45,112-167",
+    "official:mapper/RegisterAllocator.py:155-293",
+    "src/register_allocator.py:161-192",
+    "SAT-MapIt.pdf:p.18 Sec.6"
+  ],
+  "dfg_nodes": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "dfg_edges": [
+    [
+      0,
+      2,
+      0
+    ],
+    [
+      0,
+      3,
+      0
+    ],
+    [
+      1,
+      4,
+      0
+    ]
+  ],
+  "II": 3,
+  "mapping": {
+    "0": [
+      0,
+      0,
+      0
+    ],
+    "1": [
+      0,
+      1,
+      0
+    ],
+    "2": [
+      0,
+      2,
+      0
+    ],
+    "3": [
+      1,
+      1,
+      0
+    ],
+    "4": [
+      1,
+      2,
+      0
+    ]
+  },
+  "iteration_convention": "reverse",
+  "pe_configuration": {
+    "grid_rows": 1,
+    "grid_cols": 2,
+    "connections": {
+      "0": [
+        1
+      ],
+      "1": [
+        0
+      ]
+    }
+  },
+  "register_count": 1,
+  "hardware_model": "Model M_isa (RBW, single_destination, nop_preserves_or)",
+  "expected_result": "SAT under M_abstract; INFEASIBLE under M_isa (single_destination)",
+  "official_result": "SAT (assigns outreg[0]=0 while node 3 reads PE0 ROUT -> corrupts data under M_isa)",
+  "original_repro_result": "SAT (same corrupt witness under M_isa)",
+  "learning_result": "SAT (valid under M_abstract; corrupt witness under M_isa)",
+  "verified_result": "SAT under M_abstract; INFEASIBLE (SIMULTANEOUS_OR_IR_UNSUPPORTED_IN_SINGLE_DEST) under M_isa",
+  "oracle_result": "SAT under M_abstract; INFEASIBLE under M_isa",
+  "valid_witness": {
+    "M_abstract_outregs": {
+      "0": 0,
+      "1": -1,
+      "2": -1,
+      "3": -1,
+      "4": -1
+    }
+  },
+  "reproduction_command": ".venv/bin/python -m pytest tests/register_allocation/test_counterexamples.py -k RA-CE-006",
+  "minimality_status": "Minimal 5-node 2-PE valid Stage-2 mapping distinguishing M_abstract from M_isa",
+  "research_impact": "Proves OpenEdgeCGRA single-destination ISA cannot execute all Stage-2 valid mappings even with R>=1."
+}

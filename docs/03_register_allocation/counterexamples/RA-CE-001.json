@@ -1,0 +1,91 @@
+{
+  "id": "RA-CE-001",
+  "title": "Official/Original allocateRegisters tmp_max bug drops vertices and returns silent data corruption",
+  "classification": "CONFIRMED",
+  "bug_category": "Official implementation bug",
+  "severity": "CRITICAL",
+  "source_references": [
+    "official:mapper/RegisterAllocator.py:50-72",
+    "src/register_allocator_original.py:146-168"
+  ],
+  "dfg_nodes": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "dfg_edges": [
+    [
+      0,
+      2,
+      0
+    ],
+    [
+      2,
+      4,
+      0
+    ],
+    [
+      3,
+      0,
+      1
+    ]
+  ],
+  "II": 5,
+  "mapping": {
+    "0": [
+      0,
+      0,
+      0
+    ],
+    "1": [
+      0,
+      1,
+      0
+    ],
+    "2": [
+      0,
+      2,
+      0
+    ],
+    "3": [
+      0,
+      3,
+      0
+    ],
+    "4": [
+      0,
+      4,
+      0
+    ]
+  },
+  "iteration_convention": "reverse",
+  "pe_configuration": {
+    "grid_rows": 1,
+    "grid_cols": 1,
+    "connections": {
+      "0": []
+    }
+  },
+  "register_count": 2,
+  "hardware_model": "Model M_abstract (RBW, always_write_or, nop_preserves_or)",
+  "expected_result": "SAT (0->R0, 2->R1, 3->R0)",
+  "official_result": "FALSE_POSITIVE (SAT with iv 0 dropped: color=-1, outreg=-1 -> ROUT clobbered by op 1)",
+  "original_repro_result": "FALSE_POSITIVE (same as official)",
+  "learning_result": "SAT (valid)",
+  "verified_result": "SAT (valid)",
+  "oracle_result": "SAT (valid witness)",
+  "valid_witness": {
+    "outregs": {
+      "0": 0,
+      "1": -1,
+      "2": 1,
+      "3": 0,
+      "4": -1
+    }
+  },
+  "reproduction_command": ".venv/bin/python -m pytest tests/register_allocation/test_counterexamples.py -k RA-CE-001",
+  "minimality_status": "Minimal reachable 1-PE mapping triggering tmp_max drop (requires isolated interval + K2 => >=5 cycles)",
+  "research_impact": "End-to-end silent data corruption in Official SAT-MapIt on valid 1-PE modulo schedule."
+}

@@ -1,0 +1,64 @@
+{
+  "campaign": "performance_characterization",
+  "cases": [
+    {
+      "case": "sparse_10",
+      "nodes": 10,
+      "edges": 8,
+      "II": 12,
+      "R": 4,
+      "status": "SAT",
+      "elapsed_ms": 0.063
+    },
+    {
+      "case": "dense_10",
+      "nodes": 10,
+      "edges": 25,
+      "II": 12,
+      "R": 4,
+      "status": "INFEASIBLE",
+      "elapsed_ms": 0.064
+    },
+    {
+      "case": "sparse_20",
+      "nodes": 20,
+      "edges": 35,
+      "II": 22,
+      "R": 4,
+      "status": "INFEASIBLE",
+      "elapsed_ms": 0.132
+    },
+    {
+      "case": "dense_20",
+      "nodes": 20,
+      "edges": 92,
+      "II": 22,
+      "R": 4,
+      "status": "INFEASIBLE",
+      "elapsed_ms": 0.205
+    },
+    {
+      "case": "large_40_1pe",
+      "nodes": 40,
+      "edges": 139,
+      "II": 42,
+      "R": 6,
+      "status": "INFEASIBLE",
+      "elapsed_ms": 0.595
+    },
+    {
+      "case": "multi_pe_3x3_36",
+      "nodes": 36,
+      "edges": 17,
+      "II": 6,
+      "R": 4,
+      "status": "SAT",
+      "elapsed_ms": 0.077
+    },
+    {
+      "case": "hard_unsat_k8_r7",
+      "status": "UNSAT",
+      "elapsed_ms": 0.023
+    }
+  ]
+}

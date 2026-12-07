@@ -1,0 +1,53 @@
+{
+  "id": "RA-CE-003",
+  "title": "Official/Original needRegister crashes with exit(0) on valid same-cycle / self-loop dependencies",
+  "classification": "CONFIRMED",
+  "bug_category": "Official implementation bug",
+  "severity": "HIGH",
+  "source_references": [
+    "official:mapper/interference.py:117-119",
+    "src/register_allocator_original.py:82-84"
+  ],
+  "dfg_nodes": [
+    0
+  ],
+  "dfg_edges": [
+    [
+      0,
+      0,
+      1
+    ]
+  ],
+  "II": 1,
+  "mapping": {
+    "0": [
+      0,
+      0,
+      0
+    ]
+  },
+  "iteration_convention": "reverse",
+  "pe_configuration": {
+    "grid_rows": 1,
+    "grid_cols": 1,
+    "connections": {
+      "0": []
+    }
+  },
+  "register_count": 0,
+  "hardware_model": "Model M_abstract (RBW, always_write_or, nop_preserves_or)",
+  "expected_result": "SAT (delta=1 uses OR, R=0)",
+  "official_result": "EXIT_0 (Need Register: Error 1)",
+  "original_repro_result": "EXIT_0 (Need Register: Error 1)",
+  "learning_result": "SAT (OR)",
+  "verified_result": "SAT (OR)",
+  "oracle_result": "SAT (OR)",
+  "valid_witness": {
+    "outregs": {
+      "0": -1
+    }
+  },
+  "reproduction_command": ".venv/bin/python -m pytest tests/register_allocation/test_counterexamples.py -k RA-CE-003",
+  "minimality_status": "Absolute minimal (1 node, 1 edge, II=1, R=0)",
+  "research_impact": "Valid loop-carried self-loops and full-period dependencies crash Official RA."
+}
