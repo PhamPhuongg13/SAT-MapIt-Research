@@ -1,0 +1,59 @@
+{
+  "id": "RA-CE-008",
+  "title": "Learning RA omits delay checks on non-IR/cross-PE edges, overwrites C2 collisions, and lacks translation normalization in is_overlap",
+  "classification": "CONFIRMED",
+  "bug_category": "Learning implementation bug",
+  "severity": "MEDIUM",
+  "source_references": [
+    "src/register_allocator.py:8-15,48-57,75-88"
+  ],
+  "dfg_nodes": [
+    0,
+    1
+  ],
+  "dfg_edges": [
+    [
+      0,
+      1,
+      0
+    ]
+  ],
+  "II": 2,
+  "mapping": {
+    "0": [
+      0,
+      0,
+      0
+    ],
+    "1": [
+      1,
+      0,
+      0
+    ]
+  },
+  "iteration_convention": "reverse",
+  "pe_configuration": {
+    "grid_rows": 1,
+    "grid_cols": 2,
+    "connections": {
+      "0": [
+        1
+      ],
+      "1": [
+        0
+      ]
+    }
+  },
+  "register_count": 1,
+  "hardware_model": "Model M_abstract",
+  "expected_result": "Reject invalid delay=0 cross-PE edge, reject C2 collisions, and preserve is_overlap under k*II shifts",
+  "official_result": "N/A",
+  "original_repro_result": "N/A",
+  "learning_result": "Returns success=True on invalid delay=0 and C2 collision; is_overlap((0,1),(3,5),2) returns False",
+  "verified_result": "Raises ValueError on invalid inputs; is_overlap((0,1),(3,5),2) returns True",
+  "oracle_result": "Invalid mapping rejected; periodic overlap True",
+  "valid_witness": null,
+  "reproduction_command": ".venv/bin/python -m pytest tests/register_allocation/test_counterexamples.py::test_ra_ce_008_learning_ra_validation_and_translation_gaps",
+  "minimality_status": "Minimal 2-node inputs",
+  "research_impact": "Learning RA lacks input contract enforcement and fails un-normalized periodic overlap."
+}

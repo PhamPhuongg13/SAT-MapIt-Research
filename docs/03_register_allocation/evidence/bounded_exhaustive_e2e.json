@@ -1,0 +1,362 @@
+{
+  "campaign": "bounded_exhaustive_e2e",
+  "domain1_1pe": {
+    "candidates": 5257,
+    "valid_mappings": 5257,
+    "comparisons": 21028,
+    "stats": {
+      "verified_vs_oracle_mismatch": 0,
+      "learning_vs_oracle_mismatch": 0,
+      "orig_false_positive": 5,
+      "orig_false_negative": 275,
+      "orig_exit0_on_feasible": 275,
+      "orig_exit0_same_cycle": 16372,
+      "sim_failures_verified": 0,
+      "sim_failures_orig": 5
+    },
+    "first_counterexamples": {
+      "orig_fn": {
+        "II": 4,
+        "mapping": {
+          "0": [
+            0,
+            0,
+            0
+          ],
+          "1": [
+            0,
+            1,
+            0
+          ],
+          "2": [
+            0,
+            2,
+            0
+          ],
+          "3": [
+            0,
+            3,
+            0
+          ]
+        },
+        "edges": [
+          [
+            0,
+            2,
+            0
+          ],
+          [
+            0,
+            3,
+            0
+          ]
+        ],
+        "R": 1
+      },
+      "orig_fp": {
+        "II": 4,
+        "mapping": {
+          "0": [
+            0,
+            0,
+            0
+          ],
+          "1": [
+            0,
+            1,
+            0
+          ],
+          "2": [
+            0,
+            2,
+            0
+          ],
+          "3": [
+            0,
+            3,
+            0
+          ]
+        },
+        "edges": [
+          [
+            1,
+            0,
+            1
+          ],
+          [
+            1,
+            3,
+            0
+          ],
+          [
+            3,
+            1,
+            1
+          ]
+        ],
+        "R": 3,
+        "errors": [
+          {
+            "kind": "TOKEN_MISMATCH",
+            "cycle": 12,
+            "edge": [
+              1,
+              0,
+              1
+            ],
+            "expected": [
+              1,
+              2
+            ],
+            "actual": [
+              3,
+              2
+            ],
+            "source": {
+              "type": "IR",
+              "pe": 0,
+              "register": 0
+            }
+          },
+          {
+            "kind": "TOKEN_MISMATCH",
+            "cycle": 16,
+            "edge": [
+              1,
+              0,
+              1
+            ],
+            "expected": [
+              1,
+              3
+            ],
+            "actual": [
+              3,
+              3
+            ],
+            "source": {
+              "type": "IR",
+              "pe": 0,
+              "register": 0
+            }
+          }
+        ]
+      }
+    }
+  },
+  "domain2_2pe": {
+    "valid_mappings": 2590,
+    "comparisons": 7770,
+    "stats": {
+      "always_write_or": {
+        "verified_vs_z3_mismatch": 0,
+        "verified_vs_bf_mismatch": 0,
+        "bf_vs_z3_mismatch": 0,
+        "z3_unknown": 0,
+        "sim_fail_verified": 0,
+        "learning_mismatch": 0
+      },
+      "single_destination_conservative": {
+        "feasible": 5700,
+        "conservative_rejections": 616,
+        "proven_infeasible": 1454,
+        "soundness_fail_against_general_isa": 0,
+        "proven_infeasible_when_general_feasible": 0,
+        "conservative_reject_when_general_feasible": 534
+      },
+      "single_destination_general": {
+        "feasible": 6234,
+        "proven_infeasible": 1536,
+        "verified_vs_z3_mismatch": 0,
+        "verified_vs_bf_mismatch": 0,
+        "bf_vs_z3_mismatch": 0,
+        "z3_unknown": 0,
+        "sim_fail_verified": 0,
+        "learning_false_positive_isa": 1026
+      }
+    },
+    "conservative_gap_examples": [
+      {
+        "II": 2,
+        "R": 1,
+        "mapping": {
+          "0": [
+            0,
+            0,
+            0
+          ],
+          "1": [
+            0,
+            1,
+            0
+          ]
+        },
+        "edges": [
+          [
+            0,
+            0,
+            1
+          ],
+          [
+            1,
+            1,
+            1
+          ]
+        ],
+        "vr_gen_outregs": {
+          "0": 0,
+          "1": -1
+        },
+        "vr_cons_status": "CONSERVATIVE_REJECT"
+      },
+      {
+        "II": 2,
+        "R": 1,
+        "mapping": {
+          "0": [
+            0,
+            0,
+            0
+          ],
+          "1": [
+            0,
+            1,
+            0
+          ]
+        },
+        "edges": [
+          [
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            1,
+            1,
+            1
+          ]
+        ],
+        "vr_gen_outregs": {
+          "0": 0,
+          "1": -1
+        },
+        "vr_cons_status": "CONSERVATIVE_REJECT"
+      },
+      {
+        "II": 2,
+        "R": 1,
+        "mapping": {
+          "0": [
+            0,
+            0,
+            0
+          ],
+          "1": [
+            0,
+            1,
+            0
+          ]
+        },
+        "edges": [
+          [
+            0,
+            0,
+            1
+          ],
+          [
+            1,
+            0,
+            1
+          ],
+          [
+            1,
+            1,
+            1
+          ]
+        ],
+        "vr_gen_outregs": {
+          "0": 0,
+          "1": -1
+        },
+        "vr_cons_status": "CONSERVATIVE_REJECT"
+      },
+      {
+        "II": 2,
+        "R": 1,
+        "mapping": {
+          "0": [
+            1,
+            0,
+            0
+          ],
+          "1": [
+            1,
+            1,
+            0
+          ]
+        },
+        "edges": [
+          [
+            0,
+            0,
+            1
+          ],
+          [
+            1,
+            1,
+            1
+          ]
+        ],
+        "vr_gen_outregs": {
+          "0": 0,
+          "1": -1
+        },
+        "vr_cons_status": "CONSERVATIVE_REJECT"
+      },
+      {
+        "II": 2,
+        "R": 1,
+        "mapping": {
+          "0": [
+            1,
+            0,
+            0
+          ],
+          "1": [
+            1,
+            1,
+            0
+          ]
+        },
+        "edges": [
+          [
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            1,
+            1,
+            1
+          ]
+        ],
+        "vr_gen_outregs": {
+          "0": 0,
+          "1": -1
+        },
+        "vr_cons_status": "CONSERVATIVE_REJECT"
+      }
+    ]
+  },
+  "elapsed_s": 105.369
+}

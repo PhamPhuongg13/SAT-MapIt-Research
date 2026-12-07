@@ -1,0 +1,44 @@
+{
+  "campaign": "exhaustive_graph_coloring_n0_to_n6",
+  "total_graphs": 33868,
+  "total_budget_checks": 235881,
+  "mismatches": 0,
+  "by_n": {
+    "0": {
+      "graphs": 1,
+      "budget_checks": 1,
+      "elapsed_s": 0.0
+    },
+    "1": {
+      "graphs": 1,
+      "budget_checks": 2,
+      "elapsed_s": 0.001
+    },
+    "2": {
+      "graphs": 2,
+      "budget_checks": 6,
+      "elapsed_s": 0.0
+    },
+    "3": {
+      "graphs": 8,
+      "budget_checks": 32,
+      "elapsed_s": 0.001
+    },
+    "4": {
+      "graphs": 64,
+      "budget_checks": 320,
+      "elapsed_s": 0.013
+    },
+    "5": {
+      "graphs": 1024,
+      "budget_checks": 6144,
+      "elapsed_s": 0.293
+    },
+    "6": {
+      "graphs": 32768,
+      "budget_checks": 229376,
+      "elapsed_s": 17.733
+    }
+  },
+  "total_elapsed_s": 18.041
+}

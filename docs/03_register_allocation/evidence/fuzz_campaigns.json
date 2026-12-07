@@ -1,0 +1,24 @@
+{
+  "campaign": "randomized_fuzzing",
+  "overlap_fuzz": {
+    "cases": 10000,
+    "seed": 20260301,
+    "mismatches": 0
+  },
+  "coloring_fuzz": {
+    "cases": 10000,
+    "seed": 20260302,
+    "mismatches": 0
+  },
+  "e2e_fuzz": {
+    "cases": 5000,
+    "seed": 20260303,
+    "feasible": 4083,
+    "infeasible": 917,
+    "verified_vs_oracle_mismatches": 0,
+    "verified_sim_failures": 0,
+    "orig_false_positives_sim_fail": 3,
+    "orig_false_negatives_exit0": 12
+  },
+  "elapsed_s": 17.746
+}

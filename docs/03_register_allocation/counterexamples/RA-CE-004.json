@@ -1,0 +1,79 @@
+{
+  "id": "RA-CE-004",
+  "title": "Official/Original generateOverlaps adds asymmetric false overlap on wrap-around boundaries",
+  "classification": "CONFIRMED",
+  "bug_category": "Official implementation bug",
+  "severity": "HIGH",
+  "source_references": [
+    "official:mapper/RegisterAllocator.py:406,419-425",
+    "src/register_allocator_original.py:502,515-521"
+  ],
+  "dfg_nodes": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "dfg_edges": [
+    [
+      2,
+      0,
+      1
+    ],
+    [
+      0,
+      2,
+      0
+    ]
+  ],
+  "II": 4,
+  "mapping": {
+    "0": [
+      0,
+      0,
+      0
+    ],
+    "1": [
+      0,
+      1,
+      0
+    ],
+    "2": [
+      0,
+      2,
+      0
+    ],
+    "3": [
+      0,
+      3,
+      0
+    ]
+  },
+  "iteration_convention": "reverse",
+  "pe_configuration": {
+    "grid_rows": 1,
+    "grid_cols": 1,
+    "connections": {
+      "0": []
+    }
+  },
+  "register_count": 1,
+  "hardware_model": "Model M_abstract (RBW, always_write_or, nop_preserves_or)",
+  "expected_result": "SAT regardless of edge order ([2,4) and [0,2) are disjoint)",
+  "official_result": "EXIT_0 when edge (2,0,1) precedes (0,2,0); SAT when reversed",
+  "original_repro_result": "EXIT_0 when (2,0,1) precedes (0,2,0); SAT when reversed",
+  "learning_result": "SAT (both orders)",
+  "verified_result": "SAT (both orders)",
+  "oracle_result": "SAT",
+  "valid_witness": {
+    "outregs": {
+      "0": 0,
+      "1": -1,
+      "2": 0,
+      "3": -1
+    }
+  },
+  "reproduction_command": "SAT_MAPIT_OFFICIAL_DIR=/tmp/sat-mapit-official .venv/bin/python -m pytest tests/register_allocation/test_counterexamples.py::test_ra_ce_004_asymmetric_wrap_around_overlap",
+  "minimality_status": "Minimal reachable 4-node 2-edge 1-PE mapping (II=4, R=1)",
+  "research_impact": "Interference graph depends on edge list order and rejects valid R=1 mappings."
+}

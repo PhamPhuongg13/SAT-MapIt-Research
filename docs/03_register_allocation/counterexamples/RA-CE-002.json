@@ -1,0 +1,85 @@
+{
+  "id": "RA-CE-002",
+  "title": "Official/Original unmerged same-producer intervals and setOutputRegisters overwrite cause false negative (R=2) and silent data corruption (R=3)",
+  "classification": "CONFIRMED",
+  "bug_category": "Official implementation bug",
+  "severity": "CRITICAL",
+  "source_references": [
+    "official:mapper/RegisterAllocator.py:381,454-468",
+    "official:mapper/interference.py:62-75,83-86",
+    "src/register_allocator_original.py:69-72,477,550-564"
+  ],
+  "dfg_nodes": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "dfg_edges": [
+    [
+      0,
+      3,
+      0
+    ],
+    [
+      0,
+      2,
+      0
+    ],
+    [
+      2,
+      0,
+      1
+    ]
+  ],
+  "II": 4,
+  "mapping": {
+    "0": [
+      0,
+      0,
+      0
+    ],
+    "1": [
+      0,
+      1,
+      0
+    ],
+    "2": [
+      0,
+      2,
+      0
+    ],
+    "3": [
+      0,
+      3,
+      0
+    ]
+  },
+  "iteration_convention": "reverse",
+  "pe_configuration": {
+    "grid_rows": 1,
+    "grid_cols": 1,
+    "connections": {
+      "0": []
+    }
+  },
+  "register_count": 3,
+  "hardware_model": "Model M_abstract (RBW, always_write_or, nop_preserves_or)",
+  "expected_result": "SAT at R=2 and R=3",
+  "official_result": "EXIT_0 (False Negative) at R=2; SAT with outreg[0]=outreg[2]=0 (Silent Data Corruption) at R=3",
+  "original_repro_result": "EXIT_0 at R=2; SAT with outreg[0]=outreg[2]=0 at R=3",
+  "learning_result": "SAT at R=2 and R=3 (valid)",
+  "verified_result": "SAT at R=2 and R=3 (valid)",
+  "oracle_result": "SAT at R=2 and R=3",
+  "valid_witness": {
+    "outregs_r2": {
+      "0": 0,
+      "1": -1,
+      "2": 1,
+      "3": -1
+    }
+  },
+  "reproduction_command": "SAT_MAPIT_OFFICIAL_DIR=/tmp/sat-mapit-official .venv/bin/python -m pytest tests/register_allocation/test_counterexamples.py::test_ra_ce_002_unmerged_intervals_overwrite_and_false_negative",
+  "minimality_status": "Minimal 4-node 3-edge 1-PE reachable counterexample",
+  "research_impact": "Proves commenting out removeOverlappingIntervals causes both false UNSAT/exit and silent register clobbering."
+}

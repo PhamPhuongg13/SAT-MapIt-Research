@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="700" height="305" viewBox="0 0 700 305" role="img" aria-label="Eq. (17) — OR bị ghi đè khi wrap-around"><rect width="100%" height="100%" rx="12" fill="#ffffff"/>
+<text x="22" y="32" font-family="Arial, sans-serif" font-size="21" font-weight="700" fill="#1e3a5f" text-anchor="start">Eq. (17) — OR bị ghi đè khi wrap-around</text>
+<text x="235" y="70" font-family="Arial, sans-serif" font-size="17" font-weight="600" fill="#526579" text-anchor="middle">Cycle 2</text>
+<text x="405" y="70" font-family="Arial, sans-serif" font-size="17" font-weight="600" fill="#526579" text-anchor="middle">Cycle 0</text>
+<text x="575" y="70" font-family="Arial, sans-serif" font-size="17" font-weight="600" fill="#526579" text-anchor="middle">Cycle 1</text>
+<text x="26" y="115" font-family="Arial, sans-serif" font-size="18" font-weight="600" fill="#172b43" text-anchor="start">PE0</text>
+<rect x="160" y="84" width="150" height="54" rx="6" fill="#e9f2fd" stroke="#9ebde0" stroke-width="1.5"/>
+<text x="235.0" y="117.0" font-family="Arial, sans-serif" font-size="18" font-weight="600" fill="#1e3a5f" text-anchor="middle">S</text>
+<rect x="330" y="84" width="150" height="54" rx="6" fill="#fee4e2" stroke="#e7a3a0" stroke-width="1.5"/>
+<text x="405.0" y="117.0" font-family="Arial, sans-serif" font-size="18" font-weight="600" fill="#b42318" text-anchor="middle">X</text>
+<rect x="500" y="84" width="150" height="54" rx="6" fill="#e9f2fd" stroke="#9ebde0" stroke-width="1.5"/>
+<text x="575.0" y="117.0" font-family="Arial, sans-serif" font-size="18" font-weight="600" fill="#1e3a5f" text-anchor="middle">—</text>
+<text x="26" y="185" font-family="Arial, sans-serif" font-size="18" font-weight="600" fill="#172b43" text-anchor="start">PE1</text>
+<rect x="160" y="154" width="150" height="54" rx="6" fill="#e9f2fd" stroke="#9ebde0" stroke-width="1.5"/>
+<text x="235.0" y="187.0" font-family="Arial, sans-serif" font-size="18" font-weight="600" fill="#1e3a5f" text-anchor="middle">—</text>
+<rect x="330" y="154" width="150" height="54" rx="6" fill="#e9f2fd" stroke="#9ebde0" stroke-width="1.5"/>
+<text x="405.0" y="187.0" font-family="Arial, sans-serif" font-size="18" font-weight="600" fill="#1e3a5f" text-anchor="middle">—</text>
+<rect x="500" y="154" width="150" height="54" rx="6" fill="#e9f2fd" stroke="#9ebde0" stroke-width="1.5"/>
+<text x="575.0" y="187.0" font-family="Arial, sans-serif" font-size="18" font-weight="600" fill="#1e3a5f" text-anchor="middle">D</text>
+<text x="235" y="246" font-family="Arial, sans-serif" font-size="17" font-weight="600" fill="#16734b" text-anchor="middle">OR = S</text>
+<text x="405" y="246" font-family="Arial, sans-serif" font-size="17" font-weight="600" fill="#b42318" text-anchor="middle">OR = X</text>
+<text x="575" y="246" font-family="Arial, sans-serif" font-size="16" font-weight="600" fill="#b42318" text-anchor="middle">D đọc X, không phải S</text>
+<line x1="310" y1="238" x2="330" y2="238" stroke="#526579" stroke-width="2"/>
+<line x1="480" y1="238" x2="500" y2="238" stroke="#526579" stroke-width="2"/>
+<text x="26" y="284" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#526579" text-anchor="start">Khoảng tuyến tính 2 &lt; c &lt; 1 bỏ sót cycle 0; tập tuần hoàn Q = {0}.</text>
+</svg>
