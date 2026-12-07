@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="740" height="340" viewBox="0 0 740 340" role="img" aria-label="Critical path không bảo đảm miền KMS đầy đủ"><rect width="100%" height="100%" rx="12" fill="#ffffff"/>
+<text x="22" y="32" font-family="Arial, sans-serif" font-size="21" font-weight="700" fill="#1e3a5f" text-anchor="start">Critical path không bảo đảm miền KMS đầy đủ</text>
+<text x="26" y="68" font-family="Arial, sans-serif" font-size="19" font-weight="700" fill="#b42318" text-anchor="start">H = 2 · II = 2</text>
+<text x="395" y="68" font-family="Arial, sans-serif" font-size="19" font-weight="700" fill="#16734b" text-anchor="start">H = 3 · II = 2</text>
+<text x="150" y="100" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#526579" text-anchor="middle">c=0</text>
+<text x="260" y="100" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#526579" text-anchor="middle">c=1</text>
+<text x="480" y="100" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#526579" text-anchor="middle">t=0</text>
+<text x="580" y="100" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#526579" text-anchor="middle">t=1</text>
+<text x="680" y="100" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#526579" text-anchor="middle">t=2</text>
+<text x="26" y="135" font-family="Arial, sans-serif" font-size="16" font-weight="600" fill="#172b43" text-anchor="start">PE0</text>
+<rect x="105" y="111" width="90" height="42" rx="6" fill="#f1f5f9" stroke="#c5d2df" stroke-width="1.5"/>
+<text x="150.0" y="138.0" font-family="Arial, sans-serif" font-size="18" font-weight="600" fill="#172b43" text-anchor="middle">A</text>
+<rect x="215" y="111" width="90" height="42" rx="6" fill="#f1f5f9" stroke="#c5d2df" stroke-width="1.5"/>
+<text x="260.0" y="138.0" font-family="Arial, sans-serif" font-size="18" font-weight="600" fill="#172b43" text-anchor="middle">B</text>
+<text x="26" y="185" font-family="Arial, sans-serif" font-size="16" font-weight="600" fill="#172b43" text-anchor="start">PE1</text>
+<rect x="105" y="161" width="90" height="42" rx="6" fill="#f1f5f9" stroke="#c5d2df" stroke-width="1.5"/>
+<text x="150.0" y="188.0" font-family="Arial, sans-serif" font-size="18" font-weight="600" fill="#172b43" text-anchor="middle">—</text>
+<rect x="215" y="161" width="90" height="42" rx="6" fill="#f1f5f9" stroke="#c5d2df" stroke-width="1.5"/>
+<text x="260.0" y="188.0" font-family="Arial, sans-serif" font-size="18" font-weight="600" fill="#172b43" text-anchor="middle">C</text>
+<text x="26" y="235" font-family="Arial, sans-serif" font-size="16" font-weight="600" fill="#172b43" text-anchor="start">PE2</text>
+<rect x="105" y="211" width="90" height="42" rx="6" fill="#f1f5f9" stroke="#c5d2df" stroke-width="1.5"/>
+<text x="150.0" y="238.0" font-family="Arial, sans-serif" font-size="18" font-weight="600" fill="#172b43" text-anchor="middle">—</text>
+<rect x="215" y="211" width="90" height="42" rx="6" fill="#f1f5f9" stroke="#c5d2df" stroke-width="1.5"/>
+<text x="260.0" y="238.0" font-family="Arial, sans-serif" font-size="18" font-weight="600" fill="#172b43" text-anchor="middle">D</text>
+<text x="395" y="135" font-family="Arial, sans-serif" font-size="16" font-weight="600" fill="#172b43" text-anchor="start">PE0</text>
+<rect x="440" y="111" width="80" height="42" rx="6" fill="#e3f3ea" stroke="#90c8a8" stroke-width="1.5"/>
+<text x="480.0" y="138.0" font-family="Arial, sans-serif" font-size="18" font-weight="600" fill="#172b43" text-anchor="middle">A</text>
+<rect x="540" y="111" width="80" height="42" rx="6" fill="#f1f5f9" stroke="#c5d2df" stroke-width="1.5"/>
+<text x="580.0" y="138.0" font-family="Arial, sans-serif" font-size="18" font-weight="600" fill="#172b43" text-anchor="middle">—</text>
+<rect x="640" y="111" width="80" height="42" rx="6" fill="#f1f5f9" stroke="#c5d2df" stroke-width="1.5"/>
+<text x="680.0" y="138.0" font-family="Arial, sans-serif" font-size="18" font-weight="600" fill="#172b43" text-anchor="middle">—</text>
+<text x="395" y="185" font-family="Arial, sans-serif" font-size="16" font-weight="600" fill="#172b43" text-anchor="start">PE1</text>
+<rect x="440" y="161" width="80" height="42" rx="6" fill="#f1f5f9" stroke="#c5d2df" stroke-width="1.5"/>
+<text x="480.0" y="188.0" font-family="Arial, sans-serif" font-size="18" font-weight="600" fill="#172b43" text-anchor="middle">—</text>
+<rect x="540" y="161" width="80" height="42" rx="6" fill="#e3f3ea" stroke="#90c8a8" stroke-width="1.5"/>
+<text x="580.0" y="188.0" font-family="Arial, sans-serif" font-size="18" font-weight="600" fill="#172b43" text-anchor="middle">B</text>
+<rect x="640" y="161" width="80" height="42" rx="6" fill="#e3f3ea" stroke="#90c8a8" stroke-width="1.5"/>
+<text x="680.0" y="188.0" font-family="Arial, sans-serif" font-size="18" font-weight="600" fill="#172b43" text-anchor="middle">D</text>
+<text x="395" y="235" font-family="Arial, sans-serif" font-size="16" font-weight="600" fill="#172b43" text-anchor="start">PE2</text>
+<rect x="440" y="211" width="80" height="42" rx="6" fill="#f1f5f9" stroke="#c5d2df" stroke-width="1.5"/>
+<text x="480.0" y="238.0" font-family="Arial, sans-serif" font-size="18" font-weight="600" fill="#172b43" text-anchor="middle">—</text>
+<rect x="540" y="211" width="80" height="42" rx="6" fill="#e3f3ea" stroke="#90c8a8" stroke-width="1.5"/>
+<text x="580.0" y="238.0" font-family="Arial, sans-serif" font-size="18" font-weight="600" fill="#172b43" text-anchor="middle">C</text>
+<rect x="640" y="211" width="80" height="42" rx="6" fill="#e3f3ea" stroke="#90c8a8" stroke-width="1.5"/>
+<text x="680.0" y="238.0" font-family="Arial, sans-serif" font-size="18" font-weight="600" fill="#172b43" text-anchor="middle">E</text>
+<line x1="365" y1="65" x2="365" y2="300" stroke="#c5d2df" stroke-width="2"/>
+<text x="26" y="278" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#b42318" text-anchor="start">E không có slot tại c=1</text>
+<text x="395" y="278" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#16734b" text-anchor="start">D và E fold về cycle 0</text>
+<text x="26" y="317" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#526579" text-anchor="start">Cùng một II; chỉ cần thay miền thời gian ứng viên.</text>
+</svg>
