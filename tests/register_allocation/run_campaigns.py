@@ -56,7 +56,7 @@ def run_coloring_exhaustive_n6():
                 v_res = vra.color_interference_graph(g, r)
                 sat_res = coloring_sat_oracle(g, r)
                 l_res = learn_ra.allocate_registers(g, r)
-                v_sat = v_res["status"] == "SAT"
+                v_sat = v_res["status"] == vra.STATUS_PROVEN_FEASIBLE
                 s_sat = sat_res is not None
                 l_sat = l_res is not None
                 if not (v_sat == s_sat == l_sat):
@@ -145,9 +145,11 @@ def run_bounded_exhaustive_e2e():
                         for reg_count in range(0, 4):
                             d1_comparisons += 1
                             z3r = ra_z3_constraint_oracle(nodes, edges, {0: set()}, II, reg_count, mapping)
+                            assert z3r["status"] in ("PROVEN_FEASIBLE", "PROVEN_INFEASIBLE")
                             vr = run_verified_ra(mapping, edges, II, reg_count, nodes=nodes, connections={0: set()})
                             lr = run_learning_ra(mapping, edges, II, reg_count)
                             assert vr["success"] == z3r["feasible"]
+                            assert vr["proven_feasible"] == z3r["feasible"]
                             assert (lr["status"] == "SAT") == z3r["feasible"]
                             if vr["success"]:
                                 sim_v = simulate_allocation(
@@ -178,19 +180,39 @@ def run_bounded_exhaustive_e2e():
                                         "errors": sim_o.errors[:2],
                                     })
 
-    # Domain 2: 2 PEs (0 <-> 1), II=1..3, N=2..3 ops, up to 3 edges, both hardware modes
+    # Domain 2: 2 PEs (0 <-> 1), II=1..3, N=2..3 ops, up to 3 edges, all three hardware contracts
     d2_valid = 0
     d2_comparisons = 0
     d2_stats = {
-        "always_write_or": {"verified_mismatch": 0, "sim_fail_verified": 0, "learning_mismatch": 0},
-        "single_destination": {
-            "verified_soundness_fail": 0,
-            "verified_vs_nonclobber_oracle_diff": 0,
+        "always_write_or": {
+            "verified_vs_z3_mismatch": 0,
+            "verified_vs_bf_mismatch": 0,
+            "bf_vs_z3_mismatch": 0,
+            "z3_unknown": 0,
+            "sim_fail_verified": 0,
+            "learning_mismatch": 0,
+        },
+        "single_destination_conservative": {
+            "feasible": 0,
+            "conservative_rejections": 0,
+            "proven_infeasible": 0,
+            "soundness_fail_against_general_isa": 0,
+            "proven_infeasible_when_general_feasible": 0,
+            "conservative_reject_when_general_feasible": 0,
+        },
+        "single_destination_general": {
+            "feasible": 0,
+            "proven_infeasible": 0,
+            "verified_vs_z3_mismatch": 0,
+            "verified_vs_bf_mismatch": 0,
+            "bf_vs_z3_mismatch": 0,
+            "z3_unknown": 0,
+            "sim_fail_verified": 0,
             "learning_false_positive_isa": 0,
         },
     }
+    d2_conservative_examples = []
     conns2 = {0: {1}, 1: {0}}
-    slots2 = [(pe, cyc) for pe in (0, 1) for cyc in range(3)]
     for II in range(1, 4):
         slots = [(pe, cyc) for pe in (0, 1) for cyc in range(II)]
         for n in (2, 3):
@@ -199,7 +221,6 @@ def run_bounded_exhaustive_e2e():
             nodes = list(range(n))
             for place_tuple in combinations(slots, n):
                 mapping = {i: (place_tuple[i][0], place_tuple[i][1], 0) for i in nodes}
-                # Valid candidate edges (timing + cross-PE preservation)
                 cand_edges = []
                 for u in nodes:
                     for v in nodes:
@@ -213,16 +234,23 @@ def run_bounded_exhaustive_e2e():
                         edges = list(edges_tuple)
                         for reg_count in range(0, 3):
                             d2_comparisons += 1
-                            # Mode 1: always_write_or
+                            # Mode 1: M_abstract (always_write_or)
                             hw_abs = HardwareModel(output_write_mode="always_write_or")
                             z3_abs = ra_z3_constraint_oracle(nodes, edges, conns2, II, reg_count, mapping, hw=hw_abs)
+                            bf_abs = ra_bruteforce_oracle(nodes, edges, conns2, II, reg_count, mapping, hw=hw_abs)
                             vr_abs = run_verified_ra(mapping, edges, II, reg_count, nodes=nodes, connections=conns2)
                             lr = run_learning_ra(mapping, edges, II, reg_count)
-                            if vr_abs["success"] != z3_abs["feasible"]:
-                                d2_stats["always_write_or"]["verified_mismatch"] += 1
+                            if z3_abs["status"] == "UNKNOWN":
+                                d2_stats["always_write_or"]["z3_unknown"] += 1
+                            if bf_abs["feasible"] != z3_abs["feasible"]:
+                                d2_stats["always_write_or"]["bf_vs_z3_mismatch"] += 1
+                            if bool(vr_abs["proven_feasible"]) != z3_abs["feasible"]:
+                                d2_stats["always_write_or"]["verified_vs_z3_mismatch"] += 1
+                            if bool(vr_abs["proven_feasible"]) != bf_abs["feasible"]:
+                                d2_stats["always_write_or"]["verified_vs_bf_mismatch"] += 1
                             if (lr["status"] == "SAT") != z3_abs["feasible"]:
                                 d2_stats["always_write_or"]["learning_mismatch"] += 1
-                            if vr_abs["success"]:
+                            if vr_abs["proven_feasible"]:
                                 sim = simulate_allocation(
                                     nodes, edges, conns2, II, reg_count, mapping,
                                     vr_abs["assignments"], producer_outregs=vr_abs["outregs"], hw=hw_abs,
@@ -230,29 +258,69 @@ def run_bounded_exhaustive_e2e():
                                 if not sim.valid_steady_state:
                                     d2_stats["always_write_or"]["sim_fail_verified"] += 1
 
-                            # Mode 2: single_destination
-                            hw_isa = HardwareModel(output_write_mode="single_destination")
-                            vr_isa = run_verified_ra(
+                            # Mode 2 & 3: single_destination (M_isa_conservative vs exact M_isa_general)
+                            hw_gen = HardwareModel(output_write_mode="single_destination")
+                            z3_gen = ra_z3_constraint_oracle(nodes, edges, conns2, II, reg_count, mapping, hw=hw_gen)
+                            bf_gen = ra_bruteforce_oracle(nodes, edges, conns2, II, reg_count, mapping, hw=hw_gen)
+                            vr_cons = run_verified_ra(
                                 mapping, edges, II, reg_count, nodes=nodes, connections=conns2,
-                                hw=vra.HardwareSpec(output_write_mode="single_destination"),
+                                hw=vra.HardwareSpec(output_write_mode="single_destination", ir_preserves_or=False),
                             )
-                            if vr_isa["success"]:
-                                sim_isa = simulate_allocation(
+                            vr_gen = run_verified_ra(
+                                mapping, edges, II, reg_count, nodes=nodes, connections=conns2,
+                                hw=vra.HardwareSpec(output_write_mode="single_destination", ir_preserves_or=True),
+                            )
+                            if vr_cons["status"] == vra.STATUS_PROVEN_FEASIBLE:
+                                d2_stats["single_destination_conservative"]["feasible"] += 1
+                            elif vr_cons["status"] == vra.STATUS_CONSERVATIVE_REJECT:
+                                d2_stats["single_destination_conservative"]["conservative_rejections"] += 1
+                            else:
+                                d2_stats["single_destination_conservative"]["proven_infeasible"] += 1
+                                if z3_gen["feasible"]:
+                                    d2_stats["single_destination_conservative"]["proven_infeasible_when_general_feasible"] += 1
+
+                            if z3_gen["status"] == "UNKNOWN":
+                                d2_stats["single_destination_general"]["z3_unknown"] += 1
+                            if bf_gen["feasible"] != z3_gen["feasible"]:
+                                d2_stats["single_destination_general"]["bf_vs_z3_mismatch"] += 1
+                            if bool(vr_gen["proven_feasible"]) != z3_gen["feasible"]:
+                                d2_stats["single_destination_general"]["verified_vs_z3_mismatch"] += 1
+                            if bool(vr_gen["proven_feasible"]) != bf_gen["feasible"]:
+                                d2_stats["single_destination_general"]["verified_vs_bf_mismatch"] += 1
+                            if vr_gen["proven_feasible"]:
+                                d2_stats["single_destination_general"]["feasible"] += 1
+                                sim_gen = simulate_allocation(
                                     nodes, edges, conns2, II, reg_count, mapping,
-                                    vr_isa["assignments"], producer_outregs=vr_isa["outregs"], hw=hw_isa,
+                                    vr_gen["assignments"], producer_outregs=vr_gen["outregs"], hw=hw_gen,
                                 )
-                                if not sim_isa.valid_steady_state:
-                                    d2_stats["single_destination"]["verified_soundness_fail"] += 1
-                            z3_isa = ra_z3_constraint_oracle(nodes, edges, conns2, II, reg_count, mapping, hw=hw_isa)
-                            if vr_isa["success"] != z3_isa["feasible"]:
-                                d2_stats["single_destination"]["verified_vs_nonclobber_oracle_diff"] += 1
+                                if not sim_gen.valid_steady_state:
+                                    d2_stats["single_destination_general"]["sim_fail_verified"] += 1
+                            else:
+                                d2_stats["single_destination_general"]["proven_infeasible"] += 1
+
+                            if vr_cons["proven_feasible"]:
+                                sim_c_on_g = simulate_allocation(
+                                    nodes, edges, conns2, II, reg_count, mapping,
+                                    vr_cons["assignments"], producer_outregs=vr_cons["outregs"], hw=hw_gen,
+                                )
+                                if not sim_c_on_g.valid_steady_state:
+                                    d2_stats["single_destination_conservative"]["soundness_fail_against_general_isa"] += 1
+                            elif vr_cons["status"] == vra.STATUS_CONSERVATIVE_REJECT and z3_gen["feasible"]:
+                                d2_stats["single_destination_conservative"]["conservative_reject_when_general_feasible"] += 1
+                                if len(d2_conservative_examples) < 5:
+                                    d2_conservative_examples.append({
+                                        "II": II, "R": reg_count, "mapping": mapping, "edges": edges,
+                                        "vr_gen_outregs": vr_gen["outregs"],
+                                        "vr_cons_status": vr_cons["status"],
+                                    })
+
                             if lr["status"] == "SAT":
                                 sim_l_isa = simulate_allocation(
                                     nodes, edges, conns2, II, reg_count, mapping,
-                                    lr["assignments"], producer_outregs=lr["outregs"], hw=hw_isa,
+                                    lr["assignments"], producer_outregs=lr["outregs"], hw=hw_gen,
                                 )
                                 if not sim_l_isa.valid_steady_state:
-                                    d2_stats["single_destination"]["learning_false_positive_isa"] += 1
+                                    d2_stats["single_destination_general"]["learning_false_positive_isa"] += 1
 
     return {
         "campaign": "bounded_exhaustive_e2e",
@@ -267,6 +335,7 @@ def run_bounded_exhaustive_e2e():
             "valid_mappings": d2_valid,
             "comparisons": d2_comparisons,
             "stats": d2_stats,
+            "conservative_gap_examples": d2_conservative_examples,
         },
         "elapsed_s": round(time.monotonic() - t0, 3),
     }
@@ -330,7 +399,7 @@ def run_fuzz_campaigns():
         vr = vra.color_interference_graph(g, budget)
         sr = coloring_sat_oracle(g, budget)
         lr = learn_ra.allocate_registers(g, budget)
-        v_sat = vr["status"] == "SAT"
+        v_sat = vr["status"] == vra.STATUS_PROVEN_FEASIBLE
         if not (v_sat == (sr is not None) == (lr is not None)):
             coloring_mismatches += 1
         if v_sat:

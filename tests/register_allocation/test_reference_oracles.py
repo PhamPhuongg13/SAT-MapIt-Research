@@ -20,6 +20,7 @@ def test_oracles_agree_across_hardware_modes():
             hw = HardwareModel(output_write_mode=mode)
             bf = ra_bruteforce_oracle(nodes, edges, conns, II, rc, mapping, hw=hw)
             z3r = ra_z3_constraint_oracle(nodes, edges, conns, II, rc, mapping, hw=hw)
+            assert z3r["status"] in ("PROVEN_FEASIBLE", "PROVEN_INFEASIBLE")
             assert bf["feasible"] == z3r["feasible"]
             if bf["feasible"]:
                 for oracle_res in (bf, z3r):
@@ -30,6 +31,31 @@ def test_oracles_agree_across_hardware_modes():
                         hw=hw,
                     )
                     assert sim.valid_steady_state is True
+
+    # RA-CE-009 explicit check:
+    # - R=1, always_write_or (M_abstract): feasible via simultaneous OR + IR[0] on node 0
+    # - R=1, single_destination (M_isa_general): feasible via node 0 writing OR and node 1 writing dummy IR[0]
+    # - R=0, single_destination: infeasible (node 1 cannot avoid clobbering OR)
+    m9 = {0: (0, 0, 0), 1: (0, 1, 0), 2: (0, 2, 0), 3: (1, 1, 0)}
+    e9 = [(0, 2, 0), (0, 3, 0)]
+    c9 = {0: {1}, 1: {0}}
+    hw_abs = HardwareModel(output_write_mode="always_write_or")
+    hw_gen = HardwareModel(output_write_mode="single_destination")
+    assert ra_bruteforce_oracle([0, 1, 2, 3], e9, c9, 3, 1, m9, hw=hw_abs)["feasible"] is True
+    assert ra_z3_constraint_oracle([0, 1, 2, 3], e9, c9, 3, 1, m9, hw=hw_abs)["feasible"] is True
+    assert ra_bruteforce_oracle([0, 1, 2, 3], e9, c9, 3, 0, m9, hw=hw_gen)["feasible"] is False
+    assert ra_z3_constraint_oracle([0, 1, 2, 3], e9, c9, 3, 0, m9, hw=hw_gen)["feasible"] is False
+    bf_gen = ra_bruteforce_oracle([0, 1, 2, 3], e9, c9, 3, 1, m9, hw=hw_gen)
+    z3_gen = ra_z3_constraint_oracle([0, 1, 2, 3], e9, c9, 3, 1, m9, hw=hw_gen)
+    assert bf_gen["feasible"] is True and z3_gen["feasible"] is True
+    for oracle_res in (bf_gen, z3_gen):
+        sim9 = simulate_allocation(
+            [0, 1, 2, 3], e9, c9, 3, 1, m9,
+            oracle_res["witness"]["assignments"],
+            producer_outregs=oracle_res["witness"]["outregs"],
+            hw=hw_gen,
+        )
+        assert sim9.valid_steady_state is True
 
 
 def test_oracles_agree_under_wbr_and_nop_clobber():

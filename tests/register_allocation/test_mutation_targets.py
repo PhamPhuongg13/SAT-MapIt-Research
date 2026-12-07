@@ -90,13 +90,13 @@ def test_mutation_targets_coloring_and_assignment():
         4: {2, 3, 5}, 5: {0, 3, 4}, 6: {0}, 7: {1, 2},
     }
     c_trap = vra.color_interference_graph(dsatur_trap, 3)
-    assert c_trap["status"] == "SAT"
+    assert c_trap["status"] == vra.STATUS_PROVEN_FEASIBLE
     assert is_valid_coloring(dsatur_trap, c_trap["coloring"], 3)
 
     # 3. M18 (max_deg + 1 > R false negative): star K1,3 with R=2
     star = {0: {1, 2, 3}, 1: {0}, 2: {0}, 3: {0}}
     c_star = vra.color_interference_graph(star, 2)
-    assert c_star["status"] == "SAT"
+    assert c_star["status"] == vra.STATUS_PROVEN_FEASIBLE
     assert is_valid_coloring(star, c_star["coloring"], 2)
 
     # 4. M20 (reverse vs forward iteration convention)
@@ -112,4 +112,25 @@ def test_mutation_targets_coloring_and_assignment():
 
     # 6. M24 (uncolored vertex caught)
     c_unsat = vra.color_interference_graph({0: {1, 2}, 1: {0, 2}, 2: {0, 1}}, 2)
-    assert c_unsat["status"] == "UNSAT"
+    assert c_unsat["status"] == vra.STATUS_PROVEN_INFEASIBLE
+
+    # 7. M25 (_solve_general_single_destination physical IR non-clobbering)
+    # 3 overlapping delay-3 dependencies on 1 PE at II=6: requires >= 2 IRs even when OR survives IR writes
+    m_gen_unsat = {i: (0, i, 0) for i in range(6)}
+    e_gen_unsat = [(0, 3, 0), (1, 4, 0), (2, 5, 0)]
+    r_gen_unsat = vra.register_allocation(
+        m_gen_unsat, e_gen_unsat, 6, 1,
+        hardware_model=vra.HardwareSpec(output_write_mode="single_destination", ir_preserves_or=True),
+    )
+    assert r_gen_unsat["status"] == vra.STATUS_PROVEN_INFEASIBLE
+    assert r_gen_unsat["proven_infeasible"] is True
+
+    # 8. M26 (conservative rejection never labeled proven infeasible)
+    m9 = {0: (0, 0, 0), 1: (0, 1, 0), 2: (0, 2, 0), 3: (1, 1, 0)}
+    r_cons = vra.register_allocation(
+        m9, [(0, 2, 0), (0, 3, 0)], 3, 1, connections={0: {1}, 1: {0}},
+        hardware_model=vra.HardwareSpec(output_write_mode="single_destination", ir_preserves_or=False),
+    )
+    assert r_cons["status"] == vra.STATUS_CONSERVATIVE_REJECT
+    assert r_cons["success"] is None
+    assert r_cons["proven_infeasible"] is False

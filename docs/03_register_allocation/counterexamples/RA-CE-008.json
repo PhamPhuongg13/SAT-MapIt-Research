@@ -53,7 +53,7 @@
   "verified_result": "Raises ValueError on invalid inputs; is_overlap((0,1),(3,5),2) returns True",
   "oracle_result": "Invalid mapping rejected; periodic overlap True",
   "valid_witness": null,
-  "reproduction_command": ".venv/bin/python -m pytest tests/register_allocation/test_counterexamples.py -k RA-CE-008",
+  "reproduction_command": ".venv/bin/python -m pytest tests/register_allocation/test_counterexamples.py::test_ra_ce_008_learning_ra_validation_and_translation_gaps",
   "minimality_status": "Minimal 2-node inputs",
   "research_impact": "Learning RA lacks input contract enforcement and fails un-normalized periodic overlap."
 }

@@ -2,48 +2,52 @@
 
 ## 1. Mutation Testing Protocol (`tests/register_allocation/run_mutations.py`)
 
-Each of the 24 mandatory mutations from Section 18 was injected into an isolated temporary copy of `src/register_allocator_verified.py` (never modifying repository source) and executed against the `tests/register_allocation/` core & mutation-target test suite.
+Before running any mutant, `run_mutations.py` runs the unmodified `src/register_allocator_verified.py` baseline inside the same isolated temporary sandbox (`tempfile.TemporaryDirectory`) and verifies both `returncode == 0` (`49 passed`) and `__file__` resolution inside that temporary directory. Each of the 26 critical mutations (`M01`–`M26`) is then injected into the isolated copy (AST-checked before execution; collection, syntax, import, and path-mismatch errors classified as `INVALID`/`INFRA_ERROR`, never `KILLED`), preserving failed pytest node IDs and assertion evidence for every killed mutant.
 
 ---
 
 ## 2. Mutant Classification Results (`evidence/mutation_results.json`)
 
-| # | Mutant | Status |
-|---|---|---|
-| 1 | `M01_drop_modulo_intermediate` | `KILLED` |
-| 2 | `M02_wrong_intermediate_range` | `KILLED` |
-| 3 | `M03_need_register_return_false` | `KILLED` |
-| 4 | `M04_drop_same_pe_check` | `KILLED` |
-| 5 | `M05_use_cycle_d_on_wrap` | `KILLED` |
-| 6 | `M06_merge_min_instead_of_max` | `KILLED` |
-| 7 | `M07_no_live_range_merge` | `KILLED` |
-| 8 | `M08_overlap_current_period_only` | `KILLED` |
-| 9 | `M09_drop_prev_period_shift` | `KILLED` |
-| 10 | `M10_drop_next_period_shift` | `KILLED` |
-| 11 | `M11_non_strict_overlap_inequality` | `KILLED` |
-| 12 | `M12_drop_interference_edge` | `KILLED` |
-| 13 | `M13_add_false_interference_edge` | `KILLED` |
-| 14 | `M14_one_way_interference_edge` | `KILLED` |
-| 15 | `M15_allow_reg_equal_count` | `KILLED` |
-| 16 | `M16_ignore_neighbor_color` | `KILLED` |
-| 17 | `M17_drop_backtracking` | `KILLED` |
-| 18 | `M18_degree_plus_1_as_chromatic` | `KILLED` |
-| 19 | `M19_wrong_assigned_source_reg` | `KILLED` |
-| 20 | `M20_wrong_iteration_delay_sign` | `KILLED` |
-| 21 | `M21_drop_register_write_outreg` | `KILLED` |
-| 22 | `M22_always_assign_or_drop_ir_read` | `KILLED` |
-| 23 | `M23_shared_mutable_allocation_state` | `KILLED` |
-| 24 | `M24_return_success_with_uncolored_vertex` | `KILLED` |
+| # | Mutant | Status | Killed By (Primary Test Node) |
+|---|---|---|---|
+| 1 | `M01_drop_modulo_intermediate` | `KILLED` | `test_mutation_targets.py::test_mutation_targets_intermediate_and_merging` |
+| 2 | `M02_wrong_intermediate_range` | `KILLED` | `test_mutation_targets.py::test_mutation_targets_intermediate_and_merging` |
+| 3 | `M03_need_register_return_false` | `KILLED` | `test_mutation_targets.py::test_mutation_targets_intermediate_and_merging` |
+| 4 | `M04_drop_same_pe_check` | `KILLED` | `test_mutation_targets.py::test_mutation_targets_intermediate_and_merging` |
+| 5 | `M05_use_cycle_d_on_wrap` | `KILLED` | `test_mutation_targets.py::test_mutation_targets_intermediate_and_merging` |
+| 6 | `M06_merge_min_instead_of_max` | `KILLED` | `test_mutation_targets.py::test_mutation_targets_intermediate_and_merging` |
+| 7 | `M07_no_live_range_merge` | `KILLED` | `test_mutation_targets.py::test_mutation_targets_intermediate_and_merging` |
+| 8 | `M08_overlap_current_period_only` | `KILLED` | `test_mutation_targets.py::test_mutation_targets_overlap_and_symmetry` |
+| 9 | `M09_drop_prev_period_shift` | `KILLED` | `test_mutation_targets.py::test_mutation_targets_overlap_and_symmetry` |
+| 10 | `M10_drop_next_period_shift` | `KILLED` | `test_mutation_targets.py::test_mutation_targets_overlap_and_symmetry` |
+| 11 | `M11_non_strict_overlap_inequality` | `KILLED` | `test_mutation_targets.py::test_mutation_targets_overlap_and_symmetry` |
+| 12 | `M12_drop_interference_edge` | `KILLED` | `test_mutation_targets.py::test_mutation_targets_intermediate_and_merging` |
+| 13 | `M13_add_false_interference_edge` | `KILLED` | `test_mutation_targets.py::test_mutation_targets_intermediate_and_merging` |
+| 14 | `M14_one_way_interference_edge` | `KILLED` | `test_mutation_targets.py::test_mutation_targets_overlap_and_symmetry` |
+| 15 | `M15_allow_reg_equal_count` | `KILLED` | `test_mutation_targets.py::test_mutation_targets_intermediate_and_merging` |
+| 16 | `M16_ignore_neighbor_color` | `KILLED` | `test_mutation_targets.py::test_mutation_targets_intermediate_and_merging` |
+| 17 | `M17_drop_backtracking` | `KILLED` | `test_mutation_targets.py::test_mutation_targets_coloring_and_assignment` |
+| 18 | `M18_degree_plus_1_as_chromatic` | `KILLED` | `test_mutation_targets.py::test_mutation_targets_coloring_and_assignment` |
+| 19 | `M19_wrong_assigned_source_reg` | `KILLED` | `test_mutation_targets.py::test_mutation_targets_intermediate_and_merging` |
+| 20 | `M20_wrong_iteration_delay_sign` | `KILLED` | `test_mutation_targets.py::test_mutation_targets_coloring_and_assignment` |
+| 21 | `M21_drop_register_write_outreg` | `KILLED` | `test_mutation_targets.py::test_mutation_targets_coloring_and_assignment` |
+| 22 | `M22_always_assign_or_drop_ir_read` | `KILLED` | `test_mutation_targets.py::test_mutation_targets_intermediate_and_merging` |
+| 23 | `M23_shared_mutable_allocation_state` | `KILLED` | `test_mutation_targets.py::test_mutation_targets_intermediate_and_merging` |
+| 24 | `M24_return_success_with_uncolored_vertex` | `KILLED` | `test_mutation_targets.py::test_mutation_targets_intermediate_and_merging` |
+| 25 | `M25_general_single_dest_drop_ir_nonclobber` | `KILLED` | `test_mutation_targets.py::test_mutation_targets_coloring_and_assignment` |
+| 26 | `M26_conservative_reject_as_proven_infeasible` | `KILLED` | `test_mutation_targets.py::test_mutation_targets_coloring_and_assignment` |
 
-- **Total Mutants:** 24
-- **Killed:** **24 / 24 (100.0%)**
-- **Survived / Invalid / Timeout:** 0 / 0 / 0
+- **Total Mutants:** 26
+- **Killed:** **26 / 26 (100.0%)** (`baseline_unmodified = PASSED`, `imported_path_verified = True`)
+- **Survived / Invalid / Infra Error / Timeout:** 0 / 0 / 0 / 0
 
 ---
 
-## 3. Code & Branch Coverage on `src/register_allocator_verified.py`
+## 3. Code & Two-Outcome Branch Coverage on `src/register_allocator_verified.py`
 
-Measured via Python `trace.Trace` + AST analysis (`evidence/mutation_results.json`):
-- **Executable lines covered:** **270 / 273 (98.9%)**
-  *(The 3 uncovered lines `[332, 350, 355]` are: `332` `nonlocal timed_out`, `350` early-unwind `return False` inside backtracking when timeout triggers mid-search, and `355` unreachable internal postcondition guard `raise AssertionError("Internal error: produced invalid coloring")`.)*
-- **Branch-header lines (`if`/`for`/`while`) executed:** **96 / 96 (100.0%)** *(Note: `trace.Trace` measures execution of each branch-header statement, not independent two-outcome branch coverage; specifically, line `349`'s `if timed_out:` true outcome `350` is not triggered because the timeout test triggers before recursion via negative deadline.)*
+Measured via **Python 3.15 stdlib `sys.monitoring` (`LINE`, `BRANCH_LEFT`, `BRANCH_RIGHT`) + `dis.get_instructions`**, scoped strictly to code objects defined in `src/register_allocator_verified.py` (`coverage.py` is not installed in the offline sandbox environment; exact raw outcome lists stored in `evidence/mutation_results.json`):
+- **Executable lines covered:** **382 / 396 (96.46%)** (`49 passed in 1.51s` during instrumented full `tests/register_allocation` run).
+  - Uncovered lines (`[38, 39, 40, 41, 354, 372, 377, 495, 508, 516, 517, 518, 529, 568]`): dataclass attribute annotations executed prior to listener attachment (`38–41`), mid-search timeout callback/unwind (`354, 372, 516–518, 529`), internal unreachable postcondition guards (`377, 568`), and two minor WBR-general corner lines (`495, 508`).
+- **True two-outcome bytecode branch coverage:** **352 / 398 branch outcomes covered (88.44%)** across `199` conditional bytecode instructions (`398` total `LEFT`/`RIGHT` outcomes):
+  - **Partially covered branch instructions (1 outcome missing):** `34` (primarily defensive short-circuit compound conditions such as `if not _is_strict_int(x) or x <= 0:` when callers trigger the outer validator first, or positive length guards in `is_overlap`).
+  - **Uncovered branch instructions (both outcomes missing):** `6` (lines `34` `@dataclass` `__annotate__`, `507` `w == u` in `_solve_general_single_destination`, `512` `with PySatSolver(...)` exception exit path, `525` `if timer is not None:`, `533–534` `STATUS_TIMEOUT` vs `STATUS_UNKNOWN` ternary inside `_solve_general_single_destination` mid-solve interrupt).

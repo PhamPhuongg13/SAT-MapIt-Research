@@ -65,7 +65,7 @@
   "verified_result": "Isolated (no class/global state)",
   "oracle_result": "Isolated",
   "valid_witness": null,
-  "reproduction_command": ".venv/bin/python -m pytest tests/register_allocation/test_counterexamples.py -k RA-CE-007",
+  "reproduction_command": "SAT_MAPIT_OFFICIAL_DIR=/tmp/sat-mapit-official .venv/bin/python -m pytest tests/register_allocation/test_counterexamples.py::test_ra_ce_007_official_shared_class_state_and_oob_color_range",
   "minimality_status": "Minimal sequential invocation",
   "research_impact": "Multi-call or iterative-II search leaks interference graphs across instances."
 }

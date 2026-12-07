@@ -73,7 +73,7 @@
       "3": -1
     }
   },
-  "reproduction_command": ".venv/bin/python -m pytest tests/register_allocation/test_counterexamples.py -k RA-CE-004",
+  "reproduction_command": "SAT_MAPIT_OFFICIAL_DIR=/tmp/sat-mapit-official .venv/bin/python -m pytest tests/register_allocation/test_counterexamples.py::test_ra_ce_004_asymmetric_wrap_around_overlap",
   "minimality_status": "Minimal reachable 4-node 2-edge 1-PE mapping (II=4, R=1)",
   "research_impact": "Interference graph depends on edge list order and rejects valid R=1 mappings."
 }

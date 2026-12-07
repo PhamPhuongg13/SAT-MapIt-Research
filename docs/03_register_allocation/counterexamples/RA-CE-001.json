@@ -85,7 +85,7 @@
       "4": -1
     }
   },
-  "reproduction_command": ".venv/bin/python -m pytest tests/register_allocation/test_counterexamples.py -k RA-CE-001",
+  "reproduction_command": "SAT_MAPIT_OFFICIAL_DIR=/tmp/sat-mapit-official .venv/bin/python -m pytest tests/register_allocation/test_counterexamples.py::test_ra_ce_001_tmp_max_drops_vertices_silent_corruption",
   "minimality_status": "Minimal reachable 1-PE mapping triggering tmp_max drop (requires isolated interval + K2 => >=5 cycles)",
   "research_impact": "End-to-end silent data corruption in Official SAT-MapIt on valid 1-PE modulo schedule."
 }

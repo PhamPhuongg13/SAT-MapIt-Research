@@ -85,7 +85,7 @@
       "4": -1
     }
   },
-  "reproduction_command": ".venv/bin/python -m pytest tests/register_allocation/test_counterexamples.py -k RA-CE-005",
+  "reproduction_command": "SAT_MAPIT_OFFICIAL_DIR=/tmp/sat-mapit-official .venv/bin/python -m pytest tests/register_allocation/test_counterexamples.py::test_ra_ce_005_max_degree_plus_1_false_negative",
   "minimality_status": "Minimal reachable P3 (5 nodes, R=2); also verified K1,4 (9 nodes, R=4)",
   "research_impact": "Falsely rejects 2-colorable RA instances when max degree >= rf_size."
 }

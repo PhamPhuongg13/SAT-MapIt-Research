@@ -7,8 +7,8 @@
       "edges": 8,
       "II": 12,
       "R": 4,
-      "status": "SAT",
-      "elapsed_ms": 0.063
+      "status": "PROVEN_FEASIBLE",
+      "elapsed_ms": 0.064
     },
     {
       "case": "dense_10",
@@ -16,8 +16,8 @@
       "edges": 25,
       "II": 12,
       "R": 4,
-      "status": "INFEASIBLE",
-      "elapsed_ms": 0.064
+      "status": "PROVEN_INFEASIBLE",
+      "elapsed_ms": 0.081
     },
     {
       "case": "sparse_20",
@@ -25,8 +25,8 @@
       "edges": 35,
       "II": 22,
       "R": 4,
-      "status": "INFEASIBLE",
-      "elapsed_ms": 0.132
+      "status": "PROVEN_INFEASIBLE",
+      "elapsed_ms": 0.138
     },
     {
       "case": "dense_20",
@@ -34,8 +34,8 @@
       "edges": 92,
       "II": 22,
       "R": 4,
-      "status": "INFEASIBLE",
-      "elapsed_ms": 0.205
+      "status": "PROVEN_INFEASIBLE",
+      "elapsed_ms": 0.202
     },
     {
       "case": "large_40_1pe",
@@ -43,8 +43,8 @@
       "edges": 139,
       "II": 42,
       "R": 6,
-      "status": "INFEASIBLE",
-      "elapsed_ms": 0.595
+      "status": "PROVEN_INFEASIBLE",
+      "elapsed_ms": 0.592
     },
     {
       "case": "multi_pe_3x3_36",
@@ -52,13 +52,13 @@
       "edges": 17,
       "II": 6,
       "R": 4,
-      "status": "SAT",
-      "elapsed_ms": 0.077
+      "status": "PROVEN_FEASIBLE",
+      "elapsed_ms": 0.078
     },
     {
       "case": "hard_unsat_k8_r7",
-      "status": "UNSAT",
-      "elapsed_ms": 0.023
+      "status": "PROVEN_INFEASIBLE",
+      "elapsed_ms": 0.024
     }
   ]
 }

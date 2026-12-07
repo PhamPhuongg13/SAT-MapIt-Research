@@ -254,22 +254,13 @@ def ra_bruteforce_oracle(
 
     abs_map = mapping_to_absolute_times(mapping, II, convention=convention, horizon=horizon)
 
-    # First verify mapping validity (C1/C2/timing/connectivity) independently.
-    # For each node, candidate outregs:
-    # - If no edge from u can use IR (e.g. u has no same-PE edge), u only needs -1 (OR).
-    # - Otherwise u can choose outreg in {-1, 0, ..., register_count - 1}.
-    same_pe_producers = set()
-    for u, v, d in edges:
-        if abs_map[u][0] == abs_map[v][0]:
-            same_pe_producers.add(u)
-
-    node_outreg_choices = []
-    for u in nodes:
-        if u in same_pe_producers and register_count > 0:
-            choices = [-1] + list(range(register_count))
-        else:
-            choices = [-1]
-        node_outreg_choices.append(choices)
+    # Enumerate ALL legal physical output destinations for EVERY node:
+    # under single_destination, even consumer-free or cross-PE-free nodes may
+    # write a dummy IR[r] so ROUT is not overwritten.
+    node_outreg_choices = [
+        ([-1] + list(range(register_count)) if register_count > 0 else [-1])
+        for _ in nodes
+    ]
 
     for outregs_tuple in product(*node_outreg_choices):
         outreg_map = dict(zip(nodes, outregs_tuple))
@@ -459,8 +450,11 @@ def ra_z3_constraint_oracle(
                     continue
                 solver.add(z3.Implies(b, outreg[w] != outreg[u]))
 
-    if solver.check() != z3.sat:
-        return {"feasible": False, "witness": None}
+    chk = solver.check()
+    if chk == z3.unknown:
+        return {"feasible": None, "status": "UNKNOWN", "reason": solver.reason_unknown(), "witness": None}
+    if chk != z3.sat:
+        return {"feasible": False, "status": "PROVEN_INFEASIBLE", "witness": None}
 
     model = solver.model()
     outreg_val = {u: model.eval(outreg[u]).as_long() for u in nodes}
@@ -475,5 +469,6 @@ def ra_z3_constraint_oracle(
 
     return {
         "feasible": True,
+        "status": "PROVEN_FEASIBLE",
         "witness": {"outregs": outreg_val, "assignments": assignments},
     }

@@ -1,146 +1,840 @@
 {
   "campaign": "mutation_and_coverage",
-  "total_mutants": 24,
-  "killed": 24,
+  "baseline_unmodified": {
+    "status": "PASSED",
+    "imported_path_verified": true,
+    "test_targets": [
+      "tests/register_allocation/test_mutation_targets.py",
+      "tests/register_allocation/test_input_contract.py",
+      "tests/register_allocation/test_kernel.py",
+      "tests/register_allocation/test_need_register.py",
+      "tests/register_allocation/test_live_ranges.py",
+      "tests/register_allocation/test_periodic_overlap.py",
+      "tests/register_allocation/test_interference_graph.py",
+      "tests/register_allocation/test_graph_coloring.py",
+      "tests/register_allocation/test_register_assignment.py",
+      "tests/register_allocation/test_properties.py",
+      "tests/register_allocation/test_dynamic_execution.py"
+    ]
+  },
+  "total_mutants": 26,
+  "killed": 26,
   "survived": 0,
   "invalid": 0,
+  "infra_error": 0,
   "timeout": 0,
   "mutation_score_pct": 100.0,
   "mutants": [
     {
       "mutant": "M01_drop_modulo_intermediate",
       "status": "KILLED",
-      "returncode": 1
+      "returncode": 1,
+      "imported_path_verified": true,
+      "failed_tests": [
+        "tests/register_allocation/test_mutation_targets.py::test_mutation_targets_intermediate_and_merging"
+      ],
+      "failure_evidence": [
+        "E   KeyError: 4",
+        "FAILED tests/register_allocation/test_mutation_targets.py::test_mutation_targets_intermediate_and_merging"
+      ]
     },
     {
       "mutant": "M02_wrong_intermediate_range",
       "status": "KILLED",
-      "returncode": 1
+      "returncode": 1,
+      "imported_path_verified": true,
+      "failed_tests": [
+        "tests/register_allocation/test_mutation_targets.py::test_mutation_targets_intermediate_and_merging"
+      ],
+      "failure_evidence": [
+        "E   assert {} == {0: {0: (3, 5)}}",
+        "E",
+        "E     Right contains 1 more item:",
+        "E     {0: {0: (3, 5)}}",
+        "E     Use -v to get more diff",
+        "FAILED tests/register_allocation/test_mutation_targets.py::test_mutation_targets_intermediate_and_merging"
+      ]
     },
     {
       "mutant": "M03_need_register_return_false",
       "status": "KILLED",
-      "returncode": 1
+      "returncode": 1,
+      "imported_path_verified": true,
+      "failed_tests": [
+        "tests/register_allocation/test_mutation_targets.py::test_mutation_targets_intermediate_and_merging"
+      ],
+      "failure_evidence": [
+        "E   assert {} == {0: {0: (3, 5)}}",
+        "E",
+        "E     Right contains 1 more item:",
+        "E     {0: {0: (3, 5)}}",
+        "E     Use -v to get more diff",
+        "FAILED tests/register_allocation/test_mutation_targets.py::test_mutation_targets_intermediate_and_merging"
+      ]
     },
     {
       "mutant": "M04_drop_same_pe_check",
       "status": "KILLED",
-      "returncode": 1
+      "returncode": 1,
+      "imported_path_verified": true,
+      "failed_tests": [
+        "tests/register_allocation/test_mutation_targets.py::test_mutation_targets_coloring_and_assignment"
+      ],
+      "failure_evidence": [
+        "E   AssertionError: assert 'PROVEN_FEASIBLE' == 'CONSERVATIVE_REJECT'",
+        "E",
+        "E     - CONSERVATIVE_REJECT",
+        "E     + PROVEN_FEASIBLE",
+        "FAILED tests/register_allocation/test_mutation_targets.py::test_mutation_targets_coloring_and_assignment"
+      ]
     },
     {
       "mutant": "M05_use_cycle_d_on_wrap",
       "status": "KILLED",
-      "returncode": 1
+      "returncode": 1,
+      "imported_path_verified": true,
+      "failed_tests": [
+        "tests/register_allocation/test_mutation_targets.py::test_mutation_targets_intermediate_and_merging"
+      ],
+      "failure_evidence": [
+        "E   assert {0: {0: (3, 1)}} == {0: {0: (3, 5)}}",
+        "E",
+        "E     Differing items:",
+        "E     {0: {0: (3, 1)}} != {0: {0: (3, 5)}}",
+        "E     Use -v to get more diff",
+        "FAILED tests/register_allocation/test_mutation_targets.py::test_mutation_targets_intermediate_and_merging"
+      ]
     },
     {
       "mutant": "M06_merge_min_instead_of_max",
       "status": "KILLED",
-      "returncode": 1
+      "returncode": 1,
+      "imported_path_verified": true,
+      "failed_tests": [
+        "tests/register_allocation/test_mutation_targets.py::test_mutation_targets_intermediate_and_merging"
+      ],
+      "failure_evidence": [
+        "E   assert {0: {0: (0, 2), 2: (2, 4)}} == {0: {0: (0, 3), 2: (2, 4)}}",
+        "E",
+        "E     Differing items:",
+        "E     {0: {0: (0, 2), 2: (2, 4)}} != {0: {0: (0, 3), 2: (2, 4)}}",
+        "E     Use -v to get more diff",
+        "FAILED tests/register_allocation/test_mutation_targets.py::test_mutation_targets_intermediate_and_merging"
+      ]
     },
     {
       "mutant": "M07_no_live_range_merge",
       "status": "KILLED",
-      "returncode": 1
+      "returncode": 1,
+      "imported_path_verified": true,
+      "failed_tests": [
+        "tests/register_allocation/test_mutation_targets.py::test_mutation_targets_intermediate_and_merging"
+      ],
+      "failure_evidence": [
+        "E   assert {0: {0: (0, 2), 2: (2, 4)}} == {0: {0: (0, 3), 2: (2, 4)}}",
+        "E",
+        "E     Differing items:",
+        "E     {0: {0: (0, 2), 2: (2, 4)}} != {0: {0: (0, 3), 2: (2, 4)}}",
+        "E     Use -v to get more diff",
+        "FAILED tests/register_allocation/test_mutation_targets.py::test_mutation_targets_intermediate_and_merging"
+      ]
     },
     {
       "mutant": "M08_overlap_current_period_only",
       "status": "KILLED",
-      "returncode": 1
+      "returncode": 1,
+      "imported_path_verified": true,
+      "failed_tests": [
+        "tests/register_allocation/test_mutation_targets.py::test_mutation_targets_overlap_and_symmetry"
+      ],
+      "failure_evidence": [
+        "E   assert False is True",
+        "E    +  where False = <function is_overlap at 0x1032c12d0>((0, 2), (3, 5), 4)",
+        "E    +    where <function is_overlap at 0x1032c12d0> = vra.is_overlap",
+        "FAILED tests/register_allocation/test_mutation_targets.py::test_mutation_targets_overlap_and_symmetry"
+      ]
     },
     {
       "mutant": "M09_drop_prev_period_shift",
       "status": "KILLED",
-      "returncode": 1
+      "returncode": 1,
+      "imported_path_verified": true,
+      "failed_tests": [
+        "tests/register_allocation/test_mutation_targets.py::test_mutation_targets_overlap_and_symmetry"
+      ],
+      "failure_evidence": [
+        "E   assert False is True",
+        "E    +  where False = <function is_overlap at 0x104a452d0>((0, 2), (3, 5), 4)",
+        "E    +    where <function is_overlap at 0x104a452d0> = vra.is_overlap",
+        "FAILED tests/register_allocation/test_mutation_targets.py::test_mutation_targets_overlap_and_symmetry"
+      ]
     },
     {
       "mutant": "M10_drop_next_period_shift",
       "status": "KILLED",
-      "returncode": 1
+      "returncode": 1,
+      "imported_path_verified": true,
+      "failed_tests": [
+        "tests/register_allocation/test_mutation_targets.py::test_mutation_targets_overlap_and_symmetry"
+      ],
+      "failure_evidence": [
+        "E   assert False is True",
+        "E    +  where False = <function is_overlap at 0x105f7d2d0>((3, 5), (0, 2), 4)",
+        "E    +    where <function is_overlap at 0x105f7d2d0> = vra.is_overlap",
+        "FAILED tests/register_allocation/test_mutation_targets.py::test_mutation_targets_overlap_and_symmetry"
+      ]
     },
     {
       "mutant": "M11_non_strict_overlap_inequality",
       "status": "KILLED",
-      "returncode": 1
+      "returncode": 1,
+      "imported_path_verified": true,
+      "failed_tests": [
+        "tests/register_allocation/test_mutation_targets.py::test_mutation_targets_intermediate_and_merging"
+      ],
+      "failure_evidence": [
+        "E   assert False is True",
+        "FAILED tests/register_allocation/test_mutation_targets.py::test_mutation_targets_intermediate_and_merging"
+      ]
     },
     {
       "mutant": "M12_drop_interference_edge",
       "status": "KILLED",
-      "returncode": 1
+      "returncode": 1,
+      "imported_path_verified": true,
+      "failed_tests": [
+        "tests/register_allocation/test_mutation_targets.py::test_mutation_targets_intermediate_and_merging"
+      ],
+      "failure_evidence": [
+        "E   assert set() == {2}",
+        "E",
+        "E     Extra items in the right set:",
+        "E     2",
+        "E     Use -v to get more diff",
+        "FAILED tests/register_allocation/test_mutation_targets.py::test_mutation_targets_intermediate_and_merging"
+      ]
     },
     {
       "mutant": "M13_add_false_interference_edge",
       "status": "KILLED",
-      "returncode": 1
+      "returncode": 1,
+      "imported_path_verified": true,
+      "failed_tests": [
+        "tests/register_allocation/test_mutation_targets.py::test_mutation_targets_intermediate_and_merging"
+      ],
+      "failure_evidence": [
+        "E   assert False is True",
+        "FAILED tests/register_allocation/test_mutation_targets.py::test_mutation_targets_intermediate_and_merging"
+      ]
     },
     {
       "mutant": "M14_one_way_interference_edge",
       "status": "KILLED",
-      "returncode": 1
+      "returncode": 1,
+      "imported_path_verified": true,
+      "failed_tests": [
+        "tests/register_allocation/test_mutation_targets.py::test_mutation_targets_intermediate_and_merging"
+      ],
+      "failure_evidence": [
+        "E   AssertionError: Internal error: produced invalid coloring",
+        "FAILED tests/register_allocation/test_mutation_targets.py::test_mutation_targets_intermediate_and_merging"
+      ]
     },
     {
       "mutant": "M15_allow_reg_equal_count",
       "status": "KILLED",
-      "returncode": 1
+      "returncode": 1,
+      "imported_path_verified": true,
+      "failed_tests": [
+        "tests/register_allocation/test_mutation_targets.py::test_mutation_targets_intermediate_and_merging"
+      ],
+      "failure_evidence": [
+        "E   AssertionError: Internal error: produced invalid coloring",
+        "FAILED tests/register_allocation/test_mutation_targets.py::test_mutation_targets_intermediate_and_merging"
+      ]
     },
     {
       "mutant": "M16_ignore_neighbor_color",
       "status": "KILLED",
-      "returncode": 1
+      "returncode": 1,
+      "imported_path_verified": true,
+      "failed_tests": [
+        "tests/register_allocation/test_mutation_targets.py::test_mutation_targets_intermediate_and_merging"
+      ],
+      "failure_evidence": [
+        "E   AssertionError: Internal error: produced invalid coloring",
+        "FAILED tests/register_allocation/test_mutation_targets.py::test_mutation_targets_intermediate_and_merging"
+      ]
     },
     {
       "mutant": "M17_drop_backtracking",
       "status": "KILLED",
-      "returncode": 1
+      "returncode": 1,
+      "imported_path_verified": true,
+      "failed_tests": [
+        "tests/register_allocation/test_mutation_targets.py::test_mutation_targets_coloring_and_assignment"
+      ],
+      "failure_evidence": [
+        "E   AssertionError: assert 'PROVEN_INFEASIBLE' == 'PROVEN_FEASIBLE'",
+        "E",
+        "E     - PROVEN_FEASIBLE",
+        "E     + PROVEN_INFEASIBLE",
+        "E     ?        ++",
+        "FAILED tests/register_allocation/test_mutation_targets.py::test_mutation_targets_coloring_and_assignment"
+      ]
     },
     {
       "mutant": "M18_degree_plus_1_as_chromatic",
       "status": "KILLED",
-      "returncode": 1
+      "returncode": 1,
+      "imported_path_verified": true,
+      "failed_tests": [
+        "tests/register_allocation/test_mutation_targets.py::test_mutation_targets_coloring_and_assignment"
+      ],
+      "failure_evidence": [
+        "E   AssertionError: assert 'PROVEN_INFEASIBLE' == 'PROVEN_FEASIBLE'",
+        "E",
+        "E     - PROVEN_FEASIBLE",
+        "E     + PROVEN_INFEASIBLE",
+        "E     ?        ++",
+        "FAILED tests/register_allocation/test_mutation_targets.py::test_mutation_targets_coloring_and_assignment"
+      ]
     },
     {
       "mutant": "M19_wrong_assigned_source_reg",
       "status": "KILLED",
-      "returncode": 1
+      "returncode": 1,
+      "imported_path_verified": true,
+      "failed_tests": [
+        "tests/register_allocation/test_mutation_targets.py::test_mutation_targets_intermediate_and_merging"
+      ],
+      "failure_evidence": [
+        "E   AssertionError: assert {'type': 'IR'...'register': 1} == {'type': 'IR'...'register': 0}",
+        "E",
+        "E     Omitting 2 identical items, use -vv to show",
+        "E     Differing items:",
+        "E     {'register': 1} != {'register': 0}",
+        "E     Use -v to get more diff",
+        "FAILED tests/register_allocation/test_mutation_targets.py::test_mutation_targets_intermediate_and_merging"
+      ]
     },
     {
       "mutant": "M20_wrong_iteration_delay_sign",
       "status": "KILLED",
-      "returncode": 1
+      "returncode": 1,
+      "imported_path_verified": true,
+      "failed_tests": [
+        "tests/register_allocation/test_mutation_targets.py::test_mutation_targets_coloring_and_assignment"
+      ],
+      "failure_evidence": [
+        "E   ValueError: Invalid dependency delay -5 for edge (0, 1, 0) with II=3",
+        "FAILED tests/register_allocation/test_mutation_targets.py::test_mutation_targets_coloring_and_assignment"
+      ]
     },
     {
       "mutant": "M21_drop_register_write_outreg",
       "status": "KILLED",
-      "returncode": 1
+      "returncode": 1,
+      "imported_path_verified": true,
+      "failed_tests": [
+        "tests/register_allocation/test_mutation_targets.py::test_mutation_targets_coloring_and_assignment"
+      ],
+      "failure_evidence": [
+        "E   assert 0 <= -1",
+        "FAILED tests/register_allocation/test_mutation_targets.py::test_mutation_targets_coloring_and_assignment"
+      ]
     },
     {
       "mutant": "M22_always_assign_or_drop_ir_read",
       "status": "KILLED",
-      "returncode": 1
+      "returncode": 1,
+      "imported_path_verified": true,
+      "failed_tests": [
+        "tests/register_allocation/test_mutation_targets.py::test_mutation_targets_intermediate_and_merging"
+      ],
+      "failure_evidence": [
+        "E   AssertionError: assert {'type': 'OR', 'pe': 0} == {'type': 'IR'...'register': 0}",
+        "E",
+        "E     Omitting 1 identical items, use -vv to show",
+        "E     Differing items:",
+        "E     {'type': 'OR'} != {'type': 'IR'}",
+        "E     Right contains 1 more item:",
+        "E     {'register': 0}",
+        "E     Use -v to get more diff"
+      ]
     },
     {
       "mutant": "M23_shared_mutable_allocation_state",
       "status": "KILLED",
-      "returncode": 1
+      "returncode": 1,
+      "imported_path_verified": true,
+      "failed_tests": [
+        "tests/register_allocation/test_mutation_targets.py::test_mutation_targets_intermediate_and_merging"
+      ],
+      "failure_evidence": [
+        "E   assert False is True",
+        "FAILED tests/register_allocation/test_mutation_targets.py::test_mutation_targets_intermediate_and_merging"
+      ]
     },
     {
       "mutant": "M24_return_success_with_uncolored_vertex",
       "status": "KILLED",
-      "returncode": 1
+      "returncode": 1,
+      "imported_path_verified": true,
+      "failed_tests": [
+        "tests/register_allocation/test_mutation_targets.py::test_mutation_targets_intermediate_and_merging"
+      ],
+      "failure_evidence": [
+        "E   AssertionError: Internal error: produced invalid coloring",
+        "FAILED tests/register_allocation/test_mutation_targets.py::test_mutation_targets_intermediate_and_merging"
+      ]
+    },
+    {
+      "mutant": "M25_general_single_dest_drop_ir_nonclobber",
+      "status": "KILLED",
+      "returncode": 1,
+      "imported_path_verified": true,
+      "failed_tests": [
+        "tests/register_allocation/test_mutation_targets.py::test_mutation_targets_coloring_and_assignment"
+      ],
+      "failure_evidence": [
+        "E   AssertionError: assert 'PROVEN_FEASIBLE' == 'PROVEN_INFEASIBLE'",
+        "E",
+        "E     - PROVEN_INFEASIBLE",
+        "E     ?        --",
+        "E     + PROVEN_FEASIBLE",
+        "FAILED tests/register_allocation/test_mutation_targets.py::test_mutation_targets_coloring_and_assignment"
+      ]
+    },
+    {
+      "mutant": "M26_conservative_reject_as_proven_infeasible",
+      "status": "KILLED",
+      "returncode": 1,
+      "imported_path_verified": true,
+      "failed_tests": [
+        "tests/register_allocation/test_mutation_targets.py::test_mutation_targets_coloring_and_assignment"
+      ],
+      "failure_evidence": [
+        "E   AssertionError: assert 'PROVEN_INFEASIBLE' == 'CONSERVATIVE_REJECT'",
+        "E",
+        "E     - CONSERVATIVE_REJECT",
+        "E     + PROVEN_INFEASIBLE",
+        "FAILED tests/register_allocation/test_mutation_targets.py::test_mutation_targets_coloring_and_assignment"
+      ]
     }
   ],
   "coverage": {
-    "executable_lines": 273,
-    "covered_lines": 270,
-    "line_coverage_pct": 98.9,
-    "branch_header_lines": 96,
-    "covered_branch_headers": 96,
-    "branch_header_coverage_pct": 100.0,
+    "coverage_tool": "python_3.15_sys_monitoring_and_dis",
+    "coverage_pytest_returncode": 0,
+    "executable_lines": 396,
+    "covered_lines": 382,
+    "line_coverage_pct": 96.46,
     "uncovered_lines": [
-      332,
-      350,
-      355
+      38,
+      39,
+      40,
+      41,
+      354,
+      372,
+      377,
+      495,
+      508,
+      516,
+      517,
+      518,
+      529,
+      568
     ],
-    "uncovered_branch_headers": []
+    "total_branch_instructions": 199,
+    "total_branch_outcomes": 398,
+    "covered_branch_outcomes": 352,
+    "branch_coverage_pct": 88.44,
+    "partially_covered_branches": [
+      {
+        "function": "compute_dependency_delay",
+        "lineno": 64,
+        "offset": 32,
+        "opname": "POP_JUMP_IF_FALSE",
+        "source": "if not _is_strict_int(II) or II <= 0:",
+        "missing_outcomes": [
+          "RIGHT"
+        ]
+      },
+      {
+        "function": "compute_dependency_delay",
+        "lineno": 66,
+        "offset": 102,
+        "opname": "POP_JUMP_IF_FALSE",
+        "source": "if not _is_strict_int(distance) or distance < 0:",
+        "missing_outcomes": [
+          "RIGHT"
+        ]
+      },
+      {
+        "function": "normalize_mapping",
+        "lineno": 103,
+        "offset": 404,
+        "opname": "POP_JUMP_IF_FALSE",
+        "source": "if not isinstance(loc, tuple) or len(loc) not in (2, 3):",
+        "missing_outcomes": [
+          "RIGHT"
+        ]
+      },
+      {
+        "function": "normalize_mapping",
+        "lineno": 106,
+        "offset": 540,
+        "opname": "POP_JUMP_IF_FALSE",
+        "source": "if not _is_strict_int(pe) or not _is_strict_int(t_abs):",
+        "missing_outcomes": [
+          "RIGHT"
+        ]
+      },
+      {
+        "function": "normalize_mapping",
+        "lineno": 111,
+        "offset": 678,
+        "opname": "POP_JUMP_IF_FALSE",
+        "source": "if not isinstance(loc, tuple) or len(loc) != 3:",
+        "missing_outcomes": [
+          "RIGHT"
+        ]
+      },
+      {
+        "function": "normalize_mapping",
+        "lineno": 114,
+        "offset": 790,
+        "opname": "POP_JUMP_IF_FALSE",
+        "source": "if not _is_strict_int(pe) or not _is_strict_int(cycle) or not _is_strict_int(it):",
+        "missing_outcomes": [
+          "RIGHT"
+        ]
+      },
+      {
+        "function": "normalize_mapping",
+        "lineno": 114,
+        "offset": 858,
+        "opname": "POP_JUMP_IF_TRUE",
+        "source": "if not _is_strict_int(pe) or not _is_strict_int(cycle) or not _is_strict_int(it):",
+        "missing_outcomes": [
+          "LEFT"
+        ]
+      },
+      {
+        "function": "intermediate_cycles",
+        "lineno": 148,
+        "offset": 16,
+        "opname": "POP_JUMP_IF_FALSE",
+        "source": "if not (1 <= delta <= II):",
+        "missing_outcomes": [
+          "RIGHT"
+        ]
+      },
+      {
+        "function": "need_register",
+        "lineno": 155,
+        "offset": 32,
+        "opname": "POP_JUMP_IF_FALSE",
+        "source": "if not _is_strict_int(II) or II <= 0:",
+        "missing_outcomes": [
+          "RIGHT"
+        ]
+      },
+      {
+        "function": "need_register",
+        "lineno": 157,
+        "offset": 86,
+        "opname": "POP_JUMP_IF_FALSE",
+        "source": "if not (0 <= cycle_s < II):",
+        "missing_outcomes": [
+          "RIGHT"
+        ]
+      },
+      {
+        "function": "need_register",
+        "lineno": 159,
+        "offset": 170,
+        "opname": "POP_JUMP_IF_FALSE",
+        "source": "if not (1 <= delta <= II):",
+        "missing_outcomes": [
+          "RIGHT"
+        ]
+      },
+      {
+        "function": "validate_edges",
+        "lineno": 181,
+        "offset": 60,
+        "opname": "POP_JUMP_IF_FALSE",
+        "source": "if not isinstance(edge, tuple) or len(edge) != 3:",
+        "missing_outcomes": [
+          "RIGHT"
+        ]
+      },
+      {
+        "function": "validate_edges",
+        "lineno": 184,
+        "offset": 144,
+        "opname": "POP_JUMP_IF_TRUE",
+        "source": "if u not in normalized_mapping or v not in normalized_mapping:",
+        "missing_outcomes": [
+          "RIGHT"
+        ]
+      },
+      {
+        "function": "is_overlap",
+        "lineno": 253,
+        "offset": 32,
+        "opname": "POP_JUMP_IF_FALSE",
+        "source": "if not _is_strict_int(II) or II <= 0:",
+        "missing_outcomes": [
+          "RIGHT"
+        ]
+      },
+      {
+        "function": "is_overlap",
+        "lineno": 259,
+        "offset": 144,
+        "opname": "POP_JUMP_IF_FALSE",
+        "source": "if len_a < 0 or len_b < 0:",
+        "missing_outcomes": [
+          "LEFT"
+        ]
+      },
+      {
+        "function": "is_overlap",
+        "lineno": 264,
+        "offset": 236,
+        "opname": "POP_JUMP_IF_FALSE",
+        "source": "if len_a > II or len_b > II:",
+        "missing_outcomes": [
+          "LEFT"
+        ]
+      },
+      {
+        "function": "build_interference_graphs",
+        "lineno": 293,
+        "offset": 294,
+        "opname": "POP_JUMP_IF_FALSE",
+        "source": "if e_u - s_u >= II:",
+        "missing_outcomes": [
+          "RIGHT"
+        ]
+      },
+      {
+        "function": "verify_coloring",
+        "lineno": 309,
+        "offset": 130,
+        "opname": "POP_JUMP_IF_FALSE",
+        "source": "if not _is_strict_int(reg) or not (0 <= reg < register_count):",
+        "missing_outcomes": [
+          "RIGHT"
+        ]
+      },
+      {
+        "function": "verify_coloring",
+        "lineno": 309,
+        "offset": 148,
+        "opname": "POP_JUMP_IF_FALSE",
+        "source": "if not _is_strict_int(reg) or not (0 <= reg < register_count):",
+        "missing_outcomes": [
+          "RIGHT"
+        ]
+      },
+      {
+        "function": "verify_coloring",
+        "lineno": 312,
+        "offset": 208,
+        "opname": "POP_JUMP_IF_TRUE",
+        "source": "if u == v or coloring[v] == reg:",
+        "missing_outcomes": [
+          "RIGHT"
+        ]
+      },
+      {
+        "function": "color_interference_graph",
+        "lineno": 322,
+        "offset": 50,
+        "opname": "POP_JUMP_IF_FALSE",
+        "source": "if not _is_strict_int(register_count) or register_count < 0:",
+        "missing_outcomes": [
+          "RIGHT"
+        ]
+      },
+      {
+        "function": "color_interference_graph.<locals>.backtrack",
+        "lineno": 355,
+        "offset": 60,
+        "opname": "POP_JUMP_IF_FALSE",
+        "source": "if deadline is not None and time.monotonic() > deadline:",
+        "missing_outcomes": [
+          "RIGHT"
+        ]
+      },
+      {
+        "function": "color_interference_graph.<locals>.backtrack",
+        "lineno": 371,
+        "offset": 386,
+        "opname": "POP_JUMP_IF_TRUE",
+        "source": "if timed_out:",
+        "missing_outcomes": [
+          "RIGHT"
+        ]
+      },
+      {
+        "function": "color_interference_graph",
+        "lineno": 376,
+        "offset": 564,
+        "opname": "POP_JUMP_IF_TRUE",
+        "source": "if not verify_coloring(graph, allocation, register_count):",
+        "missing_outcomes": [
+          "LEFT"
+        ]
+      },
+      {
+        "function": "assign_registers",
+        "lineno": 402,
+        "offset": 396,
+        "opname": "POP_JUMP_IF_FALSE",
+        "source": "elif hw.output_write_mode == \"single_destination\" and outregs[u] != -1:",
+        "missing_outcomes": [
+          "RIGHT"
+        ]
+      },
+      {
+        "function": "_solve_general_single_destination",
+        "lineno": 448,
+        "offset": 282,
+        "opname": "POP_JUMP_IF_TRUE",
+        "source": "if key not in seen_keys:",
+        "missing_outcomes": [
+          "LEFT"
+        ]
+      },
+      {
+        "function": "_solve_general_single_destination",
+        "lineno": 494,
+        "offset": 1506,
+        "opname": "POP_JUMP_IF_TRUE",
+        "source": "elif not hw.nop_preserves_or:",
+        "missing_outcomes": [
+          "LEFT"
+        ]
+      },
+      {
+        "function": "_solve_general_single_destination",
+        "lineno": 507,
+        "offset": 1824,
+        "opname": "POP_JUMP_IF_FALSE",
+        "source": "if w == u and hw.rw_order == \"read_before_write\":",
+        "missing_outcomes": [
+          "LEFT"
+        ]
+      },
+      {
+        "function": "_solve_general_single_destination",
+        "lineno": 528,
+        "offset": 2222,
+        "opname": "POP_JUMP_IF_TRUE",
+        "source": "if timed_out or sat is None:",
+        "missing_outcomes": [
+          "RIGHT"
+        ]
+      },
+      {
+        "function": "_solve_general_single_destination",
+        "lineno": 528,
+        "offset": 2230,
+        "opname": "POP_JUMP_IF_NOT_NONE",
+        "source": "if timed_out or sat is None:",
+        "missing_outcomes": [
+          "LEFT"
+        ]
+      },
+      {
+        "function": "_solve_general_single_destination",
+        "lineno": 563,
+        "offset": 2672,
+        "opname": "FOR_ITER",
+        "source": "for r in range(register_count):",
+        "missing_outcomes": [
+          "RIGHT"
+        ]
+      },
+      {
+        "function": "_solve_general_single_destination",
+        "lineno": 564,
+        "offset": 2702,
+        "opname": "POP_JUMP_IF_TRUE",
+        "source": "if writes_ir[(u, r)] in model:",
+        "missing_outcomes": [
+          "LEFT"
+        ]
+      },
+      {
+        "function": "_solve_general_single_destination",
+        "lineno": 567,
+        "offset": 2728,
+        "opname": "POP_JUMP_IF_NOT_NONE",
+        "source": "if assigned_r is None:",
+        "missing_outcomes": [
+          "LEFT"
+        ]
+      },
+      {
+        "function": "register_allocation",
+        "lineno": 697,
+        "offset": 960,
+        "opname": "POP_JUMP_IF_FALSE",
+        "source": "if hw.output_write_mode == \"single_destination\" and register_count > 0:",
+        "missing_outcomes": [
+          "RIGHT"
+        ]
+      }
+    ],
+    "uncovered_branches": [
+      {
+        "function": "HardwareSpec.__annotate__",
+        "lineno": 34,
+        "offset": 14,
+        "opname": "POP_JUMP_IF_FALSE",
+        "source": "@dataclass(frozen=True)"
+      },
+      {
+        "function": "_solve_general_single_destination",
+        "lineno": 507,
+        "offset": 1858,
+        "opname": "POP_JUMP_IF_FALSE",
+        "source": "if w == u and hw.rw_order == \"read_before_write\":"
+      },
+      {
+        "function": "_solve_general_single_destination",
+        "lineno": 512,
+        "offset": 3132,
+        "opname": "POP_JUMP_IF_TRUE",
+        "source": "with PySatSolver(name=\"g3\", bootstrap_with=clauses) as solver:"
+      },
+      {
+        "function": "_solve_general_single_destination",
+        "lineno": 525,
+        "offset": 3072,
+        "opname": "POP_JUMP_IF_NONE",
+        "source": "if timer is not None:"
+      },
+      {
+        "function": "_solve_general_single_destination",
+        "lineno": 533,
+        "offset": 2260,
+        "opname": "POP_JUMP_IF_FALSE",
+        "source": "\"status\": STATUS_TIMEOUT if timed_out else STATUS_UNKNOWN,"
+      },
+      {
+        "function": "_solve_general_single_destination",
+        "lineno": 534,
+        "offset": 2300,
+        "opname": "POP_JUMP_IF_FALSE",
+        "source": "\"failure_reason\": \"SOLVER_TIMEOUT\" if timed_out else \"SOLVER_UNKNOWN\","
+      }
+    ]
   },
-  "elapsed_s": 15.658
+  "elapsed_s": 10.843
 }

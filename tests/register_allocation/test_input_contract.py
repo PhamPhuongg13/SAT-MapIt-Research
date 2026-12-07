@@ -131,10 +131,21 @@ def test_defensive_guards_and_hardware_variants():
     with pytest.raises(ValueError, match="nop_preserves_or=False"):
         vra.register_allocation({0: (0, 0, 0), 1: (1, 2, 0)}, [(0, 1, 0)], 3, 1, connections={0: {1}, 1: {0}}, hardware_model=hw_no_nop)
 
-    # Timeout propagation in register_allocation
+    with pytest.raises(ValueError):
+        vra.HardwareSpec(ir_preserves_or=True, output_write_mode="always_write_or")
+    assert vra.HardwareSpec().model_name == "M_abstract"
+    assert vra.HardwareSpec(output_write_mode="single_destination").model_name == "M_isa_conservative"
+    assert vra.HardwareSpec(output_write_mode="single_destination", ir_preserves_or=True).model_name == "M_isa_general"
+    # Timeout propagation in register_allocation and M_isa_general
     m_to = {i: (0, i, 0) for i in range(4)}
     r_to = vra.register_allocation(m_to, [(0, 2, 0), (1, 3, 0)], 4, 2, timeout_seconds=-1.0)
-    assert r_to["status"] == "TIMEOUT" and r_to["success"] is None
+    assert r_to["status"] == vra.STATUS_TIMEOUT and r_to["success"] is None
+    r_to_gen = vra.register_allocation(
+        m_to, [(0, 2, 0), (1, 3, 0)], 4, 2,
+        hardware_model=vra.HardwareSpec(output_write_mode="single_destination", ir_preserves_or=True),
+        timeout_seconds=-1.0,
+    )
+    assert r_to_gen["status"] == vra.STATUS_TIMEOUT and r_to_gen["success"] is None and r_to_gen["proven_infeasible"] is False
 
     # WBR cross-PE OR clobbered at consumer cycle_d on pe_s (Agent G Finding 1)
     with pytest.raises(ValueError, match="write_before_read"):

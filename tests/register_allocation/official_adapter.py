@@ -1,7 +1,7 @@
 """Safe adapters to invoke Official, Original Reproduction, Learning, and Verified RAs.
 
-Handles Official / Original ``exit(0)`` calls cleanly via subprocess or isolated
-invocation without polluting shared class-level state.
+Validates operand ports, register indices, and actual 2D-torus neighbor direction
+codes (RCR/RCL/RCT/RCB) without fabricating OR routing when ISA fields are wrong.
 """
 
 import json
@@ -9,7 +9,6 @@ import os
 import subprocess
 import sys
 from pathlib import Path
-from types import SimpleNamespace
 
 from src import register_allocator as learning_ra
 from src import register_allocator_original as original_ra
@@ -19,13 +18,19 @@ from src import register_allocator_verified as verified_ra
 PINNED_OFFICIAL_COMMIT = "82c30993b087fb1b836f7e5d485bcc6db04b6fe7"
 
 
-def get_pinned_official_dir():
-    """Return path to official checkout iff SAT_MAPIT_OFFICIAL_DIR is set & at pinned SHA."""
+def get_pinned_official_dir(require=False):
+    """Return path to official checkout at pinned SHA; fail loudly if ``require=True``."""
     official_dir = os.environ.get("SAT_MAPIT_OFFICIAL_DIR")
     if not official_dir:
+        if require:
+            raise AssertionError(
+                "SAT_MAPIT_OFFICIAL_DIR is not set; cannot silently skip pinned official check"
+            )
         return None
     p = Path(official_dir)
     if not p.exists():
+        if require:
+            raise AssertionError(f"SAT_MAPIT_OFFICIAL_DIR does not exist: {p}")
         return None
     proc = subprocess.run(
         ["git", "-C", str(p), "rev-parse", "HEAD"],
@@ -34,6 +39,10 @@ def get_pinned_official_dir():
         check=False,
     )
     if proc.returncode != 0 or proc.stdout.strip() != PINNED_OFFICIAL_COMMIT:
+        if require:
+            raise AssertionError(
+                f"Official checkout SHA mismatch: got {proc.stdout.strip()!r}, expected {PINNED_OFFICIAL_COMMIT}"
+            )
         return None
     return p
 
@@ -51,6 +60,105 @@ def infer_operand_inputs(nodes, edges):
         pred = srcs[2] if len(srcs) >= 3 else -1
         op_inputs[n] = (lop, rop, pred)
     return op_inputs
+
+
+def expected_torus_direction_codes(pe_s, pe_d, cols, rows):
+    """Return legal OpenEdgeCGRA neighbor direction code(s) for pe_s -> pe_d."""
+    if pe_s == pe_d:
+        return set()
+    i1, j1 = pe_s // cols, pe_s % cols
+    i2, j2 = pe_d // cols, pe_d % cols
+    codes = set()
+    if i1 == i2:
+        if pe_s == pe_d + 1 or (pe_d - pe_s) == cols - 1:
+            codes.add(original_ra.RCR)
+        if pe_s == pe_d - 1 or (pe_s - pe_d) == cols - 1:
+            codes.add(original_ra.RCL)
+    if j1 == j2:
+        if pe_s == pe_d + cols or (i2 - i1) == rows - 1:
+            codes.add(original_ra.RCB)
+        if pe_s == pe_d - cols or (i1 - i2) == rows - 1:
+            codes.add(original_ra.RCT)
+    return codes
+
+
+def _decode_and_validate_isa(mapping, edges, cols, rows, register_count, outregs, inst_ops):
+    """Decode assignments and validate ISA-level operand ports, direction codes, and bounds."""
+    assignments = {}
+    isa_errors = []
+
+    for u, v, d in edges:
+        pe_s = mapping[u][0]
+        pe_d = mapping[v][0]
+        v_ops = inst_ops[v]
+
+        matched_slots = []
+        if v_ops["LOp"] == u:
+            matched_slots.append(("opA", v_ops["opA"]))
+        if v_ops["ROp"] == u:
+            matched_slots.append(("opB", v_ops["opB"]))
+        if v_ops["predicate"] == u:
+            matched_slots.append(("muxflag", v_ops["muxflag"]))
+
+        if not matched_slots:
+            return None, [{"kind": "MISSING_OPERAND_PORT", "edge": [u, v, d]}]
+
+        # All ports on v reading u should agree (e.g. LOp == ROp or LOp == predicate).
+        codes_for_edge = {val for _, val in matched_slots}
+        if len(codes_for_edge) > 1:
+            isa_errors.append(
+                {"kind": "INCONSISTENT_OPERAND_PORTS", "edge": [u, v, d], "slots": matched_slots}
+            )
+
+        assigned = matched_slots[0][1]
+
+        if any(slot == "muxflag" and val >= 0 and val not in (100, 101, 102, 103) for slot, val in matched_slots):
+            isa_errors.append(
+                {"kind": "INVALID_PREDICATE_IR_IN_ISA", "edge": [u, v, d], "muxflag": v_ops["muxflag"]}
+            )
+
+        if pe_s != pe_d:
+            expected_dirs = expected_torus_direction_codes(pe_s, pe_d, cols, rows)
+            if assigned not in expected_dirs:
+                isa_errors.append(
+                    {
+                        "kind": "INVALID_NEIGHBOR_DIRECTION_CODE",
+                        "edge": [u, v, d],
+                        "pe_s": pe_s,
+                        "pe_d": pe_d,
+                        "actual_code": assigned,
+                        "expected_codes": sorted(expected_dirs),
+                    }
+                )
+                assignments[(u, v, d)] = {
+                    "type": "INVALID_OR_ROUTING",
+                    "pe": pe_s,
+                    "isa_code": assigned,
+                }
+            else:
+                assignments[(u, v, d)] = {"type": "OR", "pe": pe_s, "isa_code": assigned}
+        elif assigned == original_ra.ROUT:
+            assignments[(u, v, d)] = {"type": "OR", "pe": pe_s}
+        elif 0 <= assigned < register_count:
+            assignments[(u, v, d)] = {"type": "IR", "pe": pe_s, "register": assigned}
+        else:
+            isa_errors.append(
+                {
+                    "kind": "INVALID_REGISTER_OR_OPERAND_CODE",
+                    "edge": [u, v, d],
+                    "isa_code": assigned,
+                    "register_count": register_count,
+                }
+            )
+            assignments[(u, v, d)] = {"type": "INVALID", "pe": pe_s, "isa_code": assigned}
+
+    for node, reg in outregs.items():
+        if reg != -1 and not (0 <= reg < register_count):
+            isa_errors.append(
+                {"kind": "OUTREG_OUT_OF_RANGE", "node": node, "outreg": reg, "register_count": register_count}
+            )
+
+    return assignments, isa_errors
 
 
 def _run_original_in_process(mapping, edges, op_inputs, II, cols, rows, register_count):
@@ -110,38 +218,22 @@ def _run_original_in_process(mapping, edges, op_inputs, II, cols, rows, register
 
 
 def run_original_ra(mapping, edges, II, register_count, cols=1, rows=1, operand_inputs=None):
-    """Run ``src/register_allocator_original.py`` and decode standardized assignments."""
+    """Run ``src/register_allocator_original.py`` and decode + validate ISA assignments."""
     nodes = list(mapping.keys())
     op_inputs = operand_inputs if operand_inputs is not None else infer_operand_inputs(nodes, edges)
     res = _run_original_in_process(mapping, edges, op_inputs, II, cols, rows, register_count)
     if res["status"] != "SAT":
         return res
 
-    assignments = {}
-    for u, v, d in edges:
-        pe_s = mapping[u][0]
-        pe_d = mapping[v][0]
-        v_ops = res["inst_ops"][v]
-        if v_ops["LOp"] == u:
-            assigned = v_ops["opA"]
-        elif v_ops["ROp"] == u:
-            assigned = v_ops["opB"]
-        elif v_ops["predicate"] == u:
-            assigned = v_ops["muxflag"]
-        else:
-            return {"status": "CRASH", "error": f"Operand slot not found for edge {(u, v, d)}"}
-
-        if pe_s != pe_d:
-            # Cross-PE uses neighbor ROUT (RCR/RCL/RCT/RCB or -1 if unrouted)
-            assignments[(u, v, d)] = {"type": "OR", "pe": pe_s, "isa_code": assigned}
-        elif assigned == original_ra.ROUT:
-            assignments[(u, v, d)] = {"type": "OR", "pe": pe_s}
-        elif assigned >= 0:
-            assignments[(u, v, d)] = {"type": "IR", "pe": pe_s, "register": assigned}
-        else:
-            assignments[(u, v, d)] = {"type": "UNKNOWN", "pe": pe_s, "isa_code": assigned}
+    assignments, isa_errors = _decode_and_validate_isa(
+        mapping, edges, cols, rows, register_count, res["outregs"], res["inst_ops"]
+    )
+    if assignments is None:
+        return {"status": "CRASH", "error": isa_errors[0]["kind"]}
 
     res["assignments"] = assignments
+    res["isa_valid"] = len(isa_errors) == 0
+    res["isa_errors"] = isa_errors
     return res
 
 
@@ -167,7 +259,6 @@ from types import SimpleNamespace
 cfg = json.loads(sys.stdin.read())
 sys.path.insert(0, cfg["official_mapper"])
 import RegisterAllocator as off_ra
-import ISA
 
 mapping = {int(k): tuple(v) for k, v in cfg["mapping"].items()}
 edges = [tuple(e) for e in cfg["edges"]]
@@ -227,26 +318,14 @@ except Exception as exc:
             if data["status"] == "SAT":
                 data["outregs"] = {int(k): v for k, v in data["outregs"].items()}
                 data["inst_ops"] = {int(k): v for k, v in data["inst_ops"].items()}
-                assignments = {}
-                for u, v, d in edges:
-                    pe_s = mapping[u][0]
-                    pe_d = mapping[v][0]
-                    v_ops = data["inst_ops"][v]
-                    if v_ops["LOp"] == u:
-                        assigned = v_ops["opA"]
-                    elif v_ops["ROp"] == u:
-                        assigned = v_ops["opB"]
-                    elif v_ops["predicate"] == u:
-                        assigned = v_ops["muxflag"]
-                    else:
-                        return {"status": "CRASH", "error": f"Slot missing for {(u, v, d)}"}
-                    if pe_s != pe_d:
-                        assignments[(u, v, d)] = {"type": "OR", "pe": pe_s, "isa_code": assigned}
-                    elif assigned == -1:
-                        assignments[(u, v, d)] = {"type": "OR", "pe": pe_s}
-                    else:
-                        assignments[(u, v, d)] = {"type": "IR", "pe": pe_s, "register": assigned}
+                assignments, isa_errors = _decode_and_validate_isa(
+                    mapping, edges, cols, rows, register_count, data["outregs"], data["inst_ops"]
+                )
+                if assignments is None:
+                    return {"status": "CRASH", "error": isa_errors[0]["kind"]}
                 data["assignments"] = assignments
+                data["isa_valid"] = len(isa_errors) == 0
+                data["isa_errors"] = isa_errors
             return data
     return {"status": "CRASH", "error": proc.stderr.strip() or proc.stdout.strip()}
 
@@ -257,7 +336,7 @@ def run_learning_ra(mapping, edges, II, register_count):
         res = learning_ra.register_allocation(mapping, edges, II, register_count)
         if res["success"]:
             outregs = {n: -1 for n in mapping}
-            for pe, pe_alloc in res["allocation"].items():
+            for _, pe_alloc in res["allocation"].items():
                 for n, reg in pe_alloc.items():
                     outregs[n] = reg
             return {"status": "SAT", **res, "outregs": outregs}
@@ -292,4 +371,4 @@ def run_verified_ra(
         )
         return res
     except Exception as exc:
-        return {"status": "ERROR", "success": False, "error": f"{type(exc).__name__}: {exc}"}
+        return {"status": "INVALID_INPUT", "success": None, "error": f"{type(exc).__name__}: {exc}"}

@@ -1,13 +1,34 @@
 """Verified Register Allocator for SAT-MapIt (Stage 3).
 
-Implements exact steady-state register allocation under explicit hardware
-semantics and input preconditions.  Does not mutate caller inputs, holds no
-hidden global/class state, validates every input contract and output witness,
-and distinguishes timeout/unsupported cases from infeasibility.
+Supports three explicit hardware/allocation models:
+- ``M_abstract`` (``output_write_mode="always_write_or"``, ``ir_preserves_or=False``):
+  Every non-NOP op updates ROUT and optionally one IR; exact graph-coloring decision.
+- ``M_isa_conservative`` (``output_write_mode="single_destination"``, ``ir_preserves_or=False``):
+  Single output destination per op, conservatively assuming every op clobbers ROUT
+  (matching SAT C3's preservation rule). Rejections with R >= 1 return
+  ``CONSERVATIVE_REJECT`` (never misreported as proven infeasible in general hardware).
+- ``M_isa_general`` (``output_write_mode="single_destination"``, ``ir_preserves_or=True``):
+  Exact physical single-destination allocation where writing IR[r] preserves ROUT,
+  solved directly via PySAT CNF encoding.
+
+Maintains no hidden global/class state, never mutates inputs, validates every
+precondition and postcondition, and distinguishes timeout/conservative outcomes
+from proven infeasibility.
 """
 
 from dataclasses import dataclass
+import threading
 import time
+
+from pysat.solvers import Solver as PySatSolver
+
+
+STATUS_PROVEN_FEASIBLE = "PROVEN_FEASIBLE"
+STATUS_PROVEN_INFEASIBLE = "PROVEN_INFEASIBLE"
+STATUS_CONSERVATIVE_REJECT = "CONSERVATIVE_REJECT"
+STATUS_UNSUPPORTED = "UNSUPPORTED"
+STATUS_TIMEOUT = "TIMEOUT"
+STATUS_UNKNOWN = "UNKNOWN"
 
 
 @dataclass(frozen=True)
@@ -17,12 +38,21 @@ class HardwareSpec:
     rw_order: str = "read_before_write"  # "read_before_write" | "write_before_read"
     output_write_mode: str = "always_write_or"  # "always_write_or" | "single_destination"
     nop_preserves_or: bool = True
+    ir_preserves_or: bool = False
 
     def __post_init__(self):
         if self.rw_order not in ("read_before_write", "write_before_read"):
             raise ValueError(f"Unsupported rw_order: {self.rw_order}")
         if self.output_write_mode not in ("always_write_or", "single_destination"):
             raise ValueError(f"Unsupported output_write_mode: {self.output_write_mode}")
+        if self.ir_preserves_or and self.output_write_mode != "single_destination":
+            raise ValueError("ir_preserves_or=True requires output_write_mode='single_destination'")
+
+    @property
+    def model_name(self):
+        if self.output_write_mode == "always_write_or":
+            return "M_abstract" if self.rw_order == "read_before_write" else "M_wbr"
+        return "M_isa_general" if self.ir_preserves_or else "M_isa_conservative"
 
 
 def _is_strict_int(value):
@@ -51,7 +81,7 @@ def compute_dependency_delay(source_loc, dest_loc, distance, II, convention="rev
 
 
 def normalize_mapping(mapping, II, convention="reverse", nodes=None, connections=None):
-    """Validate mapping and return normalized ``node -> (pe, cycle, abs_rel)``."""
+    """Validate mapping and return normalized ``node -> (pe, cycle, loc_tuple)``."""
     if not _is_strict_int(II) or II <= 0:
         raise ValueError("II must be a positive integer")
     if convention not in ("reverse", "forward", "absolute"):
@@ -121,7 +151,7 @@ def intermediate_cycles(cycle_s, delta, II):
 
 
 def need_register(kernel, pe_s, cycle_s, delta, II, hw=HardwareSpec()):
-    """Determine whether a same-PE dependency of delay ``delta`` requires an IR."""
+    """Determine whether a same-PE dependency of delay ``delta`` requires an IR under C3 clobbering."""
     if not _is_strict_int(II) or II <= 0:
         raise ValueError("II must be positive")
     if not (0 <= cycle_s < II):
@@ -130,8 +160,6 @@ def need_register(kernel, pe_s, cycle_s, delta, II, hw=HardwareSpec()):
         raise ValueError(f"delta={delta} out of range [1, {II}]")
 
     if hw.rw_order == "write_before_read":
-        # Under write-before-read, consumer's own write on pe_s clobbers OR
-        # before consumer reads it, so OR can never survive on the same PE.
         return True
 
     if delta == 1:
@@ -174,12 +202,13 @@ def validate_edges(normalized_mapping, edges, kernel, II, connections=None, conv
                 raise ValueError(
                     f"Cross-PE OR preservation violated (nop_preserves_or=False) for edge {edge!r}"
                 )
-            for cyc in intermediate_cycles(cycle_s, delta, II):
-                if pe_s in kernel[cyc]:
-                    raise ValueError(
-                        f"Cross-PE OR preservation violated for edge {edge!r}: "
-                        f"node {kernel[cyc][pe_s]} overwrites PE {pe_s} at cycle {cyc}"
-                    )
+            if not hw.ir_preserves_or:
+                for cyc in intermediate_cycles(cycle_s, delta, II):
+                    if pe_s in kernel[cyc]:
+                        raise ValueError(
+                            f"Cross-PE OR preservation violated for edge {edge!r}: "
+                            f"node {kernel[cyc][pe_s]} overwrites PE {pe_s} at cycle {cyc}"
+                        )
             if hw.rw_order == "write_before_read" and (pe_s in kernel[cycle_d] or not hw.nop_preserves_or):
                 raise ValueError(
                     f"Cross-PE OR preservation violated under write_before_read for edge {edge!r}"
@@ -190,10 +219,7 @@ def validate_edges(normalized_mapping, edges, kernel, II, connections=None, conv
 
 
 def build_live_ranges(normalized_mapping, validated_edges, kernel, II, hw=HardwareSpec()):
-    """Build merged per-(PE, producer) periodic live ranges for IR-requiring dependencies.
-
-    Returns ``(live_ranges, ir_edges, cross_pe_or_producers)``.
-    """
+    """Build merged per-(PE, producer) periodic live ranges for IR-requiring dependencies."""
     live_ranges = {}
     ir_edges = set()
     cross_pe_or_producers = set()
@@ -236,11 +262,8 @@ def is_overlap(a, b, II, rw_order="read_before_write"):
         if rw_order == "read_before_write":
             return False
     if len_a > II or len_b > II:
-        # An interval spanning > II cycles covers every residue mod II.
         return True
 
-    # Normalize starts into [0, II-1] so periodic translation by k*II is invariant,
-    # guaranteeing shifts (-II, 0, II) cover all possible periodic overlaps.
     start_a = raw_sa % II
     end_a = start_a + len_a
     start_b = raw_sb % II
@@ -266,7 +289,6 @@ def build_interference_graphs(live_ranges, II, hw=HardwareSpec()):
         for i in range(len(nodes)):
             u = nodes[i]
             if hw.rw_order == "write_before_read":
-                # Under WBR, a full-period interval [s, s+II] overlaps itself at s+II.
                 s_u, e_u = ranges[u]
                 if e_u - s_u >= II:
                     graph[u].add(u)
@@ -295,19 +317,19 @@ def verify_coloring(graph, coloring, register_count):
 def color_interference_graph(graph, register_count, timeout_seconds=None):
     """Exact DSATUR + canonical-symmetry-breaking graph coloring.
 
-    Returns ``{"status": "SAT"|"UNSAT"|"TIMEOUT", "coloring": dict|None}``.
+    Returns ``{"status": "PROVEN_FEASIBLE"|"PROVEN_INFEASIBLE"|"TIMEOUT", "coloring": dict|None}``.
     """
     if not _is_strict_int(register_count) or register_count < 0:
         raise ValueError("register_count must be a non-negative integer")
 
     if not graph:
-        return {"status": "SAT", "coloring": {}}
+        return {"status": STATUS_PROVEN_FEASIBLE, "coloring": {}}
     if register_count == 0:
-        return {"status": "UNSAT", "coloring": None}
+        return {"status": STATUS_PROVEN_INFEASIBLE, "coloring": None}
 
     for u, neighbors in graph.items():
         if u in neighbors:
-            return {"status": "UNSAT", "coloring": None}
+            return {"status": STATUS_PROVEN_INFEASIBLE, "coloring": None}
 
     nodes = sorted(graph.keys(), key=lambda n: (-len(graph[n]), str(n)))
     degree = {u: len(graph[u]) for u in nodes}
@@ -353,17 +375,17 @@ def color_interference_graph(graph, register_count, timeout_seconds=None):
     if backtrack(-1):
         if not verify_coloring(graph, allocation, register_count):
             raise AssertionError("Internal error: produced invalid coloring")
-        return {"status": "SAT", "coloring": dict(allocation)}
+        return {"status": STATUS_PROVEN_FEASIBLE, "coloring": dict(allocation)}
 
     if timed_out:
-        return {"status": "TIMEOUT", "coloring": None}
-    return {"status": "UNSAT", "coloring": None}
+        return {"status": STATUS_TIMEOUT, "coloring": None}
+    return {"status": STATUS_PROVEN_INFEASIBLE, "coloring": None}
 
 
 def assign_registers(normalized_mapping, validated_edges, allocation, ir_edges, hw=HardwareSpec()):
     """Build per-edge channel assignments and per-producer ``outregs``."""
     outregs = {node: -1 for node in normalized_mapping}
-    for pe, pe_alloc in allocation.items():
+    for _, pe_alloc in allocation.items():
         for node, reg in pe_alloc.items():
             outregs[node] = reg
 
@@ -378,13 +400,198 @@ def assign_registers(normalized_mapping, validated_edges, allocation, ir_edges, 
         elif key in ir_edges:
             assignments[key] = {"type": "IR", "pe": pe_s, "register": allocation[pe_s][u]}
         elif hw.output_write_mode == "single_destination" and outregs[u] != -1:
-            # Under single-destination ISA, u writes IR[outregs[u]] rather than OR;
-            # redirect same-PE non-IR consumers to read u's assigned IR.
             assignments[key] = {"type": "IR", "pe": pe_s, "register": outregs[u]}
         else:
             assignments[key] = {"type": "OR", "pe": pe_s}
 
     return assignments, outregs
+
+
+def _solve_general_single_destination(
+    normalized_mapping, validated_edges, kernel, II, register_count, hw, timeout_seconds
+):
+    """Exact PySAT physical solver for ``M_isa_general`` (single_destination + ir_preserves_or).
+
+    Encodes directly:
+    - Each op writes exactly one destination: OR (-1) or IR[r] (0..R-1).
+    - Writing IR[r] leaves OR untouched; writing OR clobbers OR.
+    - Every edge chooses OR or IR[r_u], with physical non-clobbering over all
+      strict intermediate cycles (and consumer cycle under WBR).
+    """
+    if timeout_seconds is not None and timeout_seconds <= 0:
+        return {
+            "success": None,
+            "proven_feasible": False,
+            "proven_infeasible": False,
+            "status": STATUS_TIMEOUT,
+            "failure_reason": "SOLVER_TIMEOUT",
+            "model": hw.model_name,
+            "kernel": kernel,
+            "live_ranges": {},
+            "graphs": {},
+        }
+
+    nxt = 1
+    writes_or = {}
+    writes_ir = {}
+    for u in normalized_mapping:
+        writes_or[u] = nxt
+        nxt += 1
+        for r in range(register_count):
+            writes_ir[(u, r)] = nxt
+            nxt += 1
+
+    unique_edges = []
+    seen_keys = set()
+    for u, v, d, delta in validated_edges:
+        key = (u, v, d)
+        if key not in seen_keys:
+            seen_keys.add(key)
+            unique_edges.append((u, v, d, delta))
+
+    use_ir = {}
+    for u, v, d, _ in unique_edges:
+        use_ir[(u, v, d)] = nxt
+        nxt += 1
+
+    clauses = []
+    # Exactly one physical output destination per scheduled node.
+    for u in normalized_mapping:
+        opts = [writes_or[u]] + [writes_ir[(u, r)] for r in range(register_count)]
+        clauses.append(opts)
+        for i in range(len(opts)):
+            for j in range(i + 1, len(opts)):
+                clauses.append([-opts[i], -opts[j]])
+
+    for u, v, d, delta in unique_edges:
+        key = (u, v, d)
+        b = use_ir[key]
+        pe_s, cs, _ = normalized_mapping[u]
+        pe_d, cd, _ = normalized_mapping[v]
+
+        if pe_s != pe_d:
+            clauses.append([-b])
+
+        if register_count == 0:
+            clauses.append([-b])
+        else:
+            # Using IR requires producer u to write an IR (not OR).
+            clauses.append([-b, -writes_or[u]])
+
+        # Using OR requires producer u to write OR and no intermediate OR clobber.
+        clauses.append([b, writes_or[u]])
+        for cyc in intermediate_cycles(cs, delta, II):
+            w = kernel[cyc].get(pe_s)
+            if w is not None:
+                clauses.append([b, -writes_or[w]])
+            elif not hw.nop_preserves_or:
+                clauses.append([b])
+
+        if hw.rw_order == "write_before_read":
+            w_end = kernel[cd].get(pe_s)
+            if w_end is not None:
+                clauses.append([b, -writes_or[w_end]])
+            elif not hw.nop_preserves_or:
+                clauses.append([b])
+
+        # Physical IR non-clobbering over unrolled periods [0, 3*II).
+        for r in range(register_count):
+            for k in (0, 1):
+                t_prod = cs + k * II
+                t_cons = t_prod + delta
+                end_step = t_cons if hw.rw_order == "read_before_write" else t_cons + 1
+                for t_mid in range(t_prod + 1, end_step):
+                    w = kernel[t_mid % II].get(pe_s)
+                    if w is None:
+                        continue
+                    if w == u and hw.rw_order == "read_before_write":
+                        continue
+                    clauses.append([-b, -writes_ir[(u, r)], -writes_ir[(w, r)]])
+
+    timed_out = False
+    with PySatSolver(name="g3", bootstrap_with=clauses) as solver:
+        timer = None
+        if timeout_seconds is not None:
+            def _on_timeout():
+                nonlocal timed_out
+                timed_out = True
+                solver.interrupt()
+
+            timer = threading.Timer(timeout_seconds, _on_timeout)
+            timer.start()
+        try:
+            sat = solver.solve_limited(expect_interrupt=True)
+        finally:
+            if timer is not None:
+                timer.cancel()
+
+        if timed_out or sat is None:
+            return {
+                "success": None,
+                "proven_feasible": False,
+                "proven_infeasible": False,
+                "status": STATUS_TIMEOUT if timed_out else STATUS_UNKNOWN,
+                "failure_reason": "SOLVER_TIMEOUT" if timed_out else "SOLVER_UNKNOWN",
+                "model": hw.model_name,
+                "kernel": kernel,
+                "live_ranges": {},
+                "graphs": {},
+            }
+
+        if not sat:
+            return {
+                "success": False,
+                "proven_feasible": False,
+                "proven_infeasible": True,
+                "status": STATUS_PROVEN_INFEASIBLE,
+                "failure_reason": "INSUFFICIENT_REGISTERS",
+                "model": hw.model_name,
+                "kernel": kernel,
+                "live_ranges": {},
+                "graphs": {},
+            }
+
+        model = set(solver.get_model())
+
+    outregs = {}
+    allocation = {}
+    for u, (pe, _, _) in normalized_mapping.items():
+        if writes_or[u] in model:
+            outregs[u] = -1
+        else:
+            assigned_r = None
+            for r in range(register_count):
+                if writes_ir[(u, r)] in model:
+                    assigned_r = r
+                    break
+            if assigned_r is None:
+                raise AssertionError(f"SAT model failed to choose output destination for {u}")
+            outregs[u] = assigned_r
+            allocation.setdefault(pe, {})[u] = assigned_r
+
+    assignments = {}
+    for u, v, d, _ in validated_edges:
+        key = (u, v, d)
+        pe_s = normalized_mapping[u][0]
+        if use_ir[key] in model:
+            assignments[key] = {"type": "IR", "pe": pe_s, "register": outregs[u]}
+        else:
+            assignments[key] = {"type": "OR", "pe": pe_s}
+
+    return {
+        "success": True,
+        "proven_feasible": True,
+        "proven_infeasible": False,
+        "status": STATUS_PROVEN_FEASIBLE,
+        "failure_reason": None,
+        "model": hw.model_name,
+        "kernel": kernel,
+        "live_ranges": {},
+        "graphs": {},
+        "allocation": allocation,
+        "outregs": outregs,
+        "assignments": assignments,
+    }
 
 
 def register_allocation(
@@ -400,11 +607,12 @@ def register_allocation(
 ):
     """Run verified steady-state register allocation.
 
-    Returns a dictionary containing:
-    - ``success``: ``True`` (feasible), ``False`` (infeasible), or ``None`` (timeout)
-    - ``status``: ``"SAT"``, ``"INFEASIBLE"``, or ``"TIMEOUT"``
-    - ``failure_reason``: explicit string when ``success is not True``
-    - ``kernel``, ``live_ranges``, ``graphs``, ``allocation``, ``outregs``, ``assignments``
+    Returns a dictionary containing explicit status and provenance flags:
+    - ``status``: ``"PROVEN_FEASIBLE"`` | ``"PROVEN_INFEASIBLE"`` | ``"CONSERVATIVE_REJECT"``
+      | ``"UNSUPPORTED"`` | ``"TIMEOUT"`` | ``"UNKNOWN"``
+    - ``success``: ``True`` (proven feasible), ``False`` (proven infeasible), or ``None``
+      (conservative rejection / unsupported / timeout / unknown)
+    - ``proven_feasible`` / ``proven_infeasible``: strict booleans
     """
     hw = HardwareSpec() if hardware_model is None else hardware_model
     if not _is_strict_int(register_count) or register_count < 0:
@@ -423,6 +631,12 @@ def register_allocation(
         convention=iteration_convention,
         hw=hw,
     )
+
+    if hw.output_write_mode == "single_destination" and hw.ir_preserves_or:
+        return _solve_general_single_destination(
+            normalized, validated_edges, kernel, II, register_count, hw, timeout_seconds
+        )
+
     live_ranges, ir_edges, cross_pe_or_producers = build_live_ranges(
         normalized, validated_edges, kernel, II, hw=hw
     )
@@ -431,11 +645,30 @@ def register_allocation(
         ir_producers = {u for pe_ranges in live_ranges.values() for u in pe_ranges}
         conflicts = sorted(ir_producers & cross_pe_or_producers, key=str)
         if conflicts:
+            if register_count == 0:
+                return {
+                    "success": False,
+                    "proven_feasible": False,
+                    "proven_infeasible": True,
+                    "status": STATUS_PROVEN_INFEASIBLE,
+                    "failure_reason": "INSUFFICIENT_REGISTERS",
+                    "conflicting_producers": conflicts,
+                    "model": hw.model_name,
+                    "kernel": kernel,
+                    "live_ranges": live_ranges,
+                    "graphs": {},
+                }
+            # Under restricted clobbering, this cannot proceed; under general single-dest
+            # hardware (ir_preserves_or=True), dummy IR writes might spare OR, so classify
+            # as CONSERVATIVE_REJECT (never PROVEN_INFEASIBLE for general single-dest).
             return {
-                "success": False,
-                "status": "INFEASIBLE",
-                "failure_reason": "SIMULTANEOUS_OR_IR_UNSUPPORTED_IN_SINGLE_DEST",
+                "success": None,
+                "proven_feasible": False,
+                "proven_infeasible": False,
+                "status": STATUS_CONSERVATIVE_REJECT,
+                "failure_reason": "SIMULTANEOUS_OR_IR_CONSERVATIVE_CONFLICT",
                 "conflicting_producers": conflicts,
+                "model": hw.model_name,
                 "kernel": kernel,
                 "live_ranges": live_ranges,
                 "graphs": {},
@@ -447,22 +680,41 @@ def register_allocation(
         res = color_interference_graph(
             graphs[pe], register_count, timeout_seconds=timeout_seconds
         )
-        if res["status"] == "TIMEOUT":
+        if res["status"] == STATUS_TIMEOUT:
             return {
                 "success": None,
-                "status": "TIMEOUT",
+                "proven_feasible": False,
+                "proven_infeasible": False,
+                "status": STATUS_TIMEOUT,
                 "failure_reason": "COLORING_TIMEOUT",
                 "failed_pe": pe,
+                "model": hw.model_name,
                 "kernel": kernel,
                 "live_ranges": live_ranges,
                 "graphs": graphs,
             }
-        if res["status"] == "UNSAT":
+        if res["status"] == STATUS_PROVEN_INFEASIBLE:
+            if hw.output_write_mode == "single_destination" and register_count > 0:
+                return {
+                    "success": None,
+                    "proven_feasible": False,
+                    "proven_infeasible": False,
+                    "status": STATUS_CONSERVATIVE_REJECT,
+                    "failure_reason": "CONSERVATIVE_COLORING_FAILURE",
+                    "failed_pe": pe,
+                    "model": hw.model_name,
+                    "kernel": kernel,
+                    "live_ranges": live_ranges,
+                    "graphs": graphs,
+                }
             return {
                 "success": False,
-                "status": "INFEASIBLE",
+                "proven_feasible": False,
+                "proven_infeasible": True,
+                "status": STATUS_PROVEN_INFEASIBLE,
                 "failure_reason": "INSUFFICIENT_REGISTERS",
                 "failed_pe": pe,
+                "model": hw.model_name,
                 "kernel": kernel,
                 "live_ranges": live_ranges,
                 "graphs": graphs,
@@ -475,8 +727,11 @@ def register_allocation(
 
     return {
         "success": True,
-        "status": "SAT",
+        "proven_feasible": True,
+        "proven_infeasible": False,
+        "status": STATUS_PROVEN_FEASIBLE,
         "failure_reason": None,
+        "model": hw.model_name,
         "kernel": kernel,
         "live_ranges": live_ranges,
         "graphs": graphs,

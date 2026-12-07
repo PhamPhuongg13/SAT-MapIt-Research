@@ -47,7 +47,7 @@
       "0": -1
     }
   },
-  "reproduction_command": ".venv/bin/python -m pytest tests/register_allocation/test_counterexamples.py -k RA-CE-003",
+  "reproduction_command": "SAT_MAPIT_OFFICIAL_DIR=/tmp/sat-mapit-official .venv/bin/python -m pytest tests/register_allocation/test_counterexamples.py::test_ra_ce_003_need_register_crashes_on_same_cycle_self_loop",
   "minimality_status": "Absolute minimal (1 node, 1 edge, II=1, R=0)",
   "research_impact": "Valid loop-carried self-loops and full-period dependencies crash Official RA."
 }

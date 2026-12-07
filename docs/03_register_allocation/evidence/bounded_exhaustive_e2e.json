@@ -149,16 +149,214 @@
     "comparisons": 7770,
     "stats": {
       "always_write_or": {
-        "verified_mismatch": 0,
+        "verified_vs_z3_mismatch": 0,
+        "verified_vs_bf_mismatch": 0,
+        "bf_vs_z3_mismatch": 0,
+        "z3_unknown": 0,
         "sim_fail_verified": 0,
         "learning_mismatch": 0
       },
-      "single_destination": {
-        "verified_soundness_fail": 0,
-        "verified_vs_nonclobber_oracle_diff": 534,
+      "single_destination_conservative": {
+        "feasible": 5700,
+        "conservative_rejections": 616,
+        "proven_infeasible": 1454,
+        "soundness_fail_against_general_isa": 0,
+        "proven_infeasible_when_general_feasible": 0,
+        "conservative_reject_when_general_feasible": 534
+      },
+      "single_destination_general": {
+        "feasible": 6234,
+        "proven_infeasible": 1536,
+        "verified_vs_z3_mismatch": 0,
+        "verified_vs_bf_mismatch": 0,
+        "bf_vs_z3_mismatch": 0,
+        "z3_unknown": 0,
+        "sim_fail_verified": 0,
         "learning_false_positive_isa": 1026
       }
-    }
+    },
+    "conservative_gap_examples": [
+      {
+        "II": 2,
+        "R": 1,
+        "mapping": {
+          "0": [
+            0,
+            0,
+            0
+          ],
+          "1": [
+            0,
+            1,
+            0
+          ]
+        },
+        "edges": [
+          [
+            0,
+            0,
+            1
+          ],
+          [
+            1,
+            1,
+            1
+          ]
+        ],
+        "vr_gen_outregs": {
+          "0": 0,
+          "1": -1
+        },
+        "vr_cons_status": "CONSERVATIVE_REJECT"
+      },
+      {
+        "II": 2,
+        "R": 1,
+        "mapping": {
+          "0": [
+            0,
+            0,
+            0
+          ],
+          "1": [
+            0,
+            1,
+            0
+          ]
+        },
+        "edges": [
+          [
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            1,
+            1,
+            1
+          ]
+        ],
+        "vr_gen_outregs": {
+          "0": 0,
+          "1": -1
+        },
+        "vr_cons_status": "CONSERVATIVE_REJECT"
+      },
+      {
+        "II": 2,
+        "R": 1,
+        "mapping": {
+          "0": [
+            0,
+            0,
+            0
+          ],
+          "1": [
+            0,
+            1,
+            0
+          ]
+        },
+        "edges": [
+          [
+            0,
+            0,
+            1
+          ],
+          [
+            1,
+            0,
+            1
+          ],
+          [
+            1,
+            1,
+            1
+          ]
+        ],
+        "vr_gen_outregs": {
+          "0": 0,
+          "1": -1
+        },
+        "vr_cons_status": "CONSERVATIVE_REJECT"
+      },
+      {
+        "II": 2,
+        "R": 1,
+        "mapping": {
+          "0": [
+            1,
+            0,
+            0
+          ],
+          "1": [
+            1,
+            1,
+            0
+          ]
+        },
+        "edges": [
+          [
+            0,
+            0,
+            1
+          ],
+          [
+            1,
+            1,
+            1
+          ]
+        ],
+        "vr_gen_outregs": {
+          "0": 0,
+          "1": -1
+        },
+        "vr_cons_status": "CONSERVATIVE_REJECT"
+      },
+      {
+        "II": 2,
+        "R": 1,
+        "mapping": {
+          "0": [
+            1,
+            0,
+            0
+          ],
+          "1": [
+            1,
+            1,
+            0
+          ]
+        },
+        "edges": [
+          [
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            1,
+            1,
+            1
+          ]
+        ],
+        "vr_gen_outregs": {
+          "0": 0,
+          "1": -1
+        },
+        "vr_cons_status": "CONSERVATIVE_REJECT"
+      }
+    ]
   },
-  "elapsed_s": 110.013
+  "elapsed_s": 105.369
 }

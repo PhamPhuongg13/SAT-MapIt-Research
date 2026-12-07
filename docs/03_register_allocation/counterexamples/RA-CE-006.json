@@ -92,7 +92,7 @@
       "4": -1
     }
   },
-  "reproduction_command": ".venv/bin/python -m pytest tests/register_allocation/test_counterexamples.py -k RA-CE-006",
+  "reproduction_command": "SAT_MAPIT_OFFICIAL_DIR=/tmp/sat-mapit-official .venv/bin/python -m pytest tests/register_allocation/test_counterexamples.py::test_ra_ce_006_single_destination_isa_simultaneous_or_ir",
   "minimality_status": "Minimal 5-node 2-PE valid Stage-2 mapping distinguishing M_abstract from M_isa",
   "research_impact": "Proves OpenEdgeCGRA single-destination ISA cannot execute all Stage-2 valid mappings even with R>=1."
 }

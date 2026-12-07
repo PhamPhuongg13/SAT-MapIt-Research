@@ -79,7 +79,7 @@
       "3": -1
     }
   },
-  "reproduction_command": ".venv/bin/python -m pytest tests/register_allocation/test_counterexamples.py -k RA-CE-002",
+  "reproduction_command": "SAT_MAPIT_OFFICIAL_DIR=/tmp/sat-mapit-official .venv/bin/python -m pytest tests/register_allocation/test_counterexamples.py::test_ra_ce_002_unmerged_intervals_overwrite_and_false_negative",
   "minimality_status": "Minimal 4-node 3-edge 1-PE reachable counterexample",
   "research_impact": "Proves commenting out removeOverlappingIntervals causes both false UNSAT/exit and silent register clobbering."
 }

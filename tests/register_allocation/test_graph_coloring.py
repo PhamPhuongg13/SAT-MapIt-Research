@@ -49,7 +49,7 @@ def test_adversarial_graphs():
     for name, graph, budget, expected_sat in cases:
         v_res = vra.color_interference_graph(graph, budget)
         sat_res = coloring_sat_oracle(graph, budget)
-        assert (v_res["status"] == "SAT") == expected_sat, f"Failed {name}"
+        assert (v_res["status"] == vra.STATUS_PROVEN_FEASIBLE) == expected_sat, f"Failed {name}"
         assert (sat_res is not None) == expected_sat, f"SAT oracle mismatch {name}"
         if expected_sat:
             assert is_valid_coloring(graph, v_res["coloring"], budget)
@@ -79,7 +79,7 @@ def test_exhaustive_all_graphs_n0_to_n5():
                 l_res = learn_ra.allocate_registers(g, r)
                 bf_res = coloring_bruteforce_oracle(g, r)
                 sat_res = coloring_sat_oracle(g, r)
-                v_sat = v_res["status"] == "SAT"
+                v_sat = v_res["status"] == vra.STATUS_PROVEN_FEASIBLE
                 assert v_sat == (l_res is not None) == (bf_res is not None) == (sat_res is not None)
                 if v_sat:
                     assert is_valid_coloring(g, v_res["coloring"], r)
@@ -93,5 +93,5 @@ def test_coloring_timeout_not_reported_as_infeasible():
     # A 0.0s timeout on a non-trivial graph returns TIMEOUT (success=None), never UNSAT.
     g = _complete_graph(8)
     res = vra.color_interference_graph(g, 7, timeout_seconds=-1.0)
-    assert res["status"] == "TIMEOUT"
+    assert res["status"] == vra.STATUS_TIMEOUT
     assert res["coloring"] is None

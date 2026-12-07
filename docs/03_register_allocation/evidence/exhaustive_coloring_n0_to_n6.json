@@ -32,13 +32,13 @@
     "5": {
       "graphs": 1024,
       "budget_checks": 6144,
-      "elapsed_s": 0.282
+      "elapsed_s": 0.293
     },
     "6": {
       "graphs": 32768,
       "budget_checks": 229376,
-      "elapsed_s": 15.09
+      "elapsed_s": 17.733
     }
   },
-  "total_elapsed_s": 15.386
+  "total_elapsed_s": 18.041
 }

@@ -13,51 +13,51 @@ Stage 3 audit work is complete, committed on branch `research/register-allocatio
 - **Research Branch:** `research/register-allocation-correctness-audit`
 - **Base Commit:** `fa077f8587607218b04e26cc41c9184c56e49ce5`
 - **Official SAT-MapIt Reference Commit:** `82c30993b087fb1b836f7e5d485bcc6db04b6fe7`
+- **Learning Implementation Snapshot (Committed Unmodified):** `src/register_allocator.py` (`SHA256: 03cfa2717f63f308a416e9caf86c7419e7fec9e5d2ac5a227e5b1b558652ee3e`)
 - **Verified RA Implementation:** `src/register_allocator_verified.py`
-- **Preserved Untouched:** `src/cgra_original.py` (Researcher's uncommitted whitespace preserved), `src/cgra_verified.py`, `src/cgra_fixed_ii_verified.py`, `src/fixed_ii_reference.py`, `src/register_allocator_original.py`, `src/register_allocator.py`.
+- **External Dependencies:** `Python 3.15.2`, `pytest 9.2.0`, `z3 5.4.1`, `python-sat 1.9.dev25`, plus clean pinned upstream checkout `https://github.com/CristianTirelli/SAT-MapIt` @ `82c30993b087fb1b836f7e5d485bcc6db04b6fe7` (`SAT_MAPIT_OFFICIAL_DIR`), and `https://github.com/esl-epfl/OpenEdgeCGRA` @ `4a179fcf6faee18765f66baa0a30af91e3840728` (RTL evidence).
+- **Preserved Untouched:** `src/cgra_original.py` (Researcher's uncommitted whitespace preserved, not committed), `SAT-MapIt.pdf` (not committed), `src/cgra_verified.py`, `src/cgra_fixed_ii_verified.py`, `src/fixed_ii_reference.py`, `src/register_allocator_original.py`.
 
 ---
 
-## 3. Summary of Key Findings
+## 3. Summary of Key Findings & Supervisor Review Remediation (Tasks 1–8)
 
-1. **Paper Model (`SAT-MapIt.pdf` Sec. 4.3, Sec. 6):** Sound and complete for steady-state kernel execution under `Model M_abstract` (`read_before_write`, `always_write_or`, `nop_preserves_or`, unit latency, $\Delta \in [1, II]$). However, sub-cycle RW ordering and simultaneous OR+IR hardware behavior (`always_write_or` vs `instruction.py`'s single-destination `outreg`) are undocumented, and Section 4.3 references SSA chordal coloring (`[16]`) whereas periodic modulo schedules produce circular-arc interference graphs.
-2. **Official SAT-MapIt (`RegisterAllocator.py` + `interference.py`):** Contains severe correctness bugs causing silent data corruption (`RA-CE-001` `tmp_max` vertex drop; `RA-CE-002` unmerged intervals + `setOutputRegisters` overwrite), false negatives/crashes (`RA-CE-003` `time_s == time_d` `exit(0)`; `RA-CE-004` asymmetric wrap-around overlap; `RA-CE-005` `max_degree + 1 > rf_size` `exit(0)`), and robustness/ISA bugs (`RA-CE-006`, `RA-CE-007`).
-3. **Learning Implementation (`src/register_allocator.py`):** Fixes Official's core algorithmic bugs on valid reverse-convention `M_abstract` mappings (`0` mismatches in Domain 1 & Domain 2 `always_write_or`), but omits input validation (`RA-CE-008`), fails periodic translation invariance on un-normalized inputs, and produces corrupt witnesses under `single_destination` ISA (`RA-CE-006`: `1,026 / 7,770` checks in Domain 2).
-4. **Verified Implementation (`src/register_allocator_verified.py`):** Explicitly enforces all input preconditions, supports `"reverse"`, `"forward"`, and `"absolute"` conventions, proves Theorems 1–6, and agrees 100% with independent oracles and dynamic token simulation across all audited steady-state domains.
-
----
-
-## 4. Independent Review (Agent G) Disposition
-
-Agent G directly inspected the code, tests, counterexamples, and JSON evidence and identified four issues, all of which were resolved and re-verified prior to closure:
-1. **`M_wbr` cross-PE OR check:** Fixed in `src/register_allocator_verified.py:validate_edges` and `tests/register_allocation/oracles.py:ra_z3_constraint_oracle`; regression test added and 1,200 secondary-mode cross-checks passed (`0` mismatches).
-2. **Zero-length WBR interval overlap:** Removed incomplete `_is_overlap_closed_point` helper in `src/register_allocator_verified.py:is_overlap`; regression test added (`test_input_contract.py`).
-3. **`nop_preserves_or=False` write phase in simulator:** Moved `NOP_CLOBBER` to the write phase in `tests/register_allocation/simulator.py` so `read_before_write` reads precede idle-PE clobbers; regression test added (`test_reference_oracles.py`).
-4. **Metric & documentation precision:** Corrected `1,384` $\to$ `1,023`, updated line/branch coverage descriptions (`270/273` = `98.9%`, `96/96` branch-header lines), fixed docstrings, added Theorem 6 DSATUR proof, and anchored `test_mutation_targets.py` to independent `oracles.is_valid_coloring`.
+1. **Task 1 (Clean-Checkout Reproducibility):** Committed `src/register_allocator.py` byte-for-byte unmodified (`SHA256: 03cfa2717f63f308a416e9caf86c7419e7fec9e5d2ac5a227e5b1b558652ee3e`), left Researcher's uncommitted `src/cgra_original.py` and `SAT-MapIt.pdf` untouched, documented exact runtime dependency versions, and verified the full suite (`197 passed, 1 skipped`) inside a clean `git worktree`.
+2. **Task 2 (`RA-CE-009` Candidate Counterexample):** Confirmed Stage-2 validity of `II=3, R=1, {0:(0,0,0), 1:(0,1,0), 2:(0,2,0), 3:(1,1,0)}, [(0,2,0),(0,3,0)]` and its dummy-IR witness (`outregs[0]=-1`, `outregs[1]=0`) under `M_isa_general`; fixed prior pruning in `ra_bruteforce_oracle` and added `RA-CE-009.json` + regression test.
+3. **Task 3 (Model & Status Semantics):** Separated `M_abstract`, `M_isa_conservative`, `M_isa_general` (exact PySAT physical solver), and `M_wbr`, with explicit non-ambiguous statuses (`PROVEN_FEASIBLE`, `PROVEN_INFEASIBLE`, `CONSERVATIVE_REJECT`, `UNSUPPORTED`, `TIMEOUT`, `UNKNOWN`, plus `ValueError` for invalid inputs). Conservative rejections have `success=None, proven_infeasible=False` (`0` false `UNSAT`s across Domain 2).
+4. **Task 4 (Oracle Independence):** Expanded `ra_bruteforce_oracle` to enumerate `{-1, 0..R-1}^|V|` for all scheduled nodes, ensured `ra_z3_constraint_oracle` returns `UNKNOWN` on `z3.unknown`, and cross-checked both oracles + `VRA` + `simulate_allocation` across Domain 2 (`7,770` checks $\times 2$ physical modes, `0` disagreements).
+5. **Task 5 (Mutation & Coverage Harness):** Upgraded `tests/register_allocation/run_mutations.py` to require unmodified baseline PASS in the same isolated temp sandbox, verify mutated module path resolution, separate collection/syntax/infra errors from assertion failures, capture failed test evidence, kill `26/26 (100.0%)` mutants, and measure real two-outcome bytecode branch coverage via Python 3.15 `sys.monitoring` + `dis` (`382/396 = 96.46%` lines; `352/398 = 88.44%` branch outcomes; `coverage.py` unavailable offline).
+6. **Task 6 (Official Adapter & CE Fidelity):** `RA-CE-001`..`007` execute pinned Official `82c3099` in subprocess (`require=True`); `official_adapter.py` validates true 2D torus neighbor directions (`RCR/RCL/RCT/RCB`) and operand ports without fabricating OR routing; all `RA-CE-001`..`009.json` `reproduction_command` entries point to executable pytest node IDs verified individually.
+7. **Task 7 (OpenEdgeCGRA RTL Inspection & Research Scope):** Static inspection of `OpenEdgeCGRA` (`4a179fc`: `cgra_rcs.sv`, `datapath.sv`, `reg_file.sv`, `cgra_bitstream_gen.py.tpl`) established `RBW`, `nop_preserves_or=True`, and `reg_we=1` writing both `RF` and `ROUT` (`M_abstract`); dynamic Verilog simulation was **not** run, and universal guarantees remain scoped to Theorems 1–6 while bounded checks cover Domain 1 & Domain 2.
+8. **Task 8 (Final Regression & Independent Review):** Full Stage 1–3 suite + campaigns + mutations re-run cleanly on committed tree via clean worktree; Stage 4 untouched.
 
 ---
 
-## 5. Known Limitations & Unverified Scope
+## 4. Known Limitations & Unverified Scope
 
-1. **No OpenEdgeCGRA RTL Simulation:** Physical hardware resolution of `always_write_or` vs `single_destination` and `RBW` vs `WBR` requires RTL inspection/simulation outside this Python repository.
-2. **Steady-State Kernel Scope Only:** `Init` / `Prolog` / `Epilog` / `Fini` transitions, live-in/live-out register liveness across loop entry/exit, and `BSFA`/`BZFA` `muxflag` predicate encoding are outside the verified steady-state contract.
+1. **Static RTL Only:** OpenEdgeCGRA RTL (`4a179fc`) source files and bitstream template were directly inspected, but dynamic SystemVerilog simulation was **not** executed.
+2. **Steady-State Kernel Scope Only:** `Init` / `Prolog` / `Epilog` / `Fini` transitions, live-in/live-out register liveness across loop entry/exit, and `BSFA`/`BZFA` `muxflag` predicate encoding remain outside the verified steady-state contract.
 3. **Model Restrictions:** Unit operation latency, $\Delta_e \in [1, II]$, and direct connectivity (no multi-hop routing) inherited from Stages 1–2.
-4. **Bounded Exhaustive Scope:** Exhaustive E2E verification covers bounded small domains (`1 PE, II=1..4, N<=4`; `2 PE, II=1..3, N in {2,3}`); general unbounded guarantees rely on Theorems 1–6 and 25,000+ randomized tests.
+4. **Bounded Exhaustive Scope:** Exhaustive E2E verification covers bounded small domains (`1 PE, II=1..4, N<=4`; `2 PE, II=1..3, N in {2,3}`); general unbounded guarantees derive from Theorems 1–6 (for `M_abstract`/coloring) and CNF exactness (`M_isa_general`).
 
 ---
 
-## 6. Reproduction Commands
+## 5. Reproduction Commands (Clean Checkout)
 
 ```bash
-# 1. Core regression & Stage 1-3 suite (195 passed, 1 optional Lite skip)
-SAT_MAPIT_OFFICIAL_DIR=/tmp/sat-mapit-official .venv/bin/python -m pytest -v
+# 0. Clean worktree verification + pinned official repo
+git clone https://github.com/CristianTirelli/SAT-MapIt /tmp/sat-mapit-official
+git -C /tmp/sat-mapit-official checkout 82c30993b087fb1b836f7e5d485bcc6db04b6fe7
 
-# 2. Stage 3 RA core tests only (47 passed, <2s)
-SAT_MAPIT_OFFICIAL_DIR=/tmp/sat-mapit-official .venv/bin/python -m pytest tests/register_allocation -v
+# 1. Core regression & Stage 1-3 suite (197 passed, 1 optional Lite skip)
+PYTHONDONTWRITEBYTECODE=1 SAT_MAPIT_OFFICIAL_DIR=/tmp/sat-mapit-official .venv/bin/python -m pytest -v
 
-# 3. Heavy exhaustive, differential, fuzz, and performance campaigns
-SAT_MAPIT_OFFICIAL_DIR=/tmp/sat-mapit-official .venv/bin/python -m tests.register_allocation.run_campaigns
+# 2. Stage 3 RA core tests only (49 passed)
+PYTHONDONTWRITEBYTECODE=1 SAT_MAPIT_OFFICIAL_DIR=/tmp/sat-mapit-official .venv/bin/python -m pytest tests/register_allocation -v
 
-# 4. Mutation testing (24/24 killed) and coverage report
-.venv/bin/python -m tests.register_allocation.run_mutations
+# 3. Exhaustive, differential, fuzz, and performance campaigns
+PYTHONDONTWRITEBYTECODE=1 SAT_MAPIT_OFFICIAL_DIR=/tmp/sat-mapit-official .venv/bin/python -m tests.register_allocation.run_campaigns
+
+# 4. Isolated mutation testing (26/26 killed) and sys.monitoring branch coverage
+PYTHONDONTWRITEBYTECODE=1 SAT_MAPIT_OFFICIAL_DIR=/tmp/sat-mapit-official .venv/bin/python -m tests.register_allocation.run_mutations
 ```

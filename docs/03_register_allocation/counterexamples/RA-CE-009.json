@@ -1,0 +1,94 @@
+{
+  "id": "RA-CE-009",
+  "title": "General non-clobbering single-destination RA feasibility via dummy IR write on intervening consumer-free op (conservative rejection vs exact M_isa_general)",
+  "classification": "CONFIRMED",
+  "bug_category": "Conservative model limitation & Brute-force oracle search-domain bug",
+  "severity": "HIGH",
+  "source_references": [
+    "src/register_allocator_verified.py:register_allocation",
+    "tests/register_allocation/oracles.py:ra_bruteforce_oracle"
+  ],
+  "dfg_nodes": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "dfg_edges": [
+    [
+      0,
+      2,
+      0
+    ],
+    [
+      0,
+      3,
+      0
+    ]
+  ],
+  "II": 3,
+  "mapping": {
+    "0": [
+      0,
+      0,
+      0
+    ],
+    "1": [
+      0,
+      1,
+      0
+    ],
+    "2": [
+      0,
+      2,
+      0
+    ],
+    "3": [
+      1,
+      1,
+      0
+    ]
+  },
+  "iteration_convention": "reverse",
+  "pe_configuration": {
+    "grid_rows": 1,
+    "grid_cols": 2,
+    "connections": {
+      "0": [
+        1
+      ],
+      "1": [
+        0
+      ]
+    }
+  },
+  "register_count": 1,
+  "hardware_model": "Model M_isa_general (RBW, single_destination, nop_preserves_or=True, ir_preserves_or=True)",
+  "expected_result": "PROVEN_FEASIBLE under M_abstract and M_isa_general (node 0 writes OR, node 1 writes dummy IR R0); CONSERVATIVE_REJECT under M_isa_conservative",
+  "official_result": "SAT (assigns outreg[0]=0, 3 reads PE0 RCL -> valid under OpenEdgeCGRA RTL M_abstract; invalid under non-clobbering single_destination)",
+  "original_repro_result": "SAT (same as official)",
+  "learning_result": "SAT (OR on 0->3, IR R0 on 0->2; valid under M_abstract, invalid under single_destination)",
+  "verified_result": "PROVEN_FEASIBLE under M_abstract and M_isa_general; CONSERVATIVE_REJECT under M_isa_conservative",
+  "oracle_result": "PROVEN_FEASIBLE in both fixed ra_bruteforce_oracle and ra_z3_constraint_oracle",
+  "valid_witness": {
+    "outregs": {
+      "0": -1,
+      "1": 0,
+      "2": -1,
+      "3": -1
+    },
+    "assignments": {
+      "0->2": {
+        "type": "OR",
+        "pe": 0
+      },
+      "0->3": {
+        "type": "OR",
+        "pe": 0
+      }
+    }
+  },
+  "reproduction_command": "SAT_MAPIT_OFFICIAL_DIR=/tmp/sat-mapit-official .venv/bin/python -m pytest tests/register_allocation/test_counterexamples.py::test_ra_ce_009_general_single_dest_dummy_ir_and_oracle_domain",
+  "minimality_status": "Minimal 4-node 2-edge 2-PE valid Stage-2 mapping distinguishing M_isa_conservative from M_isa_general",
+  "research_impact": "Exposes why M_isa_conservative must return CONSERVATIVE_REJECT (not PROVEN_INFEASIBLE) and fixed brute-force oracle domain restriction."
+}
