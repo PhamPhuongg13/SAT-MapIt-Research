@@ -1,0 +1,39 @@
+none
+none
+none
+none
+none
+none
+none
+none
+none
+none
+none
+none
+none
+none
+none
+#nodes: 0
+REC 0
+RES 0
+
+ASAP Schedule
+
+
+ALAP Schedule
+
+
+Mobility Schedule
+
+II: 0
+Traceback (most recent call last):
+  File "[VM_HOME]/CGRA-Research/references/SAT-MapIt/mapper/main.py", line 107, in <module>
+    main()
+  File "[VM_HOME]/CGRA-Research/references/SAT-MapIt/mapper/main.py", line 83, in main
+    m.findMapping()
+  File "[VM_HOME]/CGRA-Research/references/SAT-MapIt/mapper/mapper.py", line 537, in findMapping
+    self.generateKMS(II)
+  File "[VM_HOME]/CGRA-Research/references/SAT-MapIt/mapper/mapper.py", line 190, in generateKMS
+    it = i//II
+ZeroDivisionError: integer division or modulo by zero
+exit=1

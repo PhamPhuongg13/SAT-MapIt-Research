@@ -1,0 +1,189 @@
+2026-12-11T09:51:26+00:00
+cgra
+PRETTY_NAME="Ubuntu 22.04.5 LTS"
+NAME="Ubuntu"
+VERSION_ID="22.04"
+VERSION="22.04.5 LTS (Jammy Jellyfish)"
+VERSION_CODENAME=jammy
+ID=ubuntu
+ID_LIKE=debian
+HOME_URL="https://www.ubuntu.com/"
+SUPPORT_URL="https://help.ubuntu.com/"
+BUG_REPORT_URL="https://bugs.launchpad.net/ubuntu/"
+PRIVACY_POLICY_URL="https://www.ubuntu.com/legal/terms-and-policies/privacy-policy"
+UBUNTU_CODENAME=jammy
+Linux 6.8.0-1077-gcp x86_64 GNU/Linux
+Architecture:                            x86_64
+CPU op-mode(s):                          32-bit, 64-bit
+Address sizes:                           52 bits physical, 57 bits virtual
+Byte Order:                              Little Endian
+CPU(s):                                  8
+On-line CPU(s) list:                     0-7
+Vendor ID:                               GenuineIntel
+Model name:                              INTEL(R) XEON(R) PLATINUM 8581C CPU @ 2.30GHz
+CPU family:                              6
+Model:                                   207
+Thread(s) per core:                      2
+Core(s) per socket:                      4
+Socket(s):                               1
+Stepping:                                2
+BogoMIPS:                                4600.00
+Flags:                                   fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ss ht syscall nx pdpe1gb rdtscp lm constant_tsc rep_good nopl xtopology nonstop_tsc cpuid tsc_known_freq pni pclmulqdq monitor ssse3 fma cx16 pcid sse4_1 sse4_2 x2apic movbe popcnt aes xsave avx f16c rdrand hypervisor lahf_lm abm 3dnowprefetch ssbd ibrs ibpb stibp ibrs_enhanced fsgsbase tsc_adjust bmi1 hle avx2 smep bmi2 erms invpcid rtm avx512f avx512dq rdseed adx smap avx512ifma clflushopt clwb avx512cd sha_ni avx512bw avx512vl xsaveopt xsavec xgetbv1 xsaves avx_vnni avx512_bf16 wbnoinvd arat avx512vbmi umip avx512_vbmi2 gfni vaes vpclmulqdq avx512_vnni avx512_bitalg avx512_vpopcntdq la57 rdpid cldemote movdiri movdir64b fsrm md_clear serialize tsxldtrk amx_bf16 avx512_fp16 amx_tile amx_int8 arch_capabilities
+Hypervisor vendor:                       KVM
+Virtualization type:                     full
+L1d cache:                               192 KiB (4 instances)
+L1i cache:                               128 KiB (4 instances)
+L2 cache:                                8 MiB (4 instances)
+L3 cache:                                260 MiB (1 instance)
+NUMA node(s):                            1
+NUMA node0 CPU(s):                       0-7
+Vulnerability Gather data sampling:      Not affected
+Vulnerability Indirect target selection: Not affected
+Vulnerability Itlb multihit:             Not affected
+Vulnerability L1tf:                      Not affected
+Vulnerability Mds:                       Not affected
+Vulnerability Meltdown:                  Not affected
+Vulnerability Mmio stale data:           Not affected
+Vulnerability Reg file data sampling:    Not affected
+Vulnerability Retbleed:                  Not affected
+Vulnerability Spec rstack overflow:      Not affected
+Vulnerability Spec store bypass:         Mitigation; Speculative Store Bypass disabled via prctl
+Vulnerability Spectre v1:                Mitigation; usercopy/swapgs barriers and __user pointer sanitization
+Vulnerability Spectre v2:                Mitigation; Enhanced / Automatic IBRS; IBPB conditional; PBRSB-eIBRS SW sequence; BHI BHI_DIS_S
+Vulnerability Srbds:                     Not affected
+Vulnerability Tsa:                       Not affected
+Vulnerability Tsx async abort:           Not affected
+Vulnerability Vmscape:                   Not affected
+               total        used        free      shared  buff/cache   available
+Mem:            15Gi       1.0Gi       9.8Gi       7.0Mi       4.8Gi        14Gi
+Swap:             0B          0B          0B
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root        39G  6.1G   33G  16% /
+/usr/bin/git
+git version 2.34.1
+/usr/bin/gcc
+gcc (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4.0
+/usr/bin/g++
+g++ (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4.0
+/usr/bin/make
+GNU Make 4.3
+/usr/bin/cmake
+cmake version 3.22.1
+/usr/bin/ninja
+1.10.1
+clang unavailable in PATH
+opt unavailable in PATH
+llvm-config unavailable in PATH
+
+[references/SAT-MapIt]
+82c30993b087fb1b836f7e5d485bcc6db04b6fe7
+https://github.com/CristianTirelli/SAT-MapIt.git
+ M mapper/__pycache__/DFG.cpython-310.pyc
+ M mapper/__pycache__/ISA.cpython-310.pyc
+ M mapper/__pycache__/RegisterAllocator.cpython-310.pyc
+ M mapper/__pycache__/instruction.cpython-310.pyc
+ M mapper/__pycache__/interference.cpython-310.pyc
+ M mapper/__pycache__/mapper.cpython-310.pyc
+ M mapper/__pycache__/parser.cpython-310.pyc
+?? cgra-compiler/
+
+[references/SAT-MapIt-Lite]
+65f042e4f1e8cf488b366cbc58a5daeea9a308f4
+https://github.com/CristianTirelli/SAT-MapIt-Lite.git
+ M Mapper/__pycache__/DFG.cpython-310.pyc
+ M Mapper/__pycache__/Mapper.cpython-310.pyc
+ M Mapper/__pycache__/Parser.cpython-310.pyc
+?? .venv/
+
+[SAT-MapIt-Research]
+120fe154d80eab7caf987bde697bdff957aae1ff
+https://github.com/PhamPhuongg13/SAT-MapIt-Research.git
+
+[references/SAT-MapIt-legacy]
+79fd3e51b51d4f870fd8c1d310ba8b774cdf903b
+https://github.com/CristianTirelli/SAT-MapIt.git
+
+[references/SAT-MapIt-date-candidate]
+4c2b09452f6cfccd708449da9a2630a39fd32833
+https://github.com/CristianTirelli/SAT-MapIt.git
+
+[references/CCF]
+866785044bd915e4c1d5dce3d601fbe3886bd4e8
+https://github.com/cmlasu/ccf
+1dd8772d88d867b6051226ed273f4109da41099f refs/tags/v1.00
+866785044bd915e4c1d5dce3d601fbe3886bd4e8 refs/tags/v2.0
+-b40890d4fdc4d1bc5d826ebe630b890aa6cc4d4a llvm-project
+
+[references/SAT-MapIt/cgra-compiler]
+Python 3.10.12
+pip 22.0.2 from [VM_HOME]/CGRA-Research/references/SAT-MapIt/cgra-compiler/lib/python3.10/site-packages/pip (python 3.10)
+pip==22.0.2
+setuptools==75.5.0
+z3-solver==4.11.2.0
+No broken requirements found.
+
+[references/SAT-MapIt-Lite/.venv]
+Python 3.10.12
+pip 22.0.2 from [VM_HOME]/CGRA-Research/references/SAT-MapIt-Lite/.venv/lib/python3.10/site-packages/pip (python 3.10)
+pip==22.0.2
+setuptools==59.6.0
+z3-solver==4.11.2.0
+No broken requirements found.
+
+[environment/research]
+Python 3.10.12
+pip 22.0.2 from [VM_HOME]/CGRA-Research/environment/research/lib/python3.10/site-packages/pip (python 3.10)
+exceptiongroup==1.3.2
+iniconfig==2.3.1
+packaging==26.4
+pip==22.0.2
+pluggy==1.7.0
+Pygments==2.21.0
+pytest==9.2.0
+python-sat==1.9.dev27
+setuptools==59.6.0
+six==1.17.0
+tomli==2.5.0
+typing_extensions==4.16.0
+z3-solver==5.4.1.0
+No broken requirements found.
+cmake	3.22.1-1ubuntu1.22.04.2
+g++	4:11.2.0-1ubuntu1
+gcc	4:11.2.0-1ubuntu1
+libc6:amd64	2.35-0ubuntu3.19
+libgcc-s1:amd64	12.3.0-1ubuntu1~22.04.3
+libstdc++6:amd64	12.3.0-1ubuntu1~22.04.3
+make	4.3-4.1build1
+ninja-build	1.10.1-1
+python3	3.10.6-1~22.04.1
+python3-venv	3.10.6-1~22.04.1
+8d516f57eba511ecb51bfeb33ad2c586b4f0be5489322ef58f86170f56c2afc1  environment/ramp-v1/RAMP
+	linux-vdso.so.1 (0x00007ffda43ae000)
+	libstdc++.so.6 => /lib/x86_64-linux-gnu/libstdc++.so.6 (0x0000785655c00000)
+	libm.so.6 => /lib/x86_64-linux-gnu/libm.so.6 (0x0000785655e7e000)
+	libgcc_s.so.1 => /lib/x86_64-linux-gnu/libgcc_s.so.1 (0x0000785655e5e000)
+	libc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x0000785655800000)
+	/lib64/ld-linux-x86-64.so.2 (0x0000785655fc1000)
+3ec6d04384a422fc0d704cf77b16d30106217ddc5240a2ed862c07849a7820a1  environment/ramp/RAMP
+	linux-vdso.so.1 (0x00007ffda2daf000)
+	libstdc++.so.6 => /lib/x86_64-linux-gnu/libstdc++.so.6 (0x000070be31e00000)
+	libm.so.6 => /lib/x86_64-linux-gnu/libm.so.6 (0x000070be320c1000)
+	libgcc_s.so.1 => /lib/x86_64-linux-gnu/libgcc_s.so.1 (0x000070be320a1000)
+	libc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x000070be31a00000)
+	/lib64/ld-linux-x86-64.so.2 (0x000070be32207000)
+a8cf05a7b51e386b258284a19fc66c103055c978251643f08b82ce616b82a6cc  benchmarks/smoke_original_native/acc_edges
+a67d50e428d9d0575839d3ef0e76c1fa3739bcee7fb71b40905a0e5e48aae5d5  benchmarks/smoke_original_native/acc_nodes
+329ed93d255658c5f603f4cafad23327bd5a8b6afe8dd545b6c6ee7eb7e4ab05  benchmarks/smoke_original_native/expected_dfg.txt
+b8a84680abd04ee8def220af3b42ac9bf4279e2f88d1facfcf84d16ab07809b5  benchmarks/smoke_ramp/loop17_edge.txt
+aa9ea34dda24290dbb3e9fd4a5944ace9671dafe435519b284d0d40e69cf57cd  benchmarks/smoke_ramp/loop17_node.txt
+9d41d99b4de6a8eddff8326901bf9fd2f3d13bb1abc11b1bbc9c877fcf32747d  benchmarks/smoke_ramp/loop27_edge.txt
+d15e28e9c9835d6b2b9d1450764cdde5f5ed9ea28351771c4da529f666b1e814  benchmarks/smoke_ramp/loop27_node.txt
+e03ceb1a5dbf34eb748b102ef6776a27ebb3eb4799fd845439feb010f533d553  benchmarks/smoke_ramp_v1/loop26_edge.txt
+11cb33cdf56dab41694d02123c97bcc7b4d8447603eccb0593da42700c679d78  benchmarks/smoke_ramp_v1/loop26_node.txt
+569c77368198db817f43c0704f6a759b62d5b4bdecbbd9c253d34d66d4ece333  benchmarks/smoke_ramp_v1/loop32_edge.txt
+36d209c95f5def65057bf0bac461395d51bb5fa92211f15b098f47fbde11ea48  benchmarks/smoke_ramp_v1/loop32_node.txt
+7dd8383685e2ae3e44bc841128e2bd10d9c740d66aaa8aae49d3ff43ee11b801  benchmarks/smoke_stringsearch1/acc_edges
+0614b04d37eb620891cf5771c951209e236fa689228518352aa4eacc6439b8e2  benchmarks/smoke_stringsearch1/acc_nodes
+c9c26117d362ad9ef52a72f7af562137377b9206ef3a44be11d9b6716c07b7c7  scripts/capture-environment.sh
+a93a45894aef6d0b187f00b45eed002a45eb7847cd15a53cf9e29ff6b9c7cdb0  scripts/run-original-legacy.py
+b6ba864d8bf3a39b8f7bf361e08acede7b0dbf3e16c02173d7ea11ddbc8d38ce  scripts/run-smoke.sh

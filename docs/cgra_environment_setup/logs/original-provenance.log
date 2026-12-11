@@ -1,0 +1,23 @@
+d9a0164 added todo to parser
+d76f6b6 removed the sorting of the edges and nodes when getting the DFG because we do it when we do it when printing (since it is useful only for printing)
+5b14c0b now the nodes and edges are sorted when the dfg is given, so that it is in line with the tests expectation
+49732df to allow for tests in a separate directory, we need to do relative imports (it sucks, but it's python)
+66c95de added the fix_references() method to DFG
+a1dded7 first batch of refactoring
+e22beda llvm update
+cfe6802 v0.1
+266758d upload v0.1
+fb4cc690967fa32ee40142f5ee447fc6416c1df7
+160000 commit b40890d4fdc4d1bc5d826ebe630b890aa6cc4d4a	llvm-project
+references/SAT-MapIt-legacy/benchmarks/StringSearch/stringsearch1_nodes 0614b04d37eb620891cf5771c951209e236fa689228518352aa4eacc6439b8e2  references/SAT-MapIt-legacy/benchmarks/StringSearch/stringsearch1_nodes
+cmp PASS
+references/SAT-MapIt-legacy/benchmarks/StringSearch/stringsearch1_edges 7dd8383685e2ae3e44bc841128e2bd10d9c740d66aaa8aae49d3ff43ee11b801  references/SAT-MapIt-legacy/benchmarks/StringSearch/stringsearch1_edges
+cmp PASS
+references/SAT-MapIt-date-candidate/benchmarks/StringSearch/stringsearch1_nodes 0614b04d37eb620891cf5771c951209e236fa689228518352aa4eacc6439b8e2  references/SAT-MapIt-date-candidate/benchmarks/StringSearch/stringsearch1_nodes
+cmp PASS
+references/SAT-MapIt-date-candidate/benchmarks/StringSearch/stringsearch1_edges 7dd8383685e2ae3e44bc841128e2bd10d9c740d66aaa8aae49d3ff43ee11b801  references/SAT-MapIt-date-candidate/benchmarks/StringSearch/stringsearch1_edges
+cmp PASS
+references/SAT-MapIt-Lite/benchmarks/StringSearch/stringsearch1_nodes 0614b04d37eb620891cf5771c951209e236fa689228518352aa4eacc6439b8e2  references/SAT-MapIt-Lite/benchmarks/StringSearch/stringsearch1_nodes
+cmp PASS
+references/SAT-MapIt-Lite/benchmarks/StringSearch/stringsearch1_edges 7dd8383685e2ae3e44bc841128e2bd10d9c740d66aaa8aae49d3ff43ee11b801  references/SAT-MapIt-Lite/benchmarks/StringSearch/stringsearch1_edges
+cmp PASS

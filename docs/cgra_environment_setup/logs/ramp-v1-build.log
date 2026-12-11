@@ -1,0 +1,22 @@
+environment/ramp-v1/source/CGRA.cpp: In member function ‘void CGRA::calcRFConfig()’:
+environment/ramp-v1/source/CGRA.cpp:113:47: error: ‘log’ was not declared in this scope; did you mean ‘long’?
+  113 |           rfConfig[i*SizeY + j] = pow(2, ceil(log(diff)/log(2)));
+      |                                               ^~~
+      |                                               long
+environment/ramp-v1/source/CGRA.cpp:113:42: error: ‘ceil’ was not declared in this scope
+  113 |           rfConfig[i*SizeY + j] = pow(2, ceil(log(diff)/log(2)));
+      |                                          ^~~~
+environment/ramp-v1/source/CGRA.cpp:113:35: error: ‘pow’ was not declared in this scope
+  113 |           rfConfig[i*SizeY + j] = pow(2, ceil(log(diff)/log(2)));
+      |                                   ^~~
+environment/ramp-v1/source/DFG.cpp: In member function ‘int DFG::get_Required_Register(Node*, Node*, int)’:
+environment/ramp-v1/source/DFG.cpp:3940:33: warning: variable ‘it1’ set but not used [-Wunused-but-set-variable]
+ 3940 |     std::map<int,int>::iterator it1 = node_new_inter_it_dist.find(node1->get_ID());
+      |                                 ^~~
+environment/ramp-v1/source/DFG.cpp:3941:33: warning: variable ‘it2’ set but not used [-Wunused-but-set-variable]
+ 3941 |     std::map<int,int>::iterator it2 = node_new_inter_it_dist.find(node2->get_ID());
+      |                                 ^~~
+environment/ramp-v1/source/DFG.cpp: In member function ‘int DFG::Schedule_ASAP_Feasible(int, int)’:
+environment/ramp-v1/source/DFG.cpp:1798:5: warning: ‘change’ may be used uninitialized in this function [-Wmaybe-uninitialized]
+ 1798 |     if (!change)
+      |     ^~
