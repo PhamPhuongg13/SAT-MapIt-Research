@@ -1,0 +1,2101 @@
+{
+  "schema_version": 1,
+  "as_of": "2026-12-11",
+  "scope": "Stage 5A",
+  "review_status": "PENDING_INDEPENDENT_REVIEW",
+  "paper": {
+    "doi": "10.23919/DATE56975.2023.10137123",
+    "url": "https://past.date-conference.com/proceedings-archive/2023/DATA/165.pdf",
+    "pdf_sha256": "d2d5f4146043e6a23d519257627d769e1dee18eee09e47f9a58646468890bebd"
+  },
+  "pins": {
+    "original_head": {
+      "url": "https://github.com/CristianTirelli/SAT-MapIt",
+      "commit": "82c30993b087fb1b836f7e5d485bcc6db04b6fe7",
+      "date_run_commit": null
+    },
+    "original_historical_graphs": {
+      "url": "https://github.com/CristianTirelli/SAT-MapIt",
+      "commit": "4c2b09452f6cfccd708449da9a2630a39fd32833",
+      "commit_date": "2023-03-28",
+      "date_run_commit": null
+    },
+    "original_initial": {
+      "url": "https://github.com/CristianTirelli/SAT-MapIt",
+      "commit": "266758defb498e33aea5fdcf23ffb3221b2931de"
+    },
+    "original_august": {
+      "url": "https://github.com/CristianTirelli/SAT-MapIt",
+      "commit": "bcb9ae80ec570f0eb63353aa8c4345a9746a8e3f"
+    },
+    "lite": {
+      "url": "https://github.com/CristianTirelli/SAT-MapIt-Lite",
+      "commit": "65f042e4f1e8cf488b366cbc58a5daeea9a308f4",
+      "first_commit_date": "2023-06-07",
+      "corpus_commit_date": "2023-06-12",
+      "includes_register_allocation": false,
+      "includes_assembly": false,
+      "date_run_commit": null
+    },
+    "original_current_llvm": {
+      "url": "https://github.com/CristianTirelli/llvm-project",
+      "commit": "b40890d4fdc4d1bc5d826ebe630b890aa6cc4d4a",
+      "version": "20.0.0git",
+      "pass_name": "cgra-extract",
+      "date_run_commit": null
+    },
+    "historical_ir_frontend": {
+      "url": "https://github.com/llvm/llvm-project",
+      "commit": "5c77ed0330c47ad8fa4b229bceb6c33c76536961",
+      "clang_version": "14.0.0",
+      "target": "x86_64-apple-macosx12.3.0",
+      "project_pass_name": "printDFG",
+      "date_run_commit": null
+    },
+    "stage4": {
+      "url": "https://github.com/PhamPhuongg13/SAT-MapIt-Research",
+      "branch": "research/minimum-ii-correctness-audit",
+      "commit": "e35462f9ba4d458ac224666489dc3434b60a2dec",
+      "approved_implementation": "004336d2bdc4ef18011577fa86837024e236ab54"
+    },
+    "ccf_v1.00": {
+      "url": "https://github.com/MPSLab-ASU/ccf",
+      "revision": "v1.00",
+      "commit": "1dd8772d88d867b6051226ed273f4109da41099f",
+      "llvm_version": "5.0",
+      "date_run_commit": null
+    },
+    "ccf_v2.0": {
+      "url": "https://github.com/MPSLab-ASU/ccf",
+      "revision": "v2.0",
+      "commit": "866785044bd915e4c1d5dce3d601fbe3886bd4e8",
+      "llvm_version": "13",
+      "date_run_commit": null
+    }
+  },
+  "paper_protocol": {
+    "suite_families": [
+      "MiBench",
+      "Rodinia"
+    ],
+    "timeout_seconds": 4000,
+    "timeout_scope": null,
+    "ii_stop_current_value": 50,
+    "ii_stop_inclusive": null,
+    "solver": "Z3",
+    "z3_version": null,
+    "host_cpu": "2.6 GHz 6-Core Intel Core i7",
+    "host_os": null,
+    "host_ram": null,
+    "runtime_scope": null,
+    "baselines": [
+      "RAMP",
+      "PathSeeker"
+    ],
+    "pathseeker_repetitions": 10,
+    "pathseeker_seeds": null,
+    "pathseeker_aggregation": null,
+    "topology_description": "Four nearest neighbors. Fig. 1 shows wrap links. Actual run adjacency matrix not available.",
+    "topology_source_url": "https://past.date-conference.com/proceedings-archive/2023/DATA/165.pdf#page=1",
+    "setup_source_locator": "DATE §V pp. 4–6, Fig. 6 p. 5"
+  },
+  "architectures": [
+    {
+      "id": "2x2",
+      "rows": 2,
+      "cols": 2,
+      "local_registers_per_pe": 4,
+      "actual_run_adjacency": null
+    },
+    {
+      "id": "3x3",
+      "rows": 3,
+      "cols": 3,
+      "local_registers_per_pe": 4,
+      "actual_run_adjacency": null
+    },
+    {
+      "id": "4x4",
+      "rows": 4,
+      "cols": 4,
+      "local_registers_per_pe": 4,
+      "actual_run_adjacency": null
+    },
+    {
+      "id": "5x5",
+      "rows": 5,
+      "cols": 5,
+      "local_registers_per_pe": 4,
+      "actual_run_adjacency": null
+    }
+  ],
+  "classifications": {
+    "EXACT_REPRODUCTION": "Run-linked original input, tool versions, protocol and reproducible verified run for the specific measurement.",
+    "EQUIVALENT_REPRODUCTION": "Reviewed evidence of semantic input and protocol equivalence, with verified run and declared measurement scope.",
+    "PARTIAL_REPRODUCTION": "Only a subset of provenance or method is established. Candidate inputs remain unverified for DATE.",
+    "INDEPENDENT_EVALUATION": "Separate lineage or model. Excluded from DATE reproduction.",
+    "BLOCKED": "Missing evidence or approval prevents executing or interpreting a specific DATE experiment."
+  },
+  "benchmarks": [
+    {
+      "id": "sha",
+      "date_source_locator": "DATE 2023 pp. 4–6 §V, p. 5 Figure 6 and Tables I–IV",
+      "date_source_url": "https://past.date-conference.com/proceedings-archive/2023/DATA/165.pdf#page=5",
+      "suite_date": null,
+      "suite_version_date": null,
+      "date_loop": null,
+      "date_dfg": null,
+      "date_dfg_node_count": null,
+      "date_dfg_edge_count": null,
+      "jetc_2024_clue": {
+        "suite": "MiBench",
+        "nodes": 30,
+        "edges": 33,
+        "source_loc": 1,
+        "source_url": "https://arxiv.org/html/2402.12834v2#S5",
+        "verified_same_as_date": false
+      },
+      "candidate_artifact_prefixes": [
+        "benchmarks/SHA1/sha_transform1"
+      ],
+      "input_evidence": "PARTIAL_REPRODUCTION",
+      "input_blocker": "No DATE run-linked graph or loop/drivers. Historical public candidate and JETC counts differ.",
+      "ccf_candidate_node_paths": []
+    },
+    {
+      "id": "gsm",
+      "date_source_locator": "DATE 2023 pp. 4–6 §V, p. 5 Figure 6 and Tables I–IV",
+      "date_source_url": "https://past.date-conference.com/proceedings-archive/2023/DATA/165.pdf#page=5",
+      "suite_date": null,
+      "suite_version_date": null,
+      "date_loop": null,
+      "date_dfg": null,
+      "date_dfg_node_count": null,
+      "date_dfg_edge_count": null,
+      "jetc_2024_clue": {
+        "suite": "MiBench",
+        "nodes": 20,
+        "edges": 24,
+        "source_loc": 3,
+        "source_url": "https://arxiv.org/html/2402.12834v2#S5",
+        "verified_same_as_date": false
+      },
+      "candidate_artifact_prefixes": [
+        "benchmarks/GSM/gsm1"
+      ],
+      "input_evidence": "PARTIAL_REPRODUCTION",
+      "input_blocker": "No DATE run-linked graph or loop/drivers. Historical public candidate and JETC counts differ.",
+      "ccf_candidate_node_paths": []
+    },
+    {
+      "id": "patricia",
+      "date_source_locator": "DATE 2023 pp. 4–6 §V, p. 5 Figure 6 and Tables I–IV",
+      "date_source_url": "https://past.date-conference.com/proceedings-archive/2023/DATA/165.pdf#page=5",
+      "suite_date": null,
+      "suite_version_date": null,
+      "date_loop": null,
+      "date_dfg": null,
+      "date_dfg_node_count": null,
+      "date_dfg_edge_count": null,
+      "jetc_2024_clue": {
+        "suite": "MiBench",
+        "nodes": 42,
+        "edges": 46,
+        "source_loc": 3,
+        "source_url": "https://arxiv.org/html/2402.12834v2#S5",
+        "verified_same_as_date": false
+      },
+      "candidate_artifact_prefixes": [],
+      "input_evidence": "BLOCKED",
+      "input_blocker": "No DATE run-linked graph or loop/drivers. No established matching graph in the two SAT-MapIt repositories.",
+      "ccf_candidate_node_paths": []
+    },
+    {
+      "id": "bitcount",
+      "date_source_locator": "DATE 2023 pp. 4–6 §V, p. 5 Figure 6 and Tables I–IV",
+      "date_source_url": "https://past.date-conference.com/proceedings-archive/2023/DATA/165.pdf#page=5",
+      "suite_date": null,
+      "suite_version_date": null,
+      "date_loop": null,
+      "date_dfg": null,
+      "date_dfg_node_count": null,
+      "date_dfg_edge_count": null,
+      "jetc_2024_clue": {
+        "suite": "MiBench",
+        "nodes": 26,
+        "edges": 29,
+        "source_loc": 1,
+        "source_url": "https://arxiv.org/html/2402.12834v2#S5",
+        "verified_same_as_date": false
+      },
+      "candidate_artifact_prefixes": [
+        "benchmarks/BitCount/bit_count1"
+      ],
+      "input_evidence": "PARTIAL_REPRODUCTION",
+      "input_blocker": "No DATE run-linked graph or loop/drivers. Historical public candidate and JETC counts differ.",
+      "ccf_candidate_node_paths": [
+        "work/benchmarks/MiBench/bitcount-CCF/bitcount19/CGRAExec/L1/loop52_node.txt",
+        "work/benchmarks/MiBench/bitcount-CCF/bitcount22/CGRAExec/L1/loop64_node.txt",
+        "work/benchmarks/MiBench/bitcount-CCF/bitcount23/CGRAExec/L1/loop64_node.txt",
+        "work/benchmarks/MiBench/bitcount-CCF/bitcount4/CGRAExec/L1/loop42_node.txt",
+        "work/benchmarks/MiBench/bitcount-CCF/bitcount7/CGRAExec/L1/loop64_node.txt",
+        "work/benchmarks/MiBench/bitcount-CCF/bitcount7/CGRAExec/L2/loop64_node.txt",
+        "work/benchmarks/MiBench/bitcount-CCF/bitcount7/CGRAExec/L3/loop52_node.txt",
+        "work/benchmarks/MiBench/bitcount-CCF/bitcount8/CGRAExec/L1/loop26_node.txt",
+        "work/benchmarks/MiBench/bitcount-CCF/bitcount9/CGRAExec/L1/loop22_node.txt",
+        "work/benchmarks/MiBench/bitcount-CCF/bitcount9/CGRAExec/L2/loop22_node.txt"
+      ]
+    },
+    {
+      "id": "backprop",
+      "date_source_locator": "DATE 2023 pp. 4–6 §V, p. 5 Figure 6 and Tables I–IV",
+      "date_source_url": "https://past.date-conference.com/proceedings-archive/2023/DATA/165.pdf#page=5",
+      "suite_date": null,
+      "suite_version_date": null,
+      "date_loop": null,
+      "date_dfg": null,
+      "date_dfg_node_count": null,
+      "date_dfg_edge_count": null,
+      "jetc_2024_clue": {
+        "suite": "Rodinia",
+        "nodes": 35,
+        "edges": 39,
+        "source_loc": 1,
+        "source_url": "https://arxiv.org/html/2402.12834v2#S5",
+        "verified_same_as_date": false
+      },
+      "candidate_artifact_prefixes": [],
+      "input_evidence": "BLOCKED",
+      "input_blocker": "No DATE run-linked graph or loop/drivers. No established matching graph in the two SAT-MapIt repositories.",
+      "ccf_candidate_node_paths": []
+    },
+    {
+      "id": "nw",
+      "date_source_locator": "DATE 2023 pp. 4–6 §V, p. 5 Figure 6 and Tables I–IV",
+      "date_source_url": "https://past.date-conference.com/proceedings-archive/2023/DATA/165.pdf#page=5",
+      "suite_date": null,
+      "suite_version_date": null,
+      "date_loop": null,
+      "date_dfg": null,
+      "date_dfg_node_count": null,
+      "date_dfg_edge_count": null,
+      "jetc_2024_clue": {
+        "suite": "Rodinia",
+        "nodes": 16,
+        "edges": 16,
+        "source_loc": 1,
+        "source_url": "https://arxiv.org/html/2402.12834v2#S5",
+        "verified_same_as_date": false
+      },
+      "candidate_artifact_prefixes": [],
+      "input_evidence": "BLOCKED",
+      "input_blocker": "No DATE run-linked graph or loop/drivers. No established matching graph in the two SAT-MapIt repositories.",
+      "ccf_candidate_node_paths": []
+    },
+    {
+      "id": "srand",
+      "date_source_locator": "DATE 2023 pp. 4–6 §V, p. 5 Figure 6 and Tables I–IV",
+      "date_source_url": "https://past.date-conference.com/proceedings-archive/2023/DATA/165.pdf#page=5",
+      "suite_date": null,
+      "suite_version_date": null,
+      "date_loop": null,
+      "date_dfg": null,
+      "date_dfg_node_count": null,
+      "date_dfg_edge_count": null,
+      "jetc_2024_clue": {
+        "suite": "Rodinia",
+        "nodes": 22,
+        "edges": 22,
+        "source_loc": 3,
+        "source_url": "https://arxiv.org/html/2402.12834v2#S5",
+        "verified_same_as_date": false
+      },
+      "candidate_artifact_prefixes": [],
+      "input_evidence": "BLOCKED",
+      "input_blocker": "No DATE run-linked graph or loop/drivers. No established matching graph in the two SAT-MapIt repositories.",
+      "ccf_candidate_node_paths": []
+    },
+    {
+      "id": "hotspot",
+      "date_source_locator": "DATE 2023 pp. 4–6 §V, p. 5 Figure 6 and Tables I–IV",
+      "date_source_url": "https://past.date-conference.com/proceedings-archive/2023/DATA/165.pdf#page=5",
+      "suite_date": null,
+      "suite_version_date": null,
+      "date_loop": null,
+      "date_dfg": null,
+      "date_dfg_node_count": null,
+      "date_dfg_edge_count": null,
+      "jetc_2024_clue": {
+        "suite": "Rodinia",
+        "nodes": 67,
+        "edges": 76,
+        "source_loc": 8,
+        "source_url": "https://arxiv.org/html/2402.12834v2#S5",
+        "verified_same_as_date": false
+      },
+      "candidate_artifact_prefixes": [],
+      "input_evidence": "BLOCKED",
+      "input_blocker": "No DATE run-linked graph or loop/drivers. No established matching graph in the two SAT-MapIt repositories.",
+      "ccf_candidate_node_paths": []
+    },
+    {
+      "id": "sha2",
+      "date_source_locator": "DATE 2023 pp. 4–6 §V, p. 5 Figure 6 and Tables I–IV",
+      "date_source_url": "https://past.date-conference.com/proceedings-archive/2023/DATA/165.pdf#page=5",
+      "suite_date": null,
+      "suite_version_date": null,
+      "date_loop": null,
+      "date_dfg": null,
+      "date_dfg_node_count": null,
+      "date_dfg_edge_count": null,
+      "jetc_2024_clue": {
+        "suite": "MiBench",
+        "nodes": 26,
+        "edges": 28,
+        "source_loc": 1,
+        "source_url": "https://arxiv.org/html/2402.12834v2#S5",
+        "verified_same_as_date": false
+      },
+      "candidate_artifact_prefixes": [
+        "benchmarks/SHA2/sha11"
+      ],
+      "input_evidence": "PARTIAL_REPRODUCTION",
+      "input_blocker": "No DATE run-linked graph or loop/drivers. Historical public candidate and JETC counts differ.",
+      "ccf_candidate_node_paths": []
+    },
+    {
+      "id": "basicmath",
+      "date_source_locator": "DATE 2023 pp. 4–6 §V, p. 5 Figure 6 and Tables I–IV",
+      "date_source_url": "https://past.date-conference.com/proceedings-archive/2023/DATA/165.pdf#page=5",
+      "suite_date": null,
+      "suite_version_date": null,
+      "date_loop": null,
+      "date_dfg": null,
+      "date_dfg_node_count": null,
+      "date_dfg_edge_count": null,
+      "jetc_2024_clue": {
+        "suite": "MiBench",
+        "nodes": 19,
+        "edges": 20,
+        "source_loc": 6,
+        "source_url": "https://arxiv.org/html/2402.12834v2#S5",
+        "verified_same_as_date": false
+      },
+      "candidate_artifact_prefixes": [],
+      "input_evidence": "PARTIAL_REPRODUCTION",
+      "input_blocker": "Historical CCF isqrt candidate located, with 19 nonconstant nodes and 24 internal edges. No DATE input linkage or proof of equivalence.",
+      "ccf_candidate_node_paths": [
+        "work/benchmarks/MiBench/basicmath-CCF/basicmath13/CGRAExec/L1/loop32_node.txt",
+        "work/benchmarks/MiBench/basicmath-CCF/basicmath13/CGRAExec/L2/loop32_node.txt"
+      ]
+    },
+    {
+      "id": "stringsearch",
+      "date_source_locator": "DATE 2023 pp. 4–6 §V, p. 5 Figure 6 and Tables I–IV",
+      "date_source_url": "https://past.date-conference.com/proceedings-archive/2023/DATA/165.pdf#page=5",
+      "suite_date": null,
+      "suite_version_date": null,
+      "date_loop": null,
+      "date_dfg": null,
+      "date_dfg_node_count": null,
+      "date_dfg_edge_count": null,
+      "jetc_2024_clue": {
+        "suite": "MiBench",
+        "nodes": 16,
+        "edges": 16,
+        "source_loc": 2,
+        "source_url": "https://arxiv.org/html/2402.12834v2#S5",
+        "verified_same_as_date": false
+      },
+      "candidate_artifact_prefixes": [
+        "benchmarks/StringSearch/stringsearch1"
+      ],
+      "input_evidence": "PARTIAL_REPRODUCTION",
+      "input_blocker": "No DATE run-linked graph or loop/drivers. Historical public candidate and JETC counts differ.",
+      "ccf_candidate_node_paths": []
+    }
+  ],
+  "official_public_dfg_candidates": [
+    {
+      "prefix": "benchmarks/BitCount/bit_count1",
+      "node_records": 6,
+      "edge_records": 7,
+      "files": {
+        "constants": {
+          "sha256": "ef3b43ed55f0635f29229eb6925e827f0b42e240dcda69b4f903eea7022b916d",
+          "matches_original_march": true,
+          "matches_original_initial": false,
+          "matches_original_august": true
+        },
+        "edges": {
+          "sha256": "932b77df6737c578af8065837a2fa251fdae5bae75ed4aa44cc6db36a20a5389",
+          "matches_original_march": true,
+          "matches_original_initial": false,
+          "matches_original_august": true
+        },
+        "livein_edges": {
+          "sha256": "8eac64a97c2600e9814c3599455470ecb1effcd80fca418ea622e59d86967e1f",
+          "matches_original_march": true,
+          "matches_original_initial": false,
+          "matches_original_august": true
+        },
+        "liveinnodes": {
+          "sha256": "fb8fb6e085176b1ea1582f5bfec5f37db665a13c165e5683d07ed3d9e1b85db4",
+          "matches_original_march": true,
+          "matches_original_initial": false,
+          "matches_original_august": true
+        },
+        "liveout_edges": {
+          "sha256": "22e41b851ff9f34845b919679482c80d531c038d1fdcbc7688861cc1efe96c65",
+          "matches_original_march": true,
+          "matches_original_initial": false,
+          "matches_original_august": true
+        },
+        "liveoutnodes": {
+          "sha256": "084c799cd551dd1d8d5c5f9a5d593b2e931f5e36122ee5c793c1d08a19839cc0",
+          "matches_original_march": true,
+          "matches_original_initial": false,
+          "matches_original_august": true
+        },
+        "loop_graph.dot": {
+          "sha256": "1135d51164f875379be476cb929cd413b5bf143b9e69a54ae18dfcd8fa61c2ad",
+          "matches_original_march": true,
+          "matches_original_initial": false,
+          "matches_original_august": true
+        },
+        "nodes": {
+          "sha256": "49517485a09f76314dcaf04f3cc1f9e610b577d51a8f91d08a1fc66c70e81052",
+          "matches_original_march": true,
+          "matches_original_initial": false,
+          "matches_original_august": true
+        }
+      },
+      "source_path": "benchmarks/BitCount/bitcount.c",
+      "function": "bit_count",
+      "loop_source_line": 18,
+      "date_input_verified": false,
+      "artifact_evidence": "PARTIAL_REPRODUCTION",
+      "source_url": "https://github.com/CristianTirelli/SAT-MapIt-Lite/blob/65f042e4f1e8cf488b366cbc58a5daeea9a308f4/benchmarks/BitCount/bitcount.c#L18",
+      "historical_tree": "https://github.com/CristianTirelli/SAT-MapIt/tree/4c2b09452f6cfccd708449da9a2630a39fd32833/benchmarks/BitCount",
+      "llvm_ir_path": "benchmarks/BitCount/bitcount.ll",
+      "source_sha256": "db9236b0f7c3ebe0ebc83ab1bda7f3005930b7cf6f2213eb425c808f29a30321",
+      "llvm_ir_sha256": "73fb505b316ba5753e5165029527ef46f2ca0b4094533a846d6e71d8185ac0d4",
+      "edge_endpoint_nodes": 6,
+      "edge_distance_counts": {
+        "0": 5,
+        "1": 2
+      },
+      "edge_latency_counts": {
+        "1": 7
+      }
+    },
+    {
+      "prefix": "benchmarks/GSM/gsm1",
+      "node_records": 14,
+      "edge_records": 20,
+      "files": {
+        "constants": {
+          "sha256": "a9c1cdfaf74ecd31ad600d792a6e3ab18b9d9a86d6a7a4e12b3518113bcab587",
+          "matches_original_march": true,
+          "matches_original_initial": false,
+          "matches_original_august": true
+        },
+        "edges": {
+          "sha256": "e2dd14d2e99e6a0eec737940b9c55db43822ea901c7dec16c2b938066713d279",
+          "matches_original_march": true,
+          "matches_original_initial": false,
+          "matches_original_august": true
+        },
+        "livein_edges": {
+          "sha256": "1c7a1ed0b0b3f491d8cb5bfa265f249595749ef5df459cc87ed3cef2732883ab",
+          "matches_original_march": true,
+          "matches_original_initial": false,
+          "matches_original_august": true
+        },
+        "liveinnodes": {
+          "sha256": "ba49f540fa228423c20bfdcbc10fceddf8be8c170f06d8c74b7928c76526321e",
+          "matches_original_march": true,
+          "matches_original_initial": false,
+          "matches_original_august": true
+        },
+        "liveout_edges": {
+          "sha256": "fbdfcc06889297d9d2c55a4c065788484431980e32caa3528004298a8e1bb51a",
+          "matches_original_march": true,
+          "matches_original_initial": false,
+          "matches_original_august": true
+        },
+        "liveoutnodes": {
+          "sha256": "877a8799041017f1719854e4e295c6dca56cd1cf1b1914d1bfed9281f7fc2686",
+          "matches_original_march": true,
+          "matches_original_initial": false,
+          "matches_original_august": true
+        },
+        "loop_graph.dot": {
+          "sha256": "ae151968b706587363d10ec700a5ec4379e81aabb6d7c85a79ec6c01a9ab7f2e",
+          "matches_original_march": true,
+          "matches_original_initial": false,
+          "matches_original_august": true
+        },
+        "nodes": {
+          "sha256": "a56640364adf9cc62389c2391fc3ef70b5cd3cd03416d27379e03b8ba9537fb1",
+          "matches_original_march": true,
+          "matches_original_initial": false,
+          "matches_original_august": true
+        }
+      },
+      "source_path": "benchmarks/GSM/gsm.c",
+      "function": "gsm",
+      "loop_source_line": 13,
+      "date_input_verified": false,
+      "artifact_evidence": "PARTIAL_REPRODUCTION",
+      "source_url": "https://github.com/CristianTirelli/SAT-MapIt-Lite/blob/65f042e4f1e8cf488b366cbc58a5daeea9a308f4/benchmarks/GSM/gsm.c#L13",
+      "historical_tree": "https://github.com/CristianTirelli/SAT-MapIt/tree/4c2b09452f6cfccd708449da9a2630a39fd32833/benchmarks/GSM",
+      "llvm_ir_path": "benchmarks/GSM/gsm.ll",
+      "source_sha256": "828be1ac56b4727b1357094e2d5fa2c9b1b61746d7809ce6bf91725516ea01cf",
+      "llvm_ir_sha256": "e4e8f3fac1b6209c6403defd04c6e69a5b9e368161dbd56863cf372ea3560677",
+      "edge_endpoint_nodes": 14,
+      "edge_distance_counts": {
+        "0": 18,
+        "1": 2
+      },
+      "edge_latency_counts": {
+        "1": 20
+      }
+    },
+    {
+      "prefix": "benchmarks/ReverseBits/ReverseBits1",
+      "node_records": 9,
+      "edge_records": 10,
+      "files": {
+        "constants": {
+          "sha256": "ec87d9c3952f81bee8fcc1a32df5a7cf319ce61d9809ca745834decc954824e3",
+          "matches_original_march": true,
+          "matches_original_initial": false,
+          "matches_original_august": true
+        },
+        "edges": {
+          "sha256": "4d783563e96469dbef02756494590fd26940aa815047c73a51e805bb60ba255a",
+          "matches_original_march": true,
+          "matches_original_initial": false,
+          "matches_original_august": true
+        },
+        "livein_edges": {
+          "sha256": "5d2e8569e3ed9c9820d12bf9b4b85867c7e52b8bd008c50fa6dbca960dae6fd0",
+          "matches_original_march": true,
+          "matches_original_initial": false,
+          "matches_original_august": true
+        },
+        "liveinnodes": {
+          "sha256": "321797b76e0b311b4b187f19fc8419ae560c5994aa6180b07eeaf62b014f7a7a",
+          "matches_original_march": true,
+          "matches_original_initial": false,
+          "matches_original_august": true
+        },
+        "liveout_edges": {
+          "sha256": "82e0967e718b7acefce5982af71256a61030c700d2ea7b2f2f4ab130ac4bc95d",
+          "matches_original_march": true,
+          "matches_original_initial": false,
+          "matches_original_august": true
+        },
+        "liveoutnodes": {
+          "sha256": "654ee9da442fa353f59f11beb688fc7f76c8de62a6c18b2a181fdde2a27cc3ef",
+          "matches_original_march": true,
+          "matches_original_initial": false,
+          "matches_original_august": true
+        },
+        "loop_graph.dot": {
+          "sha256": "a9f4bd44fbd999a58b6c8726821934ed578c4e41d9eed1fe64cbdfeb588aa48d",
+          "matches_original_march": true,
+          "matches_original_initial": false,
+          "matches_original_august": true
+        },
+        "nodes": {
+          "sha256": "d460f9583c6fb2f7397b088baf82434a80e35dd8636c1d7b004424e908dc7d8b",
+          "matches_original_march": true,
+          "matches_original_initial": false,
+          "matches_original_august": true
+        }
+      },
+      "source_path": "benchmarks/ReverseBits/Reverse_bits.c",
+      "function": "ReverseBits",
+      "loop_source_line": 10,
+      "date_input_verified": false,
+      "artifact_evidence": "INDEPENDENT_EVALUATION",
+      "source_url": "https://github.com/CristianTirelli/SAT-MapIt-Lite/blob/65f042e4f1e8cf488b366cbc58a5daeea9a308f4/benchmarks/ReverseBits/Reverse_bits.c#L10",
+      "historical_tree": "https://github.com/CristianTirelli/SAT-MapIt/tree/4c2b09452f6cfccd708449da9a2630a39fd32833/benchmarks/ReverseBits",
+      "llvm_ir_path": "benchmarks/ReverseBits/Reverse_bits.ll",
+      "source_sha256": "96b6017ea085eae94d54326d46eb04529920053d33865ff8623f0480636482ed",
+      "llvm_ir_sha256": "e63ca6793875b2dc850f93525e25c7c2f7ea90f27c897b686d401a9a1947b3f0",
+      "edge_endpoint_nodes": 9,
+      "edge_distance_counts": {
+        "0": 7,
+        "1": 3
+      },
+      "edge_latency_counts": {
+        "1": 10
+      }
+    },
+    {
+      "prefix": "benchmarks/ReverseBits/ReverseBits",
+      "node_records": 9,
+      "edge_records": 10,
+      "files": {
+        "edges": {
+          "sha256": "4d783563e96469dbef02756494590fd26940aa815047c73a51e805bb60ba255a",
+          "matches_original_march": true,
+          "matches_original_initial": true,
+          "matches_original_august": true
+        },
+        "loop_graph.dot": {
+          "sha256": "ffb60085250d4bead46cdedc60bae3de3aeb5465ab7075e8da5f9ddf77371e67",
+          "matches_original_march": true,
+          "matches_original_initial": true,
+          "matches_original_august": true
+        },
+        "nodes": {
+          "sha256": "3792ac56d706c1509c8ac00a234e3f9536252d2088213c89df261609011a6716",
+          "matches_original_march": true,
+          "matches_original_initial": true,
+          "matches_original_august": true
+        }
+      },
+      "source_path": "benchmarks/ReverseBits/Reverse_bits.c",
+      "function": "ReverseBits",
+      "loop_source_line": 10,
+      "date_input_verified": false,
+      "artifact_evidence": "INDEPENDENT_EVALUATION",
+      "source_url": "https://github.com/CristianTirelli/SAT-MapIt-Lite/blob/65f042e4f1e8cf488b366cbc58a5daeea9a308f4/benchmarks/ReverseBits/Reverse_bits.c#L10",
+      "historical_tree": "https://github.com/CristianTirelli/SAT-MapIt/tree/4c2b09452f6cfccd708449da9a2630a39fd32833/benchmarks/ReverseBits",
+      "llvm_ir_path": "benchmarks/ReverseBits/Reverse_bits.ll",
+      "source_sha256": "96b6017ea085eae94d54326d46eb04529920053d33865ff8623f0480636482ed",
+      "llvm_ir_sha256": "e63ca6793875b2dc850f93525e25c7c2f7ea90f27c897b686d401a9a1947b3f0",
+      "edge_endpoint_nodes": 9,
+      "edge_distance_counts": {
+        "0": 7,
+        "1": 3
+      },
+      "edge_latency_counts": {
+        "1": 10
+      }
+    },
+    {
+      "prefix": "benchmarks/SHA1/sha_transform1",
+      "node_records": 25,
+      "edge_records": 29,
+      "files": {
+        "constants": {
+          "sha256": "51e410988f836255f89a36d43d541346127c56ac3a8578569168b65442dd9713",
+          "matches_original_march": true,
+          "matches_original_initial": false,
+          "matches_original_august": true
+        },
+        "edges": {
+          "sha256": "727f57bf688f957c89edcea9a300705376ff381e6bdd0564489518689f7a651b",
+          "matches_original_march": true,
+          "matches_original_initial": false,
+          "matches_original_august": true
+        },
+        "livein_edges": {
+          "sha256": "e413f090a2cacd78ab5a4204d124ed62afdf5b44f3ee7233abab2111e8a37f5d",
+          "matches_original_march": true,
+          "matches_original_initial": false,
+          "matches_original_august": true
+        },
+        "liveinnodes": {
+          "sha256": "afa2d7a8ddd295e910416f50bed1ccf4440937634b9b158d7a47fa6ac0a942bb",
+          "matches_original_march": true,
+          "matches_original_initial": false,
+          "matches_original_august": true
+        },
+        "liveout_edges": {
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "matches_original_march": true,
+          "matches_original_initial": true,
+          "matches_original_august": true
+        },
+        "liveoutnodes": {
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "matches_original_march": true,
+          "matches_original_initial": true,
+          "matches_original_august": true
+        },
+        "loop_graph.dot": {
+          "sha256": "3b3e0bf09b51930ff6ee96346cd2c299bcb10e089cb119f3b20a9bed734f7ca3",
+          "matches_original_march": true,
+          "matches_original_initial": false,
+          "matches_original_august": true
+        },
+        "nodes": {
+          "sha256": "e608d9c0ef9cf6f5b05ce5da4eeb31fcf76f6159c002d2b1b9aa311ef0f56bd4",
+          "matches_original_march": true,
+          "matches_original_initial": false,
+          "matches_original_august": true
+        }
+      },
+      "source_path": "benchmarks/SHA1/sha.c",
+      "function": "sha_transform",
+      "loop_source_line": 4,
+      "date_input_verified": false,
+      "artifact_evidence": "PARTIAL_REPRODUCTION",
+      "source_url": "https://github.com/CristianTirelli/SAT-MapIt-Lite/blob/65f042e4f1e8cf488b366cbc58a5daeea9a308f4/benchmarks/SHA1/sha.c#L4",
+      "historical_tree": "https://github.com/CristianTirelli/SAT-MapIt/tree/4c2b09452f6cfccd708449da9a2630a39fd32833/benchmarks/SHA1",
+      "llvm_ir_path": "benchmarks/SHA1/sha.ll",
+      "source_sha256": "15e5162a68517af0cf96b0df47654d3d14c7434e9d0ce5f195eb0b256b035aac",
+      "llvm_ir_sha256": "255ac60e47ff2b835e89d9f10a19afff638f6716909263975e6306c0361e6b3f",
+      "edge_endpoint_nodes": 25,
+      "edge_distance_counts": {
+        "0": 28,
+        "1": 1
+      },
+      "edge_latency_counts": {
+        "1": 29
+      }
+    },
+    {
+      "prefix": "benchmarks/SHA2/sha11",
+      "node_records": 25,
+      "edge_records": 33,
+      "files": {
+        "constants": {
+          "sha256": "3dfdd33f866e6812a86f8557c4d9009068d3af2c98153f447528d9b6db676c2e",
+          "matches_original_march": true,
+          "matches_original_initial": true,
+          "matches_original_august": false
+        },
+        "edges": {
+          "sha256": "204d425bb4ad2cd6eb791d1da05d2e15da39c5b1c6bb625e966fc382b7f00239",
+          "matches_original_march": true,
+          "matches_original_initial": true,
+          "matches_original_august": true
+        },
+        "livein_edges": {
+          "sha256": "44468827d08489c93780f1c5da8e521f1e972322e8f8396d07fdf0c3f60eb061",
+          "matches_original_march": true,
+          "matches_original_initial": true,
+          "matches_original_august": false
+        },
+        "liveinnodes": {
+          "sha256": "a5e7f964ef04332a9219c59b975aa1cb0dea269d6078e8b55aa52dedcb39bcfb",
+          "matches_original_march": true,
+          "matches_original_initial": true,
+          "matches_original_august": false
+        },
+        "liveout_edges": {
+          "sha256": "a8f08a665d974cf2299c32cde210122a56277a312c658bef2ffec189e7c9c363",
+          "matches_original_march": true,
+          "matches_original_initial": true,
+          "matches_original_august": true
+        },
+        "liveoutnodes": {
+          "sha256": "df3191503bbc1f0d9751011233d16da64e3011885a43d1847936993a3661dc02",
+          "matches_original_march": true,
+          "matches_original_initial": true,
+          "matches_original_august": true
+        },
+        "loop_graph.dot": {
+          "sha256": "fb52e181bc98f5857cb79d6820f56bc39b724c2e6e8642d25e20244fe178afa4",
+          "matches_original_march": true,
+          "matches_original_initial": true,
+          "matches_original_august": false
+        },
+        "nodes": {
+          "sha256": "513f5680611b3e1f210b837e4bf7bf2e3a652d87c7bd605f75da0d11d04b4d3b",
+          "matches_original_march": true,
+          "matches_original_initial": true,
+          "matches_original_august": false
+        }
+      },
+      "source_path": "benchmarks/SHA2/sha.c",
+      "function": "sha1",
+      "loop_source_line": 35,
+      "date_input_verified": false,
+      "artifact_evidence": "PARTIAL_REPRODUCTION",
+      "source_url": "https://github.com/CristianTirelli/SAT-MapIt-Lite/blob/65f042e4f1e8cf488b366cbc58a5daeea9a308f4/benchmarks/SHA2/sha.c#L35",
+      "historical_tree": "https://github.com/CristianTirelli/SAT-MapIt/tree/4c2b09452f6cfccd708449da9a2630a39fd32833/benchmarks/SHA2",
+      "llvm_ir_path": "benchmarks/SHA2/sha.ll",
+      "source_sha256": "b44032b821b7c5bf1f8c19758447397945765812d584cc7b892ace3ff57bb8ff",
+      "llvm_ir_sha256": "d989835046f1eaac90a76dbfc72a59350d955380e58c90ecfc4851c7dadf3dd4",
+      "edge_endpoint_nodes": 25,
+      "edge_distance_counts": {
+        "0": 27,
+        "1": 6
+      },
+      "edge_latency_counts": {
+        "1": 33
+      }
+    },
+    {
+      "prefix": "benchmarks/StringSearch/stringsearch1",
+      "node_records": 15,
+      "edge_records": 17,
+      "files": {
+        "constants": {
+          "sha256": "7b319a2b4302b377bf1e88376a5cfd98ac4eaa5f217195ade79b1bff8bc0adae",
+          "matches_original_march": true,
+          "matches_original_initial": true,
+          "matches_original_august": true
+        },
+        "edges": {
+          "sha256": "7dd8383685e2ae3e44bc841128e2bd10d9c740d66aaa8aae49d3ff43ee11b801",
+          "matches_original_march": true,
+          "matches_original_initial": true,
+          "matches_original_august": true
+        },
+        "livein_edges": {
+          "sha256": "0776e0a9bb26f6604714f1a8960026eea65462a23cc74a24a8dcc017848adab8",
+          "matches_original_march": true,
+          "matches_original_initial": true,
+          "matches_original_august": true
+        },
+        "liveinnodes": {
+          "sha256": "ffe979abd54c63c5940491072a13136babee7a03dd9a0a6ac0b2ec40ebfe4769",
+          "matches_original_march": true,
+          "matches_original_initial": true,
+          "matches_original_august": true
+        },
+        "liveout_edges": {
+          "sha256": "402bc177dc77870eecee119dc984a09819e5de613418ff94f842a4b8866c542f",
+          "matches_original_march": true,
+          "matches_original_initial": true,
+          "matches_original_august": true
+        },
+        "liveoutnodes": {
+          "sha256": "1326faec3eb42dc72ddffe46daf3940b932f48b9799f6cbf28e80504e7b34958",
+          "matches_original_march": true,
+          "matches_original_initial": true,
+          "matches_original_august": true
+        },
+        "loop_graph.dot": {
+          "sha256": "a98d601870afa88b24d89783fbbdb97adffabaccf0ed9da243fa4fa32a80910a",
+          "matches_original_march": true,
+          "matches_original_initial": true,
+          "matches_original_august": true
+        },
+        "nodes": {
+          "sha256": "0614b04d37eb620891cf5771c951209e236fa689228518352aa4eacc6439b8e2",
+          "matches_original_march": true,
+          "matches_original_initial": true,
+          "matches_original_august": true
+        }
+      },
+      "source_path": "benchmarks/StringSearch/stringsearch.c",
+      "function": "stringsearch",
+      "loop_source_line": 33,
+      "date_input_verified": false,
+      "artifact_evidence": "PARTIAL_REPRODUCTION",
+      "source_url": "https://github.com/CristianTirelli/SAT-MapIt-Lite/blob/65f042e4f1e8cf488b366cbc58a5daeea9a308f4/benchmarks/StringSearch/stringsearch.c#L33",
+      "historical_tree": "https://github.com/CristianTirelli/SAT-MapIt/tree/4c2b09452f6cfccd708449da9a2630a39fd32833/benchmarks/StringSearch",
+      "llvm_ir_path": "benchmarks/StringSearch/stringsearch.ll",
+      "source_sha256": "a6a0c09b96842d9cb83bc76b772ebb20305067a873f327b2d9a2c238f31642f9",
+      "llvm_ir_sha256": "0ea3bcee789cabd6d53f5d48711fc46fdb2be7ad3c1bf70d14216f990a24391a",
+      "edge_endpoint_nodes": 15,
+      "edge_distance_counts": {
+        "0": 14,
+        "1": 3
+      },
+      "edge_latency_counts": {
+        "1": 17
+      }
+    },
+    {
+      "prefix": "benchmarks/sqrt/isqrt321",
+      "node_records": 8,
+      "edge_records": 12,
+      "files": {
+        "constants": {
+          "sha256": "7837073fc54780207440b19c3611eb0aa32ac66ef0fc46095dd234d052a72557",
+          "matches_original_march": true,
+          "matches_original_initial": true,
+          "matches_original_august": true
+        },
+        "edges": {
+          "sha256": "c712dc58ef86c6b53f72c880c8eb810347d10ecb8aced4476ee1013d9daa9669",
+          "matches_original_march": true,
+          "matches_original_initial": true,
+          "matches_original_august": true
+        },
+        "livein_edges": {
+          "sha256": "e65a7dad3b78115c85e944add330bf6ea14d8d1477a5c02ed9f93df71501d8e5",
+          "matches_original_march": true,
+          "matches_original_initial": true,
+          "matches_original_august": true
+        },
+        "liveinnodes": {
+          "sha256": "9c20876f6175dbd9ea276310e90167a84c50745f575190042696c4e12154cdec",
+          "matches_original_march": true,
+          "matches_original_initial": true,
+          "matches_original_august": true
+        },
+        "liveout_edges": {
+          "sha256": "19a96b0e86c5901b3fe29269a2b63b61b21c01f821c415124e3eea1ffb0a0fbb",
+          "matches_original_march": true,
+          "matches_original_initial": true,
+          "matches_original_august": true
+        },
+        "liveoutnodes": {
+          "sha256": "420002158111bff8adb3347d84029e480f45e60e1869b454b6adac3345f9f7d4",
+          "matches_original_march": true,
+          "matches_original_initial": true,
+          "matches_original_august": true
+        },
+        "loop_graph.dot": {
+          "sha256": "0972f004ec444166c1f38c41ae61a23260cc511cf819216d58db1e8558d16ca4",
+          "matches_original_march": true,
+          "matches_original_initial": true,
+          "matches_original_august": true
+        },
+        "nodes": {
+          "sha256": "7ef557db4b72e184319ed1533b262419a9ed6b3128f20e5948f007d3bdd0d4fe",
+          "matches_original_march": true,
+          "matches_original_initial": true,
+          "matches_original_august": true
+        }
+      },
+      "source_path": "benchmarks/sqrt/main.c",
+      "function": "isqrt32",
+      "loop_source_line": 49,
+      "date_input_verified": false,
+      "artifact_evidence": "INDEPENDENT_EVALUATION",
+      "source_url": "https://github.com/CristianTirelli/SAT-MapIt-Lite/blob/65f042e4f1e8cf488b366cbc58a5daeea9a308f4/benchmarks/sqrt/main.c#L49",
+      "historical_tree": "https://github.com/CristianTirelli/SAT-MapIt/tree/4c2b09452f6cfccd708449da9a2630a39fd32833/benchmarks/sqrt",
+      "llvm_ir_path": "benchmarks/sqrt/main.ll",
+      "source_sha256": "dc1fd25f4942236d3cf99c50a073efbec65d44b15c7a387125be79c0d9ba7cf5",
+      "llvm_ir_sha256": "81891a997e6b7d8e1cb060808b3244056b574b50b64e45f024a5004eba414467",
+      "edge_endpoint_nodes": 8,
+      "edge_distance_counts": {
+        "0": 10,
+        "1": 2
+      },
+      "edge_latency_counts": {
+        "1": 12
+      }
+    }
+  ],
+  "configurations": [
+    {
+      "benchmark_id": "sha",
+      "architecture_id": "2x2",
+      "classification": "BLOCKED",
+      "blockers": [
+        "DATE_INPUT",
+        "DATE_TOOL_VERSIONS",
+        "BASELINE_PROTOCOL",
+        "DATE_HARDWARE_SEMANTICS",
+        "DATE_RUNNER",
+        "REVIEW"
+      ],
+      "published_result": {
+        "file": "PAPER_REFERENCE_RESULTS.csv",
+        "figure_panel": "Fig. 6, 2x2",
+        "runtime_table": "Table I"
+      }
+    },
+    {
+      "benchmark_id": "gsm",
+      "architecture_id": "2x2",
+      "classification": "BLOCKED",
+      "blockers": [
+        "DATE_INPUT",
+        "DATE_TOOL_VERSIONS",
+        "BASELINE_PROTOCOL",
+        "DATE_HARDWARE_SEMANTICS",
+        "DATE_RUNNER",
+        "REVIEW"
+      ],
+      "published_result": {
+        "file": "PAPER_REFERENCE_RESULTS.csv",
+        "figure_panel": "Fig. 6, 2x2",
+        "runtime_table": "Table I"
+      }
+    },
+    {
+      "benchmark_id": "patricia",
+      "architecture_id": "2x2",
+      "classification": "BLOCKED",
+      "blockers": [
+        "DATE_INPUT",
+        "DATE_TOOL_VERSIONS",
+        "BASELINE_PROTOCOL",
+        "DATE_HARDWARE_SEMANTICS",
+        "DATE_RUNNER",
+        "REVIEW"
+      ],
+      "published_result": {
+        "file": "PAPER_REFERENCE_RESULTS.csv",
+        "figure_panel": "Fig. 6, 2x2",
+        "runtime_table": "Table I"
+      }
+    },
+    {
+      "benchmark_id": "bitcount",
+      "architecture_id": "2x2",
+      "classification": "BLOCKED",
+      "blockers": [
+        "DATE_INPUT",
+        "DATE_TOOL_VERSIONS",
+        "BASELINE_PROTOCOL",
+        "DATE_HARDWARE_SEMANTICS",
+        "DATE_RUNNER",
+        "REVIEW"
+      ],
+      "published_result": {
+        "file": "PAPER_REFERENCE_RESULTS.csv",
+        "figure_panel": "Fig. 6, 2x2",
+        "runtime_table": "Table I"
+      }
+    },
+    {
+      "benchmark_id": "backprop",
+      "architecture_id": "2x2",
+      "classification": "BLOCKED",
+      "blockers": [
+        "DATE_INPUT",
+        "DATE_TOOL_VERSIONS",
+        "BASELINE_PROTOCOL",
+        "DATE_HARDWARE_SEMANTICS",
+        "DATE_RUNNER",
+        "REVIEW"
+      ],
+      "published_result": {
+        "file": "PAPER_REFERENCE_RESULTS.csv",
+        "figure_panel": "Fig. 6, 2x2",
+        "runtime_table": "Table I"
+      }
+    },
+    {
+      "benchmark_id": "nw",
+      "architecture_id": "2x2",
+      "classification": "BLOCKED",
+      "blockers": [
+        "DATE_INPUT",
+        "DATE_TOOL_VERSIONS",
+        "BASELINE_PROTOCOL",
+        "DATE_HARDWARE_SEMANTICS",
+        "DATE_RUNNER",
+        "REVIEW"
+      ],
+      "published_result": {
+        "file": "PAPER_REFERENCE_RESULTS.csv",
+        "figure_panel": "Fig. 6, 2x2",
+        "runtime_table": "Table I"
+      }
+    },
+    {
+      "benchmark_id": "srand",
+      "architecture_id": "2x2",
+      "classification": "BLOCKED",
+      "blockers": [
+        "DATE_INPUT",
+        "DATE_TOOL_VERSIONS",
+        "BASELINE_PROTOCOL",
+        "DATE_HARDWARE_SEMANTICS",
+        "DATE_RUNNER",
+        "REVIEW"
+      ],
+      "published_result": {
+        "file": "PAPER_REFERENCE_RESULTS.csv",
+        "figure_panel": "Fig. 6, 2x2",
+        "runtime_table": "Table I"
+      }
+    },
+    {
+      "benchmark_id": "hotspot",
+      "architecture_id": "2x2",
+      "classification": "BLOCKED",
+      "blockers": [
+        "DATE_INPUT",
+        "DATE_TOOL_VERSIONS",
+        "BASELINE_PROTOCOL",
+        "DATE_HARDWARE_SEMANTICS",
+        "DATE_RUNNER",
+        "REVIEW"
+      ],
+      "published_result": {
+        "file": "PAPER_REFERENCE_RESULTS.csv",
+        "figure_panel": "Fig. 6, 2x2",
+        "runtime_table": "Table I"
+      }
+    },
+    {
+      "benchmark_id": "sha2",
+      "architecture_id": "2x2",
+      "classification": "BLOCKED",
+      "blockers": [
+        "DATE_INPUT",
+        "DATE_TOOL_VERSIONS",
+        "BASELINE_PROTOCOL",
+        "DATE_HARDWARE_SEMANTICS",
+        "DATE_RUNNER",
+        "REVIEW"
+      ],
+      "published_result": {
+        "file": "PAPER_REFERENCE_RESULTS.csv",
+        "figure_panel": "Fig. 6, 2x2",
+        "runtime_table": "Table I"
+      }
+    },
+    {
+      "benchmark_id": "basicmath",
+      "architecture_id": "2x2",
+      "classification": "BLOCKED",
+      "blockers": [
+        "DATE_INPUT",
+        "DATE_TOOL_VERSIONS",
+        "BASELINE_PROTOCOL",
+        "DATE_HARDWARE_SEMANTICS",
+        "DATE_RUNNER",
+        "REVIEW"
+      ],
+      "published_result": {
+        "file": "PAPER_REFERENCE_RESULTS.csv",
+        "figure_panel": "Fig. 6, 2x2",
+        "runtime_table": "Table I"
+      }
+    },
+    {
+      "benchmark_id": "stringsearch",
+      "architecture_id": "2x2",
+      "classification": "BLOCKED",
+      "blockers": [
+        "DATE_INPUT",
+        "DATE_TOOL_VERSIONS",
+        "BASELINE_PROTOCOL",
+        "DATE_HARDWARE_SEMANTICS",
+        "DATE_RUNNER",
+        "REVIEW"
+      ],
+      "published_result": {
+        "file": "PAPER_REFERENCE_RESULTS.csv",
+        "figure_panel": "Fig. 6, 2x2",
+        "runtime_table": "Table I"
+      }
+    },
+    {
+      "benchmark_id": "sha",
+      "architecture_id": "3x3",
+      "classification": "BLOCKED",
+      "blockers": [
+        "DATE_INPUT",
+        "DATE_TOOL_VERSIONS",
+        "BASELINE_PROTOCOL",
+        "DATE_HARDWARE_SEMANTICS",
+        "DATE_RUNNER",
+        "REVIEW"
+      ],
+      "published_result": {
+        "file": "PAPER_REFERENCE_RESULTS.csv",
+        "figure_panel": "Fig. 6, 3x3",
+        "runtime_table": "Table II"
+      }
+    },
+    {
+      "benchmark_id": "gsm",
+      "architecture_id": "3x3",
+      "classification": "BLOCKED",
+      "blockers": [
+        "DATE_INPUT",
+        "DATE_TOOL_VERSIONS",
+        "BASELINE_PROTOCOL",
+        "DATE_HARDWARE_SEMANTICS",
+        "DATE_RUNNER",
+        "REVIEW"
+      ],
+      "published_result": {
+        "file": "PAPER_REFERENCE_RESULTS.csv",
+        "figure_panel": "Fig. 6, 3x3",
+        "runtime_table": "Table II"
+      }
+    },
+    {
+      "benchmark_id": "patricia",
+      "architecture_id": "3x3",
+      "classification": "BLOCKED",
+      "blockers": [
+        "DATE_INPUT",
+        "DATE_TOOL_VERSIONS",
+        "BASELINE_PROTOCOL",
+        "DATE_HARDWARE_SEMANTICS",
+        "DATE_RUNNER",
+        "REVIEW"
+      ],
+      "published_result": {
+        "file": "PAPER_REFERENCE_RESULTS.csv",
+        "figure_panel": "Fig. 6, 3x3",
+        "runtime_table": "Table II"
+      }
+    },
+    {
+      "benchmark_id": "bitcount",
+      "architecture_id": "3x3",
+      "classification": "BLOCKED",
+      "blockers": [
+        "DATE_INPUT",
+        "DATE_TOOL_VERSIONS",
+        "BASELINE_PROTOCOL",
+        "DATE_HARDWARE_SEMANTICS",
+        "DATE_RUNNER",
+        "REVIEW"
+      ],
+      "published_result": {
+        "file": "PAPER_REFERENCE_RESULTS.csv",
+        "figure_panel": "Fig. 6, 3x3",
+        "runtime_table": "Table II"
+      }
+    },
+    {
+      "benchmark_id": "backprop",
+      "architecture_id": "3x3",
+      "classification": "BLOCKED",
+      "blockers": [
+        "DATE_INPUT",
+        "DATE_TOOL_VERSIONS",
+        "BASELINE_PROTOCOL",
+        "DATE_HARDWARE_SEMANTICS",
+        "DATE_RUNNER",
+        "REVIEW"
+      ],
+      "published_result": {
+        "file": "PAPER_REFERENCE_RESULTS.csv",
+        "figure_panel": "Fig. 6, 3x3",
+        "runtime_table": "Table II"
+      }
+    },
+    {
+      "benchmark_id": "nw",
+      "architecture_id": "3x3",
+      "classification": "BLOCKED",
+      "blockers": [
+        "DATE_INPUT",
+        "DATE_TOOL_VERSIONS",
+        "BASELINE_PROTOCOL",
+        "DATE_HARDWARE_SEMANTICS",
+        "DATE_RUNNER",
+        "REVIEW"
+      ],
+      "published_result": {
+        "file": "PAPER_REFERENCE_RESULTS.csv",
+        "figure_panel": "Fig. 6, 3x3",
+        "runtime_table": "Table II"
+      }
+    },
+    {
+      "benchmark_id": "srand",
+      "architecture_id": "3x3",
+      "classification": "BLOCKED",
+      "blockers": [
+        "DATE_INPUT",
+        "DATE_TOOL_VERSIONS",
+        "BASELINE_PROTOCOL",
+        "DATE_HARDWARE_SEMANTICS",
+        "DATE_RUNNER",
+        "REVIEW"
+      ],
+      "published_result": {
+        "file": "PAPER_REFERENCE_RESULTS.csv",
+        "figure_panel": "Fig. 6, 3x3",
+        "runtime_table": "Table II"
+      }
+    },
+    {
+      "benchmark_id": "hotspot",
+      "architecture_id": "3x3",
+      "classification": "BLOCKED",
+      "blockers": [
+        "DATE_INPUT",
+        "DATE_TOOL_VERSIONS",
+        "BASELINE_PROTOCOL",
+        "DATE_HARDWARE_SEMANTICS",
+        "DATE_RUNNER",
+        "REVIEW"
+      ],
+      "published_result": {
+        "file": "PAPER_REFERENCE_RESULTS.csv",
+        "figure_panel": "Fig. 6, 3x3",
+        "runtime_table": "Table II"
+      }
+    },
+    {
+      "benchmark_id": "sha2",
+      "architecture_id": "3x3",
+      "classification": "BLOCKED",
+      "blockers": [
+        "DATE_INPUT",
+        "DATE_TOOL_VERSIONS",
+        "BASELINE_PROTOCOL",
+        "DATE_HARDWARE_SEMANTICS",
+        "DATE_RUNNER",
+        "REVIEW"
+      ],
+      "published_result": {
+        "file": "PAPER_REFERENCE_RESULTS.csv",
+        "figure_panel": "Fig. 6, 3x3",
+        "runtime_table": "Table II"
+      }
+    },
+    {
+      "benchmark_id": "basicmath",
+      "architecture_id": "3x3",
+      "classification": "BLOCKED",
+      "blockers": [
+        "DATE_INPUT",
+        "DATE_TOOL_VERSIONS",
+        "BASELINE_PROTOCOL",
+        "DATE_HARDWARE_SEMANTICS",
+        "DATE_RUNNER",
+        "REVIEW"
+      ],
+      "published_result": {
+        "file": "PAPER_REFERENCE_RESULTS.csv",
+        "figure_panel": "Fig. 6, 3x3",
+        "runtime_table": "Table II"
+      }
+    },
+    {
+      "benchmark_id": "stringsearch",
+      "architecture_id": "3x3",
+      "classification": "BLOCKED",
+      "blockers": [
+        "DATE_INPUT",
+        "DATE_TOOL_VERSIONS",
+        "BASELINE_PROTOCOL",
+        "DATE_HARDWARE_SEMANTICS",
+        "DATE_RUNNER",
+        "REVIEW"
+      ],
+      "published_result": {
+        "file": "PAPER_REFERENCE_RESULTS.csv",
+        "figure_panel": "Fig. 6, 3x3",
+        "runtime_table": "Table II"
+      }
+    },
+    {
+      "benchmark_id": "sha",
+      "architecture_id": "4x4",
+      "classification": "BLOCKED",
+      "blockers": [
+        "DATE_INPUT",
+        "DATE_TOOL_VERSIONS",
+        "BASELINE_PROTOCOL",
+        "DATE_HARDWARE_SEMANTICS",
+        "DATE_RUNNER",
+        "REVIEW"
+      ],
+      "published_result": {
+        "file": "PAPER_REFERENCE_RESULTS.csv",
+        "figure_panel": "Fig. 6, 4x4",
+        "runtime_table": "Table III"
+      }
+    },
+    {
+      "benchmark_id": "gsm",
+      "architecture_id": "4x4",
+      "classification": "BLOCKED",
+      "blockers": [
+        "DATE_INPUT",
+        "DATE_TOOL_VERSIONS",
+        "BASELINE_PROTOCOL",
+        "DATE_HARDWARE_SEMANTICS",
+        "DATE_RUNNER",
+        "REVIEW"
+      ],
+      "published_result": {
+        "file": "PAPER_REFERENCE_RESULTS.csv",
+        "figure_panel": "Fig. 6, 4x4",
+        "runtime_table": "Table III"
+      }
+    },
+    {
+      "benchmark_id": "patricia",
+      "architecture_id": "4x4",
+      "classification": "BLOCKED",
+      "blockers": [
+        "DATE_INPUT",
+        "DATE_TOOL_VERSIONS",
+        "BASELINE_PROTOCOL",
+        "DATE_HARDWARE_SEMANTICS",
+        "DATE_RUNNER",
+        "REVIEW"
+      ],
+      "published_result": {
+        "file": "PAPER_REFERENCE_RESULTS.csv",
+        "figure_panel": "Fig. 6, 4x4",
+        "runtime_table": "Table III"
+      }
+    },
+    {
+      "benchmark_id": "bitcount",
+      "architecture_id": "4x4",
+      "classification": "BLOCKED",
+      "blockers": [
+        "DATE_INPUT",
+        "DATE_TOOL_VERSIONS",
+        "BASELINE_PROTOCOL",
+        "DATE_HARDWARE_SEMANTICS",
+        "DATE_RUNNER",
+        "REVIEW"
+      ],
+      "published_result": {
+        "file": "PAPER_REFERENCE_RESULTS.csv",
+        "figure_panel": "Fig. 6, 4x4",
+        "runtime_table": "Table III"
+      }
+    },
+    {
+      "benchmark_id": "backprop",
+      "architecture_id": "4x4",
+      "classification": "BLOCKED",
+      "blockers": [
+        "DATE_INPUT",
+        "DATE_TOOL_VERSIONS",
+        "BASELINE_PROTOCOL",
+        "DATE_HARDWARE_SEMANTICS",
+        "DATE_RUNNER",
+        "REVIEW"
+      ],
+      "published_result": {
+        "file": "PAPER_REFERENCE_RESULTS.csv",
+        "figure_panel": "Fig. 6, 4x4",
+        "runtime_table": "Table III"
+      }
+    },
+    {
+      "benchmark_id": "nw",
+      "architecture_id": "4x4",
+      "classification": "BLOCKED",
+      "blockers": [
+        "DATE_INPUT",
+        "DATE_TOOL_VERSIONS",
+        "BASELINE_PROTOCOL",
+        "DATE_HARDWARE_SEMANTICS",
+        "DATE_RUNNER",
+        "REVIEW"
+      ],
+      "published_result": {
+        "file": "PAPER_REFERENCE_RESULTS.csv",
+        "figure_panel": "Fig. 6, 4x4",
+        "runtime_table": "Table III"
+      }
+    },
+    {
+      "benchmark_id": "srand",
+      "architecture_id": "4x4",
+      "classification": "BLOCKED",
+      "blockers": [
+        "DATE_INPUT",
+        "DATE_TOOL_VERSIONS",
+        "BASELINE_PROTOCOL",
+        "DATE_HARDWARE_SEMANTICS",
+        "DATE_RUNNER",
+        "REVIEW"
+      ],
+      "published_result": {
+        "file": "PAPER_REFERENCE_RESULTS.csv",
+        "figure_panel": "Fig. 6, 4x4",
+        "runtime_table": "Table III"
+      }
+    },
+    {
+      "benchmark_id": "hotspot",
+      "architecture_id": "4x4",
+      "classification": "BLOCKED",
+      "blockers": [
+        "DATE_INPUT",
+        "DATE_TOOL_VERSIONS",
+        "BASELINE_PROTOCOL",
+        "DATE_HARDWARE_SEMANTICS",
+        "DATE_RUNNER",
+        "REVIEW"
+      ],
+      "published_result": {
+        "file": "PAPER_REFERENCE_RESULTS.csv",
+        "figure_panel": "Fig. 6, 4x4",
+        "runtime_table": "Table III"
+      }
+    },
+    {
+      "benchmark_id": "sha2",
+      "architecture_id": "4x4",
+      "classification": "BLOCKED",
+      "blockers": [
+        "DATE_INPUT",
+        "DATE_TOOL_VERSIONS",
+        "BASELINE_PROTOCOL",
+        "DATE_HARDWARE_SEMANTICS",
+        "DATE_RUNNER",
+        "REVIEW"
+      ],
+      "published_result": {
+        "file": "PAPER_REFERENCE_RESULTS.csv",
+        "figure_panel": "Fig. 6, 4x4",
+        "runtime_table": "Table III"
+      }
+    },
+    {
+      "benchmark_id": "basicmath",
+      "architecture_id": "4x4",
+      "classification": "BLOCKED",
+      "blockers": [
+        "DATE_INPUT",
+        "DATE_TOOL_VERSIONS",
+        "BASELINE_PROTOCOL",
+        "DATE_HARDWARE_SEMANTICS",
+        "DATE_RUNNER",
+        "REVIEW"
+      ],
+      "published_result": {
+        "file": "PAPER_REFERENCE_RESULTS.csv",
+        "figure_panel": "Fig. 6, 4x4",
+        "runtime_table": "Table III"
+      }
+    },
+    {
+      "benchmark_id": "stringsearch",
+      "architecture_id": "4x4",
+      "classification": "BLOCKED",
+      "blockers": [
+        "DATE_INPUT",
+        "DATE_TOOL_VERSIONS",
+        "BASELINE_PROTOCOL",
+        "DATE_HARDWARE_SEMANTICS",
+        "DATE_RUNNER",
+        "REVIEW"
+      ],
+      "published_result": {
+        "file": "PAPER_REFERENCE_RESULTS.csv",
+        "figure_panel": "Fig. 6, 4x4",
+        "runtime_table": "Table III"
+      }
+    },
+    {
+      "benchmark_id": "sha",
+      "architecture_id": "5x5",
+      "classification": "BLOCKED",
+      "blockers": [
+        "DATE_INPUT",
+        "DATE_TOOL_VERSIONS",
+        "BASELINE_PROTOCOL",
+        "DATE_HARDWARE_SEMANTICS",
+        "DATE_RUNNER",
+        "REVIEW"
+      ],
+      "published_result": {
+        "file": "PAPER_REFERENCE_RESULTS.csv",
+        "figure_panel": "Fig. 6, 5x5",
+        "runtime_table": "Table IV"
+      }
+    },
+    {
+      "benchmark_id": "gsm",
+      "architecture_id": "5x5",
+      "classification": "BLOCKED",
+      "blockers": [
+        "DATE_INPUT",
+        "DATE_TOOL_VERSIONS",
+        "BASELINE_PROTOCOL",
+        "DATE_HARDWARE_SEMANTICS",
+        "DATE_RUNNER",
+        "REVIEW"
+      ],
+      "published_result": {
+        "file": "PAPER_REFERENCE_RESULTS.csv",
+        "figure_panel": "Fig. 6, 5x5",
+        "runtime_table": "Table IV"
+      }
+    },
+    {
+      "benchmark_id": "patricia",
+      "architecture_id": "5x5",
+      "classification": "BLOCKED",
+      "blockers": [
+        "DATE_INPUT",
+        "DATE_TOOL_VERSIONS",
+        "BASELINE_PROTOCOL",
+        "DATE_HARDWARE_SEMANTICS",
+        "DATE_RUNNER",
+        "REVIEW"
+      ],
+      "published_result": {
+        "file": "PAPER_REFERENCE_RESULTS.csv",
+        "figure_panel": "Fig. 6, 5x5",
+        "runtime_table": "Table IV"
+      }
+    },
+    {
+      "benchmark_id": "bitcount",
+      "architecture_id": "5x5",
+      "classification": "BLOCKED",
+      "blockers": [
+        "DATE_INPUT",
+        "DATE_TOOL_VERSIONS",
+        "BASELINE_PROTOCOL",
+        "DATE_HARDWARE_SEMANTICS",
+        "DATE_RUNNER",
+        "REVIEW"
+      ],
+      "published_result": {
+        "file": "PAPER_REFERENCE_RESULTS.csv",
+        "figure_panel": "Fig. 6, 5x5",
+        "runtime_table": "Table IV"
+      }
+    },
+    {
+      "benchmark_id": "backprop",
+      "architecture_id": "5x5",
+      "classification": "BLOCKED",
+      "blockers": [
+        "DATE_INPUT",
+        "DATE_TOOL_VERSIONS",
+        "BASELINE_PROTOCOL",
+        "DATE_HARDWARE_SEMANTICS",
+        "DATE_RUNNER",
+        "REVIEW"
+      ],
+      "published_result": {
+        "file": "PAPER_REFERENCE_RESULTS.csv",
+        "figure_panel": "Fig. 6, 5x5",
+        "runtime_table": "Table IV"
+      }
+    },
+    {
+      "benchmark_id": "nw",
+      "architecture_id": "5x5",
+      "classification": "BLOCKED",
+      "blockers": [
+        "DATE_INPUT",
+        "DATE_TOOL_VERSIONS",
+        "BASELINE_PROTOCOL",
+        "DATE_HARDWARE_SEMANTICS",
+        "DATE_RUNNER",
+        "REVIEW"
+      ],
+      "published_result": {
+        "file": "PAPER_REFERENCE_RESULTS.csv",
+        "figure_panel": "Fig. 6, 5x5",
+        "runtime_table": "Table IV"
+      }
+    },
+    {
+      "benchmark_id": "srand",
+      "architecture_id": "5x5",
+      "classification": "BLOCKED",
+      "blockers": [
+        "DATE_INPUT",
+        "DATE_TOOL_VERSIONS",
+        "BASELINE_PROTOCOL",
+        "DATE_HARDWARE_SEMANTICS",
+        "DATE_RUNNER",
+        "REVIEW"
+      ],
+      "published_result": {
+        "file": "PAPER_REFERENCE_RESULTS.csv",
+        "figure_panel": "Fig. 6, 5x5",
+        "runtime_table": "Table IV"
+      }
+    },
+    {
+      "benchmark_id": "hotspot",
+      "architecture_id": "5x5",
+      "classification": "BLOCKED",
+      "blockers": [
+        "DATE_INPUT",
+        "DATE_TOOL_VERSIONS",
+        "BASELINE_PROTOCOL",
+        "DATE_HARDWARE_SEMANTICS",
+        "DATE_RUNNER",
+        "REVIEW"
+      ],
+      "published_result": {
+        "file": "PAPER_REFERENCE_RESULTS.csv",
+        "figure_panel": "Fig. 6, 5x5",
+        "runtime_table": "Table IV"
+      }
+    },
+    {
+      "benchmark_id": "sha2",
+      "architecture_id": "5x5",
+      "classification": "BLOCKED",
+      "blockers": [
+        "DATE_INPUT",
+        "DATE_TOOL_VERSIONS",
+        "BASELINE_PROTOCOL",
+        "DATE_HARDWARE_SEMANTICS",
+        "DATE_RUNNER",
+        "REVIEW"
+      ],
+      "published_result": {
+        "file": "PAPER_REFERENCE_RESULTS.csv",
+        "figure_panel": "Fig. 6, 5x5",
+        "runtime_table": "Table IV"
+      }
+    },
+    {
+      "benchmark_id": "basicmath",
+      "architecture_id": "5x5",
+      "classification": "BLOCKED",
+      "blockers": [
+        "DATE_INPUT",
+        "DATE_TOOL_VERSIONS",
+        "BASELINE_PROTOCOL",
+        "DATE_HARDWARE_SEMANTICS",
+        "DATE_RUNNER",
+        "REVIEW"
+      ],
+      "published_result": {
+        "file": "PAPER_REFERENCE_RESULTS.csv",
+        "figure_panel": "Fig. 6, 5x5",
+        "runtime_table": "Table IV"
+      }
+    },
+    {
+      "benchmark_id": "stringsearch",
+      "architecture_id": "5x5",
+      "classification": "BLOCKED",
+      "blockers": [
+        "DATE_INPUT",
+        "DATE_TOOL_VERSIONS",
+        "BASELINE_PROTOCOL",
+        "DATE_HARDWARE_SEMANTICS",
+        "DATE_RUNNER",
+        "REVIEW"
+      ],
+      "published_result": {
+        "file": "PAPER_REFERENCE_RESULTS.csv",
+        "figure_panel": "Fig. 6, 5x5",
+        "runtime_table": "Table IV"
+      }
+    }
+  ],
+  "counts": {
+    "date_benchmarks": 11,
+    "date_configurations": 44,
+    "exact": 0,
+    "equivalent": 0,
+    "blocked_date_runs": 44,
+    "partial_input_candidates": 6,
+    "blocked_inputs": 5
+  },
+  "results": {
+    "published_date_reference": "PAPER_REFERENCE_RESULTS.csv",
+    "reproduced_baseline_run_count": 0,
+    "our_implementation_run_count": 0
+  },
+  "ccf_historical_dfg_candidates": [
+    {
+      "node": {
+        "path": "work/benchmarks/MiBench/basicmath-CCF/basicmath13/CGRAExec/L1/loop32_node.txt",
+        "records": 27,
+        "sha256": "36d209c95f5def65057bf0bac461395d51bb5fa92211f15b098f47fbde11ea48",
+        "source_url": "https://github.com/MPSLab-ASU/ccf/blob/1dd8772d88d867b6051226ed273f4109da41099f/work/benchmarks/MiBench/basicmath-CCF/basicmath13/CGRAExec/L1/loop32_node.txt"
+      },
+      "edge": {
+        "path": "work/benchmarks/MiBench/basicmath-CCF/basicmath13/CGRAExec/L1/loop32_edge.txt",
+        "records": 39,
+        "sha256": "569c77368198db817f43c0704f6a759b62d5b4bdecbbd9c253d34d66d4ece333",
+        "source_url": "https://github.com/MPSLab-ASU/ccf/blob/1dd8772d88d867b6051226ed273f4109da41099f/work/benchmarks/MiBench/basicmath-CCF/basicmath13/CGRAExec/L1/loop32_edge.txt"
+      },
+      "normalized_nonconstant_nodes": 19,
+      "normalized_edges_between_nonconstant_nodes": 24,
+      "normalized_edge_types": {
+        "TRU": 23,
+        "PRE": 1
+      },
+      "benchmark_family": "basicmath",
+      "source_commit": "1dd8772d88d867b6051226ed273f4109da41099f",
+      "artifact_evidence": "PARTIAL_REPRODUCTION",
+      "date_input_verified": false
+    },
+    {
+      "node": {
+        "path": "work/benchmarks/MiBench/basicmath-CCF/basicmath13/CGRAExec/L2/loop32_node.txt",
+        "records": 27,
+        "sha256": "fb66f8fe1561b2f557e72465caaca5b595dd6e730b1dda60255381f2a7c0caa8",
+        "source_url": "https://github.com/MPSLab-ASU/ccf/blob/1dd8772d88d867b6051226ed273f4109da41099f/work/benchmarks/MiBench/basicmath-CCF/basicmath13/CGRAExec/L2/loop32_node.txt"
+      },
+      "edge": {
+        "path": "work/benchmarks/MiBench/basicmath-CCF/basicmath13/CGRAExec/L2/loop32_edge.txt",
+        "records": 39,
+        "sha256": "569c77368198db817f43c0704f6a759b62d5b4bdecbbd9c253d34d66d4ece333",
+        "source_url": "https://github.com/MPSLab-ASU/ccf/blob/1dd8772d88d867b6051226ed273f4109da41099f/work/benchmarks/MiBench/basicmath-CCF/basicmath13/CGRAExec/L2/loop32_edge.txt"
+      },
+      "normalized_nonconstant_nodes": 19,
+      "normalized_edges_between_nonconstant_nodes": 24,
+      "normalized_edge_types": {
+        "TRU": 23,
+        "PRE": 1
+      },
+      "benchmark_family": "basicmath",
+      "source_commit": "1dd8772d88d867b6051226ed273f4109da41099f",
+      "artifact_evidence": "PARTIAL_REPRODUCTION",
+      "date_input_verified": false
+    },
+    {
+      "node": {
+        "path": "work/benchmarks/MiBench/bitcount-CCF/bitcount19/CGRAExec/L1/loop52_node.txt",
+        "records": 41,
+        "sha256": "a46de88f7bf934511faaa671618096540d7d2ef683e2f7db33e3422961f1b1ff",
+        "source_url": "https://github.com/MPSLab-ASU/ccf/blob/1dd8772d88d867b6051226ed273f4109da41099f/work/benchmarks/MiBench/bitcount-CCF/bitcount19/CGRAExec/L1/loop52_node.txt"
+      },
+      "edge": {
+        "path": "work/benchmarks/MiBench/bitcount-CCF/bitcount19/CGRAExec/L1/loop52_edge.txt",
+        "records": 52,
+        "sha256": "7783d0943dc5e85e899a95b30f2a4e50a4736b54ede8c7c70b293fcad678738a",
+        "source_url": "https://github.com/MPSLab-ASU/ccf/blob/1dd8772d88d867b6051226ed273f4109da41099f/work/benchmarks/MiBench/bitcount-CCF/bitcount19/CGRAExec/L1/loop52_edge.txt"
+      },
+      "normalized_nonconstant_nodes": 26,
+      "normalized_edges_between_nonconstant_nodes": 32,
+      "normalized_edge_types": {
+        "TRU": 32
+      },
+      "benchmark_family": "bitcount",
+      "source_commit": "1dd8772d88d867b6051226ed273f4109da41099f",
+      "artifact_evidence": "PARTIAL_REPRODUCTION",
+      "date_input_verified": false
+    },
+    {
+      "node": {
+        "path": "work/benchmarks/MiBench/bitcount-CCF/bitcount22/CGRAExec/L1/loop64_node.txt",
+        "records": 57,
+        "sha256": "df8efcfc114e6894c327e512a8e4d1c60b9ecf2346bddb1e2999096eeb0ba7f1",
+        "source_url": "https://github.com/MPSLab-ASU/ccf/blob/1dd8772d88d867b6051226ed273f4109da41099f/work/benchmarks/MiBench/bitcount-CCF/bitcount22/CGRAExec/L1/loop64_node.txt"
+      },
+      "edge": {
+        "path": "work/benchmarks/MiBench/bitcount-CCF/bitcount22/CGRAExec/L1/loop64_edge.txt",
+        "records": 64,
+        "sha256": "8d6ca4acd920a524f7c140ed30d19c01190024fd6ff6bc0ec7b1f91bb53b9ee5",
+        "source_url": "https://github.com/MPSLab-ASU/ccf/blob/1dd8772d88d867b6051226ed273f4109da41099f/work/benchmarks/MiBench/bitcount-CCF/bitcount22/CGRAExec/L1/loop64_edge.txt"
+      },
+      "normalized_nonconstant_nodes": 36,
+      "normalized_edges_between_nonconstant_nodes": 40,
+      "normalized_edge_types": {
+        "LRE": 4,
+        "TRU": 36
+      },
+      "benchmark_family": "bitcount",
+      "source_commit": "1dd8772d88d867b6051226ed273f4109da41099f",
+      "artifact_evidence": "PARTIAL_REPRODUCTION",
+      "date_input_verified": false
+    },
+    {
+      "node": {
+        "path": "work/benchmarks/MiBench/bitcount-CCF/bitcount23/CGRAExec/L1/loop64_node.txt",
+        "records": 57,
+        "sha256": "435b44f8f2800af6b5bd8c761c807a504bb640546d04412d9e86a4ce960eb436",
+        "source_url": "https://github.com/MPSLab-ASU/ccf/blob/1dd8772d88d867b6051226ed273f4109da41099f/work/benchmarks/MiBench/bitcount-CCF/bitcount23/CGRAExec/L1/loop64_node.txt"
+      },
+      "edge": {
+        "path": "work/benchmarks/MiBench/bitcount-CCF/bitcount23/CGRAExec/L1/loop64_edge.txt",
+        "records": 64,
+        "sha256": "679eeb6595c44c6ebea457e43d62ef86a7d845dae33241bc85d9b1a8a0453e4d",
+        "source_url": "https://github.com/MPSLab-ASU/ccf/blob/1dd8772d88d867b6051226ed273f4109da41099f/work/benchmarks/MiBench/bitcount-CCF/bitcount23/CGRAExec/L1/loop64_edge.txt"
+      },
+      "normalized_nonconstant_nodes": 36,
+      "normalized_edges_between_nonconstant_nodes": 40,
+      "normalized_edge_types": {
+        "LRE": 4,
+        "TRU": 36
+      },
+      "benchmark_family": "bitcount",
+      "source_commit": "1dd8772d88d867b6051226ed273f4109da41099f",
+      "artifact_evidence": "PARTIAL_REPRODUCTION",
+      "date_input_verified": false
+    },
+    {
+      "node": {
+        "path": "work/benchmarks/MiBench/bitcount-CCF/bitcount4/CGRAExec/L1/loop42_node.txt",
+        "records": 32,
+        "sha256": "823c81df777dbd467e6a7f376718c87ac2eba9a2204e618214bd0c13bb6002da",
+        "source_url": "https://github.com/MPSLab-ASU/ccf/blob/1dd8772d88d867b6051226ed273f4109da41099f/work/benchmarks/MiBench/bitcount-CCF/bitcount4/CGRAExec/L1/loop42_node.txt"
+      },
+      "edge": {
+        "path": "work/benchmarks/MiBench/bitcount-CCF/bitcount4/CGRAExec/L1/loop42_edge.txt",
+        "records": 40,
+        "sha256": "229ebd385427b165b98c6e835c09afe4a83299a780e0d702fd061e61221eb9df",
+        "source_url": "https://github.com/MPSLab-ASU/ccf/blob/1dd8772d88d867b6051226ed273f4109da41099f/work/benchmarks/MiBench/bitcount-CCF/bitcount4/CGRAExec/L1/loop42_edge.txt"
+      },
+      "normalized_nonconstant_nodes": 20,
+      "normalized_edges_between_nonconstant_nodes": 25,
+      "normalized_edge_types": {
+        "SRE": 2,
+        "TRU": 21,
+        "PRE": 2
+      },
+      "benchmark_family": "bitcount",
+      "source_commit": "1dd8772d88d867b6051226ed273f4109da41099f",
+      "artifact_evidence": "PARTIAL_REPRODUCTION",
+      "date_input_verified": false
+    },
+    {
+      "node": {
+        "path": "work/benchmarks/MiBench/bitcount-CCF/bitcount7/CGRAExec/L1/loop64_node.txt",
+        "records": 57,
+        "sha256": "435b44f8f2800af6b5bd8c761c807a504bb640546d04412d9e86a4ce960eb436",
+        "source_url": "https://github.com/MPSLab-ASU/ccf/blob/1dd8772d88d867b6051226ed273f4109da41099f/work/benchmarks/MiBench/bitcount-CCF/bitcount7/CGRAExec/L1/loop64_node.txt"
+      },
+      "edge": {
+        "path": "work/benchmarks/MiBench/bitcount-CCF/bitcount7/CGRAExec/L1/loop64_edge.txt",
+        "records": 64,
+        "sha256": "ad817e5b70e7b65756a1c6343827303a1f0464a375d62177d2dc26f5981973d2",
+        "source_url": "https://github.com/MPSLab-ASU/ccf/blob/1dd8772d88d867b6051226ed273f4109da41099f/work/benchmarks/MiBench/bitcount-CCF/bitcount7/CGRAExec/L1/loop64_edge.txt"
+      },
+      "normalized_nonconstant_nodes": 36,
+      "normalized_edges_between_nonconstant_nodes": 40,
+      "normalized_edge_types": {
+        "LRE": 4,
+        "TRU": 36
+      },
+      "benchmark_family": "bitcount",
+      "source_commit": "1dd8772d88d867b6051226ed273f4109da41099f",
+      "artifact_evidence": "PARTIAL_REPRODUCTION",
+      "date_input_verified": false
+    },
+    {
+      "node": {
+        "path": "work/benchmarks/MiBench/bitcount-CCF/bitcount7/CGRAExec/L2/loop64_node.txt",
+        "records": 57,
+        "sha256": "1adbdaa562f6f86f04d9335fa75c9516c10fbedc70a52ba657f904342c84cb9f",
+        "source_url": "https://github.com/MPSLab-ASU/ccf/blob/1dd8772d88d867b6051226ed273f4109da41099f/work/benchmarks/MiBench/bitcount-CCF/bitcount7/CGRAExec/L2/loop64_node.txt"
+      },
+      "edge": {
+        "path": "work/benchmarks/MiBench/bitcount-CCF/bitcount7/CGRAExec/L2/loop64_edge.txt",
+        "records": 64,
+        "sha256": "e5b781adb3e4a4270ddf1fa252cf089590deb60a7a05c637f4310aab2255d5ba",
+        "source_url": "https://github.com/MPSLab-ASU/ccf/blob/1dd8772d88d867b6051226ed273f4109da41099f/work/benchmarks/MiBench/bitcount-CCF/bitcount7/CGRAExec/L2/loop64_edge.txt"
+      },
+      "normalized_nonconstant_nodes": 36,
+      "normalized_edges_between_nonconstant_nodes": 40,
+      "normalized_edge_types": {
+        "LRE": 4,
+        "TRU": 36
+      },
+      "benchmark_family": "bitcount",
+      "source_commit": "1dd8772d88d867b6051226ed273f4109da41099f",
+      "artifact_evidence": "PARTIAL_REPRODUCTION",
+      "date_input_verified": false
+    },
+    {
+      "node": {
+        "path": "work/benchmarks/MiBench/bitcount-CCF/bitcount7/CGRAExec/L3/loop52_node.txt",
+        "records": 41,
+        "sha256": "10d4599e6eee9b881b2db8978a7d9874cdc724e60a6b6235cfea19a1abf5bf22",
+        "source_url": "https://github.com/MPSLab-ASU/ccf/blob/1dd8772d88d867b6051226ed273f4109da41099f/work/benchmarks/MiBench/bitcount-CCF/bitcount7/CGRAExec/L3/loop52_node.txt"
+      },
+      "edge": {
+        "path": "work/benchmarks/MiBench/bitcount-CCF/bitcount7/CGRAExec/L3/loop52_edge.txt",
+        "records": 52,
+        "sha256": "7783d0943dc5e85e899a95b30f2a4e50a4736b54ede8c7c70b293fcad678738a",
+        "source_url": "https://github.com/MPSLab-ASU/ccf/blob/1dd8772d88d867b6051226ed273f4109da41099f/work/benchmarks/MiBench/bitcount-CCF/bitcount7/CGRAExec/L3/loop52_edge.txt"
+      },
+      "normalized_nonconstant_nodes": 26,
+      "normalized_edges_between_nonconstant_nodes": 32,
+      "normalized_edge_types": {
+        "TRU": 32
+      },
+      "benchmark_family": "bitcount",
+      "source_commit": "1dd8772d88d867b6051226ed273f4109da41099f",
+      "artifact_evidence": "PARTIAL_REPRODUCTION",
+      "date_input_verified": false
+    },
+    {
+      "node": {
+        "path": "work/benchmarks/MiBench/bitcount-CCF/bitcount8/CGRAExec/L1/loop26_node.txt",
+        "records": 21,
+        "sha256": "11cb33cdf56dab41694d02123c97bcc7b4d8447603eccb0593da42700c679d78",
+        "source_url": "https://github.com/MPSLab-ASU/ccf/blob/1dd8772d88d867b6051226ed273f4109da41099f/work/benchmarks/MiBench/bitcount-CCF/bitcount8/CGRAExec/L1/loop26_node.txt"
+      },
+      "edge": {
+        "path": "work/benchmarks/MiBench/bitcount-CCF/bitcount8/CGRAExec/L1/loop26_edge.txt",
+        "records": 29,
+        "sha256": "e03ceb1a5dbf34eb748b102ef6776a27ebb3eb4799fd845439feb010f533d553",
+        "source_url": "https://github.com/MPSLab-ASU/ccf/blob/1dd8772d88d867b6051226ed273f4109da41099f/work/benchmarks/MiBench/bitcount-CCF/bitcount8/CGRAExec/L1/loop26_edge.txt"
+      },
+      "normalized_nonconstant_nodes": 14,
+      "normalized_edges_between_nonconstant_nodes": 18,
+      "normalized_edge_types": {
+        "TRU": 17,
+        "PRE": 1
+      },
+      "benchmark_family": "bitcount",
+      "source_commit": "1dd8772d88d867b6051226ed273f4109da41099f",
+      "artifact_evidence": "PARTIAL_REPRODUCTION",
+      "date_input_verified": false
+    },
+    {
+      "node": {
+        "path": "work/benchmarks/MiBench/bitcount-CCF/bitcount9/CGRAExec/L1/loop22_node.txt",
+        "records": 17,
+        "sha256": "0ebc1983d1286f17f8ea53cee7057e460bce3c236aeea39e8058905dc9ed624a",
+        "source_url": "https://github.com/MPSLab-ASU/ccf/blob/1dd8772d88d867b6051226ed273f4109da41099f/work/benchmarks/MiBench/bitcount-CCF/bitcount9/CGRAExec/L1/loop22_node.txt"
+      },
+      "edge": {
+        "path": "work/benchmarks/MiBench/bitcount-CCF/bitcount9/CGRAExec/L1/loop22_edge.txt",
+        "records": 21,
+        "sha256": "8dfcb997c24d0abeebdf2f7fc2d20a4b6b76d3d192626825e2c5badcc21e5382",
+        "source_url": "https://github.com/MPSLab-ASU/ccf/blob/1dd8772d88d867b6051226ed273f4109da41099f/work/benchmarks/MiBench/bitcount-CCF/bitcount9/CGRAExec/L1/loop22_edge.txt"
+      },
+      "normalized_nonconstant_nodes": 10,
+      "normalized_edges_between_nonconstant_nodes": 13,
+      "normalized_edge_types": {
+        "TRU": 12,
+        "PRE": 1
+      },
+      "benchmark_family": "bitcount",
+      "source_commit": "1dd8772d88d867b6051226ed273f4109da41099f",
+      "artifact_evidence": "PARTIAL_REPRODUCTION",
+      "date_input_verified": false
+    },
+    {
+      "node": {
+        "path": "work/benchmarks/MiBench/bitcount-CCF/bitcount9/CGRAExec/L2/loop22_node.txt",
+        "records": 17,
+        "sha256": "0fe68fafe4401bc314a565e73125db8274fc74013da0dc2fc3c5ebb9ed9bddb1",
+        "source_url": "https://github.com/MPSLab-ASU/ccf/blob/1dd8772d88d867b6051226ed273f4109da41099f/work/benchmarks/MiBench/bitcount-CCF/bitcount9/CGRAExec/L2/loop22_node.txt"
+      },
+      "edge": {
+        "path": "work/benchmarks/MiBench/bitcount-CCF/bitcount9/CGRAExec/L2/loop22_edge.txt",
+        "records": 21,
+        "sha256": "8dfcb997c24d0abeebdf2f7fc2d20a4b6b76d3d192626825e2c5badcc21e5382",
+        "source_url": "https://github.com/MPSLab-ASU/ccf/blob/1dd8772d88d867b6051226ed273f4109da41099f/work/benchmarks/MiBench/bitcount-CCF/bitcount9/CGRAExec/L2/loop22_edge.txt"
+      },
+      "normalized_nonconstant_nodes": 10,
+      "normalized_edges_between_nonconstant_nodes": 13,
+      "normalized_edge_types": {
+        "TRU": 12,
+        "PRE": 1
+      },
+      "benchmark_family": "bitcount",
+      "source_commit": "1dd8772d88d867b6051226ed273f4109da41099f",
+      "artifact_evidence": "PARTIAL_REPRODUCTION",
+      "date_input_verified": false
+    }
+  ],
+  "ccf_dfg_inventory_scope": "CCF v1.00 work/benchmarks/MiBench, CGRAExec/**/loop*_node.txt and matching edge files. Normalized counts exclude opcode 30 (constant_op) and edges with an endpoint outside the remaining node set, with no edge deduplication.",
+  "paper_method_example": {
+    "pdf_page": 2,
+    "figure": "Figure 2a–c",
+    "nodes": 11,
+    "edges": 14,
+    "forward_edges": 10,
+    "back_edges": 4,
+    "architecture_id": "2x2",
+    "published_example_ii": 3,
+    "classification": "PARTIAL_REPRODUCTION",
+    "included_in_date_experiment_matrix": false
+  },
+  "baseline_audit": {
+    "RAMP": {
+      "official_code_pins": [
+        "ccf_v1.00",
+        "ccf_v2.0"
+      ],
+      "date_commit": null,
+      "date_run_status": "BLOCKED",
+      "standalone": "Official source, makefile and documented DFG input entry point found. Build and run not tested in Stage 5A."
+    },
+    "PathSeeker": {
+      "official_code_pins": [],
+      "date_commit": null,
+      "date_run_status": "BLOCKED",
+      "standalone": "The PathSeeker paper describes a CCF implementation. No author-confirmed public source or executable found in the audited references."
+    }
+  }
+}
