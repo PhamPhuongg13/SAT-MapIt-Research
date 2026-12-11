@@ -1,11 +1,19 @@
-# Bàn giao Stage 4 sau correction
+# Nghiệm thu Stage 4
 
-**Trạng thái `READY_FOR_INDEPENDENT_RE_REVIEW`**
+**Trạng thái `APPROVED`**. Independent Re-review chấm Research Report **92/100**. Research Supervisor chấp thuận implementation tại [`004336d2bdc4ef18011577fa86837024e236ab54`](https://github.com/PhamPhuongg13/SAT-MapIt-Research/commit/004336d2bdc4ef18011577fa86837024e236ab54). [Bản ghi quyết định](SUPERVISOR_APPROVAL.md).
 
-Reviewed commit `2eff2099f89ff820483553010ee02ff33a886c10` nhận `CHANGES_REQUIRED` và 82/100. Branch `research/minimum-ii-correctness-audit` tiếp tục trực tiếp từ commit này. [Branch](https://github.com/PhamPhuongg13/SAT-MapIt-Research/tree/research/minimum-ii-correctness-audit).
+Commit closure chỉ cập nhật tài liệu và bằng chứng thực thi. Toàn bộ cây `src/` khớp checkpoint đã review. Hai bản sửa đã nghiệm thu xử lý DFS đệ quy và overflow khi tạo domain. [Phản hồi từng finding](INDEPENDENT_REVIEW_RESPONSE.md) · [Đặc tả và chứng minh](VERIFIED_MINIMUM_II.md).
 
-HIGH-01 dùng iterative SCC và cycle traversal, với witness đầu cuối trên đường dẫn 1.005 node dựng lại từ brief. HIGH-02 dùng offset time domains, với SAT và RA xác thực witness cho distance 2⁶³. Stage 1–3 và file học tập được giữ nguyên. Hai biến thể CE-004 qua parser và pinned starting-II routine đều trả start 3. Stage 4 và oracle trả minimum 2. [Phản hồi từng finding](INDEPENDENT_REVIEW_RESPONSE.md) · [Đặc tả và proof](VERIFIED_MINIMUM_II.md).
+## Phát hiện bổ sung CE-004-B
 
-Baseline 198 pass, reviewed Stage 4 241 pass, corrected Stage 4 256 pass. Không có oracle mismatch trong campaign cũ hay offset cross-check. Mutation 21/21, line coverage 99,32%, branch coverage 98,39% cho hai module Stage 4. Mười hình có HTML, SVG và PNG. Chromium SIGTRAP không tái lập trên môi trường đã ghi. [Báo cáo nghiên cứu](RESEARCH_REPORT.md) · [Code walkthrough](CODE_WALKTHROUGH.md) · [Audit và lệnh tái lập](FINAL_AUDIT_REPORT.md).
+Pinned official parser và `getStartingII()` trả **3** khi nạp node theo thứ tự `0,1,2` và **1** khi nạp theo thứ tự `2,0,1`. Cùng cạnh, distance và tên operation. Stage 4 trả minimum **2** ở cả hai lần. Hai thứ tự nạp do closure dựng từ mô tả của reviewer. Source trace và dữ liệu thực thi nằm trong CE-004 của báo cáo. [Research Report](RESEARCH_REPORT.md) · [Executable evidence](evidence/closure/reproduce_official_node_order.py) · [Actual output](evidence/closure/official-node-order.log).
 
-Files reviewer gốc chưa có. Fixtures re-review được dựng từ findings đã cung cấp. Điểm báo cáo ≥90/100 vẫn cần independent re-review. Không có bảo đảm runtime vô hạn tài nguyên hay hard timeout toàn pipeline. Capped results chỉ áp dụng cho miền II đã kiểm tra.
+## Kiểm tra cuối
+
+- Full regression **256 passed**, 0 skipped, exit 0, với cả hai upstream checkouts đã pin. [Log](evidence/closure/final-regression.log) · [Lệnh tái lập](FINAL_AUDIT_REPORT.md).
+- Relative links và figure embeds đã được kiểm tra. [Log](evidence/closure/link-check.log).
+- Reviewer gặp Chromium SIGTRAP khi tái xuất PNG, đã kiểm tra trực quan 10 PNG committed và tái xuất 10 SVG khớp từng byte. [Bản ghi quyết định](SUPERVISOR_APPROVAL.md).
+
+## Phạm vi nghiệm thu
+
+Correctness áp dụng cho **`M_abstract`, steady-state kernel**. Một kết quả minimum đòi hỏi witness và chứng minh loại mọi II nhỏ hơn. Search cap chỉ giới hạn phạm vi kết luận. Full assembly, global termination và hard timeout toàn pipeline nằm ngoài bảo đảm. Branch closure dành để Product Owner quyết định merge. [Code walkthrough](CODE_WALKTHROUGH.md).

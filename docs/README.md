@@ -28,11 +28,14 @@ Stage 2 kiểm định candidate-domain correctness, fixed-II existence complete
 
 ## Stage 4 — Minimum II Correctness
 
+**APPROVED** tại implementation checkpoint `004336d2bdc4ef18011577fa86837024e236ab54`. Independent Re-review chấm Research Report 92/100.
+
 - [Research report](04_minimum_ii_correctness/RESEARCH_REPORT.md)
 - [Verified specification](04_minimum_ii_correctness/VERIFIED_MINIMUM_II.md)
 - [Code walkthrough](04_minimum_ii_correctness/CODE_WALKTHROUGH.md)
 - [Final audit and evidence](04_minimum_ii_correctness/FINAL_AUDIT_REPORT.md)
 - [Closure report](04_minimum_ii_correctness/CLOSURE_REPORT.md)
+- [Supervisor Approval và kết quả Independent Re-review](04_minimum_ii_correctness/SUPERVISOR_APPROVAL.md)
 - [Independent review response](04_minimum_ii_correctness/INDEPENDENT_REVIEW_RESPONSE.md)
 
 ## Shared documents

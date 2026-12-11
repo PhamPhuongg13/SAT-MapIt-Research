@@ -29,11 +29,11 @@ Reviewed commit `2eff2099f89ff820483553010ee02ff33a886c10`, quyết định `CHA
 - **Regression và actual evidence** `test_official_parser_recurrence_variants` chạy riêng từng node/edge file bằng parser thật. [Fixture B](counterexamples/MII-CE-004-B.json) · [Full regression](evidence/re_review/full-regression.log).
 - **Remaining limitations** Phép tái lập dừng tại recurrence routine. Full compiler CLI và assembly là phạm vi riêng.
 
-## Research Report và diagram — OPEN cho independent scoring
+## Research Report và diagram — APPROVED ở independent re-review
 
 - **Severity** Báo cáo trước đạt 82/100 và cần re-review.
 - **Root cause** Ba counterexamples phụ thiếu trace hoàn chỉnh và hình đủ dữ liệu. Flowchart cũ chưa hiện đủ proof conditions.
 - **Changed files** `RESEARCH_REPORT.md`, `figures/`, walkthrough, đặc tả và audit evidence.
 - **Correction** CE-002/003/004 có tám bước triển khai đầy đủ, tables, DFG, topology hay mapping phù hợp và checks trên cùng input. Hình 10 hiện riêng SAT, UNSAT, UNKNOWN, hai trạng thái RA có provenance, unresolved, khi block, khi tăng II, cap và chứng nhận minimum.
 - **Actual evidence** Mười hình được kiểm tra offline và geometry, xuất SVG/PNG và xem ở độ rộng báo cáo. PNG renderer hoàn tất trên macOS arm64 với Playwright Chromium. SIGTRAP của reviewer chưa tái lập được trên host này. [Diagram log](evidence/re_review/figures.log) · [Research Report](RESEARCH_REPORT.md).
-- **Remaining limitations** Mục tiêu ≥90/100 chờ independent score. Kết quả render không xác nhận cấu hình Chromium của reviewer đã hết lỗi.
+- **Remaining limitations** Independent Re-review chấm 92/100. Reviewer gặp Chromium SIGTRAP trên môi trường riêng. Reviewer đã xem 10 PNG committed và tái xuất SVG khớp từng byte cho cả 10 hình. [Bản ghi quyết định](SUPERVISOR_APPROVAL.md).

@@ -16,7 +16,7 @@ This repository is an ongoing reproduction and correctness-verification effort. 
 
 ## Current implementation status
 
-The initial Python implementation remains in `src/cgra.py`. The verified baseline combines the Stage 2 complete fixed-II mapper (`src/cgra_fixed_ii_verified.py`), the Stage 3 exact allocator for `M_abstract` (`src/register_allocator_verified.py`), and the Stage 4 minimum-II search (`src/cgra_min_ii_verified.py`). Stage 4 is ready for independent re-review.
+The initial Python implementation remains in `src/cgra.py`. The verified baseline combines the Stage 2 complete fixed-II mapper (`src/cgra_fixed_ii_verified.py`), the Stage 3 exact allocator for `M_abstract` (`src/register_allocator_verified.py`), and the Stage 4 minimum-II search (`src/cgra_min_ii_verified.py`). The Research Supervisor approved Stage 4 implementation at `004336d2bdc4ef18011577fa86837024e236ab54`. Independent re-review approved it and scored the Research Report 92/100. [Stage 4 closure](docs/04_minimum_ii_correctness/CLOSURE_REPORT.md).
 
 ## Installation and usage
 
@@ -70,4 +70,4 @@ Preliminary analyses, detailed audit reports, counterexamples and closure report
 
 ## Current limitations
 
-Stage 4 certifies a minimum II for steady-state, unit-latency, homogeneous unit-capacity PEs with directed static connectivity, a finite IR budget, and the `M_abstract` OR semantics. An unresolved II stops the search. A cap gives a bounded result. The scope excludes multi-hop routing, prologue/epilogue, assembly generation, RTL execution, and performance claims. [Verified specification](docs/04_minimum_ii_correctness/VERIFIED_MINIMUM_II.md).
+Stage 4 certifies a minimum II for steady-state, unit-latency, homogeneous unit-capacity PEs with directed static connectivity, a finite IR budget, and the `M_abstract` OR semantics. An unresolved II stops the search. A cap gives a bounded result. The guarantee is limited to the steady-state kernel in `M_abstract`. Full assembly, multi-hop routing, prologue/epilogue, RTL execution, global termination, and a hard timeout for the whole pipeline are outside that guarantee. [Verified specification](docs/04_minimum_ii_correctness/VERIFIED_MINIMUM_II.md).

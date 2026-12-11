@@ -210,6 +210,17 @@ Mỗi PE có một operation với period 2 nên không có operation ghi đè O
 
 Test mới ghi node/edge files, gọi `parser.py`, kiểm tra distances sau parse, rồi gọi `getStartingII()` của official commit 82c3099. Cả hai variants in REC 3, RES 1 và trả 3. Stage 4 và oracle đều trả minimum 2. Simulator kiểm tra các witness từ Stage 4 với R=0. Test cũ gọi recurrence routine qua DFG tạo trực tiếp vẫn được giữ. [Fixture A](counterexamples/MII-CE-004.json) · [Fixture B](counterexamples/MII-CE-004-B.json) · [Log](evidence/re_review/full-regression.log).
 
+#### Kết quả re-review — Cùng cycle, đổi thứ tự nạp node
+
+Reviewer báo cáo rằng official starting II của biến thể B giảm từ 3 xuống 1 khi đổi thứ tự nạp. Closure tái lập hiện tượng bằng hai input dựng độc lập từ mô tả. Fixture gốc của reviewer chưa có trong workspace. Cạnh, distance và tên operation giữ nguyên. Chỉ đổi thứ tự dòng trong file nodes. Mỗi lượt chạy dùng một process mới.
+
+| Thứ tự dòng node | Thứ tự node trong SCC | Roots được thử | Giá trị cuối của path delay | Official start II | Verified minimum II |
+|---|---|---|---:|---:|---:|
+| 0, 1, 2 | 2, 1, 0 | 2 → 0 | 3 | 3 | 2 |
+| 2, 0, 1 | 1, 0, 2 | 0 → 2 | 0 | 1 | 2 |
+
+Parser giữ thứ tự dòng khi thêm node vào DFG. Tarjan bắt đầu từ node đầu tiên và ghi các node của SCC theo thứ tự pop. Trong `getPathDelay()`, mỗi node nhận cạnh distance dương trở thành root và đặt lại `delay=0`. Root 0 đi qua 1, 2 và đạt 3. Root 2 chỉ có successor 0, bị bỏ qua vì tên `phi`, nên giữ kết quả 0. Nếu root 2 chạy cuối, routine trả 0 dù node 2 vẫn mang latency 3 do lần duyệt trước. `getStartingII()` lấy max với ResII=1 nên cho start 1. Stage 4 lấy tỷ lệ trên cycle, vẫn cho RecII=⌈3/2⌉=2 ở cả hai thứ tự. [Pinned parser](https://github.com/CristianTirelli/SAT-MapIt/blob/82c30993b087fb1b836f7e5d485bcc6db04b6fe7/mapper/parser.py#L27-L33) · [Pinned SCC và path delay](https://github.com/CristianTirelli/SAT-MapIt/blob/82c30993b087fb1b836f7e5d485bcc6db04b6fe7/mapper/DFG.py#L142-L228) · [Executable evidence](evidence/closure/reproduce_official_node_order.py) · [Actual output](evidence/closure/official-node-order.log).
+
 ### 08 — Kết luận và giới hạn
 
 Bằng chứng cycle loại II=1. Witness loại trừ khả năng minimum lớn hơn 2. Kết quả official mới bao gồm parser và recurrence routine. Full compilation và assembly chưa được chạy trên hai input này. Topology và witness trong hình thuộc mô hình nghiên cứu.

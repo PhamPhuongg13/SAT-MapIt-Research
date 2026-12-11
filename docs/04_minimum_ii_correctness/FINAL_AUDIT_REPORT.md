@@ -1,5 +1,11 @@
 # Kết quả audit Stage 4
 
+## Final closure
+
+Independent Re-review **APPROVED** và Research Supervisor chấp thuận implementation tại `004336d2bdc4ef18011577fa86837024e236ab54`. Research Report được chấm **92/100** tại checkpoint đã review. Final regression chạy `python -m pytest -q` với hai checkout upstream đã pin và trả 256 passed, exit 0. Closure cũng tái lập official starting II 3 → 1 bằng cách đổi thứ tự nạp node ở CE-004-B. [Approval](SUPERVISOR_APPROVAL.md) · [Closure](CLOSURE_REPORT.md) · [Log hồi quy](evidence/closure/final-regression.log).
+
+Reviewer báo Chromium SIGTRAP khi chạy xuất PNG, đã xem 10 PNG committed và tái xuất 10 SVG khớp từng byte. Ghi chú môi trường renderer dưới đây mô tả lần chạy khác trên host macOS arm64.
+
 ## Checkpoint re-review
 
 | Hạng mục | Kết quả | Bằng chứng |
@@ -28,7 +34,7 @@ python -m tests.minimum_ii.run_mutations
 
 Chạy lại hai exception cũ bằng `PYTHONPATH=.` trong checkout đúng reviewed commit rồi truyền đường dẫn tuyệt đối tới [reproduce_reviewed_failures.py](evidence/re_review/reproduce_reviewed_failures.py). Script exit 0 khi thấy cả hai exception dự kiến.
 
-Diagram Design commit `00d7c9184b119eb91205d659e19917bd97c5720e`, preset Blueprint và system fonts. Chạy `self_check.py --offline`, `verify_geometry.py`, `export_svg.py --system-fonts`, `export_png.py` scale 2 trên tất cả HTML. Playwright 1.66.0 và Chromium bundled render thành công trên macOS 14.8.1 arm64. SIGTRAP của reviewer không xuất hiện trong môi trường này. Các hình mới được xem ở độ rộng 960 px và đối chiếu với tables. Điểm independent re-review vẫn đang chờ.
+Diagram Design commit `00d7c9184b119eb91205d659e19917bd97c5720e`, preset Blueprint và system fonts. Chạy `self_check.py --offline`, `verify_geometry.py`, `export_svg.py --system-fonts`, `export_png.py` scale 2 trên tất cả HTML. Playwright 1.66.0 và Chromium bundled render thành công trên macOS 14.8.1 arm64. SIGTRAP của reviewer không xuất hiện trong môi trường này. Các hình mới được xem ở độ rộng 960 px và đối chiếu với tables. Independent re-review sau đó chấm 92/100.
 
 ## Kết quả lần bàn giao đầu tiên
 
