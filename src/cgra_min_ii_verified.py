@@ -3,10 +3,11 @@
 from collections import deque
 from time import perf_counter
 
-from pysat.solvers import Solver
+from pysolvers import error as SatBackendError
+from pysat.solvers import NoSuchSolverError, Solver
 
-from src.cgra_fixed_ii_verified import build_fixed_ii_problem, decode_mapping
-from src.cgra_verified import recurrence_cycles
+from src.cgra_fixed_ii_verified import build_fixed_ii_problem, decode_mapping, sufficient_horizon
+from src.minimum_ii_domain import build_offset_problem, offset_time_domains, recurrence_cycles
 from src.fixed_ii_reference import validate_mapping
 from src.register_allocator_verified import (
     STATUS_CONSERVATIVE_REJECT,
@@ -19,6 +20,7 @@ from src.register_allocator_verified import (
 )
 
 SEARCH_LIMIT_REACHED = "SEARCH_LIMIT_REACHED"
+LEGACY_DOMAIN_PLACEMENTS = 20_000
 
 
 # ==================================================
@@ -123,12 +125,10 @@ def solve_fixed_ii_with_ra(
     _check_int(register_count, 0, "register_count")
     nodes, edges = _checked_graph(nodes, edges)
     connections = _checked_connections(connections)
-    problem = build_fixed_ii_problem(nodes, edges, connections, II)
-    var_info = problem["var_info"]
-    horizon = problem["horizon"]
     result = {
         "status": STATUS_UNKNOWN,
         "II": II,
+        "horizon": None,
         "mapping": None,
         "folded_mapping": None,
         "register_allocation": None,
@@ -139,6 +139,62 @@ def solve_fixed_ii_with_ra(
         "failure_reason": None,
     }
 
+    try:
+        legacy_horizon = sufficient_horizon(nodes, edges, II)
+        placement_count = len(nodes) * len(connections)
+        if legacy_horizon * placement_count <= LEGACY_DOMAIN_PLACEMENTS:
+            problem = build_fixed_ii_problem(nodes, edges, connections, II)
+        else:
+            domains, horizon = offset_time_domains(nodes, edges, II)
+            # At II=1 a one-slot trial can certify feasibility without a large CNF.
+            if II == 1 and len(nodes) <= len(connections) and placement_count > LEGACY_DOMAIN_PLACEMENTS:
+                if _try_one_slot_witness(
+                    result, nodes, edges, connections, register_count, domains, horizon,
+                    ra_timeout_seconds,
+                ):
+                    result["total_time_seconds"] = perf_counter() - start
+                    return result
+            problem = build_offset_problem(nodes, edges, connections, II, domains, horizon)
+        result["horizon"] = problem["horizon"]
+        _search_mappings(result, problem, nodes, edges, connections, register_count,
+                         solver_name, ra_timeout_seconds)
+    except NoSuchSolverError as error:
+        result.update(status=STATUS_UNSUPPORTED, failure_reason=f"SAT_BACKEND: {error}")
+    except SatBackendError as error:
+        result.update(status=STATUS_UNKNOWN, failure_reason=f"SAT_BACKEND: {error}")
+    except (MemoryError, OverflowError, RecursionError) as error:
+        result.update(status=STATUS_UNKNOWN, failure_reason=f"RESOURCE_LIMIT: {type(error).__name__}")
+
+    result["total_time_seconds"] = perf_counter() - start
+    return result
+
+
+def _try_one_slot_witness(result, nodes, edges, connections, register_count, domains, horizon,
+                          ra_timeout_seconds):
+    mapping = {node: (pe, domains[node][0]) for node, pe in zip(nodes, connections)}
+    valid, _ = validate_mapping(nodes, edges, connections, 1, mapping)
+    if not valid:
+        return False
+    folded = {node: (pe, 0, horizon - 1 - time) for node, (pe, time) in mapping.items()}
+    started = perf_counter()
+    allocation = register_allocation(folded, edges, 1, register_count, nodes=nodes,
+                                     connections=connections, timeout_seconds=ra_timeout_seconds)
+    result["ra_time_seconds"] += perf_counter() - started
+    result["mappings_tested"] += 1
+    if (allocation.get("model") != "M_abstract"
+            or allocation.get("status") != STATUS_PROVEN_FEASIBLE
+            or allocation.get("proven_feasible") is not True):
+        return False
+    result.update(status=STATUS_PROVEN_FEASIBLE, horizon=horizon, mapping=mapping,
+                  folded_mapping=folded, register_allocation=allocation)
+    return True
+
+
+def _search_mappings(result, problem, nodes, edges, connections, register_count,
+                     solver_name, ra_timeout_seconds):
+    II = result["II"]
+    var_info = problem["var_info"]
+    horizon = problem["horizon"]
     with Solver(name=solver_name, bootstrap_with=problem["clauses"]) as solver:
         while True:
             started = perf_counter()
@@ -193,9 +249,6 @@ def solve_fixed_ii_with_ra(
                 result["status"] = status
             result["failure_reason"] = allocation.get("failure_reason") or "RA_UNRESOLVED"
             break
-
-    result["total_time_seconds"] = perf_counter() - start
-    return result
 
 
 # ==================================================

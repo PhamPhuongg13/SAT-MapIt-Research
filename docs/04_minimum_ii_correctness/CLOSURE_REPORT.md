@@ -1,11 +1,11 @@
-# Bàn giao Stage 4
+# Bàn giao Stage 4 sau correction
 
-**Trạng thái: `READY_FOR_INDEPENDENT_REVIEW`**
+**Trạng thái `READY_FOR_INDEPENDENT_RE_REVIEW`**
 
-Branch `research/minimum-ii-correctness-audit` được tạo trên checkpoint `cc016549128d23517f533ad74268f087105d1b3b`. Commit bàn giao là commit Stage 4 trên branch đó. [Branch nghiên cứu](https://github.com/PhamPhuongg13/SAT-MapIt-Research/tree/research/minimum-ii-correctness-audit).
+Reviewed commit `2eff2099f89ff820483553010ee02ff33a886c10` nhận `CHANGES_REQUIRED` và 82/100. Branch `research/minimum-ii-correctness-audit` tiếp tục trực tiếp từ commit này. [Branch](https://github.com/PhamPhuongg13/SAT-MapIt-Research/tree/research/minimum-ii-correctness-audit).
 
-Solver tìm exact fixed-II witness có RA trước khi chứng nhận minimum. Bốn phản ví dụ xác nhận tác động của first-mapping failure, KMS giới hạn, heuristic coloring và recurrence bound. Sáu định lý nêu điều kiện lower bound, projected blocking, soundness, completeness, fixed-II termination và optimality. [Báo cáo nghiên cứu](RESEARCH_REPORT.md) · [Đặc tả](VERIFIED_MINIMUM_II.md) · [Code walkthrough](CODE_WALKTHROUGH.md).
+HIGH-01 dùng iterative SCC và cycle traversal, với witness đầu cuối trên đường dẫn 1.005 node dựng lại từ brief. HIGH-02 dùng offset time domains, với SAT và RA xác thực witness cho distance 2⁶³. Stage 1–3 và file học tập được giữ nguyên. Hai biến thể CE-004 qua parser và pinned starting-II routine đều trả start 3. Stage 4 và oracle trả minimum 2. [Phản hồi từng finding](INDEPENDENT_REVIEW_RESPONSE.md) · [Đặc tả và proof](VERIFIED_MINIMUM_II.md).
 
-Hồi quy tại checkpoint 198 pass. Hồi quy Stage 1–4 241 pass. Oracle 0 mismatch trên 3.000 fixed-II và 1.450 minimum-II comparisons. Mutation 13/13. Line coverage 98,67%, branch coverage 96,55% cho module Stage 4. Bảy hình có HTML, SVG và PNG, đã qua offline/geometry checks và review trực quan. [Số liệu và commands](FINAL_AUDIT_REPORT.md).
+Baseline 198 pass, reviewed Stage 4 241 pass, corrected Stage 4 256 pass. Không có oracle mismatch trong campaign cũ hay offset cross-check. Mutation 21/21, line coverage 99,32%, branch coverage 98,39% cho hai module Stage 4. Mười hình có HTML, SVG và PNG. Chromium SIGTRAP không tái lập trên môi trường đã ghi. [Báo cáo nghiên cứu](RESEARCH_REPORT.md) · [Code walkthrough](CODE_WALKTHROUGH.md) · [Audit và lệnh tái lập](FINAL_AUDIT_REPORT.md).
 
-Guarantee áp dụng khi phép giải hoàn tất trong `M_abstract`. Search cap trả kết luận trong phạm vi hữu hạn. RA timeout dừng search tại II đang xét. Chưa có hard timeout toàn pipeline hay bằng chứng về runtime thực tế cho input lớn. Stage 4 chờ review độc lập về proof bảo toàn RA, source findings và rubric của report.
+Files reviewer gốc chưa có. Fixtures re-review được dựng từ findings đã cung cấp. Điểm báo cáo ≥90/100 vẫn cần independent re-review. Không có bảo đảm runtime vô hạn tài nguyên hay hard timeout toàn pipeline. Capped results chỉ áp dụng cho miền II đã kiểm tra.

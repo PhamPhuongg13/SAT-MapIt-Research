@@ -1,6 +1,38 @@
 # Kết quả audit Stage 4
 
-## Kết quả theo quality gate
+## Checkpoint re-review
+
+| Hạng mục | Kết quả | Bằng chứng |
+|---|---|---|
+| Stage 1–3 baseline | 198 passed, 0 skipped, exit 0 | [Baseline](evidence/re_review/stage1-3-baseline.log) |
+| Reviewed Stage 1–4 | 241 passed, 0 skipped, exit 0 | [Reviewed regression](evidence/re_review/reviewed-regression.log) |
+| Sau correction | 256 passed, 0 skipped, exit 0 | [Full regression](evidence/re_review/full-regression.log) |
+| Oracle campaigns cũ | 3.000 fixed-II, 1.450 minimum-II, 0 mismatch trên 1.450 inputs | [Test campaigns](../../tests/minimum_ii/test_minimum_ii.py) |
+| Offset CNF cross-check | 480 fixed-II, 240 minimum-II, 0 mismatch. 240 inputs thuộc miền hai node đã kiểm tra, chạy lại độc lập với offset encoding được ép dùng | [Offset campaign](../../tests/minimum_ii/test_review_corrections.py) |
+| Mutations | 21/21 detected, gồm 13 cũ và 8 mới, exit 0 | [Evidence](evidence/re_review/mutations.json) |
+| Coverage cả hai module Stage 4 | Line 293/295 = 99,32%. Branch 122/124 = 98,39% | [Coverage JSON](evidence/re_review/coverage.json) |
+| Coverage từng module | Solver 98,92% line, 97,06% branch. Domain 100% line và branch | [Coverage JSON](evidence/re_review/coverage.json) |
+| Hình re-review | 10 offline/geometry checks, 10 SVG và 10 PNG. 10 SVG tương ứng link tương đối trong report | [Renderer log](evidence/re_review/figures.log) · [Link check](evidence/re_review/link-check.log) |
+
+Tổng số phép so sánh gồm 3.480 fixed-II và 1.690 minimum-II. Offset campaign kiểm tra lại 240 input cũ bằng đường encoding khác. Số input duy nhất trong các campaigns vẫn là 1.450.
+
+Đã tái lập exception trên reviewed commit `2eff2099f89ff820483553010ee02ff33a886c10` với fixtures dựng từ mô tả. Files gốc của reviewer chưa có. Hai solver end-to-end regressions trả minimum 1. Cả hai variants của CE-004 đã qua pinned parser và recurrence routine. [Phản hồi reviewer](INDEPENDENT_REVIEW_RESPONSE.md) · [Exceptions trước sửa](evidence/re_review/reviewed-exceptions.log).
+
+Môi trường re-review giữ các dependency của Stage 4 lần đầu ở mục dưới. Chạy baseline Stage 1–3 và reviewed Stage 4 ở checkouts tương ứng bằng `python -m pytest -q` với hai biến upstream như bên dưới. Chạy lại các kết quả mới ở branch hiện tại.
+
+```bash
+python -m pytest -q -s --cov=src.cgra_min_ii_verified --cov=src.minimum_ii_domain \
+  --cov-branch --cov-report=term-missing --cov-report=json:/tmp/stage4-review-coverage.json
+python -m tests.minimum_ii.run_mutations
+```
+
+Chạy lại hai exception cũ bằng `PYTHONPATH=.` trong checkout đúng reviewed commit rồi truyền đường dẫn tuyệt đối tới [reproduce_reviewed_failures.py](evidence/re_review/reproduce_reviewed_failures.py). Script exit 0 khi thấy cả hai exception dự kiến.
+
+Diagram Design commit `00d7c9184b119eb91205d659e19917bd97c5720e`, preset Blueprint và system fonts. Chạy `self_check.py --offline`, `verify_geometry.py`, `export_svg.py --system-fonts`, `export_png.py` scale 2 trên tất cả HTML. Playwright 1.66.0 và Chromium bundled render thành công trên macOS 14.8.1 arm64. SIGTRAP của reviewer không xuất hiện trong môi trường này. Các hình mới được xem ở độ rộng 960 px và đối chiếu với tables. Điểm independent re-review vẫn đang chờ.
+
+## Kết quả lần bàn giao đầu tiên
+
+### Quality gates lịch sử
 
 | Hạng mục | Kết quả đã chạy | Bằng chứng |
 |---|---|---|

@@ -1,0 +1,14 @@
+{
+  "finding": "Recurrence traversal RecursionError",
+  "nodes": "range(1005)",
+  "edges": "[(i,i+1,0) for i in range(1004)]",
+  "connections": "PE i to PE i+1 for 0 <= i < 1004",
+  "register_count": 0,
+  "II": 1,
+  "before": "RecursionError at src/cgra_verified.py:239",
+  "after": "PROVEN_FEASIBLE minimum II=1; operation i at (PE i,t=i); 1004 OR reads",
+  "scope": "Reconstructed from review brief. Original file unavailable.",
+  "id": "HIGH-01",
+  "pytest_node_id": "tests/minimum_ii/test_review_corrections.py::test_high_01_long_path_end_to_end",
+  "reproduction_command": "SAT_MAPIT_OFFICIAL_DIR=/tmp/stage4-official python -m pytest -qs 'tests/minimum_ii/test_review_corrections.py::test_high_01_long_path_end_to_end'"
+}

@@ -1,0 +1,134 @@
+"""Stage 4 recurrence traversal and bounded time domains."""
+
+from collections import deque
+
+from src.cgra_verified import build_L, encode_C1, encode_C2, encode_C3
+
+
+# 1. Directed SCCs via two iterative DFS passes.
+def _strong_components(nodes, outgoing, incoming):
+    finished = []
+    seen = set()
+    for root in nodes:
+        if root in seen:
+            continue
+        seen.add(root)
+        stack = [(root, iter(outgoing[root]))]
+        while stack:
+            node, neighbors = stack[-1]
+            edge = next(neighbors, None)
+            if edge is None:
+                finished.append(node)
+                stack.pop()
+                continue
+            destination, _ = edge
+            if destination not in seen:
+                seen.add(destination)
+                stack.append((destination, iter(outgoing[destination])))
+
+    seen.clear()
+    for root in reversed(finished):
+        if root in seen:
+            continue
+        component = [root]
+        seen.add(root)
+        stack = [root]
+        while stack:
+            for source in incoming[stack.pop()]:
+                if source not in seen:
+                    seen.add(source)
+                    component.append(source)
+                    stack.append(source)
+        yield component
+
+
+# 2. Enumerate simple cycles only inside SCCs.
+def recurrence_cycles(nodes, edges, latency):
+    index = {node: i for i, node in enumerate(nodes)}
+    outgoing = {node: [] for node in nodes}
+    incoming = {node: [] for node in nodes}
+    for source, destination, distance in edges:
+        outgoing[source].append((destination, distance))
+        incoming[destination].append(source)
+
+    for component in _strong_components(nodes, outgoing, incoming):
+        members = set(component)
+        internal = {
+            node: [(v, d) for v, d in outgoing[node] if v in members]
+            for node in component
+        }
+        for root in component:
+            if not internal[root]:
+                continue
+            on_path = {root}
+            stack = [(root, iter(internal[root]), latency[root], 0)]
+            while stack:
+                node, neighbors, total_latency, total_distance = stack[-1]
+                edge = next(neighbors, None)
+                if edge is None:
+                    on_path.remove(node)
+                    stack.pop()
+                    continue
+                destination, distance = edge
+                if destination == root:
+                    yield total_latency, total_distance + distance
+                elif destination not in on_path and index[destination] > index[root]:
+                    on_path.add(destination)
+                    stack.append((destination, iter(internal[destination]),
+                                  total_latency + latency[destination], total_distance + distance))
+
+
+# 3. Bound absolute candidate times without scanning gaps between offsets.
+def offset_time_domains(nodes, edges, II):
+    adjacency = {node: [] for node in nodes}
+    for source, destination, distance in edges:
+        shift = (1 - distance) * II
+        adjacency[source].append((destination, shift, 1 - II, 0))
+        adjacency[destination].append((source, -shift, 0, II - 1))
+
+    domains = {}
+    bounds = {}
+    for root in nodes:
+        if root in bounds:
+            continue
+        bounds[root] = (0, 0, II - 1)
+        component = [root]
+        queue = deque([root])
+        while queue:
+            node = queue.popleft()
+            offset, low, high = bounds[node]
+            for neighbor, shift, low_step, high_step in adjacency[node]:
+                if neighbor in bounds:
+                    continue
+                bounds[neighbor] = (offset + shift, low + low_step, high + high_step)
+                component.append(neighbor)
+                queue.append(neighbor)
+        earliest = min(offset + low for offset, low, _ in (bounds[n] for n in component))
+        translation = -(earliest // II) * II
+        for node in component:
+            offset, low, high = bounds[node]
+            base = offset + translation
+            domains[node] = (base + low, base + high + 1)
+    horizon = max((stop for _, stop in domains.values()), default=0)
+    return domains, horizon
+
+
+# 4. Reuse the Stage 2 constraints on the offset domain.
+def build_offset_problem(nodes, edges, connections, II, domains, horizon):
+    var_info = {}
+    next_var = 1
+    for node in nodes:
+        start, stop = domains[node]
+        for pe in connections:
+            for time in range(start, stop):
+                var_info[next_var] = (node, pe, (time - horizon) % II, (horizon - 1 - time) // II)
+                next_var += 1
+
+    placements = build_L(var_info, nodes)
+    clauses, next_var = encode_C1(placements, next_var)
+    clauses += encode_C2(placements, var_info, II, nodes)
+    dependency_clauses, next_var = encode_C3(
+        placements, var_info, edges, connections, II, next_var,
+    )
+    clauses += dependency_clauses
+    return {"clauses": clauses, "var_info": var_info, "horizon": horizon}

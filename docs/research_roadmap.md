@@ -13,7 +13,7 @@
 | Stage 2 Research Supervisor Review | APPROVED |
 | Stage 2 Documentation Closure | COMPLETED |
 | Stage 3 Register Allocation Correctness | BASELINE AT CHECKPOINT |
-| Stage 4 Minimum II Correctness | READY_FOR_INDEPENDENT_REVIEW |
+| Stage 4 Minimum II Correctness | READY_FOR_INDEPENDENT_RE_REVIEW |
 | Optimization | NOT STARTED |
 
 Approved reports:

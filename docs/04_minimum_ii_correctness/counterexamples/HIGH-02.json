@@ -1,0 +1,43 @@
+{
+  "finding": "Absolute common domain OverflowError",
+  "nodes": [
+    0,
+    1
+  ],
+  "edges": [
+    [
+      0,
+      1,
+      9223372036854775808
+    ]
+  ],
+  "connections": {
+    "0": [
+      1
+    ],
+    "1": []
+  },
+  "register_count": 0,
+  "II": 1,
+  "before": "OverflowError at src/cgra_fixed_ii_verified.py:80",
+  "after": {
+    "minimum_ii": 1,
+    "horizon": 9223372036854775808,
+    "mapping": {
+      "0": [
+        0,
+        9223372036854775807
+      ],
+      "1": [
+        1,
+        0
+      ]
+    },
+    "delay": 1,
+    "storage": "OR"
+  },
+  "scope": "Reconstructed from review brief. Original file unavailable.",
+  "id": "HIGH-02",
+  "pytest_node_id": "tests/minimum_ii/test_review_corrections.py::test_high_02_huge_distance_end_to_end",
+  "reproduction_command": "SAT_MAPIT_OFFICIAL_DIR=/tmp/stage4-official python -m pytest -qs 'tests/minimum_ii/test_review_corrections.py::test_high_02_huge_distance_end_to_end'"
+}

@@ -16,7 +16,7 @@ This repository is an ongoing reproduction and correctness-verification effort. 
 
 ## Current implementation status
 
-The initial Python implementation remains in `src/cgra.py`. The verified baseline combines the Stage 2 complete fixed-II mapper (`src/cgra_fixed_ii_verified.py`), the Stage 3 exact allocator for `M_abstract` (`src/register_allocator_verified.py`), and the Stage 4 minimum-II search (`src/cgra_min_ii_verified.py`). Stage 4 is ready for independent review.
+The initial Python implementation remains in `src/cgra.py`. The verified baseline combines the Stage 2 complete fixed-II mapper (`src/cgra_fixed_ii_verified.py`), the Stage 3 exact allocator for `M_abstract` (`src/register_allocator_verified.py`), and the Stage 4 minimum-II search (`src/cgra_min_ii_verified.py`). Stage 4 is ready for independent re-review.
 
 ## Installation and usage
 

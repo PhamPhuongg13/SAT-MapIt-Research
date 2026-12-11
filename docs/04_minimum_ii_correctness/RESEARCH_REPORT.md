@@ -19,7 +19,7 @@ Stage 1 kiểm tra công thức và mã hóa SAT. Stage 2 mở rộng miền đ�
 | 05 · Nguyên nhân | Trace nào dẫn đến kết quả sai hoặc thiếu? |
 | 06 · Hiệu chỉnh | Điều kiện quyết định cần đổi ra sao? |
 | 07 · Kiểm chứng lại | Cùng input cho kết quả gì khi chạy? |
-| 08 · Kết luận | Kết quả áp dụng ở đâu và có bằng chứng nào? |
+| 08 · Kết luận và giới hạn | Kết quả áp dụng ở đâu và có bằng chứng nào? |
 
 ## Phát hiện 1 — Một mapping thất bại vẫn có thể ở II tối thiểu
 
@@ -74,46 +74,177 @@ Hai lần chạy Stage 4 có mục đích khác nhau. Controlled harness ép A v
 
 $ResII=\lceil4/1\rceil=4$. Mapping B là witness có thật ở 4, nên minimum bằng 4. Đây là phản ví dụ cho quy tắc suy từ một RA failure sang cả II. Chứng minh tổng quát dựa vào việc chỉ block projection bất khả thi và thực sự cạn miền trước khi tăng II. [Định lý 2 và 4](VERIFIED_MINIMUM_II.md).
 
-## Các phát hiện về miền, RA và lower bound
+## Phát hiện 2 — Restricted KMS có thể báo UNSAT ở II nhỏ nhất
 
-![Hình 7. Ba vị trí có thể làm mất II khả thi](figures/svg/other-cases.svg)
+### 01 — Kiến thức nền
 
-### MII-CE-002 — KMS có thể báo UNSAT ở II nhỏ nhất
+MS ghi các thời điểm tuyệt đối mà một operation được phép chọn. KMS gấp các thời điểm đó thành cặp phase và iteration label. Một candidate biến mất khỏi MS sẽ không xuất hiện khi gấp. Ngược lại, capacity của PE áp dụng trên phase lặp, nên hai absolute times cách nhau đúng II vẫn dùng cùng một slot nếu cùng PE.
 
-1. **Kiến thức nền.** KMS chỉ cung cấp placement từ miền mobility đã cho. UNSAT luôn gắn với miền được mã hóa.
-2. **Thuật toán gốc.** ASAP/ALAP theo critical path khóa các consumer của fan-out ở $t=1$.
-3. **Vấn đề.** Fold miền đó có thể bỏ mọi đại diện khả thi. Đây là finding Stage 2 với hệ quả mới cho minimum có IR budget.
-4. **Phản ví dụ.** $A\to B,C,D,E$, tất cả distance 0, $II=2$, $R=0$; PE0 nối hai chiều với PE1 và PE2, PE1/PE2 không nối nhau.
-5. **Nguyên nhân.** KMS cho bốn consumer dùng ba slots ở $t=1$. Mỗi PE capacity 1, nên placement không tồn tại trong horizon 2.
-6. **Hiệu chỉnh.** Complete domain cho phép hai consumer ở $t=2$. Dùng PE0 cho A ở $t=0$ và tránh ghi đè OR tại phase 1. Hai PE còn lại nhận các consumer ở $t=1$ và $t=2$.
-7. **Kiểm chứng lại.** Brute force với horizon 2 không tìm được witness. Stage 4 quan sát A tại (0,0), B tại (1,1), D tại (2,1), E tại (1,2), C tại (2,2), theo dạng (PE,t). Delay là 1 hoặc 2. Simulator xác thực witness và không cần IR.
-8. **Kết luận.** $ResII=2$ và witness ở $II=2$. Restricted UNSAT có thể làm mất minimum II. Kết quả này tái lập miền Stage 2, không suy ra thứ tự hay output tự nhiên của CLI. [Fixture](counterexamples/MII-CE-002.json) · [Audit Stage 2](../02_mapping_correctness/audit/03_kms_completeness.md).
+### 02 — Thuật toán gốc
 
-### MII-CE-003 — Heuristic coloring có thể bác nhầm một witness
+Với một producer A và bốn consumer độc lập, critical path có hai thời điểm 0 và 1. Tất cả cạnh có latency 1. ASAP đặt A ở 0 và các consumer ở 1. ALAP với cùng deadline cũng chỉ cho A ở 0 và các consumer ở 1. Khi fold với II=2 và horizon 2, MS và KMS lần lượt là
 
-1. **Kiến thức nền.** Mỗi màu là một IR. Hai live ranges overlap tại cùng PE phải khác màu.
-2. **Thuật toán gốc.** Một nhánh allocator official so $\mathrm{maxdegree}+1$ với số IR và gọi `exit(0)` nếu thiếu.
-3. **Vấn đề.** $\mathrm{maxdegree}+1$ là upper bound của số màu cần, nên upper bound vượt budget chưa chứng minh infeasibility.
-4. **Phản ví dụ.** Một PE, $R=2$, $II=5$. Operations 0,1,2,3,4 đặt lần lượt tại $t=0,1,2,3,4$. Cạnh $0\to2$, $1\to3$, $2\to4$ đều distance 0.
-5. **Nguyên nhân.** Các producer 0, 1, 2 cần IR với khoảng $[0,2)$, $[1,3)$, $[2,4)$. Graph là đường 0–1–2. Vertex 1 có degree 2, nên heuristic đòi 3 màu dù 0 và 2 chia sẻ một register.
-6. **Hiệu chỉnh.** Exact Stage 3 coloring tìm được hai màu và kiểm tra witness. Chỉ một quyết định exact infeasible cho phép block.
-7. **Kiểm chứng lại.** Stage 3 pinned adapter tái hiện đường thoát trên graph này. Stage 4 test chạy mapping thật qua Stage 3, cho màu 0→1, 1→0, 2→1. Solver minimum chứng minh $II=5$ bằng resource bound 5 và witness tìm được ở 5.
-8. **Kết luận.** Một mapping tại minimum có thể bị heuristic bác nhầm. Evidence là allocator-level và controlled, không chứng minh CLI luôn chọn mapping này. [Fixture](counterexamples/MII-CE-003.json) · [RA-CE-005](../03_register_allocation/counterexamples/RA-CE-005.json).
+| Operations | ASAP | ALAP | Absolute candidates | KMS (phase, reverse iteration) |
+|---|---:|---:|---|---|
+| A | 0 | 0 | {0} | (0,0) |
+| B, C, D, E | 1 | 1 | {1} | (1,0) cho mỗi node |
 
-### MII-CE-004 — Recurrence path delay có thể làm start II quá cao
+### 03 — Vấn đề
 
-1. **Kiến thức nền.** Khi cộng các edge delays quanh cycle, absolute times triệt tiêu. Mẫu số của ratio là tổng iteration distance.
-2. **Thuật toán gốc.** Official đi từ đích cạnh distance dương trong SCC, bỏ successor tên phi và lấy path latency. Start là max của RecII và ResII tính được.
-3. **Vấn đề.** Dùng path delay trực tiếp không tính tổng distance ở mẫu số. Cách duyệt này cũng không liệt kê toàn bộ cycles.
-4. **Phản ví dụ.** Cycle $0\to1\to2\to0$ có distances $0,0,2$. Ba PE nối đầy đủ hai chiều, $R=0$, $II=2$. Official fixture đặt node 0 tên phi, node 1 và 2 tên add.
-5. **Nguyên nhân.** Path từ node 0 có các latency 1,2,3. Pinned method trả 3 mặc dù một cycle đi qua hai lần lặp.
-6. **Hiệu chỉnh.** $RecII=\lceil3/2\rceil=2$. Đặt 0,1,2 trên PE0,PE1,PE2 tại $t=0,1,2$. Hai cạnh đầu có delay 1, cạnh cuối có delay $0+2\cdot2-2=2$. Mỗi PE chỉ có một operation và giữ OR đến lần đọc.
-7. **Kiểm chứng lại.** Pinned `getStartingII()` in `REC 3`, `RES 1` rồi trả 3. Oracle và Stage 4 xác nhận minimum 2.
-8. **Kết luận.** Pinned start bỏ II=2 trên input này khi đối chiếu với contract nghiên cứu. Trường hợp self-loop singleton bị bỏ đã được đọc từ source, nhưng ở unit latency ResII che bound của self-loop có distance dương. [Fixture](counterexamples/MII-CE-004.json) · [Audit source](audit/SOURCES.md).
+Paper §4.1 mô tả KMS được xây từ MS. Nếu CNF trên miền này trả UNSAT, kết luận chỉ áp dụng với candidates đã đưa vào. Stage 2 đã tái lập giới hạn đó. Stage 4 kiểm tra liệu II bị bỏ có còn khả thi khi budget IR bằng 0. [Audit KMS Stage 2](../02_mapping_correctness/audit/03_kms_completeness.md).
+
+### 04 — Phản ví dụ MII-CE-002
+
+DFG là A→B,C,D,E với tất cả distances bằng 0. PE0 nối hai chiều với PE1 và PE2. PE1 và PE2 không nối trực tiếp. Xét II=2 với mỗi PE có 0 IR.
+
+![Hình 6. Fan-out, topology, KMS và witness](figures/svg/ce002-fanout.svg)
+
+### 05 — Phân tích nguyên nhân
+
+Mỗi consumer phải chọn một trong ba slots ở phase 1. Uniqueness buộc bốn consumer khác nhau chiếm bốn slots khác nhau. Đây là mâu thuẫn capacity ngay cả trước khi kiểm tra topology hoặc thanh ghi. Thêm IR cũng không tạo thêm slot trong restricted KMS.
+
+### 06 — Hướng hiệu chỉnh
+
+Dùng miền đầy đủ cho phép consumer đến sau hai chu kỳ. Giữ A trên PE0 tại t=0 và để PE0 trống suốt phase 1. Hai consumer đọc tại t=1. Hai consumer khác đọc tại t=2, tương ứng phase 0 của lần lặp kế tiếp. Cùng PE có thể chạy một consumer ở phase 1 và một consumer ở phase 0. Đọc trước ghi cho phép consumer tại t=2 đọc OR của A trước khi lần firing kế tiếp của A cập nhật OR ở chính t=2.
+
+| Node | PE | Absolute t | Modulo phase | Delay từ A |
+|---|---:|---:|---:|---:|
+| A | 0 | 0 | 0 | — |
+| B | 1 | 1 | 1 | 1 |
+| D | 2 | 1 | 1 | 1 |
+| E | 1 | 2 | 0 | 2 |
+| C | 2 | 2 | 0 | 2 |
+
+### 07 — Kiểm chứng lại
+
+Brute force trong horizon 2 không tìm được placement. Stage 4 trả đúng witness trong bảng trên trên backend được ghi ở audit. Stage 2 validator chấp nhận mỗi cạnh và simulator kiểm tra cả bốn lần đọc OR với R=0. Đây là kết quả trên miền đầy đủ trong mô hình nghiên cứu. [Input, lệnh và nguồn](counterexamples/MII-CE-002.json) · [Log re-review](evidence/re_review/full-regression.log).
+
+### 08 — Kết luận và giới hạn
+
+Năm operations trên ba PE cho ResII=2 và DFG không có cycle. Witness trên đủ chứng nhận II=2 là minimum. Phép tái lập đối chiếu miền KMS với solver Stage 4. Thứ tự chọn mapping và kết quả tự nhiên của official CLI vẫn chưa được quan sát.
+
+## Phát hiện 3 — Heuristic coloring có thể loại một witness hợp lệ
+
+### 01 — Kiến thức nền
+
+Khi OR bị ghi đè trước consumer, producer cùng PE có thể giữ giá trị trong IR. Hai khoảng sống giao nhau phải dùng IR khác nhau. Với read-before-write, các khoảng nửa mở tiếp xúc ở một endpoint có thể chia sẻ IR. Max degree Δ là số hàng xóm lớn nhất của một vertex. Greedy coloring luôn có thể chọn một trong Δ+1 màu vì nhiều nhất Δ màu bị hàng xóm cấm. Graph cụ thể có thể dùng ít màu hơn.
+
+### 02 — Thuật toán gốc
+
+Allocator đã pin tính số màu từ degree lớn nhất và thoát nếu số đó vượt register file size. Điều kiện đủ cho một ngân sách dùng được bị áp dụng như điều kiện cần. [Allocator, dòng 73–80](https://github.com/CristianTirelli/SAT-MapIt/blob/82c30993b087fb1b836f7e5d485bcc6db04b6fe7/mapper/RegisterAllocator.py#L73-L80).
+
+### 03 — Vấn đề
+
+Một mapping bị loại ở bước này dù tồn tại valid coloring. Nếu phép tìm minimum tin kết quả đó là chứng minh infeasibility, nó có thể mất một placement khả thi ngay tại minimum II.
+
+### 04 — Phản ví dụ MII-CE-003
+
+Một PE với hai IR chạy 0,1,2,3,4 tại t=0,1,2,3,4 ở II=5. Các cạnh 0→2, 1→3, 2→4 đều distance 0 và delay 2. Operation nằm giữa mỗi cặp ghi đè OR trên PE0.
+
+![Hình 7. Mapping, live ranges, overlap và cách tô màu](figures/svg/ce003-coloring.svg)
+
+### 05 — Phân tích nguyên nhân
+
+| Producer | Consumer | Ghi đè OR | IR live range | Giao với |
+|---|---|---|---|---|
+| 0 | 2 | 1 tại t=1 | [0,2) | 1, trên [1,2) |
+| 1 | 3 | 2 tại t=2 | [1,3) | 0 trên [1,2), 2 trên [2,3) |
+| 2 | 4 | 3 tại t=3 | [2,4) | 1, trên [2,3) |
+
+Graph có đúng hai cạnh 0–1 và 1–2. Vertex 1 có degree 2, khiến heuristic trả 3. Hai khoảng của 0 và 2 chỉ chạm ở t=2. Operation 2 đọc giá trị của 0 trước khi ghi kết quả mới vào cùng IR, nên không có cạnh 0–2.
+
+### 06 — Hướng hiệu chỉnh
+
+Exact coloring gán 0 và 2 vào IR1, gán 1 vào IR0. Nó duyệt các màu khả dĩ khi greedy choice gặp ngõ cụt. Một coloring hợp lệ đủ xác nhận RA. Chỉ sau khi exact search chứng minh mapping không thể tô được trong budget mới được block placement.
+
+### 07 — Kiểm chứng lại
+
+Pinned Stage 3 adapter đưa graph này vào allocator và quan sát `Colors needed: 3` rồi `exit(0)`. Stage 4 đưa chính placement trong bảng qua verified allocator và quan sát `{0: {1: 0, 0: 1, 2: 1}}`. Verified minimum search chứng nhận II=5. [Fixture và hai lệnh tái lập](counterexamples/MII-CE-003.json) · [Log](evidence/re_review/full-regression.log).
+
+### 08 — Kết luận và giới hạn
+
+Năm operations và một PE buộc II≥5. Coloring đã chỉ ra witness ở 5. Kết quả official là ở cấp allocator, với graph được đưa vào có kiểm soát. Full official CLI có thể chọn placement khác.
+
+## Phát hiện 4 — Recurrence path delay có thể làm start II quá cao
+
+### 01 — Kiến thức nền
+
+Với cạnh u→v có iteration distance d, consumer tương ứng chạy sau producer một khoảng Δ=tᵥ+d·II−tᵤ. Khi cộng trên một cycle, các absolute times triệt tiêu. Tổng delay ít nhất bằng số cạnh và bằng II nhân tổng distance. Với cycle có ba cạnh và tổng distance 2, II≥⌈3/2⌉=2.
+
+### 02 — Thuật toán gốc
+
+`getSCCs()` tìm SCC. `getPathDelay()` tìm đích của các cạnh distance dương, đi theo successor trong SCC, bỏ qua successor tên `phi` và lấy latency tích lũy. `getStartingII()` lấy max giữa số đó và ResII. Pinned assembler chưa được gọi trong phép thử này. [Audit dòng code](audit/SOURCES.md).
+
+### 03 — Vấn đề
+
+Path latency được dùng trực tiếp làm RecII. Tổng distance không đi vào mẫu số, nên một path có latency 3 có thể làm start II bằng 3 dù cycle đi qua hai iteration offsets.
+
+### 04 — Phản ví dụ MII-CE-004 và biến thể B
+
+Mỗi input có cycle 0→1→2→0, unit latency, topology nghiên cứu ba PE nối hai chiều từng cặp, R=0. Dùng tên `phi` cho node 0 và `add` cho node 1,2 ở input parser official. Biến thể A có distances (0,0,2). Biến thể B dùng (0,1,1). Cả hai có DAG trên các cạnh distance 0.
+
+![Hình 8. Directed cycle, topology và hai witness](figures/svg/ce004-recurrence.svg)
+
+### 05 — Phân tích nguyên nhân
+
+| Biến thể | Đích có cạnh vào distance dương | Trace dài nhất trong routine | Pinned result |
+|---|---|---|---|
+| A (0,0,2) | 0 | 0→1→2, latency 1→2→3. Successor 0 là phi nên bị bỏ qua. | REC 3, RES 1 |
+| B (0,1,1) | 2 và 0 | Từ 2, successor 0 là phi. Từ 0, path 0→1→2 vẫn đạt latency 3. | REC 3, RES 1 |
+
+Hai SCC có cùng size, và cả hai cycle có tổng distance 2. Chính tổng distance quyết định cần chia tổng latency cho bao nhiêu iteration offsets.
+
+### 06 — Hướng hiệu chỉnh
+
+Dùng RecII=max ceiling của các cycle ratios. Gán node i lên PE i. Với II=2, chọn times (0,1,2) cho A và (0,1,0) cho B.
+
+| Cạnh | Δ biến thể A | Δ biến thể B |
+|---|---:|---:|
+| 0→1 | 1 + 0·2 − 0 = 1 | 1 + 0·2 − 0 = 1 |
+| 1→2 | 2 + 0·2 − 1 = 1 | 0 + 1·2 − 1 = 1 |
+| 2→0 | 0 + 2·2 − 2 = 2 | 0 + 1·2 − 0 = 2 |
+
+Mỗi PE có một operation với period 2 nên không có operation ghi đè OR trong strict intermediate phase. Lần đọc delay 2 diễn ra trước lần ghi tiếp theo. Cả ba cạnh đều đi trực tiếp qua topology và chỉ đọc OR.
+
+### 07 — Kiểm chứng lại
+
+Test mới ghi node/edge files, gọi `parser.py`, kiểm tra distances sau parse, rồi gọi `getStartingII()` của official commit 82c3099. Cả hai variants in REC 3, RES 1 và trả 3. Stage 4 và oracle đều trả minimum 2. Simulator kiểm tra các witness từ Stage 4 với R=0. Test cũ gọi recurrence routine qua DFG tạo trực tiếp vẫn được giữ. [Fixture A](counterexamples/MII-CE-004.json) · [Fixture B](counterexamples/MII-CE-004-B.json) · [Log](evidence/re_review/full-regression.log).
+
+### 08 — Kết luận và giới hạn
+
+Bằng chứng cycle loại II=1. Witness loại trừ khả năng minimum lớn hơn 2. Kết quả official mới bao gồm parser và recurrence routine. Full compilation và assembly chưa được chạy trên hai input này. Topology và witness trong hình thuộc mô hình nghiên cứu.
+
+## Independent Review — Những vấn đề còn tồn tại trong phiên bản đầu tiên
+
+![Hình 9. Hai exception và witness sau sửa](figures/svg/review-high.svg)
+
+Hai file reviewer chưa có trong workspace hoặc attachments tại thời điểm sửa. Các fixtures dưới đây được dựng từ mô tả, với topology và IR budget ghi tường minh. [Phản hồi theo finding](INDEPENDENT_REVIEW_RESPONSE.md).
+
+### HIGH-01 — Recurrence traversal vượt recursion depth
+
+1. **Kiến thức nền.** Recurrence là directed cycle. Một đường dẫn DAG có thể rất sâu dù RecII=0.
+2. **Thuật toán đầu tiên.** Stage 4 gọi DFS đệ quy Stage 1 để liệt kê simple cycles.
+3. **Vấn đề.** DFS tiếp tục đi qua các đường dẫn không thể quay về root. Mỗi bước chiếm một frame của Python.
+4. **Phản ví dụ.** 1.005 operations, cạnh i→i+1 distance 0. Dùng 1.005 PE và link PE i→PE i+1. R=0. Mapping i vào PE i tại t=i cho Δ=1 và không có collision ở II=1.
+5. **Nguyên nhân.** Commit đã review gọi `visit` lồng nhau tại `src/cgra_verified.py:239` đến khi ném `RecursionError`, trước SAT.
+6. **Hiệu chỉnh.** Dùng iterative DFS hai lượt để phân SCC rồi duyệt simple cycles bằng stack tường minh trong từng SCC. Mọi cycle nằm trọn trong một SCC. Root theo thứ tự nhỏ nhất của cycle vẫn sinh đủ cycle, kể cả self-loop.
+7. **Kiểm chứng lại.** Regression đi xuyên API minimum, validator và Stage 3 RA, trả II=1 và 1.004 lần đọc OR. Solver có thể trả witness đã xác thực ở II=1 trước khi dựng CNF lớn. Một trial thất bại vẫn đi qua CNF đầy đủ. Test SCC riêng kiểm tra một cycle 1.005 node, self-loop, parallel edges và thành phần rời.
+8. **Kết luận và giới hạn.** Đã loại phụ thuộc recursion depth của recurrence traversal. Duyệt simple cycles trong SCC dày vẫn có thể tốn thời gian. Phương pháp lấy witness sớm chỉ tăng tốc các ca II=1 có trial thành công. [Fixture](counterexamples/HIGH-01.json) · [Exception trước sửa](evidence/re_review/reviewed-exceptions.log).
+
+### HIGH-02 — Miền thời gian tuyệt đối tràn khi materialize
+
+1. **Kiến thức nền.** Candidate time có thể rất lớn trong khi số candidate hữu ích rất nhỏ. Python int giữ được toạ độ đó, còn độ dài của một list bị giới hạn bởi kiểu kích thước của runtime.
+2. **Thuật toán đầu tiên.** Stage 2 tính common horizon rồi tạo `list(range(H))` cho từng node.
+3. **Vấn đề.** Một edge distance rất lớn làm H tăng theo distance, trước khi modulo folding hay SAT chạy.
+4. **Phản ví dụ.** Cạnh 0→1 có D=2⁶³. Dùng PE0→PE1, R=0, II=1. Đặt t₀=D−1, t₁=0. Khi đó Δ=0+D−(D−1)=1.
+5. **Nguyên nhân.** Tree bound cũ là D−1, nên H=2D−1. `list(range(H))` ném `OverflowError` tại `src/cgra_fixed_ii_verified.py:80` trên reviewed commit.
+6. **Hiệu chỉnh.** Chọn offset của đích so với nguồn trên tree edge bằng (1−d)·II. Residual difference còn từ 1−II đến 0 và độc lập với d. Duyệt chỉ các interval của từng node. CNF và RA vẫn dùng original distance và folded absolute time. Mọi cạnh ngoài cây còn nguyên trong C3.
+7. **Kiểm chứng lại.** Hai miền đều có một thời điểm. SAT trả witness (D−1,0), fold cho iterations (0,D−1) và RA dùng OR. Test với D=2⁷² kiểm tra traversal cây theo cả hai hướng, component rời và cạnh ngoài cây. Campaign nhỏ ép offset CNF rồi đối chiếu với oracle.
+8. **Kết luận và giới hạn.** Distance lớn riêng lẻ không buộc solver cấp vùng nhớ dài tương ứng. Số ứng viên vẫn tăng với kích thước graph, II và số PE. Allocation hoặc backend failure có thể làm một II unresolved. [Fixture](counterexamples/HIGH-02.json) · [Chứng minh miền mới](VERIFIED_MINIMUM_II.md).
 
 ## Từ witness tại một II đến chứng minh minimum
 
-![Hình 6. Trạng thái và điều kiện tiến của hai vòng tìm kiếm](figures/svg/verified-search.svg)
+![Hình 10. Trạng thái và điều kiện tiến của hai vòng tìm kiếm](figures/svg/verified-search.svg)
 
 Vòng trong phân biệt chứng minh UNSAT của CNF hiện tại với UNKNOWN. UNKNOWN có thể là việc solver dừng trước khi có kết luận. Pinned source gộp chúng trong nhánh else, xác nhận theo control flow. Stage 4 kiểm tra UNKNOWN bằng solver được ép trả `None`. Tương tự, test clock điều khiển một timeout trong allocator thật và xác nhận solver dừng tại II=2, chưa block mapping nào.
 

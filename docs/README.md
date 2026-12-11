@@ -33,6 +33,7 @@ Stage 2 kiểm định candidate-domain correctness, fixed-II existence complete
 - [Code walkthrough](04_minimum_ii_correctness/CODE_WALKTHROUGH.md)
 - [Final audit and evidence](04_minimum_ii_correctness/FINAL_AUDIT_REPORT.md)
 - [Closure report](04_minimum_ii_correctness/CLOSURE_REPORT.md)
+- [Independent review response](04_minimum_ii_correctness/INDEPENDENT_REVIEW_RESPONSE.md)
 
 ## Shared documents
 

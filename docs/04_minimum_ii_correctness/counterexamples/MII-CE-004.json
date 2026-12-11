@@ -44,5 +44,25 @@
   "limitation": "Pinned recurrence routine called directly with phi/add/add and unit latencies. Verified witness follows M_abstract.",
   "id": "MII-CE-004",
   "pytest_node_id": "tests/minimum_ii/test_minimum_ii.py::test_official_recurrence_overestimate",
-  "reproduction_command": "SAT_MAPIT_OFFICIAL_DIR=/tmp/stage4-official python -m pytest -qs tests/minimum_ii/test_minimum_ii.py::test_official_recurrence_overestimate"
+  "reproduction_command": "SAT_MAPIT_OFFICIAL_DIR=/tmp/stage4-official python -m pytest -qs tests/minimum_ii/test_minimum_ii.py::test_official_recurrence_overestimate",
+  "parser_reproduction_node_id": "tests/minimum_ii/test_review_corrections.py::test_official_parser_recurrence_variants[distances0-times0-delays0]",
+  "manual_witness": {
+    "0": [
+      0,
+      0
+    ],
+    "1": [
+      1,
+      1
+    ],
+    "2": [
+      2,
+      2
+    ]
+  },
+  "manual_witness_delays": [
+    1,
+    1,
+    2
+  ]
 }
