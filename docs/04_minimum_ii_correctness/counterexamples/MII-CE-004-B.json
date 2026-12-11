@@ -1,0 +1,100 @@
+{
+  "nodes": [
+    0,
+    1,
+    2
+  ],
+  "edges": [
+    [
+      0,
+      1,
+      0
+    ],
+    [
+      1,
+      2,
+      1
+    ],
+    [
+      2,
+      0,
+      1
+    ]
+  ],
+  "connections": {
+    "0": [
+      1,
+      2
+    ],
+    "1": [
+      0,
+      2
+    ],
+    "2": [
+      0,
+      1
+    ]
+  },
+  "register_count": 0,
+  "II": 2,
+  "witness": {
+    "0": [
+      0,
+      0
+    ],
+    "1": [
+      1,
+      1
+    ],
+    "2": [
+      2,
+      0
+    ]
+  },
+  "delays": [
+    1,
+    1,
+    2
+  ],
+  "expected": "RecII=2 and minimum II=2",
+  "actual": "Pinned parser + getStartingII: REC 3, RES 1, start 3. Oracle and Stage 4 minimum 2.",
+  "scope": "Official parser and recurrence routine only. Topology and witness under M_abstract.",
+  "id": "MII-CE-004-B",
+  "pytest_node_id": "tests/minimum_ii/test_review_corrections.py::test_official_parser_recurrence_variants[distances1-times1-delays1]",
+  "reproduction_command": "SAT_MAPIT_OFFICIAL_DIR=/tmp/stage4-official python -m pytest -qs 'tests/minimum_ii/test_review_corrections.py::test_official_parser_recurrence_variants[distances1-times1-delays1]'",
+  "closure_order_reproduction": {
+    "fixture_provenance": "Independently reconstructed from reviewer report; original reviewer file unavailable.",
+    "cases": [
+      {
+        "node_order": [
+          0,
+          1,
+          2
+        ],
+        "scc_order": [
+          2,
+          1,
+          0
+        ],
+        "official_rec_ii": 3,
+        "official_starting_ii": 3
+      },
+      {
+        "node_order": [
+          2,
+          0,
+          1
+        ],
+        "scc_order": [
+          1,
+          0,
+          2
+        ],
+        "official_rec_ii": 0,
+        "official_starting_ii": 1
+      }
+    ],
+    "verified_minimum_ii": 2,
+    "command": "PYTHONPATH=. python docs/04_minimum_ii_correctness/evidence/closure/reproduce_official_node_order.py /tmp/stage4-official"
+  }
+}

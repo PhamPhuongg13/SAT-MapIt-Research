@@ -1,0 +1,42 @@
+Traceback (most recent call last):
+  File "/Users/vuphuongpham/.codex/worktrees/stage4/SAT-MapIt-Research/docs/04_minimum_ii_correctness/evidence/re_review/reproduce_reviewed_failures.py", line 17, in reproduce
+    solve_minimum_ii(nodes, edges, links, 0, max_II=1)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/stage4-reviewed/src/cgra_min_ii_verified.py", line 218, in solve_minimum_ii
+    lower_bound = compute_mii(nodes, edges, len(connections))
+  File "/private/tmp/stage4-reviewed/src/cgra_min_ii_verified.py", line 91, in compute_mii
+    return max(1, compute_res_ii(len(nodes), pe_count), compute_rec_ii(nodes, edges))
+                                                        ~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "/private/tmp/stage4-reviewed/src/cgra_min_ii_verified.py", line 84, in compute_rec_ii
+    cycles = recurrence_cycles(nodes, edges, dict.fromkeys(nodes, 1))
+  File "/private/tmp/stage4-reviewed/src/cgra_verified.py", line 241, in recurrence_cycles
+    visit(start, [start], [])
+    ~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/stage4-reviewed/src/cgra_verified.py", line 239, in visit
+    visit(destination, path + [destination], distances + [distance])
+    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/stage4-reviewed/src/cgra_verified.py", line 239, in visit
+    visit(destination, path + [destination], distances + [distance])
+    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/stage4-reviewed/src/cgra_verified.py", line 239, in visit
+    visit(destination, path + [destination], distances + [distance])
+    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RecursionError: maximum recursion depth exceeded
+Traceback (most recent call last):
+  File "/Users/vuphuongpham/.codex/worktrees/stage4/SAT-MapIt-Research/docs/04_minimum_ii_correctness/evidence/re_review/reproduce_reviewed_failures.py", line 17, in reproduce
+    solve_minimum_ii(nodes, edges, links, 0, max_II=1)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/stage4-reviewed/src/cgra_min_ii_verified.py", line 237, in solve_minimum_ii
+    fixed = solve_fixed_ii_with_ra(
+        nodes, edges, connections, II, register_count,
+        solver_name=solver_name, ra_timeout_seconds=ra_timeout_seconds,
+    )
+  File "/private/tmp/stage4-reviewed/src/cgra_min_ii_verified.py", line 126, in solve_fixed_ii_with_ra
+    problem = build_fixed_ii_problem(nodes, edges, connections, II)
+  File "/private/tmp/stage4-reviewed/src/cgra_fixed_ii_verified.py", line 86, in build_fixed_ii_problem
+    time_domain, horizon = build_complete_time_domain(nodes, edges, II)
+                           ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/stage4-reviewed/src/cgra_fixed_ii_verified.py", line 80, in build_complete_time_domain
+    return {node: list(range(horizon)) for node in nodes}, horizon
+                  ~~~~^^^^^^^^^^^^^^^^
+OverflowError: Python int too large to convert to C ssize_t

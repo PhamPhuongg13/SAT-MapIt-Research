@@ -1,0 +1,55 @@
+ProductName:		macOS
+ProductVersion:		14.8.1
+BuildVersion:		23J30
+arm64
+Version 1.66.0
+
+blocking
+OK docs/04_minimum_ii_correctness/figures/source/blocking.html
+Summary: 1 file(s) checked, 0 finding(s).
+docs/04_minimum_ii_correctness/figures/svg/blocking.svg
+
+ce002-fanout
+OK docs/04_minimum_ii_correctness/figures/source/ce002-fanout.html
+Summary: 1 file(s) checked, 0 finding(s).
+docs/04_minimum_ii_correctness/figures/svg/ce002-fanout.svg
+
+ce003-coloring
+OK docs/04_minimum_ii_correctness/figures/source/ce003-coloring.html
+Summary: 1 file(s) checked, 0 finding(s).
+docs/04_minimum_ii_correctness/figures/svg/ce003-coloring.svg
+
+ce004-recurrence
+OK docs/04_minimum_ii_correctness/figures/source/ce004-recurrence.html
+Summary: 1 file(s) checked, 0 finding(s).
+docs/04_minimum_ii_correctness/figures/svg/ce004-recurrence.svg
+
+first-mapping
+OK docs/04_minimum_ii_correctness/figures/source/first-mapping.html
+Summary: 1 file(s) checked, 0 finding(s).
+docs/04_minimum_ii_correctness/figures/svg/first-mapping.svg
+
+official
+OK docs/04_minimum_ii_correctness/figures/source/official.html
+Summary: 1 file(s) checked, 0 finding(s).
+docs/04_minimum_ii_correctness/figures/svg/official.svg
+
+pipeline
+OK docs/04_minimum_ii_correctness/figures/source/pipeline.html
+Summary: 1 file(s) checked, 0 finding(s).
+docs/04_minimum_ii_correctness/figures/svg/pipeline.svg
+
+reading
+OK docs/04_minimum_ii_correctness/figures/source/reading.html
+Summary: 1 file(s) checked, 0 finding(s).
+docs/04_minimum_ii_correctness/figures/svg/reading.svg
+
+review-high
+OK docs/04_minimum_ii_correctness/figures/source/review-high.html
+Summary: 1 file(s) checked, 0 finding(s).
+docs/04_minimum_ii_correctness/figures/svg/review-high.svg
+
+verified-search
+OK docs/04_minimum_ii_correctness/figures/source/verified-search.html
+Summary: 1 file(s) checked, 0 finding(s).
+docs/04_minimum_ii_correctness/figures/svg/verified-search.svg

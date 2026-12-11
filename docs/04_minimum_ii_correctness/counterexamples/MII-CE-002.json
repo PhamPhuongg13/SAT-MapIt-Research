@@ -1,0 +1,57 @@
+{
+  "nodes": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E"
+  ],
+  "edges": [
+    [
+      "A",
+      "B",
+      0
+    ],
+    [
+      "A",
+      "C",
+      0
+    ],
+    [
+      "A",
+      "D",
+      0
+    ],
+    [
+      "A",
+      "E",
+      0
+    ]
+  ],
+  "connections": {
+    "0": [
+      1,
+      2
+    ],
+    "1": [
+      0
+    ],
+    "2": [
+      0
+    ]
+  },
+  "II": 2,
+  "register_count": 0,
+  "restricted_time_domain": [
+    0,
+    1
+  ],
+  "expected": "Restricted KMS UNSAT; full register-aware minimum II=2.",
+  "actual": "Bounded horizon 2 has no witness; complete search is PROVEN_FEASIBLE at II=2 with R=0.",
+  "source": "paper §4.1; tests/test_kms_completeness.py; tests/test_mapping_differential.py",
+  "impact": "HIGH: treating restricted UNSAT as full infeasibility can skip the minimum.",
+  "limitation": "Critical-path KMS reconstruction and separate pinned construction tests. No natural CLI result asserted.",
+  "id": "MII-CE-002",
+  "pytest_node_id": "tests/minimum_ii/test_minimum_ii.py::test_kms_false_unsat_can_hide_the_minimum",
+  "reproduction_command": "SAT_MAPIT_OFFICIAL_DIR=/tmp/stage4-official python -m pytest -qs tests/minimum_ii/test_minimum_ii.py::test_kms_false_unsat_can_hide_the_minimum"
+}

@@ -1,0 +1,9 @@
+Official checkout 82c30993b087fb1b836f7e5d485bcc6db04b6fe7
+REC 3
+RES 1
+{"parsed_order": [0, 1, 2], "parsed_edges": [[0, 1, 0], [1, 2, 1], [2, 0, 1]], "scc_order": [2, 1, 0], "path_delay": 3, "latencies_after": {"2": 3, "1": 2, "0": 1}, "starting_ii": 3, "res_ii": 1, "rec_ii": 3}
+Stage 4 minimum II = 2 for node order [0, 1, 2]
+REC 0
+RES 1
+{"parsed_order": [2, 0, 1], "parsed_edges": [[0, 1, 0], [1, 2, 1], [2, 0, 1]], "scc_order": [1, 0, 2], "path_delay": 0, "latencies_after": {"1": 2, "0": 1, "2": 3}, "starting_ii": 1, "res_ii": 1, "rec_ii": 0}
+Stage 4 minimum II = 2 for node order [2, 0, 1]

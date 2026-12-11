@@ -1,0 +1,436 @@
+..............CE-001: 12 [1, 26, 15, 40] [1, 14, 27, 40] ['PROVEN_INFEASIBLE', 'PROVEN_FEASIBLE'] [{-40, -15, -1, -26}]
+Natural Stage 4: PROVEN_FEASIBLE 4 1 0 {'B': (0, 3), 'X': (0, 0), 'A': (0, 2), 'Y': (0, 1)}
+.CE-002: PROVEN_FEASIBLE 2 {'A': (0, 0), 'D': (2, 1), 'B': (1, 1), 'E': (1, 2), 'C': (2, 2)}
+.CE-003: {0: {1: 0, 0: 1, 2: 1}} 5
+.REC 3
+RES 1
+........................Exhaustive: 1350 instances, 2700 fixed-II comparisons, 1350 minimum-II comparisons
+.Fuzz seed 4021: 100 distinct instances, 300 fixed-II comparisons, 100 minimum-II comparisons
+.HIGH-01: 1005-node DAG, mII=1, PROVEN_FEASIBLE at II=1, 1004 OR reads
+.HIGH-02: distance=2**63, times=(2**63-1,0), delay=1, PROVEN_FEASIBLE at II=1
+...Offset-only cross-check: 240 inputs, 480 fixed-II, 240 minimum-II, zero mismatch
+.........Official parser → getStartingII: (0, 0, 2): REC 3, RES 1; verified minimum 2
+.Official parser → getStartingII: (0, 1, 1): REC 3, RES 1; verified minimum 2
+.Colors needed: 2
+.Colors needed: 3
+Number of registers needed: 4
+Available: 2
+Colors needed: 3
+.Need Register: Error 1
+.Colors needed: 2
+Number of registers needed: 3
+Available: 1
+Colors needed: 1
+.Colors needed: 3
+Number of registers needed: 4
+Available: 2
+Colors needed: 5
+Number of registers needed: 6
+Available: 4
+.Colors needed: 1
+Colors needed: 0
+.Interference graph already in structure for PE 0
+....Colors needed: 1
+Colors needed: 1
+Number of registers needed: 2
+Available: 0
+Colors needed: 0
+Colors needed: 0
+Colors needed: 0
+.............................Need Register: Error 1
+Need Register: Error 1
+Need Register: Error 1
+Need Register: Error 1
+Need Register: Error 1
+Need Register: Error 1
+Need Register: Error 1
+Need Register: Error 1
+Need Register: Error 1
+Need Register: Error 1
+Need Register: Error 1
+Need Register: Error 1
+Need Register: Error 1
+Need Register: Error 1
+Need Register: Error 1
+Need Register: Error 1
+Need Register: Error 1
+Need Register: Error 1
+Need Register: Error 1
+Need Register: Error 1
+Need Register: Error 1
+Need Register: Error 1
+Need Register: Error 1
+Need Register: Error 1
+Need Register: Error 1
+Need Register: Error 1
+Need Register: Error 1
+Need Register: Error 1
+Need Register: Error 1
+Need Register: Error 1
+Need Register: Error 1
+Need Register: Error 1
+Need Register: Error 1
+Need Register: Error 1
+Need Register: Error 1
+Need Register: Error 1
+Need Register: Error 1
+Need Register: Error 1
+Need Register: Error 1
+Need Register: Error 1
+Need Register: Error 1
+Need Register: Error 1
+Need Register: Error 1
+Need Register: Error 1
+Need Register: Error 1
+Need Register: Error 1
+Need Register: Error 1
+Need Register: Error 1
+Need Register: Error 1
+Need Register: Error 1
+Need Register: Error 1
+Need Register: Error 1
+Need Register: Error 1
+Need Register: Error 1
+Need Register: Error 1
+Need Register: Error 1
+Need Register: Error 1
+Need Register: Error 1
+Need Register: Error 1
+Need Register: Error 1
+Need Register: Error 1
+Need Register: Error 1
+Need Register: Error 1
+Need Register: Error 1
+Need Register: Error 1
+Need Register: Error 1
+Need Register: Error 1
+Need Register: Error 1
+Need Register: Error 1
+Need Register: Error 1
+Need Register: Error 1
+Need Register: Error 1
+Need Register: Error 1
+Need Register: Error 1
+Need Register: Error 1
+Need Register: Error 1
+Need Register: Error 1
+Need Register: Error 1
+Need Register: Error 1
+Need Register: Error 1
+Need Register: Error 1
+Need Register: Error 1
+Need Register: Error 1
+Need Register: Error 1
+Need Register: Error 1
+Need Register: Error 1
+Need Register: Error 1
+Need Register: Error 1
+Need Register: Error 1
+Need Register: Error 1
+Need Register: Error 1
+Need Register: Error 1
+Need Register: Error 1
+Need Register: Error 1
+Need Register: Error 1
+Need Register: Error 1
+Need Register: Error 1
+Need Register: Error 1
+Need Register: Error 1
+Need Register: Error 1
+Need Register: Error 1
+Need Register: Error 1
+Need Register: Error 1
+Need Register: Error 1
+Need Register: Error 1
+Need Register: Error 1
+Need Register: Error 1
+Need Register: Error 1
+Need Register: Error 1
+Need Register: Error 1
+Need Register: Error 1
+Need Register: Error 1
+Need Register: Error 1
+Need Register: Error 1
+Need Register: Error 1
+Need Register: Error 1
+Need Register: Error 1
+Need Register: Error 1
+Need Register: Error 1
+Need Register: Error 1
+Need Register: Error 1
+Need Register: Error 1
+Need Register: Error 1
+Need Register: Error 1
+Need Register: Error 1
+Need Register: Error 1
+Need Register: Error 1
+Need Register: Error 1
+Need Register: Error 1
+Need Register: Error 1
+Need Register: Error 1
+Need Register: Error 1
+Need Register: Error 1
+Need Register: Error 1
+Need Register: Error 1
+Need Register: Error 1
+Need Register: Error 1
+Need Register: Error 1
+Need Register: Error 1
+Need Register: Error 1
+Need Register: Error 1
+Need Register: Error 1
+Need Register: Error 1
+Need Register: Error 1
+Need Register: Error 1
+Need Register: Error 1
+Need Register: Error 1
+Need Register: Error 1
+Need Register: Error 1
+Need Register: Error 1
+Need Register: Error 1
+Need Register: Error 1
+Need Register: Error 1
+Need Register: Error 1
+Need Register: Error 1
+Need Register: Error 1
+Need Register: Error 1
+Need Register: Error 1
+Need Register: Error 1
+Need Register: Error 1
+Need Register: Error 1
+Need Register: Error 1
+Need Register: Error 1
+Need Register: Error 1
+Need Register: Error 1
+Need Register: Error 1
+Need Register: Error 1
+Need Register: Error 1
+Need Register: Error 1
+Need Register: Error 1
+Need Register: Error 1
+Need Register: Error 1
+Need Register: Error 1
+Need Register: Error 1
+Need Register: Error 1
+Need Register: Error 1
+Need Register: Error 1
+Need Register: Error 1
+Need Register: Error 1
+Need Register: Error 1
+Need Register: Error 1
+Need Register: Error 1
+Need Register: Error 1
+Need Register: Error 1
+Need Register: Error 1
+Need Register: Error 1
+Need Register: Error 1
+Need Register: Error 1
+Need Register: Error 1
+Need Register: Error 1
+Need Register: Error 1
+Need Register: Error 1
+Need Register: Error 1
+Need Register: Error 1
+Need Register: Error 1
+Need Register: Error 1
+Need Register: Error 1
+Need Register: Error 1
+Need Register: Error 1
+Need Register: Error 1
+Need Register: Error 1
+Need Register: Error 1
+Need Register: Error 1
+Need Register: Error 1
+Need Register: Error 1
+Need Register: Error 1
+Need Register: Error 1
+Need Register: Error 1
+Need Register: Error 1
+Need Register: Error 1
+Need Register: Error 1
+Need Register: Error 1
+Need Register: Error 1
+Need Register: Error 1
+Need Register: Error 1
+Need Register: Error 1
+Need Register: Error 1
+Need Register: Error 1
+Need Register: Error 1
+Need Register: Error 1
+Need Register: Error 1
+Need Register: Error 1
+Need Register: Error 1
+Need Register: Error 1
+Need Register: Error 1
+Need Register: Error 1
+Need Register: Error 1
+Need Register: Error 1
+Need Register: Error 1
+Need Register: Error 1
+Need Register: Error 1
+Need Register: Error 1
+Need Register: Error 1
+Need Register: Error 1
+Need Register: Error 1
+Need Register: Error 1
+Need Register: Error 1
+Need Register: Error 1
+Need Register: Error 1
+Need Register: Error 1
+Need Register: Error 1
+Need Register: Error 1
+Need Register: Error 1
+Need Register: Error 1
+Need Register: Error 1
+Need Register: Error 1
+Need Register: Error 1
+Need Register: Error 1
+Need Register: Error 1
+Need Register: Error 1
+Need Register: Error 1
+Need Register: Error 1
+Need Register: Error 1
+Need Register: Error 1
+Need Register: Error 1
+Need Register: Error 1
+Need Register: Error 1
+Need Register: Error 1
+Need Register: Error 1
+Need Register: Error 1
+Need Register: Error 1
+Need Register: Error 1
+Need Register: Error 1
+Need Register: Error 1
+Need Register: Error 1
+Need Register: Error 1
+Need Register: Error 1
+Need Register: Error 1
+Need Register: Error 1
+Need Register: Error 1
+Need Register: Error 1
+Need Register: Error 1
+Need Register: Error 1
+Need Register: Error 1
+Need Register: Error 1
+Need Register: Error 1
+Need Register: Error 1
+Need Register: Error 1
+Need Register: Error 1
+Need Register: Error 1
+Need Register: Error 1
+Need Register: Error 1
+Need Register: Error 1
+Need Register: Error 1
+Need Register: Error 1
+Need Register: Error 1
+Need Register: Error 1
+Need Register: Error 1
+Need Register: Error 1
+Need Register: Error 1
+Need Register: Error 1
+Need Register: Error 1
+Need Register: Error 1
+Need Register: Error 1
+Need Register: Error 1
+Need Register: Error 1
+Need Register: Error 1
+Need Register: Error 1
+Need Register: Error 1
+Need Register: Error 1
+Need Register: Error 1
+Need Register: Error 1
+Need Register: Error 1
+Need Register: Error 1
+Need Register: Error 1
+Need Register: Error 1
+Need Register: Error 1
+Need Register: Error 1
+Need Register: Error 1
+Need Register: Error 1
+Need Register: Error 1
+Need Register: Error 1
+Need Register: Error 1
+Need Register: Error 1
+Need Register: Error 1
+Need Register: Error 1
+Need Register: Error 1
+Need Register: Error 1
+Need Register: Error 1
+Need Register: Error 1
+Need Register: Error 1
+.......Colors needed: 1
+Colors needed: 0
+.Colors needed: 1
+.................................ASAP: {'A': 0, 'B': 1, 'C': 1, 'D': 1, 'E': 1}
+ALAP: {'A': 0, 'B': 1, 'C': 1, 'D': 1, 'E': 1}
+MS: {'A': [0], 'B': [1], 'C': [1], 'D': [1], 'E': [1]}
+KMS: {'A': [(0, 0)], 'B': [(1, 0)], 'C': [(1, 0)], 'D': [(1, 0)], 'E': [(1, 0)]}
+.......Adding C1...
+Time: 0.0026450157165527344
+Adding C2...
+Time: 0.0020186901092529297
+Adding C3...
+['A', 'B']
+['A', 'C']
+['A', 'D']
+['A', 'E']
+Adding back...
+Time: 0.0024671554565429688
+Adding C1...
+Time: 0.0023708343505859375
+Adding C2...
+Time: 0.001409769058227539
+Adding C3...
+['A', 'B']
+['A', 'C']
+['A', 'D']
+['A', 'E']
+Adding back...
+Time: 0.0022859573364257812
+.
+ASAP Schedule
+A
+B C D E
+
+
+ALAP Schedule
+A
+B C D E
+
+
+Mobility Schedule
+A
+B C D E
+
+Adding C1...
+Time: 0.0024919509887695312
+Adding C2...
+Time: 0.0019986629486083984
+Adding C3...
+['A', 'B']
+['A', 'C']
+['A', 'D']
+['A', 'E']
+Adding back...
+Time: 0.0025320053100585938
+...................................................................Adding C1...
+Time: 0.0009667873382568359
+Adding C2...
+Time: 4.76837158203125e-06
+Adding C3...
+[2, 3]
+Adding back...
+[0, 1]
+Time: 0.0006549358367919922
+...........................................
+================================ tests coverage ================================
+______________ coverage: platform darwin, python 3.13.18-final-0 _______________
+
+Name                          Stmts   Miss Branch BrPart  Cover   Missing
+-------------------------------------------------------------------------
+src/cgra_min_ii_verified.py     186      2     68      2    98%   266->268, 313-317
+src/minimum_ii_domain.py        109      0     56      0   100%
+-------------------------------------------------------------------------
+TOTAL                           295      2    124      2    99%
+Coverage JSON written to file /tmp/stage4-review-coverage.json
+256 passed in 23.91s
