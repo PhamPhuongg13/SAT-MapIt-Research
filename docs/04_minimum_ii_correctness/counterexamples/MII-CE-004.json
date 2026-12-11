@@ -1,0 +1,48 @@
+{
+  "nodes": [
+    0,
+    1,
+    2
+  ],
+  "edges": [
+    [
+      0,
+      1,
+      0
+    ],
+    [
+      1,
+      2,
+      0
+    ],
+    [
+      2,
+      0,
+      2
+    ]
+  ],
+  "connections": {
+    "0": [
+      1,
+      2
+    ],
+    "1": [
+      0,
+      2
+    ],
+    "2": [
+      0,
+      1
+    ]
+  },
+  "II": 2,
+  "register_count": 0,
+  "expected": "RecII=ceil(3/2)=2; feasible II=2.",
+  "actual": "Pinned getStartingII returned 3 (REC 3, RES 1); oracle and Stage 4 both return 2.",
+  "source": "official mapper/mapper.py:63–82 and mapper/DFG.py:180–228",
+  "impact": "HIGH: overestimated start can omit the minimum.",
+  "limitation": "Pinned recurrence routine called directly with phi/add/add and unit latencies. Verified witness follows M_abstract.",
+  "id": "MII-CE-004",
+  "pytest_node_id": "tests/minimum_ii/test_minimum_ii.py::test_official_recurrence_overestimate",
+  "reproduction_command": "SAT_MAPIT_OFFICIAL_DIR=/tmp/stage4-official python -m pytest -qs tests/minimum_ii/test_minimum_ii.py::test_official_recurrence_overestimate"
+}

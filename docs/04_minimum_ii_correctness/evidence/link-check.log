@@ -1,0 +1,8 @@
+70 relative links checked across 10 Markdown files.
+blocking: SVG parses, report embed exists, PNG 1920×448
+first-mapping: SVG parses, report embed exists, PNG 1920×1352
+official: SVG parses, report embed exists, PNG 1920×712
+other-cases: SVG parses, report embed exists, PNG 1920×824
+pipeline: SVG parses, report embed exists, PNG 1920×400
+reading: SVG parses, report embed exists, PNG 1920×528
+verified-search: SVG parses, report embed exists, PNG 1920×984

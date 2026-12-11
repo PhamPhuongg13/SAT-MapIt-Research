@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 264" role="img" aria-labelledby="reading-title reading-desc" id="reading-root">
+<title id="reading-title">Hình 2 · Tám bước để đọc một phát hiện</title>
+<desc id="reading-desc">Lộ trình đọc từ kiến thức nền đến phạm vi kết luận.</desc>
+<defs>
+      <style>#reading-root { color-scheme: light; }
+      #reading-root { color: #1a2744; font-family: system-ui, sans-serif; }
+      #reading-root .diagram-container { max-width: 960px; overflow-x: auto; margin: 0 auto; }
+      #reading-root text { font-family: system-ui, "Arial", sans-serif; }</style><marker id="reading-arrow" viewBox="0 0 8 8" refX="8" refY="4" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+<path d="M 0 0 L 8 4 L 0 8 Z" fill="#3d4f72"/></marker></defs>
+<rect width="960" height="264" fill="#f4f7fb"/>
+<text x="36" y="48" font-size="26" font-weight="680" text-anchor="start" fill="#1a2744">Hình 2 · Tám bước để đọc một phát hiện</text>
+<rect x="36" y="80" width="204" height="56" rx="4" fill="white" stroke="#3d4f72" stroke-width="1"/><text x="138" y="112" font-size="17" font-weight="640" text-anchor="middle" fill="#1a2744">01  Kiến thức nền</text><rect x="264" y="80" width="204" height="56" rx="4" fill="white" stroke="#3d4f72" stroke-width="1"/><text x="366" y="112" font-size="17" font-weight="640" text-anchor="middle" fill="#1a2744">02  Thuật toán gốc</text><rect x="492" y="80" width="204" height="56" rx="4" fill="white" stroke="#3d4f72" stroke-width="1"/><text x="594" y="112" font-size="17" font-weight="640" text-anchor="middle" fill="#1a2744">03  Vấn đề</text><rect x="720" y="80" width="204" height="56" rx="4" fill="#e8eef5" stroke="#1b4f9c" stroke-width="1"/><text x="822" y="112" font-size="17" font-weight="640" text-anchor="middle" fill="#1a2744">04  Phản ví dụ</text><rect x="36" y="156" width="204" height="56" rx="4" fill="white" stroke="#3d4f72" stroke-width="1"/><text x="138" y="188" font-size="17" font-weight="640" text-anchor="middle" fill="#1a2744">05  Nguyên nhân</text><rect x="264" y="156" width="204" height="56" rx="4" fill="white" stroke="#3d4f72" stroke-width="1"/><text x="366" y="188" font-size="17" font-weight="640" text-anchor="middle" fill="#1a2744">06  Hiệu chỉnh</text><rect x="492" y="156" width="204" height="56" rx="4" fill="white" stroke="#3d4f72" stroke-width="1"/><text x="594" y="188" font-size="17" font-weight="640" text-anchor="middle" fill="#1a2744">07  Kiểm chứng lại</text><rect x="720" y="156" width="204" height="56" rx="4" fill="white" stroke="#3d4f72" stroke-width="1"/><text x="822" y="188" font-size="17" font-weight="640" text-anchor="middle" fill="#1a2744">08  Kết luận</text><text x="36" y="240" font-size="16" font-weight="450" text-anchor="start" fill="#1a2744">Đọc từ trái sang phải theo thứ tự số. Giữ nguyên input khi so sánh trước và sau.</text>
+</svg>

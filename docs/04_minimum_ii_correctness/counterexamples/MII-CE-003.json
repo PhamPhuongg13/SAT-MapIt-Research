@@ -1,0 +1,62 @@
+{
+  "nodes": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "edges": [
+    [
+      0,
+      2,
+      0
+    ],
+    [
+      1,
+      3,
+      0
+    ],
+    [
+      2,
+      4,
+      0
+    ]
+  ],
+  "connections": {
+    "0": []
+  },
+  "II": 5,
+  "register_count": 2,
+  "absolute_mapping": {
+    "0": [
+      0,
+      0
+    ],
+    "1": [
+      0,
+      1
+    ],
+    "2": [
+      0,
+      2
+    ],
+    "3": [
+      0,
+      3
+    ],
+    "4": [
+      0,
+      4
+    ]
+  },
+  "expected": "P3 needs 2 colors although max degree+1 is 3. Minimum II=5.",
+  "actual": "Pinned Stage 3 RA-CE-005 exits 0 in allocator; verified RA accepts P3 and Stage 4 certifies II=5.",
+  "source": "official mapper/RegisterAllocator.py:73–80; Stage 3 RA-CE-005",
+  "impact": "HIGH: incorrect RA rejection can discard a feasible mapping on the minimum II.",
+  "limitation": "Original allocator rejection uses the Stage 3 controlled graph reproduction. No natural CLI outcome asserted.",
+  "id": "MII-CE-003",
+  "pytest_node_id": "tests/minimum_ii/test_minimum_ii.py::test_legacy_coloring_rejects_a_mapping_at_minimum",
+  "reproduction_command": "SAT_MAPIT_OFFICIAL_DIR=/tmp/stage4-official python -m pytest -qs tests/minimum_ii/test_minimum_ii.py::test_legacy_coloring_rejects_a_mapping_at_minimum",
+  "official_reproduction_node_id": "tests/register_allocation/test_counterexamples.py::test_ra_ce_005_max_degree_plus_1_false_negative"
+}
