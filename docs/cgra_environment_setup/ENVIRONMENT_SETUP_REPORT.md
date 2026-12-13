@@ -1,6 +1,6 @@
 # CGRA benchmark environment remediation report
 
-**Execution host:** existing Google Cloud VM `cgra` (Ubuntu 22.04.5, Xeon Platinum 8581C, 8 vCPU, 15 GiB RAM, 39 GiB filesystem). **Review status:** `PENDING_INDEPENDENT_REVIEW`. The initial review scored 82/100 (`CHANGES_REQUIRED`); a subsequent independent review scored 89/100 and found unchecked Python startup hooks. The current fix disables those hooks and awaits a fresh review. **Stage 4 source:** unchanged. No full benchmark or Stage 5B/5C run was started.
+**Execution host:** existing Google Cloud VM `cgra` (Ubuntu 22.04.5, Xeon Platinum 8581C, 8 vCPU, 15 GiB RAM, 39 GiB filesystem). **Review status:** `PENDING_INDEPENDENT_REVIEW` pending formal gate recording. The initial review scored 82/100 (`CHANGES_REQUIRED`), the next scored 89/100 and found unchecked Python startup hooks, and independent static review of commit `2c6a6999c42c037426d71a1d9e73fa64159db63a` then scored 91/100 with zero HIGH/CRITICAL and recommended acceptance for the environment remediation scope. The reviewer did not rerun the VM tests. A MEDIUM trust-anchor limitation remains for dependency payloads/control files. **Stage 4 source:** unchanged. No full benchmark or Stage 5B/5C run was started.
 
 ## Tool status
 
