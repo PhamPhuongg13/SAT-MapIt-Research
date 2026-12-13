@@ -18,6 +18,12 @@ FIXTURES = json.loads((BUNDLE / "environment/fixtures.json").read_text())
 TOOLS = tuple(PINS["configurations"])
 
 
+def cgroup_populated_state(contents):
+    events = dict(line.split() for line in contents.splitlines())
+    require(events.get("populated") in {"0", "1"}, "cgroup.events has no valid populated field")
+    return events["populated"]
+
+
 @contextlib.contextmanager
 def exclusive_workspace_lease():
     """Serialize restores and all runner entry points across workspace paths."""
@@ -36,12 +42,14 @@ def exclusive_workspace_lease():
                 group = Path(state["cgroup_path"])
                 require(group.is_absolute() and group.is_relative_to("/sys/fs/cgroup"),
                         "active dispatch record has an invalid cgroup path")
+                require(group != Path("/sys/fs/cgroup") and group == group.resolve(),
+                        "active dispatch cgroup path is not canonical")
                 try:
-                    events = dict(line.split() for line in (group / "cgroup.events").read_text().splitlines()) \
-                        if group.exists() else {"populated": "0"}
+                    populated = cgroup_populated_state((group / "cgroup.events").read_text()) \
+                        if group.exists() else "0"
                 except (OSError, ValueError) as error:
                     raise ProvenanceError("active dispatch cgroup cannot be verified; refusing overlap") from error
-                require(events.get("populated") != "1",
+                require(populated == "0",
                         f"orphaned dispatch still has active processes: {group}")
                 state.update(status="ORPHAN_DRAINED", recovered_at=datetime.now(timezone.utc).isoformat())
                 temporary = marker.with_suffix(".json.tmp")

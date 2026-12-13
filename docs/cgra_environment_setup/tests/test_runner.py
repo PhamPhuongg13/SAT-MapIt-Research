@@ -15,7 +15,7 @@ from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 from provenance import (BUNDLE, FIXTURES, PINS, ProvenanceError, check_hashes,
-                       check_repo, exclusive_workspace_lease)
+                       check_repo, exclusive_workspace_lease, cgroup_populated_state)
 from runner_entry import execute, interrupted
 from witness import InvalidWitness, placement, verdict
 
@@ -357,6 +357,26 @@ class ProvenanceTests(unittest.TestCase):
             with exclusive_workspace_lease():
                 pass
         self.assertEqual(json.loads(marker.read_text())["status"], "ORPHAN_DRAINED")
+
+    def test_cgroup_population_marker_requires_explicit_zero_or_one(self):
+        self.assertEqual(cgroup_populated_state("populated 0\nfrozen 0\n"), "0")
+        self.assertEqual(cgroup_populated_state("populated 1\nfrozen 0\n"), "1")
+        for contents in ("frozen 0\n", "populated unknown\nfrozen 0\n"):
+            with self.assertRaisesRegex(ProvenanceError, "valid populated field"):
+                cgroup_populated_state(contents)
+
+    def test_noncanonical_active_cgroup_path_is_rejected(self):
+        home = self.root / "fake-home"
+        workspace = home / "CGRA-Research"
+        (workspace / "logs").mkdir(parents=True)
+        marker = workspace / "results/overnight/.active_dispatch.json"
+        marker.parent.mkdir(parents=True)
+        marker.write_text(json.dumps({"status": "ACTIVE", "cgroup_path":
+                                      "/sys/fs/cgroup/../cgroup/nonexistent"}))
+        with patch.object(Path, "home", return_value=home):
+            with self.assertRaisesRegex(ProvenanceError, "not canonical"):
+                with exclusive_workspace_lease():
+                    pass
 
 
 if __name__ == "__main__":
