@@ -1,0 +1,9 @@
+# Runner adversarial test report
+
+Executed on VM `cgra` using `/usr/bin/python3 -I -B -m unittest discover -s tests -v` from an isolated remediation evidence directory. Final result: **28 passed, 0 failed**, 1.143 seconds. Raw stdout is `logs/remediation/final/remediation.Zywsjbem/adversarial-final.log`.
+
+Cases include SAT followed by missing RA/assembly completion; invalid and truncated nonempty kernel; absent completion; timeout; nonzero exit; inconsistent or zero II; missing and duplicate nodes; PE/time collision; dependency timing violation; invalid topology; valid torus wrap; wrong repository revision; modified tracked source; modified graph input; modified RAMP binary; and explicit acceptance of only partial RAMP witness evidence. Malformed Original register evidence is rejected. Separate CLI invocations fail closed on a wrong revision, a modified fixture and a modified RAMP binary before launching a mapper. Additional VM tests prove timeout/TERM kill descendants, distinct workspaces serialize on one lease, and the supervisor rejects the current non-delegated cgroup.
+
+All six supported tool smoke entries were then run through the CLI preflight. Research reports all 256 regression tests passed with no skips. Lite, both Original revisions and both RAMP versions report mapping completion with partial independent witness validation. Raw run manifests and validation reports are retained per run.
+
+Limitations: tests exercise validator functions and timeout process cleanup, but do not yet establish all production supervisor properties (detached deadline watchdog, hard resource cgroup limits, independent queue resume under host restart). The VM does not delegate writable memory/pids cgroup controls, so pilot dispatch is blocked. Independent reviewer has not yet assigned a remediation score.

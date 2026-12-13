@@ -1,0 +1,126 @@
+{
+  "argv": [
+    "/home/phamvuphuong2008/CGRA-Research/environment/ramp-v1/RAMP",
+    "-NODE",
+    "/home/phamvuphuong2008/CGRA-Research/logs/remediation.Zywsjbem/benchmarks/smoke_ramp_v1/loop32_node.txt",
+    "-EDGE",
+    "/home/phamvuphuong2008/CGRA-Research/logs/remediation.Zywsjbem/benchmarks/smoke_ramp_v1/loop32_edge.txt",
+    "-X",
+    "4",
+    "-Y",
+    "4",
+    "-R",
+    "4"
+  ],
+  "cwd": "/home/phamvuphuong2008/CGRA-Research/logs/review-ramp-v1.c1zaw6tr",
+  "environment": {
+    "HOME": "/home/phamvuphuong2008/CGRA-Research/logs/review-ramp-v1.c1zaw6tr",
+    "LC_ALL": "C.UTF-8",
+    "PATH": "/usr/bin:/bin",
+    "PYTEST_DISABLE_PLUGIN_AUTOLOAD": "1",
+    "TMPDIR": "/home/phamvuphuong2008/CGRA-Research/logs/review-ramp-v1.c1zaw6tr"
+  },
+  "finished_utc": "2026-12-13T18:14:28.697443+00:00",
+  "provenance": {
+    "binary": {
+      "/home/phamvuphuong2008/CGRA-Research/environment/ramp-v1/RAMP": "8d516f57eba511ecb51bfeb33ad2c586b4f0be5489322ef58f86170f56c2afc1"
+    },
+    "compiler": "g++ (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4.0",
+    "configuration": {
+      "cols": 4,
+      "registers": 4,
+      "rows": 4,
+      "topology": "Simple_Connection"
+    },
+    "controls": {
+      "._provenance.py": "0c0f9282e917218b0377ffe01dc2b90b831ed013f78c89f6009e64a603868186",
+      "._restore_entry.py": "0c0f9282e917218b0377ffe01dc2b90b831ed013f78c89f6009e64a603868186",
+      "._run-original-legacy.py": "0c0f9282e917218b0377ffe01dc2b90b831ed013f78c89f6009e64a603868186",
+      "._runner_entry.py": "0c0f9282e917218b0377ffe01dc2b90b831ed013f78c89f6009e64a603868186",
+      "._witness.py": "0c0f9282e917218b0377ffe01dc2b90b831ed013f78c89f6009e64a603868186",
+      "fixtures.json": "55913cc0aeca70da62bed46e9f71b9c4611bc2fca1975932579f64b4fbc3a6bd",
+      "pins.json": "9dc9965609614ca5029cfed611e503b75e7a7a19e04eed5c50b0f02371e16c03",
+      "provenance.py": "ad52a05aca07763cf1a2fb3e8181f481747c1724586785b556c44bbf80b1b895",
+      "restore_entry.py": "efa717c0af98a88f96e288116803c7696560d737d704b49454efb0986132ef7f",
+      "run-original-legacy.py": "95cc01db400d43160beda7965b05c039a0478fed3030d7c458450ba97cfc33ef",
+      "runner_entry.py": "2028509c248b6b141120c880925ca1e031bb0573a257d33f99fce65e6fc38ff5",
+      "witness.py": "dcedf721c9ab423788e6fa028608a835bae2e77aa9fd4aecc6b7631187147dd7"
+    },
+    "graph_metadata": {
+      "instruction_nodes": 19,
+      "internal_edges": 24
+    },
+    "inputs": {
+      "/home/phamvuphuong2008/CGRA-Research/logs/remediation.Zywsjbem/benchmarks/smoke_ramp_v1/loop32_edge.txt": "569c77368198db817f43c0704f6a759b62d5b4bdecbbd9c253d34d66d4ece333",
+      "/home/phamvuphuong2008/CGRA-Research/logs/remediation.Zywsjbem/benchmarks/smoke_ramp_v1/loop32_node.txt": "36d209c95f5def65057bf0bac461395d51bb5fa92211f15b098f47fbde11ea48"
+    },
+    "ramp_build": {
+      "argv": [
+        "g++",
+        "-std=c++11",
+        "-O3",
+        "-Wall",
+        "-include",
+        "math.h",
+        "environment/ramp-v1/source/ARC.cpp",
+        "environment/ramp-v1/source/CGRA.cpp",
+        "environment/ramp-v1/source/DFG.cpp",
+        "environment/ramp-v1/source/INTERITERATIONDEPENDENCY.cpp",
+        "environment/ramp-v1/source/Mapper.cpp",
+        "environment/ramp-v1/source/Node.cpp",
+        "environment/ramp-v1/source/Parser.cpp",
+        "environment/ramp-v1/source/RAMP.cpp",
+        "environment/ramp-v1/source/RegisterFile.cpp",
+        "environment/ramp-v1/source/SchedulingInfo.cpp",
+        "environment/ramp-v1/source/main.cpp",
+        "-o",
+        "environment/ramp-v1/RAMP"
+      ],
+      "revision": "1dd8772d88d867b6051226ed273f4109da41099f"
+    },
+    "repositories": {
+      "ccf": {
+        "path": "/home/phamvuphuong2008/CGRA-Research/references/CCF",
+        "revision": "866785044bd915e4c1d5dce3d601fbe3886bd4e8",
+        "tracked_files_verified": 24,
+        "upstream": "https://github.com/MPSLab-ASU/ccf.git"
+      }
+    }
+  },
+  "repeat_count": 1,
+  "repeat_index": 1,
+  "returncode": 0,
+  "schema_version": 1,
+  "seed": null,
+  "seed_policy": "upstream time(NULL)",
+  "serial_scope": "/home/phamvuphuong2008/CGRA-Research",
+  "started_utc": "2026-12-13T18:14:28.572760+00:00",
+  "timed_argv": [
+    "/usr/bin/time",
+    "-o",
+    "/home/phamvuphuong2008/CGRA-Research/logs/review-ramp-v1.c1zaw6tr/resource-usage.txt",
+    "-f",
+    "%e %U %S %M %x",
+    "/home/phamvuphuong2008/CGRA-Research/environment/ramp-v1/RAMP",
+    "-NODE",
+    "/home/phamvuphuong2008/CGRA-Research/logs/remediation.Zywsjbem/benchmarks/smoke_ramp_v1/loop32_node.txt",
+    "-EDGE",
+    "/home/phamvuphuong2008/CGRA-Research/logs/remediation.Zywsjbem/benchmarks/smoke_ramp_v1/loop32_edge.txt",
+    "-X",
+    "4",
+    "-Y",
+    "4",
+    "-R",
+    "4"
+  ],
+  "timed_out": false,
+  "timeout_seconds": 180.0,
+  "tool": "ramp-v1",
+  "usage": {
+    "peak_rss_kib": 4864,
+    "process_wall_seconds": 0.09,
+    "system_seconds": 0.0,
+    "user_seconds": 0.08,
+    "wall_seconds": 0.11373540800002502
+  }
+}

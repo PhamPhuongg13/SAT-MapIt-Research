@@ -1,0 +1,22 @@
+test_changed_release_bytes_rejected (test_supervisor.QueueTests) ... ok
+test_changed_review_evidence_rejected (test_supervisor.QueueTests) ... ok
+test_checkpoint_preserves_interrupted_attempt_without_implicit_retry (test_supervisor.QueueTests) ... ok
+test_checkpoint_rejects_different_release (test_supervisor.QueueTests) ... ok
+test_current_session_cgroup_does_not_pass_hard_limit_preflight (test_supervisor.QueueTests) ... ok
+test_deadline_uses_earlier_limit (test_supervisor.QueueTests) ... ok
+test_draft_release_rejected (test_supervisor.QueueTests) ... ok
+test_duplicate_trial_rejected (test_supervisor.QueueTests) ... ok
+test_historical_published_cohort_rejected (test_supervisor.QueueTests) ... ok
+test_missing_pilot_gate_rejected (test_supervisor.QueueTests) ... ok
+test_no_launch_inside_flush_reserve (test_supervisor.QueueTests) ... ok
+test_release_accepts_reviewed_schema_without_dispatch (test_supervisor.QueueTests) ... ok
+test_unmatched_contract_rejected (test_supervisor.QueueTests) ... ok
+test_unpinned_executable_rejected (test_supervisor.QueueTests) ... ok
+test_unresolved_high_finding_rejected (test_supervisor.QueueTests) ... ok
+test_unverified_date_trial_rejected (test_supervisor.QueueTests) ... ok
+test_unverified_pathseeker_rejected (test_supervisor.QueueTests) ... ok
+
+----------------------------------------------------------------------
+Ran 17 tests in 0.017s
+
+OK

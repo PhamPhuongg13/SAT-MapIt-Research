@@ -1,0 +1,54 @@
+Cloning into '/home/phamvuphuong2008/CGRA-Research/logs/restore-isolated.d4joz1/references/SAT-MapIt'...
+HEAD is now at 82c3099 Add citation section to README
+Cloning into '/home/phamvuphuong2008/CGRA-Research/logs/restore-isolated.d4joz1/references/SAT-MapIt-date-candidate'...
+HEAD is now at 4c2b094 update
+Cloning into '/home/phamvuphuong2008/CGRA-Research/logs/restore-isolated.d4joz1/references/SAT-MapIt-Lite'...
+HEAD is now at 65f042e Add files via upload
+Cloning into '/home/phamvuphuong2008/CGRA-Research/logs/restore-isolated.d4joz1/SAT-MapIt-Research'...
+HEAD is now at 120fe15 Merge Stage 4 verified minimum-II research baseline
+Cloning into '/home/phamvuphuong2008/CGRA-Research/logs/restore-isolated.d4joz1/references/CCF'...
+HEAD is now at 86678504 Update README.md with resources
+Requirement already satisfied: pip==22.0.2 in ./CGRA-Research/logs/restore-isolated.d4joz1/references/SAT-MapIt/cgra-compiler/lib/python3.10/site-packages (from -r /home/phamvuphuong2008/CGRA-Research/logs/remediation.Zywsjbem/environment/locks/original.txt (line 1)) (22.0.2)
+Collecting setuptools==75.5.0
+  Using cached setuptools-75.5.0-py3-none-any.whl (1.2 MB)
+Collecting z3-solver==4.11.2.0
+  Using cached z3_solver-4.11.2.0-py2.py3-none-manylinux1_x86_64.whl (53.8 MB)
+Installing collected packages: z3-solver, setuptools
+  Attempting uninstall: setuptools
+    Found existing installation: setuptools 59.6.0
+    Uninstalling setuptools-59.6.0:
+      Successfully uninstalled setuptools-59.6.0
+Successfully installed setuptools-75.5.0 z3-solver-4.11.2.0
+Requirement already satisfied: pip==22.0.2 in ./CGRA-Research/logs/restore-isolated.d4joz1/references/SAT-MapIt-Lite/.venv/lib/python3.10/site-packages (from -r /home/phamvuphuong2008/CGRA-Research/logs/remediation.Zywsjbem/environment/locks/lite.txt (line 1)) (22.0.2)
+Requirement already satisfied: setuptools==59.6.0 in ./CGRA-Research/logs/restore-isolated.d4joz1/references/SAT-MapIt-Lite/.venv/lib/python3.10/site-packages (from -r /home/phamvuphuong2008/CGRA-Research/logs/remediation.Zywsjbem/environment/locks/lite.txt (line 2)) (59.6.0)
+Collecting z3-solver==4.11.2.0
+  Using cached z3_solver-4.11.2.0-py2.py3-none-manylinux1_x86_64.whl (53.8 MB)
+Installing collected packages: z3-solver
+Successfully installed z3-solver-4.11.2.0
+Collecting exceptiongroup==1.3.2
+  Using cached exceptiongroup-1.3.2-py3-none-any.whl (16 kB)
+Collecting iniconfig==2.3.1
+  Using cached iniconfig-2.3.1-py3-none-any.whl (7.6 kB)
+Collecting packaging==26.4
+  Using cached packaging-26.4-py3-none-any.whl (140 kB)
+Requirement already satisfied: pip==22.0.2 in ./CGRA-Research/logs/restore-isolated.d4joz1/environment/research/lib/python3.10/site-packages (from -r /home/phamvuphuong2008/CGRA-Research/logs/remediation.Zywsjbem/environment/locks/research.txt (line 4)) (22.0.2)
+Collecting pluggy==1.7.0
+  Using cached pluggy-1.7.0-py3-none-any.whl (27 kB)
+Collecting Pygments==2.21.0
+  Using cached pygments-2.21.0-py3-none-any.whl (1.3 MB)
+Collecting pytest==9.2.0
+  Using cached pytest-9.2.0-py3-none-any.whl (411 kB)
+Collecting python-sat==1.9.dev27
+  Using cached python_sat-1.9.dev27-cp310-cp310-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl (4.2 MB)
+Requirement already satisfied: setuptools==59.6.0 in ./CGRA-Research/logs/restore-isolated.d4joz1/environment/research/lib/python3.10/site-packages (from -r /home/phamvuphuong2008/CGRA-Research/logs/remediation.Zywsjbem/environment/locks/research.txt (line 9)) (59.6.0)
+Collecting six==1.17.0
+  Using cached six-1.17.0-py2.py3-none-any.whl (11 kB)
+Collecting tomli==2.5.0
+  Using cached tomli-2.5.0-py3-none-any.whl (14 kB)
+Collecting typing_extensions==4.16.0
+  Using cached typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+Collecting z3-solver==5.4.1.0
+  Using cached z3_solver-5.4.1.0-py3-none-manylinux_2_27_x86_64.whl (38.6 MB)
+Installing collected packages: z3-solver, python-sat, typing_extensions, tomli, six, pytest, Pygments, pluggy, packaging, iniconfig, exceptiongroup
+Successfully installed Pygments-2.21.0 exceptiongroup-1.3.2 iniconfig-2.3.1 packaging-26.4 pluggy-1.7.0 pytest-9.2.0 python-sat-1.9.dev27 six-1.17.0 tomli-2.5.0 typing_extensions-4.16.0 z3-solver-5.4.1.0
+Verified pinned workspace: /home/phamvuphuong2008/CGRA-Research/logs/restore-isolated.d4joz1

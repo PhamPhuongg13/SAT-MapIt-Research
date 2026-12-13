@@ -1,4 +1,4 @@
-2026-12-11T09:51:26+00:00
+2026-12-13T18:25:41+00:00
 cgra
 PRETTY_NAME="Ubuntu 22.04.5 LTS"
 NAME="Ubuntu"
@@ -55,16 +55,16 @@ Vulnerability Tsa:                       Not affected
 Vulnerability Tsx async abort:           Not affected
 Vulnerability Vmscape:                   Not affected
                total        used        free      shared  buff/cache   available
-Mem:            15Gi       1.0Gi       9.8Gi       7.0Mi       4.8Gi        14Gi
+Mem:            15Gi       361Mi        13Gi       7.0Mi       1.8Gi        14Gi
 Swap:             0B          0B          0B
 Filesystem      Size  Used Avail Use% Mounted on
-/dev/root        39G  6.1G   33G  16% /
+/dev/root        39G  6.6G   33G  17% /
 /usr/bin/git
 git version 2.34.1
 /usr/bin/gcc
-gcc (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4.0
+gcc (Ubuntu 11.4.0-1ubuntu1~22.04.4) 11.4.0
 /usr/bin/g++
-g++ (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4.0
+g++ (Ubuntu 11.4.0-1ubuntu1~22.04.4) 11.4.0
 /usr/bin/make
 GNU Make 4.3
 /usr/bin/cmake
@@ -116,7 +116,7 @@ https://github.com/cmlasu/ccf
 
 [references/SAT-MapIt/cgra-compiler]
 Python 3.10.12
-pip 22.0.2 from [VM_HOME]/CGRA-Research/references/SAT-MapIt/cgra-compiler/lib/python3.10/site-packages/pip (python 3.10)
+pip 22.0.2 from /home/phamvuphuong2008/CGRA-Research/references/SAT-MapIt/cgra-compiler/lib/python3.10/site-packages/pip (python 3.10)
 pip==22.0.2
 setuptools==75.5.0
 z3-solver==4.11.2.0
@@ -124,7 +124,7 @@ No broken requirements found.
 
 [references/SAT-MapIt-Lite/.venv]
 Python 3.10.12
-pip 22.0.2 from [VM_HOME]/CGRA-Research/references/SAT-MapIt-Lite/.venv/lib/python3.10/site-packages/pip (python 3.10)
+pip 22.0.2 from /home/phamvuphuong2008/CGRA-Research/references/SAT-MapIt-Lite/.venv/lib/python3.10/site-packages/pip (python 3.10)
 pip==22.0.2
 setuptools==59.6.0
 z3-solver==4.11.2.0
@@ -132,7 +132,7 @@ No broken requirements found.
 
 [environment/research]
 Python 3.10.12
-pip 22.0.2 from [VM_HOME]/CGRA-Research/environment/research/lib/python3.10/site-packages/pip (python 3.10)
+pip 22.0.2 from /home/phamvuphuong2008/CGRA-Research/environment/research/lib/python3.10/site-packages/pip (python 3.10)
 exceptiongroup==1.3.2
 iniconfig==2.3.1
 packaging==26.4
@@ -151,39 +151,68 @@ cmake	3.22.1-1ubuntu1.22.04.2
 g++	4:11.2.0-1ubuntu1
 gcc	4:11.2.0-1ubuntu1
 libc6:amd64	2.35-0ubuntu3.19
-libgcc-s1:amd64	12.3.0-1ubuntu1~22.04.3
-libstdc++6:amd64	12.3.0-1ubuntu1~22.04.3
+libgcc-s1:amd64	12.3.0-1ubuntu1~22.04.4
+libstdc++6:amd64	12.3.0-1ubuntu1~22.04.4
 make	4.3-4.1build1
 ninja-build	1.10.1-1
 python3	3.10.6-1~22.04.1
 python3-venv	3.10.6-1~22.04.1
+68551ca7ee4ff48dc5dce4e9f7514386d11cba7e025dd3bda22ab3ac043915b2  environment/ramp-gcc11.4.0-22.04.4/RAMP
+	linux-vdso.so.1 (0x00007ffeb1106000)
+	libstdc++.so.6 => /lib/x86_64-linux-gnu/libstdc++.so.6 (0x00007c9ea0200000)
+	libm.so.6 => /lib/x86_64-linux-gnu/libm.so.6 (0x00007c9ea0119000)
+	libgcc_s.so.1 => /lib/x86_64-linux-gnu/libgcc_s.so.1 (0x00007c9ea043e000)
+	libc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x00007c9e9fe00000)
+	/lib64/ld-linux-x86-64.so.2 (0x00007c9ea04bd000)
+f89c64104e3f7993ca9316fe98c8cd6f55bbf3e04cbf54b812473bcbfb144a60  environment/ramp-v1-gcc11.4.0-22.04.4/RAMP
+	linux-vdso.so.1 (0x00007ffd64b64000)
+	libstdc++.so.6 => /lib/x86_64-linux-gnu/libstdc++.so.6 (0x00007123f2c00000)
+	libm.so.6 => /lib/x86_64-linux-gnu/libm.so.6 (0x00007123f2b19000)
+	libgcc_s.so.1 => /lib/x86_64-linux-gnu/libgcc_s.so.1 (0x00007123f2e73000)
+	libc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x00007123f2800000)
+	/lib64/ld-linux-x86-64.so.2 (0x00007123f2eef000)
 8d516f57eba511ecb51bfeb33ad2c586b4f0be5489322ef58f86170f56c2afc1  environment/ramp-v1/RAMP
-	linux-vdso.so.1 (0x00007ffda43ae000)
-	libstdc++.so.6 => /lib/x86_64-linux-gnu/libstdc++.so.6 (0x0000785655c00000)
-	libm.so.6 => /lib/x86_64-linux-gnu/libm.so.6 (0x0000785655e7e000)
-	libgcc_s.so.1 => /lib/x86_64-linux-gnu/libgcc_s.so.1 (0x0000785655e5e000)
-	libc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x0000785655800000)
-	/lib64/ld-linux-x86-64.so.2 (0x0000785655fc1000)
+	linux-vdso.so.1 (0x00007ffe3fbfb000)
+	libstdc++.so.6 => /lib/x86_64-linux-gnu/libstdc++.so.6 (0x00007bb8cb000000)
+	libm.so.6 => /lib/x86_64-linux-gnu/libm.so.6 (0x00007bb8cb22e000)
+	libgcc_s.so.1 => /lib/x86_64-linux-gnu/libgcc_s.so.1 (0x00007bb8cafe0000)
+	libc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x00007bb8cac00000)
+	/lib64/ld-linux-x86-64.so.2 (0x00007bb8cb371000)
 3ec6d04384a422fc0d704cf77b16d30106217ddc5240a2ed862c07849a7820a1  environment/ramp/RAMP
-	linux-vdso.so.1 (0x00007ffda2daf000)
-	libstdc++.so.6 => /lib/x86_64-linux-gnu/libstdc++.so.6 (0x000070be31e00000)
-	libm.so.6 => /lib/x86_64-linux-gnu/libm.so.6 (0x000070be320c1000)
-	libgcc_s.so.1 => /lib/x86_64-linux-gnu/libgcc_s.so.1 (0x000070be320a1000)
-	libc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x000070be31a00000)
-	/lib64/ld-linux-x86-64.so.2 (0x000070be32207000)
+	linux-vdso.so.1 (0x00007ffd44bfc000)
+	libstdc++.so.6 => /lib/x86_64-linux-gnu/libstdc++.so.6 (0x00007336ee600000)
+	libm.so.6 => /lib/x86_64-linux-gnu/libm.so.6 (0x00007336ee519000)
+	libgcc_s.so.1 => /lib/x86_64-linux-gnu/libgcc_s.so.1 (0x00007336ee8b8000)
+	libc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x00007336ee200000)
+	/lib64/ld-linux-x86-64.so.2 (0x00007336ee937000)
 a8cf05a7b51e386b258284a19fc66c103055c978251643f08b82ce616b82a6cc  benchmarks/smoke_original_native/acc_edges
 a67d50e428d9d0575839d3ef0e76c1fa3739bcee7fb71b40905a0e5e48aae5d5  benchmarks/smoke_original_native/acc_nodes
 329ed93d255658c5f603f4cafad23327bd5a8b6afe8dd545b6c6ee7eb7e4ab05  benchmarks/smoke_original_native/expected_dfg.txt
-b8a84680abd04ee8def220af3b42ac9bf4279e2f88d1facfcf84d16ab07809b5  benchmarks/smoke_ramp/loop17_edge.txt
-aa9ea34dda24290dbb3e9fd4a5944ace9671dafe435519b284d0d40e69cf57cd  benchmarks/smoke_ramp/loop17_node.txt
 9d41d99b4de6a8eddff8326901bf9fd2f3d13bb1abc11b1bbc9c877fcf32747d  benchmarks/smoke_ramp/loop27_edge.txt
 d15e28e9c9835d6b2b9d1450764cdde5f5ed9ea28351771c4da529f666b1e814  benchmarks/smoke_ramp/loop27_node.txt
-e03ceb1a5dbf34eb748b102ef6776a27ebb3eb4799fd845439feb010f533d553  benchmarks/smoke_ramp_v1/loop26_edge.txt
-11cb33cdf56dab41694d02123c97bcc7b4d8447603eccb0593da42700c679d78  benchmarks/smoke_ramp_v1/loop26_node.txt
 569c77368198db817f43c0704f6a759b62d5b4bdecbbd9c253d34d66d4ece333  benchmarks/smoke_ramp_v1/loop32_edge.txt
 36d209c95f5def65057bf0bac461395d51bb5fa92211f15b098f47fbde11ea48  benchmarks/smoke_ramp_v1/loop32_node.txt
 7dd8383685e2ae3e44bc841128e2bd10d9c740d66aaa8aae49d3ff43ee11b801  benchmarks/smoke_stringsearch1/acc_edges
 0614b04d37eb620891cf5771c951209e236fa689228518352aa4eacc6439b8e2  benchmarks/smoke_stringsearch1/acc_nodes
-c9c26117d362ad9ef52a72f7af562137377b9206ef3a44be11d9b6716c07b7c7  scripts/capture-environment.sh
-a93a45894aef6d0b187f00b45eed002a45eb7847cd15a53cf9e29ff6b9c7cdb0  scripts/run-original-legacy.py
-b6ba864d8bf3a39b8f7bf361e08acede7b0dbf3e16c02173d7ea11ddbc8d38ce  scripts/run-smoke.sh
+0c0f9282e917218b0377ffe01dc2b90b831ed013f78c89f6009e64a603868186  scripts/._capture-environment.sh
+0c0f9282e917218b0377ffe01dc2b90b831ed013f78c89f6009e64a603868186  scripts/._provenance.py
+0c0f9282e917218b0377ffe01dc2b90b831ed013f78c89f6009e64a603868186  scripts/._restore-environment.sh
+0c0f9282e917218b0377ffe01dc2b90b831ed013f78c89f6009e64a603868186  scripts/._restore_entry.py
+0c0f9282e917218b0377ffe01dc2b90b831ed013f78c89f6009e64a603868186  scripts/._run-original-legacy.py
+0c0f9282e917218b0377ffe01dc2b90b831ed013f78c89f6009e64a603868186  scripts/._run-smoke.sh
+0c0f9282e917218b0377ffe01dc2b90b831ed013f78c89f6009e64a603868186  scripts/._runner_entry.py
+0c0f9282e917218b0377ffe01dc2b90b831ed013f78c89f6009e64a603868186  scripts/._witness.py
+ae28b020b55be1e0779f2522d5b38cedb3e55902ae68d422cac59f0b0596aa77  scripts/capture-environment.sh
+ad52a05aca07763cf1a2fb3e8181f481747c1724586785b556c44bbf80b1b895  scripts/provenance.py
+f36f57396efda261ffff37ae3848e37c1c8d900d61897f935db307c63f7ada8c  scripts/restore-environment.sh
+efa717c0af98a88f96e288116803c7696560d737d704b49454efb0986132ef7f  scripts/restore_entry.py
+95cc01db400d43160beda7965b05c039a0478fed3030d7c458450ba97cfc33ef  scripts/run-original-legacy.py
+8190ce07f939eed5141a1d11b6efd422f15eff06c0945ba482d7cf97e531039b  scripts/run-smoke.sh
+4df5a1b2bdbbb1b76a14b0b6413d7938cd585cd9e886da20556b2d764d19ee73  scripts/runner_entry.py
+bda630ddd9c20577bf2f2f029945f2283ae25dd68cc5237c096e3303626ce4fd  scripts/witness.py
+
+[cgroup /user.slice/user-1002.slice/session-58.scope]
+memory.max=max
+pids.max=max
+cpu.max=unavailable
+cgroup.subtree_control=
