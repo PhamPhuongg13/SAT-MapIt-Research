@@ -1,0 +1,97 @@
+{
+  "candidate_sat": false,
+  "ii": 2,
+  "mapping_completed": true,
+  "placements": [
+    {
+      "cycle": 0,
+      "node": 5,
+      "pe": 0,
+      "time": 4
+    },
+    {
+      "cycle": 0,
+      "node": 9,
+      "pe": 2,
+      "time": 4
+    },
+    {
+      "cycle": 0,
+      "node": 7,
+      "pe": 3,
+      "time": 6
+    },
+    {
+      "cycle": 0,
+      "node": 17,
+      "pe": 5,
+      "time": 2
+    },
+    {
+      "cycle": 0,
+      "node": 2,
+      "pe": 6,
+      "time": 4
+    },
+    {
+      "cycle": 0,
+      "node": 11,
+      "pe": 8,
+      "time": 2
+    },
+    {
+      "cycle": 1,
+      "node": 4,
+      "pe": 1,
+      "time": 3
+    },
+    {
+      "cycle": 1,
+      "node": 10,
+      "pe": 2,
+      "time": 7
+    },
+    {
+      "cycle": 1,
+      "node": 6,
+      "pe": 3,
+      "time": 5
+    },
+    {
+      "cycle": 1,
+      "node": 0,
+      "pe": 4,
+      "time": 1
+    },
+    {
+      "cycle": 1,
+      "node": 1,
+      "pe": 5,
+      "time": 3
+    },
+    {
+      "cycle": 1,
+      "node": 8,
+      "pe": 6,
+      "time": 3
+    },
+    {
+      "cycle": 1,
+      "node": 3,
+      "pe": 7,
+      "time": 5
+    },
+    {
+      "cycle": 1,
+      "node": 12,
+      "pe": 9,
+      "time": 3
+    }
+  ],
+  "status": "witness_partially_validated",
+  "unchecked_edges": [],
+  "unverified": [
+    "transformed routing paths, RF liveness, memory-bus and link conflicts"
+  ],
+  "validation": "partial"
+}

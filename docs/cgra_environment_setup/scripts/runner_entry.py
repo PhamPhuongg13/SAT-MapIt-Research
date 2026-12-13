@@ -31,28 +31,34 @@ def command(root, run, tool, checked, env):
                 "-EDGE", str(BUNDLE / fixture["edges"]), "-X", str(config["rows"]),
                 "-Y", str(config["cols"]), "-R", str(config["registers"]), *spec["args"]], run
 
-    python = [checked["python"]["python"], "-I", "-B", "-u", "-X", f"pycache_prefix={run / 'empty-pycache'}"]
+    python = [checked["python"]["python"], "-I", "-S", "-B", "-u", "-X", f"pycache_prefix={run / 'empty-pycache'}"]
+    site_packages = checked["python"]["site_packages"]
     if tool == "lite":
         cwd = Path(repos[tool]["path"]) / "Mapper"
-        entry = "import runpy,sys; sys.path.insert(0,sys.argv[1]); runpy.run_path(sys.argv[2],run_name='__main__')"
-        return [*python, "-c", entry, str(cwd), str(cwd / "main.py")], cwd
+        entry = "import site; site.setquit(); import runpy,sys; sys.path.insert(0,sys.argv[1]); sys.path.insert(0,sys.argv[2]); runpy.run_path(sys.argv[3],run_name='__main__')"
+        return [*python, "-c", entry, site_packages, str(cwd), str(cwd / "main.py")], cwd
     if tool.startswith("original"):
         repo = Path(repos[tool]["path"])
         prefix = (repo / "benchmarks/StringSearch/stringsearch1" if tool == "original-legacy"
                   else BUNDLE / "benchmarks/smoke_original_native/acc")
-        return [*python, str(scripts / "run-original-legacy.py"), str(repo), tool, str(prefix)], run
+        entry = ("import site; site.setquit(); import runpy,sys; site,script,repo,mode,prefix=sys.argv[1:]; "
+                 "sys.path.insert(0,site); sys.argv=[script,repo,mode,prefix]; "
+                 "runpy.run_path(script,run_name='__main__')")
+        return [*python, "-c", entry, site_packages, str(scripts / "run-original-legacy.py"),
+                str(repo), tool, str(prefix)], run
 
     env["SAT_MAPIT_OFFICIAL_DIR"] = repos["original"]["path"]
     env["SAT_MAPIT_LITE_DIR"] = repos["lite"]["path"]
     cwd = Path(repos["research"]["path"])
     if tool == "research":
-        entry = ("import pytest,sys; sys.path.insert(0,sys.argv[1]); "
-                 "raise SystemExit(pytest.main(['-q','-c','/dev/null','--rootdir',sys.argv[1],"
-                 "'-p','no:cacheprovider',sys.argv[1]+'/tests']))")
+            entry = ("import site; site.setquit(); import sys; site,root=sys.argv[1:]; sys.path.insert(0,site); "
+                     "sys.path.insert(0,root); import pytest; "
+                     "raise SystemExit(pytest.main(['-q','-c','/dev/null','--rootdir',root,"
+                     "'-p','no:cacheprovider',root+'/tests']))")
     else:
-        entry = ("import runpy,sys; sys.path.insert(0,sys.argv[1]); "
-                 "runpy.run_module('src.cgra_min_ii_verified',run_name='__main__')")
-    return [*python, "-c", entry, str(cwd)], cwd
+        entry = ("import site; site.setquit(); import runpy,sys; site,root=sys.argv[1:]; sys.path.insert(0,site); "
+                 "sys.path.insert(0,root); runpy.run_module('src.cgra_min_ii_verified',run_name='__main__')")
+    return [*python, "-c", entry, site_packages, str(cwd)], cwd
 
 
 def terminate_group(process):

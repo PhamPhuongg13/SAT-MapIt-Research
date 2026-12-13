@@ -16,3 +16,5 @@ For Original, the external driver emits `original-witness.json` only after `gene
 The exit code `3` from the smoke wrapper means “mapping completed, witness partially validated”; it is intentionally distinct from `0` full validation, `1` failure/invalid witness, `2` unsupported input, and `124` timeout. A missing check never becomes full validation.
 
 No full benchmark, Stage 5C pilot, or DATE reproduction was run. PathSeeker remains blocked. During one retest the OS unattended updater changed GCC; preflight rejected RAMP until separate version-specific binaries were built and pinned. The update was not rolled back.
+
+After the independent reviewer found a Python startup-hook false-pass path, all mapper subprocesses were changed to `-I -S`, with the venv site-packages directory inserted explicitly. A rogue-hook CLI test and all six mapper smoke tests were rerun on `cgra`. Only `site.setquit()` is called to preserve upstream use of the `exit()` builtin; site initialization and `.pth` processing remain disabled.

@@ -1,3 +1,4 @@
+test_cli_ignores_venv_startup_hook_that_fakes_passing_pytest (test_runner.ProvenanceTests) ... ok
 test_cli_rejects_modified_binary_before_mapper_launch (test_runner.ProvenanceTests) ... ok
 test_cli_rejects_modified_fixture_before_mapper_launch (test_runner.ProvenanceTests) ... ok
 test_cli_rejects_wrong_revision_before_mapper_launch (test_runner.ProvenanceTests) ... ok
@@ -28,6 +29,6 @@ test_valid_torus_wrap (test_runner.WitnessTests) ... ok
 test_zero_ii (test_runner.WitnessTests) ... ok
 
 ----------------------------------------------------------------------
-Ran 28 tests in 1.143s
+Ran 29 tests in 1.472s
 
 OK

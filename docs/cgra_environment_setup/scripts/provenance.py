@@ -113,18 +113,29 @@ def normalize(name):
 
 
 def check_env(root, name):
-    python = root / PINS["venvs"][name] / "bin/python"
+    venv = root / PINS["venvs"][name]
+    python = venv / "bin/python"
     code = (
         "import importlib.metadata as m,json,platform,sys;"
-        "print(json.dumps([platform.python_version(),sys.prefix,[(d.metadata['Name'],d.version) "
-        "for d in m.distributions()]]))"
+        "print(json.dumps([platform.python_version(),[(d.metadata['Name'],d.version) "
+        "for d in m.distributions(path=[sys.argv[1]])]]))"
     )
-    version, prefix, deps = json.loads(output(str(python), "-I", "-B", "-X", "pycache_prefix=/dev/null/empty", "-c", code))
-    require(version == PINS["python"] and Path(prefix).resolve() == python.parent.parent.resolve(),
-            f"incorrect Python version or environment: {python}")
+    version = PINS["python"]
+    site_packages = venv / "lib" / f"python{'.'.join(version.split('.')[:2])}" / "site-packages"
+    require(python.is_file() and site_packages.is_dir() and not site_packages.is_symlink(),
+            f"missing or unsafe virtual environment: {venv}")
+    config = (venv / "pyvenv.cfg").read_text()
+    require(re.search(r"(?m)^include-system-site-packages\s*=\s*false\s*$", config, re.I) is not None and
+            re.search(rf"(?m)^version\s*=\s*{re.escape(version)}\s*$", config) is not None,
+            f"unexpected virtual environment configuration: {venv / 'pyvenv.cfg'}")
+    actual_version, deps = json.loads(output(str(python), "-I", "-S", "-B", "-X",
+                                             "pycache_prefix=/dev/null/empty", "-c", code,
+                                             str(site_packages)))
+    require(actual_version == version, f"incorrect Python version: {python}")
     installed = {normalize(k): v for k, v in deps}
     require(len(installed) == len(deps) and installed == versions(name), f"dependency lock mismatch: {name}")
-    return {"python": str(python), "version": version, "dependencies": installed}
+    return {"python": str(python), "version": version, "site_packages": str(site_packages),
+            "dependencies": installed, "site_startup": "disabled with -S; site-packages inserted explicitly"}
 
 
 def check_hashes(root, expected):

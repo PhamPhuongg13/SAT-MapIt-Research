@@ -1,0 +1,128 @@
+{
+  "argv": [
+    "/home/phamvuphuong2008/CGRA-Research/references/SAT-MapIt/cgra-compiler/bin/python",
+    "-I",
+    "-S",
+    "-B",
+    "-u",
+    "-X",
+    "pycache_prefix=/home/phamvuphuong2008/CGRA-Research/logs/review-original-legacy.8tqfrl0i/empty-pycache",
+    "-c",
+    "import site; site.setquit(); import runpy,sys; site,script,repo,mode,prefix=sys.argv[1:]; sys.path.insert(0,site); sys.argv=[script,repo,mode,prefix]; runpy.run_path(script,run_name='__main__')",
+    "/home/phamvuphuong2008/CGRA-Research/references/SAT-MapIt/cgra-compiler/lib/python3.10/site-packages",
+    "/home/phamvuphuong2008/CGRA-Research/logs/remediation.Zywsjbem/scripts/run-original-legacy.py",
+    "/home/phamvuphuong2008/CGRA-Research/references/SAT-MapIt-date-candidate",
+    "original-legacy",
+    "/home/phamvuphuong2008/CGRA-Research/references/SAT-MapIt-date-candidate/benchmarks/StringSearch/stringsearch1"
+  ],
+  "cwd": "/home/phamvuphuong2008/CGRA-Research/logs/review-original-legacy.8tqfrl0i",
+  "environment": {
+    "HOME": "/home/phamvuphuong2008/CGRA-Research/logs/review-original-legacy.8tqfrl0i",
+    "LC_ALL": "C.UTF-8",
+    "PATH": "/usr/bin:/bin",
+    "PYTEST_DISABLE_PLUGIN_AUTOLOAD": "1",
+    "TMPDIR": "/home/phamvuphuong2008/CGRA-Research/logs/review-original-legacy.8tqfrl0i"
+  },
+  "finished_utc": "2026-12-13T18:36:37.027377+00:00",
+  "provenance": {
+    "configuration": {
+      "cols": 4,
+      "registers": 10,
+      "rows": 4,
+      "topology": "torus"
+    },
+    "controls": {
+      "._provenance.py": "0c0f9282e917218b0377ffe01dc2b90b831ed013f78c89f6009e64a603868186",
+      "._restore_entry.py": "0c0f9282e917218b0377ffe01dc2b90b831ed013f78c89f6009e64a603868186",
+      "._run-original-legacy.py": "0c0f9282e917218b0377ffe01dc2b90b831ed013f78c89f6009e64a603868186",
+      "._runner_entry.py": "0c0f9282e917218b0377ffe01dc2b90b831ed013f78c89f6009e64a603868186",
+      "._witness.py": "0c0f9282e917218b0377ffe01dc2b90b831ed013f78c89f6009e64a603868186",
+      "fixtures.json": "55913cc0aeca70da62bed46e9f71b9c4611bc2fca1975932579f64b4fbc3a6bd",
+      "pins.json": "fa2b2da0db2271b985dc7b2f38abfc46dd85407ada1d46751056ce847084ed00",
+      "provenance.py": "df47e73b79c35b93be01db2c04a1e017aa29954ce4ae265e419528d9ac6423db",
+      "restore_entry.py": "98ec45643ef28bd419dd92c869e390b916730c159f4264aedd5f21ed775ad199",
+      "run-original-legacy.py": "95cc01db400d43160beda7965b05c039a0478fed3030d7c458450ba97cfc33ef",
+      "runner_entry.py": "fdd4ecbd429836c89b3b64f89fe11ca6bb8f338f960a9664b1a02ff13a0407ed",
+      "witness.py": "bda630ddd9c20577bf2f2f029945f2283ae25dd68cc5237c096e3303626ce4fd"
+    },
+    "graph_metadata": {
+      "instruction_nodes": 15,
+      "internal_edges": 17
+    },
+    "inputs": {
+      "/home/phamvuphuong2008/CGRA-Research/logs/remediation.Zywsjbem/benchmarks/smoke_stringsearch1/acc_edges": "7dd8383685e2ae3e44bc841128e2bd10d9c740d66aaa8aae49d3ff43ee11b801",
+      "/home/phamvuphuong2008/CGRA-Research/logs/remediation.Zywsjbem/benchmarks/smoke_stringsearch1/acc_nodes": "0614b04d37eb620891cf5771c951209e236fa689228518352aa4eacc6439b8e2",
+      "/home/phamvuphuong2008/CGRA-Research/references/SAT-MapIt-date-candidate/benchmarks/StringSearch/stringsearch1_constants": "7b319a2b4302b377bf1e88376a5cfd98ac4eaa5f217195ade79b1bff8bc0adae",
+      "/home/phamvuphuong2008/CGRA-Research/references/SAT-MapIt-date-candidate/benchmarks/StringSearch/stringsearch1_edges": "7dd8383685e2ae3e44bc841128e2bd10d9c740d66aaa8aae49d3ff43ee11b801",
+      "/home/phamvuphuong2008/CGRA-Research/references/SAT-MapIt-date-candidate/benchmarks/StringSearch/stringsearch1_livein_edges": "0776e0a9bb26f6604714f1a8960026eea65462a23cc74a24a8dcc017848adab8",
+      "/home/phamvuphuong2008/CGRA-Research/references/SAT-MapIt-date-candidate/benchmarks/StringSearch/stringsearch1_liveinnodes": "ffe979abd54c63c5940491072a13136babee7a03dd9a0a6ac0b2ec40ebfe4769",
+      "/home/phamvuphuong2008/CGRA-Research/references/SAT-MapIt-date-candidate/benchmarks/StringSearch/stringsearch1_liveout_edges": "402bc177dc77870eecee119dc984a09819e5de613418ff94f842a4b8866c542f",
+      "/home/phamvuphuong2008/CGRA-Research/references/SAT-MapIt-date-candidate/benchmarks/StringSearch/stringsearch1_liveoutnodes": "1326faec3eb42dc72ddffe46daf3940b932f48b9799f6cbf28e80504e7b34958",
+      "/home/phamvuphuong2008/CGRA-Research/references/SAT-MapIt-date-candidate/benchmarks/StringSearch/stringsearch1_nodes": "0614b04d37eb620891cf5771c951209e236fa689228518352aa4eacc6439b8e2"
+    },
+    "python": {
+      "dependencies": {
+        "pip": "22.0.2",
+        "setuptools": "75.5.0",
+        "z3-solver": "4.11.2.0"
+      },
+      "python": "/home/phamvuphuong2008/CGRA-Research/references/SAT-MapIt/cgra-compiler/bin/python",
+      "site_packages": "/home/phamvuphuong2008/CGRA-Research/references/SAT-MapIt/cgra-compiler/lib/python3.10/site-packages",
+      "site_startup": "disabled with -S; site-packages inserted explicitly",
+      "version": "3.10.12"
+    },
+    "repositories": {
+      "original": {
+        "path": "/home/phamvuphuong2008/CGRA-Research/references/SAT-MapIt",
+        "revision": "82c30993b087fb1b836f7e5d485bcc6db04b6fe7",
+        "tracked_files_verified": 8,
+        "upstream": "https://github.com/CristianTirelli/SAT-MapIt.git"
+      },
+      "original-legacy": {
+        "path": "/home/phamvuphuong2008/CGRA-Research/references/SAT-MapIt-date-candidate",
+        "revision": "4c2b09452f6cfccd708449da9a2630a39fd32833",
+        "tracked_files_verified": 8,
+        "upstream": "https://github.com/CristianTirelli/SAT-MapIt.git"
+      }
+    }
+  },
+  "repeat_count": 1,
+  "repeat_index": 1,
+  "returncode": 0,
+  "schema_version": 1,
+  "seed": null,
+  "seed_policy": "upstream defaults, seed not controlled",
+  "serial_scope": "/home/phamvuphuong2008/CGRA-Research",
+  "started_utc": "2026-12-13T18:36:33.206234+00:00",
+  "timed_argv": [
+    "/usr/bin/time",
+    "-o",
+    "/home/phamvuphuong2008/CGRA-Research/logs/review-original-legacy.8tqfrl0i/resource-usage.txt",
+    "-f",
+    "%e %U %S %M %x",
+    "/home/phamvuphuong2008/CGRA-Research/references/SAT-MapIt/cgra-compiler/bin/python",
+    "-I",
+    "-S",
+    "-B",
+    "-u",
+    "-X",
+    "pycache_prefix=/home/phamvuphuong2008/CGRA-Research/logs/review-original-legacy.8tqfrl0i/empty-pycache",
+    "-c",
+    "import site; site.setquit(); import runpy,sys; site,script,repo,mode,prefix=sys.argv[1:]; sys.path.insert(0,site); sys.argv=[script,repo,mode,prefix]; runpy.run_path(script,run_name='__main__')",
+    "/home/phamvuphuong2008/CGRA-Research/references/SAT-MapIt/cgra-compiler/lib/python3.10/site-packages",
+    "/home/phamvuphuong2008/CGRA-Research/logs/remediation.Zywsjbem/scripts/run-original-legacy.py",
+    "/home/phamvuphuong2008/CGRA-Research/references/SAT-MapIt-date-candidate",
+    "original-legacy",
+    "/home/phamvuphuong2008/CGRA-Research/references/SAT-MapIt-date-candidate/benchmarks/StringSearch/stringsearch1"
+  ],
+  "timed_out": false,
+  "timeout_seconds": 180.0,
+  "tool": "original-legacy",
+  "usage": {
+    "peak_rss_kib": 90824,
+    "process_wall_seconds": 3.61,
+    "system_seconds": 0.03,
+    "user_seconds": 3.58,
+    "wall_seconds": 3.6220199970002795
+  }
+}

@@ -91,7 +91,7 @@ def main():
     args = parser.parse_args()
     require(sys.platform == "linux" and socket.gethostname().split(".")[0] == "cgra",
             "restore must run on VM cgra")
-    version = subprocess.check_output([args.python, "-I", "-c",
+    version = subprocess.check_output([args.python, "-I", "-S", "-c",
                                        "import platform; print(platform.python_version())"]).decode().strip()
     require(version == PINS["python"], f"incorrect bootstrap Python: {version}")
     compiler = check_compiler()

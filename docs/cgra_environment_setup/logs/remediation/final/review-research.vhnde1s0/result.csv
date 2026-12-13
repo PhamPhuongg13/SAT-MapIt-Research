@@ -1,0 +1,2 @@
+tool,repeat_index,status,validation,ii,returncode,wall_seconds,process_wall_seconds,user_seconds,system_seconds,peak_rss_kib
+research,1,mapping_failed,not_validated,,1,19.596316013999967,19.57,19.4,0.16,98268
