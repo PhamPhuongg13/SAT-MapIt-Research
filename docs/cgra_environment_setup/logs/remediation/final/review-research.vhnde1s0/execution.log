@@ -1,0 +1,213 @@
+...........................................................FFFF.....F... [ 28%]
+.........................F.............................................. [ 56%]
+........................................................................ [ 84%]
+........................................                                 [100%]
+=================================== FAILURES ===================================
+________ test_ra_ce_002_unmerged_intervals_overwrite_and_false_negative ________
+
+    def test_ra_ce_002_unmerged_intervals_overwrite_and_false_negative():
+        """RA-CE-002: Unmerged same-producer intervals cause false negative at R=2 and silent corruption at R=3."""
+        official_dir = get_pinned_official_dir(require=True)
+        mapping = {0: (0, 0, 0), 1: (0, 1, 0), 2: (0, 2, 0), 3: (0, 3, 0)}
+        edges = [(0, 3, 0), (0, 2, 0), (2, 0, 1)]
+        op_inputs = {0: (2, -1, -1), 1: (-1, -1, -1), 2: (0, -1, -1), 3: (0, -1, -1)}
+        nodes = [0, 1, 2, 3]
+        conns = {0: set()}
+    
+        orig_r2 = run_original_ra(mapping, edges, II=4, register_count=2, cols=1, rows=1, operand_inputs=op_inputs)
+        off_r2 = run_official_ra_subprocess(official_dir, mapping, edges, II=4, register_count=2, cols=1, rows=1, operand_inputs=op_inputs)
+>       assert orig_r2["status"] == off_r2["status"] == "EXIT_0"
+E       AssertionError: assert 'CRASH' == 'EXIT_0'
+E         
+E         - EXIT_0
+E         + CRASH
+
+tests/register_allocation/test_counterexamples.py:61: AssertionError
+----------------------------- Captured stdout call -----------------------------
+Colors needed: 3
+Number of registers needed: 4
+Available: 2
+_________ test_ra_ce_003_need_register_crashes_on_same_cycle_self_loop _________
+
+    def test_ra_ce_003_need_register_crashes_on_same_cycle_self_loop():
+        """RA-CE-003: Official/Original needRegister exits on valid self-loop time_s == time_d."""
+        official_dir = get_pinned_official_dir(require=True)
+        mapping = {0: (0, 0, 0)}
+        edges = [(0, 0, 1)]
+        op_inputs = {0: (0, -1, -1)}
+    
+        orig = run_original_ra(mapping, edges, II=1, register_count=0, cols=1, rows=1, operand_inputs=op_inputs)
+        off = run_official_ra_subprocess(official_dir, mapping, edges, II=1, register_count=0, cols=1, rows=1, operand_inputs=op_inputs)
+>       assert orig["status"] == off["status"] == "EXIT_0"
+E       AssertionError: assert 'CRASH' == 'EXIT_0'
+E         
+E         - EXIT_0
+E         + CRASH
+
+tests/register_allocation/test_counterexamples.py:87: AssertionError
+----------------------------- Captured stdout call -----------------------------
+Need Register: Error 1
+________________ test_ra_ce_004_asymmetric_wrap_around_overlap _________________
+
+    def test_ra_ce_004_asymmetric_wrap_around_overlap():
+        """RA-CE-004: Official/Original generateOverlaps adds false edge depending on edge order."""
+        official_dir = get_pinned_official_dir(require=True)
+        mapping = {0: (0, 0, 0), 1: (0, 1, 0), 2: (0, 2, 0), 3: (0, 3, 0)}
+        op_inputs = {0: (2, -1, -1), 1: (-1, -1, -1), 2: (0, -1, -1), 3: (-1, -1, -1)}
+        nodes = [0, 1, 2, 3]
+    
+        orig_ab = run_original_ra(mapping, [(2, 0, 1), (0, 2, 0)], II=4, register_count=1, cols=1, rows=1, operand_inputs=op_inputs)
+        orig_ba = run_original_ra(mapping, [(0, 2, 0), (2, 0, 1)], II=4, register_count=1, cols=1, rows=1, operand_inputs=op_inputs)
+        off_ab = run_official_ra_subprocess(official_dir, mapping, [(2, 0, 1), (0, 2, 0)], II=4, register_count=1, cols=1, rows=1, operand_inputs=op_inputs)
+        off_ba = run_official_ra_subprocess(official_dir, mapping, [(0, 2, 0), (2, 0, 1)], II=4, register_count=1, cols=1, rows=1, operand_inputs=op_inputs)
+>       assert orig_ab["status"] == off_ab["status"] == "EXIT_0"
+E       AssertionError: assert 'CRASH' == 'EXIT_0'
+E         
+E         - EXIT_0
+E         + CRASH
+
+tests/register_allocation/test_counterexamples.py:105: AssertionError
+----------------------------- Captured stdout call -----------------------------
+Colors needed: 2
+Number of registers needed: 3
+Available: 1
+Colors needed: 1
+_______________ test_ra_ce_005_max_degree_plus_1_false_negative ________________
+
+    def test_ra_ce_005_max_degree_plus_1_false_negative():
+        """RA-CE-005: Official/Original exit on P3 (R=2) and K1,4 (R=4) because max_degree+1 > R."""
+        official_dir = get_pinned_official_dir(require=True)
+        m_p3 = {i: (0, i, 0) for i in range(5)}
+        e_p3 = [(0, 2, 0), (1, 3, 0), (2, 4, 0)]
+        orig = run_original_ra(m_p3, e_p3, II=5, register_count=2, cols=1, rows=1)
+        off = run_official_ra_subprocess(official_dir, m_p3, e_p3, II=5, register_count=2, cols=1, rows=1)
+>       assert orig["status"] == off["status"] == "EXIT_0"
+E       AssertionError: assert 'CRASH' == 'EXIT_0'
+E         
+E         - EXIT_0
+E         + CRASH
+
+tests/register_allocation/test_counterexamples.py:120: AssertionError
+----------------------------- Captured stdout call -----------------------------
+Colors needed: 3
+Number of registers needed: 4
+Available: 2
+________________________ test_differential_core_matrix _________________________
+
+    def test_differential_core_matrix():
+        official_dir = get_pinned_official_dir()
+    
+        scenarios = [
+            # 1. Simple chain on 1 PE needing 1 IR
+            ("simple_1pe_ir", [0, 1, 2], [(0, 2, 0)], {0: set()}, 3, 1, 1, 1, {0: (0,0,0), 1: (0,1,0), 2: (0,2,0)}, True),
+            # 2. Same scenario with R=0 (infeasible)
+            ("simple_1pe_r0", [0, 1, 2], [(0, 2, 0)], {0: set()}, 3, 0, 1, 1, {0: (0,0,0), 1: (0,1,0), 2: (0,2,0)}, False),
+            # 3. 2x2 diamond with loop-carried edge
+            ("diamond_2x2", [0, 1, 2, 3], [(0, 1, 0), (0, 2, 0), (1, 3, 0), (2, 3, 0), (3, 0, 1)],
+             {0: {1, 2}, 1: {0, 3}, 2: {0, 3}, 3: {1, 2}}, 3, 2, 2, 2,
+             {0: (0,0,0), 1: (1,1,0), 2: (2,1,0), 3: (0,2,0)}, True),
+            # 4. High fan-out on same PE (1 producer, 3 IR consumers, R=1) -> Official fails, Verified/Oracle succeed
+            ("fanout_3_same_pe_r1", [0, 1, 2, 3, 4], [(0, 2, 0), (0, 3, 0), (0, 4, 0)],
+             {0: set()}, 5, 1, 1, 1, {0: (0,0,0), 1: (0,1,0), 2: (0,2,0), 3: (0,3,0), 4: (0,4,0)}, True),
+        ]
+    
+        for name, nodes, edges, conns, II, rc, cols, rows, mapping, expected in scenarios:
+            z3r = ra_z3_constraint_oracle(nodes, edges, conns, II, rc, mapping)
+            bfr = ra_bruteforce_oracle(nodes, edges, conns, II, rc, mapping)
+            vr = run_verified_ra(mapping, edges, II, rc, nodes=nodes, connections=conns)
+            lr = run_learning_ra(mapping, edges, II, rc)
+    
+            assert z3r["feasible"] == bfr["feasible"] == vr["success"] == (lr["status"] == "SAT") == expected, name
+            if expected:
+                sim = simulate_allocation(
+                    nodes, edges, conns, II, rc, mapping,
+                    vr["assignments"], producer_outregs=vr["outregs"],
+                )
+                assert sim.valid_steady_state is True, name
+    
+            if official_dir is not None and name != "fanout_3_same_pe_r1":
+                off = run_official_ra_subprocess(official_dir, mapping, edges, II, rc, cols=cols, rows=rows)
+                orig = run_original_ra(mapping, edges, II, rc, cols=cols, rows=rows)
+                if expected:
+                    assert off["status"] == orig["status"] == "SAT", name
+                else:
+                    # Official exits on R=0 because colors_needed=1 > 0
+>                   assert off["status"] == orig["status"] == "EXIT_0", name
+E                   AssertionError: simple_1pe_r0
+E                   assert 'EXIT_0' == 'CRASH'
+E                     
+E                     - CRASH
+E                     + EXIT_0
+
+tests/register_allocation/test_differential.py:53: AssertionError
+----------------------------- Captured stdout call -----------------------------
+Colors needed: 1
+Colors needed: 1
+Number of registers needed: 2
+Available: 0
+____________________ test_need_register_exhaustive_small_ii ____________________
+
+    def test_need_register_exhaustive_small_ii():
+        """Exhaustively compare need_register across II=1..6 and all PE occupancy masks."""
+        total_cases = 0
+        orig_same_cycle_exits = 0
+    
+        for II in range(1, 7):
+            for cs in range(II):
+                for cd in range(II):
+                    delta = cd - cs if cd > cs else cd - cs + II
+                    for mask in range(1 << II):
+                        # Both producer cs and consumer cd must be occupied on PE 0
+                        if not ((mask >> cs) & 1) or not ((mask >> cd) & 1):
+                            continue
+                        kernel = {c: {} for c in range(II)}
+                        mapping = {}
+                        nid = 0
+                        for c in range(II):
+                            if (mask >> c) & 1:
+                                kernel[c][0] = nid
+                                mapping[nid] = (0, c, 0)
+                                nid += 1
+    
+                        # Oracle: unrolled absolute timeline check
+                        expected_need = not or_preserved_unrolled(
+                            mapping, 0, cs, delta, II, convention="reverse"
+                        )
+                        v_need = vra.need_register(kernel, 0, cs, delta, II)
+                        l_need = learn_ra.need_register(kernel, 0, cs, cd, II)
+    
+                        assert v_need == expected_need
+                        assert l_need == expected_need
+    
+                        if cs == cd:
+                            with pytest.raises(SystemExit):
+>                               orig_ra.need_register(II - 1, 0, cs, cd, kernel)
+
+tests/register_allocation/test_need_register.py:45: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+kernel_length = 0, p = 0, time_s = 0, time_d = 0, kernel = {0: {0: 0}}
+
+    def need_register(kernel_length, p, time_s, time_d, kernel):
+        if time_s < time_d:
+            if time_d - time_s > 1:
+                for i in range(time_s + 1, time_d):
+                    if p in kernel[i]:
+                        return True
+            return False
+        elif time_s == time_d:
+            print("Need Register: Error 1")
+>           exit(0)
+E           NameError: name 'exit' is not defined
+
+src/register_allocator_original.py:84: NameError
+----------------------------- Captured stdout call -----------------------------
+Need Register: Error 1
+=========================== short test summary info ============================
+FAILED tests/register_allocation/test_counterexamples.py::test_ra_ce_002_unmerged_intervals_overwrite_and_false_negative
+FAILED tests/register_allocation/test_counterexamples.py::test_ra_ce_003_need_register_crashes_on_same_cycle_self_loop
+FAILED tests/register_allocation/test_counterexamples.py::test_ra_ce_004_asymmetric_wrap_around_overlap
+FAILED tests/register_allocation/test_counterexamples.py::test_ra_ce_005_max_degree_plus_1_false_negative
+FAILED tests/register_allocation/test_differential.py::test_differential_core_matrix
+FAILED tests/register_allocation/test_need_register.py::test_need_register_exhaustive_small_ii
+6 failed, 250 passed in 18.99s

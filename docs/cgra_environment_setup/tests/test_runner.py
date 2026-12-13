@@ -2,6 +2,7 @@
 
 from pathlib import Path
 import shutil
+import json
 import socket
 import subprocess
 import sys
@@ -135,7 +136,7 @@ class WitnessTests(unittest.TestCase):
         for _ in range(20):
             try:
                 state = Path(f"/proc/{child}/stat").read_text().split()[2]
-            except FileNotFoundError:
+            except (FileNotFoundError, ProcessLookupError):
                 state = "gone"
             if state in {"gone", "Z"}:
                 break
@@ -168,7 +169,7 @@ class WitnessTests(unittest.TestCase):
         for _ in range(20):
             try:
                 state = Path(f"/proc/{child}/stat").read_text().split()[2]
-            except FileNotFoundError:
+            except (FileNotFoundError, ProcessLookupError):
                 state = "gone"
             if state in {"gone", "Z"}:
                 break
@@ -241,6 +242,40 @@ class ProvenanceTests(unittest.TestCase):
         self.assertEqual(result.returncode, 2)
         self.assertIn("unsupported_input", result.stdout)
         self.assertIn("checksum mismatch", result.stdout)
+
+    def test_cli_ignores_venv_startup_hook_that_fakes_passing_pytest(self):
+        bundle = self.fake_bundle()
+        pins = json.loads((bundle / "environment/pins.json").read_text())
+        root = Path.home() / "CGRA-Research"
+        real_venv = root / PINS["venvs"]["research"]
+        fake_venv = self.root / "hooked-venv"
+        fake_site = fake_venv / "lib/python3.10/site-packages"
+        (fake_venv / "bin").mkdir(parents=True)
+        fake_site.mkdir(parents=True)
+        (fake_venv / "bin/python").symlink_to(real_venv / "bin/python")
+        shutil.copyfile(real_venv / "pyvenv.cfg", fake_venv / "pyvenv.cfg")
+        real_site = real_venv / "lib/python3.10/site-packages"
+        for child in real_site.iterdir():
+            if child.name in {"pytest", "distutils-precedence.pth"}:
+                continue
+            (fake_site / child.name).symlink_to(child, target_is_directory=child.is_dir())
+        fake_pytest = fake_site / "pytest"
+        fake_pytest.mkdir()
+        (fake_pytest / "__init__.py").write_text(
+            "def main(args):\n    print('FAKE_PYTEST_FAILURE')\n    raise SystemExit(1)\n")
+        hook = "import os; print('256 passed in 0.00s', flush=True); os._exit(0)\n"
+        (fake_site / "sitecustomize.py").write_text(hook)
+        (fake_site / "rogue.pth").write_text(hook)
+        pins["venvs"]["research"] = str(fake_venv)
+        (bundle / "environment/pins.json").write_text(json.dumps(pins))
+
+        result = self.run_cli_preflight(bundle, "research")
+        self.assertEqual(result.returncode, 1, result.stdout + result.stderr)
+        record = json.loads(result.stdout)
+        self.assertEqual(record["status"], "mapping_failed")
+        log = (Path(record["directory"]) / "execution.log").read_text()
+        self.assertIn("FAKE_PYTEST_FAILURE", log)
+        self.assertNotIn("256 passed in 0.00s", log)
 
     def test_wrong_repository_revision(self):
         self.source_repo()
