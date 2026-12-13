@@ -1,6 +1,6 @@
 # SAT-MapIt overnight status
 
-**As of:** 14 December 2026, 01:57 ICT. **Engineering branch:** `codex/overnight-benchmark`. **Latest committed base:** `b596952` (environment review record integrated); current supervisor remediation, test evidence and status updates are uncommitted in this worktree.
+**As of:** 14 December 2026, 02:25 ICT. **Engineering branch:** `codex/overnight-benchmark`. **Latest committed base:** `4e66cab59ef79fc38966d1fdac32bf8b7284d6a8` (environment revision `6700048` integrated); supervisor remediation and current-source VM test evidence are being prepared for commit and independent review.
 
 **Active stage:** G2 remediation/re-review and Stage 5B infrastructure qualification. No production release exists. No measured comparative trial has run.
 
@@ -12,16 +12,16 @@
 |---|---|---|
 | G0 VM and access | PASS | Existing `cgra`, SSH and host-key check; Google Cloud account can query/start the existing VM; workspace writable; GitHub fetch, commit and push work; checkpoint/background tools available. No cloud size, IAM or network-policy changes. |
 | G1 DATE input eligibility | BLOCKED | All 44 DATE configurations lack run-linked input identity. 11 source input records remain unresolved; 24 public candidate graphs are not confirmed DATE inputs. PathSeeker implementation/revision unverified. |
-| G2 environment | PENDING_INDEPENDENT_REVIEW | Independent static re-review of `2c6a699` scored 91/100 and recommended acceptance for environment remediation with zero HIGH/CRITICAL. It did not rerun VM tests. Formal project gate is still pending. One MEDIUM trust-anchor limitation remains for dependency payload/control-file integrity. |
+| G2 environment | PENDING_INDEPENDENT_REVIEW | Independent static review of exact environment commit `6700048d2b7d597d9f98631a5532988383aacdd1` scored 92/100, zero HIGH/CRITICAL, and recommended acceptance for G2 only. VM runner suite is 33/33 PASS. Formal gate remains pending. One MEDIUM trust-anchor limitation remains for dependency payload/control-file integrity and test-hash capture. |
 | G3 comparison contract | BLOCKED | No eligible row has an independently approved common author/Research model and measurement contract. |
-| G4 runner/supervisor | CHANGES_REQUIRED / re-review pending | Independent review of the earlier draft scored 73/100. Candidate fixes cover shared lease/watchdog, pinned command chain and inputs, non-promotable adapter claims, interruption resume, cgroup hierarchy and separate cleanup timing. Current exact-source VM suite is 25/25 PASS; it remains schema/checkpoint-level. Independent external witness/proof validation is not integrated, and `memory.max`/`pids.max` cannot be delegated to this user. G4/G5 stay blocked. |
+| G4 runner/supervisor | CHANGES_REQUIRED / fresh review pending | Review of draft `0dbdb62` scored 82/100 with one HIGH and one MEDIUM. Candidate adds closed executable/invocation pins, review binding for graph/config/mapper and dependency trees, persistent cgroup marker, watchdog liveness checks, and non-promotable adapter claims. Current source hashes `36fbf7d…` / `14c3a02…` pass 31/31 VM schema tests (`evidence/supervisor-tests-v8.log`). No external witness validator or delegated hard resource controls; no pilot or production dispatch. |
 | G5 pilot | BLOCKED / NOT RUN | Requires G2, G3 and G4 approvals plus resource controls. |
 | G6 production | NOT RUN | No approved release/queue exists. No full benchmark or Stage 5B/5C measured execution. |
 | G7 analysis/reporting | PREPARED, NO TRIALS | Workbook scaffold and provenance/blocker tables exist. Measured-trial, matched-comparison, optimality, runtime and witness result rows are empty by design. |
 
 **Pre-sleep preflight:** `PERMISSION_PREFLIGHT=READY`; `NEEDS_OWNER_NOW=none`; `UNATTENDED_EXECUTION_READY=NO` for measured trials. Authentication and operational checks are documented in the environment manifest. Missing gates and cgroup delegation are explicit blockers, not owner prompts that can be bypassed.
 
-**Next actions:** freeze and push the supervisor candidate; obtain a fresh independent G4 review; finish workbook/status integrity verification; update the checkpoint before the 07:40 ICT flush reserve. G3 input/contract evidence and cgroup delegation may remain unavailable; if so, preserve the empty queue and issue a no-trials morning report. Do not self-approve, dispatch a pilot or run the full benchmark.
+**Next actions:** complete the evidence/report bundle and workbook integrity verification, commit and push the engineering candidate, obtain a fresh independent G4 review, then record any required remediation. G3 input/contract evidence and cgroup delegation may remain unavailable; if so, preserve the empty queue and issue a no-trials morning report. Do not self-approve, dispatch a pilot or run the full benchmark.
 
 **Evidence paths:**
 

@@ -33,6 +33,7 @@ CONTINUABLE = {"NOT_RUN", "INTERRUPTED", "TIMEOUT", "MAPPED", "FEASIBLE_UNPROVEN
               "PROVEN_INFEASIBLE", "II_LIMIT", "UNKNOWN", "MAPPING_CLAIM_UNVERIFIED"}
 TRIAL_ID = re.compile(r"[a-zA-Z0-9][a-zA-Z0-9_.-]{0,63}\Z")
 SHA256 = re.compile(r"[a-f0-9]{64}\Z")
+GIT_SHA = re.compile(r"[a-f0-9]{40}\Z")
 
 
 def require(condition, message):
@@ -54,6 +55,121 @@ def checked_file(path, expected):
             f"pinned artifact path is symlinked or non-canonical: {path}")
     require(path.is_file() and sha256(path) == expected, f"SHA-256 mismatch: {path}")
     return path
+
+
+def tree_sha256(root):
+    require(root.is_dir() and not root.is_symlink() and root.resolve(strict=True) == root,
+            f"pinned tree is symlinked or non-canonical: {root}")
+    records = []
+    for path in sorted(root.rglob("*")):
+        require(not path.is_symlink(), f"symlink inside pinned tree: {path}")
+        if path.is_file():
+            rel = path.relative_to(root).as_posix()
+            mode = "x" if path.stat().st_mode & 0o111 else "-"
+            records.append(f"{rel}\0{mode}\0{sha256(path)}\n")
+    return hashlib.sha256("".join(records).encode()).hexdigest()
+
+
+def checked_tree(path, expected):
+    require(bool(SHA256.fullmatch(expected)), f"invalid expected tree SHA-256 for {path}")
+    require(tree_sha256(path) == expected, f"tree SHA-256 mismatch: {path}")
+    return path
+
+
+def validate_invocation(trial, files, trees):
+    spec = trial["adapter_invocation"]
+    kind = spec["kind"]
+    common = {"kind", "entrypoint", "entrypoint_sha256", "mapper_binary", "mapper_sha256",
+              "adapter_revision", "mapper_revision"}
+    allowed = common | ({"interpreter", "interpreter_sha256", "python_roots", "python_extra_roots"}
+                        if kind == "python_script" else set())
+    require(set(spec) == allowed, "adapter invocation has unknown or missing fields")
+    require(bool(GIT_SHA.fullmatch(spec["adapter_revision"])) and
+            bool(GIT_SHA.fullmatch(spec["mapper_revision"])),
+            "adapter and mapper source revisions must be pinned Git SHAs")
+    entrypoint = spec["entrypoint"]
+    mapper = spec["mapper_binary"]
+    require(entrypoint in files and files[entrypoint] == spec["entrypoint_sha256"],
+            "adapter entrypoint must be byte-pinned")
+    require(mapper in files and files[mapper] == spec["mapper_sha256"],
+            "mapper executable must be byte-pinned")
+    require(Path(mapper).read_bytes()[:4] == b"\x7fELF", "mapper executable must be a pinned ELF binary")
+    require(any(Path(entrypoint).is_relative_to(Path(root)) for root in trees),
+            "adapter entrypoint must be covered by a pinned tree")
+    if kind == "native":
+        expected_prefix = [entrypoint]
+        require(Path(entrypoint).read_bytes()[:4] == b"\x7fELF",
+                "native adapter entrypoint must be an ELF executable")
+    elif kind == "python_script":
+        interpreter = spec["interpreter"]
+        require(interpreter in files and files[interpreter] == spec["interpreter_sha256"],
+                "Python interpreter must be byte-pinned")
+        require(Path(interpreter).read_bytes()[:4] == b"\x7fELF",
+                "Python interpreter must be a pinned native executable")
+        require(Path(entrypoint).read_bytes()[:2] != b"#!", "Python adapter scripts may not select a shebang interpreter")
+        require(any(Path(entrypoint).is_relative_to(Path(root)) for root in trees),
+                "Python adapter script is outside the pinned adapter tree")
+        expected_prefix = [interpreter, "-I", "-S", "-B", entrypoint]
+        require("-m" not in trial["argv"], "module-based Python invocation is not permitted")
+        python_roots = spec["python_roots"]
+        require(isinstance(python_roots, list) and python_roots,
+                "Python adapter must pin all import roots")
+        require(all(root in trees for root in python_roots),
+                "Python import roots must be covered by verified tree digests")
+        extra_roots = spec["python_extra_roots"]
+        require(isinstance(extra_roots, list) and all(root in trees for root in extra_roots),
+                "Python dependency roots must be explicitly tree-pinned")
+        probe = subprocess.check_output(
+            [interpreter, "-I", "-S", "-B", "-c", "import json,sys;print(json.dumps(sys.path))"],
+            env={"PATH": "/usr/bin:/bin", "LC_ALL": "C.UTF-8"}, text=True,
+        )
+        expected_roots = {str(Path(entrypoint).parent.resolve()), *extra_roots}
+        for raw in json.loads(probe):
+            root = Path(raw)
+            if root.is_dir():
+                expected_roots.add(str(root.resolve()))
+            elif root.is_file():
+                require(str(root.resolve()) in files,
+                        f"Python zip import root is not file-pinned: {root}")
+        require(set(python_roots) == expected_roots,
+                "Python import roots do not match the pinned interpreter and adapter schema")
+    else:
+        raise ValueError(f"unsupported adapter invocation kind: {kind}")
+    require(trial["argv"][:len(expected_prefix)] == expected_prefix and
+            trial["exec_chain"] == expected_prefix,
+            "argv does not match the closed, reviewed adapter invocation schema")
+
+
+def check_active_dispatch(workspace):
+    marker = workspace / "results/overnight/.active_dispatch.json"
+    if not marker.exists():
+        return
+    require(marker.is_file() and not marker.is_symlink(), "active dispatch marker is not a regular file")
+    state = json.loads(marker.read_text())
+    require(state.get("status") in {"ACTIVE", "IDLE", "ORPHAN_DRAINED"},
+            "active dispatch marker has an unknown status")
+    if state.get("status") != "ACTIVE":
+        return
+    group = Path(state["cgroup_path"])
+    require(group.is_absolute() and group.is_relative_to("/sys/fs/cgroup"),
+            "active dispatch record has an invalid cgroup path")
+    require(group != Path("/sys/fs/cgroup") and group == group.resolve(),
+            "active dispatch cgroup path is not canonical")
+    try:
+        populated = cgroup_populated(group) if group.exists() else False
+    except (OSError, ValueError) as error:
+        raise ValueError("active dispatch cgroup cannot be verified; refusing overlap") from error
+    require(not populated, f"orphaned dispatch still has active processes: {group}")
+    state.update(status="ORPHAN_DRAINED", recovered_at=utc().isoformat())
+    atomic_json(marker, state)
+
+
+def update_active_dispatch(workspace, trial_id, release_digest, group, status):
+    marker = workspace / "results/overnight/.active_dispatch.json"
+    atomic_json(marker, {
+        "status": status, "trial_id": trial_id, "release_sha256": release_digest,
+        "cgroup_path": str(group), "updated_at": utc().isoformat(),
+    })
 
 
 def atomic_json(path, value):
@@ -146,6 +262,11 @@ def load_release(path, expected):
                 and trial["argv"][0] in files, f"unpinned executable for {trial_id}")
         require(all(Path(p).is_absolute() and SHA256.fullmatch(d) for p, d in files.items()),
                 f"invalid pinned artifact path/hash for {trial_id}")
+        trees = trial["verified_trees"]
+        require(isinstance(trees, dict) and trees and
+                all(Path(p).is_absolute() and SHA256.fullmatch(d) for p, d in trees.items()),
+                f"invalid pinned code/dependency trees for {trial_id}")
+        validate_invocation(trial, files, trees)
         chain = trial["exec_chain"]
         require(isinstance(chain, list) and chain and trial["argv"][:len(chain)] == chain,
                 f"execution chain must be explicitly pinned for {trial_id}")
@@ -155,6 +276,26 @@ def load_release(path, expected):
                                                 ensure_ascii=False).encode()).hexdigest()
         require(trial.get("reviewed_argv_sha256") == argv_digest,
                 f"command differs from reviewed argv for {trial_id}")
+        graph = trial["input_graph"]
+        architecture = trial["architecture_config"]
+        for label, record in (("graph", graph), ("architecture", architecture)):
+            file_path = record["path"]
+            file_digest = record["sha256"]
+            require(Path(file_path).is_absolute() and files.get(file_path) == file_digest and
+                    record.get("reviewed_sha256") == file_digest,
+                    f"{label} bytes are not bound to row review for {trial_id}")
+            require(any(file_path in part.split("=", 1)[-1] for part in trial["argv"]),
+                    f"{label} path is not part of reviewed argv for {trial_id}")
+        require(eligibility.get("reviewed_graph_sha256") == graph["sha256"] and
+                eligibility.get("reviewed_architecture_sha256") == architecture["sha256"] and
+                eligibility.get("reviewed_argv_sha256") == argv_digest,
+                f"row review is not bound to exact graph, architecture and argv for {trial_id}")
+        adapter = trial["adapter_invocation"]
+        require(eligibility.get("reviewed_adapter_revision") == adapter["adapter_revision"] and
+                eligibility.get("reviewed_mapper_revision") == adapter["mapper_revision"] and
+                eligibility.get("reviewed_adapter_sha256") == adapter["entrypoint_sha256"] and
+                eligibility.get("reviewed_mapper_sha256") == adapter["mapper_sha256"],
+                f"row review is not bound to exact adapter and mapper for {trial_id}")
         for part in trial["argv"]:
             path_part = part.split("=", 1)[-1]
             if "/" in path_part:
@@ -202,7 +343,8 @@ def write_control(path, value):
 
 def cgroup_populated(path):
     events = dict(line.split() for line in (path / "cgroup.events").read_text().splitlines())
-    return events.get("populated") == "1"
+    require(events.get("populated") in {"0", "1"}, "cgroup.events has no valid populated field")
+    return events["populated"] == "1"
 
 
 def create_cgroup(path):
@@ -344,6 +486,8 @@ def run_trial(trial, release, deadline, state, checkpoint, state_dir, cgroup_roo
     group = cgroup_root / f"{state_dir.name}-{trial_id}"
     for artifact, digest in trial["verified_files"].items():
         checked_file(Path(artifact), digest)
+    for tree, digest in trial["verified_trees"].items():
+        checked_tree(Path(tree), digest)
     # Hashing can take time. Check again directly before reserving the attempt.
     if not latest_launch(utc(), deadline, trial["timeout_seconds"]) or stopping():
         return False
@@ -359,6 +503,8 @@ def run_trial(trial, release, deadline, state, checkpoint, state_dir, cgroup_roo
         atomic_json(attempt / "result.json", item)
         atomic_json(checkpoint, state)
         return False
+    workspace = state_dir.parents[2]
+    update_active_dispatch(workspace, trial_id, state["release_sha256"], group, "ACTIVE")
     environment = {
         "PATH": "/usr/bin:/bin", "LC_ALL": "C.UTF-8", "HOME": str(attempt), "TMPDIR": str(attempt),
         "OMP_NUM_THREADS": "1", "OPENBLAS_NUM_THREADS": "1", "MKL_NUM_THREADS": "1",
@@ -385,6 +531,7 @@ def run_trial(trial, release, deadline, state, checkpoint, state_dir, cgroup_roo
                 "deadline watchdog did not arm")
     except (ValueError, OSError, subprocess.SubprocessError) as error:
         retire_cgroup(group)
+        update_active_dispatch(workspace, trial_id, state["release_sha256"], group, "IDLE")
         if monitor is not None:
             monitor.wait(timeout=2)
         item.update(status="WATCHDOG_BLOCKED", completed_at=utc().isoformat(), reason=str(error),
@@ -420,6 +567,9 @@ def run_trial(trial, release, deadline, state, checkpoint, state_dir, cgroup_roo
                     stdout=stdout, stderr=stderr, start_new_session=True, preexec_fn=confine,
                 )
             while process is not None and process.poll() is None:
+                if monitor.poll() is not None:
+                    outcome = "WATCHDOG_LOST"
+                    break
                 if stopping():
                     outcome = "INTERRUPTED"
                     break
@@ -446,6 +596,7 @@ def run_trial(trial, release, deadline, state, checkpoint, state_dir, cgroup_roo
             process.wait(timeout=5)
         usage = cgroup_values(group)
         retire_cgroup(group)
+        update_active_dispatch(workspace, trial_id, state["release_sha256"], group, "IDLE")
         monitor.wait(timeout=2)
     if outcome in {"PROCESS_EXITED", "PROCESS_ERROR"} and usage["memory.events"].get("oom_kill", 0):
         outcome = "OOM"
@@ -504,6 +655,7 @@ def execute(args, release, started, deadline):
     signal.signal(signal.SIGTERM, on_signal)
     signal.signal(signal.SIGINT, on_signal)
     with lease(canonical_workspace / "logs/.review-run.lock") as lease_handle:
+        check_active_dispatch(canonical_workspace)
         state_dir = workspace / "results" / "overnight" / f"q-{args.release_sha256}"
         state_dir.mkdir(mode=0o700, parents=True, exist_ok=True)
         checkpoint = state_dir / "checkpoint.json"
@@ -519,6 +671,7 @@ def execute(args, release, started, deadline):
                 break
             if action == "SKIP":
                 continue
+            check_active_dispatch(canonical_workspace)
             if not run_trial(trial, release, deadline, state, checkpoint, state_dir, cgroup_root,
                              lambda: stop, lease_handle.fileno()):
                 break

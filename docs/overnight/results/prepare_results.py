@@ -11,7 +11,7 @@ import subprocess
 REPO = "https://github.com/PhamPhuongg13/SAT-MapIt-Research"
 CLOSURE = "c8343553d1029b19d668d798c1c1b8c3abd0776c"
 REVIEWED = "b034ac5d31b0089cce417699fc9a1a08b6cb2293"
-ENV = "2c6a6999c42c037426d71a1d9e73fa64159db63a"
+ENV = "6700048d2b7d597d9f98631a5532988383aacdd1"
 BASELINE = "120fe154d80eab7caf987bde697bdff957aae1ff"
 START = "2026-12-13T17:59:22Z"
 DEADLINE = "2026-12-14T01:00:00Z"
@@ -158,7 +158,7 @@ def make_tables(repo, out, as_of):
         ("Window", "14 Dec 2026 00:59:22–08:00 ICT", "17:59:22Z to 01:00:00Z (+1 day)."),
         ("Overnight ID", "sat-mapit-20261214", "Reporting window. Trial run IDs are assigned only when a trial starts."),
         ("Stage 5A audit", "APPROVED / 94 of 100", "Scope limited to research audit. See 18_Review_Gates."),
-        ("Environment review", "PENDING_INDEPENDENT_REVIEW / 91 of 100", "Fresh static review recommended acceptance; formal project gate is pending. One MEDIUM trust-anchor limitation remains."),
+        ("Environment review", "PENDING_INDEPENDENT_REVIEW / 92 of 100", "Independent static review of 6700048 recommended acceptance for G2 with zero HIGH/CRITICAL. Formal gate recording is pending; a MEDIUM trust-anchor limitation remains."),
         ("Published DATE rows", len(published), "Source: 02_Published_DATE_2023."),
         ("DATE configurations blocked", len(configurations), "One blocker row per paper configuration in 14_Blockers."),
         ("DATE input graphs verified", sum(row["exact_DATE_input"] == "YES" for row in p_rows), "Source: 01_Benchmark_Provenance."),
@@ -292,8 +292,8 @@ def make_tables(repo, out, as_of):
          CLOSURE, digest(source_manifest), None, None, None, "Stage 5A", "AUDIT_APPROVED"),
         ("stage5a-closure", "Independent review closeout", CLOSURE_URL,
          CLOSURE, digest(closure), None, None, None, "Stage 5A", "AUDIT_APPROVED"),
-        ("initial-env-report", "VM smoke evidence", manifest["vm_setup_evidence"]["source"],
-         ENV, digest(env_report), None, None, None, "G2", "CHANGES_REQUIRED"),
+        ("current-env-report", "VM smoke evidence", manifest["vm_setup_evidence"]["source"],
+         ENV, digest(env_report), None, None, None, "G2", "PENDING_FORMAL_RECORDING"),
         ("initial-env-manifest", "Recorded dependency and host manifest", evidence_url,
          ENV, digest(env_manifest), None, None, None, "G2", "HISTORICAL"),
         ("workbook-reference", "Read-only layout reference", SAMPLE,
@@ -334,12 +334,12 @@ def make_tables(repo, out, as_of):
          "No DATE-input release or PathSeeker release.", CLOSURE_URL),
         ("G0", None, "Engineering operator", "PASS", None, "VM, access and execution conditions",
          "Use the current engineering status ledger for the access outcome.", None),
-        ("G2", ENV, "Independent environment reviewer", "PENDING_FORMAL_RECORDING", 91, "Environment remediation",
-         "Independent static review recommends acceptance with zero HIGH/CRITICAL. The reviewer did not rerun VM tests; formal status remains pending. MEDIUM trust-anchor limitation remains.", f"{REPO}/commit/{ENV}"),
+        ("G2", ENV, "Independent environment reviewer", "PENDING_FORMAL_RECORDING", 92, "Environment remediation",
+         "Independent static review recommends acceptance with zero HIGH/CRITICAL. VM runner suite passed 33/33 on cgra; formal status remains pending. MEDIUM trust-anchor/test-hash limitation remains.", f"{REPO}/commit/{ENV}"),
         ("G3", None, "Independent reviewer", "BLOCKED", None, "Matched input and comparison contract",
          "No approved matched pair.", None),
-        ("G4", None, "Independent reviewer", "CHANGES_REQUIRED", 73, "Production runner draft at engineering checkpoint 338b63e",
-         "Three HIGH and two MEDIUM findings: lease/watchdog, executable-input pinning, adapter self-validation; resume, cgroup hierarchy, timing and workbook gate freshness. Candidate fixes are under test and require a fresh review.", None),
+        ("G4", "0dbdb62", "Independent reviewer", "CHANGES_REQUIRED", 82, "Earlier runner draft reviewed independently",
+         "One HIGH and one MEDIUM remained. Current candidate fixes are under review; no production dispatch is qualified, independent witness validation is absent, and cgroup hard limits are unavailable.", f"{REPO}/blob/codex/overnight-benchmark/docs/overnight/RUNNER_INDEPENDENT_REVIEW.md"),
         ("G5", None, "Independent reviewer", "BLOCKED_NOT_RUN", None, "VM pilot",
          "G2 formal recording, G3 contract, G4 review and delegated hard resource controls are required before pilot launch.", None),
         ("G6", None, "Engineering operator", "NOT_RUN", None, "Measured trials",

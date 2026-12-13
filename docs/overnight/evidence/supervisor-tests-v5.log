@@ -1,0 +1,44 @@
+test_active_dispatch_marker_blocks_populated_cgroup (test_supervisor.QueueTests) ... ok
+test_adapter_claim_never_becomes_validation_or_comparison_result (test_supervisor.QueueTests) ... ok
+test_changed_release_bytes_rejected (test_supervisor.QueueTests) ... ok
+test_changed_review_evidence_rejected (test_supervisor.QueueTests) ... ok
+test_checkpoint_preserves_interrupted_attempt_without_implicit_retry (test_supervisor.QueueTests) ... ok
+test_checkpoint_rejects_different_release (test_supervisor.QueueTests) ... ok
+test_current_session_cgroup_does_not_pass_hard_limit_preflight (test_supervisor.QueueTests) ... ok
+test_deadline_uses_earlier_limit (test_supervisor.QueueTests) ... ok
+test_draft_release_rejected (test_supervisor.QueueTests) ... ok
+test_duplicate_trial_rejected (test_supervisor.QueueTests) ... ok
+test_hierarchical_cgroup_population_parser (test_supervisor.QueueTests) ... ok
+test_historical_published_cohort_rejected (test_supervisor.QueueTests) ... ok
+test_interrupted_attempt_is_skipped_without_blocking_later_trials (test_supervisor.QueueTests) ... ok
+test_missing_pilot_gate_rejected (test_supervisor.QueueTests) ... ok
+test_no_launch_inside_flush_reserve (test_supervisor.QueueTests) ... ok
+test_pinned_tree_hash_detects_content_change (test_supervisor.QueueTests) ... ok
+test_python_module_invocation_rejected (test_supervisor.QueueTests) ... ok
+test_release_accepts_reviewed_schema_without_dispatch (test_supervisor.QueueTests) ... ok
+test_reviewed_argv_digest_mismatch_rejected (test_supervisor.QueueTests) ... ok
+test_shared_lease_rejects_a_second_dispatcher (test_supervisor.QueueTests) ... ok
+test_symlinked_artifact_path_rejected (test_supervisor.QueueTests) ... ok
+test_unmatched_contract_rejected (test_supervisor.QueueTests) ... ok
+test_unpinned_absolute_input_rejected (test_supervisor.QueueTests) ... ok
+test_unpinned_executable_rejected (test_supervisor.QueueTests) ... FAIL
+test_unresolved_high_finding_rejected (test_supervisor.QueueTests) ... ok
+test_unverified_date_trial_rejected (test_supervisor.QueueTests) ... ok
+test_unverified_pathseeker_rejected (test_supervisor.QueueTests) ... ok
+
+======================================================================
+FAIL: test_unpinned_executable_rejected (test_supervisor.QueueTests)
+----------------------------------------------------------------------
+ValueError: unpinned executable for fixture-1
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/phamvuphuong2008/CGRA-Research/staging/overnight-supervisor-review.v3/test_supervisor.py", line 155, in test_unpinned_executable_rejected
+    with self.assertRaisesRegex(ValueError, "adapter entrypoint must be byte-pinned"):
+AssertionError: "adapter entrypoint must be byte-pinned" does not match "unpinned executable for fixture-1"
+
+----------------------------------------------------------------------
+Ran 27 tests in 0.047s
+
+FAILED (failures=1)

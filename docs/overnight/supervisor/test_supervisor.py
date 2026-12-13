@@ -6,6 +6,7 @@ import hashlib
 import json
 import os
 from pathlib import Path
+import shutil
 import socket
 import sys
 from tempfile import TemporaryDirectory
@@ -14,6 +15,7 @@ import unittest
 from supervisor import (
     GATES, atomic_json, initial_state, latest_deadline, latest_launch, load_release,
     recover, queue_action, adapter_outcome, cgroup_populated, lease, checked_file,
+    checked_tree, tree_sha256, check_active_dispatch,
     verified_cgroup_root,
 )
 
@@ -31,7 +33,20 @@ class QueueTests(unittest.TestCase):
         evidence = self.directory / "review.md"
         evidence.write_text("Synthetic review metadata for schema testing only\n")
         stamp = hashlib.sha256(evidence.read_bytes()).hexdigest()
-        executable = str(Path("/bin/true").resolve())
+        self.adapter_root = self.directory / "adapter"
+        self.adapter_root.mkdir()
+        executable = str(self.adapter_root / "mapper")
+        shutil.copyfile(Path("/bin/true").resolve(), executable)
+        Path(executable).chmod(0o755)
+        executable_hash = hashlib.sha256(Path(executable).read_bytes()).hexdigest()
+        graph_file = self.directory / "graph.dot"
+        graph_file.write_text("digraph { a -> b }\n")
+        architecture_file = self.directory / "architecture.json"
+        architecture_file.write_text('{"rows":4,"cols":4}\n')
+        graph_hash = hashlib.sha256(graph_file.read_bytes()).hexdigest()
+        architecture_hash = hashlib.sha256(architecture_file.read_bytes()).hexdigest()
+        graph_path, architecture_path = str(graph_file), str(architecture_file)
+        self.tree_hash = tree_sha256(self.adapter_root)
         self.release = {
             "schema_version": 1,
             "status": "APPROVED_FOR_PRODUCTION",
@@ -46,13 +61,30 @@ class QueueTests(unittest.TestCase):
             "trials": [{
                 "trial_id": "fixture-1", "candidate_id": "test-fixture", "contract_id": "test-model",
                 "mapper": "research", "cohort": "INDEPENDENT_EVALUATION",
-                "argv": [executable], "exec_chain": [executable],
-                "verified_files": {executable: hashlib.sha256(Path(executable).read_bytes()).hexdigest()},
+                "argv": [executable, f"--graph={graph_path}", f"--architecture={architecture_path}"],
+                "exec_chain": [executable],
+                "verified_files": {executable: executable_hash, graph_path: graph_hash,
+                                   architecture_path: architecture_hash},
+                "verified_trees": {str(self.adapter_root): self.tree_hash},
+                "adapter_invocation": {
+                    "kind": "native", "entrypoint": executable, "entrypoint_sha256": executable_hash,
+                    "mapper_binary": executable, "mapper_sha256": executable_hash,
+                    "adapter_revision": "a" * 40, "mapper_revision": "b" * 40,
+                },
+                "input_graph": {"path": graph_path, "sha256": graph_hash, "reviewed_sha256": graph_hash},
+                "architecture_config": {"path": architecture_path, "sha256": architecture_hash,
+                                         "reviewed_sha256": architecture_hash},
                 "timeout_seconds": 10, "seed": None, "seed_policy": "uncontrolled",
                 "eligibility": {
                     "author_revision_verified": True, "same_graph_verified": True,
                     "same_arch_verified": True, "same_output_contract_verified": True,
                     "ii_comparable": True, "review_id": "schema-test",
+                    "reviewed_graph_sha256": graph_hash,
+                    "reviewed_architecture_sha256": architecture_hash,
+                    "reviewed_adapter_revision": "a" * 40,
+                    "reviewed_mapper_revision": "b" * 40,
+                    "reviewed_adapter_sha256": executable_hash,
+                    "reviewed_mapper_sha256": executable_hash,
                 },
             }],
         }
@@ -60,6 +92,8 @@ class QueueTests(unittest.TestCase):
     def write_release(self):
         command = json.dumps(self.release["trials"][0]["argv"], separators=(",", ":"), ensure_ascii=False)
         self.release["trials"][0]["reviewed_argv_sha256"] = hashlib.sha256(command.encode()).hexdigest()
+        self.release["trials"][0]["eligibility"]["reviewed_argv_sha256"] = \
+            self.release["trials"][0]["reviewed_argv_sha256"]
         self.release_path.write_text(json.dumps(self.release))
         return hashlib.sha256(self.release_path.read_bytes()).hexdigest()
 
@@ -115,6 +149,16 @@ class QueueTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "contract"):
             self.parse()
 
+    def test_graph_digest_must_match_independent_row_review(self):
+        self.release["trials"][0]["eligibility"]["reviewed_graph_sha256"] = "f" * 64
+        with self.assertRaisesRegex(ValueError, "row review is not bound to exact graph"):
+            self.parse()
+
+    def test_mapper_digest_must_match_independent_row_review(self):
+        self.release["trials"][0]["eligibility"]["reviewed_mapper_sha256"] = "f" * 64
+        with self.assertRaisesRegex(ValueError, "row review is not bound to exact adapter and mapper"):
+            self.parse()
+
     def test_duplicate_trial_rejected(self):
         self.release["trials"].append(deepcopy(self.release["trials"][0]))
         with self.assertRaisesRegex(ValueError, "duplicate"):
@@ -132,19 +176,36 @@ class QueueTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "symlinked or non-canonical"):
             checked_file(symlink, hashlib.sha256(Path(executable).read_bytes()).hexdigest())
 
-    def test_unpinned_script_in_execution_chain_rejected(self):
-        python_path = str(Path("/usr/bin/python3").resolve())
-        self.release["trials"][0]["argv"] = [python_path, "/tmp/adapter.py"]
-        self.release["trials"][0]["exec_chain"] = [python_path, "/tmp/adapter.py"]
-        self.release["trials"][0]["verified_files"] = {
-            python_path: hashlib.sha256(Path(python_path).read_bytes()).hexdigest(),
-        }
-        with self.assertRaisesRegex(ValueError, "unpinned interpreter or adapter"):
+    def test_python_module_invocation_rejected(self):
+        executable = self.release["trials"][0]["argv"][0]
+        script = self.adapter_root / "adapter.py"
+        script.write_text("print('adapter')\n")
+        script_path = str(script)
+        interpreter = str(Path(sys.executable).resolve())
+        interpreter_hash = hashlib.sha256(Path(interpreter).read_bytes()).hexdigest()
+        script_hash = hashlib.sha256(script.read_bytes()).hexdigest()
+        old_args = self.release["trials"][0]["argv"][1:]
+        self.release["trials"][0].update(
+            argv=[interpreter, "-I", "-S", "-B", script_path, "-m", "unverified_module", *old_args],
+            exec_chain=[interpreter, "-I", "-S", "-B", script_path],
+            verified_files={executable: hashlib.sha256(Path(executable).read_bytes()).hexdigest(),
+                            interpreter: interpreter_hash, script_path: script_hash},
+            verified_trees={str(self.adapter_root): tree_sha256(self.adapter_root)},
+            adapter_invocation={
+                "kind": "python_script", "entrypoint": script_path, "entrypoint_sha256": script_hash,
+                "interpreter": interpreter, "interpreter_sha256": interpreter_hash,
+                "mapper_binary": executable,
+                "mapper_sha256": hashlib.sha256(Path(executable).read_bytes()).hexdigest(),
+                "adapter_revision": "a" * 40, "mapper_revision": "b" * 40,
+                "python_roots": [str(self.adapter_root)],
+                "python_extra_roots": [],
+            },
+        )
+        with self.assertRaisesRegex(ValueError, "module-based Python invocation"):
             self.parse()
 
     def test_unpinned_absolute_input_rejected(self):
-        executable = self.release["trials"][0]["argv"][0]
-        self.release["trials"][0]["argv"] = [executable, "--graph=/tmp/input.dot"]
+        self.release["trials"][0]["argv"].append("--graph=/tmp/input.dot")
         with self.assertRaisesRegex(ValueError, "command path must be absolute and pinned"):
             self.parse()
 
@@ -176,6 +237,41 @@ class QueueTests(unittest.TestCase):
         self.assertTrue(cgroup_populated(self.directory))
         events.write_text("populated 0\nfrozen 0\n")
         self.assertFalse(cgroup_populated(self.directory))
+        events.write_text("frozen 0\n")
+        with self.assertRaisesRegex(ValueError, "valid populated field"):
+            cgroup_populated(self.directory)
+
+    def test_pinned_tree_hash_detects_content_change(self):
+        checked_tree(self.adapter_root, self.tree_hash)
+        (self.adapter_root / "unexpected.py").write_text("# changed\n")
+        with self.assertRaisesRegex(ValueError, "tree SHA-256 mismatch"):
+            checked_tree(self.adapter_root, self.tree_hash)
+
+    def test_active_dispatch_marker_blocks_populated_cgroup(self):
+        relative = next(line.split(":", 2)[2] for line in Path("/proc/self/cgroup").read_text().splitlines()
+                        if line.startswith("0::"))
+        group = Path("/sys/fs/cgroup") / relative.lstrip("/")
+        marker = self.directory / "results/overnight/.active_dispatch.json"
+        marker.parent.mkdir(parents=True)
+        marker.write_text(json.dumps({"status": "ACTIVE", "cgroup_path": str(group)}))
+        with self.assertRaisesRegex(ValueError, "orphaned dispatch still has active processes"):
+            check_active_dispatch(self.directory)
+
+    def test_drained_active_dispatch_marker_is_preserved(self):
+        marker = self.directory / "results/overnight/.active_dispatch.json"
+        marker.parent.mkdir(parents=True)
+        marker.write_text(json.dumps({"status": "ACTIVE", "cgroup_path":
+                                      "/sys/fs/cgroup/cgra-benchmarks/nonexistent"}))
+        check_active_dispatch(self.directory)
+        self.assertEqual(json.loads(marker.read_text())["status"], "ORPHAN_DRAINED")
+
+    def test_noncanonical_active_cgroup_path_is_rejected(self):
+        marker = self.directory / "results/overnight/.active_dispatch.json"
+        marker.parent.mkdir(parents=True)
+        marker.write_text(json.dumps({"status": "ACTIVE", "cgroup_path":
+                                      "/sys/fs/cgroup/../cgroup/nonexistent"}))
+        with self.assertRaisesRegex(ValueError, "not canonical"):
+            check_active_dispatch(self.directory)
 
     def test_deadline_uses_earlier_limit(self):
         self.assertEqual(latest_deadline(START), START + timedelta(hours=8))

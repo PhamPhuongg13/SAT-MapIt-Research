@@ -1,0 +1,36 @@
+test_active_supervisor_cgroup_blocks_other_mapper (test_runner.ProvenanceTests) ... ok
+test_cli_ignores_venv_startup_hook_that_fakes_passing_pytest (test_runner.ProvenanceTests) ... ok
+test_cli_rejects_modified_binary_before_mapper_launch (test_runner.ProvenanceTests) ... ok
+test_cli_rejects_modified_fixture_before_mapper_launch (test_runner.ProvenanceTests) ... ok
+test_cli_rejects_wrong_revision_before_mapper_launch (test_runner.ProvenanceTests) ... ok
+test_drained_orphan_marker_is_preserved_as_checkpoint (test_runner.ProvenanceTests) ... ok
+test_lease_serializes_distinct_workspaces (test_runner.ProvenanceTests) ... ok
+test_modified_benchmark_input (test_runner.ProvenanceTests) ... ok
+test_modified_mapper_binary (test_runner.ProvenanceTests) ... ok
+test_modified_tracked_source (test_runner.ProvenanceTests) ... ok
+test_wrong_repository_revision (test_runner.ProvenanceTests) ... ok
+test_collision (test_runner.WitnessTests) ... ok
+test_dependency_timing (test_runner.WitnessTests) ... ok
+test_duplicate_node (test_runner.WitnessTests) ... ok
+test_inconsistent_ii (test_runner.WitnessTests) ... ok
+test_invalid_nonempty_kernel (test_runner.WitnessTests) ... ok
+test_missing_completion (test_runner.WitnessTests) ... ok
+test_missing_node (test_runner.WitnessTests) ... ok
+test_nonzero_process_exit (test_runner.WitnessTests) ... ok
+test_original_malformed_register_witness_is_rejected (test_runner.WitnessTests) ... ok
+test_real_process_timeout (test_runner.WitnessTests) ... ok
+test_research_demo_proof_is_not_mislabeled_as_test_suite (test_runner.WitnessTests) ... ok
+test_sat_then_register_allocation_exit_zero (test_runner.WitnessTests) ... ok
+test_term_signal_kills_descendant_processes (test_runner.WitnessTests) ... ok
+test_timeout_kills_descendant_processes (test_runner.WitnessTests) ... ok
+test_timeout_takes_precedence_over_kernel (test_runner.WitnessTests) ... ok
+test_topology (test_runner.WitnessTests) ... ok
+test_truncated_kernel (test_runner.WitnessTests) ... ok
+test_valid_ramp_is_only_partial (test_runner.WitnessTests) ... ok
+test_valid_torus_wrap (test_runner.WitnessTests) ... ok
+test_zero_ii (test_runner.WitnessTests) ... ok
+
+----------------------------------------------------------------------
+Ran 31 tests in 1.424s
+
+OK
