@@ -1,5 +1,5 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "as_of": "2026-12-11",
   "scope": "Stage 5A",
   "review_status": "PENDING_INDEPENDENT_REVIEW",
@@ -153,14 +153,17 @@
         "edges": 33,
         "source_loc": 1,
         "source_url": "https://arxiv.org/html/2402.12834v2#S5",
-        "verified_same_as_date": false
+        "verified_same_as_date": false,
+        "source_loc_unit": "lines of source code",
+        "thesis_corroboration": "Ch. 3 Table 3.2, p. 38"
       },
       "candidate_artifact_prefixes": [
         "benchmarks/SHA1/sha_transform1"
       ],
       "input_evidence": "PARTIAL_REPRODUCTION",
       "input_blocker": "No DATE run-linked graph or loop/drivers. Historical public candidate and JETC counts differ.",
-      "ccf_candidate_node_paths": []
+      "ccf_candidate_node_paths": [],
+      "semantic_equivalence_to_date": "UNVERIFIED"
     },
     {
       "id": "gsm",
@@ -178,14 +181,20 @@
         "edges": 24,
         "source_loc": 3,
         "source_url": "https://arxiv.org/html/2402.12834v2#S5",
-        "verified_same_as_date": false
+        "verified_same_as_date": false,
+        "source_loc_unit": "lines of source code",
+        "thesis_corroboration": "Ch. 3 Table 3.2, p. 38"
       },
       "candidate_artifact_prefixes": [
         "benchmarks/GSM/gsm1"
       ],
       "input_evidence": "PARTIAL_REPRODUCTION",
       "input_blocker": "No DATE run-linked graph or loop/drivers. Historical public candidate and JETC counts differ.",
-      "ccf_candidate_node_paths": []
+      "ccf_candidate_node_paths": [
+        "mappings/FalconCrimson/test/gsm/loop36/loop116_node.txt",
+        "mappings/FalconCrimson/test/gsm/loop6/loop501_node.txt"
+      ],
+      "semantic_equivalence_to_date": "UNVERIFIED"
     },
     {
       "id": "patricia",
@@ -203,12 +212,17 @@
         "edges": 46,
         "source_loc": 3,
         "source_url": "https://arxiv.org/html/2402.12834v2#S5",
-        "verified_same_as_date": false
+        "verified_same_as_date": false,
+        "source_loc_unit": "lines of source code",
+        "thesis_corroboration": "Ch. 3 Table 3.2, p. 38"
       },
       "candidate_artifact_prefixes": [],
       "input_evidence": "BLOCKED",
-      "input_blocker": "No DATE run-linked graph or loop/drivers. No established matching graph in the two SAT-MapIt repositories.",
-      "ccf_candidate_node_paths": []
+      "input_blocker": "CCF v2 loop8/75 has 42 nonconstant nodes and 53 induced edges versus JETC 42/46. No run-linked loop, adapter, or reference graph.",
+      "ccf_candidate_node_paths": [
+        "mappings/FalconCrimson/test/patricia/loop8/loop75_node.txt"
+      ],
+      "semantic_equivalence_to_date": "UNVERIFIED"
     },
     {
       "id": "bitcount",
@@ -226,7 +240,9 @@
         "edges": 29,
         "source_loc": 1,
         "source_url": "https://arxiv.org/html/2402.12834v2#S5",
-        "verified_same_as_date": false
+        "verified_same_as_date": false,
+        "source_loc_unit": "lines of source code",
+        "thesis_corroboration": "Ch. 3 Table 3.2, p. 38"
       },
       "candidate_artifact_prefixes": [
         "benchmarks/BitCount/bit_count1"
@@ -243,8 +259,10 @@
         "work/benchmarks/MiBench/bitcount-CCF/bitcount7/CGRAExec/L3/loop52_node.txt",
         "work/benchmarks/MiBench/bitcount-CCF/bitcount8/CGRAExec/L1/loop26_node.txt",
         "work/benchmarks/MiBench/bitcount-CCF/bitcount9/CGRAExec/L1/loop22_node.txt",
-        "work/benchmarks/MiBench/bitcount-CCF/bitcount9/CGRAExec/L2/loop22_node.txt"
-      ]
+        "work/benchmarks/MiBench/bitcount-CCF/bitcount9/CGRAExec/L2/loop22_node.txt",
+        "work/bitcount23/CGRAExec/L1/loop64_node.txt"
+      ],
+      "semantic_equivalence_to_date": "UNVERIFIED"
     },
     {
       "id": "backprop",
@@ -262,12 +280,15 @@
         "edges": 39,
         "source_loc": 1,
         "source_url": "https://arxiv.org/html/2402.12834v2#S5",
-        "verified_same_as_date": false
+        "verified_same_as_date": false,
+        "source_loc_unit": "lines of source code",
+        "thesis_corroboration": "Ch. 3 Table 3.2, p. 38"
       },
       "candidate_artifact_prefixes": [],
       "input_evidence": "BLOCKED",
       "input_blocker": "No DATE run-linked graph or loop/drivers. No established matching graph in the two SAT-MapIt repositories.",
-      "ccf_candidate_node_paths": []
+      "ccf_candidate_node_paths": [],
+      "semantic_equivalence_to_date": "UNVERIFIED"
     },
     {
       "id": "nw",
@@ -285,12 +306,15 @@
         "edges": 16,
         "source_loc": 1,
         "source_url": "https://arxiv.org/html/2402.12834v2#S5",
-        "verified_same_as_date": false
+        "verified_same_as_date": false,
+        "source_loc_unit": "lines of source code",
+        "thesis_corroboration": "Ch. 3 Table 3.2, p. 38"
       },
       "candidate_artifact_prefixes": [],
       "input_evidence": "BLOCKED",
       "input_blocker": "No DATE run-linked graph or loop/drivers. No established matching graph in the two SAT-MapIt repositories.",
-      "ccf_candidate_node_paths": []
+      "ccf_candidate_node_paths": [],
+      "semantic_equivalence_to_date": "UNVERIFIED"
     },
     {
       "id": "srand",
@@ -308,12 +332,15 @@
         "edges": 22,
         "source_loc": 3,
         "source_url": "https://arxiv.org/html/2402.12834v2#S5",
-        "verified_same_as_date": false
+        "verified_same_as_date": false,
+        "source_loc_unit": "lines of source code",
+        "thesis_corroboration": "Ch. 3 Table 3.2, p. 38"
       },
       "candidate_artifact_prefixes": [],
       "input_evidence": "BLOCKED",
       "input_blocker": "No DATE run-linked graph or loop/drivers. No established matching graph in the two SAT-MapIt repositories.",
-      "ccf_candidate_node_paths": []
+      "ccf_candidate_node_paths": [],
+      "semantic_equivalence_to_date": "UNVERIFIED"
     },
     {
       "id": "hotspot",
@@ -331,12 +358,15 @@
         "edges": 76,
         "source_loc": 8,
         "source_url": "https://arxiv.org/html/2402.12834v2#S5",
-        "verified_same_as_date": false
+        "verified_same_as_date": false,
+        "source_loc_unit": "lines of source code",
+        "thesis_corroboration": "Ch. 3 Table 3.2, p. 38"
       },
       "candidate_artifact_prefixes": [],
       "input_evidence": "BLOCKED",
       "input_blocker": "No DATE run-linked graph or loop/drivers. No established matching graph in the two SAT-MapIt repositories.",
-      "ccf_candidate_node_paths": []
+      "ccf_candidate_node_paths": [],
+      "semantic_equivalence_to_date": "UNVERIFIED"
     },
     {
       "id": "sha2",
@@ -354,14 +384,17 @@
         "edges": 28,
         "source_loc": 1,
         "source_url": "https://arxiv.org/html/2402.12834v2#S5",
-        "verified_same_as_date": false
+        "verified_same_as_date": false,
+        "source_loc_unit": "lines of source code",
+        "thesis_corroboration": "Ch. 3 Table 3.2, p. 38"
       },
       "candidate_artifact_prefixes": [
         "benchmarks/SHA2/sha11"
       ],
       "input_evidence": "PARTIAL_REPRODUCTION",
       "input_blocker": "No DATE run-linked graph or loop/drivers. Historical public candidate and JETC counts differ.",
-      "ccf_candidate_node_paths": []
+      "ccf_candidate_node_paths": [],
+      "semantic_equivalence_to_date": "UNVERIFIED"
     },
     {
       "id": "basicmath",
@@ -379,7 +412,9 @@
         "edges": 20,
         "source_loc": 6,
         "source_url": "https://arxiv.org/html/2402.12834v2#S5",
-        "verified_same_as_date": false
+        "verified_same_as_date": false,
+        "source_loc_unit": "lines of source code",
+        "thesis_corroboration": "Ch. 3 Table 3.2, p. 38"
       },
       "candidate_artifact_prefixes": [],
       "input_evidence": "PARTIAL_REPRODUCTION",
@@ -387,7 +422,8 @@
       "ccf_candidate_node_paths": [
         "work/benchmarks/MiBench/basicmath-CCF/basicmath13/CGRAExec/L1/loop32_node.txt",
         "work/benchmarks/MiBench/basicmath-CCF/basicmath13/CGRAExec/L2/loop32_node.txt"
-      ]
+      ],
+      "semantic_equivalence_to_date": "UNVERIFIED"
     },
     {
       "id": "stringsearch",
@@ -405,14 +441,17 @@
         "edges": 16,
         "source_loc": 2,
         "source_url": "https://arxiv.org/html/2402.12834v2#S5",
-        "verified_same_as_date": false
+        "verified_same_as_date": false,
+        "source_loc_unit": "lines of source code",
+        "thesis_corroboration": "Ch. 3 Table 3.2, p. 38"
       },
       "candidate_artifact_prefixes": [
         "benchmarks/StringSearch/stringsearch1"
       ],
       "input_evidence": "PARTIAL_REPRODUCTION",
       "input_blocker": "No DATE run-linked graph or loop/drivers. Historical public candidate and JETC counts differ.",
-      "ccf_candidate_node_paths": []
+      "ccf_candidate_node_paths": [],
+      "semantic_equivalence_to_date": "UNVERIFIED"
     }
   ],
   "official_public_dfg_candidates": [
@@ -1258,6 +1297,11 @@
         "file": "PAPER_REFERENCE_RESULTS.csv",
         "figure_panel": "Fig. 6, 3x3",
         "runtime_table": "Table II"
+      },
+      "jetc_ra_observation": {
+        "reported_coloring_issue": true,
+        "source": "https://arxiv.org/html/2402.12834v2#S4.SS3",
+        "date_per_attempt_trace": null
       }
     },
     {
@@ -1456,6 +1500,11 @@
         "file": "PAPER_REFERENCE_RESULTS.csv",
         "figure_panel": "Fig. 6, 4x4",
         "runtime_table": "Table III"
+      },
+      "jetc_ra_observation": {
+        "reported_coloring_issue": true,
+        "source": "https://arxiv.org/html/2402.12834v2#S4.SS3",
+        "date_per_attempt_trace": null
       }
     },
     {
@@ -1654,6 +1703,11 @@
         "file": "PAPER_REFERENCE_RESULTS.csv",
         "figure_panel": "Fig. 6, 5x5",
         "runtime_table": "Table IV"
+      },
+      "jetc_ra_observation": {
+        "reported_coloring_issue": true,
+        "source": "https://arxiv.org/html/2402.12834v2#S4.SS3",
+        "date_per_attempt_trace": null
       }
     },
     {
@@ -1772,12 +1826,18 @@
     "equivalent": 0,
     "blocked_date_runs": 44,
     "partial_input_candidates": 6,
-    "blocked_inputs": 5
+    "blocked_inputs": 5,
+    "kernel_labels_with_public_graph_leads": 7
   },
   "results": {
     "published_date_reference": "PAPER_REFERENCE_RESULTS.csv",
     "reproduced_baseline_run_count": 0,
-    "our_implementation_run_count": 0
+    "our_implementation_run_count": 0,
+    "groups": {
+      "PUBLISHED_DATE_2023": 44,
+      "AUTHOR_COMMON_VM": 0,
+      "RESEARCH_COMMON_VM": 0
+    }
   },
   "ccf_historical_dfg_candidates": [
     {
@@ -2089,7 +2149,7 @@
       ],
       "date_commit": null,
       "date_run_status": "BLOCKED",
-      "standalone": "Official source, makefile and documented DFG input entry point found. Build and run not tested in Stage 5A."
+      "standalone": "Both pinned RAMP binaries passed native-fixture smoke on the common VM. DATE run revision and graph unverified."
     },
     "PathSeeker": {
       "official_code_pins": [],
@@ -2097,5 +2157,138 @@
       "date_run_status": "BLOCKED",
       "standalone": "The PathSeeker paper describes a CCF implementation. No author-confirmed public source or executable found in the audited references."
     }
+  },
+  "source_evidence": {
+    "jetc": {
+      "doi": "10.1145/3663675",
+      "version_checked": "publisher PDF and arXiv 2402.12834v2",
+      "comparison_input_origin": "RAMP toolchain, single loops, often innermost, single basic block",
+      "shared_input_scope": "comparison between mappers in JETC section 5",
+      "hardware_inputs": "separately regenerated for OpenEdgeCGRA ISA in section 7.1",
+      "table_3_url": "https://arxiv.org/html/2402.12834v2#S5.T3",
+      "hardware_url": "https://arxiv.org/html/2402.12834v2#S7.SS1"
+    },
+    "thesis": {
+      "url": "https://folia.unifr.ch/documents/335266/files/2026INF004.pdf",
+      "sha256": "91fa7f02e46544892571e6331f9d731e247265d6fe2cebceb50e2e362cf0779f",
+      "locations": [
+        "Ch. 3 Table 3.2",
+        "Fig. 3.8",
+        "Table 3.3",
+        "Fig. 3.9"
+      ]
+    },
+    "computing_frontiers": {
+      "doi": "10.1145/3587135.3591433",
+      "access": "FULL_TEXT_UNAVAILABLE"
+    },
+    "cross_publication": {
+      "report_table_reuse_verified": true,
+      "date_and_jetc_raw_run_identity": null,
+      "date_and_jetc_input_identity": null,
+      "jetc_legacy_tex_numeric_fields_equal_to_date": 132,
+      "legacy_tex_fields_checked": 132,
+      "jetc_v2_typeset_numeric_fields_equal_to_date": 124,
+      "typeset_fields_checked": 132,
+      "date_figure6_jetc_figure7_matching_ii_or_status": 88,
+      "source": "ADDITIONAL_SOURCE_EVIDENCE.md",
+      "source_archives": {
+        "date_arxiv_v1": {
+          "url": "https://arxiv.org/src/2512.02875v1",
+          "sha256": "cd7e79a963202cf4a2115c869e6329d23cbb56757ae8f19d806afd4adeffa46c"
+        },
+        "jetc_arxiv_v2": {
+          "url": "https://arxiv.org/src/2402.12834v2",
+          "sha256": "2ad02b024a137505698f8f72bed2035bfc5eca6d0742aa98a92dc2d32f47cbc5"
+        }
+      }
+    }
+  },
+  "additional_ccf_pairs": [
+    {
+      "revision": "866785044bd915e4c1d5dce3d601fbe3886bd4e8",
+      "node": "mappings/FalconCrimson/test/gsm/loop36/loop116_node.txt",
+      "edge": "mappings/FalconCrimson/test/gsm/loop36/loop116_edge.txt",
+      "nodes": 96,
+      "edges": 143,
+      "nonconstant_nodes": 69,
+      "induced_edges": 89,
+      "nodes_sha256": "e60dc95e98b60fe8c99e429aada9d1c144faf98177cdd40a62ec293afed829db",
+      "edges_sha256": "7d5a4413e422904358a5f6e7d0896b65fe949c2f8aca500d9eee01d8ce53052b"
+    },
+    {
+      "revision": "866785044bd915e4c1d5dce3d601fbe3886bd4e8",
+      "node": "mappings/FalconCrimson/test/gsm/loop6/loop501_node.txt",
+      "edge": "mappings/FalconCrimson/test/gsm/loop6/loop501_edge.txt",
+      "nodes": 413,
+      "edges": 498,
+      "nonconstant_nodes": 288,
+      "induced_edges": 332,
+      "nodes_sha256": "49c1cb12ad65649411f8c4b9077cba057e63880508bdc11b363f9077dc4f82f5",
+      "edges_sha256": "d4b396fe69b7df7dd3cd6db128cdd8f7fb8775d0fd492ea5022760aa24344be3"
+    },
+    {
+      "revision": "866785044bd915e4c1d5dce3d601fbe3886bd4e8",
+      "node": "mappings/FalconCrimson/test/patricia/loop8/loop75_node.txt",
+      "edge": "mappings/FalconCrimson/test/patricia/loop8/loop75_edge.txt",
+      "nodes": 63,
+      "edges": 77,
+      "nonconstant_nodes": 42,
+      "induced_edges": 53,
+      "nodes_sha256": "174d174ebc4d63ca9f205695c39a6346e6429d2520ae4dbf8315a8da47781486",
+      "edges_sha256": "0d18d8f05afe02eca546beba3a6e49405f25aca216e5fd6ae40afb9a782cd5ae"
+    },
+    {
+      "revision": "b8108d0e33ac4c4b41ebfba1f283d9a6a77efb7a",
+      "node": "work/bitcount23/CGRAExec/L1/loop64_node.txt",
+      "edge": "work/bitcount23/CGRAExec/L1/loop64_edge.txt",
+      "nodes": 57,
+      "edges": 64,
+      "nonconstant_nodes": 36,
+      "induced_edges": 40,
+      "nodes_sha256": "435b44f8f2800af6b5bd8c761c807a504bb640546d04412d9e86a4ce960eb436",
+      "edges_sha256": "679eeb6595c44c6ebea457e43d62ef86a7d845dae33241bc85d9b1a8a0453e4d"
+    }
+  ],
+  "vm_setup_evidence": {
+    "commit": "527fcaebb01fed673d1dcf8f0202ffc95c5a31cd",
+    "source": "https://github.com/PhamPhuongg13/SAT-MapIt-Research/blob/527fcaebb01fed673d1dcf8f0202ffc95c5a31cd/docs/cgra_environment_setup/ENVIRONMENT_SETUP_REPORT.md",
+    "health_checks": {
+      "original_historical_graphs": "PASS legacy fixture",
+      "original_head": "PASS native fixture, FAIL legacy schema",
+      "lite": "PASS",
+      "ccf_v1.00": "PASS",
+      "ccf_v2.0": "PASS",
+      "PathSeeker": "BLOCKED",
+      "research_120fe154d80eab7caf987bde697bdff957aae1ff": "256 tests passed and demo PROVEN_FEASIBLE 4"
+    },
+    "counts_as_date_benchmark": false
+  },
+  "controlled_comparison": {
+    "host": "existing Google Cloud VM",
+    "historical_host_required": false,
+    "planned_only": true,
+    "review_status": "PENDING_INDEPENDENT_REVIEW",
+    "cpu_limit_vcpu": 1,
+    "memory_limit_gib": 8,
+    "swap_limit_bytes": 0,
+    "wall_timeout_s_per_trial": 4000,
+    "last_ii_inclusive": 50,
+    "measured_trials_per_tool": 10,
+    "trial_seeds_if_supported": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "block_order_seed": 2023,
+    "plan": "STAGE5_REPRODUCTION_PLAN.md",
+    "historical_speedup_comparison": false
   }
 }

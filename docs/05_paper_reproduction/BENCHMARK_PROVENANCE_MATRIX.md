@@ -10,7 +10,7 @@ Các số trong cột public là **số record node/số record edge nội loop*
 | --- | --- | --- | --- |
 | sha | MiBench, 30/33/1 | `SHA1/sha_transform1`, 25/29. `SHA1/sha.c:3–6`, `sha_transform`, vòng mở rộng W với i=16…79. | PARTIAL_REPRODUCTION, ứng viên cùng họ và khác count. |
 | gsm | MiBench, 20/24/3 | `GSM/gsm1`, 14/20. `GSM/gsm.c:7–17`, `gsm`, k=0…39. | PARTIAL_REPRODUCTION, ứng viên cùng họ và khác count. |
-| patricia | MiBench, 42/46/3 | Chưa tìm thấy C/DFG trong hai cây SAT-MapIt và lịch sử benchmark của chúng. | BLOCKED, cần exact loop, DFG và run linkage. |
+| patricia | MiBench, 42/46/3 | Hai cây SAT-MapIt thiếu input này. CCF v2 có fixture loop8/75, raw 63/77, sau lọc 42/53. | BLOCKED, cần exact loop, DFG và run linkage. |
 | bitcount | MiBench, 26/29/1 | `BitCount/bit_count1`, 6/7. `BitCount/bitcount.c:5–20`, `bit_count`, do-while x & (x−1). | PARTIAL_REPRODUCTION, ứng viên cùng họ và khác count; loop khác có thể tồn tại trong suite. |
 | backprop | Rodinia, 35/39/1 | Chưa tìm thấy C/DFG trong hai repository SAT-MapIt. | BLOCKED, variant và loop chưa biết. |
 | nw | Rodinia, 16/16/1 | Chưa tìm thấy C/DFG trong hai repository SAT-MapIt. | BLOCKED, variant và loop chưa biết. |
@@ -58,3 +58,18 @@ Official CCF của tác giả baseline pin tại `1dd8772d88d867b6051226ed273f41
 - `bitcount19/CGRAExec/L1/loop52` và `bitcount7/CGRAExec/L3/loop52` có 41/52 raw, 26/32 sau lọc constants, khác JETC 26/29. `bitcount8/CGRAExec/L1/loop26` có 29 raw edges nhưng chỉ 21 raw nodes. `bitcount19/bitcnts.c:56–62` đánh dấu loop lặp gọi hàm đếm bit, khác graph nhỏ của Lite. [CCF bitcount variants](https://github.com/MPSLab-ASU/ccf/tree/1dd8772d88d867b6051226ed273f4109da41099f/work/benchmarks/MiBench/bitcount-CCF) · [CCF bitcount19 loop](https://github.com/MPSLab-ASU/ccf/blob/1dd8772d88d867b6051226ed273f4109da41099f/work/benchmarks/MiBench/bitcount-CCF/bitcount19/bitcnts.c#L56-L62).
 
 CCF v2.0 HEAD chỉ có ví dụ trong `benchmarks/` và demo trong `mappings/`. CCF v1.00 chứa thêm MiBench source trong LLVM test suite; source cùng tên vẫn chưa định danh loop DATE. Không tìm được archive input chung của 11 run trong hai tag, lịch sử public SAT-MapIt, hay các paper đã đọc. [CCF v2 benchmarks](https://github.com/MPSLab-ASU/ccf/tree/866785044bd915e4c1d5dce3d601fbe3886bd4e8/benchmarks).
+
+## Bằng chứng bổ sung từ CCF
+
+Trong 11 khóa có 7 khóa có ít nhất một graph công khai để điều tra. Sáu khóa đã có bằng chứng một phần về source/loop. Với patricia, đã có graph CCF để loại trừ hoặc hỏi tác giả, còn liên hệ tới source loop và phép đếm JETC vẫn bị chặn. Bốn khóa Rodinia chỉ có manh mối ở cấp nguồn/tên biến thể. Trạng thái tái lập của cả 44 cấu hình vẫn là BLOCKED.
+
+| Path tại revision | Node/edge raw | Sau loại opcode 30 và edge kề | So với JETC Table 3 |
+| --- | ---: | ---: | --- |
+| v2 mappings/FalconCrimson/test/gsm/loop36/loop116 | 96/143 | 69/89 | 20/24 |
+| v2 mappings/FalconCrimson/test/gsm/loop6/loop501 | 413/498 | 288/332 | 20/24 |
+| v2 mappings/FalconCrimson/test/patricia/loop8/loop75 | 63/77 | 42/53 | 42/46 |
+| b8108d0e work/bitcount23/CGRAExec/L1/loop64 | 57/64 | 36/40 | 26/29 |
+
+Đếm nonblank records trong cặp _node.txt/_edge.txt, giữ mọi loại cạnh và multiplicity. Ba cặp v2 có cùng Git blob ở FalconCrimson, FalconIMS và GraphMinor. run_command cạnh fixture patricia gọi Ullmann trên 4×4 với 0 register; nó không xác nhận driver paper. Workbook v1 chỉ mục hai sheet basicmath và bitcount. Với hai repository CCF, inventory mở rộng kiểm cặp loopN_node.txt/loopN_edge.txt cùng thư mục dưới benchmarks, work, mappings, RAMP trong mọi snapshot đã thu. Với ccf + refs của các fork khác biệt: 151 commit, 48 path node, 26 cặp blob duy nhất. Với CCF-20.04: 100 commit, 47 path, 26 cặp blob duy nhất. Không có cặp khớp **đồng thời** N và E của bất kỳ hàng Table 3 theo hai quy tắc đếm trên. Phạm vi này không bao gồm mọi định dạng graph hoặc archive không công khai. [Corpus v2](https://github.com/MPSLab-ASU/ccf/tree/866785044bd915e4c1d5dce3d601fbe3886bd4e8/mappings/FalconCrimson/test) · [Lệnh của fixture](https://github.com/MPSLab-ASU/ccf/blob/866785044bd915e4c1d5dce3d601fbe3886bd4e8/mappings/FalconCrimson/test/patricia/loop8/run_command) · [bitcount đã xóa](https://github.com/MPSLab-ASU/ccf/tree/b8108d0e33ac4c4b41ebfba1f283d9a6a77efb7a/work/bitcount23/CGRAExec/L1) · [Checksum của từng cặp](benchmark_manifest.json).
+
+Ưu tiên phục hồi shared RAMP DFG cho §5; bảng phần cứng §7 dùng graph theo ISA. Dùng [hành động từng kernel và tiêu chí kiểm đẳng cấu](BENCHMARK_RECOVERY_STRATEGY.md) để xét mọi đề nghị thay đổi eligibility.
