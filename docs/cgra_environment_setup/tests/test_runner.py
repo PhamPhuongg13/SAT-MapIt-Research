@@ -330,6 +330,34 @@ class ProvenanceTests(unittest.TestCase):
         self.assertGreaterEqual(elapsed, 0.25)
         self.assertEqual(first.wait(timeout=2), 0)
 
+    def test_active_supervisor_cgroup_blocks_other_mapper(self):
+        home = self.root / "fake-home"
+        workspace = home / "CGRA-Research"
+        (workspace / "logs").mkdir(parents=True)
+        marker = workspace / "results/overnight/.active_dispatch.json"
+        marker.parent.mkdir(parents=True)
+        relative = next(line.split(":", 2)[2] for line in Path("/proc/self/cgroup").read_text().splitlines()
+                        if line.startswith("0::"))
+        group = Path("/sys/fs/cgroup") / relative.lstrip("/")
+        marker.write_text(json.dumps({"status": "ACTIVE", "cgroup_path": str(group)}))
+        with patch.object(Path, "home", return_value=home):
+            with self.assertRaisesRegex(ProvenanceError, "orphaned dispatch still has active processes"):
+                with exclusive_workspace_lease():
+                    pass
+
+    def test_drained_orphan_marker_is_preserved_as_checkpoint(self):
+        home = self.root / "fake-home"
+        workspace = home / "CGRA-Research"
+        (workspace / "logs").mkdir(parents=True)
+        marker = workspace / "results/overnight/.active_dispatch.json"
+        marker.parent.mkdir(parents=True)
+        marker.write_text(json.dumps({"status": "ACTIVE", "cgroup_path":
+                                      "/sys/fs/cgroup/cgra-benchmarks/nonexistent"}))
+        with patch.object(Path, "home", return_value=home):
+            with exclusive_workspace_lease():
+                pass
+        self.assertEqual(json.loads(marker.read_text())["status"], "ORPHAN_DRAINED")
+
 
 if __name__ == "__main__":
     if sys.platform != "linux" or socket.gethostname().split(".")[0] != "cgra":
