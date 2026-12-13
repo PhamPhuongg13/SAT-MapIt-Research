@@ -1,0 +1,45 @@
+{
+  "python": "3.10.12",
+  "compiler": "g++ (Ubuntu 11.4.0-1ubuntu1~22.04.4) 11.4.0",
+  "repositories": {
+    "original": ["references/SAT-MapIt", "https://github.com/CristianTirelli/SAT-MapIt.git", "82c30993b087fb1b836f7e5d485bcc6db04b6fe7", ["mapper"]],
+    "original-legacy": ["references/SAT-MapIt-date-candidate", "https://github.com/CristianTirelli/SAT-MapIt.git", "4c2b09452f6cfccd708449da9a2630a39fd32833", ["Mapper"]],
+    "lite": ["references/SAT-MapIt-Lite", "https://github.com/CristianTirelli/SAT-MapIt-Lite.git", "65f042e4f1e8cf488b366cbc58a5daeea9a308f4", ["Mapper"]],
+    "research": ["SAT-MapIt-Research", "https://github.com/PhamPhuongg13/SAT-MapIt-Research.git", "120fe154d80eab7caf987bde697bdff957aae1ff", ["src", "tests", "requirements.txt", "requirements-audit.txt"]],
+    "ccf": ["references/CCF", "https://github.com/MPSLab-ASU/ccf.git", "866785044bd915e4c1d5dce3d601fbe3886bd4e8", ["mappings/RAMP/src"]]
+  },
+  "venvs": {
+    "original": "references/SAT-MapIt/cgra-compiler",
+    "lite": "references/SAT-MapIt-Lite/.venv",
+    "research": "environment/research"
+  },
+  "ramp": {
+    "ramp": {
+      "revision": "866785044bd915e4c1d5dce3d601fbe3886bd4e8",
+      "git_source": "mappings/RAMP/src",
+      "build_source": "references/CCF/mappings/RAMP/src",
+      "binary": "environment/ramp-gcc11.4.0-22.04.4/RAMP",
+      "sha256": "68551ca7ee4ff48dc5dce4e9f7514386d11cba7e025dd3bda22ab3ac043915b2",
+      "flags": [],
+      "args": ["-MSA", "10", "-MAPII", "10", "-MAX_MAP", "50", "-MAX_II", "50", "-LAMBDA", "0.05"]
+    },
+    "ramp-v1": {
+      "revision": "1dd8772d88d867b6051226ed273f4109da41099f",
+      "git_source": "RAMP/src",
+      "build_source": "environment/ramp-v1/source",
+      "binary": "environment/ramp-v1-gcc11.4.0-22.04.4/RAMP",
+      "sha256": "f89c64104e3f7993ca9316fe98c8cd6f55bbf3e04cbf54b812473bcbfb144a60",
+      "flags": ["-include", "math.h"],
+      "args": []
+    }
+  },
+  "configurations": {
+    "lite": {"rows": 4, "cols": 4, "registers": null, "topology": "torus"},
+    "original": {"rows": 4, "cols": 4, "registers": 10, "topology": "torus"},
+    "original-legacy": {"rows": 4, "cols": 4, "registers": 10, "topology": "torus"},
+    "ramp": {"rows": 4, "cols": 4, "registers": 4, "topology": "Simple_Connection"},
+    "ramp-v1": {"rows": 4, "cols": 4, "registers": 4, "topology": "Simple_Connection"},
+    "research": {"expected_tests": 256},
+    "research-demo": {"expected_ii": 4}
+  }
+}

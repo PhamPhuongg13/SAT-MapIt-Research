@@ -1,0 +1,9 @@
+2026-12-11T09:48:06+00:00
+cwd=[VM_HOME]/CGRA-Research/logs/ramp.2SGXV4py
+command=[VM_HOME]/CGRA-Research/environment/ramp/RAMP -NODE loop17_node.txt -EDGE loop17_edge.txt -X 4 -Y 4 -R 4 -MSA 10 -MAPII 10 -MAX_MAP 50 -MAX_II 50 -LAMBDA 0.05 
+[references/CCF/mappings/RAMP/src/DFG.cpp:1157] FATAL 'startNode->get_Number_of_Operands() > cgra_info.MAX_NODE_INDEGREE'
+Should never reach here, the number of operands should always respect architecture scpecification
+real 0.00
+user 0.00
+sys 0.00
+exit=1

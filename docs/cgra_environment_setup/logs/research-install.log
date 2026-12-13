@@ -1,0 +1,30 @@
+Collecting python-sat
+  Downloading python_sat-1.9.dev27-cp310-cp310-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl (4.2 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4.2/4.2 MB 12.6 MB/s eta 0:00:00
+Collecting pytest==9.2.0
+  Downloading pytest-9.2.0-py3-none-any.whl (411 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 411.8/411.8 KB 24.2 MB/s eta 0:00:00
+Collecting z3-solver==5.4.1.0
+  Downloading z3_solver-5.4.1.0-py3-none-manylinux_2_27_x86_64.whl (38.6 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 38.6/38.6 MB 53.3 MB/s eta 0:00:00
+Collecting pluggy<2,>=1.6
+  Downloading pluggy-1.7.0-py3-none-any.whl (27 kB)
+Collecting packaging>=24
+  Downloading packaging-26.4-py3-none-any.whl (140 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 140.0/140.0 KB 40.0 MB/s eta 0:00:00
+Collecting exceptiongroup>=1
+  Downloading exceptiongroup-1.3.2-py3-none-any.whl (16 kB)
+Collecting iniconfig>=2
+  Downloading iniconfig-2.3.1-py3-none-any.whl (7.6 kB)
+Collecting tomli>=2
+  Downloading tomli-2.5.0-py3-none-any.whl (14 kB)
+Collecting pygments>=2.15
+  Downloading pygments-2.21.0-py3-none-any.whl (1.3 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.3/1.3 MB 131.7 MB/s eta 0:00:00
+Collecting six
+  Downloading six-1.17.0-py2.py3-none-any.whl (11 kB)
+Collecting typing-extensions>=4.6.0
+  Downloading typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 45.6/45.6 KB 10.7 MB/s eta 0:00:00
+Installing collected packages: z3-solver, typing-extensions, tomli, six, pygments, pluggy, packaging, iniconfig, python-sat, exceptiongroup, pytest
+Successfully installed exceptiongroup-1.3.2 iniconfig-2.3.1 packaging-26.4 pluggy-1.7.0 pygments-2.21.0 pytest-9.2.0 python-sat-1.9.dev27 six-1.17.0 tomli-2.5.0 typing-extensions-4.16.0 z3-solver-5.4.1.0

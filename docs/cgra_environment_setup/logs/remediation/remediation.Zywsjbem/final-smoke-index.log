@@ -1,0 +1,21 @@
+=== lite ===
+{"directory": "/home/phamvuphuong2008/CGRA-Research/logs/review-lite.l4xub5qf", "status": "witness_partially_validated", "reason": null, "ii": 2}
+exit=3
+=== original ===
+{"directory": "/home/phamvuphuong2008/CGRA-Research/logs/review-original.k844y3h0", "status": "witness_partially_validated", "reason": null, "ii": 3}
+exit=3
+=== original-legacy ===
+{"directory": "/home/phamvuphuong2008/CGRA-Research/logs/review-original-legacy.r9c_dopg", "status": "witness_partially_validated", "reason": null, "ii": 2}
+exit=3
+=== research ===
+{"directory": "/home/phamvuphuong2008/CGRA-Research/logs/review-research.h4swqhv_", "status": "tests_passed", "reason": null, "ii": null}
+exit=0
+=== ramp-v1 ===
+{"directory": "/home/phamvuphuong2008/CGRA-Research/logs/review-ramp-v1.c1zaw6tr", "status": "witness_partially_validated", "reason": null, "ii": 7}
+exit=3
+=== ramp ===
+{"directory": "/home/phamvuphuong2008/CGRA-Research/logs/review-ramp.v1f_4z2b", "status": "witness_partially_validated", "reason": null, "ii": 2}
+exit=3
+=== research-demo ===
+{"directory": "/home/phamvuphuong2008/CGRA-Research/logs/review-research-demo.pu6hm_ho", "status": "tests_passed", "reason": null, "ii": null}
+exit=0

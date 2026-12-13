@@ -1,0 +1,2 @@
+tool,repeat_index,status,validation,ii,returncode,wall_seconds,process_wall_seconds,user_seconds,system_seconds,peak_rss_kib
+lite,1,witness_partially_validated,partial,2,0,3.5731158060000325,3.53,3.49,0.03,85012

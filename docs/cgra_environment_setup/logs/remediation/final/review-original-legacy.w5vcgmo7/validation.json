@@ -1,0 +1,114 @@
+{
+  "candidate_sat": true,
+  "ii": 2,
+  "mapping_completed": true,
+  "placements": [
+    {
+      "cycle": 0,
+      "node": 6,
+      "pe": 9,
+      "time": 4
+    },
+    {
+      "cycle": 0,
+      "node": 8,
+      "pe": 10,
+      "time": 6
+    },
+    {
+      "cycle": 0,
+      "node": 0,
+      "pe": 11,
+      "time": 0
+    },
+    {
+      "cycle": 0,
+      "node": 2,
+      "pe": 14,
+      "time": 6
+    },
+    {
+      "cycle": 0,
+      "node": 10,
+      "pe": 15,
+      "time": 6
+    },
+    {
+      "cycle": 0,
+      "node": 13,
+      "pe": 6,
+      "time": 4
+    },
+    {
+      "cycle": 0,
+      "node": 3,
+      "pe": 12,
+      "time": 2
+    },
+    {
+      "cycle": 1,
+      "node": 11,
+      "pe": 14,
+      "time": 7
+    },
+    {
+      "cycle": 1,
+      "node": 4,
+      "pe": 13,
+      "time": 3
+    },
+    {
+      "cycle": 1,
+      "node": 12,
+      "pe": 8,
+      "time": 1
+    },
+    {
+      "cycle": 1,
+      "node": 58,
+      "pe": 15,
+      "time": 1
+    },
+    {
+      "cycle": 1,
+      "node": 9,
+      "pe": 3,
+      "time": 5
+    },
+    {
+      "cycle": 1,
+      "node": 14,
+      "pe": 9,
+      "time": 3
+    },
+    {
+      "cycle": 1,
+      "node": 1,
+      "pe": 2,
+      "time": 3
+    },
+    {
+      "cycle": 1,
+      "node": 7,
+      "pe": 10,
+      "time": 5
+    }
+  ],
+  "status": "witness_partially_validated",
+  "unchecked_edges": [
+    [
+      1,
+      9,
+      "value preservation across cycles not verified"
+    ],
+    [
+      12,
+      14,
+      "value preservation across cycles not verified"
+    ]
+  ],
+  "unverified": [
+    "physical register namespace and constraints, liveness/interference, instruction semantics, textual assembly correspondence"
+  ],
+  "validation": "partial"
+}

@@ -1,0 +1,25 @@
++ g++ -std=c++11 -O3 -Wall references/CCF/mappings/RAMP/src/ARC.cpp references/CCF/mappings/RAMP/src/CGRA.cpp references/CCF/mappings/RAMP/src/DFG.cpp references/CCF/mappings/RAMP/src/INTERITERATIONDEPENDENCY.cpp references/CCF/mappings/RAMP/src/Mapper.cpp references/CCF/mappings/RAMP/src/Node.cpp references/CCF/mappings/RAMP/src/Parser.cpp references/CCF/mappings/RAMP/src/RAMP.cpp references/CCF/mappings/RAMP/src/RegisterFile.cpp references/CCF/mappings/RAMP/src/SchedulingInfo.cpp references/CCF/mappings/RAMP/src/main.cpp -o environment/ramp/RAMP
+references/CCF/mappings/RAMP/src/DFG.cpp: In member function ‘int DFG::get_Required_Register(Node*, Node*, int)’:
+references/CCF/mappings/RAMP/src/DFG.cpp:4229:33: warning: variable ‘it1’ set but not used [-Wunused-but-set-variable]
+ 4229 |     std::map<int,int>::iterator it1 = node_new_inter_it_dist.find(node1->get_ID());
+      |                                 ^~~
+references/CCF/mappings/RAMP/src/DFG.cpp:4230:33: warning: variable ‘it2’ set but not used [-Wunused-but-set-variable]
+ 4230 |     std::map<int,int>::iterator it2 = node_new_inter_it_dist.find(node2->get_ID());
+      |                                 ^~~
+references/CCF/mappings/RAMP/src/DFG.cpp: In member function ‘int DFG::Schedule_ASAP_Feasible(int, int)’:
+references/CCF/mappings/RAMP/src/DFG.cpp:2085:5: warning: ‘change’ may be used uninitialized in this function [-Wmaybe-uninitialized]
+ 2085 |     if (!change)
+      |     ^~
+references/CCF/mappings/RAMP/src/main.cpp:9: warning: "DEBUG" redefined
+    9 | #define DEBUG 0
+      | 
+In file included from references/CCF/mappings/RAMP/src/ARC.h:14,
+                 from references/CCF/mappings/RAMP/src/Node.h:14,
+                 from references/CCF/mappings/RAMP/src/DFG.h:14,
+                 from references/CCF/mappings/RAMP/src/CGRA.h:13,
+                 from references/CCF/mappings/RAMP/src/Parser.h:14,
+                 from references/CCF/mappings/RAMP/src/RAMP.h:13,
+                 from references/CCF/mappings/RAMP/src/main.cpp:7:
+references/CCF/mappings/RAMP/src/definitions.h:278: note: this is the location of the previous definition
+  278 | #define DEBUG(condition,msg...)                    \
+      | 

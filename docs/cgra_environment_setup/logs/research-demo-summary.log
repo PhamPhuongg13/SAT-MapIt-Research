@@ -1,0 +1,8 @@
+2026-12-11T09:48:06+00:00
+cwd=[VM_HOME]/CGRA-Research/SAT-MapIt-Research
+command=[VM_HOME]/CGRA-Research/environment/research/bin/python -m src.cgra_min_ii_verified 
+PROVEN_FEASIBLE 4 {'B': (0, 3), 'X': (0, 0), 'A': (0, 2), 'Y': (0, 1)}
+real 0.05
+user 0.04
+sys 0.00
+exit=0

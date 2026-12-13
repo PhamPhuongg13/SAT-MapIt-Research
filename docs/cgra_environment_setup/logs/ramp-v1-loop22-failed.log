@@ -1,0 +1,5 @@
+[environment/ramp-v1/source/DFG.cpp:871] FATAL 'startNode->get_Number_of_Operands() > cgra_info.MAX_NODE_INDEGREE'
+Should never reach here, the number of operands should always respect architecture scpecification
+real 0.00
+user 0.00
+sys 0.00

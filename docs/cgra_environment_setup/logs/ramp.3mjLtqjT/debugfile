@@ -1,0 +1,31 @@
+Mapping has started
+Curerent II: 2	rec_MII: 2
+
+Trying to schedule DDG at II: 2
+14
+14
+Feasible II is 2	Schedule Len is 6
+
+II after scheduling is: 2
+Start Placement for II = 2
+Node 0 is scheduled at 1 ASAP: 0  ALAP: 1 Mod: 1
+Node 1 is scheduled at 3 ASAP: 2  ALAP: 3 Mod: 1
+Node 2 is scheduled at 4 ASAP: 3  ALAP: 4 Mod: 0
+Node 3 is scheduled at 5 ASAP: 4  ALAP: 5 Mod: 1
+Node 4 is scheduled at 3 ASAP: 2  ALAP: 3 Mod: 1
+Node 5 is scheduled at 4 ASAP: 3  ALAP: 4 Mod: 0
+Node 6 is scheduled at 5 ASAP: 4  ALAP: 5 Mod: 1
+Node 7 is scheduled at 6 ASAP: 5  ALAP: 6 Mod: 0
+Node 8 is scheduled at 3 ASAP: 2  ALAP: 3 Mod: 1
+Node 9 is scheduled at 4 ASAP: 3  ALAP: 4 Mod: 0
+Node 10 is scheduled at 7 ASAP: 6  ALAP: 7 Mod: 1
+Node 11 is scheduled at 2 ASAP: 1  ALAP: 2 Mod: 0
+Node 12 is scheduled at 3 ASAP: 2  ALAP: 3 Mod: 1
+Node 17 is scheduled at 2 ASAP: 1  ALAP: 2 Mod: 0
+Graph has n = 224 vertices.
+Find a Clique of size at least k = 14
+Attempt total number 1, Clique Size: 12
+Attempt total number 1, Clique Size: 14
+
+MII = 2	 Current II=2
+Mapping is completed

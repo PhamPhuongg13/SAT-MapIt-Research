@@ -1,0 +1,168 @@
+.................s......................................ssFFFFFFF....... [ 28%]
+........................................................................ [ 56%]
+.sss.................................................................s.. [ 84%]
+........................................                                 [100%]
+=================================== FAILURES ===================================
+___________ test_ra_ce_001_tmp_max_drops_vertices_silent_corruption ____________
+
+    def test_ra_ce_001_tmp_max_drops_vertices_silent_corruption():
+        """RA-CE-001: Official/Original tmp_max bug drops isolated interval -> silent corruption."""
+>       official_dir = get_pinned_official_dir(require=True)
+
+tests/register_allocation/test_counterexamples.py:25: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+require = True
+
+    def get_pinned_official_dir(require=False):
+        """Return path to official checkout at pinned SHA; fail loudly if ``require=True``."""
+        official_dir = os.environ.get("SAT_MAPIT_OFFICIAL_DIR")
+        if not official_dir:
+            if require:
+>               raise AssertionError(
+                    "SAT_MAPIT_OFFICIAL_DIR is not set; cannot silently skip pinned official check"
+                )
+E               AssertionError: SAT_MAPIT_OFFICIAL_DIR is not set; cannot silently skip pinned official check
+
+tests/register_allocation/official_adapter.py:26: AssertionError
+________ test_ra_ce_002_unmerged_intervals_overwrite_and_false_negative ________
+
+    def test_ra_ce_002_unmerged_intervals_overwrite_and_false_negative():
+        """RA-CE-002: Unmerged same-producer intervals cause false negative at R=2 and silent corruption at R=3."""
+>       official_dir = get_pinned_official_dir(require=True)
+
+tests/register_allocation/test_counterexamples.py:52: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+require = True
+
+    def get_pinned_official_dir(require=False):
+        """Return path to official checkout at pinned SHA; fail loudly if ``require=True``."""
+        official_dir = os.environ.get("SAT_MAPIT_OFFICIAL_DIR")
+        if not official_dir:
+            if require:
+>               raise AssertionError(
+                    "SAT_MAPIT_OFFICIAL_DIR is not set; cannot silently skip pinned official check"
+                )
+E               AssertionError: SAT_MAPIT_OFFICIAL_DIR is not set; cannot silently skip pinned official check
+
+tests/register_allocation/official_adapter.py:26: AssertionError
+_________ test_ra_ce_003_need_register_crashes_on_same_cycle_self_loop _________
+
+    def test_ra_ce_003_need_register_crashes_on_same_cycle_self_loop():
+        """RA-CE-003: Official/Original needRegister exits on valid self-loop time_s == time_d."""
+>       official_dir = get_pinned_official_dir(require=True)
+
+tests/register_allocation/test_counterexamples.py:80: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+require = True
+
+    def get_pinned_official_dir(require=False):
+        """Return path to official checkout at pinned SHA; fail loudly if ``require=True``."""
+        official_dir = os.environ.get("SAT_MAPIT_OFFICIAL_DIR")
+        if not official_dir:
+            if require:
+>               raise AssertionError(
+                    "SAT_MAPIT_OFFICIAL_DIR is not set; cannot silently skip pinned official check"
+                )
+E               AssertionError: SAT_MAPIT_OFFICIAL_DIR is not set; cannot silently skip pinned official check
+
+tests/register_allocation/official_adapter.py:26: AssertionError
+________________ test_ra_ce_004_asymmetric_wrap_around_overlap _________________
+
+    def test_ra_ce_004_asymmetric_wrap_around_overlap():
+        """RA-CE-004: Official/Original generateOverlaps adds false edge depending on edge order."""
+>       official_dir = get_pinned_official_dir(require=True)
+
+tests/register_allocation/test_counterexamples.py:96: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+require = True
+
+    def get_pinned_official_dir(require=False):
+        """Return path to official checkout at pinned SHA; fail loudly if ``require=True``."""
+        official_dir = os.environ.get("SAT_MAPIT_OFFICIAL_DIR")
+        if not official_dir:
+            if require:
+>               raise AssertionError(
+                    "SAT_MAPIT_OFFICIAL_DIR is not set; cannot silently skip pinned official check"
+                )
+E               AssertionError: SAT_MAPIT_OFFICIAL_DIR is not set; cannot silently skip pinned official check
+
+tests/register_allocation/official_adapter.py:26: AssertionError
+_______________ test_ra_ce_005_max_degree_plus_1_false_negative ________________
+
+    def test_ra_ce_005_max_degree_plus_1_false_negative():
+        """RA-CE-005: Official/Original exit on P3 (R=2) and K1,4 (R=4) because max_degree+1 > R."""
+>       official_dir = get_pinned_official_dir(require=True)
+
+tests/register_allocation/test_counterexamples.py:115: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+require = True
+
+    def get_pinned_official_dir(require=False):
+        """Return path to official checkout at pinned SHA; fail loudly if ``require=True``."""
+        official_dir = os.environ.get("SAT_MAPIT_OFFICIAL_DIR")
+        if not official_dir:
+            if require:
+>               raise AssertionError(
+                    "SAT_MAPIT_OFFICIAL_DIR is not set; cannot silently skip pinned official check"
+                )
+E               AssertionError: SAT_MAPIT_OFFICIAL_DIR is not set; cannot silently skip pinned official check
+
+tests/register_allocation/official_adapter.py:26: AssertionError
+___________ test_ra_ce_006_single_destination_isa_simultaneous_or_ir ___________
+
+    def test_ra_ce_006_single_destination_isa_simultaneous_or_ir():
+        """RA-CE-006: Simultaneous cross-PE OR + same-PE IR fails under non-always-OR single-destination."""
+>       official_dir = get_pinned_official_dir(require=True)
+
+tests/register_allocation/test_counterexamples.py:137: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+require = True
+
+    def get_pinned_official_dir(require=False):
+        """Return path to official checkout at pinned SHA; fail loudly if ``require=True``."""
+        official_dir = os.environ.get("SAT_MAPIT_OFFICIAL_DIR")
+        if not official_dir:
+            if require:
+>               raise AssertionError(
+                    "SAT_MAPIT_OFFICIAL_DIR is not set; cannot silently skip pinned official check"
+                )
+E               AssertionError: SAT_MAPIT_OFFICIAL_DIR is not set; cannot silently skip pinned official check
+
+tests/register_allocation/official_adapter.py:26: AssertionError
+________ test_ra_ce_007_official_shared_class_state_and_oob_color_range ________
+
+    def test_ra_ce_007_official_shared_class_state_and_oob_color_range():
+        """RA-CE-007: Official RegisterAllocator shares class-level interference_graphs dict."""
+>       official_dir = get_pinned_official_dir(require=True)
+
+tests/register_allocation/test_counterexamples.py:187: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+require = True
+
+    def get_pinned_official_dir(require=False):
+        """Return path to official checkout at pinned SHA; fail loudly if ``require=True``."""
+        official_dir = os.environ.get("SAT_MAPIT_OFFICIAL_DIR")
+        if not official_dir:
+            if require:
+>               raise AssertionError(
+                    "SAT_MAPIT_OFFICIAL_DIR is not set; cannot silently skip pinned official check"
+                )
+E               AssertionError: SAT_MAPIT_OFFICIAL_DIR is not set; cannot silently skip pinned official check
+
+tests/register_allocation/official_adapter.py:26: AssertionError
+=========================== short test summary info ============================
+FAILED tests/register_allocation/test_counterexamples.py::test_ra_ce_001_tmp_max_drops_vertices_silent_corruption
+FAILED tests/register_allocation/test_counterexamples.py::test_ra_ce_002_unmerged_intervals_overwrite_and_false_negative
+FAILED tests/register_allocation/test_counterexamples.py::test_ra_ce_003_need_register_crashes_on_same_cycle_self_loop
+FAILED tests/register_allocation/test_counterexamples.py::test_ra_ce_004_asymmetric_wrap_around_overlap
+FAILED tests/register_allocation/test_counterexamples.py::test_ra_ce_005_max_degree_plus_1_false_negative
+FAILED tests/register_allocation/test_counterexamples.py::test_ra_ce_006_single_destination_isa_simultaneous_or_ir
+FAILED tests/register_allocation/test_counterexamples.py::test_ra_ce_007_official_shared_class_state_and_oob_color_range
+7 failed, 242 passed, 7 skipped in 18.23s
