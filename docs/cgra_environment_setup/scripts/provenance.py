@@ -2,6 +2,7 @@
 
 import hashlib
 import contextlib
+from datetime import datetime, timezone
 import fcntl
 import json
 import os
@@ -24,6 +25,28 @@ def exclusive_workspace_lease():
     path.parent.mkdir(parents=True, exist_ok=True)
     with path.open("a") as lock:
         fcntl.flock(lock, fcntl.LOCK_EX)
+        marker = Path.home() / "CGRA-Research/results/overnight/.active_dispatch.json"
+        if marker.exists():
+            require(marker.is_file() and not marker.is_symlink(),
+                    "active dispatch marker is not a regular file")
+            state = json.loads(marker.read_text())
+            require(state.get("status") in {"ACTIVE", "IDLE", "ORPHAN_DRAINED"},
+                    "active dispatch marker has an unknown status")
+            if state["status"] == "ACTIVE":
+                group = Path(state["cgroup_path"])
+                require(group.is_absolute() and group.is_relative_to("/sys/fs/cgroup"),
+                        "active dispatch record has an invalid cgroup path")
+                try:
+                    events = dict(line.split() for line in (group / "cgroup.events").read_text().splitlines()) \
+                        if group.exists() else {"populated": "0"}
+                except (OSError, ValueError) as error:
+                    raise ProvenanceError("active dispatch cgroup cannot be verified; refusing overlap") from error
+                require(events.get("populated") != "1",
+                        f"orphaned dispatch still has active processes: {group}")
+                state.update(status="ORPHAN_DRAINED", recovered_at=datetime.now(timezone.utc).isoformat())
+                temporary = marker.with_suffix(".json.tmp")
+                temporary.write_text(json.dumps(state, sort_keys=True, indent=2) + "\n")
+                os.replace(temporary, marker)
         yield
 
 
