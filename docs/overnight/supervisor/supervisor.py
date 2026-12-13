@@ -1,0 +1,558 @@
+#!/usr/bin/env python3
+"""Run a separately approved, checksum-pinned queue on VM cgra."""
+
+import argparse
+from contextlib import contextmanager
+from datetime import datetime, timedelta, timezone
+import fcntl
+import hashlib
+import json
+import os
+from pathlib import Path
+import re
+import select
+import signal
+import socket
+import subprocess
+import sys
+import time
+from zoneinfo import ZoneInfo
+
+
+GATES = ("G0", "G1", "G2", "G3", "G4", "G5")
+APPROVABLE_COHORTS = {
+    "AUTHOR_COMMON_VM", "RESEARCH_COMMON_VM", "INDEPENDENT_EVALUATION",
+    "DATE_INPUT_AUTHOR_VM", "DATE_INPUT_RESEARCH_VM",
+}
+MEMORY_MAX = 8 * 1024**3
+FLUSH_SECONDS = 20 * 60
+DISPATCH_SECONDS = 2
+ADAPTER_STATUSES = {"MAPPED", "FEASIBLE_UNPROVEN", "PROVEN_OPTIMAL", "PROVEN_INFEASIBLE",
+                    "II_LIMIT", "UNSUPPORTED", "INVALID_WITNESS", "UNKNOWN"}
+CONTINUABLE = {"NOT_RUN", "INTERRUPTED", "TIMEOUT", "MAPPED", "FEASIBLE_UNPROVEN", "PROVEN_OPTIMAL",
+              "PROVEN_INFEASIBLE", "II_LIMIT", "UNKNOWN", "MAPPING_CLAIM_UNVERIFIED"}
+TRIAL_ID = re.compile(r"[a-zA-Z0-9][a-zA-Z0-9_.-]{0,63}\Z")
+SHA256 = re.compile(r"[a-f0-9]{64}\Z")
+
+
+def require(condition, message):
+    if not condition:
+        raise ValueError(message)
+
+
+def sha256(path):
+    digest = hashlib.sha256()
+    with path.open("rb") as handle:
+        for chunk in iter(lambda: handle.read(1024**2), b""):
+            digest.update(chunk)
+    return digest.hexdigest()
+
+
+def checked_file(path, expected):
+    require(bool(SHA256.fullmatch(expected)), f"invalid expected SHA-256 for {path}")
+    require(not path.is_symlink() and path.resolve(strict=True) == path,
+            f"pinned artifact path is symlinked or non-canonical: {path}")
+    require(path.is_file() and sha256(path) == expected, f"SHA-256 mismatch: {path}")
+    return path
+
+
+def atomic_json(path, value):
+    tmp = path.with_suffix(path.suffix + ".tmp")
+    with tmp.open("w", encoding="utf-8") as handle:
+        json.dump(value, handle, sort_keys=True, indent=2)
+        handle.write("\n")
+        handle.flush()
+        os.fsync(handle.fileno())
+    tmp.replace(path)
+    descriptor = os.open(path.parent, os.O_RDONLY | os.O_DIRECTORY)
+    try:
+        os.fsync(descriptor)
+    finally:
+        os.close(descriptor)
+
+
+def utc():
+    return datetime.now(timezone.utc)
+
+
+def timestamp(value):
+    stamp = datetime.fromisoformat(value.replace("Z", "+00:00"))
+    require(stamp.tzinfo is not None, "deadline timestamps must have a UTC offset")
+    return stamp.astimezone(timezone.utc)
+
+
+def latest_deadline(started):
+    local = started.astimezone(ZoneInfo("Asia/Ho_Chi_Minh"))
+    morning = local.replace(hour=8, minute=0, second=0, microsecond=0)
+    if morning <= local:
+        morning += timedelta(days=1)
+    return min(started + timedelta(hours=8), morning.astimezone(timezone.utc))
+
+
+def load_release(path, expected):
+    """Read and verify the exact document nominated by the independent reviewer."""
+    # One snapshot supplies both the approved bytes and the parsed queue.
+    raw = path.read_bytes()
+    require(bool(SHA256.fullmatch(expected)) and hashlib.sha256(raw).hexdigest() == expected,
+            "release SHA-256 mismatch")
+    release = json.loads(raw)
+    require(release["schema_version"] == 1, "unsupported queue schema")
+    require(release["status"] == "APPROVED_FOR_PRODUCTION", "production release required")
+    require(release["vm_hostname"] == "cgra", "incorrect release VM")
+    started = timestamp(release["window_started_at"])
+    deadline = timestamp(release["hard_deadline"])
+    require(started < deadline <= latest_deadline(started), "deadline outside owner window")
+    evidence_root = path.parent.resolve()
+    for name in GATES:
+        gate = release["gates"][name]
+        require(gate["decision"] == "APPROVED" and bool(gate["reviewer"].strip()),
+                f"{name} lacks independent approval")
+        if name in {"G2", "G4"}:
+            require(90 <= gate["score"] <= 100 and gate["high"] == gate["critical"] == 0,
+                    f"{name} failed the review threshold")
+        reviewed_evidence = (evidence_root / gate["evidence"]).resolve()
+        require(reviewed_evidence.is_relative_to(evidence_root), "review evidence escapes release directory")
+        checked_file(reviewed_evidence, gate["evidence_sha256"])
+
+    require(type(release["cpu_id"]) is int and release["cpu_id"] >= 0, "invalid CPU id")
+    require(isinstance(release["trials"], list) and release["trials"], "approved queue is empty")
+    seen = set()
+    for trial in release["trials"]:
+        trial_id = trial["trial_id"]
+        require(bool(TRIAL_ID.fullmatch(trial_id)) and trial_id not in seen, "invalid or duplicate trial id")
+        seen.add(trial_id)
+        require(trial["cohort"] in APPROVABLE_COHORTS, f"ineligible cohort for {trial_id}")
+        require(trial["mapper"] in {"original", "original-legacy", "lite", "ramp", "ramp-v1", "research", "pathseeker"},
+                f"unknown mapper identity for {trial_id}")
+        require(trial["mapper"] != "pathseeker" or trial.get("official_implementation_verified") is True,
+                "PathSeeker publication identity is unverified")
+        eligibility = trial["eligibility"]
+        predicates = ("author_revision_verified", "same_graph_verified", "same_arch_verified",
+                      "same_output_contract_verified")
+        require(all(eligibility.get(key) is True for key in predicates), f"contract incomplete for {trial_id}")
+        require(eligibility.get("ii_comparable") is True or eligibility.get("runtime_comparable") is True,
+                f"no comparable metric for {trial_id}")
+        if trial["cohort"].startswith("DATE_INPUT_"):
+            require(eligibility.get("paper_input_verified") is True, f"DATE identity missing for {trial_id}")
+        require(bool(eligibility["review_id"].strip()) and bool(trial["candidate_id"].strip())
+                and bool(trial["contract_id"].strip()), f"missing review or trial metadata for {trial_id}")
+        require(type(trial["timeout_seconds"]) is int and 0 < trial["timeout_seconds"] <= 4000,
+                f"invalid timeout for {trial_id}")
+        require(isinstance(trial["argv"], list) and trial["argv"] and
+                all(isinstance(part, str) and bool(part) and "\0" not in part for part in trial["argv"]),
+                f"invalid argv for {trial_id}")
+        files = trial["verified_files"]
+        require(isinstance(files, dict) and Path(trial["argv"][0]).is_absolute()
+                and trial["argv"][0] in files, f"unpinned executable for {trial_id}")
+        require(all(Path(p).is_absolute() and SHA256.fullmatch(d) for p, d in files.items()),
+                f"invalid pinned artifact path/hash for {trial_id}")
+        chain = trial["exec_chain"]
+        require(isinstance(chain, list) and chain and trial["argv"][:len(chain)] == chain,
+                f"execution chain must be explicitly pinned for {trial_id}")
+        require(all(Path(p).is_absolute() and p in files for p in chain),
+                f"unpinned interpreter or adapter in execution chain for {trial_id}")
+        argv_digest = hashlib.sha256(json.dumps(trial["argv"], separators=(",", ":"),
+                                                ensure_ascii=False).encode()).hexdigest()
+        require(trial.get("reviewed_argv_sha256") == argv_digest,
+                f"command differs from reviewed argv for {trial_id}")
+        for part in trial["argv"]:
+            path_part = part.split("=", 1)[-1]
+            if "/" in path_part:
+                require(Path(path_part).is_absolute() and path_part in files,
+                        f"command path must be absolute and pinned: {path_part}")
+        require(bool(trial["seed_policy"].strip()) and
+                (trial["seed"] is None or type(trial["seed"]) is int), f"missing seed metadata for {trial_id}")
+    return release, started, deadline
+
+
+@contextmanager
+def lease(path):
+    with path.open("a+b") as handle:
+        try:
+            fcntl.flock(handle, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except BlockingIOError as error:
+            raise ValueError(f"VM execution lease is held: {path}") from error
+        yield handle
+
+
+def verified_cgroup_root(path):
+    root = path.resolve(strict=True)
+    require(root.is_relative_to("/sys/fs/cgroup") and root != Path("/sys/fs/cgroup"),
+            "require an existing delegated cgroup v2 subtree")
+    for name in ("cgroup.controllers", "cgroup.subtree_control"):
+        require((root / name).is_file(), f"missing cgroup v2 control: {name}")
+    require({"memory", "pids"} <= set((root / "cgroup.subtree_control").read_text().split()),
+            "delegated memory and pids controllers required")
+    require(os.access(root, os.W_OK), "cgroup delegation is not writable")
+    return root
+
+
+def cgroup_values(path):
+    result = {}
+    for name in ("memory.peak", "memory.events", "cpu.stat", "cgroup.events"):
+        fields = (path / name).read_text().splitlines()
+        result[name] = int(fields[0]) if name == "memory.peak" else dict(
+            (key, int(val)) for key, val in (line.split() for line in fields))
+    return result
+
+
+def write_control(path, value):
+    path.write_text(str(value))
+
+
+def cgroup_populated(path):
+    events = dict(line.split() for line in (path / "cgroup.events").read_text().splitlines())
+    return events.get("populated") == "1"
+
+
+def create_cgroup(path):
+    path.mkdir(mode=0o700)
+    try:
+        for name in ("cgroup.kill", "cgroup.procs", "memory.peak", "cpu.stat"):
+            require((path / name).is_file(), f"cgroup missing {name}")
+        limits = {"memory.max": MEMORY_MAX, "memory.swap.max": 0, "pids.max": 64}
+        for name, value in limits.items():
+            write_control(path / name, value)
+            require((path / name).read_text().strip() == str(value), f"unable to enforce {name}")
+        return limits
+    except (ValueError, OSError):
+        path.rmdir()  # The new cgroup has never held a process.
+        raise
+
+
+def kill_cgroup(path):
+    if path.exists():
+        write_control(path / "cgroup.kill", 1)
+
+
+def retire_cgroup(path):
+    kill_cgroup(path)
+    for _ in range(100):
+        if not path.exists():
+            return
+        if not cgroup_populated(path):
+            try:
+                path.rmdir()
+                return
+            except OSError:
+                pass
+        time.sleep(0.05)
+    raise ValueError(f"cgroup still populated after kill: {path}")
+
+
+def initial_state(path, release, digest, cgroup_root, deadline):
+    if path.exists():
+        state = json.loads(path.read_text())
+        require(state["release_sha256"] == digest and state["cgroup_root"] == str(cgroup_root)
+                and state["hard_deadline"] == deadline.isoformat(), "checkpoint disagrees with immutable release")
+        require(set(state["trials"]) == {trial["trial_id"] for trial in release["trials"]},
+                "checkpoint trial ids disagree with release")
+        return state
+    return {
+        "release_sha256": digest,
+        "cgroup_root": str(cgroup_root),
+        "hard_deadline": deadline.isoformat(),
+        "trials": {trial["trial_id"]: {"status": "NOT_RUN"} for trial in release["trials"]},
+    }
+
+
+def recover(state, checkpoint, state_dir, cgroup_root):
+    for trial_id, item in state["trials"].items():
+        group = cgroup_root / f"{state_dir.name}-{trial_id}"
+        if item["status"] == "RUNNING":
+            retire_cgroup(group)
+            raw = state_dir / trial_id / "result.json"
+            if raw.exists():
+                finished = json.loads(raw.read_text())
+                require(finished["trial_id"] == trial_id and
+                        finished["release_sha256"] == state["release_sha256"] and
+                        finished["status"] not in {"RUNNING", "NOT_RUN"}, "inconsistent durable result")
+                item.update(finished)
+            else:
+                item.update(status="INTERRUPTED", completed_at=utc().isoformat(),
+                            reason="Recovered unfinished attempt; no automatic retry")
+            atomic_json(checkpoint, state)
+        elif group.exists():
+            # A failed cleanup must not be hidden by launching another trial.
+            require(item["status"] != "NOT_RUN", f"unexpected cgroup for queued trial {trial_id}")
+            retire_cgroup(group)
+
+
+def latest_launch(now, deadline, timeout):
+    return (now + timedelta(seconds=timeout + DISPATCH_SECONDS) <=
+            deadline - timedelta(seconds=FLUSH_SECONDS))
+
+
+def queue_action(status):
+    if status not in CONTINUABLE:
+        return "STOP"
+    return "RUN" if status == "NOT_RUN" else "SKIP"
+
+
+def adapter_outcome(claim):
+    if claim in {"MAPPED", "FEASIBLE_UNPROVEN", "PROVEN_OPTIMAL", "PROVEN_INFEASIBLE"}:
+        return "MAPPING_CLAIM_UNVERIFIED", "NOT_EVALUATED"
+    return claim, "NOT_EVALUATED"
+
+
+def watchdog(group_path, cutoff, ready_fd, lease_fd, owner_pid):
+    """This monitor runs outside the trial cgroup and survives loss of the dispatcher."""
+    path = Path(group_path)
+    # The inherited open-file description keeps the VM lease until this group drains.
+    os.fstat(lease_fd)
+    until = time.monotonic() + max(0, (cutoff - utc()).total_seconds())
+    try:
+        os.write(ready_fd, b"1")
+    except BrokenPipeError:
+        # A lost dispatcher does not disarm this monitor.
+        pass
+    finally:
+        os.close(ready_fd)
+    while path.exists():
+        try:
+            os.kill(owner_pid, 0)
+            owner_alive = True
+        except ProcessLookupError:
+            owner_alive = False
+        except PermissionError:
+            owner_alive = True
+        remaining = min(until - time.monotonic(), (cutoff - utc()).total_seconds())
+        if remaining <= 0:
+            try:
+                kill_cgroup(path)
+            except FileNotFoundError:
+                if path.exists():
+                    raise
+            remaining = 0.2
+        if not owner_alive and not cgroup_populated(path):
+            try:
+                path.rmdir()
+            except FileNotFoundError:
+                return
+            except OSError:
+                pass
+            if not path.exists():
+                return
+        time.sleep(min(max(remaining, 0.05), 0.2))
+
+
+def run_trial(trial, release, deadline, state, checkpoint, state_dir, cgroup_root, stopping, lease_fd):
+    trial_id = trial["trial_id"]
+    item = state["trials"][trial_id]
+    require(item["status"] == "NOT_RUN", "attempt already dispatched")
+    attempt = state_dir / trial_id
+    group = cgroup_root / f"{state_dir.name}-{trial_id}"
+    for artifact, digest in trial["verified_files"].items():
+        checked_file(Path(artifact), digest)
+    # Hashing can take time. Check again directly before reserving the attempt.
+    if not latest_launch(utc(), deadline, trial["timeout_seconds"]) or stopping():
+        return False
+    item.update(status="RUNNING", dispatched_at=utc().isoformat(), evidence=f"{trial_id}/result.json")
+    atomic_json(checkpoint, state)
+    attempt.mkdir(exist_ok=False)
+    cutoff = min(deadline, utc() + timedelta(seconds=trial["timeout_seconds"]))
+    try:
+        limits = create_cgroup(group)
+    except (ValueError, OSError) as error:
+        item.update(status="RESOURCE_SETUP_BLOCKED", completed_at=utc().isoformat(), reason=str(error),
+                    release_sha256=state["release_sha256"], trial_id=trial_id)
+        atomic_json(attempt / "result.json", item)
+        atomic_json(checkpoint, state)
+        return False
+    environment = {
+        "PATH": "/usr/bin:/bin", "LC_ALL": "C.UTF-8", "HOME": str(attempt), "TMPDIR": str(attempt),
+        "OMP_NUM_THREADS": "1", "OPENBLAS_NUM_THREADS": "1", "MKL_NUM_THREADS": "1",
+    }
+    metadata = {
+        "release_sha256": state["release_sha256"], "trial": trial, "argv": trial["argv"],
+        "cwd": str(attempt), "environment": environment, "cpu_id": release["cpu_id"], "limits": limits,
+        "hard_deadline": deadline.isoformat(), "trial_cutoff": cutoff.isoformat(),
+    }
+    atomic_json(attempt / "run-manifest.json", metadata)
+    monitor = None
+    read_fd, ready_fd = os.pipe()
+    try:
+        with (attempt / "watchdog.log").open("xb") as watchdog_log:
+            monitor = subprocess.Popen(
+                [sys.executable, "-I", "-B", str(Path(__file__).resolve()), "_watchdog",
+                 str(group), cutoff.isoformat(), str(ready_fd), str(lease_fd), str(os.getpid())],
+                start_new_session=True, stdin=subprocess.DEVNULL, stdout=watchdog_log,
+                stderr=subprocess.STDOUT, env=environment, pass_fds=(ready_fd, lease_fd),
+            )
+        # The monitor must acknowledge the delegated cgroup before any mapper spawns.
+        ready = select.select([read_fd], [], [], DISPATCH_SECONDS)[0]
+        require(ready and os.read(read_fd, 1) == b"1" and monitor.poll() is None,
+                "deadline watchdog did not arm")
+    except (ValueError, OSError, subprocess.SubprocessError) as error:
+        retire_cgroup(group)
+        if monitor is not None:
+            monitor.wait(timeout=2)
+        item.update(status="WATCHDOG_BLOCKED", completed_at=utc().isoformat(), reason=str(error),
+                    release_sha256=state["release_sha256"], trial_id=trial_id)
+        atomic_json(attempt / "result.json", item)
+        atomic_json(checkpoint, state)
+        return False
+    finally:
+        os.close(read_fd)
+        os.close(ready_fd)
+
+    process = None
+    started_at = utc()
+    started = time.monotonic()
+    execution_finished = None
+    outcome = "PROCESS_EXITED"
+    failure = None
+    usage = None
+
+    def confine():
+        # The child joins the cgroup before executing the reviewed adapter.
+        write_control(group / "cgroup.procs", os.getpid())
+        os.sched_setaffinity(0, {release["cpu_id"]})
+        require(utc() < cutoff, "trial deadline elapsed before exec")
+
+    try:
+        with (attempt / "stdout.log").open("xb") as stdout, (attempt / "stderr.log").open("xb") as stderr:
+            if utc() >= cutoff or stopping():
+                outcome = "DEADLINE_ABORT" if utc() >= deadline else "INTERRUPTED"
+            else:
+                process = subprocess.Popen(
+                    trial["argv"], cwd=attempt, env=environment, stdin=subprocess.DEVNULL,
+                    stdout=stdout, stderr=stderr, start_new_session=True, preexec_fn=confine,
+                )
+            while process is not None and process.poll() is None:
+                if stopping():
+                    outcome = "INTERRUPTED"
+                    break
+                if utc() >= cutoff or time.monotonic() - started >= trial["timeout_seconds"]:
+                    outcome = "DEADLINE_ABORT" if utc() >= deadline else "TIMEOUT"
+                    break
+                time.sleep(0.05)
+            if process is not None and outcome == "PROCESS_EXITED":
+                if stopping():
+                    outcome = "INTERRUPTED"
+                elif utc() >= cutoff or time.monotonic() - started >= trial["timeout_seconds"]:
+                    outcome = "DEADLINE_ABORT" if utc() >= deadline else "TIMEOUT"
+                elif process.returncode != 0:
+                    outcome = "PROCESS_ERROR"
+                elif cgroup_populated(group):
+                    outcome = "ORPHANED_DESCENDANTS"
+    except (OSError, subprocess.SubprocessError) as error:
+        outcome = "DISPATCH_ERROR"
+        failure = str(error)
+    finally:
+        execution_finished = time.monotonic()
+        kill_cgroup(group)
+        if process is not None:
+            process.wait(timeout=5)
+        usage = cgroup_values(group)
+        retire_cgroup(group)
+        monitor.wait(timeout=2)
+    if outcome in {"PROCESS_EXITED", "PROCESS_ERROR"} and usage["memory.events"].get("oom_kill", 0):
+        outcome = "OOM"
+    validation = "NOT_EVALUATED"
+    claim = None
+    adapter_report = attempt / "adapter-result.json"
+    if outcome == "PROCESS_EXITED":
+        try:
+            adapter = json.loads(adapter_report.read_text())
+            require(adapter["trial_id"] == trial_id and adapter["status"] in ADAPTER_STATUSES,
+                    "adapter result does not match the trial or status schema")
+            claim = adapter["status"]
+            # Adapter assertions are candidate claims, not independent witness/proof validation.
+            outcome, validation = adapter_outcome(claim)
+        except (ValueError, OSError, TypeError, KeyError) as error:
+            outcome = "PENDING_VALIDATION"
+            validation = "NOT_EVALUATED"
+            failure = str(error)
+    completed = {
+        "status": outcome, "release_sha256": state["release_sha256"], "trial_id": trial_id,
+        "started_at": started_at.isoformat(), "completed_at": utc().isoformat(),
+        "execution_wall_seconds": execution_finished - started if process is not None else None,
+        "cleanup_seconds": max(0.0, time.monotonic() - execution_finished),
+        "exit_code": process.returncode if process is not None else None,
+        "usage": usage, "failure": failure, "validation": validation,
+        "adapter_claim": claim, "comparison_eligible": False,
+        "adapter_result_sha256": sha256(adapter_report) if adapter_report.is_file() else None,
+        "stdout_sha256": sha256(attempt / "stdout.log") if (attempt / "stdout.log").exists() else None,
+        "stderr_sha256": sha256(attempt / "stderr.log") if (attempt / "stderr.log").exists() else None,
+    }
+    atomic_json(attempt / "result.json", completed)
+    item.update(completed)
+    atomic_json(checkpoint, state)
+    return True
+
+
+def execute(args, release, started, deadline):
+    require(sys.platform == "linux" and socket.gethostname().split(".")[0] == "cgra",
+            "production execution is restricted to VM cgra")
+    require(started <= utc(), "release window has not started")
+    workspace = args.workspace.resolve(strict=True)
+    canonical_workspace = (Path.home() / "CGRA-Research").resolve(strict=True)
+    require(workspace == canonical_workspace,
+            "supervisor and mapper tools must use the canonical CGRA-Research workspace")
+    require(args.cgroup_root is not None, "explicit existing cgroup delegation required")
+    cgroup_root = verified_cgroup_root(args.cgroup_root)
+    require(release["cpu_id"] in os.sched_getaffinity(0), "reviewed CPU is unavailable")
+    logs = workspace / "logs"
+    require(logs.is_dir(), "workspace logs directory is missing")
+    stop = False
+
+    def on_signal(signum, _frame):
+        nonlocal stop
+        stop = True
+
+    signal.signal(signal.SIGTERM, on_signal)
+    signal.signal(signal.SIGINT, on_signal)
+    with lease(canonical_workspace / "logs/.review-run.lock") as lease_handle:
+        state_dir = workspace / "results" / "overnight" / f"q-{args.release_sha256}"
+        state_dir.mkdir(mode=0o700, parents=True, exist_ok=True)
+        checkpoint = state_dir / "checkpoint.json"
+        state = initial_state(checkpoint, release, args.release_sha256, cgroup_root, deadline)
+        atomic_json(checkpoint, state)
+        recover(state, checkpoint, state_dir, cgroup_root)
+        for trial in release["trials"]:
+            if stop:
+                break
+            status = state["trials"][trial["trial_id"]]["status"]
+            action = queue_action(status)
+            if action == "STOP":
+                break
+            if action == "SKIP":
+                continue
+            if not run_trial(trial, release, deadline, state, checkpoint, state_dir, cgroup_root,
+                             lambda: stop, lease_handle.fileno()):
+                break
+            if state["trials"][trial["trial_id"]]["status"] not in CONTINUABLE:
+                break
+    print(json.dumps({"checkpoint": str(checkpoint), "dispatch_stopped": stop}))
+
+
+def main():
+    if len(sys.argv) == 7 and sys.argv[1] == "_watchdog":
+        require(sys.platform == "linux" and socket.gethostname().split(".")[0] == "cgra",
+                "watchdog is restricted to VM cgra")
+        path = Path(sys.argv[2]).resolve(strict=True)
+        require(path.is_relative_to("/sys/fs/cgroup") and re.fullmatch(r"q-[a-f0-9]{64}-[a-zA-Z0-9_.-]{1,64}",
+                                                                        path.name), "invalid watchdog group")
+        watchdog(str(path), timestamp(sys.argv[3]), int(sys.argv[4]), int(sys.argv[5]), int(sys.argv[6]))
+        return
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("release", type=Path)
+    parser.add_argument("--release-sha256", required=True)
+    parser.add_argument("--workspace", type=Path, default=Path.home() / "CGRA-Research")
+    parser.add_argument("--cgroup-root", type=Path)
+    parser.add_argument("--execute", action="store_true", help="dispatch an independently approved release")
+    args = parser.parse_args()
+    try:
+        release, started, deadline = load_release(args.release, args.release_sha256)
+        if args.execute:
+            execute(args, release, started, deadline)
+        else:
+            print(json.dumps({"status": "CHECK_ONLY", "trials": len(release["trials"]),
+                              "hard_deadline": deadline.isoformat()}))
+    except (KeyError, TypeError, ValueError, OSError, subprocess.SubprocessError) as error:
+        parser.exit(2, f"BLOCKED: {error}\n")
+
+
+if __name__ == "__main__":
+    main()
