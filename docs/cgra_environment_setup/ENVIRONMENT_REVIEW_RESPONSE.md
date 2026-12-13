@@ -1,6 +1,6 @@
 # Independent review response
 
-Review reference: candidate `527fcaebb01fed673d1dcf8f0202ffc95c5a31cd`, score 82/100, `CHANGES_REQUIRED` (0 critical, 1 high, 4 medium). This response records remediation evidence; the new candidate still requires an independent review. Status remains `PENDING_INDEPENDENT_REVIEW`.
+Review history: initial candidate `527fcaebb01fed673d1dcf8f0202ffc95c5a31cd` scored 82/100, `CHANGES_REQUIRED` (0 critical, 1 high, 4 medium); candidate `d31d4a45376050667355804c79bbc9bafafd68f8` scored 89/100 and found a Python startup-hook false-pass path; hardened candidate `2c6a6999c42c037426d71a1d9e73fa64159db63a` received an independent static review score of 91/100 with zero HIGH/CRITICAL, recommended accepted for the environment remediation scope. Reviewer did not rerun the VM tests. Formal environment status remains `PENDING_INDEPENDENT_REVIEW` until the project gate records the verdict; the MEDIUM trust-anchor limitation remains.
 
 The first remediation review scored commit `d31d4a45376050667355804c79bbc9bafafd68f8` **89/100, CHANGES_REQUIRED** and identified a Python startup-hook false-pass path. The current fix invokes mapper interpreters with `-I -S`, explicitly adds the pinned venv site-packages directory, and does not process `.pth` or `sitecustomize.py`. A CLI regression with a rogue hook and intentionally failing pytest produced `mapping_failed`; a fresh independent review is pending.
 
