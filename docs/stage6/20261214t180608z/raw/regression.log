@@ -1,0 +1,434 @@
+.................F......................................FFFFFFFFF....... [ 28%]
+........................................................................ [ 56%]
+.FF..................................................................F.. [ 84%]
+........................................                                 [100%]
+=================================== FAILURES ===================================
+____________________ test_official_recurrence_overestimate _____________________
+
+    def test_official_recurrence_overestimate():
+        root = os.getenv("SAT_MAPIT_OFFICIAL_DIR")
+        if root is None:
+            pytest.skip("set SAT_MAPIT_OFFICIAL_DIR to run the pinned recurrence audit")
+    
+        import subprocess
+        data, nodes, edges, links = case_data("MII-CE-004")
+>       assert subprocess.check_output(["git", "-C", root, "rev-parse", "HEAD"], text=True).strip() == (
+            "82c30993b087fb1b836f7e5d485bcc6db04b6fe7"
+        )
+E       AssertionError: assert '4c2b09452f6c...630a39fd32833' == '82c30993b087...bcc6db04b6fe7'
+E         
+E         - 82c30993b087fb1b836f7e5d485bcc6db04b6fe7
+E         + 4c2b09452f6cfccd708449da9a2630a39fd32833
+
+tests/minimum_ii/test_minimum_ii.py:197: AssertionError
+_____ test_official_parser_recurrence_variants[distances0-times0-delays0] ______
+
+tmp_path = PosixPath('/private/var/folders/5t/dty1v4457ngdn2_ynkfn14f40000gn/T/pytest-of-vuphuongpham/pytest-1/test_official_parser_recurrenc0')
+distances = (0, 0, 2), times = (0, 1, 2), delays = (1, 1, 2)
+
+    @pytest.mark.parametrize("distances,times,delays", [
+        ((0, 0, 2), (0, 1, 2), (1, 1, 2)),
+        ((0, 1, 1), (0, 1, 0), (1, 1, 2)),
+    ])
+    def test_official_parser_recurrence_variants(tmp_path, distances, times, delays):
+        root = os.getenv("SAT_MAPIT_OFFICIAL_DIR")
+        if root is None:
+            pytest.skip("set SAT_MAPIT_OFFICIAL_DIR")
+>       assert subprocess.check_output(["git", "-C", root, "rev-parse", "HEAD"], text=True).strip() == (
+            "82c30993b087fb1b836f7e5d485bcc6db04b6fe7"
+        )
+E       AssertionError: assert '4c2b09452f6c...630a39fd32833' == '82c30993b087...bcc6db04b6fe7'
+E         
+E         - 82c30993b087fb1b836f7e5d485bcc6db04b6fe7
+E         + 4c2b09452f6cfccd708449da9a2630a39fd32833
+
+tests/minimum_ii/test_review_corrections.py:196: AssertionError
+_____ test_official_parser_recurrence_variants[distances1-times1-delays1] ______
+
+tmp_path = PosixPath('/private/var/folders/5t/dty1v4457ngdn2_ynkfn14f40000gn/T/pytest-of-vuphuongpham/pytest-1/test_official_parser_recurrenc1')
+distances = (0, 1, 1), times = (0, 1, 0), delays = (1, 1, 2)
+
+    @pytest.mark.parametrize("distances,times,delays", [
+        ((0, 0, 2), (0, 1, 2), (1, 1, 2)),
+        ((0, 1, 1), (0, 1, 0), (1, 1, 2)),
+    ])
+    def test_official_parser_recurrence_variants(tmp_path, distances, times, delays):
+        root = os.getenv("SAT_MAPIT_OFFICIAL_DIR")
+        if root is None:
+            pytest.skip("set SAT_MAPIT_OFFICIAL_DIR")
+>       assert subprocess.check_output(["git", "-C", root, "rev-parse", "HEAD"], text=True).strip() == (
+            "82c30993b087fb1b836f7e5d485bcc6db04b6fe7"
+        )
+E       AssertionError: assert '4c2b09452f6c...630a39fd32833' == '82c30993b087...bcc6db04b6fe7'
+E         
+E         - 82c30993b087fb1b836f7e5d485bcc6db04b6fe7
+E         + 4c2b09452f6cfccd708449da9a2630a39fd32833
+
+tests/minimum_ii/test_review_corrections.py:196: AssertionError
+___________ test_ra_ce_001_tmp_max_drops_vertices_silent_corruption ____________
+
+    def test_ra_ce_001_tmp_max_drops_vertices_silent_corruption():
+        """RA-CE-001: Official/Original tmp_max bug drops isolated interval -> silent corruption."""
+>       official_dir = get_pinned_official_dir(require=True)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/register_allocation/test_counterexamples.py:25: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+require = True
+
+    def get_pinned_official_dir(require=False):
+        """Return path to official checkout at pinned SHA; fail loudly if ``require=True``."""
+        official_dir = os.environ.get("SAT_MAPIT_OFFICIAL_DIR")
+        if not official_dir:
+            if require:
+                raise AssertionError(
+                    "SAT_MAPIT_OFFICIAL_DIR is not set; cannot silently skip pinned official check"
+                )
+            return None
+        p = Path(official_dir)
+        if not p.exists():
+            if require:
+                raise AssertionError(f"SAT_MAPIT_OFFICIAL_DIR does not exist: {p}")
+            return None
+        proc = subprocess.run(
+            ["git", "-C", str(p), "rev-parse", "HEAD"],
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+        if proc.returncode != 0 or proc.stdout.strip() != PINNED_OFFICIAL_COMMIT:
+            if require:
+>               raise AssertionError(
+                    f"Official checkout SHA mismatch: got {proc.stdout.strip()!r}, expected {PINNED_OFFICIAL_COMMIT}"
+                )
+E               AssertionError: Official checkout SHA mismatch: got '4c2b09452f6cfccd708449da9a2630a39fd32833', expected 82c30993b087fb1b836f7e5d485bcc6db04b6fe7
+
+tests/register_allocation/official_adapter.py:43: AssertionError
+________ test_ra_ce_002_unmerged_intervals_overwrite_and_false_negative ________
+
+    def test_ra_ce_002_unmerged_intervals_overwrite_and_false_negative():
+        """RA-CE-002: Unmerged same-producer intervals cause false negative at R=2 and silent corruption at R=3."""
+>       official_dir = get_pinned_official_dir(require=True)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/register_allocation/test_counterexamples.py:52: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+require = True
+
+    def get_pinned_official_dir(require=False):
+        """Return path to official checkout at pinned SHA; fail loudly if ``require=True``."""
+        official_dir = os.environ.get("SAT_MAPIT_OFFICIAL_DIR")
+        if not official_dir:
+            if require:
+                raise AssertionError(
+                    "SAT_MAPIT_OFFICIAL_DIR is not set; cannot silently skip pinned official check"
+                )
+            return None
+        p = Path(official_dir)
+        if not p.exists():
+            if require:
+                raise AssertionError(f"SAT_MAPIT_OFFICIAL_DIR does not exist: {p}")
+            return None
+        proc = subprocess.run(
+            ["git", "-C", str(p), "rev-parse", "HEAD"],
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+        if proc.returncode != 0 or proc.stdout.strip() != PINNED_OFFICIAL_COMMIT:
+            if require:
+>               raise AssertionError(
+                    f"Official checkout SHA mismatch: got {proc.stdout.strip()!r}, expected {PINNED_OFFICIAL_COMMIT}"
+                )
+E               AssertionError: Official checkout SHA mismatch: got '4c2b09452f6cfccd708449da9a2630a39fd32833', expected 82c30993b087fb1b836f7e5d485bcc6db04b6fe7
+
+tests/register_allocation/official_adapter.py:43: AssertionError
+_________ test_ra_ce_003_need_register_crashes_on_same_cycle_self_loop _________
+
+    def test_ra_ce_003_need_register_crashes_on_same_cycle_self_loop():
+        """RA-CE-003: Official/Original needRegister exits on valid self-loop time_s == time_d."""
+>       official_dir = get_pinned_official_dir(require=True)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/register_allocation/test_counterexamples.py:80: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+require = True
+
+    def get_pinned_official_dir(require=False):
+        """Return path to official checkout at pinned SHA; fail loudly if ``require=True``."""
+        official_dir = os.environ.get("SAT_MAPIT_OFFICIAL_DIR")
+        if not official_dir:
+            if require:
+                raise AssertionError(
+                    "SAT_MAPIT_OFFICIAL_DIR is not set; cannot silently skip pinned official check"
+                )
+            return None
+        p = Path(official_dir)
+        if not p.exists():
+            if require:
+                raise AssertionError(f"SAT_MAPIT_OFFICIAL_DIR does not exist: {p}")
+            return None
+        proc = subprocess.run(
+            ["git", "-C", str(p), "rev-parse", "HEAD"],
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+        if proc.returncode != 0 or proc.stdout.strip() != PINNED_OFFICIAL_COMMIT:
+            if require:
+>               raise AssertionError(
+                    f"Official checkout SHA mismatch: got {proc.stdout.strip()!r}, expected {PINNED_OFFICIAL_COMMIT}"
+                )
+E               AssertionError: Official checkout SHA mismatch: got '4c2b09452f6cfccd708449da9a2630a39fd32833', expected 82c30993b087fb1b836f7e5d485bcc6db04b6fe7
+
+tests/register_allocation/official_adapter.py:43: AssertionError
+________________ test_ra_ce_004_asymmetric_wrap_around_overlap _________________
+
+    def test_ra_ce_004_asymmetric_wrap_around_overlap():
+        """RA-CE-004: Official/Original generateOverlaps adds false edge depending on edge order."""
+>       official_dir = get_pinned_official_dir(require=True)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/register_allocation/test_counterexamples.py:96: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+require = True
+
+    def get_pinned_official_dir(require=False):
+        """Return path to official checkout at pinned SHA; fail loudly if ``require=True``."""
+        official_dir = os.environ.get("SAT_MAPIT_OFFICIAL_DIR")
+        if not official_dir:
+            if require:
+                raise AssertionError(
+                    "SAT_MAPIT_OFFICIAL_DIR is not set; cannot silently skip pinned official check"
+                )
+            return None
+        p = Path(official_dir)
+        if not p.exists():
+            if require:
+                raise AssertionError(f"SAT_MAPIT_OFFICIAL_DIR does not exist: {p}")
+            return None
+        proc = subprocess.run(
+            ["git", "-C", str(p), "rev-parse", "HEAD"],
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+        if proc.returncode != 0 or proc.stdout.strip() != PINNED_OFFICIAL_COMMIT:
+            if require:
+>               raise AssertionError(
+                    f"Official checkout SHA mismatch: got {proc.stdout.strip()!r}, expected {PINNED_OFFICIAL_COMMIT}"
+                )
+E               AssertionError: Official checkout SHA mismatch: got '4c2b09452f6cfccd708449da9a2630a39fd32833', expected 82c30993b087fb1b836f7e5d485bcc6db04b6fe7
+
+tests/register_allocation/official_adapter.py:43: AssertionError
+_______________ test_ra_ce_005_max_degree_plus_1_false_negative ________________
+
+    def test_ra_ce_005_max_degree_plus_1_false_negative():
+        """RA-CE-005: Official/Original exit on P3 (R=2) and K1,4 (R=4) because max_degree+1 > R."""
+>       official_dir = get_pinned_official_dir(require=True)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/register_allocation/test_counterexamples.py:115: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+require = True
+
+    def get_pinned_official_dir(require=False):
+        """Return path to official checkout at pinned SHA; fail loudly if ``require=True``."""
+        official_dir = os.environ.get("SAT_MAPIT_OFFICIAL_DIR")
+        if not official_dir:
+            if require:
+                raise AssertionError(
+                    "SAT_MAPIT_OFFICIAL_DIR is not set; cannot silently skip pinned official check"
+                )
+            return None
+        p = Path(official_dir)
+        if not p.exists():
+            if require:
+                raise AssertionError(f"SAT_MAPIT_OFFICIAL_DIR does not exist: {p}")
+            return None
+        proc = subprocess.run(
+            ["git", "-C", str(p), "rev-parse", "HEAD"],
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+        if proc.returncode != 0 or proc.stdout.strip() != PINNED_OFFICIAL_COMMIT:
+            if require:
+>               raise AssertionError(
+                    f"Official checkout SHA mismatch: got {proc.stdout.strip()!r}, expected {PINNED_OFFICIAL_COMMIT}"
+                )
+E               AssertionError: Official checkout SHA mismatch: got '4c2b09452f6cfccd708449da9a2630a39fd32833', expected 82c30993b087fb1b836f7e5d485bcc6db04b6fe7
+
+tests/register_allocation/official_adapter.py:43: AssertionError
+___________ test_ra_ce_006_single_destination_isa_simultaneous_or_ir ___________
+
+    def test_ra_ce_006_single_destination_isa_simultaneous_or_ir():
+        """RA-CE-006: Simultaneous cross-PE OR + same-PE IR fails under non-always-OR single-destination."""
+>       official_dir = get_pinned_official_dir(require=True)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/register_allocation/test_counterexamples.py:137: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+require = True
+
+    def get_pinned_official_dir(require=False):
+        """Return path to official checkout at pinned SHA; fail loudly if ``require=True``."""
+        official_dir = os.environ.get("SAT_MAPIT_OFFICIAL_DIR")
+        if not official_dir:
+            if require:
+                raise AssertionError(
+                    "SAT_MAPIT_OFFICIAL_DIR is not set; cannot silently skip pinned official check"
+                )
+            return None
+        p = Path(official_dir)
+        if not p.exists():
+            if require:
+                raise AssertionError(f"SAT_MAPIT_OFFICIAL_DIR does not exist: {p}")
+            return None
+        proc = subprocess.run(
+            ["git", "-C", str(p), "rev-parse", "HEAD"],
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+        if proc.returncode != 0 or proc.stdout.strip() != PINNED_OFFICIAL_COMMIT:
+            if require:
+>               raise AssertionError(
+                    f"Official checkout SHA mismatch: got {proc.stdout.strip()!r}, expected {PINNED_OFFICIAL_COMMIT}"
+                )
+E               AssertionError: Official checkout SHA mismatch: got '4c2b09452f6cfccd708449da9a2630a39fd32833', expected 82c30993b087fb1b836f7e5d485bcc6db04b6fe7
+
+tests/register_allocation/official_adapter.py:43: AssertionError
+________ test_ra_ce_007_official_shared_class_state_and_oob_color_range ________
+
+    def test_ra_ce_007_official_shared_class_state_and_oob_color_range():
+        """RA-CE-007: Official RegisterAllocator shares class-level interference_graphs dict."""
+>       official_dir = get_pinned_official_dir(require=True)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/register_allocation/test_counterexamples.py:187: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+require = True
+
+    def get_pinned_official_dir(require=False):
+        """Return path to official checkout at pinned SHA; fail loudly if ``require=True``."""
+        official_dir = os.environ.get("SAT_MAPIT_OFFICIAL_DIR")
+        if not official_dir:
+            if require:
+                raise AssertionError(
+                    "SAT_MAPIT_OFFICIAL_DIR is not set; cannot silently skip pinned official check"
+                )
+            return None
+        p = Path(official_dir)
+        if not p.exists():
+            if require:
+                raise AssertionError(f"SAT_MAPIT_OFFICIAL_DIR does not exist: {p}")
+            return None
+        proc = subprocess.run(
+            ["git", "-C", str(p), "rev-parse", "HEAD"],
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+        if proc.returncode != 0 or proc.stdout.strip() != PINNED_OFFICIAL_COMMIT:
+            if require:
+>               raise AssertionError(
+                    f"Official checkout SHA mismatch: got {proc.stdout.strip()!r}, expected {PINNED_OFFICIAL_COMMIT}"
+                )
+E               AssertionError: Official checkout SHA mismatch: got '4c2b09452f6cfccd708449da9a2630a39fd32833', expected 82c30993b087fb1b836f7e5d485bcc6db04b6fe7
+
+tests/register_allocation/official_adapter.py:43: AssertionError
+_________ test_pinned_official_reproduces_critical_horizon_false_unsat _________
+
+    def test_pinned_official_reproduces_critical_horizon_false_unsat():
+>       official = load_official_mapper()
+                   ^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_mapping_differential.py:147: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def load_official_mapper():
+        root_value = os.environ.get("SAT_MAPIT_OFFICIAL_DIR")
+        if not root_value:
+            pytest.skip("set SAT_MAPIT_OFFICIAL_DIR to run the pinned official integration")
+        root = Path(root_value).resolve()
+        sha = subprocess.check_output(
+            ["git", "-C", str(root), "rev-parse", "HEAD"], text=True
+        ).strip()
+>       assert sha == OFFICIAL_SHA
+E       AssertionError: assert '4c2b09452f6c...630a39fd32833' == '82c30993b087...bcc6db04b6fe7'
+E         
+E         - 82c30993b087fb1b836f7e5d485bcc6db04b6fe7
+E         + 4c2b09452f6cfccd708449da9a2630a39fd32833
+
+tests/test_official_backedge_integration.py:61: AssertionError
+_____ test_pinned_official_schedule_to_constraints_pipeline_is_false_unsat _____
+
+    def test_pinned_official_schedule_to_constraints_pipeline_is_false_unsat():
+>       official = load_official_mapper()
+                   ^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_mapping_differential.py:161: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def load_official_mapper():
+        root_value = os.environ.get("SAT_MAPIT_OFFICIAL_DIR")
+        if not root_value:
+            pytest.skip("set SAT_MAPIT_OFFICIAL_DIR to run the pinned official integration")
+        root = Path(root_value).resolve()
+        sha = subprocess.check_output(
+            ["git", "-C", str(root), "rev-parse", "HEAD"], text=True
+        ).strip()
+>       assert sha == OFFICIAL_SHA
+E       AssertionError: assert '4c2b09452f6c...630a39fd32833' == '82c30993b087...bcc6db04b6fe7'
+E         
+E         - 82c30993b087fb1b836f7e5d485bcc6db04b6fe7
+E         + 4c2b09452f6cfccd708449da9a2630a39fd32833
+
+tests/test_official_backedge_integration.py:61: AssertionError
+____________ test_official_false_unsat_and_verified_sat_end_to_end _____________
+
+    def test_official_false_unsat_and_verified_sat_end_to_end():
+>       official = load_official_mapper()
+                   ^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_official_backedge_integration.py:72: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def load_official_mapper():
+        root_value = os.environ.get("SAT_MAPIT_OFFICIAL_DIR")
+        if not root_value:
+            pytest.skip("set SAT_MAPIT_OFFICIAL_DIR to run the pinned official integration")
+        root = Path(root_value).resolve()
+        sha = subprocess.check_output(
+            ["git", "-C", str(root), "rev-parse", "HEAD"], text=True
+        ).strip()
+>       assert sha == OFFICIAL_SHA
+E       AssertionError: assert '4c2b09452f6c...630a39fd32833' == '82c30993b087...bcc6db04b6fe7'
+E         
+E         - 82c30993b087fb1b836f7e5d485bcc6db04b6fe7
+E         + 4c2b09452f6cfccd708449da9a2630a39fd32833
+
+tests/test_official_backedge_integration.py:61: AssertionError
+=========================== short test summary info ============================
+FAILED tests/minimum_ii/test_minimum_ii.py::test_official_recurrence_overestimate
+FAILED tests/minimum_ii/test_review_corrections.py::test_official_parser_recurrence_variants[distances0-times0-delays0]
+FAILED tests/minimum_ii/test_review_corrections.py::test_official_parser_recurrence_variants[distances1-times1-delays1]
+FAILED tests/register_allocation/test_counterexamples.py::test_ra_ce_001_tmp_max_drops_vertices_silent_corruption
+FAILED tests/register_allocation/test_counterexamples.py::test_ra_ce_002_unmerged_intervals_overwrite_and_false_negative
+FAILED tests/register_allocation/test_counterexamples.py::test_ra_ce_003_need_register_crashes_on_same_cycle_self_loop
+FAILED tests/register_allocation/test_counterexamples.py::test_ra_ce_004_asymmetric_wrap_around_overlap
+FAILED tests/register_allocation/test_counterexamples.py::test_ra_ce_005_max_degree_plus_1_false_negative
+FAILED tests/register_allocation/test_counterexamples.py::test_ra_ce_006_single_destination_isa_simultaneous_or_ir
+FAILED tests/register_allocation/test_counterexamples.py::test_ra_ce_007_official_shared_class_state_and_oob_color_range
+FAILED tests/test_mapping_differential.py::test_pinned_official_reproduces_critical_horizon_false_unsat
+FAILED tests/test_mapping_differential.py::test_pinned_official_schedule_to_constraints_pipeline_is_false_unsat
+FAILED tests/test_official_backedge_integration.py::test_official_false_unsat_and_verified_sat_end_to_end
+13 failed, 243 passed in 16.09s

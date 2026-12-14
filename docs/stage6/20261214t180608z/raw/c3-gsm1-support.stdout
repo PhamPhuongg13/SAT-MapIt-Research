@@ -1,0 +1,1 @@
+{"graph": "gsm1", "variant": "support", "ii": 3, "horizon": 18, "primary": 2144, "c3_aux": 0, "c3_clauses": 1421184, "c3_literals": 4298176, "c3_build_s": 1.8530889170069713, "load_and_count_s": 0.4068559579900466, "solve_s": 1.6520521250058664, "sat": false, "witness_valid": null, "witness": null, "peak_rss_bytes": 471007232}

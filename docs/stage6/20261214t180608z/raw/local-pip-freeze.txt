@@ -1,0 +1,11 @@
+iniconfig==2.3.1
+networkx==3.7
+packaging==26.4
+pluggy==1.7.0
+Pygments==2.21.0
+pymupdf==1.28.2
+pypdf==7.2.0
+pytest==9.2.0
+python-sat==1.9.dev25
+six==1.17.0
+z3-solver==5.4.1.0

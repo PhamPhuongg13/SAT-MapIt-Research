@@ -1,0 +1,70 @@
+F......F.......................................       [100%]
+=================================== FAILURES ===================================
+________ QueueTests.test_active_dispatch_marker_blocks_populated_cgroup ________
+
+self = <test_supervisor.QueueTests testMethod=test_active_dispatch_marker_blocks_populated_cgroup>
+
+    def test_active_dispatch_marker_blocks_populated_cgroup(self):
+>       relative = next(line.split(":", 2)[2] for line in Path("/proc/self/cgroup").read_text().splitlines()
+                                                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                        if line.startswith("0::"))
+
+docs/overnight/supervisor/test_supervisor.py:525: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/Library/Frameworks/Python.framework/Versions/3.15/lib/python3.15/pathlib/__init__.py:986: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors, newline=newline) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = PosixPath('/proc/self/cgroup'), mode = 'r', buffering = -1
+encoding = 'utf-8', errors = None, newline = None
+
+    def open(self, mode='r', buffering=-1, encoding=None,
+             errors=None, newline=None):
+        """
+        Open the file pointed to by this path and return a file object, as
+        the built-in open() function does.
+        """
+        if "b" not in mode:
+            encoding = io.text_encoding(encoding)
+>       return io.open(self, mode, buffering, encoding, errors, newline)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: '/proc/self/cgroup'
+
+/Library/Frameworks/Python.framework/Versions/3.15/lib/python3.15/pathlib/__init__.py:970: FileNotFoundError
+__ QueueTests.test_current_session_cgroup_does_not_pass_hard_limit_preflight ___
+
+self = <test_supervisor.QueueTests testMethod=test_current_session_cgroup_does_not_pass_hard_limit_preflight>
+
+    def test_current_session_cgroup_does_not_pass_hard_limit_preflight(self):
+>       relative = next(line.split(":", 2)[2] for line in Path("/proc/self/cgroup").read_text().splitlines()
+                                                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                        if line.startswith("0::"))
+
+docs/overnight/supervisor/test_supervisor.py:581: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/Library/Frameworks/Python.framework/Versions/3.15/lib/python3.15/pathlib/__init__.py:986: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors, newline=newline) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = PosixPath('/proc/self/cgroup'), mode = 'r', buffering = -1
+encoding = 'utf-8', errors = None, newline = None
+
+    def open(self, mode='r', buffering=-1, encoding=None,
+             errors=None, newline=None):
+        """
+        Open the file pointed to by this path and return a file object, as
+        the built-in open() function does.
+        """
+        if "b" not in mode:
+            encoding = io.text_encoding(encoding)
+>       return io.open(self, mode, buffering, encoding, errors, newline)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: '/proc/self/cgroup'
+
+/Library/Frameworks/Python.framework/Versions/3.15/lib/python3.15/pathlib/__init__.py:970: FileNotFoundError
+=========================== short test summary info ============================
+FAILED docs/overnight/supervisor/test_supervisor.py::QueueTests::test_active_dispatch_marker_blocks_populated_cgroup
+FAILED docs/overnight/supervisor/test_supervisor.py::QueueTests::test_current_session_cgroup_does_not_pass_hard_limit_preflight
+2 failed, 45 passed, 19 subtests passed in 3.21s

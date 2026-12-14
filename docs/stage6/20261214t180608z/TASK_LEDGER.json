@@ -1,0 +1,14 @@
+{
+  "counts": {
+    "ALREADY_IMPLEMENTED": 3,
+    "NOT_STARTED": 105,
+    "PARTIAL": 7
+  },
+  "priorities": {
+    "S": 40,
+    "A": 75
+  },
+  "local_fixed_ii_trial_count": 15,
+  "production_attempted": 0,
+  "ranked": 0
+}

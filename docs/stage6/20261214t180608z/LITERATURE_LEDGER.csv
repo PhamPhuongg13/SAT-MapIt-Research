@@ -1,0 +1,5 @@
+source,version,locator,claim,limitation
+https://arxiv.org/html/2402.12834v2,arXiv v2,"§4 Fig. 4 Eq. (2)","Pipeline, MII, C1 C2 C3 và RA","V1 dùng mô hình trừu tượng riêng"
+https://www.epfl.ch/labs/disopt/wp-content/uploads/2018/09/lecture.pdf,lecture notes,"§7.6","Chu trình tỉ số và tìm tham số với Bellman–Ford","Không đo trên CGRA"
+https://www.cs.princeton.edu/courses/archive/fall99/cs597d/restricted/papers/rau_micro27.pdf,MICRO 1994,"§3","Khái niệm RecMII và ResMII","Không so runtime với V1"
+https://arxiv.org/abs/2512.02859,v1,Abstract,"Tách time và space cho ánh xạ CGRA","Chưa kiểm chứng novelty I10"

@@ -1,0 +1,66 @@
+{
+  "baseline": {
+    "status": "VALID_ORIGINAL_PHYSICAL_RA_AND_ASM",
+    "ii": 4,
+    "kernel_cycles_verified": 4,
+    "physical_producer_intervals_checked": 1,
+    "assembly_checked": true
+  },
+  "mutations": [
+    {
+      "case": "init_out_of_range_register",
+      "accepted": true,
+      "verdict": {
+        "status": "VALID_ORIGINAL_PHYSICAL_RA_AND_ASM",
+        "ii": 4,
+        "kernel_cycles_verified": 4,
+        "physical_producer_intervals_checked": 1,
+        "assembly_checked": true
+      }
+    },
+    {
+      "case": "init_missing_one_of_two_livein_loads",
+      "accepted": true,
+      "verdict": {
+        "status": "VALID_ORIGINAL_PHYSICAL_RA_AND_ASM",
+        "ii": 4,
+        "kernel_cycles_verified": 4,
+        "physical_producer_intervals_checked": 1,
+        "assembly_checked": true
+      }
+    },
+    {
+      "case": "kernel_wrong_immediate",
+      "accepted": true,
+      "verdict": {
+        "status": "VALID_ORIGINAL_PHYSICAL_RA_AND_ASM",
+        "ii": 4,
+        "kernel_cycles_verified": 4,
+        "physical_producer_intervals_checked": 1,
+        "assembly_checked": true
+      }
+    },
+    {
+      "case": "kernel_wrong_same_pe_source",
+      "accepted": true,
+      "verdict": {
+        "status": "VALID_ORIGINAL_PHYSICAL_RA_AND_ASM",
+        "ii": 4,
+        "kernel_cycles_verified": 4,
+        "physical_producer_intervals_checked": 1,
+        "assembly_checked": true
+      }
+    },
+    {
+      "case": "kernel_wrong_branch_polarity",
+      "accepted": true,
+      "verdict": {
+        "status": "VALID_ORIGINAL_PHYSICAL_RA_AND_ASM",
+        "ii": 4,
+        "kernel_cycles_verified": 4,
+        "physical_producer_intervals_checked": 1,
+        "assembly_checked": true
+      }
+    }
+  ]
+}

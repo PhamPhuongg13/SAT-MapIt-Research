@@ -1,0 +1,16 @@
+run_id,fixed_ii,solver_sat,minimum_ii,scope
+c3-bit-count1-forbidden,3,True,,LOCAL_FIXED_II
+c3-bit-count1-support,3,True,,LOCAL_FIXED_II
+c3-bit-count1-v1,3,True,,LOCAL_FIXED_II
+c3-gsm1-forbidden,3,False,,LOCAL_FIXED_II
+c3-gsm1-support,3,False,,LOCAL_FIXED_II
+c3-gsm1-v1,3,,,LOCAL_FIXED_II
+c3-reverse-bits1-forbidden,3,True,,LOCAL_FIXED_II
+c3-reverse-bits1-support,3,True,,LOCAL_FIXED_II
+c3-reverse-bits1-v1,3,True,,LOCAL_FIXED_II
+domain-bit-count1-legacy,3,,,LOCAL_FIXED_II
+domain-bit-count1-offset,3,,,LOCAL_FIXED_II
+domain-bit-count1-v1,3,,,LOCAL_FIXED_II
+domain-reverse-bits1-legacy,3,,,LOCAL_FIXED_II
+domain-reverse-bits1-offset,3,,,LOCAL_FIXED_II
+domain-reverse-bits1-v1,3,,,LOCAL_FIXED_II

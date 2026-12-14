@@ -1,0 +1,14 @@
+{
+  "exit": 0,
+  "status": "EXITED",
+  "run_id": "c3-reverse-bits1-forbidden",
+  "intended_graph": "reverse-bits1",
+  "intended_method": "forbidden",
+  "intended_ii": 3,
+  "timeout_s": 25,
+  "contract": "A0",
+  "registers": null,
+  "reference_sha": "e35462f9ba4d458ac224666489dc3434b60a2dec",
+  "candidate_sha": "19d83907cb750d9408d7e47156f78c19bea0b8cd",
+  "scope": "LOCAL_DIAGNOSTIC"
+}

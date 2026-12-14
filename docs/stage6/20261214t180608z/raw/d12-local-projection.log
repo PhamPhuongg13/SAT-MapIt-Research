@@ -1,0 +1,29 @@
+empty,v1,0,0,1,1
+empty,support,0,0,1,1
+empty,bidirectional,0,0,1,1
+empty,forbidden,0,0,1,1
+self,v1,124,330,6,6
+self,support,29,82,6,6
+self,bidirectional,35,106,6,6
+self,forbidden,41,94,6,6
+empty support,v1,4,6,2,0
+empty support,support,5,8,2,0
+empty support,bidirectional,7,10,2,0
+empty support,forbidden,7,14,2,0
+directed,v1,280,720,144,19
+directed,support,138,335,144,19
+directed,bidirectional,150,374,144,19
+directed,forbidden,243,530,144,19
+distance 2,v1,434,1128,256,21
+distance 2,support,218,529,256,21
+distance 2,bidirectional,234,578,256,21
+distance 2,forbidden,425,926,256,21
+preservation,v1,874,2356,2744,324
+preservation,support,371,956,2744,324
+preservation,bidirectional,385,1024,2744,324
+preservation,forbidden,499,1172,2744,324
+multiple edges,v1,1902,5208,4096,0
+multiple edges,support,855,2348,4096,0
+multiple edges,bidirectional,903,2560,4096,0
+multiple edges,forbidden,1411,3344,4096,0
+28996 projection comparisons, 206 observed preservation failures in the oracle.

@@ -1,0 +1,14 @@
+{
+  "exit": 0,
+  "status": "EXITED",
+  "run_id": "domain-bit-count1-v1",
+  "intended_graph": "bit-count1",
+  "intended_method": "v1",
+  "intended_ii": 3,
+  "timeout_s": 35,
+  "contract": "A1",
+  "registers": 4,
+  "reference_sha": "e35462f9ba4d458ac224666489dc3434b60a2dec",
+  "candidate_sha": null,
+  "scope": "LOCAL_DIAGNOSTIC"
+}

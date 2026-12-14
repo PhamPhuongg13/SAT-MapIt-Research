@@ -1,0 +1,10 @@
+run_id,scope,valid
+c3-bit-count1-forbidden,A0_FIXED_II_REFERENCE,True
+c3-bit-count1-support,A0_FIXED_II_REFERENCE,True
+c3-bit-count1-v1,A0_FIXED_II_REFERENCE,True
+c3-gsm1-forbidden,A0_FIXED_II_REFERENCE,
+c3-gsm1-support,A0_FIXED_II_REFERENCE,
+c3-gsm1-v1,A0_FIXED_II_REFERENCE,
+c3-reverse-bits1-forbidden,A0_FIXED_II_REFERENCE,True
+c3-reverse-bits1-support,A0_FIXED_II_REFERENCE,True
+c3-reverse-bits1-v1,A0_FIXED_II_REFERENCE,True

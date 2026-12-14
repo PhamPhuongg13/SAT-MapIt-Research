@@ -1,0 +1,2 @@
+Exhaustive 19768 graphs: 4003 exact values, 15765 zero-distance rejections. Random multigraphs: 1000 exact values.
+45 public solver integration cases: status, lower bound, minimum II, examined II, reason and mapping match.

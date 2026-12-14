@@ -1,0 +1,6 @@
+cohort,production_eligible,reason
+B05_LOCAL_BOUND,False,Chỉ đo cận trên Mac
+A0_LOCAL_FIXED_II,False,Một lượt chẩn đoán ở mỗi cấu hình
+A1_LOCAL_FIXED_II,False,Một lượt chẩn đoán ở mỗi cấu hình
+STAGE5,False,Tham chiếu lịch sử
+P,False,Oracle vật lý chưa đủ
