@@ -1,1 +1,1 @@
-G5 Pilot pre-authorized for stringsearch1 under G3 93/100 and G4 95/100 approvals; operator launched inside systemd-run --user --scope under user@1002.service/app.slice.
+G5 Pilot PASS on cgra (q-00b6aa3e: Lite II=2 in 3.219s, Research Stage 4 II=2 in 1.218s, both VALID_PRE_RA_WITNESS; Stage 2 OOM recorded in q-b3c14e05; Codex G3 v2 96/100 APPROVED; G4 95/100 APPROVED).

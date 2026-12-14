@@ -1,0 +1,21 @@
+{
+  "adapter_sha256": "a9f65acf2d89586ebbc37f0cb2a4e2be0c8207e515625558287d5074305f96ff",
+  "architecture_sha256": "38e797e08fa6d788639c4ab342cd15871912d4a75807f49c40a514c5c4158ffc",
+  "argv_sha256": "be00638308256366bf75f3c468055b80015124b7bbee948689d8ed011fb5d3d9",
+  "candidate_id": "bit-count1",
+  "cohort": "INDEPENDENT_EVALUATION",
+  "contract_id": "lite-research-stage4-pre-ra-v2",
+  "graph_sha256": "932b77df6737c578af8065837a2fa251fdae5bae75ed4aa44cc6db36a20a5389",
+  "ii_comparable": true,
+  "interpreter_sha256": "badbe6a9bedb0a7c3ac0effa50119a7b55c20437fb921c67f871052f5d6467b9",
+  "mapper_sha256": "7166bd6b797e5932b853a90eeccc80a0a8c796cf3271761bcb79f68f0291287f",
+  "nodes_sha256": "49517485a09f76314dcaf04f3cc1f9e610b577d51a8f91d08a1fc66c70e81052",
+  "paper_input_verified": false,
+  "review_id": "g3-pre-ra-bit-count1-research-v1",
+  "reviewer": "Independent AGY G3/G4 Reviewer",
+  "runtime_comparable": false,
+  "trial_id": "prod1-bit-count1-research-r01",
+  "trial_index": 6,
+  "validator_argv_sha256": "0d2662ffc3571100f76fecd2eccea45dcc05b68d912fc6128edcf98d906aad5f",
+  "validator_sha256": "46f38d50c7591ea868ddcd0570a7d9344235a4c2dde1dfda6fa815e76f936be4"
+}
