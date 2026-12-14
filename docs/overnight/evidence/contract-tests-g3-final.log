@@ -1,0 +1,11 @@
+test_adapter_cli_writes_json_for_mapping_and_ii_limit (test_contract.AdapterTests) ... ok
+test_lite_mapping_extracts_schedule_and_kernel (test_contract.AdapterTests) ... ok
+test_research_mapping_stops_at_first_sat_and_reports_exhaustion (test_contract.AdapterTests) ... ok
+test_inputs_and_archived_witness (test_contract.ContractTests) ... ok
+test_invalid_witnesses_raise_value_error (test_contract.WitnessTests) ... ok
+test_unknown_row_raises_value_error_before_reading_inputs (test_contract.WitnessTests) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.073s
+
+OK

@@ -1,0 +1,14 @@
+host=cgra
+2026-12-14T02:52:55Z
+Linger=yes
+Delegate=yes
+user_controllers=cpuset cpu io memory pids
+user_subtree=cpuset cpu io memory pids
+service_controllers=cpuset cpu io memory pids
+service_subtree=memory pids
+Running scope as unit: run-r6f3761b36b244c6a9c7a989234ba1702.scope
+cgroup_path= /sys/fs/cgroup/user.slice/user-1002.slice/user@1002.service/app.slice/run-r6f3761b36b244c6a9c7a989234ba1702.scope
+memory.max= 8589934592
+pids.max= 512
+Cpus_allowed_list= 0-7
+cgroup.events= populated 1, frozen 0

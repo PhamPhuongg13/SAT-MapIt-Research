@@ -29,6 +29,7 @@ MAX_WINDOW_SECONDS = 270 * 60
 DISPATCH_SECONDS = 2
 ADAPTER_STATUSES = {"MAPPED", "FEASIBLE_UNPROVEN", "PROVEN_OPTIMAL", "PROVEN_INFEASIBLE",
                     "II_LIMIT", "UNSUPPORTED", "INVALID_WITNESS", "UNKNOWN"}
+MAPPING_CLAIMS = {"MAPPED", "FEASIBLE_UNPROVEN", "PROVEN_OPTIMAL"}
 CONTINUABLE = {"NOT_RUN", "INTERRUPTED", "TIMEOUT", "MAPPED", "FEASIBLE_UNPROVEN", "PROVEN_OPTIMAL",
               "PROVEN_INFEASIBLE", "II_LIMIT", "UNKNOWN", "MAPPING_CLAIM_UNVERIFIED"}
 TRIAL_ID = re.compile(r"[a-zA-Z0-9][a-zA-Z0-9_.-]{0,63}\Z")
@@ -93,15 +94,18 @@ def validate_invocation(trial, files, trees):
             "adapter entrypoint must be byte-pinned")
     require(mapper in files and files[mapper] == spec["mapper_sha256"],
             "mapper executable must be byte-pinned")
-    require(Path(mapper).read_bytes()[:4] == b"\x7fELF", "mapper executable must be a pinned ELF binary")
     require(any(Path(entrypoint).is_relative_to(Path(root)) for root in trees),
             "adapter entrypoint must be covered by a pinned tree")
     if kind == "native":
+        require(Path(mapper).read_bytes()[:4] == b"\x7fELF", "mapper executable must be a pinned ELF binary")
         expected_argv_prefix = [entrypoint]
         expected_chain = [entrypoint]
         require(Path(entrypoint).read_bytes()[:4] == b"\x7fELF",
                 "native adapter entrypoint must be an ELF executable")
     elif kind == "python_script":
+        require(Path(mapper).read_bytes()[:4] == b"\x7fELF" or
+                any(Path(mapper).is_relative_to(root) for root in trees),
+                "Python mapper must be a pinned ELF binary or covered by a pinned tree")
         interpreter = spec["interpreter"]
         require(interpreter in files and files[interpreter] == spec["interpreter_sha256"],
                 "Python interpreter must be byte-pinned")
@@ -132,6 +136,56 @@ def validate_invocation(trial, files, trees):
     require(trial["argv"][:len(expected_argv_prefix)] == expected_argv_prefix and
             trial["exec_chain"] == expected_chain,
             "argv does not match the closed, reviewed adapter invocation schema")
+
+
+def argv_sha256(argv):
+    return hashlib.sha256(json.dumps(argv, separators=(",", ":"), ensure_ascii=False).encode()).hexdigest()
+
+
+def validate_argv_paths(argv, files, trees):
+    for part in argv:
+        path_part = part.split("=", 1)[-1] if part.startswith("-") else part
+        if "/" in part:
+            require(Path(path_part).is_absolute() and (path_part in files or path_part in trees),
+                    f"command path must be absolute and pinned: {path_part}")
+
+
+def validate_witness_spec(spec, files, trees, row_review):
+    require(isinstance(spec, dict) and set(spec) == {
+        "kind", "interpreter", "interpreter_sha256", "entrypoint", "entrypoint_sha256",
+        "argv", "reviewed_argv_sha256", "exec_chain", "witness_option", "timeout_seconds",
+    }, "witness validator has unknown or missing fields")
+    require(spec["kind"] == "python_script", "witness validator must be a Python script")
+    interpreter, entrypoint = spec["interpreter"], spec["entrypoint"]
+    for key, path in (("interpreter", interpreter), ("entrypoint", entrypoint)):
+        digest = spec[f"{key}_sha256"]
+        require(isinstance(path, str) and Path(path).is_absolute() and path in files
+                and files[path] == digest, f"witness validator {key} must be byte-pinned")
+        checked_file(Path(path), digest)
+    require(Path(interpreter).read_bytes()[:4] == b"\x7fELF",
+            "witness validator interpreter must be a pinned ELF binary")
+    require(Path(entrypoint).read_bytes()[:2] != b"#!" and
+            any(Path(entrypoint).is_relative_to(root) for root in trees),
+            "witness validator script must be shebang-free and covered by a pinned tree")
+    argv = spec["argv"]
+    require(isinstance(argv, list) and all(isinstance(part, str) and part and "\0" not in part for part in argv)
+            and argv[:5] == [interpreter, "-I", "-S", "-B", entrypoint]
+            and spec["exec_chain"] == [interpreter, entrypoint],
+            "argv does not match the closed, reviewed witness validator invocation")
+    require("-m" not in argv, "module-based Python invocation is not permitted")
+    validate_argv_paths(argv, files, trees)
+    digest = argv_sha256(argv)
+    require(spec["reviewed_argv_sha256"] == digest and
+            row_review.get("validator_argv_sha256") == digest and
+            row_review.get("validator_sha256") == spec["entrypoint_sha256"],
+            "row review is not bound to exact witness validator and argv")
+    option = spec["witness_option"]
+    require(isinstance(option, str) and option.startswith("-") and option not in {"-", "--"}
+            and not any(c.isspace() or c in "=/\0" for c in option)
+            and not any(part == option or part.startswith(option + "=") for part in argv),
+            "invalid or duplicate witness validator option")
+    require(type(spec["timeout_seconds"]) is int and 0 < spec["timeout_seconds"] <= 120,
+            "invalid witness validator timeout")
 
 
 def check_active_dispatch(workspace):
@@ -262,8 +316,7 @@ def load_release(path, expected):
                 f"execution chain must be explicitly pinned for {trial_id}")
         require(all(Path(p).is_absolute() and p in files for p in chain),
                 f"unpinned interpreter or adapter in execution chain for {trial_id}")
-        argv_digest = hashlib.sha256(json.dumps(trial["argv"], separators=(",", ":"),
-                                                ensure_ascii=False).encode()).hexdigest()
+        argv_digest = argv_sha256(trial["argv"])
         require(trial.get("reviewed_argv_sha256") == argv_digest,
                 f"command differs from reviewed argv for {trial_id}")
         row_review = trial["row_review"]
@@ -316,11 +369,9 @@ def load_release(path, expected):
                 row_review["mapper_sha256"] == adapter["mapper_sha256"] and
                 row_review["interpreter_sha256"] == adapter.get("interpreter_sha256"),
                 f"row review is not bound to exact adapter and mapper for {trial_id}")
-        for part in trial["argv"]:
-            path_part = part.split("=", 1)[-1]
-            if "/" in path_part:
-                require(Path(path_part).is_absolute() and path_part in files,
-                        f"command path must be absolute and pinned: {path_part}")
+        validate_argv_paths(trial["argv"], files, trees)
+        if "witness_validator" in trial:
+            validate_witness_spec(trial["witness_validator"], files, trees, row_review)
         require(bool(trial["seed_policy"].strip()) and
                 (trial["seed"] is None or type(trial["seed"]) is int), f"missing seed metadata for {trial_id}")
     return release, started, deadline
@@ -452,9 +503,38 @@ def queue_action(status):
 
 
 def adapter_outcome(claim):
-    if claim in {"MAPPED", "FEASIBLE_UNPROVEN", "PROVEN_OPTIMAL", "PROVEN_INFEASIBLE"}:
+    if claim in MAPPING_CLAIMS or claim == "PROVEN_INFEASIBLE":
         return "MAPPING_CLAIM_UNVERIFIED", "NOT_EVALUATED"
     return claim, "NOT_EVALUATED"
+
+
+def validate_witness(spec, adapter, attempt, environment, evidence):
+    try:
+        witness_path = attempt / "placement-witness.json"
+        require(not witness_path.is_symlink() and witness_path.is_file(),
+                "placement-witness.json must be a regular non-symlink file")
+        evidence["witness_sha256"] = sha256(witness_path)
+        argv = spec["argv"] + [spec["witness_option"], str(witness_path.resolve())]
+        with (attempt / "validator-stdout.log").open("x+b") as stdout, \
+             (attempt / "validator-stderr.log").open("xb") as stderr:
+            started = time.monotonic()
+            try:
+                process = subprocess.run(argv, cwd=attempt, env=environment, stdin=subprocess.DEVNULL,
+                                         stdout=stdout, stderr=stderr, timeout=spec["timeout_seconds"])
+            finally:
+                evidence["validator_wall_seconds"] = time.monotonic() - started
+            evidence["validator_exit_code"] = process.returncode
+            require(process.returncode == 0, f"witness validator exited with code {process.returncode}")
+            stdout.seek(0)
+            verdict = json.load(stdout)
+        require(isinstance(verdict, dict) and verdict.get("status") == "VALID_PRE_RA_WITNESS"
+                and type(verdict.get("ii")) is int, "invalid witness validator verdict")
+        ii = verdict["ii"]
+        require(adapter.get("ii") is None or ii == adapter["ii"], "witness validator II mismatch")
+        evidence.update(validated_ii=ii, comparison_eligible=True)
+        return adapter["status"], "VALID_PRE_RA_WITNESS", None
+    except (ValueError, OSError, RecursionError, subprocess.SubprocessError) as error:
+        return "INVALID_WITNESS", "INVALID_WITNESS", str(error)
 
 
 def watchdog(group_path, cutoff, ready_fd, lease_fd, owner_pid):
@@ -509,7 +589,9 @@ def run_trial(trial, release, deadline, state, checkpoint, state_dir, cgroup_roo
     for tree, digest in trial["verified_trees"].items():
         checked_tree(Path(tree), digest)
     # Hashing can take time. Check again directly before reserving the attempt.
-    if not latest_launch(utc(), deadline, trial["timeout_seconds"]) or stopping():
+    validator = trial.get("witness_validator")
+    validation_budget = validator["timeout_seconds"] if validator is not None else 0
+    if not latest_launch(utc(), deadline, trial["timeout_seconds"] + validation_budget) or stopping():
         return False
     item.update(status="RUNNING", dispatched_at=utc().isoformat(), evidence=f"{trial_id}/result.json")
     atomic_json(checkpoint, state)
@@ -620,7 +702,10 @@ def run_trial(trial, release, deadline, state, checkpoint, state_dir, cgroup_roo
         monitor.wait(timeout=2)
     if outcome in {"PROCESS_EXITED", "PROCESS_ERROR"} and usage["memory.events"].get("oom_kill", 0):
         outcome = "OOM"
+    cleanup_seconds = max(0.0, time.monotonic() - execution_finished)
     validation = "NOT_EVALUATED"
+    witness_evidence = dict(witness_sha256=None, validated_ii=None, validator_exit_code=None,
+                            validator_wall_seconds=None, comparison_eligible=False)
     claim = None
     adapter_report = attempt / "adapter-result.json"
     if outcome == "PROCESS_EXITED":
@@ -629,8 +714,15 @@ def run_trial(trial, release, deadline, state, checkpoint, state_dir, cgroup_roo
             require(adapter["trial_id"] == trial_id and adapter["status"] in ADAPTER_STATUSES,
                     "adapter result does not match the trial or status schema")
             claim = adapter["status"]
-            # Adapter assertions are candidate claims, not independent witness/proof validation.
             outcome, validation = adapter_outcome(claim)
+            if validator is not None:
+                if claim in MAPPING_CLAIMS:
+                    outcome, validation, failure = validate_witness(
+                        validator, adapter, attempt, environment, witness_evidence)
+                elif claim in {"II_LIMIT", "UNSUPPORTED", "UNKNOWN"}:
+                    validation = "NOT_APPLICABLE"
+                elif claim == "INVALID_WITNESS":
+                    validation = "INVALID_WITNESS"
         except (ValueError, OSError, TypeError, KeyError) as error:
             outcome = "PENDING_VALIDATION"
             validation = "NOT_EVALUATED"
@@ -639,10 +731,10 @@ def run_trial(trial, release, deadline, state, checkpoint, state_dir, cgroup_roo
         "status": outcome, "release_sha256": state["release_sha256"], "trial_id": trial_id,
         "started_at": started_at.isoformat(), "completed_at": utc().isoformat(),
         "execution_wall_seconds": execution_finished - started if process is not None else None,
-        "cleanup_seconds": max(0.0, time.monotonic() - execution_finished),
+        "cleanup_seconds": cleanup_seconds,
         "exit_code": process.returncode if process is not None else None,
         "usage": usage, "failure": failure, "validation": validation,
-        "adapter_claim": claim, "comparison_eligible": False,
+        "adapter_claim": claim, **witness_evidence,
         "adapter_result_sha256": sha256(adapter_report) if adapter_report.is_file() else None,
         "stdout_sha256": sha256(attempt / "stdout.log") if (attempt / "stdout.log").exists() else None,
         "stderr_sha256": sha256(attempt / "stderr.log") if (attempt / "stderr.log").exists() else None,

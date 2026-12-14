@@ -1,18 +1,32 @@
 """Offline checks against Lite git blobs and archived smoke witnesses."""
 
+from contextlib import contextmanager
 from copy import deepcopy
 import json
 import os
 from pathlib import Path
 import subprocess
+import sys
 import tempfile
 import unittest
+from unittest.mock import Mock, call, patch
 
 from check_contract import check_witness, load_problem
+import map_candidate
 
 HERE = Path(__file__).resolve().parent
 RESEARCH = HERE.parents[2]
 LITE = Path(os.environ.get("SAT_MAPIT_LITE_DIR", RESEARCH.parent / "upstream-lite"))
+
+
+@contextmanager
+def chdir(path):
+    previous = Path.cwd()
+    os.chdir(path)
+    try:
+        yield
+    finally:
+        os.chdir(previous)
 
 
 class ContractTests(unittest.TestCase):
@@ -86,6 +100,100 @@ print(json.dumps([[node.id for node in graph.nodes],
         nodes, edges = json.loads(parsed)
         self.assertEqual(nodes, problem[0])
         self.assertEqual(edges, [[*edge, 1] for edge in problem[1]])
+
+
+class WitnessTests(unittest.TestCase):
+    def test_invalid_witnesses_raise_value_error(self):
+        problem = ([1, 2], [(1, 2, 0)], {0: {1}, 1: {0}})
+        source = {"node": 1, "pe": 0, "cycle": 0, "time": 0}
+        destination = {"node": 2, "pe": 1, "cycle": 1, "time": 1}
+        valid = {"ii": 2, "placements": [source, destination]}
+        with patch.object(sys, "path", sys.path.copy()):
+            self.assertEqual(check_witness(problem, valid, 50, RESEARCH),
+                             {"status": "VALID_PRE_RA_WITNESS", "ii": 2})
+            for invalid, reason in (
+                (dict(valid, placements=[dict(source, time=-2), destination]), "absolute time"),
+                (dict(valid, placements=[dict(source, cycle=1), destination]), "invalid cycle"),
+                (dict(valid, placements=[dict(source, pe=False), destination]), "must be integers"),
+                (dict(valid, ii=True), "outside the accepted range"),
+                (dict(valid, ii=0), "outside the accepted range"),
+                (dict(valid, ii=51), "outside the accepted range"),
+                (dict(valid, placements=[source]), "missing"),
+                (dict(valid, placements=[source, dict(destination, time=3)]), "timing"),
+                ([], "witness must be an object"),
+                ({}, "outside the accepted range"),
+                ({"ii": 2}, "placements must be a list"),
+                (dict(valid, placements={}), "placements must be a list"),
+                (dict(valid, placements=[0]), "witness slot must contain"),
+                (dict(valid, placements=[{"node": 1, "pe": 0, "cycle": 0}]), "witness slot must contain"),
+            ):
+                with self.subTest(witness=invalid), self.assertRaisesRegex(ValueError, reason):
+                    check_witness(problem, invalid, 50, RESEARCH)
+
+    def test_unknown_row_raises_value_error_before_reading_inputs(self):
+        with self.assertRaisesRegex(ValueError, "unknown or ambiguous row_id: unknown"):
+            load_problem({"rows": [{"id": "known"}]}, "unknown", None, None, None)
+
+
+class AdapterTests(unittest.TestCase):
+    def test_lite_mapping_extracts_schedule_and_kernel(self):
+        mapper = Mock(II=2, schedule={3: [7]}, kernel={1: {4: 7}})
+        mapper_type = Mock(return_value=mapper)
+        parser = Mock()
+        modules = {"Mapper": Mock(Mapper=mapper_type), "Parser": Mock(Parser=Mock(return_value=parser))}
+        edges = Path("input.edges")
+        with patch.dict(sys.modules, modules), patch.object(sys, "path", sys.path.copy()):
+            witness = map_candidate.lite_mapping(Path("lite"), edges, "row")
+        parser.parseEdgeFile.assert_called_once_with(str(edges))
+        mapper_type.assert_called_once_with(4, 4, parser.getDFG.return_value, "row")
+        mapper.findMapping.assert_called_once_with({})
+        self.assertEqual(witness, {"ii": 2, "placements": [{"node": 7, "pe": 4, "cycle": 1, "time": 3}]})
+
+    def test_research_mapping_stops_at_first_sat_and_reports_exhaustion(self):
+        problem = ([7], [], {4: set()})
+        solve = Mock(side_effect=[{"sat": False}, {"sat": True, "mapping": {7: (4, 3)}}])
+        modules = {"src.cgra_fixed_ii_verified": Mock(solve_fixed_ii=solve)}
+        with patch.dict(sys.modules, modules), patch.object(sys, "path", sys.path.copy()):
+            witness = map_candidate.research_mapping(Path("research"), problem, 3, "solver")
+            self.assertEqual(witness, {"ii": 2, "placements": [{"node": 7, "pe": 4, "cycle": 1, "time": 3}]})
+            self.assertEqual(solve.call_args_list, [call(*problem, ii, solver_name="solver") for ii in (1, 2)])
+            solve.reset_mock(side_effect=True)
+            solve.return_value = {"sat": False}
+            self.assertIsNone(map_candidate.research_mapping(Path("research"), problem, 2, "solver"))
+            self.assertEqual(solve.call_args_list, [call(*problem, ii, solver_name="solver") for ii in (1, 2)])
+
+    def test_adapter_cli_writes_json_for_mapping_and_ii_limit(self):
+        witness = {"ii": 2, "placements": [{"node": 7, "pe": 4, "cycle": 1, "time": 3}]}
+        problem = ([7], [], {4: set()})
+        for tool, returned, status, details in (
+            ("lite", witness, "MAPPED", {"ii": 2}),
+            ("research", witness, "MAPPED", {"ii": 2}),
+            ("research", None, "II_LIMIT", {"reason": "Research exhausted the configured II range"}),
+            ("lite", dict(witness, ii=51), "II_LIMIT",
+             {"reason": "Lite emitted a witness above the acceptance cap", "observed_ii": 51}),
+        ):
+            argv = ["map_candidate.py", "--candidate", "candidate.json", "--row", "row",
+                    "--architecture", "arch.json", "--nodes", "nodes", "--edges", "edges",
+                    "--tool", tool, "--mapper-root", "mapper", "--dependency-root", "deps",
+                    "--trial-id", "trial"]
+            with self.subTest(tool=tool, status=status), tempfile.TemporaryDirectory() as tmp, chdir(tmp), \
+                 patch.object(sys, "argv", argv), patch.object(sys, "path", sys.path.copy()), \
+                 patch.object(map_candidate, "load_problem", return_value=problem), \
+                 patch.object(map_candidate, f"{tool}_mapping", return_value=returned) as mapping:
+                Path("candidate.json").write_text(json.dumps({"maximum_accepted_ii": 50,
+                                                              "research": {"solver": "solver"}}))
+                map_candidate.main()
+                self.assertIn("deps", sys.path)
+                args = (Path("edges"), "row") if tool == "lite" else (problem, 50, "solver")
+                mapping.assert_called_once_with(Path("mapper"), *args)
+                report = json.loads(Path("adapter-result.json").read_text())
+                self.assertEqual(report, {"status": status, "trial_id": "trial",
+                                          "validation": "NOT_EVALUATED", **details})
+                placement = Path("placement-witness.json")
+                if status == "MAPPED":
+                    self.assertEqual(json.loads(placement.read_text()), returned)
+                else:
+                    self.assertFalse(placement.exists())
 
 
 if __name__ == "__main__":

@@ -8,16 +8,17 @@ import os
 from pathlib import Path
 import shutil
 import socket
+import subprocess
 import sys
 from tempfile import TemporaryDirectory
 import unittest
-from unittest.mock import patch
+from unittest.mock import Mock, patch
 
 from supervisor import (
     GATES, atomic_json, initial_state, latest_deadline, latest_launch, load_release,
     recover, queue_action, adapter_outcome, cgroup_populated, lease, checked_file,
     checked_tree, tree_sha256, check_active_dispatch,
-    verified_cgroup_root,
+    verified_cgroup_root, run_trial, sha256, utc,
 )
 
 
@@ -29,7 +30,7 @@ class QueueTests(unittest.TestCase):
     def setUp(self):
         directory = TemporaryDirectory()
         self.addCleanup(directory.cleanup)
-        self.directory = Path(directory.name)
+        self.directory = Path(directory.name).resolve()
         self.release_path = self.directory / "release.json"
         evidence = self.directory / "review.md"
         evidence.write_text("Synthetic review metadata for schema testing only\n")
@@ -40,7 +41,7 @@ class QueueTests(unittest.TestCase):
         self.adapter_root = self.directory / "adapter"
         self.adapter_root.mkdir()
         executable = str(self.adapter_root / "mapper")
-        shutil.copyfile(Path("/bin/true").resolve(), executable)
+        Path(executable).write_bytes(b"\x7fELF" + b"synthetic schema fixture")
         Path(executable).chmod(0o755)
         executable_hash = hashlib.sha256(Path(executable).read_bytes()).hexdigest()
         graph_file = self.directory / "graph.dot"
@@ -207,30 +208,8 @@ class QueueTests(unittest.TestCase):
             checked_file(symlink, hashlib.sha256(Path(executable).read_bytes()).hexdigest())
 
     def test_python_module_invocation_rejected(self):
-        executable = self.release["trials"][0]["argv"][0]
-        script = self.adapter_root / "adapter.py"
-        script.write_text("print('adapter')\n")
-        script_path = str(script)
-        interpreter = str(Path(sys.executable).resolve())
-        interpreter_hash = hashlib.sha256(Path(interpreter).read_bytes()).hexdigest()
-        script_hash = hashlib.sha256(script.read_bytes()).hexdigest()
-        old_args = self.release["trials"][0]["argv"][1:]
-        self.release["trials"][0].update(
-            argv=[interpreter, "-I", "-S", "-B", script_path, "-m", "unverified_module", *old_args],
-            exec_chain=[interpreter, script_path],
-            verified_files={executable: hashlib.sha256(Path(executable).read_bytes()).hexdigest(),
-                            interpreter: interpreter_hash, script_path: script_hash},
-            verified_trees={str(self.adapter_root): tree_sha256(self.adapter_root)},
-            adapter_invocation={
-                "kind": "python_script", "entrypoint": script_path, "entrypoint_sha256": script_hash,
-                "interpreter": interpreter, "interpreter_sha256": interpreter_hash,
-                "mapper_binary": executable,
-                "mapper_sha256": hashlib.sha256(Path(executable).read_bytes()).hexdigest(),
-                "adapter_revision": "a" * 40, "mapper_revision": "b" * 40,
-                "python_roots": [str(self.adapter_root)],
-                "python_extra_roots": [],
-            },
-        )
+        self.configure_python_invocation()
+        self.release["trials"][0]["argv"].extend(["-m", "unverified_module"])
         with self.assertRaisesRegex(ValueError, "module-based Python invocation"):
             self.parse()
 
@@ -299,6 +278,210 @@ class QueueTests(unittest.TestCase):
         self.release["trials"][0]["argv"].append("--extra=/tmp/input.dot")
         with self.assertRaisesRegex(ValueError, "command path must be absolute and pinned"):
             self.parse()
+
+    def test_directory_argv_requires_exact_tree_pin(self):
+        trial = self.release["trials"][0]
+        directory = self.directory / "dependencies"
+        directory.mkdir()
+        trial["argv"].extend([f"--mapper-root={self.adapter_root}", "--dependency-root", str(directory)])
+        trial["verified_trees"][str(directory)] = tree_sha256(directory)
+        self.parse()
+        del trial["verified_trees"][str(directory)]
+        with self.assertRaisesRegex(ValueError, "command path must be absolute and pinned"):
+            self.parse()
+
+    def test_python_mapper_requires_file_pin_and_tree_coverage(self):
+        self.configure_python_invocation()
+        trial = self.release["trials"][0]
+        mapper_root = self.directory / "mapper-source"
+        mapper_root.mkdir()
+        mapper = mapper_root / "Mapper.py"
+        mapper.write_text("class Mapper: pass\n")
+        digest = sha256(mapper)
+        trial["adapter_invocation"].update(mapper_binary=str(mapper), mapper_sha256=digest)
+        trial["eligibility"]["reviewed_mapper_sha256"] = digest
+        trial["row_review"]["mapper_sha256"] = digest
+        trial["verified_trees"][str(mapper_root)] = tree_sha256(mapper_root)
+        with self.assertRaisesRegex(ValueError, "mapper executable must be byte-pinned"):
+            self.parse()
+        trial["verified_files"][str(mapper)] = digest
+        self.parse()
+        del trial["verified_trees"][str(mapper_root)]
+        with self.assertRaisesRegex(ValueError, "covered by a pinned tree"):
+            self.parse()
+
+    def configure_witness_validator(self, interpreter=None, source="print('{}')\n"):
+        trial = self.release["trials"][0]
+        if interpreter is None:
+            interpreter = self.directory / "python"
+            interpreter.write_bytes(b"\x7fELF" + b"synthetic interpreter")
+        script = self.adapter_root / "validator.py"
+        script.write_text(source)
+        interpreter_digest, script_digest = sha256(interpreter), sha256(script)
+        argv = [str(interpreter), "-I", "-S", "-B", str(script), f"--reference-root={self.adapter_root}"]
+        digest = hashlib.sha256(json.dumps(argv, separators=(",", ":"), ensure_ascii=False).encode()).hexdigest()
+        trial["witness_validator"] = {
+            "kind": "python_script", "interpreter": str(interpreter), "interpreter_sha256": interpreter_digest,
+            "entrypoint": str(script), "entrypoint_sha256": script_digest,
+            "argv": argv, "reviewed_argv_sha256": digest, "exec_chain": [str(interpreter), str(script)],
+            "witness_option": "--witness", "timeout_seconds": 2,
+        }
+        trial["verified_files"].update({str(interpreter): interpreter_digest, str(script): script_digest})
+        trial["verified_trees"][str(self.adapter_root)] = tree_sha256(self.adapter_root)
+        trial["row_review"].update(validator_argv_sha256=digest, validator_sha256=script_digest)
+        return trial
+
+    def test_pinned_witness_validator_schema_is_accepted(self):
+        self.configure_witness_validator()
+        self.assertEqual(self.parse()[0], self.release)
+
+    def test_unpinned_witness_validator_script_is_rejected(self):
+        trial = self.configure_witness_validator()
+        del trial["verified_files"][trial["witness_validator"]["entrypoint"]]
+        with self.assertRaisesRegex(ValueError, "witness validator entrypoint must be byte-pinned"):
+            self.parse()
+
+    def test_witness_validator_requires_both_row_review_bindings(self):
+        for field in ("validator_sha256", "validator_argv_sha256"):
+            with self.subTest(field=field):
+                trial = self.configure_witness_validator()
+                del trial["row_review"][field]
+                with self.assertRaisesRegex(ValueError, "row review is not bound to exact witness validator"):
+                    self.parse()
+
+    def test_witness_validator_rejects_module_flag(self):
+        trial = self.configure_witness_validator()
+        trial["witness_validator"]["argv"].extend(["-m", "module"])
+        with self.assertRaisesRegex(ValueError, "module-based Python invocation"):
+            self.parse()
+
+    def test_symlinked_witness_validator_is_rejected(self):
+        trial = self.configure_witness_validator()
+        script = Path(trial["witness_validator"]["entrypoint"])
+        target = script.rename(self.directory / "target.py")
+        script.symlink_to(target)
+        with self.assertRaisesRegex(ValueError, "symlinked or non-canonical"):
+            self.parse()
+
+    def test_witness_validator_rejects_malformed_spec(self):
+        for field, value, reason in (
+            ("extra", True, "unknown or missing fields"),
+            ("witness_option", "--reference-root", "invalid or duplicate"),
+            ("witness_option", "--witness=x", "invalid or duplicate"),
+            ("timeout_seconds", True, "invalid witness validator timeout"),
+            ("timeout_seconds", 121, "invalid witness validator timeout"),
+        ):
+            with self.subTest(field=field, value=value):
+                trial = self.configure_witness_validator()
+                trial["witness_validator"][field] = value
+                with self.assertRaisesRegex(ValueError, reason):
+                    self.parse()
+
+    def dispatch_fixture(self, attempt_name, claim="MAPPED", adapter_ii=2, witness="2", validator_source=None,
+                         with_validator=True):
+        interpreter = Path(sys.executable).resolve()
+        if validator_source is None:
+            validator_source = """\
+import json
+from pathlib import Path
+import sys
+assert sys.argv[-2] == "--witness"
+ii = json.loads(Path(sys.argv[-1]).read_text())
+print(json.dumps({"status": "VALID_PRE_RA_WITNESS" if ii == 2 else "INVALID_WITNESS", "ii": ii}))
+"""
+        trial = self.configure_witness_validator(interpreter, validator_source)
+        if not with_validator:
+            del trial["witness_validator"]
+        script = self.adapter_root / "adapter.py"
+        report = json.dumps({"trial_id": trial["trial_id"], "status": claim, "ii": adapter_ii})
+        source = "from pathlib import Path\n"
+        source += f"Path('adapter-result.json').write_text({report!r})\n"
+        if witness == "symlink":
+            source += "Path('placement-witness.json').symlink_to('adapter-result.json')\n"
+        elif witness is not None:
+            source += f"Path('placement-witness.json').write_text({witness!r})\n"
+        script.write_text(source)
+        trial["argv"] = [str(interpreter), "-I", "-S", "-B", str(script)]
+        trial["verified_files"][str(script)] = sha256(script)
+        trial["verified_trees"][str(self.adapter_root)] = tree_sha256(self.adapter_root)
+
+        state_dir = self.directory / attempt_name / "results" / "overnight" / "queue"
+        state_dir.mkdir(parents=True)
+        checkpoint = state_dir / "checkpoint.json"
+        deadline = utc() + timedelta(hours=1)
+        state = initial_state(checkpoint, self.release, SHA, self.directory, deadline)
+        real_popen = subprocess.Popen
+
+        def launch(argv, **kwargs):
+            if argv[4:5] == ["_watchdog"]:
+                os.write(kwargs["pass_fds"][0], b"1")
+                return Mock(poll=Mock(return_value=None))
+            return real_popen(argv, **kwargs)
+
+        with patch("supervisor.create_cgroup", return_value={}), \
+             patch("supervisor.write_control"), \
+             patch("supervisor.cgroup_populated", return_value=False), \
+             patch("supervisor.cgroup_values", return_value={"memory.events": {}}), \
+             patch("supervisor.os.sched_setaffinity", create=True), \
+             patch("supervisor.subprocess.Popen", side_effect=launch), \
+             lease(self.directory / "dispatch.lock") as lock:
+            self.assertTrue(run_trial(trial, self.release, deadline, state, checkpoint, state_dir,
+                                      self.directory, lambda: False, lock.fileno()))
+        attempt = state_dir / trial["trial_id"]
+        result = json.loads((attempt / "result.json").read_text())
+        self.assertEqual(json.loads(checkpoint.read_text())["trials"][trial["trial_id"]],
+                         {"dispatched_at": state["trials"][trial["trial_id"]]["dispatched_at"],
+                          "evidence": f"{trial['trial_id']}/result.json", **result})
+        return attempt, result
+
+    def test_dispatch_accepts_independently_validated_mapping(self):
+        attempt, result = self.dispatch_fixture("valid")
+        self.assertEqual(result["status"], "MAPPED")
+        self.assertEqual(result["validation"], "VALID_PRE_RA_WITNESS")
+        self.assertEqual(result["validated_ii"], 2)
+        self.assertIs(result["comparison_eligible"], True)
+        self.assertEqual(result["witness_sha256"], sha256(attempt / "placement-witness.json"))
+        self.assertEqual(result["validator_exit_code"], 0)
+        self.assertGreater(result["validator_wall_seconds"], 0)
+        self.assertEqual(json.loads((attempt / "validator-stdout.log").read_text())["ii"], 2)
+        self.assertEqual((attempt / "validator-stderr.log").read_bytes(), b"")
+
+    def test_dispatch_rejects_witness_failures(self):
+        for case, kwargs, reason, code in (
+            ("tampered", {"witness": "3"}, "invalid witness validator verdict", 0),
+            ("missing", {"witness": None}, "regular non-symlink file", None),
+            ("symlink", {"witness": "symlink"}, "regular non-symlink file", None),
+            ("mismatch", {"adapter_ii": 3}, "II mismatch", 0),
+            ("crash", {"validator_source": "raise RuntimeError('validator crashed')"}, "exited with code", 1),
+            ("malformed", {"validator_source": "print('garbage')"}, "Expecting value", 0),
+            ("bool-ii", {"validator_source": """print('{"status":"VALID_PRE_RA_WITNESS","ii":true}')"""},
+             "invalid witness validator verdict", 0),
+            ("timeout", {"validator_source": "import time\ntime.sleep(10)\n"}, "timed out", None),
+        ):
+            with self.subTest(case=case):
+                attempt, result = self.dispatch_fixture(case, **kwargs)
+                self.assertEqual(result["status"], "INVALID_WITNESS")
+                self.assertEqual(result["validation"], "INVALID_WITNESS")
+                self.assertIs(result["comparison_eligible"], False)
+                self.assertIsNone(result["validated_ii"])
+                self.assertEqual(result["validator_exit_code"], code)
+                self.assertIn(reason, result["failure"])
+                if case == "crash":
+                    self.assertIn("validator crashed", (attempt / "validator-stderr.log").read_text())
+
+    def test_dispatch_skips_validation_for_non_mapping_claims_or_legacy_trial(self):
+        for claim, validation, expected, with_validator in (
+            ("II_LIMIT", "NOT_APPLICABLE", "II_LIMIT", True),
+            ("INVALID_WITNESS", "INVALID_WITNESS", "INVALID_WITNESS", True),
+            ("PROVEN_INFEASIBLE", "NOT_EVALUATED", "MAPPING_CLAIM_UNVERIFIED", True),
+            ("MAPPED", "NOT_EVALUATED", "MAPPING_CLAIM_UNVERIFIED", False),
+        ):
+            with self.subTest(claim=claim):
+                attempt, result = self.dispatch_fixture(claim, claim=claim, with_validator=with_validator)
+                self.assertEqual(result["status"], expected)
+                self.assertEqual(result["validation"], validation)
+                self.assertIs(result["comparison_eligible"], False)
+                self.assertFalse((attempt / "validator-stdout.log").exists())
 
     def test_reviewed_argv_digest_mismatch_rejected(self):
         digest = self.write_release()

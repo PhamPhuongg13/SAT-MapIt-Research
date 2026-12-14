@@ -19,7 +19,9 @@ def pinned_bytes(path, digest):
 
 
 def load_problem(candidate, row_id, architecture, node_file, edge_file):
-    row, = [row for row in candidate["rows"] if row["id"] == row_id]
+    matching_rows = [row for row in candidate["rows"] if row["id"] == row_id]
+    require(len(matching_rows) == 1, f"unknown or ambiguous row_id: {row_id}")
+    row = matching_rows[0]
     config = json.loads(pinned_bytes(architecture, candidate["architecture"]["sha256"]))
     raw_nodes = pinned_bytes(node_file, row["artifacts"]["nodes"]["sha256"]).splitlines()
     raw_edges = pinned_bytes(edge_file, row["artifacts"]["edges"]["sha256"]).splitlines()
@@ -46,19 +48,26 @@ def load_problem(candidate, row_id, architecture, node_file, edge_file):
 
 
 def check_witness(problem, witness, max_ii, reference_root):
-    sys.path.insert(0, str(reference_root))
-    from src.fixed_ii_reference import validate_mapping
-
-    ii = witness["ii"]
+    require(isinstance(witness, dict), "witness must be an object")
+    ii = witness.get("ii")
     require(type(ii) is int and 1 <= ii <= max_ii, "II outside the accepted range")
+    slots = witness.get("placements")
+    require(isinstance(slots, list), "witness placements must be a list")
     placements = {}
-    for slot in witness["placements"]:
-        node, pe, cycle, time = (slot[key] for key in ("node", "pe", "cycle", "time"))
+    keys = ("node", "pe", "cycle", "time")
+    for slot in slots:
+        require(isinstance(slot, dict) and all(key in slot for key in keys),
+                "witness slot must contain node, pe, cycle and time")
+        node, pe, cycle, time = (slot[key] for key in keys)
         require(all(type(value) is int for value in (node, pe, cycle, time)),
                 "witness fields must be integers")
         require(node not in placements, "duplicate witness node")
         require(time >= 0 and cycle == time % ii, "invalid cycle or absolute time")
         placements[node] = (pe, time)
+
+    sys.path.insert(0, str(reference_root))
+    from src.fixed_ii_reference import validate_mapping
+
     valid, reasons = validate_mapping(*problem, ii, placements)
     require(valid, f"invalid abstract placement: {reasons}")
     return {"status": "VALID_PRE_RA_WITNESS", "ii": ii}
