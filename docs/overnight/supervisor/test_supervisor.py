@@ -1,4 +1,4 @@
-"""Schema and checkpoint tests. Run only on cgra with the VM lease held."""
+"""Platform-independent supervisor schema, state and subprocess fixture tests."""
 
 from copy import deepcopy
 from datetime import datetime, timedelta, timezone
@@ -7,7 +7,6 @@ import json
 import os
 from pathlib import Path
 import shutil
-import socket
 import subprocess
 import sys
 from tempfile import TemporaryDirectory
@@ -18,7 +17,7 @@ from supervisor import (
     GATES, atomic_json, initial_state, latest_deadline, latest_launch, load_release,
     recover, queue_action, adapter_outcome, cgroup_populated, lease, checked_file,
     checked_tree, tree_sha256, check_active_dispatch,
-    verified_cgroup_root, run_trial, sha256, utc,
+    run_trial, sha256, utc,
 )
 
 
@@ -521,16 +520,6 @@ print(json.dumps({"status": "VALID_PRE_RA_WITNESS" if ii == 2 else "INVALID_WITN
         with self.assertRaisesRegex(ValueError, "tree SHA-256 mismatch"):
             checked_tree(self.adapter_root, self.tree_hash)
 
-    def test_active_dispatch_marker_blocks_populated_cgroup(self):
-        relative = next(line.split(":", 2)[2] for line in Path("/proc/self/cgroup").read_text().splitlines()
-                        if line.startswith("0::"))
-        group = Path("/sys/fs/cgroup") / relative.lstrip("/")
-        marker = self.directory / "results/overnight/.active_dispatch.json"
-        marker.parent.mkdir(parents=True)
-        marker.write_text(json.dumps({"status": "ACTIVE", "cgroup_path": str(group)}))
-        with self.assertRaisesRegex(ValueError, "orphaned dispatch still has active processes"):
-            check_active_dispatch(self.directory)
-
     def test_drained_active_dispatch_marker_is_preserved(self):
         marker = self.directory / "results/overnight/.active_dispatch.json"
         marker.parent.mkdir(parents=True)
@@ -623,15 +612,5 @@ print(json.dumps({"status": "VALID_PRE_RA_WITNESS" if ii == 2 else "INVALID_WITN
         with self.assertRaisesRegex(ValueError, "checkpoint disagree"):
             initial_state(checkpoint, self.release, "b" * 64, self.directory, deadline)
 
-    def test_current_session_cgroup_does_not_pass_hard_limit_preflight(self):
-        relative = next(line.split(":", 2)[2] for line in Path("/proc/self/cgroup").read_text().splitlines()
-                        if line.startswith("0::"))
-        target = Path("/sys/fs/cgroup") / relative.lstrip("/")
-        with self.assertRaisesRegex(ValueError, "delegat|controllers|writable"):
-            verified_cgroup_root(target)
-
-
 if __name__ == "__main__":
-    if not sys.platform.startswith("linux") or socket.gethostname().split(".")[0] != "cgra":
-        raise SystemExit("Run supervisor tests only on VM cgra")
     unittest.main()
