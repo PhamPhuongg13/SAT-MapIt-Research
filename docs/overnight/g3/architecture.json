@@ -1,0 +1,10 @@
+{
+  "rows": 4,
+  "cols": 4,
+  "pe_numbering": "row_major_zero_based",
+  "four_neighbor_wraparound": true,
+  "slots_per_pe_per_cycle": 1,
+  "edge_latency_cycles": 1,
+  "same_pe_storage": "abstract_unbounded",
+  "read_before_write": true
+}
