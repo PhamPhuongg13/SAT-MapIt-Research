@@ -1,0 +1,116 @@
+id,priority,title,status
+A05,S,"Phân tích SCC",NOT_STARTED
+B02,S,"Connectivity-aware MII",NOT_STARTED
+B05,S,"RecMII hiệu quả hơn",NOT_STARTED
+C01,S,"Thu hẹp ASAP/ALAP",NOT_STARTED
+C02,S,"Recurrence-aware scheduling",NOT_STARTED
+C03,S,"Node-specific domain",NOT_STARTED
+C04,S,"Tối ưu Horizon",NOT_STARTED
+C06,S,"Constraint propagation",NOT_STARTED
+C07,S,"Arc consistency",NOT_STARTED
+C10,S,"Symmetry breaking",NOT_STARTED
+C12,S,"Sparse KMS",NOT_STARTED
+D01,S,"Pairwise Encoding",NOT_STARTED
+D02,S,"Sequential Counter",NOT_STARTED
+D09,S,"Hybrid Encoding",NOT_STARTED
+D10,S,"Compatibility indexing",NOT_STARTED
+D11,S,"Forbidden-pair encoding",NOT_STARTED
+D12,S,"Support encoding",NOT_STARTED
+D13,S,"Adaptive C3 encoding",NOT_STARTED
+D14,S,"Factorized encoding",NOT_STARTED
+D17,S,"Lazy C3",NOT_STARTED
+D21,S,"Data preservation encoding",NOT_STARTED
+E01,S,"So sánh SAT Solvers",NOT_STARTED
+E02,S,"Incremental SAT tại cùng II",NOT_STARTED
+E13,S,"SAT preprocessing",NOT_STARTED
+F01,S,"Improved lower-bound search",NOT_STARTED
+F08,S,"Exact + Heuristic",NOT_STARTED
+F09,S,"Bound-gap reporting",NOT_STARTED
+G01,S,"Same-II retry",NOT_STARTED
+G04,S,"Lazy RA constraints",NOT_STARTED
+G05,S,"RA conflict learning",NOT_STARTED
+I08,S,"CEGAR",NOT_STARTED
+J12,S,"Hybrid heuristic-exact",NOT_STARTED
+K01,S,"Streaming CNF",NOT_STARTED
+K02,S,"Compact clause storage",NOT_STARTED
+K03,S,"Remove duplicate structures",NOT_STARTED
+K10,S,"Adaptive encoder selection",NOT_STARTED
+L01,S,"ISA-aware mapping",NOT_STARTED
+L02,S,"Branch-aware mapping",NOT_STARTED
+L03,S,"Physical register model",NOT_STARTED
+M01,S,"Minimize II",NOT_STARTED
+A01,A,"Loại bỏ phụ thuộc dư thừa",NOT_STARTED
+A04,A,"Phân tích đường găng",NOT_STARTED
+A06,A,"Phân rã DFG",NOT_STARTED
+A07,A,"Graph clustering",NOT_STARTED
+A09,A,"Loop retiming",NOT_STARTED
+B01,A,"Resource-aware MII",NOT_STARTED
+B03,A,"Register-aware MII",NOT_STARTED
+B06,A,"Clique-based lower bound",NOT_STARTED
+B07,A,"Relaxation-based lower bound",NOT_STARTED
+B08,A,"Phân tích bottleneck cục bộ",NOT_STARTED
+C05,A,"Adaptive Horizon",NOT_STARTED
+C08,A,"Path consistency",NOT_STARTED
+C09,A,"PE candidate pruning",NOT_STARTED
+C11,A,"Dominance pruning",NOT_STARTED
+D03,A,"Commander Encoding",NOT_STARTED
+D04,A,"Binary Encoding",NOT_STARTED
+D05,A,"Product Encoding",NOT_STARTED
+D08,A,"Native Cardinality",NOT_STARTED
+D15,A,"Factored variables",NOT_STARTED
+D16,A,"Edge-specific encoding",NOT_STARTED
+D18,A,"Shared auxiliary variables",NOT_STARTED
+D19,A,"Redundant clause elimination",NOT_STARTED
+D20,A,"Compressed connectivity",NOT_STARTED
+E03,A,"Incremental SAT giữa các II",NOT_STARTED
+E04,A,"Assumption-based solving",NOT_STARTED
+E05,A,"Warm start",NOT_STARTED
+E06,A,"Variable ordering",NOT_STARTED
+E09,A,"Clause learning",NOT_STARTED
+E10,A,"UNSAT core analysis",NOT_STARTED
+F02,A,"Heuristic upper bound",NOT_STARTED
+F03,A,"Bidirectional search",NOT_STARTED
+F05,A,"Adaptive timeout",NOT_STARTED
+F06,A,"Anytime algorithm",NOT_STARTED
+F07,A,"UNSAT-driven search",NOT_STARTED
+G02,A,"Register-aware scheduling",NOT_STARTED
+G03,A,"Integrated SAT + RA",NOT_STARTED
+G06,A,"Lifetime minimization",NOT_STARTED
+G07,A,"Register reuse",NOT_STARTED
+G11,A,"Alternative graph coloring",NOT_STARTED
+G12,A,"SAT-based RA",NOT_STARTED
+G13,A,"Register pressure bounds",NOT_STARTED
+G14,A,"Routing-register tradeoff",NOT_STARTED
+H01,A,"Routing nodes",NOT_STARTED
+H02,A,"Multi-hop routing",NOT_STARTED
+H03,A,"SAT-based routing",NOT_STARTED
+H05,A,"Congestion-aware routing",NOT_STARTED
+H07,A,"Joint placement-routing",NOT_STARTED
+H08,A,"Adaptive routing",NOT_STARTED
+H09,A,"Register-assisted routing",NOT_STARTED
+H10,A,"Topology-aware placement",NOT_STARTED
+I01,A,"SMT",NOT_STARTED
+I02,A,"ILP/MILP",NOT_STARTED
+I03,A,"Constraint Programming",NOT_STARTED
+I04,A,"CP-SAT",NOT_STARTED
+I05,A,"Pseudo-Boolean",NOT_STARTED
+I07,A,"Benders decomposition",NOT_STARTED
+I09,A,"Graph matching",NOT_STARTED
+I10,A,"Space-time decoupling",NOT_STARTED
+J01,A,"Greedy mapping",NOT_STARTED
+J02,A,"Local search",NOT_STARTED
+J03,A,"Large Neighborhood Search",NOT_STARTED
+K04,A,"Cache intermediate results",NOT_STARTED
+K05,A,"Bitset representation",NOT_STARTED
+K06,A,"Efficient graph structures",NOT_STARTED
+K09,A,"Memory-budget-aware solving",NOT_STARTED
+L04,A,"Heterogeneous PE",NOT_STARTED
+L05,A,"Multi-cycle operations",NOT_STARTED
+L06,A,"Memory-port constraints",NOT_STARTED
+L07,A,"Interconnect bandwidth",NOT_STARTED
+M02,A,"Minimize latency",NOT_STARTED
+M03,A,"Minimize makespan",NOT_STARTED
+M04,A,"Minimize registers",NOT_STARTED
+M05,A,"Minimize routing",NOT_STARTED
+M09,A,"Multi-objective optimization",NOT_STARTED
+M10,A,"Pareto frontier",NOT_STARTED
