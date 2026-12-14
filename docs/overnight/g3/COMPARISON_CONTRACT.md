@@ -1,0 +1,33 @@
+# G3 candidate · Lite and Research pre-RA scheduling
+
+**Decision: PENDING_INDEPENDENT_REVIEW.** The proposed pilot pair is `stringsearch1` on 4×4, one attempt per tool. The review packet also pins `bit-count1` and `reverse-bits1` for the same independent evaluation, after the first pair passes the pilot checks. The historical and independent results have separate identities. There are zero newly executed trials. [Machine-readable candidate](candidate.json).
+
+## G1 and input identity
+
+G1 remains **BLOCKED** for all 44 DATE configurations and for PathSeeker. The three rows use exact public Lite fixtures from revision `65f042e4f1e8cf488b366cbc58a5daeea9a308f4`. Their selection is based on graph format, low node count and one archived witness, with no inference from matching kernel names or II. These rows make no DATE input or implementation identity claim. Their cohort is `INDEPENDENT_EVALUATION`. [Stage 5A closure](../../05_paper_reproduction/STAGE5A_CLOSURE_REPORT.md) · [Pinned Lite benchmarks](https://github.com/CristianTirelli/SAT-MapIt-Lite/tree/65f042e4f1e8cf488b366cbc58a5daeea9a308f4/benchmarks).
+
+Each row pins the original nodes file as an independent node inventory and the exact edge file passed to Lite. Lite creates nodes from edge endpoints. For all three rows, the endpoint set equals the complete set of node IDs. Each ordered endpoint pair occurs once, distances are 0 or 1, and edge latency is 1. Research receives the same node IDs in first-appearance order and the ordered edge triples (source, destination, distance). The fourth field is validated against the unit-latency requirement before projection. No graph operations are added, renumbered, reordered, or dropped. Opcode and side-file metadata are outside the abstract graph contract. [Lite Parser](https://github.com/CristianTirelli/SAT-MapIt-Lite/blob/65f042e4f1e8cf488b366cbc58a5daeea9a308f4/Mapper/Parser.py#L11).
+
+| Fixture | Nodes / edges | Evidence before pilot |
+| --- | ---: | --- |
+| StringSearch1 | 15 / 17 | Two archived Lite smoke placements pass the independent Stage 2 projection check (see below). |
+| BitCount1 | 6 / 7 | Static graph identity and schema checks. |
+| ReverseBits1 | 9 / 10 | Static graph identity and schema checks. |
+
+## Common problem and result
+
+Architecture is the pinned [4×4 torus](architecture.json). PE ID is `4 * row + column`. Every axis wraps, self-placement is allowed, and each PE has one operation slot per modulo cycle. All operations take one cycle. Direct cross-PE edges use a nearest-neighbor link and preserve the producer output throughout strict intermediate cycles. A write in the consumer cycle is allowed under read-before-write. Same-PE delivery has abstract unbounded storage. There is no physical register count, routing insertion, FU/memory resource constraint, or instruction emission criterion.
+
+A successful output is exactly one absolute-time placement per graph node. Reject invalid IDs, duplicate nodes, missing nodes, non-integers, invalid PEs and modulo-slot collisions. For every edge `u → v` require `1 ≤ t(v) + distance × II − t(u) ≤ II`, direct connectivity and the stated preservation rule. Require a completed mapper process and achieved II from 1 through 50. This condition is checked independently of the mapper using the [Stage 2 absolute-time reference](../../../src/fixed_ii_reference.py). Lite's `(cycle, iteration)` decodes as `cycle + II × iteration`. Research's fixed-II solver returns absolute time. An II label, exit zero, or adapter claim by itself is insufficient.
+
+Lite keeps its native KMS and `findMapping({})` path. Research uses the pre-RA Stage 2 entry point `solve_fixed_ii`, scanning II 1…50 until the first SAT witness. Its complete domain and Lite's KMS differ. A Lite skip, failure or timeout is an observation about that executable, and is never treated as UNSAT or as an optimality certificate. The paired metric is the difference in **validated achieved II** for the same row when both outputs pass. Report unmatched failures and exact reasons separately. Physical RA, post-RA minimum II, generated assembly and historical SoA rankings are outside this experiment. [Research Stage 2](../../02_mapping_correctness/VERIFIED_MAPPING.md) · [Lite mapper](https://github.com/CristianTirelli/SAT-MapIt-Lite/blob/65f042e4f1e8cf488b366cbc58a5daeea9a308f4/Mapper/Mapper.py#L463).
+
+## Pilot protocol
+
+Use the common VM configuration inherited from the overnight plan after release by the responsible gates. Use a fresh process per tool, one pinned CPU and hard memory/PID controls supplied by G4. Cap wall time at 4000 s including startup and emission, with an accepted II cap of 50. Lite uses its native search and is stopped externally at the wall limit, so the acceptance cap does not assert that Lite attempted each II through 50. Record exact executable and dependency hashes, argv, host/cgroup statistics, solver versions and seed controls. Preserve raw stdout/stderr, return code, timeout evidence, II, per-node placements and external validator verdict. The pilot runs each tool once on the first row and verifies the controls and collection path. No speedup or timing-comparison claim is authorized by this contract. Startup, logging and search policy differ; runtime is diagnostic only.
+
+Existing evidence is two archived Lite smoke validation records at the engineering base. Both StringSearch1 placements at II=2 pass the pinned Stage 2 absolute-time checker, including cross-cycle output preservation for 10→11. The resource lower bound for the row is 1 and the 0→12→0 recurrence imposes II ≥ 2. These are checks of saved evidence and an analytic bound. They supply neither a new Research witness nor a pilot result. [Archived record A](../../cgra_environment_setup/logs/remediation/final/review-lite.f7s2whrb/validation.json) · [Archived record B](../../cgra_environment_setup/logs/remediation/final/review-lite.upix45xa/validation.json).
+
+## Independent G3 and runner handoff
+
+AGY receives this contract for G3 review. The reviewer should check the exact row digests, geometry, conversion, comparator and permitted metric. Codex 2 can bind the approved row to exact adapters and argv once independently reviewed. The runner must retain external validation and rejection of missing, malformed or out-of-scope results. `same_output_contract_verified` applies only to the common placement criterion, and `ii_comparable` is limited to dual-success results under that criterion. `runtime_comparable` stays false. This packet is not a release or an executable queue. Pilot dispatch still requires G2, G3 and G4 clearance and assignment by the orchestrator.
