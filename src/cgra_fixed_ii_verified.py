@@ -8,8 +8,12 @@ from collections import deque
 
 from pysat.solvers import Solver
 
-from src.cgra_verified import build_L, encode_C1, encode_C2, encode_C3, inverse_fold
+from src.cgra_verified import inverse_fold
+from src.minimum_ii_domain import build_offset_problem, select_time_domain
 from src.fixed_ii_reference import validate_mapping
+
+
+LEGACY_DOMAIN_PLACEMENTS = 20_000
 
 
 def edge_relative_bound(distance, II):
@@ -80,34 +84,23 @@ def build_complete_time_domain(nodes, edges, II):
     return {node: list(range(horizon)) for node in nodes}, horizon
 
 
-def build_fixed_ii_problem(nodes, edges, connections, II):
-    """Build the complete-domain CNF and its mapping-literal metadata."""
-    nodes = list(nodes)
-    time_domain, horizon = build_complete_time_domain(nodes, edges, II)
-    var_info = {}
-    next_var = 1
-    for node in nodes:
-        for pe in connections:
-            for time in time_domain[node]:
-                cycle = (time - horizon) % II
-                iteration = (horizon - 1 - time) // II
-                var_info[next_var] = (node, pe, cycle, iteration)
-                next_var += 1
-
-    L = build_L(var_info, nodes)
-    clauses, next_var = encode_C1(L, next_var)
-    clauses += encode_C2(L, var_info, II, nodes)
-    edge_clauses, next_var = encode_C3(
-        L, var_info, edges, connections, II, next_var
+def build_fixed_ii_problem(nodes, edges, connections, II, *, domain_policy="legacy",
+                           c3_encoding="v1"):
+    """Build a finite-domain CNF. The A0 default is the original complete domain."""
+    nodes = tuple(nodes)
+    edges = tuple(edges)
+    legacy_horizon = sufficient_horizon(nodes, edges, II)
+    selected, domains, horizon = select_time_domain(
+        nodes, edges, II, len(nodes) * len(connections), legacy_horizon,
+        LEGACY_DOMAIN_PLACEMENTS, domain_policy,
     )
-    clauses += edge_clauses
-    return {
-        "clauses": clauses,
-        "L": L,
-        "var_info": var_info,
-        "horizon": horizon,
-        "next_var": next_var,
-    }
+    if domains is None:
+        domains = {node: (0, horizon) for node in nodes}
+    problem = build_offset_problem(
+        nodes, edges, connections, II, domains, horizon, c3_encoding=c3_encoding,
+    )
+    problem["domain"] = selected
+    return problem
 
 
 def decode_mapping(model, var_info, II, horizon):
@@ -122,9 +115,14 @@ def decode_mapping(model, var_info, II, horizon):
     return mapping
 
 
-def solve_fixed_ii(nodes, edges, connections, II, solver_name="g3"):
+def solve_fixed_ii(nodes, edges, connections, II, solver_name="g3", *,
+                   domain_policy="legacy", c3_encoding="v1"):
     """Solve exactly one fixed II and independently validate any witness."""
-    problem = build_fixed_ii_problem(nodes, edges, connections, II)
+    nodes = tuple(nodes)
+    edges = tuple(edges)
+    problem = build_fixed_ii_problem(
+        nodes, edges, connections, II, domain_policy=domain_policy, c3_encoding=c3_encoding,
+    )
     with Solver(name=solver_name, bootstrap_with=problem["clauses"]) as solver:
         if not solver.solve():
             return {"sat": False, "mapping": None, **problem}

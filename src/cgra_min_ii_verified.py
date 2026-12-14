@@ -6,9 +6,13 @@ from time import perf_counter
 from pysolvers import error as SatBackendError
 from pysat.solvers import NoSuchSolverError, Solver
 
-from src.cgra_fixed_ii_verified import build_fixed_ii_problem, decode_mapping, sufficient_horizon
+from src.cgra_c3_stage6 import C3_ENCODINGS
+from src.cgra_fixed_ii_verified import (
+    LEGACY_DOMAIN_PLACEMENTS, build_fixed_ii_problem, decode_mapping, sufficient_horizon,
+)
 from src.minimum_ii_domain import (
-    build_offset_problem, offset_time_domains, recurrence_bound_relaxation, recurrence_bound_scc, recurrence_cycles,
+    DOMAIN_POLICIES, build_offset_problem, recurrence_bound_relaxation,
+    recurrence_bound_scc, recurrence_cycles, select_time_domain,
 )
 from src.fixed_ii_reference import validate_mapping
 from src.register_allocator_verified import (
@@ -22,7 +26,6 @@ from src.register_allocator_verified import (
 )
 
 SEARCH_LIMIT_REACHED = "SEARCH_LIMIT_REACHED"
-LEGACY_DOMAIN_PLACEMENTS = 20_000
 
 
 # ==================================================
@@ -134,12 +137,14 @@ def build_blocking_clause(selected_literals):
 
 def solve_fixed_ii_with_ra(
     nodes, edges, connections, II, register_count, *,
-    solver_name="g3", ra_timeout_seconds=None,
+    solver_name="g3", ra_timeout_seconds=None, domain_policy="v1", c3_encoding="v1",
 ):
     """Decide one II, or stop on an unresolved SAT or allocation result."""
     start = perf_counter()
     _check_int(II, 1, "II")
     _check_int(register_count, 0, "register_count")
+    if c3_encoding not in C3_ENCODINGS:
+        raise ValueError("unknown c3_encoding")
     nodes, edges = _checked_graph(nodes, edges)
     connections = _checked_connections(connections)
     result = {
@@ -159,11 +164,17 @@ def solve_fixed_ii_with_ra(
     try:
         legacy_horizon = sufficient_horizon(nodes, edges, II)
         placement_count = len(nodes) * len(connections)
-        if legacy_horizon * placement_count <= LEGACY_DOMAIN_PLACEMENTS:
-            problem = build_fixed_ii_problem(nodes, edges, connections, II)
+        selected, domains, horizon = select_time_domain(
+            nodes, edges, II, placement_count, legacy_horizon, LEGACY_DOMAIN_PLACEMENTS,
+            domain_policy,
+        )
+        result["domain"] = selected
+        if selected == "legacy":
+            problem = build_fixed_ii_problem(
+                nodes, edges, connections, II, c3_encoding=c3_encoding,
+            )
         else:
-            domains, horizon = offset_time_domains(nodes, edges, II)
-            # At II=1 a one-slot trial can certify feasibility without a large CNF.
+            # Preserve the V1 direct path for every encoding on this domain.
             if II == 1 and len(nodes) <= len(connections) and placement_count > LEGACY_DOMAIN_PLACEMENTS:
                 if _try_one_slot_witness(
                     result, nodes, edges, connections, register_count, domains, horizon,
@@ -171,7 +182,9 @@ def solve_fixed_ii_with_ra(
                 ):
                     result["total_time_seconds"] = perf_counter() - start
                     return result
-            problem = build_offset_problem(nodes, edges, connections, II, domains, horizon)
+            problem = build_offset_problem(
+                nodes, edges, connections, II, domains, horizon, c3_encoding=c3_encoding,
+            )
         result["horizon"] = problem["horizon"]
         _search_mappings(result, problem, nodes, edges, connections, register_count,
                          solver_name, ra_timeout_seconds)
@@ -276,10 +289,15 @@ def _search_mappings(result, problem, nodes, edges, connections, register_count,
 def solve_minimum_ii(
     nodes, edges, connections, register_count, *, max_II=None,
     solver_name="g3", ra_timeout_seconds=None, recurrence_method="cycles",
+    domain_policy="v1", c3_encoding="v1",
 ):
     """Return a certified minimum, the first unresolved II, or a bounded limit."""
     start = perf_counter()
     _check_int(register_count, 0, "register_count")
+    if domain_policy not in DOMAIN_POLICIES:
+        raise ValueError("unknown domain_policy")
+    if c3_encoding not in C3_ENCODINGS:
+        raise ValueError("unknown c3_encoding")
     if max_II is not None:
         _check_int(max_II, 1, "max_II")
     nodes = tuple(nodes)
@@ -307,6 +325,7 @@ def solve_minimum_ii(
         fixed = solve_fixed_ii_with_ra(
             nodes, edges, connections, II, register_count,
             solver_name=solver_name, ra_timeout_seconds=ra_timeout_seconds,
+            domain_policy=domain_policy, c3_encoding=c3_encoding,
         )
         result["examined_ii"].append(II)
         result["per_ii_results"][II] = fixed

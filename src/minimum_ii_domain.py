@@ -2,7 +2,8 @@
 
 from collections import deque
 
-from src.cgra_verified import build_L, encode_C1, encode_C2, encode_C3
+from src.cgra_c3_stage6 import encode_c3_relation
+from src.cgra_verified import build_L, encode_C1, encode_C2
 
 
 # 1. Directed SCCs via two iterative DFS passes.
@@ -145,25 +146,52 @@ def offset_time_domains(nodes, edges, II):
     return domains, horizon
 
 
-# 4. Reuse the Stage 2 constraints on the offset domain.
-def build_offset_problem(nodes, edges, connections, II, domains, horizon):
+# 4. Reuse the Stage 2 constraints on either finite domain.
+DOMAIN_POLICIES = ("v1", "legacy", "offset", "adaptive")
+
+
+def select_time_domain(nodes, edges, II, placement_count, legacy_horizon, legacy_limit, policy):
+    """Return the chosen domain name and, for offset, its compact intervals."""
+    if policy not in DOMAIN_POLICIES:
+        raise ValueError("unknown domain_policy")
+    if policy == "legacy" or (
+        policy == "v1" and legacy_horizon * placement_count <= legacy_limit
+    ):
+        return "legacy", None, legacy_horizon
+    domains, horizon = offset_time_domains(nodes, edges, II)
+    if policy == "adaptive" and sum(hi - lo for lo, hi in domains.values()) >= (
+        len(nodes) * legacy_horizon
+    ):
+        return "legacy", None, legacy_horizon
+    return "offset", domains, horizon
+
+
+def build_offset_problem(nodes, edges, connections, II, domains, horizon, *, c3_encoding="v1"):
+    """Construct CNF for per-node half-open intervals."""
     var_info = {}
-    next_var = 1
     for node in nodes:
         start, stop = domains[node]
         for pe in connections:
             for time in range(start, stop):
-                var_info[next_var] = (node, pe, (time - horizon) % II, (horizon - 1 - time) // II)
-                next_var += 1
+                var_info[len(var_info) + 1] = (
+                    node, pe, (time - horizon) % II, (horizon - 1 - time) // II,
+                )
 
     placements = build_L(var_info, nodes)
-    clauses, next_var = encode_C1(placements, next_var)
+    clauses, next_var = encode_C1(placements, len(var_info) + 1)
     clauses += encode_C2(placements, var_info, II, nodes)
-    dependency_clauses, next_var = encode_C3(
-        placements, var_info, edges, connections, II, next_var,
+    dependency_clauses, next_var = encode_c3_relation(
+        placements, var_info, edges, connections, II, next_var, mode=c3_encoding,
     )
     clauses += dependency_clauses
-    return {"clauses": clauses, "var_info": var_info, "horizon": horizon}
+    return {
+        "clauses": clauses,
+        "L": placements,
+        "var_info": var_info,
+        "horizon": horizon,
+        "next_var": next_var,
+        "c3_clauses": len(dependency_clauses),
+    }
 
 
 def recurrence_bound_scc(nodes, edges):
