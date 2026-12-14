@@ -4,6 +4,7 @@ from collections import deque
 
 from src.cgra_c3_stage6 import encode_c3_relation
 from src.cgra_verified import build_L, encode_C1, encode_C2
+from src.cgra_propagation_stage6 import prune_placements
 
 
 # 1. Directed SCCs via two iterative DFS passes.
@@ -166,7 +167,8 @@ def select_time_domain(nodes, edges, II, placement_count, legacy_horizon, legacy
     return "offset", domains, horizon
 
 
-def build_offset_problem(nodes, edges, connections, II, domains, horizon, *, c3_encoding="v1"):
+def build_offset_problem(nodes, edges, connections, II, domains, horizon, *, c3_encoding="v1",
+                         propagation="none"):
     """Construct CNF for per-node half-open intervals."""
     var_info = {}
     for node in nodes:
@@ -177,14 +179,20 @@ def build_offset_problem(nodes, edges, connections, II, domains, horizon, *, c3_
                     node, pe, (time - horizon) % II, (horizon - 1 - time) // II,
                 )
 
+    next_var = len(var_info) + 1
     placements = build_L(var_info, nodes)
-    clauses, next_var = encode_C1(placements, len(var_info) + 1)
+    if propagation != "none":
+        var_info, pruning_counts = prune_placements(
+            placements, var_info, edges, connections, II, propagation,
+        )
+        placements = build_L(var_info, nodes)
+    clauses, next_var = encode_C1(placements, next_var)
     clauses += encode_C2(placements, var_info, II, nodes)
     dependency_clauses, next_var = encode_c3_relation(
         placements, var_info, edges, connections, II, next_var, mode=c3_encoding,
     )
     clauses += dependency_clauses
-    return {
+    problem = {
         "clauses": clauses,
         "L": placements,
         "var_info": var_info,
@@ -192,6 +200,9 @@ def build_offset_problem(nodes, edges, connections, II, domains, horizon, *, c3_
         "next_var": next_var,
         "c3_clauses": len(dependency_clauses),
     }
+    if propagation != "none":
+        problem["pruning_counts"] = pruning_counts
+    return problem
 
 
 def recurrence_bound_scc(nodes, edges):

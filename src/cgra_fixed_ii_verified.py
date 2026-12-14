@@ -85,7 +85,7 @@ def build_complete_time_domain(nodes, edges, II):
 
 
 def build_fixed_ii_problem(nodes, edges, connections, II, *, domain_policy="legacy",
-                           c3_encoding="v1"):
+                           c3_encoding="v1", propagation="none"):
     """Build a finite-domain CNF. The A0 default is the original complete domain."""
     nodes = tuple(nodes)
     edges = tuple(edges)
@@ -98,6 +98,7 @@ def build_fixed_ii_problem(nodes, edges, connections, II, *, domain_policy="lega
         domains = {node: (0, horizon) for node in nodes}
     problem = build_offset_problem(
         nodes, edges, connections, II, domains, horizon, c3_encoding=c3_encoding,
+        propagation=propagation,
     )
     problem["domain"] = selected
     return problem
@@ -116,12 +117,13 @@ def decode_mapping(model, var_info, II, horizon):
 
 
 def solve_fixed_ii(nodes, edges, connections, II, solver_name="g3", *,
-                   domain_policy="legacy", c3_encoding="v1"):
+                   domain_policy="legacy", c3_encoding="v1", propagation="none"):
     """Solve exactly one fixed II and independently validate any witness."""
     nodes = tuple(nodes)
     edges = tuple(edges)
     problem = build_fixed_ii_problem(
         nodes, edges, connections, II, domain_policy=domain_policy, c3_encoding=c3_encoding,
+        propagation=propagation,
     )
     with Solver(name=solver_name, bootstrap_with=problem["clauses"]) as solver:
         if not solver.solve():

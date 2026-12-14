@@ -14,6 +14,7 @@ from src.minimum_ii_domain import (
     DOMAIN_POLICIES, build_offset_problem, recurrence_bound_relaxation,
     recurrence_bound_scc, recurrence_cycles, select_time_domain,
 )
+from src.cgra_propagation_stage6 import PROPAGATION_MODES
 from src.fixed_ii_reference import validate_mapping
 from src.register_allocator_verified import (
     STATUS_CONSERVATIVE_REJECT,
@@ -138,6 +139,7 @@ def build_blocking_clause(selected_literals):
 def solve_fixed_ii_with_ra(
     nodes, edges, connections, II, register_count, *,
     solver_name="g3", ra_timeout_seconds=None, domain_policy="v1", c3_encoding="v1",
+    propagation="none",
 ):
     """Decide one II, or stop on an unresolved SAT or allocation result."""
     start = perf_counter()
@@ -145,6 +147,8 @@ def solve_fixed_ii_with_ra(
     _check_int(register_count, 0, "register_count")
     if c3_encoding not in C3_ENCODINGS:
         raise ValueError("unknown c3_encoding")
+    if propagation not in PROPAGATION_MODES:
+        raise ValueError("unknown propagation")
     nodes, edges = _checked_graph(nodes, edges)
     connections = _checked_connections(connections)
     result = {
@@ -172,6 +176,7 @@ def solve_fixed_ii_with_ra(
         if selected == "legacy":
             problem = build_fixed_ii_problem(
                 nodes, edges, connections, II, c3_encoding=c3_encoding,
+                propagation=propagation,
             )
         else:
             # Preserve the V1 direct path for every encoding on this domain.
@@ -184,8 +189,11 @@ def solve_fixed_ii_with_ra(
                     return result
             problem = build_offset_problem(
                 nodes, edges, connections, II, domains, horizon, c3_encoding=c3_encoding,
+                propagation=propagation,
             )
         result["horizon"] = problem["horizon"]
+        if "pruning_counts" in problem:
+            result["pruning_counts"] = problem["pruning_counts"]
         _search_mappings(result, problem, nodes, edges, connections, register_count,
                          solver_name, ra_timeout_seconds)
     except NoSuchSolverError as error:
@@ -289,7 +297,7 @@ def _search_mappings(result, problem, nodes, edges, connections, register_count,
 def solve_minimum_ii(
     nodes, edges, connections, register_count, *, max_II=None,
     solver_name="g3", ra_timeout_seconds=None, recurrence_method="cycles",
-    domain_policy="v1", c3_encoding="v1",
+    domain_policy="v1", c3_encoding="v1", propagation="none",
 ):
     """Return a certified minimum, the first unresolved II, or a bounded limit."""
     start = perf_counter()
@@ -298,6 +306,8 @@ def solve_minimum_ii(
         raise ValueError("unknown domain_policy")
     if c3_encoding not in C3_ENCODINGS:
         raise ValueError("unknown c3_encoding")
+    if propagation not in PROPAGATION_MODES:
+        raise ValueError("unknown propagation")
     if max_II is not None:
         _check_int(max_II, 1, "max_II")
     nodes = tuple(nodes)
@@ -325,7 +335,7 @@ def solve_minimum_ii(
         fixed = solve_fixed_ii_with_ra(
             nodes, edges, connections, II, register_count,
             solver_name=solver_name, ra_timeout_seconds=ra_timeout_seconds,
-            domain_policy=domain_policy, c3_encoding=c3_encoding,
+            domain_policy=domain_policy, c3_encoding=c3_encoding, propagation=propagation,
         )
         result["examined_ii"].append(II)
         result["per_ii_results"][II] = fixed
