@@ -227,8 +227,10 @@ class AdapterTests(unittest.TestCase):
         torus = {i: {((i // 4 + dr) % 4) * 4 + (i % 4 + dc) % 4
                      for dr, dc in ((0, 1), (0, -1), (1, 0), (-1, 0))} for i in range(16)}
         cyclic = ([0, 1], [(0, 1, 0), (1, 0, 0)], torus)
-        fake_pysat = Mock(Solver=Mock())
-        with patch.dict(sys.modules, {"pysat.solvers": fake_pysat}), patch.object(sys, "path", sys.path.copy()):
+        fake_pysat = Mock()
+        fake_pysolvers = Mock(error=RuntimeError)
+        with patch.dict(sys.modules, {"pysat": fake_pysat, "pysat.solvers": fake_pysat, "pysolvers": fake_pysolvers}), \
+             patch.object(sys, "path", sys.path.copy()):
             witness, metrics = map_candidate.research_stage4_mapping(RESEARCH, cyclic, 5, "g3")
         self.assertIsNone(witness)
         self.assertEqual(metrics["status"], "PROVEN_INFEASIBLE")
@@ -238,7 +240,8 @@ class AdapterTests(unittest.TestCase):
         unknown_solver = Mock()
         unknown_solver.solve.return_value = None
         unknown_cm = Mock(__enter__=Mock(return_value=unknown_solver), __exit__=Mock(return_value=False))
-        with patch.dict(sys.modules, {"pysat.solvers": Mock(Solver=Mock(return_value=unknown_cm))}), \
+        with patch.dict(sys.modules, {"pysat": Mock(), "pysat.solvers": Mock(Solver=Mock(return_value=unknown_cm)),
+                                      "pysolvers": fake_pysolvers}), \
              patch.object(sys, "path", sys.path.copy()):
             witness_u, metrics_u = map_candidate.research_stage4_mapping(
                 RESEARCH, ([0, 1], [(0, 1, 0)], torus), 3, "g3"
