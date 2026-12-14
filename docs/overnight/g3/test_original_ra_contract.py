@@ -52,6 +52,8 @@ class OriginalRAContractTests(unittest.TestCase):
             mutated = dict(contract, runtime_comparable=True)
             with self.assertRaisesRegex(ValueError, "runtime_comparable"):
                 load_ra_problem(mutated, "bit-count1", arch, files)
+            with self.assertRaisesRegex(ValueError, "register_count"):
+                load_ra_problem(contract, "bit-count1", arch, files, register_count=5)
 
     def test_check_ra_witness_for_original_and_research(self):
         torus = {i: {((i // 4 + dr) % 4) * 4 + (i % 4 + dc) % 4
@@ -77,37 +79,62 @@ class OriginalRAContractTests(unittest.TestCase):
         with patch.object(sys, "path", sys.path.copy()), self.assertRaisesRegex(ValueError, "out of range"):
             check_ra_witness(problem, bad_reg, 50, 4, "original", RESEARCH)
 
+        bad_str_reg = deepcopy(orig_w)
+        bad_str_reg["instructions"][0]["registers"][1] = "R4"  # out of range for R=4
+        with patch.object(sys, "path", sys.path.copy()), self.assertRaisesRegex(ValueError, "named register"):
+            check_ra_witness(problem, bad_str_reg, 50, 4, "original", RESEARCH)
+
         no_asm = deepcopy(orig_w)
         no_asm["assembly_returned"] = False
         with patch.object(sys, "path", sys.path.copy()), self.assertRaisesRegex(ValueError, "assembly"):
             check_ra_witness(problem, no_asm, 50, 4, "original", RESEARCH)
 
-        # Research Stage 4 RA roundtrip (mocking pysat only during import of register_allocator_verified if needed)
+        # Research Stage 4 RA JSON serialization + check_ra_witness verification
+        from types import ModuleType
         horizon = 2
-        res_w = {
-            "ii": 2, "register_count": 4, "horizon": horizon,
-            "placements": [{"node": 0, "pe": 0, "cycle": 0, "time": 0},
-                           {"node": 1, "pe": 1, "cycle": 1, "time": 1}],
-            "folded_mapping": {"0": [0, 0, 0], "1": [1, 1, 0]},
-        }
-        fake_ra = Mock(
-            STATUS_PROVEN_FEASIBLE="PROVEN_FEASIBLE",
-            register_allocation=Mock(return_value={"model": "M_abstract", "status": "PROVEN_FEASIBLE", "proven_feasible": True}),
-        )
-        with patch.dict(sys.modules, {"src.register_allocator_verified": fake_ra}), \
-             patch.object(sys, "path", sys.path.copy()):
-            res2 = check_ra_witness(problem, res_w, 50, 4, "research-stage4-ra", RESEARCH)
+        folded = {0: (0, 0, 0), 1: (1, 1, 0)}
+        mapping = {0: (0, 0), 1: (1, 1)}
+        pysat_m = ModuleType("pysat.solvers")
+        pysat_m.Solver = Mock()
+        pysat_m.NoSuchSolverError = RuntimeError
+        pysolvers_m = ModuleType("pysolvers")
+        pysolvers_m.error = RuntimeError
+        with patch.dict(sys.modules, {"pysat": ModuleType("pysat"), "pysat.solvers": pysat_m, "pysolvers": pysolvers_m}), \
+             patch.object(sys, "path", [str(RESEARCH), *sys.path]):
+            from src import cgra_min_ii_verified as stage, register_allocator_verified as ra
+            alloc = ra.register_allocation(folded, problem[1], 2, 4, nodes=problem[0], connections=problem[2])
+            fixed_res = {
+                "status": ra.STATUS_PROVEN_FEASIBLE, "horizon": horizon,
+                "mapping": mapping, "folded_mapping": folded, "register_allocation": alloc,
+                "mappings_tested": 1, "mappings_blocked": 0, "sat_time_seconds": 0.0, "ra_time_seconds": 0.0,
+                "failure_reason": None,
+            }
+            with patch.object(stage, "solve_fixed_ii_with_ra", return_value=fixed_res):
+                res_w, rep = map_original_ra.research_stage4_ra_mapping(RESEARCH, problem, 50, 4, "g3")
+            serialized = json.loads(json.dumps(res_w))
+            self.assertEqual(rep["status"], "MAPPED")
+            self.assertEqual(rep["mappings_tested"], 1)
+            res2 = check_ra_witness(problem, serialized, 50, 4, "research-stage4-ra", RESEARCH)
         self.assertEqual(res2, {"status": "VALID_PRE_RA_WITNESS", "ra_scope": "M_abstract_full_ra_proven_feasible", "ii": 2})
 
-    def test_original_ra_fail_closed_when_generate_mapping_exits(self):
+    def test_original_empty_kernel_returns_unknown_and_exit0_fails_closed(self):
         dfg = Mock()
+        empty_mapper = Mock(II=2, schedule={}, kernel={})
+        empty_mapper.getKernel.return_value = {}
+        parser = Mock(getDFG=Mock(return_value=dfg))
+        file_map = {r: Path(f"f_{r}") for r in ROLES}
+        with patch.dict(sys.modules, {"main": Mock(Mapper=Mock(return_value=empty_mapper), Parser=Mock(return_value=parser),
+                                                  generateInstructions=Mock())}), \
+             patch.object(sys, "path", sys.path.copy()):
+            w_empty, rep_empty = map_original_ra.original_ra_mapping(Path("orig"), file_map, 4, "bit-count1", "t0")
+        self.assertIsNone(w_empty)
+        self.assertEqual(rep_empty["status"], "UNKNOWN")
+
         mapper = Mock(II=2, schedule={0: [0]}, kernel={0: {0: 0}})
         mapper.getKernel.return_value = mapper.kernel
         mapper.generateMapping.side_effect = SystemExit(0)
-        parser = Mock(getDFG=Mock(return_value=dfg))
         fake_main = Mock(Mapper=Mock(return_value=mapper), Parser=Mock(return_value=parser),
                          generateInstructions=Mock(return_value={0: []}))
-        file_map = {r: Path(f"f_{r}") for r in ROLES}
         with tempfile.TemporaryDirectory() as tmp, chdir(tmp), \
              patch.dict(sys.modules, {"main": fake_main}), \
              patch.object(sys, "path", sys.path.copy()):

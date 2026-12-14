@@ -27,21 +27,7 @@ def original_ra_mapping(mapper_root, file_map, registers, row_id, trial_id):
     mapper.findMapping()
     kernel = mapper.getKernel()
     if not kernel or not any(kernel.values()):
-        return None, {"status": "II_LIMIT", "reason": "Original returned without a kernel"}
-
-    # Upstream RegisterAllocator/printAssembly may invoke exit(0) on coloring failure.
-    # Write a fail-closed marker first; overwrite with MAPPED only if both return cleanly.
-    Path("adapter-result.json").write_text(json.dumps({
-        "trial_id": trial_id,
-        "validation": "NOT_EVALUATED",
-        "status": "UNKNOWN",
-        "ii": mapper.II,
-        "reason": "Original exited inside RegisterAllocator or printAssembly before returning",
-    }, indent=2) + "\n")
-
-    instructions = generateInstructions(kernel, dfg)
-    mapper.generateMapping(instructions)
-    mapper.printAssembly()
+        return None, {"status": "UNKNOWN", "reason": "Original returned without a kernel"}
 
     ii = mapper.II
     require(type(ii) is int and ii > 0, "Original returned without positive II")
@@ -55,6 +41,21 @@ def original_ra_mapping(mapper_root, file_map, registers, row_id, trial_id):
         for cycle, row in kernel.items() for pe, node in row.items()
     ]
     require(len(placements) == len(times), "Original kernel and schedule lengths differ")
+
+    # Upstream RegisterAllocator/printAssembly may invoke exit(0) on coloring failure.
+    # Write a fail-closed marker first; overwrite with MAPPED only if both return cleanly.
+    Path("adapter-result.json").write_text(json.dumps({
+        "trial_id": trial_id,
+        "validation": "NOT_EVALUATED",
+        "status": "UNKNOWN",
+        "ii": ii,
+        "reason": "Original exited inside RegisterAllocator or printAssembly before returning",
+    }, indent=2) + "\n")
+
+    instructions = generateInstructions(kernel, dfg)
+    mapper.generateMapping(instructions)
+    mapper.printAssembly()
+
     inst_rows = [
         {"node": inst.id, "pe": inst.pe, "cycle": inst.time,
          "registers": [inst.outreg, inst.opA, inst.opB, inst.muxflag]}
@@ -94,7 +95,7 @@ def research_stage4_ra_mapping(mapper_root, problem, max_ii, registers, solver):
     metrics = {
         "mii": res.get("mII"),
         "horizon": last_per_ii.get("horizon"),
-        "sat_calls": res.get("mappings_tested"),
+        "mappings_tested": res.get("mappings_tested"),
         "mappings_blocked": res.get("mappings_blocked"),
         "sat_time_seconds": res.get("sat_time_seconds"),
         "ra_time_seconds": res.get("ra_time_seconds"),
@@ -113,7 +114,7 @@ def research_stage4_ra_mapping(mapper_root, problem, max_ii, registers, solver):
                 for n, (pe, t) in mapping.items()
             ],
             "folded_mapping": {str(n): list(v) for n, v in res["folded_mapping"].items()},
-            "register_allocation": res["register_allocation"],
+            "register_allocation_status": res["register_allocation"]["status"],
         }
         metrics.update(lb=res.get("mII"), ub=ii, proof_scope="M_abstract_full_ra_exact_min_ii")
         return witness, {"status": "MAPPED", "ii": ii, **metrics}
@@ -147,7 +148,7 @@ def main():
 
     candidate = json.loads(args.candidate.read_text())
     file_map = {role: getattr(args, role) for role in ROLES}
-    problem = load_ra_problem(candidate, args.row, args.architecture, file_map)
+    problem = load_ra_problem(candidate, args.row, args.architecture, file_map, register_count=args.registers)
     sys.path.extend(str(root) for root in args.dependency_root)
 
     cap = candidate["maximum_accepted_ii"]

@@ -121,7 +121,7 @@ def load_queue_records(raw_root: Path) -> list[dict]:
                 "proof_scope": adapter.get("proof_scope"),
                 "variables": adapter.get("placement_vars"),
                 "clauses": adapter.get("clauses"),
-                "SAT_calls": adapter.get("sat_calls"),
+                "SAT_calls": adapter.get("sat_calls") if adapter.get("sat_calls") is not None else adapter.get("mappings_tested"),
                 "unsat_calls": adapter.get("unsat_calls"),
                 "wall_s": result.get("execution_wall_seconds"),
                 "cpu_s": (cpu_usec / 1e6) if isinstance(cpu_usec, int) else None,

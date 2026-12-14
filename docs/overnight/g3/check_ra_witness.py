@@ -4,10 +4,12 @@ import argparse
 import hashlib
 import json
 from pathlib import Path
+import re
 import sys
 
 
 ROLES = ("nodes", "edges", "liveinnodes", "liveoutnodes", "livein_edges", "liveout_edges", "constants")
+REG_NAME = re.compile(r"R(\d+)\Z")
 
 
 def require(condition, message):
@@ -37,8 +39,12 @@ def validate_contract_scope(candidate):
             "reviewable_metric must remain validated achieved II on dual-success pairs")
 
 
-def load_ra_problem(candidate, row_id, architecture, file_map):
+def load_ra_problem(candidate, row_id, architecture, file_map, register_count=None):
     validate_contract_scope(candidate)
+    if register_count is not None:
+        allowed_r = candidate.get("register_counts")
+        require(type(register_count) is int and isinstance(allowed_r, list) and register_count in allowed_r,
+                f"register_count {register_count} outside contract {allowed_r}")
     matching = [row for row in candidate["rows"] if row["id"] == row_id]
     require(len(matching) == 1, f"unknown or ambiguous row_id: {row_id}")
     row = matching[0]
@@ -116,6 +122,11 @@ def check_ra_witness(problem, witness, max_ii, register_count, mode, reference_r
                 require(type(r) in (int, str), "register entry must be int or str")
                 if type(r) is int:
                     require(-1 <= r < register_count, f"integer register {r} out of range [-1, {register_count})")
+                else:
+                    m = REG_NAME.fullmatch(r)
+                    if m is not None:
+                        require(0 <= int(m.group(1)) < register_count,
+                                f"named register {r} out of range [0, {register_count})")
             got.add((n, pe, c))
         require(len(instructions) == len(expected) and got == expected,
                 "instruction objects disagree with placement kernel")
@@ -162,11 +173,13 @@ def main():
     parser.add_argument("--mode", choices=("original", "research-stage4-ra"), required=True)
     parser.add_argument("--witness", type=Path, required=True)
     parser.add_argument("--reference-root", type=Path, required=True)
+    parser.add_argument("--dependency-root", type=Path, action="append", default=[])
     args = parser.parse_args()
 
     candidate = json.loads(args.candidate.read_text())
     file_map = {role: getattr(args, role) for role in ROLES}
-    problem = load_ra_problem(candidate, args.row, args.architecture, file_map)
+    problem = load_ra_problem(candidate, args.row, args.architecture, file_map, register_count=args.registers)
+    sys.path.extend(str(root) for root in args.dependency_root)
     verdict = check_ra_witness(
         problem, json.loads(args.witness.read_text()),
         candidate["maximum_accepted_ii"], args.registers, args.mode, args.reference_root,
