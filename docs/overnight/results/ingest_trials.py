@@ -6,6 +6,16 @@ from pathlib import Path
 import statistics
 
 
+def _argv_flag(argv: list[str], name: str) -> str | None:
+    prefix = f"{name}="
+    for i, item in enumerate(argv):
+        if item.startswith(prefix):
+            return item[len(prefix):]
+        if item == name and i + 1 < len(argv):
+            return argv[i + 1]
+    return None
+
+
 def sha256_file(path: Path) -> str | None:
     if not path.is_file():
         return None
@@ -77,30 +87,55 @@ def load_queue_records(raw_root: Path) -> list[dict]:
 
             inv = spec.get("adapter_invocation") or {}
             elig = spec.get("eligibility") or {}
+            argv = spec.get("argv") or []
+            reg_arg = _argv_flag(argv, "--registers")
+            tool_arg = _argv_flag(argv, "--tool")
+            witness_path = tdir / "placement-witness.json"
+            witness_data = {}
+            if witness_path.is_file():
+                try:
+                    witness_data = json.loads(witness_path.read_text())
+                except ValueError:
+                    witness_data = {}
+            registers = int(reg_arg) if reg_arg is not None else witness_data.get("register_count")
+            contract_id = spec.get("contract_id") or ""
+            is_full_ra = contract_id.startswith("original-") or registers is not None
+            mapper = spec.get("mapper")
             cohort = spec.get("cohort", "INDEPENDENT_EVALUATION")
-            cohort_scoped = f"{cohort} ({phase})"
+            cohort_scoped = f"{cohort} ({phase}, full-RA)" if is_full_ra else f"{cohort} ({phase})"
+            if is_full_ra:
+                model_name = "M_abstract_full_RA" if mapper == "research" else "Original_full_RA_with_assembly"
+            else:
+                model_name = "M_abstract_pre_RA"
+            cli_tool = tool_arg or (meta.get("research_tool") if mapper == "research" else mapper)
 
             records.append({
                 "batch_id": batch_id,
                 "phase": phase,
+                "is_full_ra": is_full_ra,
                 "cohort": cohort_scoped,
                 "base_cohort": cohort,
                 "run_id": f"{batch_id}/{tid}",
                 "attempt_id": tid,
                 "trial_order": idx,
                 "candidate_id": spec.get("candidate_id"),
-                "contract_id": spec.get("contract_id"),
-                "mapper": spec.get("mapper"),
-                "cli_tool": meta.get("research_tool") if spec.get("mapper") == "research" else spec.get("mapper"),
+                "contract_id": contract_id or None,
+                "mapper": mapper,
+                "cli_tool": cli_tool,
                 "revision": inv.get("mapper_revision"),
                 "binary_sha256": inv.get("mapper_sha256"),
                 "adapter_sha256": inv.get("entrypoint_sha256"),
                 "graph_sha256": (spec.get("input_graph") or {}).get("sha256"),
                 "architecture": "4x4 torus",
                 "adjacency_sha256": (spec.get("architecture_config") or {}).get("sha256"),
-                "R": None,
+                "R": registers,
                 "OR": None,
-                "model": "M_abstract_pre_RA",
+                "model": model_name,
+                "sat_time_s": adapter.get("sat_time_seconds"),
+                "ra_time_s": adapter.get("ra_time_seconds"),
+                "ra_status": adapter.get("register_allocation_status") or ("RETURNED_ASSEMBLY" if witness_data.get("assembly_returned") else None),
+                "mappings_blocked": adapter.get("mappings_blocked"),
+                "validator_scope": val_stdout.get("ra_scope") or ("full-RA" if is_full_ra else "pre-RA M_abstract"),
                 "config_sha256": cp.get("release_sha256"),
                 "seed": spec.get("seed"),
                 "seed_policy": spec.get("seed_policy"),

@@ -173,14 +173,15 @@ def candidate_rows(manifest):
 
 
 def summarize_comparisons(records):
-    """Build 05_Comparison_II and 06_Comparison_Runtime rows from real production & pilot cohorts."""
+    """Build 05_Comparison_II and 06_Comparison_Runtime rows across pre-RA and full-RA cohorts."""
     by_group = {}
     for rec in records:
         if rec["status"] == "NOT_RUN" and rec["phase"] != "production":
             continue
-        key = (rec["cohort"], rec["candidate_id"], rec["contract_id"])
-        by_group.setdefault(key, {"lite": [], "research": []})
-        if rec["mapper"] in ("lite", "research"):
+        author_key = "original" if str(rec.get("contract_id") or "").startswith("original-") else "lite"
+        key = (rec["cohort"], rec["candidate_id"], rec["contract_id"], rec["R"], author_key)
+        by_group.setdefault(key, {author_key: [], "research": []})
+        if rec["mapper"] in (author_key, "research"):
             by_group[key][rec["mapper"]].append(rec)
 
     ii_rows = []
@@ -188,12 +189,15 @@ def summarize_comparisons(records):
     matched_eligible_pairs = 0
     wins = ties = losses = 0
 
-    for (cohort, cand_id, contract_id), tools in sorted(by_group.items()):
+    for (cohort, cand_id, contract_id, reg_count, author_key), tools in sorted(
+        by_group.items(), key=lambda kv: (kv[0][0], kv[0][1] or "", kv[0][2] or "", -1 if kv[0][3] is None else kv[0][3], kv[0][4])
+    ):
         gm = GRAPH_METRICS.get(cand_id, {"nodes": None, "edges": None, "RecMII": None, "ResMII": None})
         proven_lb = max(1, gm["RecMII"] or 1, gm["ResMII"] or 1) if gm["RecMII"] is not None else None
+        author_label = "Original" if author_key == "original" else "Lite"
 
         stats = {}
-        for m in ("lite", "research"):
+        for m in (author_key, "research"):
             recs = tools[m]
             valid_recs = [r for r in recs if r["validation_status"] == "VALID_PRE_RA_WITNESS" and r["II"] is not None]
             executed_recs = [r for r in recs if r["status"] != "NOT_RUN"]
@@ -227,14 +231,15 @@ def summarize_comparisons(records):
                 "censored": censored_count,
             }
 
-        a, r = stats["lite"], stats["research"]
+        a, r = stats[author_key], stats["research"]
         dual_valid = a["validated"] > 0 and r["validated"] > 0 and a["II"] is not None and r["II"] is not None
         is_prod = "production" in cohort
+        scope_label = "full-RA" if author_key == "original" else "pre-RA"
         if dual_valid:
             delta = a["II"] - r["II"]
             pct = round(100.0 * delta / a["II"], 2) if a["II"] > 0 else None
             elig = True
-            reason = f"Dual-validated pre-RA achieved II ({a['validated']} Lite, {r['validated']} Research trials)"
+            reason = f"Dual-validated {scope_label} achieved II ({a['validated']} {author_label}, {r['validated']} Research trials)"
             if is_prod:
                 matched_eligible_pairs += 1
                 if delta > 0:
@@ -247,21 +252,26 @@ def summarize_comparisons(records):
             delta = None
             pct = None
             elig = False
-            reason = f"Missing dual-validated pair (Lite valid={a['validated']}/{a['total']} [{a['status']}], Research valid={r['validated']}/{r['total']} [{r['status']}])"
+            reason = f"Missing dual-validated pair ({author_label} valid={a['validated']}/{a['total']} [{a['status']}], Research valid={r['validated']}/{r['total']} [{r['status']}])"
 
         ii_rows.append([
-            cohort, cand_id, contract_id, gm["nodes"], gm["edges"], 4, 4, None, gm["RecMII"], gm["ResMII"], proven_lb,
+            cohort, cand_id, contract_id, gm["nodes"], gm["edges"], 4, 4, reg_count, gm["RecMII"], gm["ResMII"], proven_lb,
             a["II"], None, a["UB"], a["status"], a["vars"], a["clauses"], a["SAT_calls"], a["validated"], a["total"], a["med_s"], a["iqr_s"],
             r["II"], r["LB"], r["UB"], r["status"], r["vars"], r["clauses"], r["SAT_calls"], r["validated"], r["total"], r["med_s"], r["iqr_s"],
             delta, pct, elig, reason,
         ])
 
-        stratum = (f"Lite II={a['II']} vs Research II={r['II']}" if dual_valid else f"Unpaired ({a['status']} vs {r['status']})")
+        stratum = (f"{author_label} II={a['II']} vs Research II={r['II']}" if dual_valid else f"Unpaired ({a['status']} vs {r['status']})")
+        rt_reason = (
+            "runtime_comparable=false in full-RA contract (Original Z3+KMS partial physical RA vs Research PySAT g3 M_abstract full RA)"
+            if author_key == "original"
+            else "runtime_comparable=false in pre-RA contract (different search algorithms: Lite Z3+KMS vs Research PySAT g3 M_abstract)"
+        )
         rt_rows.append([
-            cohort, cand_id, contract_id, 4, 4, None, stratum,
+            cohort, cand_id, contract_id, 4, 4, reg_count, stratum,
             a["med_s"], a["iqr_s"], a["validated"], a["executed"], a["all_time_s"], a["censored"],
             r["med_s"], r["iqr_s"], r["validated"], r["executed"], r["all_time_s"], r["censored"],
-            None, False, "runtime_comparable=false in pre-RA contract (different search algorithms: Lite Z3+KMS vs Research PySAT g3 M_abstract)",
+            None, False, rt_reason,
         ])
 
     summary = {
@@ -365,8 +375,9 @@ def make_tables(repo, out, as_of, raw_root=None):
     (out / "published_date_2023.csv").write_bytes(source_csv)
 
     # 03_Author_Reproduction
+    has_original = any(r["mapper"] == "original" and r["status"] != "NOT_RUN" for r in records)
     author_rows = [
-        ("Original March 2023", manifest["pins"]["original_historical_graphs"]["commit"], "NOT_RUN", "Historical setup smoke only.", None, None, None, None, None, None, None, None),
+        *([] if has_original else [("Original March 2023", manifest["pins"]["original_historical_graphs"]["commit"], "NOT_RUN", "Historical setup smoke only.", None, None, None, None, None, None, None, None)]),
         ("Original HEAD", manifest["pins"]["original_head"]["commit"], "NOT_RUN", "Historical setup smoke on native fixture only.", None, None, None, None, None, None, None, None),
         ("RAMP v1.00", manifest["pins"]["ccf_v1.00"]["commit"], "NOT_RUN", "Historical setup smoke only.", None, None, None, None, None, None, None, None),
         ("RAMP v2.0", manifest["pins"]["ccf_v2.0"]["commit"], "NOT_RUN", "Historical setup smoke only.", None, None, None, None, None, None, None, None),
@@ -374,22 +385,34 @@ def make_tables(repo, out, as_of, raw_root=None):
     ]
     by_author = {}
     for rec in records:
-        if rec["mapper"] == "lite" and rec["status"] != "NOT_RUN":
-            by_author.setdefault((rec["cohort"], rec["candidate_id"]), []).append(rec)
-    for (cohort, cand_id), grp in sorted(by_author.items()):
+        if rec["mapper"] in ("lite", "original") and rec["status"] != "NOT_RUN":
+            by_author.setdefault((rec["mapper"], rec["cohort"], rec["candidate_id"], rec["R"]), []).append(rec)
+    for (mapper, cohort, cand_id, reg_count), grp in sorted(
+        by_author.items(), key=lambda kv: (kv[0][0], kv[0][1], kv[0][2] or "", -1 if kv[0][3] is None else kv[0][3])
+    ):
         valid = [r for r in grp if r["validation_status"] == "VALID_PRE_RA_WITNESS"]
         ii_med, _ = quartile_iqr([r["II"] for r in valid if r["II"] is not None])
         t_med, _ = quartile_iqr([r["wall_s"] for r in valid if r["wall_s"] is not None])
-        author_rows.append((
-            "Lite", manifest["pins"]["lite"]["commit"],
-            "MAPPED" if len(valid) == len(grp) else "/".join(sorted({r["status"] for r in grp})),
-            "Not a DATE input; pre-RA placement only.",
-            cohort, cand_id, "4x4 torus", "4000s / II<=50", "M_abstract pre-RA",
-            len(valid), int(round(ii_med)) if ii_med is not None else None,
-            round(t_med, 3) if t_med is not None else None,
-        ))
+        if mapper == "original":
+            author_rows.append((
+                "Original March 2023", manifest["pins"]["original_historical_graphs"]["commit"],
+                "MAPPED" if len(valid) == len(grp) else "/".join(sorted({r["status"] for r in grp})),
+                f"Not a DATE input; R={reg_count} physical RA+assembly.",
+                cohort, cand_id, f"4x4 torus (R={reg_count})", "600s / II<=50", "Original full-RA",
+                len(valid), int(round(ii_med)) if ii_med is not None else None,
+                round(t_med, 3) if t_med is not None else None,
+            ))
+        else:
+            author_rows.append((
+                "Lite", manifest["pins"]["lite"]["commit"],
+                "MAPPED" if len(valid) == len(grp) else "/".join(sorted({r["status"] for r in grp})),
+                "Not a DATE input; pre-RA placement only.",
+                cohort, cand_id, "4x4 torus", "4000s / II<=50", "M_abstract pre-RA",
+                len(valid), int(round(ii_med)) if ii_med is not None else None,
+                round(t_med, 3) if t_med is not None else None,
+            ))
     add("03_Author_Reproduction", "Author implementations",
-        "New Lite runs belong strictly to INDEPENDENT_EVALUATION. Original/RAMP/PathSeeker remain unexecuted or BLOCKED.",
+        "All new Lite and Original runs belong strictly to INDEPENDENT_EVALUATION. RAMP/PathSeeker remain unexecuted or BLOCKED.",
         "mapper revision state remaining_gap cohort candidate_id architecture trial_policy scope valid_trials achieved_ii median_time_s",
         author_rows, float_fields={"median_time_s"})
 
@@ -398,8 +421,10 @@ def make_tables(repo, out, as_of, raw_root=None):
     by_res = {}
     for rec in records:
         if rec["mapper"] == "research" and rec["status"] != "NOT_RUN":
-            by_res.setdefault((rec["cohort"], rec["candidate_id"], rec["cli_tool"]), []).append(rec)
-    for (cohort, cand_id, tool), grp in sorted(by_res.items()):
+            by_res.setdefault((rec["cohort"], rec["candidate_id"], rec["cli_tool"], rec["R"]), []).append(rec)
+    for (cohort, cand_id, tool, reg_count), grp in sorted(
+        by_res.items(), key=lambda kv: (kv[0][0], kv[0][1] or "", kv[0][2] or "", -1 if kv[0][3] is None else kv[0][3])
+    ):
         valid = [r for r in grp if r["validation_status"] == "VALID_PRE_RA_WITNESS"]
         lbs = [r["LB"] for r in grp if r["LB"] is not None]
         ubs = [r["UB"] for r in grp if r["UB"] is not None]
@@ -409,10 +434,11 @@ def make_tables(repo, out, as_of, raw_root=None):
         statuses = "/".join(sorted({r["status"] for r in grp}))
         proofs = "/".join(sorted({r["proof_scope"] or r["status"] for r in grp}))
         w_sha = valid[0]["witness_sha256"] if valid else None
+        reg_tag = f" (R={reg_count})" if reg_count is not None else ""
         res_rows.append((
-            BASELINE, statuses, f"M_abstract ({tool})",
+            BASELINE, statuses, f"M_abstract ({tool}){reg_tag}",
             min(lbs) if lbs else None, max(ubs) if ubs else None,
-            proofs, f"{cand_id} | {cohort} ({len(valid)}/{len(grp)} valid)", w_sha,
+            proofs, f"{cand_id}{reg_tag} | {cohort} ({len(valid)}/{len(grp)} valid)", w_sha,
             round(t_med, 3) if t_med is not None else None,
         ))
     if not res_rows:
@@ -478,18 +504,35 @@ def make_tables(repo, out, as_of, raw_root=None):
             "PySAT g3 M_abstract CNF" if r["mapper"] == "research" else "Z3 SMT (counters uninstrumented)",
             r["variables"], None, r["clauses"], r["SAT_calls"], r["unsat_calls"],
             1 if r["status"] == "UNKNOWN" else (0 if r["mapper"] == "research" and r["SAT_calls"] is not None else None),
-            None, round(r["wall_s"], 3) if r["wall_s"] is not None else None, None, r["peak_rss_KiB"],
+            None,
+            round(r["sat_time_s"], 3) if r.get("sat_time_s") is not None else (round(r["wall_s"], 3) if r["wall_s"] is not None else None),
+            round(r["ra_time_s"], 3) if r.get("ra_time_s") is not None else None,
+            r["peak_rss_KiB"],
         ])
     add("08_SAT_Metrics", "Solver counters and timing",
-        "Lite Z3 counters remain blank/uninstrumented (never fabricated as zero). Peak RSS from cgroup memory.peak.",
+        "Lite/Original Z3 counters remain blank/uninstrumented (never fabricated as zero). Peak RSS from cgroup memory.peak.",
         "run_id mapper metric_scope variables constraints CNF_clauses SAT_calls UNSAT_calls UNKNOWN_calls encoding_s solve_s register_allocation_s peak_rss_KiB",
-        sat_rows, float_fields={"solve_s"})
+        sat_rows, float_fields={"solve_s", "register_allocation_s"})
 
     add("09_Ablation_Study", "Ablation study", "NOT_RUN. No independently approved ablation variant.",
         "variant_sha factor hypothesis input_id contract_id seed result evidence")
+    ra_rows = []
+    for r in records:
+        if r.get("is_full_ra") and r["status"] != "NOT_RUN":
+            ra_rows.append([
+                r["run_id"], r["attempt_id"], r["cli_tool"], r["II"],
+                r["witness_sha256"], r["witness_sha256"],
+                r.get("ra_status") or r["status"], r["R"],
+                r["stop_reason"] if r["status"] != "MAPPED" else None,
+                r.get("mappings_tested"),
+                r["stop_reason"] if r["status"] in ("OOM", "TIMEOUT", "II_LIMIT", "UNKNOWN") else None,
+                round(r["ra_time_s"], 3) if r.get("ra_time_s") is not None else None,
+                r["II"], r["proof_scope"] or r["model"],
+            ])
     add("10_Register_Allocation", "Register allocation by attempt",
-        "NOT_RUN under pre-RA G3 contract (same_pe_storage=abstract_unbounded; RA is out of scope).",
-        "run_id attempt_id mapper II placement_sha256 witness_sha256 RA_status registers coloring_failure retries block_reason RA_time_s final_II proof_scope")
+        "Pre-RA trials have RA out of scope; full-RA trials (Original 4c2b0945 vs Research Stage 4 M_abstract at R in {4, 10}) are listed here.",
+        "run_id attempt_id mapper II placement_sha256 witness_sha256 RA_status registers coloring_failure retries block_reason RA_time_s final_II proof_scope",
+        ra_rows, float_fields={"RA_time_s"})
 
     # 11_Raw_Trials
     raw_headers = words(
@@ -510,7 +553,10 @@ def make_tables(repo, out, as_of, raw_root=None):
             r["II"], r["LB"], r["UB"], r["variables"], r["clauses"], r["SAT_calls"],
             round(r["wall_s"], 3) if r["wall_s"] is not None else None,
             round(r["cpu_s"], 3) if r["cpu_s"] is not None else None,
-            r["peak_rss_KiB"], None, None, None, None, None, r["stop_reason"],
+            r["peak_rss_KiB"], None,
+            round(r["sat_time_s"], 3) if r.get("sat_time_s") is not None else None,
+            round(r["ra_time_s"], 3) if r.get("ra_time_s") is not None else None,
+            None, None, r["stop_reason"],
             f"raw/{r['run_id']}/stdout.log" if r["stdout_sha256"] else None, r["stdout_sha256"],
             f"raw/{r['run_id']}/stderr.log" if r["stderr_sha256"] else None, r["stderr_sha256"],
             f"raw/{r['run_id']}/placement-witness.json" if r["witness_sha256"] else None, r["witness_sha256"],
@@ -518,7 +564,7 @@ def make_tables(repo, out, as_of, raw_root=None):
         ])
     add("11_Raw_Trials", "Measured trial records",
         "Complete immutable trial ledger across pilot and production releases on cgra (including NOT_RUN and OOM).",
-        raw_headers, raw_rows, csv_name="raw_trials.csv", float_fields={"wall_s", "cpu_s"})
+        raw_headers, raw_rows, csv_name="raw_trials.csv", float_fields={"wall_s", "cpu_s", "solve_s", "RA_s"})
     (out / "raw_trials.jsonl").write_text(
         "".join(json.dumps(r, ensure_ascii=False) + "\n" for r in records), encoding="utf-8"
     )
@@ -530,15 +576,25 @@ def make_tables(repo, out, as_of, raw_root=None):
             continue
         passed = r["validation_status"] == "VALID_PRE_RA_WITNESS"
         verdict = "PASS" if passed else ("FAIL" if r["validation_status"] == "INVALID_WITNESS" else "NOT_EVALUATED")
+        if r.get("is_full_ra"):
+            reg_col = verdict
+            alloc_col = verdict
+            opt_col = "M_abstract RA + min-II check" if r["mapper"] == "research" else "Physical registers + assembly return check"
+            checker = "check_ra_witness.py"
+        else:
+            reg_col = "OUT_OF_SCOPE (pre-RA)"
+            alloc_col = "OUT_OF_SCOPE (pre-RA)"
+            opt_col = "M_abstract fixed-II check" if r["mapper"] == "research" else "N/A"
+            checker = "check_contract.py (e49ed4de)"
         val_rows.append([
-            r["run_id"], r["validator_sha256"], "pre-RA M_abstract (Stage 2 fixed_ii_reference)",
+            r["run_id"], r["validator_sha256"], r.get("validator_scope") or "pre-RA M_abstract (Stage 2 fixed_ii_reference)",
             verdict, verdict, verdict, verdict,
-            "OUT_OF_SCOPE (direct links)", "OUT_OF_SCOPE (pre-RA)", "OUT_OF_SCOPE (pre-RA)",
-            verdict, "M_abstract fixed-II check" if r["mapper"] == "research" else "N/A",
-            r["validation_status"], r["witness_sha256"], r["stop_reason"], "check_contract.py (e49ed4de)",
+            "OUT_OF_SCOPE (direct links)", reg_col, alloc_col,
+            verdict, opt_col,
+            r["validation_status"], r["witness_sha256"], r["stop_reason"], checker,
         ])
     add("12_Witness_Validation", "Witness validation by property",
-        "Independent external validation via pinned check_contract.py + src/fixed_ii_reference.py.",
+        "Independent external validation via pinned check_contract.py (pre-RA) and check_ra_witness.py (full-RA).",
         "run_id validator_sha scope node_coverage uniqueness PE_occupancy dependency_timing routing registers allocation output_integrity optimality_proof validation_status witness_sha256 error reviewer",
         val_rows, csv_name="witness_validation.csv")
 
@@ -595,6 +651,8 @@ def make_tables(repo, out, as_of, raw_root=None):
          G3_REV, None, None, "v1 rows", None, "G3", "APPROVED"),
         ("g3-v2-codex-review", "G3 v2 + Stage 4 Codex review (96/100)", f"{REPO}/blob/agy/overnight-20261214/docs/overnight/G3_V2_CODEX_INDEPENDENT_REVIEW.md",
          G3_V2_REV, None, None, "v2 6 rows", None, "G3", "APPROVED"),
+        ("g3-ra-codex-review", "G3 Full-RA Original vs Stage 4 Codex review (100/100)", f"{REPO}/blob/agy/overnight-20261214/docs/overnight/G3_ORIGINAL_RA_CODEX_REVIEW_V4.md",
+         "02a5d164f87adfe7464a13f1c4ccb61572ba2814", None, None, "original_ra_candidate (R=4,10)", None, "G3-RA", "APPROVED"),
         ("g4-review", "G4 supervisor + validator review (95/100)", f"{REPO}/blob/agy/overnight-20261214/docs/overnight/RUNNER_INDEPENDENT_REVIEW.md",
          G4_REV, None, None, "supervisor.py", None, "G4", "APPROVED"),
         ("workbook-reference", "Read-only layout reference", SAMPLE,
@@ -633,6 +691,7 @@ def make_tables(repo, out, as_of, raw_root=None):
         ("G2", ENV, "Independent environment reviewer", "PASS_G2_SCOPE", 92, "Environment remediation", "33/33 VM tests passed.", f"{REPO}/commit/{ENV}"),
         ("G3 v1", G3_REV, "Independent AGY G3 Reviewer", "APPROVED", 93, "Pre-RA contract (3 rows)", "runtime_comparable=false; paper_input_verified=false.", None),
         ("G3 v2", G3_V2_REV, "Independent Codex Reviewer (gpt-6.2-sol)", "APPROVED", 96, "Stage 4 pre-RA + 6 rows", "243 reference checks + real roundtrip; isqrt321 excluded.", None),
+        ("G3 Full-RA", "02a5d16", "Independent Codex Reviewer (gpt-6.2-sol)", "APPROVED", 100, "Original 4c2b0945 vs Stage 4 RA (R=4,10)", "42 legacy artifacts verified; 3/3 unittest OK.", None),
         ("G4", G4_REV, "Independent AGY G4 Reviewer", "APPROVED", 95, "Supervisor + external witness validator", "47/47 VM tests passed on cgra.", None),
         ("G5", "00b6aa3e", "AGY Independent Pilot Verifier", "PASS", None, "Live VM pilot on stringsearch1", "Both Lite and Research Stage 4 validated II=2; Stage 2 OOM preserved.", None),
         ("G6", None, "AGY Master Orchestrator", "EXECUTED", None, "INDEPENDENT_EVALUATION queue on cgra", "See 11_Raw_Trials and 16_Run_Queue for completed vs OOM/NOT_RUN.", None),
