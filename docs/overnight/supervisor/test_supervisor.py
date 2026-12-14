@@ -570,6 +570,52 @@ print(json.dumps({"status": "VALID_PRE_RA_WITNESS" if ii == 2 else "INVALID_WITN
         recover(resumed, checkpoint, self.directory, self.directory)
         self.assertEqual(json.loads(checkpoint.read_text())["trials"]["fixture-1"]["status"], "INTERRUPTED")
 
+    def test_recover_writes_durable_interruption_and_preserves_raw_logs(self):
+        checkpoint = self.directory / "checkpoint.json"
+        deadline = latest_deadline(START)
+        state = initial_state(checkpoint, self.release, SHA, self.directory, deadline)
+        state["trials"]["fixture-1"]["status"] = "RUNNING"
+        attempt = self.directory / "fixture-1"
+        attempt.mkdir()
+        stdout = attempt / "stdout.log"
+        stdout.write_bytes(b"partial output")
+        atomic_json(checkpoint, state)
+        recover(state, checkpoint, self.directory, self.directory)
+        durable = json.loads((attempt / "result.json").read_text())
+        self.assertEqual(durable["status"], "INTERRUPTED")
+        self.assertEqual(durable["release_sha256"], SHA)
+        self.assertEqual(durable["stdout_sha256"], sha256(stdout))
+        self.assertEqual(stdout.read_bytes(), b"partial output")
+        self.assertEqual(durable, json.loads(checkpoint.read_text())["trials"]["fixture-1"])
+
+    def test_recover_prefers_durable_result_left_before_checkpoint(self):
+        checkpoint = self.directory / "checkpoint.json"
+        state = initial_state(checkpoint, self.release, SHA, self.directory, latest_deadline(START))
+        state["trials"]["fixture-1"]["status"] = "RUNNING"
+        attempt = self.directory / "fixture-1"
+        attempt.mkdir()
+        durable = {"status": "OOM", "trial_id": "fixture-1", "release_sha256": SHA}
+        atomic_json(attempt / "result.json", durable)
+        recover(state, checkpoint, self.directory, self.directory)
+        self.assertEqual(durable, json.loads(checkpoint.read_text())["trials"]["fixture-1"])
+
+    def test_atomic_json_preserves_existing_value_on_serialization_error(self):
+        path = self.directory / "atomic.json"
+        atomic_json(path, {"value": "stable"})
+        with self.assertRaises(TypeError):
+            atomic_json(path, {"value": object()})
+        self.assertEqual(json.loads(path.read_text()), {"value": "stable"})
+        self.assertEqual(list(self.directory.glob(".atomic.json.*")), [])
+
+    def test_stage6_release_flush_reserve_closes_queue_earlier(self):
+        self.release["flush_reserve_seconds"] = 1800
+        _, _, deadline = self.parse()
+        self.assertTrue(latest_launch(deadline - timedelta(minutes=31), deadline, 10, 1800))
+        self.assertFalse(latest_launch(deadline - timedelta(minutes=29), deadline, 10, 1800))
+        self.release["flush_reserve_seconds"] = 0
+        with self.assertRaisesRegex(ValueError, "flush reserve"):
+            self.parse()
+
     def test_checkpoint_rejects_different_release(self):
         checkpoint = self.directory / "checkpoint.json"
         deadline = latest_deadline(START)
