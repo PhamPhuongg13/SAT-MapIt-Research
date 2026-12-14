@@ -430,7 +430,8 @@ print(json.dumps({"status": "VALID_PRE_RA_WITNESS" if ii == 2 else "INVALID_WITN
         result = json.loads((attempt / "result.json").read_text())
         self.assertEqual(json.loads(checkpoint.read_text())["trials"][trial["trial_id"]],
                          {"dispatched_at": state["trials"][trial["trial_id"]]["dispatched_at"],
-                          "evidence": f"{trial['trial_id']}/result.json", **result})
+                          "evidence": f"{trial['trial_id']}/result.json",
+                          "result_sha256": sha256(attempt / "result.json"), **result})
         return attempt, result
 
     def test_dispatch_accepts_independently_validated_mapping(self):
@@ -575,7 +576,8 @@ print(json.dumps({"status": "VALID_PRE_RA_WITNESS" if ii == 2 else "INVALID_WITN
         self.assertEqual(durable["release_sha256"], SHA)
         self.assertEqual(durable["stdout_sha256"], sha256(stdout))
         self.assertEqual(stdout.read_bytes(), b"partial output")
-        self.assertEqual(durable, json.loads(checkpoint.read_text())["trials"]["fixture-1"])
+        self.assertEqual({**durable, "result_sha256": sha256(attempt / "result.json")},
+                         json.loads(checkpoint.read_text())["trials"]["fixture-1"])
 
     def test_recover_prefers_durable_result_left_before_checkpoint(self):
         checkpoint = self.directory / "checkpoint.json"
@@ -586,7 +588,51 @@ print(json.dumps({"status": "VALID_PRE_RA_WITNESS" if ii == 2 else "INVALID_WITN
         durable = {"status": "OOM", "trial_id": "fixture-1", "release_sha256": SHA}
         atomic_json(attempt / "result.json", durable)
         recover(state, checkpoint, self.directory, self.directory)
-        self.assertEqual(durable, json.loads(checkpoint.read_text())["trials"]["fixture-1"])
+        self.assertEqual({**durable, "result_sha256": sha256(attempt / "result.json")},
+                         json.loads(checkpoint.read_text())["trials"]["fixture-1"])
+
+    def test_recovery_rejects_modified_evidence_before_checkpoint_update(self):
+        checkpoint = self.directory / "checkpoint.json"
+        deadline = latest_deadline(START)
+        state = initial_state(checkpoint, self.release, SHA, self.directory, deadline)
+        state["trials"]["fixture-1"]["status"] = "RUNNING"
+        atomic_json(checkpoint, state)
+        attempt = self.directory / "fixture-1"
+        attempt.mkdir()
+        stdout = attempt / "stdout.log"
+        stdout.write_bytes(b"original output")
+        result = {"status": "INTERRUPTED", "trial_id": "fixture-1", "release_sha256": SHA,
+                  "stdout_sha256": sha256(stdout)}
+        atomic_json(attempt / "result.json", result)
+        stdout.write_bytes(b"modified output")
+        with self.assertRaisesRegex(ValueError, "artifact SHA-256 mismatch"):
+            recover(state, checkpoint, self.directory, self.directory)
+        self.assertEqual(json.loads(checkpoint.read_text())["trials"]["fixture-1"]["status"], "RUNNING")
+
+    def test_terminal_checkpoint_rechecks_artifact_and_result_digest(self):
+        checkpoint = self.directory / "checkpoint.json"
+        deadline = latest_deadline(START)
+        state = initial_state(checkpoint, self.release, SHA, self.directory, deadline)
+        state["trials"]["fixture-1"]["status"] = "RUNNING"
+        attempt = self.directory / "fixture-1"
+        attempt.mkdir()
+        stdout = attempt / "stdout.log"
+        stdout.write_bytes(b"frozen output")
+        recover(state, checkpoint, self.directory, self.directory)
+        # A clean terminal checkpoint can resume.
+        recover(state, checkpoint, self.directory, self.directory)
+        frozen = (attempt / "result.json").read_bytes()
+        (attempt / "result.json").write_bytes(frozen + b" ")
+        with self.assertRaisesRegex(ValueError, "checkpoint disagrees"):
+            recover(state, checkpoint, self.directory, self.directory)
+        (attempt / "result.json").write_bytes(frozen)
+        stdout.unlink()
+        with self.assertRaisesRegex(ValueError, "artifact SHA-256 mismatch"):
+            recover(state, checkpoint, self.directory, self.directory)
+        stdout.write_bytes(b"frozen output")
+        (attempt / "result.json").unlink()
+        with self.assertRaisesRegex(ValueError, "missing for terminal trial"):
+            recover(state, checkpoint, self.directory, self.directory)
 
     def test_atomic_json_preserves_existing_value_on_serialization_error(self):
         path = self.directory / "atomic.json"
