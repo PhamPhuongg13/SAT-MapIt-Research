@@ -53,6 +53,20 @@ class ContractTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "SHA-256 mismatch"):
                 load_problem(contract, row["id"], arch, files["nodes"], files["edges"])
 
+        contract_v2 = json.loads((HERE / "candidate_v2.json").read_text())
+        with tempfile.TemporaryDirectory() as tmp:
+            for row in contract_v2["rows"]:
+                files = {}
+                for role, artifact in row["artifacts"].items():
+                    raw = subprocess.check_output(
+                        ["git", "-C", str(LITE), "show", f"{rev}:{artifact['path']}"]
+                    )
+                    files[role] = Path(tmp) / role
+                    files[role].write_bytes(raw)
+                with self.subTest(v2_row=row["id"]):
+                    prob = load_problem(contract_v2, row["id"], arch, files["nodes"], files["edges"])
+                    self.check_lite_input(files["edges"], prob)
+
         logs = RESEARCH / "docs/cgra_environment_setup/logs/remediation/final"
         archives = sorted(logs.glob("review-lite.*/validation.json"))
         self.assertEqual(len(archives), 2)
@@ -161,6 +175,29 @@ class AdapterTests(unittest.TestCase):
             solve.return_value = {"sat": False}
             self.assertIsNone(map_candidate.research_mapping(Path("research"), problem, 2, "solver"))
             self.assertEqual(solve.call_args_list, [call(*problem, ii, solver_name="solver") for ii in (1, 2)])
+
+    def test_research_stage4_mapping_starts_at_mii_and_returns_metrics(self):
+        problem = ([7], [], {4: set()})
+        solver_instance = Mock()
+        solver_instance.solve.side_effect = [False, True]
+        solver_instance.get_model.return_value = [1]
+        solver_cm = Mock(__enter__=Mock(return_value=solver_instance), __exit__=Mock(return_value=False))
+        modules = {
+            "pysat.solvers": Mock(Solver=Mock(return_value=solver_cm)),
+            "src.cgra_min_ii_verified": Mock(compute_mii=Mock(return_value=2)),
+            "src.minimum_ii_domain": Mock(
+                offset_time_domains=Mock(return_value=({7: (0, 2)}, 2)),
+                build_offset_problem=Mock(return_value={"var_info": {1: (7, 4, 0, 0)}, "clauses": [[1]]}),
+            ),
+            "src.cgra_fixed_ii_verified": Mock(decode_mapping=Mock(return_value={7: (4, 3)})),
+        }
+        with patch.dict(sys.modules, modules), patch.object(sys, "path", sys.path.copy()):
+            witness, metrics = map_candidate.research_stage4_mapping(Path("research"), problem, 5, "g3")
+        self.assertEqual(witness, {"ii": 3, "placements": [{"node": 7, "pe": 4, "cycle": 0, "time": 3}]})
+        self.assertEqual(metrics["mii"], 2)
+        self.assertEqual(metrics["sat_calls"], 2)
+        self.assertEqual(metrics["unsat_calls"], 1)
+        self.assertEqual(metrics["examined_ii"], [2, 3])
 
     def test_adapter_cli_writes_json_for_mapping_and_ii_limit(self):
         witness = {"ii": 2, "placements": [{"node": 7, "pe": 4, "cycle": 1, "time": 3}]}

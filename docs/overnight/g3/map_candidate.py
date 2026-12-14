@@ -47,10 +47,69 @@ def research_mapping(mapper_root, problem, max_ii, solver):
     return None
 
 
+def research_stage4_mapping(mapper_root, problem, max_ii, solver):
+    sys.path.insert(0, str(mapper_root))
+    from pysat.solvers import Solver
+    from src.cgra_fixed_ii_verified import decode_mapping
+    from src.cgra_min_ii_verified import compute_mii
+    from src.minimum_ii_domain import build_offset_problem, offset_time_domains
+
+    nodes, edges, connections = problem
+    mii = max(1, compute_mii(nodes, edges, len(connections)))
+    examined_ii = []
+    sat_calls = 0
+    unsat_calls = 0
+    last_vars = 0
+    last_clauses = 0
+    last_horizon = 0
+    for ii in range(mii, max_ii + 1):
+        domains, horizon = offset_time_domains(nodes, edges, ii)
+        encoded = build_offset_problem(nodes, edges, connections, ii, domains, horizon)
+        last_vars = len(encoded["var_info"])
+        last_clauses = len(encoded["clauses"])
+        last_horizon = horizon
+        examined_ii.append(ii)
+        with Solver(name=solver, bootstrap_with=encoded["clauses"]) as sat_solver:
+            sat = sat_solver.solve()
+            sat_calls += 1
+            if sat is True:
+                selected = [lit for lit in sat_solver.get_model()
+                            if lit > 0 and lit in encoded["var_info"]]
+                mapping = decode_mapping(selected, encoded["var_info"], ii, horizon)
+                witness = {"ii": ii, "placements": [
+                    {"node": node, "pe": pe, "cycle": time % ii, "time": time}
+                    for node, (pe, time) in mapping.items()
+                ]}
+                metrics = {
+                    "mii": mii, "lb": mii, "ub": ii, "horizon": last_horizon,
+                    "vars": last_vars, "clauses": last_clauses,
+                    "sat_calls": sat_calls, "unsat_calls": unsat_calls,
+                    "examined_ii": examined_ii,
+                    "proof_scope": "M_abstract_pre_RA_exact_min_ii",
+                }
+                return witness, metrics
+            if sat is False:
+                unsat_calls += 1
+                continue
+            return None, {
+                "mii": mii, "lb": ii, "horizon": last_horizon,
+                "vars": last_vars, "clauses": last_clauses,
+                "sat_calls": sat_calls, "unsat_calls": unsat_calls,
+                "examined_ii": examined_ii, "reason": "SAT_UNRESOLVED",
+            }
+    return None, {
+        "mii": mii, "lb": max_ii + 1, "horizon": last_horizon,
+        "vars": last_vars, "clauses": last_clauses,
+        "sat_calls": sat_calls, "unsat_calls": unsat_calls,
+        "examined_ii": examined_ii,
+        "reason": "Research Stage 4 exhausted the configured II range",
+    }
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     problem_arguments(parser)
-    parser.add_argument("--tool", choices=("lite", "research"), required=True)
+    parser.add_argument("--tool", choices=("lite", "research", "research-stage4"), required=True)
     parser.add_argument("--mapper-root", type=Path, required=True)
     parser.add_argument("--dependency-root", type=Path, action="append", default=[])
     parser.add_argument("--trial-id", required=True)
@@ -60,14 +119,23 @@ def main():
     sys.path.extend(str(root) for root in args.dependency_root)
 
     cap = candidate["maximum_accepted_ii"]
+    metrics = {}
     if args.tool == "lite":
         witness = lite_mapping(args.mapper_root, args.edges, args.row)
-    else:
+    elif args.tool == "research":
         witness = research_mapping(args.mapper_root, problem, cap, candidate["research"]["solver"])
+    else:
+        witness, metrics = research_stage4_mapping(
+            args.mapper_root, problem, cap, candidate["research"]["solver"]
+        )
 
-    report = {"trial_id": args.trial_id, "validation": "NOT_EVALUATED"}
+    report = {"trial_id": args.trial_id, "validation": "NOT_EVALUATED", **metrics}
     if witness is None:
-        report.update(status="II_LIMIT", reason="Research exhausted the configured II range")
+        report.setdefault("status", "II_LIMIT")
+        if "reason" not in report:
+            report["reason"] = "Research exhausted the configured II range"
+        if report.get("reason") == "SAT_UNRESOLVED":
+            report["status"] = "UNKNOWN"
     elif witness["ii"] > cap:
         report.update(status="II_LIMIT", reason="Lite emitted a witness above the acceptance cap",
                       observed_ii=witness["ii"])
