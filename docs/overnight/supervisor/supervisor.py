@@ -20,6 +20,9 @@ import time
 
 
 GATES = ("G0", "G1", "G2", "G3", "G4", "G5")
+STAGE6_SCOPE = "STAGE6_PRODUCTION"
+STAGE6_DEADLINE = "2026-12-15T01:00:00Z"
+STAGE6_RESERVE = 30 * 60
 APPROVABLE_COHORTS = {
     "AUTHOR_COMMON_VM", "RESEARCH_COMMON_VM", "INDEPENDENT_EVALUATION",
     "DATE_INPUT_AUTHOR_VM", "DATE_INPUT_RESEARCH_VM",
@@ -270,6 +273,51 @@ def latest_deadline(started):
     return started + timedelta(seconds=MAX_WINDOW_SECONDS)
 
 
+def load_stage6_plan(release, root):
+    require(release.get("approval_scope") == STAGE6_SCOPE, "unknown release approval scope")
+    require(release["flush_reserve_seconds"] == STAGE6_RESERVE and
+            timestamp(release["hard_deadline"]) <= timestamp(STAGE6_DEADLINE),
+            "Stage 6 release exceeds deadline or changes reserve")
+    path = (root / release["reviewed_plan"]).resolve()
+    require(path.is_relative_to(root), "reviewed Stage 6 plan path escapes release directory")
+    raw = path.read_bytes()
+    require(hashlib.sha256(raw).hexdigest() == release["reviewed_plan_sha256"],
+            "reviewed Stage 6 plan bytes changed")
+    plan = json.loads(raw)
+    keys = ("window_started_at", "hard_deadline", "cpu_id", "candidate_author",
+            "runner_revision", "runner_sha256", "trials")
+    require(set(plan) == set(keys) and all(plan[key] == release[key] for key in keys),
+            "Stage 6 release differs from reviewed plan")
+    require(bool(GIT_SHA.fullmatch(plan["runner_revision"])) and
+            sha256(Path(__file__).resolve()) == plan["runner_sha256"],
+            "running Stage 6 supervisor differs from reviewed runner")
+
+
+def verify_stage6_certificate(gate, record, root, path, release):
+    raw = path.read_bytes()
+    require(hashlib.sha256(raw).hexdigest() == record["evidence_sha256"],
+            f"{gate} Stage 6 evidence changed")
+    certificate = json.loads(raw)
+    require(certificate.get("schema_version") == 1 and certificate.get("scope") == STAGE6_SCOPE and
+            certificate.get("gate") == gate and certificate.get("plan_sha256") == release["reviewed_plan_sha256"],
+            f"{gate} certificate is not bound to the reviewed Stage 6 plan")
+    require(all(certificate[key] == record[key] for key in ("decision", "reviewer")),
+            f"{gate} approval differs from the Stage 6 certificate")
+    if gate in {"G2", "G4"}:
+        require(record["reviewer"].strip().casefold() != release["candidate_author"].strip().casefold(),
+                f"{gate} Stage 6 reviewer is not independent")
+        require(all(type(certificate[key]) is int and certificate[key] == record[key]
+                    for key in ("score", "high", "critical")),
+                f"{gate} score differs from the Stage 6 certificate")
+    artifacts = certificate["artifacts"]
+    require(isinstance(artifacts, list) and artifacts == record["reviewed_artifacts"] and artifacts,
+            f"{gate} reviewed Stage 6 artifacts missing or changed")
+    for artifact in artifacts:
+        referenced = (root / artifact["path"]).resolve()
+        require(referenced.is_relative_to(root), f"{gate} Stage 6 review artifact escapes release directory")
+        checked_file(referenced, artifact["sha256"])
+
+
 def load_release(path, expected):
     """Read and verify the exact document nominated by the independent reviewer."""
     # One snapshot supplies both the approved bytes and the parsed queue.
@@ -287,6 +335,9 @@ def load_release(path, expected):
     require(type(reserve) is int and FLUSH_SECONDS <= reserve < (deadline - started).total_seconds(),
             "invalid release flush reserve")
     evidence_root = path.parent.resolve()
+    stage6 = "approval_scope" in release
+    if stage6:
+        load_stage6_plan(release, evidence_root)
     for name in GATES:
         gate = release["gates"][name]
         require(gate["decision"] == "APPROVED" and bool(gate["reviewer"].strip()),
@@ -296,7 +347,10 @@ def load_release(path, expected):
                     f"{name} failed the review threshold")
         reviewed_evidence = (evidence_root / gate["evidence"]).resolve()
         require(reviewed_evidence.is_relative_to(evidence_root), "review evidence escapes release directory")
-        checked_file(reviewed_evidence, gate["evidence_sha256"])
+        if stage6:
+            verify_stage6_certificate(name, gate, evidence_root, reviewed_evidence, release)
+        else:
+            checked_file(reviewed_evidence, gate["evidence_sha256"])
 
     require(type(release["cpu_id"]) is int and release["cpu_id"] >= 0, "invalid CPU id")
     require(isinstance(release["trials"], list) and release["trials"], "approved queue is empty")
