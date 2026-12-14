@@ -543,39 +543,82 @@ def initial_state(path, release, digest, cgroup_root, deadline):
         "release_sha256": digest,
         "cgroup_root": str(cgroup_root),
         "hard_deadline": deadline.isoformat(),
+        "checkpoint_version": 2,
         "trials": {trial["trial_id"]: {"status": "NOT_RUN"} for trial in release["trials"]},
     }
+
+
+DURABLE_ARTIFACTS = {
+    "stdout_sha256": "stdout.log",
+    "stderr_sha256": "stderr.log",
+    "manifest_sha256": "run-manifest.json",
+    "adapter_result_sha256": "adapter-result.json",
+    "witness_sha256": "placement-witness.json",
+    "validator_stdout_sha256": "validator-stdout.log",
+    "validator_stderr_sha256": "validator-stderr.log",
+}
+
+
+def verified_durable_result(path, trial_id, release_digest):
+    require(path.is_file() and not path.is_symlink() and not path.parent.is_symlink(),
+            f"durable result is missing or not regular for {trial_id}")
+    raw = path.read_bytes()
+    finished = json.loads(raw)
+    require(finished["trial_id"] == trial_id and finished["release_sha256"] == release_digest and
+            finished["status"] not in {"RUNNING", "NOT_RUN"}, "inconsistent durable result")
+    for key, name in DURABLE_ARTIFACTS.items():
+        digest = finished.get(key)
+        if digest is not None:
+            artifact = path.parent / name
+            require(not artifact.is_symlink() and artifact.is_file() and sha256(artifact) == digest,
+                    f"durable result artifact SHA-256 mismatch for {trial_id}: {name}")
+    return finished, hashlib.sha256(raw).hexdigest()
+
+
+def persist_terminal(path, checkpoint, state, item, result):
+    atomic_json(path, result)
+    item.update(result)
+    item["result_sha256"] = sha256(path)
+    atomic_json(checkpoint, state)
 
 
 def recover(state, checkpoint, state_dir, cgroup_root):
     for trial_id, item in state["trials"].items():
         group = cgroup_root / f"{state_dir.name}-{trial_id}"
-        if item["status"] == "RUNNING":
+        status = item["status"]
+        if status == "NOT_RUN":
+            require(not group.exists(), f"unexpected cgroup for queued trial {trial_id}")
+            continue
+        if group.exists():
             retire_cgroup(group)
-            raw = state_dir / trial_id / "result.json"
-            if raw.exists():
-                finished = json.loads(raw.read_text())
-                require(finished["trial_id"] == trial_id and
-                        finished["release_sha256"] == state["release_sha256"] and
-                        finished["status"] not in {"RUNNING", "NOT_RUN"}, "inconsistent durable result")
-                item.update(finished)
+        raw = state_dir / trial_id / "result.json"
+        if raw.exists() or raw.is_symlink():
+            finished, digest = verified_durable_result(raw, trial_id, state["release_sha256"])
+            if status == "RUNNING":
+                item.update(finished, result_sha256=digest)
+                atomic_json(checkpoint, state)
             else:
-                raw.parent.mkdir(exist_ok=True)
-                finished = {
-                    "status": "INTERRUPTED", "completed_at": utc().isoformat(),
-                    "reason": "Recovered unfinished attempt; no automatic retry",
-                    "trial_id": trial_id, "release_sha256": state["release_sha256"],
-                    "stdout_sha256": raw_log_digest(raw.parent / "stdout.log"),
-                    "stderr_sha256": raw_log_digest(raw.parent / "stderr.log"),
-                    "comparison_eligible": False,
-                }
-                atomic_json(raw, finished)
-                item.update(finished)
-            atomic_json(checkpoint, state)
-        elif group.exists():
-            # A failed cleanup must not be hidden by launching another trial.
-            require(item["status"] != "NOT_RUN", f"unexpected cgroup for queued trial {trial_id}")
-            retire_cgroup(group)
+                require(all(item.get(key) == value for key, value in finished.items()) and
+                        item.get("result_sha256", digest) == digest,
+                        f"checkpoint disagrees with durable result for {trial_id}")
+            continue
+        if status == "RUNNING":
+            raw.parent.mkdir(exist_ok=True)
+            require(not raw.parent.is_symlink(), f"attempt directory is a symlink: {trial_id}")
+            finished = {
+                "status": "INTERRUPTED", "completed_at": utc().isoformat(),
+                "reason": "Recovered unfinished attempt; no automatic retry",
+                "trial_id": trial_id, "release_sha256": state["release_sha256"],
+                "stdout_sha256": raw_log_digest(raw.parent / "stdout.log"),
+                "stderr_sha256": raw_log_digest(raw.parent / "stderr.log"),
+                "manifest_sha256": raw_log_digest(raw.parent / "run-manifest.json"),
+                "comparison_eligible": False,
+            }
+            persist_terminal(raw, checkpoint, state, item, finished)
+        else:
+            require(state.get("checkpoint_version", 1) < 2 and status == "INTERRUPTED" and
+                    "result_sha256" not in item,
+                    f"durable result is missing for terminal trial {trial_id}")
 
 
 def latest_launch(now, deadline, timeout, flush_reserve=FLUSH_SECONDS):
@@ -600,7 +643,7 @@ def validate_witness(spec, adapter, attempt, environment, evidence):
         witness_path = attempt / "placement-witness.json"
         require(not witness_path.is_symlink() and witness_path.is_file(),
                 "placement-witness.json must be a regular non-symlink file")
-        evidence["witness_sha256"] = sha256(witness_path)
+        evidence["witness_sha256"] = raw_log_digest(witness_path)
         argv = spec["argv"] + [spec["witness_option"], str(witness_path.resolve())]
         with (attempt / "validator-stdout.log").open("x+b") as stdout, \
              (attempt / "validator-stderr.log").open("xb") as stderr:
@@ -691,8 +734,7 @@ def run_trial(trial, release, deadline, state, checkpoint, state_dir, cgroup_roo
     except (ValueError, OSError) as error:
         item.update(status="RESOURCE_SETUP_BLOCKED", completed_at=utc().isoformat(), reason=str(error),
                     release_sha256=state["release_sha256"], trial_id=trial_id)
-        atomic_json(attempt / "result.json", item)
-        atomic_json(checkpoint, state)
+        persist_terminal(attempt / "result.json", checkpoint, state, item, item.copy())
         return False
     workspace = state_dir.parents[2]
     update_active_dispatch(workspace, trial_id, state["release_sha256"], group, "ACTIVE")
@@ -728,8 +770,7 @@ def run_trial(trial, release, deadline, state, checkpoint, state_dir, cgroup_roo
             monitor.wait(timeout=2)
         item.update(status="WATCHDOG_BLOCKED", completed_at=utc().isoformat(), reason=str(error),
                     release_sha256=state["release_sha256"], trial_id=trial_id)
-        atomic_json(attempt / "result.json", item)
-        atomic_json(checkpoint, state)
+        persist_terminal(attempt / "result.json", checkpoint, state, item, item.copy())
         return False
     finally:
         os.close(read_fd)
@@ -825,14 +866,14 @@ def run_trial(trial, release, deadline, state, checkpoint, state_dir, cgroup_roo
         "exit_code": process.returncode if process is not None else None,
         "usage": usage, "failure": failure, "validation": validation,
         "adapter_claim": claim, **witness_evidence,
-        "adapter_result_sha256": sha256(adapter_report) if adapter_report.is_file() else None,
+        "adapter_result_sha256": raw_log_digest(adapter_report),
+        "validator_stdout_sha256": raw_log_digest(attempt / "validator-stdout.log"),
+        "validator_stderr_sha256": raw_log_digest(attempt / "validator-stderr.log"),
         "stdout_sha256": raw_log_digest(attempt / "stdout.log"),
         "stderr_sha256": raw_log_digest(attempt / "stderr.log"),
         "manifest_sha256": sha256(attempt / "run-manifest.json"),
     }
-    atomic_json(attempt / "result.json", completed)
-    item.update(completed)
-    atomic_json(checkpoint, state)
+    persist_terminal(attempt / "result.json", checkpoint, state, item, completed)
     return True
 
 
