@@ -1,0 +1,112 @@
+{
+  "ii": 4,
+  "register_count": 4,
+  "placements": [
+    {
+      "node": 1,
+      "pe": 7,
+      "cycle": 0,
+      "time": 0
+    },
+    {
+      "node": 0,
+      "pe": 15,
+      "cycle": 0,
+      "time": 0
+    },
+    {
+      "node": 4,
+      "pe": 15,
+      "cycle": 2,
+      "time": 2
+    },
+    {
+      "node": 3,
+      "pe": 15,
+      "cycle": 1,
+      "time": 1
+    },
+    {
+      "node": 2,
+      "pe": 7,
+      "cycle": 1,
+      "time": 1
+    },
+    {
+      "node": 5,
+      "pe": 14,
+      "cycle": 3,
+      "time": 3
+    }
+  ],
+  "register_allocation_returned": true,
+  "assembly_returned": true,
+  "instructions": [
+    {
+      "node": 1,
+      "pe": 7,
+      "cycle": 0,
+      "registers": [
+        -1,
+        "ROUT",
+        "ZERO",
+        -1
+      ]
+    },
+    {
+      "node": 2,
+      "pe": 7,
+      "cycle": 1,
+      "registers": [
+        -1,
+        "ROUT",
+        "1",
+        -1
+      ]
+    },
+    {
+      "node": 0,
+      "pe": 15,
+      "cycle": 0,
+      "registers": [
+        0,
+        "ROUT",
+        "R1",
+        -1
+      ]
+    },
+    {
+      "node": 4,
+      "pe": 15,
+      "cycle": 2,
+      "registers": [
+        -1,
+        "ROUT",
+        "R0",
+        -1
+      ]
+    },
+    {
+      "node": 3,
+      "pe": 15,
+      "cycle": 1,
+      "registers": [
+        -1,
+        "R0",
+        "CONST",
+        -1
+      ]
+    },
+    {
+      "node": 5,
+      "pe": 14,
+      "cycle": 3,
+      "registers": [
+        -1,
+        "RCR",
+        "R0",
+        -1
+      ]
+    }
+  ]
+}

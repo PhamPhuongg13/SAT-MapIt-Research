@@ -1,0 +1,42 @@
+{
+  "adapter_claim": "MAPPED",
+  "adapter_result_sha256": "7927eed3d19a5e151397df1efe860e8601a060240eae7f86e877a8b64ef33eba",
+  "cleanup_seconds": 0.066470596997533,
+  "comparison_eligible": true,
+  "completed_at": "2026-12-14T04:05:48.594401+00:00",
+  "execution_wall_seconds": 4.368652586999815,
+  "exit_code": 0,
+  "failure": null,
+  "release_sha256": "9776af25ce440ebc312562ca70ffe600f14097ee94d748961aa6404bbc579f77",
+  "started_at": "2026-12-14T04:05:44.127034+00:00",
+  "status": "MAPPED",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdout_sha256": "046e4320992724b47cb2448d11d81cbf219cad1983ec69fb80b1b59ed20da47b",
+  "trial_id": "prod2c-gsm1-lite-r03",
+  "usage": {
+    "cgroup.events": {
+      "frozen": 0,
+      "populated": 0
+    },
+    "cpu.stat": {
+      "core_sched.force_idle_usec": 0,
+      "system_usec": 27002,
+      "usage_usec": 4341395,
+      "user_usec": 4314393
+    },
+    "memory.events": {
+      "high": 0,
+      "low": 0,
+      "max": 0,
+      "oom": 0,
+      "oom_group_kill": 0,
+      "oom_kill": 0
+    },
+    "memory.peak": 56782848
+  },
+  "validated_ii": 4,
+  "validation": "VALID_PRE_RA_WITNESS",
+  "validator_exit_code": 0,
+  "validator_wall_seconds": 0.031871777995547745,
+  "witness_sha256": "fb819212e4783b1c9552a5e6d4a442d6d951e83d087348c918aa9a2004d0bf51"
+}

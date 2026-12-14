@@ -1,0 +1,60 @@
+REC 3
+RES 1
+
+ASAP Schedule
+0 1 
+3 2 
+4 
+5 
+
+
+ALAP Schedule
+0 
+3 
+4 1 
+2 5 
+
+
+Mobility Schedule
+0 1 
+3 1 2 
+4 1 2 
+2 5 
+
+II: 3
+nit 4/3= 1.3333333333333333= 2
+KMS
+[(0, 0), (0, 1), (1, 2), (1, 5)]
+[(0, 3), (0, 1), (0, 2)]
+[(0, 4), (0, 1), (0, 2)]
+Adding C1...
+Time: 0.178452730178833
+Adding C2...
+Time: 0.01607537269592285
+Adding C3...
+[0, 4]
+[0, 3]
+[1, 2]
+[3, 4]
+[4, 5]
+Adding back...
+[2, 1]
+[4, 0]
+Time: 0.11453938484191895
+SAT
+Node 0 on PE 5 at time 0 of it 0
+Node 4 on PE 5 at time 2 of it 0
+Node 3 on PE 9 at time 1 of it 0
+Node 2 on PE 1 at time 1 of it 0
+Node 5 on PE 1 at time 0 of it 1
+Node 1 on PE 0 at time 0 of it 0
+Kernel
+[ 0 5 1 ]
+[ 3 2 ]
+[ 4 ]
+Schedule
+[0, 1]
+[3, 2]
+[4]
+[5]
+Time: 0.01925945281982422

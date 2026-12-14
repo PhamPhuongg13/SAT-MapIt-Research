@@ -1,0 +1,18 @@
+{
+  "trial_id": "prod1-stringsearch1-research-r03",
+  "validation": "NOT_EVALUATED",
+  "mii": 2,
+  "lb": 2,
+  "ub": 2,
+  "horizon": 16,
+  "placement_vars": 1712,
+  "clauses": 580212,
+  "sat_calls": 1,
+  "unsat_calls": 0,
+  "examined_ii": [
+    2
+  ],
+  "proof_scope": "M_abstract_pre_RA_exact_min_ii",
+  "status": "MAPPED",
+  "ii": 2
+}

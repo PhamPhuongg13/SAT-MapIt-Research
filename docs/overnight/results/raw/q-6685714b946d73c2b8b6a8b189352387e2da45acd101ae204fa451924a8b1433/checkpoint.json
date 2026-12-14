@@ -1,0 +1,392 @@
+{
+  "cgroup_root": "/sys/fs/cgroup/user.slice/user-1002.slice/user@1002.service/app.slice",
+  "hard_deadline": "2026-12-14T06:30:29+00:00",
+  "release_sha256": "6685714b946d73c2b8b6a8b189352387e2da45acd101ae204fa451924a8b1433",
+  "trials": {
+    "prod2-gsm1-lite-r01": {
+      "adapter_claim": "MAPPED",
+      "adapter_result_sha256": "823b2e91cd75048cbcb581898d8c697eaa83bb4533bf8348f9006071cb763e05",
+      "cleanup_seconds": 0.06653412000014214,
+      "comparison_eligible": true,
+      "completed_at": "2026-12-14T03:27:53.198810+00:00",
+      "dispatched_at": "2026-12-14T03:27:48.691661+00:00",
+      "evidence": "prod2-gsm1-lite-r01/result.json",
+      "execution_wall_seconds": 4.368937758998072,
+      "exit_code": 0,
+      "failure": null,
+      "release_sha256": "6685714b946d73c2b8b6a8b189352387e2da45acd101ae204fa451924a8b1433",
+      "started_at": "2026-12-14T03:27:48.731113+00:00",
+      "status": "MAPPED",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "0c036cab5596bcc9f1c3c5eb260051b060da1cafa3259d10757f6b4739689efe",
+      "trial_id": "prod2-gsm1-lite-r01",
+      "usage": {
+        "cgroup.events": {
+          "frozen": 0,
+          "populated": 0
+        },
+        "cpu.stat": {
+          "core_sched.force_idle_usec": 0,
+          "system_usec": 32999,
+          "usage_usec": 4328900,
+          "user_usec": 4295901
+        },
+        "memory.events": {
+          "high": 0,
+          "low": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_group_kill": 0,
+          "oom_kill": 0
+        },
+        "memory.peak": 56725504
+      },
+      "validated_ii": 4,
+      "validation": "VALID_PRE_RA_WITNESS",
+      "validator_exit_code": 0,
+      "validator_wall_seconds": 0.03183831500064116,
+      "witness_sha256": "fb819212e4783b1c9552a5e6d4a442d6d951e83d087348c918aa9a2004d0bf51"
+    },
+    "prod2-gsm1-lite-r02": {
+      "status": "NOT_RUN"
+    },
+    "prod2-gsm1-lite-r03": {
+      "status": "NOT_RUN"
+    },
+    "prod2-gsm1-lite-r04": {
+      "status": "NOT_RUN"
+    },
+    "prod2-gsm1-lite-r05": {
+      "status": "NOT_RUN"
+    },
+    "prod2-gsm1-lite-r06": {
+      "status": "NOT_RUN"
+    },
+    "prod2-gsm1-lite-r07": {
+      "status": "NOT_RUN"
+    },
+    "prod2-gsm1-lite-r08": {
+      "status": "NOT_RUN"
+    },
+    "prod2-gsm1-lite-r09": {
+      "status": "NOT_RUN"
+    },
+    "prod2-gsm1-lite-r10": {
+      "status": "NOT_RUN"
+    },
+    "prod2-gsm1-research-r01": {
+      "adapter_claim": "MAPPED",
+      "adapter_result_sha256": "042cfa5e9e3e992b23360da0ffc2700b5cda4f7fefa137de9cf135959f92fa88",
+      "cleanup_seconds": 0.06669421100377804,
+      "comparison_eligible": true,
+      "completed_at": "2026-12-14T03:42:59.141127+00:00",
+      "dispatched_at": "2026-12-14T03:28:00.638690+00:00",
+      "evidence": "prod2-gsm1-research-r01/result.json",
+      "execution_wall_seconds": 898.3629961289989,
+      "exit_code": 0,
+      "failure": null,
+      "release_sha256": "6685714b946d73c2b8b6a8b189352387e2da45acd101ae204fa451924a8b1433",
+      "started_at": "2026-12-14T03:28:00.679240+00:00",
+      "status": "MAPPED",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "trial_id": "prod2-gsm1-research-r01",
+      "usage": {
+        "cgroup.events": {
+          "frozen": 0,
+          "populated": 0
+        },
+        "cpu.stat": {
+          "core_sched.force_idle_usec": 0,
+          "system_usec": 3449790,
+          "usage_usec": 898277571,
+          "user_usec": 894827780
+        },
+        "memory.events": {
+          "high": 0,
+          "low": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_group_kill": 0,
+          "oom_kill": 0
+        },
+        "memory.peak": 1571450880
+      },
+      "validated_ii": 4,
+      "validation": "VALID_PRE_RA_WITNESS",
+      "validator_exit_code": 0,
+      "validator_wall_seconds": 0.03182779600319918,
+      "witness_sha256": "52c65a19977fb9cb8a0a201468880278df3cfbce7bf4d584a94f0ca1307ca3a8"
+    },
+    "prod2-gsm1-research-r02": {
+      "status": "NOT_RUN"
+    },
+    "prod2-gsm1-research-r03": {
+      "status": "NOT_RUN"
+    },
+    "prod2-gsm1-research-r04": {
+      "status": "NOT_RUN"
+    },
+    "prod2-gsm1-research-r05": {
+      "status": "NOT_RUN"
+    },
+    "prod2-gsm1-research-r06": {
+      "status": "NOT_RUN"
+    },
+    "prod2-gsm1-research-r07": {
+      "status": "NOT_RUN"
+    },
+    "prod2-gsm1-research-r08": {
+      "status": "NOT_RUN"
+    },
+    "prod2-gsm1-research-r09": {
+      "status": "NOT_RUN"
+    },
+    "prod2-gsm1-research-r10": {
+      "status": "NOT_RUN"
+    },
+    "prod2-sha-transform1-lite-r01": {
+      "adapter_claim": "MAPPED",
+      "adapter_result_sha256": "54263f634273e779f3516abffda59f040a0117bd0a74b3bfa684d3d9c07d72c9",
+      "cleanup_seconds": 0.16738663599971915,
+      "comparison_eligible": true,
+      "completed_at": "2026-12-14T03:28:00.473239+00:00",
+      "dispatched_at": "2026-12-14T03:27:53.351289+00:00",
+      "evidence": "prod2-sha-transform1-lite-r01/result.json",
+      "execution_wall_seconds": 6.882499769999413,
+      "exit_code": 0,
+      "failure": null,
+      "release_sha256": "6685714b946d73c2b8b6a8b189352387e2da45acd101ae204fa451924a8b1433",
+      "started_at": "2026-12-14T03:27:53.390999+00:00",
+      "status": "MAPPED",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "69a909f934e7ec858f41670a5d675ee8e4bc1a591df8d81763c79e422313a4cc",
+      "trial_id": "prod2-sha-transform1-lite-r01",
+      "usage": {
+        "cgroup.events": {
+          "frozen": 0,
+          "populated": 0
+        },
+        "cpu.stat": {
+          "core_sched.force_idle_usec": 0,
+          "system_usec": 38001,
+          "usage_usec": 6844356,
+          "user_usec": 6806354
+        },
+        "memory.events": {
+          "high": 0,
+          "low": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_group_kill": 0,
+          "oom_kill": 0
+        },
+        "memory.peak": 74895360
+      },
+      "validated_ii": 3,
+      "validation": "VALID_PRE_RA_WITNESS",
+      "validator_exit_code": 0,
+      "validator_wall_seconds": 0.03193765900505241,
+      "witness_sha256": "77287bdad47fa2c8232e1bfb7077e3a4dbb6d898f394cb62333510410e00f436"
+    },
+    "prod2-sha-transform1-lite-r02": {
+      "status": "NOT_RUN"
+    },
+    "prod2-sha-transform1-lite-r03": {
+      "status": "NOT_RUN"
+    },
+    "prod2-sha-transform1-lite-r04": {
+      "status": "NOT_RUN"
+    },
+    "prod2-sha-transform1-lite-r05": {
+      "status": "NOT_RUN"
+    },
+    "prod2-sha-transform1-lite-r06": {
+      "status": "NOT_RUN"
+    },
+    "prod2-sha-transform1-lite-r07": {
+      "status": "NOT_RUN"
+    },
+    "prod2-sha-transform1-lite-r08": {
+      "status": "NOT_RUN"
+    },
+    "prod2-sha-transform1-lite-r09": {
+      "status": "NOT_RUN"
+    },
+    "prod2-sha-transform1-lite-r10": {
+      "status": "NOT_RUN"
+    },
+    "prod2-sha-transform1-research-r01": {
+      "status": "NOT_RUN"
+    },
+    "prod2-sha-transform1-research-r02": {
+      "status": "NOT_RUN"
+    },
+    "prod2-sha-transform1-research-r03": {
+      "status": "NOT_RUN"
+    },
+    "prod2-sha-transform1-research-r04": {
+      "status": "NOT_RUN"
+    },
+    "prod2-sha-transform1-research-r05": {
+      "status": "NOT_RUN"
+    },
+    "prod2-sha-transform1-research-r06": {
+      "status": "NOT_RUN"
+    },
+    "prod2-sha-transform1-research-r07": {
+      "status": "NOT_RUN"
+    },
+    "prod2-sha-transform1-research-r08": {
+      "status": "NOT_RUN"
+    },
+    "prod2-sha-transform1-research-r09": {
+      "status": "NOT_RUN"
+    },
+    "prod2-sha-transform1-research-r10": {
+      "status": "NOT_RUN"
+    },
+    "prod2-sha11-lite-r01": {
+      "adapter_claim": "MAPPED",
+      "adapter_result_sha256": "e1b42362ddc5df9c6ce03636be318745a625ae1b29baff10e0d3add7d9af9a9c",
+      "cleanup_seconds": 0.21727746099350043,
+      "comparison_eligible": true,
+      "completed_at": "2026-12-14T03:43:08.812433+00:00",
+      "dispatched_at": "2026-12-14T03:42:59.293104+00:00",
+      "evidence": "prod2-sha11-lite-r01/result.json",
+      "execution_wall_seconds": 9.230189112000517,
+      "exit_code": 0,
+      "failure": null,
+      "release_sha256": "6685714b946d73c2b8b6a8b189352387e2da45acd101ae204fa451924a8b1433",
+      "started_at": "2026-12-14T03:42:59.332763+00:00",
+      "status": "MAPPED",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "2ae17c14e1dbd831c2e6384b18d43d49f7560a1f3e766001752ac511cde5c961",
+      "trial_id": "prod2-sha11-lite-r01",
+      "usage": {
+        "cgroup.events": {
+          "frozen": 0,
+          "populated": 0
+        },
+        "cpu.stat": {
+          "core_sched.force_idle_usec": 0,
+          "system_usec": 59999,
+          "usage_usec": 9218992,
+          "user_usec": 9158992
+        },
+        "memory.events": {
+          "high": 0,
+          "low": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_group_kill": 0,
+          "oom_kill": 0
+        },
+        "memory.peak": 149172224
+      },
+      "validated_ii": 8,
+      "validation": "VALID_PRE_RA_WITNESS",
+      "validator_exit_code": 0,
+      "validator_wall_seconds": 0.031794966002053116,
+      "witness_sha256": "ddda5652337cbee0ca9104671f2e339db610d7c8ca799136999929603c02b94e"
+    },
+    "prod2-sha11-lite-r02": {
+      "status": "NOT_RUN"
+    },
+    "prod2-sha11-lite-r03": {
+      "status": "NOT_RUN"
+    },
+    "prod2-sha11-lite-r04": {
+      "status": "NOT_RUN"
+    },
+    "prod2-sha11-lite-r05": {
+      "status": "NOT_RUN"
+    },
+    "prod2-sha11-lite-r06": {
+      "status": "NOT_RUN"
+    },
+    "prod2-sha11-lite-r07": {
+      "status": "NOT_RUN"
+    },
+    "prod2-sha11-lite-r08": {
+      "status": "NOT_RUN"
+    },
+    "prod2-sha11-lite-r09": {
+      "status": "NOT_RUN"
+    },
+    "prod2-sha11-lite-r10": {
+      "status": "NOT_RUN"
+    },
+    "prod2-sha11-research-r01": {
+      "adapter_claim": null,
+      "adapter_result_sha256": null,
+      "cleanup_seconds": 0.11759758799598785,
+      "comparison_eligible": false,
+      "completed_at": "2026-12-14T03:44:25.989668+00:00",
+      "dispatched_at": "2026-12-14T03:43:08.976319+00:00",
+      "evidence": "prod2-sha11-research-r01/result.json",
+      "execution_wall_seconds": 76.85662198900536,
+      "exit_code": -9,
+      "failure": null,
+      "release_sha256": "6685714b946d73c2b8b6a8b189352387e2da45acd101ae204fa451924a8b1433",
+      "started_at": "2026-12-14T03:43:09.015401+00:00",
+      "status": "OOM",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "trial_id": "prod2-sha11-research-r01",
+      "usage": {
+        "cgroup.events": {
+          "frozen": 0,
+          "populated": 0
+        },
+        "cpu.stat": {
+          "core_sched.force_idle_usec": 0,
+          "system_usec": 3308564,
+          "usage_usec": 76830102,
+          "user_usec": 73521538
+        },
+        "memory.events": {
+          "high": 0,
+          "low": 0,
+          "max": 35,
+          "oom": 1,
+          "oom_group_kill": 0,
+          "oom_kill": 1
+        },
+        "memory.peak": 8589934592
+      },
+      "validated_ii": null,
+      "validation": "NOT_EVALUATED",
+      "validator_exit_code": null,
+      "validator_wall_seconds": null,
+      "witness_sha256": null
+    },
+    "prod2-sha11-research-r02": {
+      "status": "NOT_RUN"
+    },
+    "prod2-sha11-research-r03": {
+      "status": "NOT_RUN"
+    },
+    "prod2-sha11-research-r04": {
+      "status": "NOT_RUN"
+    },
+    "prod2-sha11-research-r05": {
+      "status": "NOT_RUN"
+    },
+    "prod2-sha11-research-r06": {
+      "status": "NOT_RUN"
+    },
+    "prod2-sha11-research-r07": {
+      "status": "NOT_RUN"
+    },
+    "prod2-sha11-research-r08": {
+      "status": "NOT_RUN"
+    },
+    "prod2-sha11-research-r09": {
+      "status": "NOT_RUN"
+    },
+    "prod2-sha11-research-r10": {
+      "status": "NOT_RUN"
+    }
+  }
+}

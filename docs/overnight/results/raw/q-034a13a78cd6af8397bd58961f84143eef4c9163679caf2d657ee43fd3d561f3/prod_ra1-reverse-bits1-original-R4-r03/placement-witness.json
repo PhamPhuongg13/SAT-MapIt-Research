@@ -1,0 +1,163 @@
+{
+  "ii": 3,
+  "register_count": 4,
+  "placements": [
+    {
+      "node": 8,
+      "pe": 12,
+      "cycle": 2,
+      "time": 2
+    },
+    {
+      "node": 6,
+      "pe": 4,
+      "cycle": 2,
+      "time": 2
+    },
+    {
+      "node": 5,
+      "pe": 2,
+      "cycle": 2,
+      "time": 2
+    },
+    {
+      "node": 3,
+      "pe": 2,
+      "cycle": 1,
+      "time": 1
+    },
+    {
+      "node": 4,
+      "pe": 3,
+      "cycle": 1,
+      "time": 1
+    },
+    {
+      "node": 7,
+      "pe": 15,
+      "cycle": 1,
+      "time": 1
+    },
+    {
+      "node": 0,
+      "pe": 14,
+      "cycle": 0,
+      "time": 0
+    },
+    {
+      "node": 1,
+      "pe": 15,
+      "cycle": 0,
+      "time": 0
+    },
+    {
+      "node": 2,
+      "pe": 0,
+      "cycle": 0,
+      "time": 0
+    }
+  ],
+  "register_allocation_returned": true,
+  "assembly_returned": true,
+  "instructions": [
+    {
+      "node": 8,
+      "pe": 12,
+      "cycle": 2,
+      "registers": [
+        -1,
+        "RCL",
+        "R0",
+        -1
+      ]
+    },
+    {
+      "node": 6,
+      "pe": 4,
+      "cycle": 2,
+      "registers": [
+        -1,
+        "RCT",
+        "1",
+        -1
+      ]
+    },
+    {
+      "node": 5,
+      "pe": 2,
+      "cycle": 2,
+      "registers": [
+        -1,
+        "ROUT",
+        "RCR",
+        -1
+      ]
+    },
+    {
+      "node": 3,
+      "pe": 2,
+      "cycle": 1,
+      "registers": [
+        -1,
+        "RCT",
+        "1",
+        -1
+      ]
+    },
+    {
+      "node": 4,
+      "pe": 3,
+      "cycle": 1,
+      "registers": [
+        -1,
+        "RCR",
+        "1",
+        -1
+      ]
+    },
+    {
+      "node": 7,
+      "pe": 15,
+      "cycle": 1,
+      "registers": [
+        -1,
+        "ROUT",
+        "1",
+        -1
+      ]
+    },
+    {
+      "node": 1,
+      "pe": 15,
+      "cycle": 0,
+      "registers": [
+        -1,
+        "ROUT",
+        "ZERO",
+        -1
+      ]
+    },
+    {
+      "node": 0,
+      "pe": 14,
+      "cycle": 0,
+      "registers": [
+        -1,
+        "RCB",
+        "ZERO",
+        -1
+      ]
+    },
+    {
+      "node": 2,
+      "pe": 0,
+      "cycle": 0,
+      "registers": [
+        -1,
+        "RCB",
+        -1,
+        -1
+      ]
+    }
+  ]
+}

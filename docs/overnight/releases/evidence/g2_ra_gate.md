@@ -1,0 +1,1 @@
+G2 Environment PASS_G2_SCOPE: commit 6700048d2b7d597d9f98631a5532988383aacdd1, score 92/100, 0 HIGH/CRITICAL, 33/33 VM tests.

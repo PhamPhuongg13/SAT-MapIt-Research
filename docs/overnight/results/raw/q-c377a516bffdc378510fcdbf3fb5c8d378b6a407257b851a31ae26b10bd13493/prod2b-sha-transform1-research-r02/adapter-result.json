@@ -1,0 +1,19 @@
+{
+  "trial_id": "prod2b-sha-transform1-research-r02",
+  "validation": "NOT_EVALUATED",
+  "mii": 2,
+  "lb": 2,
+  "ub": 3,
+  "horizon": 21,
+  "placement_vars": 3216,
+  "clauses": 3032290,
+  "sat_calls": 2,
+  "unsat_calls": 1,
+  "examined_ii": [
+    2,
+    3
+  ],
+  "proof_scope": "M_abstract_pre_RA_exact_min_ii",
+  "status": "MAPPED",
+  "ii": 3
+}

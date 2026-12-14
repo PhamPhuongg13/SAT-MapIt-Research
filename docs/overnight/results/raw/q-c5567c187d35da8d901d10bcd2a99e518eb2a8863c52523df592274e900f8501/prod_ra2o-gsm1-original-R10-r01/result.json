@@ -1,0 +1,42 @@
+{
+  "adapter_claim": "MAPPED",
+  "adapter_result_sha256": "07dce536f766f64dbe955ebad069ea80da92ccd10ff94a73c0c0c5e4c8959a09",
+  "cleanup_seconds": 0.21707424199848901,
+  "comparison_eligible": true,
+  "completed_at": "2026-12-14T05:10:44.673092+00:00",
+  "execution_wall_seconds": 4.218135978000646,
+  "exit_code": 0,
+  "failure": null,
+  "release_sha256": "c5567c187d35da8d901d10bcd2a99e518eb2a8863c52523df592274e900f8501",
+  "started_at": "2026-12-14T05:10:40.205670+00:00",
+  "status": "MAPPED",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdout_sha256": "5de9ac829c5bd694dccc44591756db4bb86b022edf58d6c226217f04b6e7f7fe",
+  "trial_id": "prod_ra2o-gsm1-original-R10-r01",
+  "usage": {
+    "cgroup.events": {
+      "frozen": 0,
+      "populated": 0
+    },
+    "cpu.stat": {
+      "core_sched.force_idle_usec": 0,
+      "system_usec": 30001,
+      "usage_usec": 4193245,
+      "user_usec": 4163243
+    },
+    "memory.events": {
+      "high": 0,
+      "low": 0,
+      "max": 0,
+      "oom": 0,
+      "oom_group_kill": 0,
+      "oom_kill": 0
+    },
+    "memory.peak": 59768832
+  },
+  "validated_ii": 4,
+  "validation": "VALID_PRE_RA_WITNESS",
+  "validator_exit_code": 0,
+  "validator_wall_seconds": 0.03181223099818453,
+  "witness_sha256": "8723317bcf00361765017cfa39200649e2ceee9b792f602ff580ed7746f1d817"
+}

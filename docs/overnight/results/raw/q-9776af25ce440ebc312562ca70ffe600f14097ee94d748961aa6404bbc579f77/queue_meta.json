@@ -1,0 +1,7 @@
+{
+  "phase": "production",
+  "batch_id": "g6_pre_ra_gsm1_r02_r10",
+  "research_tool": "research-stage4",
+  "release_file": "prod_g6_gsm1_r02_r10.json",
+  "release_sha256": "9776af25ce440ebc312562ca70ffe600f14097ee94d748961aa6404bbc579f77"
+}

@@ -1,0 +1,19 @@
+{
+  "trial_id": "prod2c-gsm1-research-r04",
+  "validation": "NOT_EVALUATED",
+  "mii": 3,
+  "lb": 3,
+  "ub": 4,
+  "horizon": 24,
+  "placement_vars": 3104,
+  "clauses": 6016634,
+  "sat_calls": 2,
+  "unsat_calls": 1,
+  "examined_ii": [
+    3,
+    4
+  ],
+  "proof_scope": "M_abstract_pre_RA_exact_min_ii",
+  "status": "MAPPED",
+  "ii": 4
+}

@@ -1,0 +1,42 @@
+{
+  "adapter_claim": "MAPPED",
+  "adapter_result_sha256": "8b9795be537be8373749bf40e2d8d9ac782a91ba7b0c5d098a87bf78727d27d9",
+  "cleanup_seconds": 0.06760138500249013,
+  "comparison_eligible": true,
+  "completed_at": "2026-12-14T05:41:52.483230+00:00",
+  "execution_wall_seconds": 7.175320185000601,
+  "exit_code": 0,
+  "failure": null,
+  "release_sha256": "6bd03e69b474d562d782c566e785c3d29c9c07dfeb4b81ce02b3ee1e2df08da1",
+  "started_at": "2026-12-14T05:41:45.208082+00:00",
+  "status": "MAPPED",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdout_sha256": "60057ef0f8d4f6bbc283bec5e9cc5c5ee189edec8e291172b923576e58efc0c9",
+  "trial_id": "prod_ra2s-sha-transform1-original-R4-r03",
+  "usage": {
+    "cgroup.events": {
+      "frozen": 0,
+      "populated": 0
+    },
+    "cpu.stat": {
+      "core_sched.force_idle_usec": 0,
+      "system_usec": 36001,
+      "usage_usec": 7166380,
+      "user_usec": 7130378
+    },
+    "memory.events": {
+      "high": 0,
+      "low": 0,
+      "max": 0,
+      "oom": 0,
+      "oom_group_kill": 0,
+      "oom_kill": 0
+    },
+    "memory.peak": 79253504
+  },
+  "validated_ii": 3,
+  "validation": "VALID_PRE_RA_WITNESS",
+  "validator_exit_code": 0,
+  "validator_wall_seconds": 0.031841851996432524,
+  "witness_sha256": "f5febb7048741326da4576d183fe30959479938ce905f8a0681d8fc7e21e1d03"
+}

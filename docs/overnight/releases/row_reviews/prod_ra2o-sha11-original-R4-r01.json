@@ -1,0 +1,22 @@
+{
+  "adapter_sha256": "b19e2da484bdabdcd388ce753bf180958cc46493a000b9946e44299275e180ef",
+  "architecture_sha256": "38e797e08fa6d788639c4ab342cd15871912d4a75807f49c40a514c5c4158ffc",
+  "argv_sha256": "8fcd007a2503f4442d9c09f32582eac2ac0756935d61c9e692f3a6eac029713d",
+  "candidate_id": "sha11",
+  "cohort": "INDEPENDENT_EVALUATION",
+  "contract_id": "original-research-stage4-ra-v1",
+  "graph_sha256": "204d425bb4ad2cd6eb791d1da05d2e15da39c5b1c6bb625e966fc382b7f00239",
+  "ii_comparable": true,
+  "interpreter_sha256": "badbe6a9bedb0a7c3ac0effa50119a7b55c20437fb921c67f871052f5d6467b9",
+  "mapper_sha256": "b2710bf6c2bd3abc3217c675b0c8ec2ce93a18bbdc5edad054e15e3f2b16a8c4",
+  "nodes_sha256": "513f5680611b3e1f210b837e4bf7bf2e3a652d87c7bd605f75da0d11d04b4d3b",
+  "paper_input_verified": false,
+  "register_count": 4,
+  "review_id": "g3-full-ra-sha11-original-R4-v1",
+  "reviewer": "Codex + AGY Independent G3 Full-RA Reviewer",
+  "runtime_comparable": false,
+  "trial_id": "prod_ra2o-sha11-original-R4-r01",
+  "trial_index": 7,
+  "validator_argv_sha256": "b8cfd14dbfc63c40f2267590306f1b3e07cbcbc7f474e6fdf627393419553dc3",
+  "validator_sha256": "d6a723e2ebf649aaa3c7a6cabdc8071cde4b445afd5073a14b1c9f836b4104b6"
+}

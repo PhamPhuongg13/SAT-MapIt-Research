@@ -1,19 +1,19 @@
-# Benchmark provenance status
+# Benchmark Provenance Report (`2026-12-14`)
 
-The accepted Stage 5A audit closure (`c8343553d1029b19d668d798c1c1b8c3abd0776c`) reports 94/100 for its declared research-audit scope. It is not an execution authorization and does not establish the identity of any graph used in DATE 2023.
+- **Approved Stage 5A Closure (`c8343553d1029b19d668d798c1c1b8c3abd0776c`):** `94/100 APPROVED` (research provenance only; establishes zero verified DATE 2023 input identity).
+- **Controlled Evaluation Scope:** Following the owner scope clarification, comparative runs on `cgra` use authoritative public DFGs pinned from `SAT-MapIt-Lite` (`65f042e4f1e8cf488b366cbc58a5daeea9a308f4`) and `SAT-MapIt Original` (`4c2b09452f6cfccd708449da9a2630a39fd32833`) strictly under cohort `INDEPENDENT_EVALUATION`.
 
-| Evidence group | Count | Status |
+| Evidence Group | Count | Decision / Status |
 |---|---:|---|
-| Published DATE 2023 rows transcribed | 44 | Reference values retained in a separate published cohort. |
-| DATE-specific rerun blockers | 44 | BLOCKED; no row-linked source graph/loop and full run provenance. |
-| Unresolved paper input records | 11 | UNVERIFIED; no substituted graph. |
-| Public graph candidates reviewed | 24 | Candidate evidence only; none confirmed as a DATE run input. |
-| Eligible comparison rows | 0 | No independent same-graph, architecture, revision, and output-contract approval. |
-| New measured trials / matched pairs | 0 / 0 | No performance result is reported. |
-| PathSeeker | 1 implementation identity | BLOCKED pending official implementation and revision evidence. |
+| Published DATE 2023 rows transcribed | 44 | Preserved untouched in `02_Published_DATE_2023` (`PUBLISHED_DATE_2023`) |
+| DATE-specific rerun blockers | 44 | `BLOCKED` (unresolved historical loop/IR extraction and hardware/protocol metadata) |
+| Unresolved historical paper input records | 11 | `UNVERIFIED`; zero substitution into `PUBLISHED_DATE_2023` |
+| Public graph candidates reviewed | 24 | Documented in `01_Benchmark_Provenance` / `benchmark_provenance.csv` |
+| Authoritative public legacy DFGs executed (`4x4` torus) | 6 | `bit-count1`, `reverse-bits1`, `stringsearch1`, `sha-transform1`, `gsm1`, `sha11` (all 42 role files verified by exact SHA-256) |
+| Excluded legacy DFG | 1 | `isqrt321` (`EXCLUDED` in `14_Blockers`: contains duplicate ordered edge pair `dup=1`) |
+| Executed / validated trials on `cgra` | 145 / 139 | 16 executed queues (`215` raw ledger rows including `6 OOM`, `70 NOT_RUN`) |
+| Eligible matched II comparison groups (production) | 11 | 5 pre-RA (`Lite` vs `Research Stage 4`) + 6 full-RA (`Original` vs `Research Stage 4`, `R in {4, 10}`): **2 wins, 9 ties, 0 losses** |
+| Eligible matched runtime speedup groups | 0 | `runtime_comparable = false` across both contracts (distinct search/RA algorithms) |
+| PathSeeker | 1 | `BLOCKED` (no authenticated runnable author revision or entrypoint) |
 
-Authoritative source URLs, revisions, original file paths, checksums, loop/extraction evidence where known, architecture compatibility, publication identity and blockers are in `results/benchmark_provenance.csv` and `results/blocked_rows.csv`. Published values stay in `results/published_date_2023.csv`. The distinction between `PUBLISHED_DATE_2023`, common-VM evaluation cohorts and unresolved input candidates is maintained in the workbook and CSVs.
-
-No DFG was invented or converted for a comparison. The overnight smoke tests use only pinned upstream smoke fixtures and are not DATE reproduction. Timeout is not classified as UNSAT. No mapper is called optimal without a proof of the required scope.
-
-See `results/RESULT_ANALYSIS.md` and `results/SHA256SUMS` for workbook/export integrity checks. The 19-sheet workbook follows the provided reference structure; new trial and comparison result tables remain empty.
+Full hashes (`SHA256SUMS`), 19-sheet ledger (`SAT_MapIt_Benchmark_Results.xlsx`), raw trial JSONL (`raw_trials.jsonl`), and contracts (`docs/overnight/g3/`) maintain complete separation between `PUBLISHED_DATE_2023`, `INDEPENDENT_EVALUATION (pilot)`, `INDEPENDENT_EVALUATION (production)` pre-RA, and `INDEPENDENT_EVALUATION (production, full-RA)`.

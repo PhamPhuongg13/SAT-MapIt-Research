@@ -1,0 +1,72 @@
+{
+  "cgroup_root": "/sys/fs/cgroup/user.slice/user-1002.slice/user@1002.service/app.slice",
+  "hard_deadline": "2026-12-14T06:30:29+00:00",
+  "release_sha256": "aa953e0799b73d42bb32574978e28fbd8031a150c6bece74f83cfa93d68c8938",
+  "trials": {
+    "prod_ra2r-gsm1-research-R10-r01": {
+      "status": "NOT_RUN"
+    },
+    "prod_ra2r-gsm1-research-R4-r01": {
+      "status": "NOT_RUN"
+    },
+    "prod_ra2r-sha-transform1-research-R10-r01": {
+      "status": "NOT_RUN"
+    },
+    "prod_ra2r-sha-transform1-research-R4-r01": {
+      "status": "NOT_RUN"
+    },
+    "prod_ra2r-sha11-research-R10-r01": {
+      "status": "NOT_RUN"
+    },
+    "prod_ra2r-sha11-research-R4-r01": {
+      "status": "NOT_RUN"
+    },
+    "prod_ra2r-stringsearch1-research-R10-r01": {
+      "status": "NOT_RUN"
+    },
+    "prod_ra2r-stringsearch1-research-R4-r01": {
+      "adapter_claim": null,
+      "adapter_result_sha256": null,
+      "cleanup_seconds": 0.2177899599992088,
+      "comparison_eligible": false,
+      "completed_at": "2026-12-14T05:12:32.354198+00:00",
+      "dispatched_at": "2026-12-14T05:11:21.158359+00:00",
+      "evidence": "prod_ra2r-stringsearch1-research-R4-r01/result.json",
+      "execution_wall_seconds": 70.93707242300297,
+      "exit_code": -9,
+      "failure": null,
+      "release_sha256": "aa953e0799b73d42bb32574978e28fbd8031a150c6bece74f83cfa93d68c8938",
+      "started_at": "2026-12-14T05:11:21.199288+00:00",
+      "status": "OOM",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "trial_id": "prod_ra2r-stringsearch1-research-R4-r01",
+      "usage": {
+        "cgroup.events": {
+          "frozen": 0,
+          "populated": 0
+        },
+        "cpu.stat": {
+          "core_sched.force_idle_usec": 0,
+          "system_usec": 3361670,
+          "usage_usec": 70872135,
+          "user_usec": 67510464
+        },
+        "memory.events": {
+          "high": 0,
+          "low": 0,
+          "max": 35,
+          "oom": 1,
+          "oom_group_kill": 0,
+          "oom_kill": 1
+        },
+        "memory.peak": 8589934592
+      },
+      "validated_ii": null,
+      "validation": "NOT_EVALUATED",
+      "validator_exit_code": null,
+      "validator_wall_seconds": null,
+      "witness_sha256": null
+    }
+  }
+}

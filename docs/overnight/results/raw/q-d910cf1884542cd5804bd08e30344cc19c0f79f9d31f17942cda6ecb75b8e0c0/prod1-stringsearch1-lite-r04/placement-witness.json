@@ -1,0 +1,95 @@
+{
+  "ii": 2,
+  "placements": [
+    {
+      "node": 12,
+      "pe": 13,
+      "cycle": 1,
+      "time": 1
+    },
+    {
+      "node": 4,
+      "pe": 1,
+      "cycle": 1,
+      "time": 3
+    },
+    {
+      "node": 1,
+      "pe": 10,
+      "cycle": 1,
+      "time": 3
+    },
+    {
+      "node": 10,
+      "pe": 5,
+      "cycle": 1,
+      "time": 5
+    },
+    {
+      "node": 11,
+      "pe": 9,
+      "cycle": 1,
+      "time": 7
+    },
+    {
+      "node": 58,
+      "pe": 14,
+      "cycle": 1,
+      "time": 1
+    },
+    {
+      "node": 7,
+      "pe": 12,
+      "cycle": 1,
+      "time": 5
+    },
+    {
+      "node": 3,
+      "pe": 13,
+      "cycle": 0,
+      "time": 2
+    },
+    {
+      "node": 0,
+      "pe": 14,
+      "cycle": 0,
+      "time": 0
+    },
+    {
+      "node": 14,
+      "pe": 1,
+      "cycle": 0,
+      "time": 2
+    },
+    {
+      "node": 8,
+      "pe": 8,
+      "cycle": 0,
+      "time": 6
+    },
+    {
+      "node": 2,
+      "pe": 10,
+      "cycle": 0,
+      "time": 6
+    },
+    {
+      "node": 6,
+      "pe": 0,
+      "cycle": 0,
+      "time": 4
+    },
+    {
+      "node": 13,
+      "pe": 9,
+      "cycle": 0,
+      "time": 4
+    },
+    {
+      "node": 9,
+      "pe": 6,
+      "cycle": 0,
+      "time": 4
+    }
+  ]
+}

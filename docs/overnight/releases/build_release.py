@@ -293,7 +293,10 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--pins", type=Path, required=True)
     parser.add_argument("--out", type=Path, required=True)
-    parser.add_argument("--mode", choices=("pilot", "prod_v1", "prod_v2"), required=True)
+    parser.add_argument("--mode", choices=("pilot", "prod_v1", "prod_v2", "custom"), required=True)
+    parser.add_argument("--rows", nargs="+", default=None)
+    parser.add_argument("--prefix", default=None)
+    parser.add_argument("--rep-start", type=int, default=1)
     parser.add_argument("--reps", type=int, default=10)
     parser.add_argument("--timeout", type=int, default=4000)
     parser.add_argument("--research-tool", choices=("research", "research-stage4"), default="research-stage4")
@@ -318,19 +321,27 @@ def main():
                 "stringsearch1", mapper, args.contract_id, args.candidate_key,
                 args.timeout, idx, adapter_rev, research_tool=args.research_tool,
             ))
-    elif args.mode in ("prod_v1", "prod_v2"):
-        rows = (["stringsearch1", "bit-count1", "reverse-bits1"]
-                if args.mode == "prod_v1"
-                else ["gsm1", "sha-transform1", "sha11"])
+    elif args.mode in ("prod_v1", "prod_v2", "custom"):
+        if args.mode == "prod_v1":
+            rows = ["stringsearch1", "bit-count1", "reverse-bits1"]
+            default_prefix = "prod1"
+        elif args.mode == "prod_v2":
+            rows = ["gsm1", "sha-transform1", "sha11"]
+            default_prefix = "prod2"
+        else:
+            if not args.rows:
+                raise ValueError("--rows required for custom mode")
+            rows = args.rows
+            default_prefix = "prod3"
+        prefix = args.prefix or default_prefix
         rng = random.Random(2023)
         pairs = []
-        for rep in range(1, args.reps + 1):
+        for rep in range(args.rep_start, args.rep_start + args.reps):
             block = [(row_id, mapper) for row_id in rows for mapper in ("lite", "research")]
             rng.shuffle(block)
             for row_id, mapper in block:
                 pairs.append((rep, row_id, mapper))
         for idx, (rep, row_id, mapper) in enumerate(pairs, start=1):
-            prefix = "prod1" if args.mode == "prod_v1" else "prod2"
             trials.append(make_trial(
                 pins, releases_dir, f"{prefix}-{row_id}-{mapper}-r{rep:02d}",
                 row_id, mapper, args.contract_id, args.candidate_key,

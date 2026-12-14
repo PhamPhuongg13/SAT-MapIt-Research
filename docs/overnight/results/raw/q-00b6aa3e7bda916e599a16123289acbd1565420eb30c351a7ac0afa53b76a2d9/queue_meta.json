@@ -1,0 +1,7 @@
+{
+  "phase": "pilot",
+  "batch_id": "pilot_stage4",
+  "research_tool": "research-stage4",
+  "release_file": "pilot_g5_stage4_release.json",
+  "release_sha256": "00b6aa3e7bda916e599a16123289acbd1565420eb30c351a7ac0afa53b76a2d9"
+}

@@ -1,9 +1,17 @@
 """Ingest immutable supervisor trial outputs for G7 workbook and CSV exports."""
 
+from datetime import datetime
 import hashlib
 import json
 from pathlib import Path
 import statistics
+
+
+def _ms_utc(ts: str | None) -> str | None:
+    if not ts:
+        return None
+    dt = datetime.fromisoformat(ts.replace("Z", "+00:00"))
+    return dt.replace(microsecond=(dt.microsecond // 1000) * 1000).isoformat().replace("+00:00", "Z")
 
 
 def _argv_flag(argv: list[str], name: str) -> str | None:
@@ -143,8 +151,8 @@ def load_queue_records(raw_root: Path) -> list[dict]:
                 "command": " ".join(spec.get("argv", [])) if spec.get("argv") else None,
                 "vm_identity": release.get("vm_hostname", "cgra"),
                 "environment_sha256": inv.get("interpreter_sha256"),
-                "started_utc": result.get("started_at"),
-                "ended_utc": result.get("completed_at"),
+                "started_utc": _ms_utc(result.get("started_at")),
+                "ended_utc": _ms_utc(result.get("completed_at")),
                 "exit_code": result.get("exit_code"),
                 "status": status,
                 "II": ii_val,

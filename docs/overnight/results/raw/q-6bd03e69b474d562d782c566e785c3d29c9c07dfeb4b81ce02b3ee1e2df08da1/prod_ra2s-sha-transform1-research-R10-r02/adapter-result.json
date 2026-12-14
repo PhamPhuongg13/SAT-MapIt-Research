@@ -1,0 +1,19 @@
+{
+  "trial_id": "prod_ra2s-sha-transform1-research-R10-r02",
+  "validation": "NOT_EVALUATED",
+  "status": "MAPPED",
+  "ii": 3,
+  "mii": 2,
+  "horizon": 21,
+  "mappings_tested": 1,
+  "mappings_blocked": 0,
+  "sat_time_seconds": 3.6331550470058573,
+  "ra_time_seconds": 0.000163381002494134,
+  "examined_ii": [
+    2,
+    3
+  ],
+  "lb": 2,
+  "ub": 3,
+  "proof_scope": "M_abstract_full_ra_exact_min_ii"
+}

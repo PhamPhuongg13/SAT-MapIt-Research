@@ -1,0 +1,2647 @@
+{
+  "cgroup_root": "/sys/fs/cgroup/user.slice/user-1002.slice/user@1002.service/app.slice",
+  "hard_deadline": "2026-12-14T06:30:29+00:00",
+  "release_sha256": "d910cf1884542cd5804bd08e30344cc19c0f79f9d31f17942cda6ecb75b8e0c0",
+  "trials": {
+    "prod1-bit-count1-lite-r01": {
+      "adapter_claim": "MAPPED",
+      "adapter_result_sha256": "8268ab9466346bf7037412eb65754ad023c6f9ed34d929ca7711fb4343123969",
+      "cleanup_seconds": 0.1664536539974506,
+      "comparison_eligible": true,
+      "completed_at": "2026-12-14T03:26:10.294884+00:00",
+      "dispatched_at": "2026-12-14T03:26:09.592320+00:00",
+      "evidence": "prod1-bit-count1-lite-r01/result.json",
+      "execution_wall_seconds": 0.4636390629966627,
+      "exit_code": 0,
+      "failure": null,
+      "release_sha256": "d910cf1884542cd5804bd08e30344cc19c0f79f9d31f17942cda6ecb75b8e0c0",
+      "started_at": "2026-12-14T03:26:09.632607+00:00",
+      "status": "MAPPED",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "abbd6ae40af915a9185576f80f588399331cf9a206b79a8787097f96d348cbbe",
+      "trial_id": "prod1-bit-count1-lite-r01",
+      "usage": {
+        "cgroup.events": {
+          "frozen": 0,
+          "populated": 0
+        },
+        "cpu.stat": {
+          "core_sched.force_idle_usec": 0,
+          "system_usec": 18028,
+          "usage_usec": 447716,
+          "user_usec": 429688
+        },
+        "memory.events": {
+          "high": 0,
+          "low": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_group_kill": 0,
+          "oom_kill": 0
+        },
+        "memory.peak": 41345024
+      },
+      "validated_ii": 3,
+      "validation": "VALID_PRE_RA_WITNESS",
+      "validator_exit_code": 0,
+      "validator_wall_seconds": 0.03181306600163225,
+      "witness_sha256": "7753113195608a8565e565aa53963654969667fbc4f38589381d7a5f443fb6f8"
+    },
+    "prod1-bit-count1-lite-r02": {
+      "adapter_claim": "MAPPED",
+      "adapter_result_sha256": "4a90d632773b1c08efe12a090e45e4167f070ae5677b3f20bd7f6cf46019b2c0",
+      "cleanup_seconds": 0.16627217900531832,
+      "comparison_eligible": true,
+      "completed_at": "2026-12-14T03:26:17.513666+00:00",
+      "dispatched_at": "2026-12-14T03:26:16.815754+00:00",
+      "evidence": "prod1-bit-count1-lite-r02/result.json",
+      "execution_wall_seconds": 0.45989482399454573,
+      "exit_code": 0,
+      "failure": null,
+      "release_sha256": "d910cf1884542cd5804bd08e30344cc19c0f79f9d31f17942cda6ecb75b8e0c0",
+      "started_at": "2026-12-14T03:26:16.855323+00:00",
+      "status": "MAPPED",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "127cf2d7db2d5beef83a310c80a8ba2be31bd7a1e9d33c098b078d3f7b209dce",
+      "trial_id": "prod1-bit-count1-lite-r02",
+      "usage": {
+        "cgroup.events": {
+          "frozen": 0,
+          "populated": 0
+        },
+        "cpu.stat": {
+          "core_sched.force_idle_usec": 0,
+          "system_usec": 25038,
+          "usage_usec": 441676,
+          "user_usec": 416637
+        },
+        "memory.events": {
+          "high": 0,
+          "low": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_group_kill": 0,
+          "oom_kill": 0
+        },
+        "memory.peak": 41082880
+      },
+      "validated_ii": 3,
+      "validation": "VALID_PRE_RA_WITNESS",
+      "validator_exit_code": 0,
+      "validator_wall_seconds": 0.03178819800086785,
+      "witness_sha256": "7753113195608a8565e565aa53963654969667fbc4f38589381d7a5f443fb6f8"
+    },
+    "prod1-bit-count1-lite-r03": {
+      "adapter_claim": "MAPPED",
+      "adapter_result_sha256": "87e51a8dfa511a73ac1245eab5dc99f9ff4021366660d6a64483d46ee2e9aa10",
+      "cleanup_seconds": 0.16661201299575623,
+      "comparison_eligible": true,
+      "completed_at": "2026-12-14T03:26:29.532978+00:00",
+      "dispatched_at": "2026-12-14T03:26:28.831904+00:00",
+      "evidence": "prod1-bit-count1-lite-r03/result.json",
+      "execution_wall_seconds": 0.46073710299970116,
+      "exit_code": 0,
+      "failure": null,
+      "release_sha256": "d910cf1884542cd5804bd08e30344cc19c0f79f9d31f17942cda6ecb75b8e0c0",
+      "started_at": "2026-12-14T03:26:28.873426+00:00",
+      "status": "MAPPED",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "749911a032e0ddb62d962f87cf355c54378d1a979ece172e30f1d56e36c200d7",
+      "trial_id": "prod1-bit-count1-lite-r03",
+      "usage": {
+        "cgroup.events": {
+          "frozen": 0,
+          "populated": 0
+        },
+        "cpu.stat": {
+          "core_sched.force_idle_usec": 0,
+          "system_usec": 18029,
+          "usage_usec": 442730,
+          "user_usec": 424700
+        },
+        "memory.events": {
+          "high": 0,
+          "low": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_group_kill": 0,
+          "oom_kill": 0
+        },
+        "memory.peak": 41345024
+      },
+      "validated_ii": 3,
+      "validation": "VALID_PRE_RA_WITNESS",
+      "validator_exit_code": 0,
+      "validator_wall_seconds": 0.031827730002987664,
+      "witness_sha256": "7753113195608a8565e565aa53963654969667fbc4f38589381d7a5f443fb6f8"
+    },
+    "prod1-bit-count1-lite-r04": {
+      "adapter_claim": "MAPPED",
+      "adapter_result_sha256": "2ed4977987e737614c05f44e8cef0f498ed320c5e13cddaf58d6e581bbb8667f",
+      "cleanup_seconds": 0.16656613400118658,
+      "comparison_eligible": true,
+      "completed_at": "2026-12-14T03:26:31.899885+00:00",
+      "dispatched_at": "2026-12-14T03:26:31.201155+00:00",
+      "evidence": "prod1-bit-count1-lite-r04/result.json",
+      "execution_wall_seconds": 0.46052238900301745,
+      "exit_code": 0,
+      "failure": null,
+      "release_sha256": "d910cf1884542cd5804bd08e30344cc19c0f79f9d31f17942cda6ecb75b8e0c0",
+      "started_at": "2026-12-14T03:26:31.240714+00:00",
+      "status": "MAPPED",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "b9721fd58063375c8e925ad3b305ab14a84e7491e0c779ab75159659a3625faa",
+      "trial_id": "prod1-bit-count1-lite-r04",
+      "usage": {
+        "cgroup.events": {
+          "frozen": 0,
+          "populated": 0
+        },
+        "cpu.stat": {
+          "core_sched.force_idle_usec": 0,
+          "system_usec": 16022,
+          "usage_usec": 442633,
+          "user_usec": 426610
+        },
+        "memory.events": {
+          "high": 0,
+          "low": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_group_kill": 0,
+          "oom_kill": 0
+        },
+        "memory.peak": 41345024
+      },
+      "validated_ii": 3,
+      "validation": "VALID_PRE_RA_WITNESS",
+      "validator_exit_code": 0,
+      "validator_wall_seconds": 0.03169564799463842,
+      "witness_sha256": "7753113195608a8565e565aa53963654969667fbc4f38589381d7a5f443fb6f8"
+    },
+    "prod1-bit-count1-lite-r05": {
+      "adapter_claim": "MAPPED",
+      "adapter_result_sha256": "81cb57f15fb74be1c40a7b2f2de6b03a1dd43190d0a3d8c45a5f8c6264fe4980",
+      "cleanup_seconds": 0.16691637800249737,
+      "comparison_eligible": true,
+      "completed_at": "2026-12-14T03:26:41.138410+00:00",
+      "dispatched_at": "2026-12-14T03:26:40.441236+00:00",
+      "evidence": "prod1-bit-count1-lite-r05/result.json",
+      "execution_wall_seconds": 0.4585016799974255,
+      "exit_code": 0,
+      "failure": null,
+      "release_sha256": "d910cf1884542cd5804bd08e30344cc19c0f79f9d31f17942cda6ecb75b8e0c0",
+      "started_at": "2026-12-14T03:26:40.480922+00:00",
+      "status": "MAPPED",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "a41919f7271f0b5736732a979c8e3d74e7588ecabe554f1c004eab88ee01558c",
+      "trial_id": "prod1-bit-count1-lite-r05",
+      "usage": {
+        "cgroup.events": {
+          "frozen": 0,
+          "populated": 0
+        },
+        "cpu.stat": {
+          "core_sched.force_idle_usec": 0,
+          "system_usec": 23017,
+          "usage_usec": 440334,
+          "user_usec": 417317
+        },
+        "memory.events": {
+          "high": 0,
+          "low": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_group_kill": 0,
+          "oom_kill": 0
+        },
+        "memory.peak": 41340928
+      },
+      "validated_ii": 3,
+      "validation": "VALID_PRE_RA_WITNESS",
+      "validator_exit_code": 0,
+      "validator_wall_seconds": 0.03167053099605255,
+      "witness_sha256": "7753113195608a8565e565aa53963654969667fbc4f38589381d7a5f443fb6f8"
+    },
+    "prod1-bit-count1-lite-r06": {
+      "adapter_claim": "MAPPED",
+      "adapter_result_sha256": "125e9cc2cc6cd6bf27d4120de604ba3a98452a977acce71ea1e49bff153f0e09",
+      "cleanup_seconds": 0.16653728399978718,
+      "comparison_eligible": true,
+      "completed_at": "2026-12-14T03:26:54.662140+00:00",
+      "dispatched_at": "2026-12-14T03:26:53.962772+00:00",
+      "evidence": "prod1-bit-count1-lite-r06/result.json",
+      "execution_wall_seconds": 0.4595123959952616,
+      "exit_code": 0,
+      "failure": null,
+      "release_sha256": "d910cf1884542cd5804bd08e30344cc19c0f79f9d31f17942cda6ecb75b8e0c0",
+      "started_at": "2026-12-14T03:26:54.003901+00:00",
+      "status": "MAPPED",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "e74d698b50f42f735db12e5220d2322aecdfd99d423ae80008594a07cc400896",
+      "trial_id": "prod1-bit-count1-lite-r06",
+      "usage": {
+        "cgroup.events": {
+          "frozen": 0,
+          "populated": 0
+        },
+        "cpu.stat": {
+          "core_sched.force_idle_usec": 0,
+          "system_usec": 26009,
+          "usage_usec": 445170,
+          "user_usec": 419160
+        },
+        "memory.events": {
+          "high": 0,
+          "low": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_group_kill": 0,
+          "oom_kill": 0
+        },
+        "memory.peak": 41091072
+      },
+      "validated_ii": 3,
+      "validation": "VALID_PRE_RA_WITNESS",
+      "validator_exit_code": 0,
+      "validator_wall_seconds": 0.03180964499915717,
+      "witness_sha256": "7753113195608a8565e565aa53963654969667fbc4f38589381d7a5f443fb6f8"
+    },
+    "prod1-bit-count1-lite-r07": {
+      "adapter_claim": "MAPPED",
+      "adapter_result_sha256": "d98a7f33234b9c4b099dc13c1fc792ff78f0b29b00f88bb6bdf57c2921dcd742",
+      "cleanup_seconds": 0.16703722999955062,
+      "comparison_eligible": true,
+      "completed_at": "2026-12-14T03:26:57.054896+00:00",
+      "dispatched_at": "2026-12-14T03:26:56.353358+00:00",
+      "evidence": "prod1-bit-count1-lite-r07/result.json",
+      "execution_wall_seconds": 0.4600574029973359,
+      "exit_code": 0,
+      "failure": null,
+      "release_sha256": "d910cf1884542cd5804bd08e30344cc19c0f79f9d31f17942cda6ecb75b8e0c0",
+      "started_at": "2026-12-14T03:26:56.395594+00:00",
+      "status": "MAPPED",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "ff21d90f7e4b365c8190aec53ddfc0d2d89044eaf0c19a2fdf6bc4cdd8470650",
+      "trial_id": "prod1-bit-count1-lite-r07",
+      "usage": {
+        "cgroup.events": {
+          "frozen": 0,
+          "populated": 0
+        },
+        "cpu.stat": {
+          "core_sched.force_idle_usec": 0,
+          "system_usec": 20011,
+          "usage_usec": 438261,
+          "user_usec": 418249
+        },
+        "memory.events": {
+          "high": 0,
+          "low": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_group_kill": 0,
+          "oom_kill": 0
+        },
+        "memory.peak": 41345024
+      },
+      "validated_ii": 3,
+      "validation": "VALID_PRE_RA_WITNESS",
+      "validator_exit_code": 0,
+      "validator_wall_seconds": 0.03183375899970997,
+      "witness_sha256": "7753113195608a8565e565aa53963654969667fbc4f38589381d7a5f443fb6f8"
+    },
+    "prod1-bit-count1-lite-r08": {
+      "adapter_claim": "MAPPED",
+      "adapter_result_sha256": "009db214495f11934fa49d33c74f5705d622aa30c82fa4428dc96206d0b97ab6",
+      "cleanup_seconds": 0.16730589600047097,
+      "comparison_eligible": true,
+      "completed_at": "2026-12-14T03:27:06.970668+00:00",
+      "dispatched_at": "2026-12-14T03:27:06.269086+00:00",
+      "evidence": "prod1-bit-count1-lite-r08/result.json",
+      "execution_wall_seconds": 0.4616605319970404,
+      "exit_code": 0,
+      "failure": null,
+      "release_sha256": "d910cf1884542cd5804bd08e30344cc19c0f79f9d31f17942cda6ecb75b8e0c0",
+      "started_at": "2026-12-14T03:27:06.309549+00:00",
+      "status": "MAPPED",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "0b55d989339c7343e94bca546d9b0b704b51564c3dc1f950d00eb1002965cf56",
+      "trial_id": "prod1-bit-count1-lite-r08",
+      "usage": {
+        "cgroup.events": {
+          "frozen": 0,
+          "populated": 0
+        },
+        "cpu.stat": {
+          "core_sched.force_idle_usec": 0,
+          "system_usec": 19026,
+          "usage_usec": 439616,
+          "user_usec": 420589
+        },
+        "memory.events": {
+          "high": 0,
+          "low": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_group_kill": 0,
+          "oom_kill": 0
+        },
+        "memory.peak": 41345024
+      },
+      "validated_ii": 3,
+      "validation": "VALID_PRE_RA_WITNESS",
+      "validator_exit_code": 0,
+      "validator_wall_seconds": 0.031767376996867824,
+      "witness_sha256": "7753113195608a8565e565aa53963654969667fbc4f38589381d7a5f443fb6f8"
+    },
+    "prod1-bit-count1-lite-r09": {
+      "adapter_claim": "MAPPED",
+      "adapter_result_sha256": "667124518ac4b7b234c24d8515aedd87d63e1dce9214262c450cc208dec0d2b9",
+      "cleanup_seconds": 0.16735528600111138,
+      "comparison_eligible": true,
+      "completed_at": "2026-12-14T03:27:13.813059+00:00",
+      "dispatched_at": "2026-12-14T03:27:13.111958+00:00",
+      "evidence": "prod1-bit-count1-lite-r09/result.json",
+      "execution_wall_seconds": 0.45925280299707083,
+      "exit_code": 0,
+      "failure": null,
+      "release_sha256": "d910cf1884542cd5804bd08e30344cc19c0f79f9d31f17942cda6ecb75b8e0c0",
+      "started_at": "2026-12-14T03:27:13.154244+00:00",
+      "status": "MAPPED",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "2c45ec55d19ddac2f7c68393ac76cc4ee0a4903151029e33cc6558873a27a677",
+      "trial_id": "prod1-bit-count1-lite-r09",
+      "usage": {
+        "cgroup.events": {
+          "frozen": 0,
+          "populated": 0
+        },
+        "cpu.stat": {
+          "core_sched.force_idle_usec": 0,
+          "system_usec": 25029,
+          "usage_usec": 436518,
+          "user_usec": 411489
+        },
+        "memory.events": {
+          "high": 0,
+          "low": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_group_kill": 0,
+          "oom_kill": 0
+        },
+        "memory.peak": 41082880
+      },
+      "validated_ii": 3,
+      "validation": "VALID_PRE_RA_WITNESS",
+      "validator_exit_code": 0,
+      "validator_wall_seconds": 0.03183879599964712,
+      "witness_sha256": "7753113195608a8565e565aa53963654969667fbc4f38589381d7a5f443fb6f8"
+    },
+    "prod1-bit-count1-lite-r10": {
+      "adapter_claim": "MAPPED",
+      "adapter_result_sha256": "78569f8a36910aa803a4feb9a24267a65f7ad4572fe80693d052c5657c4ed626",
+      "cleanup_seconds": 0.16707809700164944,
+      "comparison_eligible": true,
+      "completed_at": "2026-12-14T03:27:26.722790+00:00",
+      "dispatched_at": "2026-12-14T03:27:26.020045+00:00",
+      "evidence": "prod1-bit-count1-lite-r10/result.json",
+      "execution_wall_seconds": 0.4616908030002378,
+      "exit_code": 0,
+      "failure": null,
+      "release_sha256": "d910cf1884542cd5804bd08e30344cc19c0f79f9d31f17942cda6ecb75b8e0c0",
+      "started_at": "2026-12-14T03:27:26.061871+00:00",
+      "status": "MAPPED",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "2400623ff47353556dc0d65085f8891c4d654cb02d1c1b8a36f932956675732f",
+      "trial_id": "prod1-bit-count1-lite-r10",
+      "usage": {
+        "cgroup.events": {
+          "frozen": 0,
+          "populated": 0
+        },
+        "cpu.stat": {
+          "core_sched.force_idle_usec": 0,
+          "system_usec": 20031,
+          "usage_usec": 440702,
+          "user_usec": 420670
+        },
+        "memory.events": {
+          "high": 0,
+          "low": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_group_kill": 0,
+          "oom_kill": 0
+        },
+        "memory.peak": 41332736
+      },
+      "validated_ii": 3,
+      "validation": "VALID_PRE_RA_WITNESS",
+      "validator_exit_code": 0,
+      "validator_wall_seconds": 0.031770141002198216,
+      "witness_sha256": "7753113195608a8565e565aa53963654969667fbc4f38589381d7a5f443fb6f8"
+    },
+    "prod1-bit-count1-research-r01": {
+      "adapter_claim": "MAPPED",
+      "adapter_result_sha256": "afd34055a2ced455da6d3b06aa36ad8f73c91aa4f83cfd74cec8100e07b90c61",
+      "cleanup_seconds": 0.21651760500390083,
+      "comparison_eligible": true,
+      "completed_at": "2026-12-14T03:26:14.330423+00:00",
+      "dispatched_at": "2026-12-14T03:26:13.832534+00:00",
+      "evidence": "prod1-bit-count1-research-r01/result.json",
+      "execution_wall_seconds": 0.2093011389952153,
+      "exit_code": 0,
+      "failure": null,
+      "release_sha256": "d910cf1884542cd5804bd08e30344cc19c0f79f9d31f17942cda6ecb75b8e0c0",
+      "started_at": "2026-12-14T03:26:13.872525+00:00",
+      "status": "MAPPED",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "trial_id": "prod1-bit-count1-research-r01",
+      "usage": {
+        "cgroup.events": {
+          "frozen": 0,
+          "populated": 0
+        },
+        "cpu.stat": {
+          "core_sched.force_idle_usec": 0,
+          "system_usec": 22081,
+          "usage_usec": 187694,
+          "user_usec": 165612
+        },
+        "memory.events": {
+          "high": 0,
+          "low": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_group_kill": 0,
+          "oom_kill": 0
+        },
+        "memory.peak": 26796032
+      },
+      "validated_ii": 3,
+      "validation": "VALID_PRE_RA_WITNESS",
+      "validator_exit_code": 0,
+      "validator_wall_seconds": 0.03165301200351678,
+      "witness_sha256": "4f7e29fb17a3dd16fb5ea0aa94a6690d4504d00f121b7d31ccf6b3cfa5471503"
+    },
+    "prod1-bit-count1-research-r02": {
+      "adapter_claim": "MAPPED",
+      "adapter_result_sha256": "32c3eab200998bb1cb1aca0b9e3f9d8bd8ee5b1d6c4daef56e0d2cb7fd5e264e",
+      "cleanup_seconds": 0.2167275800020434,
+      "comparison_eligible": true,
+      "completed_at": "2026-12-14T03:26:14.993734+00:00",
+      "dispatched_at": "2026-12-14T03:26:14.494446+00:00",
+      "evidence": "prod1-bit-count1-research-r02/result.json",
+      "execution_wall_seconds": 0.21167253099702066,
+      "exit_code": 0,
+      "failure": null,
+      "release_sha256": "d910cf1884542cd5804bd08e30344cc19c0f79f9d31f17942cda6ecb75b8e0c0",
+      "started_at": "2026-12-14T03:26:14.533113+00:00",
+      "status": "MAPPED",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "trial_id": "prod1-bit-count1-research-r02",
+      "usage": {
+        "cgroup.events": {
+          "frozen": 0,
+          "populated": 0
+        },
+        "cpu.stat": {
+          "core_sched.force_idle_usec": 0,
+          "system_usec": 13002,
+          "usage_usec": 186042,
+          "user_usec": 173039
+        },
+        "memory.events": {
+          "high": 0,
+          "low": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_group_kill": 0,
+          "oom_kill": 0
+        },
+        "memory.peak": 27049984
+      },
+      "validated_ii": 3,
+      "validation": "VALID_PRE_RA_WITNESS",
+      "validator_exit_code": 0,
+      "validator_wall_seconds": 0.03181944899552036,
+      "witness_sha256": "4f7e29fb17a3dd16fb5ea0aa94a6690d4504d00f121b7d31ccf6b3cfa5471503"
+    },
+    "prod1-bit-count1-research-r03": {
+      "adapter_claim": "MAPPED",
+      "adapter_result_sha256": "0eda98d95608a28b57bbe796dd240e224816695083d9115b63ca640179c8e255",
+      "cleanup_seconds": 0.21683458700135816,
+      "comparison_eligible": true,
+      "completed_at": "2026-12-14T03:26:25.020929+00:00",
+      "dispatched_at": "2026-12-14T03:26:24.523921+00:00",
+      "evidence": "prod1-bit-count1-research-r03/result.json",
+      "execution_wall_seconds": 0.20897537800192367,
+      "exit_code": 0,
+      "failure": null,
+      "release_sha256": "d910cf1884542cd5804bd08e30344cc19c0f79f9d31f17942cda6ecb75b8e0c0",
+      "started_at": "2026-12-14T03:26:24.562859+00:00",
+      "status": "MAPPED",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "trial_id": "prod1-bit-count1-research-r03",
+      "usage": {
+        "cgroup.events": {
+          "frozen": 0,
+          "populated": 0
+        },
+        "cpu.stat": {
+          "core_sched.force_idle_usec": 0,
+          "system_usec": 17004,
+          "usage_usec": 185053,
+          "user_usec": 168048
+        },
+        "memory.events": {
+          "high": 0,
+          "low": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_group_kill": 0,
+          "oom_kill": 0
+        },
+        "memory.peak": 27054080
+      },
+      "validated_ii": 3,
+      "validation": "VALID_PRE_RA_WITNESS",
+      "validator_exit_code": 0,
+      "validator_wall_seconds": 0.031838619004702196,
+      "witness_sha256": "4f7e29fb17a3dd16fb5ea0aa94a6690d4504d00f121b7d31ccf6b3cfa5471503"
+    },
+    "prod1-bit-count1-research-r04": {
+      "adapter_claim": "MAPPED",
+      "adapter_result_sha256": "d0dee7f4399e8dd985981324276ccb094b70b8a6ea395a0d247f821f285f3d79",
+      "cleanup_seconds": 0.21704651799518615,
+      "comparison_eligible": true,
+      "completed_at": "2026-12-14T03:26:33.223369+00:00",
+      "dispatched_at": "2026-12-14T03:26:32.722789+00:00",
+      "evidence": "prod1-bit-count1-research-r04/result.json",
+      "execution_wall_seconds": 0.2110183370023151,
+      "exit_code": 0,
+      "failure": null,
+      "release_sha256": "d910cf1884542cd5804bd08e30344cc19c0f79f9d31f17942cda6ecb75b8e0c0",
+      "started_at": "2026-12-14T03:26:32.762948+00:00",
+      "status": "MAPPED",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "trial_id": "prod1-bit-count1-research-r04",
+      "usage": {
+        "cgroup.events": {
+          "frozen": 0,
+          "populated": 0
+        },
+        "cpu.stat": {
+          "core_sched.force_idle_usec": 0,
+          "system_usec": 17069,
+          "usage_usec": 185751,
+          "user_usec": 168682
+        },
+        "memory.events": {
+          "high": 0,
+          "low": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_group_kill": 0,
+          "oom_kill": 0
+        },
+        "memory.peak": 26796032
+      },
+      "validated_ii": 3,
+      "validation": "VALID_PRE_RA_WITNESS",
+      "validator_exit_code": 0,
+      "validator_wall_seconds": 0.03194760600308655,
+      "witness_sha256": "4f7e29fb17a3dd16fb5ea0aa94a6690d4504d00f121b7d31ccf6b3cfa5471503"
+    },
+    "prod1-bit-count1-research-r05": {
+      "adapter_claim": "MAPPED",
+      "adapter_result_sha256": "ed5f17bef98cd84ac558619375e87614c5eb956a5fd4e8414e3086bcad2fb2c3",
+      "cleanup_seconds": 0.21673029999510618,
+      "comparison_eligible": true,
+      "completed_at": "2026-12-14T03:26:41.806794+00:00",
+      "dispatched_at": "2026-12-14T03:26:41.304517+00:00",
+      "evidence": "prod1-bit-count1-research-r05/result.json",
+      "execution_wall_seconds": 0.2108866830021725,
+      "exit_code": 0,
+      "failure": null,
+      "release_sha256": "d910cf1884542cd5804bd08e30344cc19c0f79f9d31f17942cda6ecb75b8e0c0",
+      "started_at": "2026-12-14T03:26:41.347017+00:00",
+      "status": "MAPPED",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "trial_id": "prod1-bit-count1-research-r05",
+      "usage": {
+        "cgroup.events": {
+          "frozen": 0,
+          "populated": 0
+        },
+        "cpu.stat": {
+          "core_sched.force_idle_usec": 0,
+          "system_usec": 12021,
+          "usage_usec": 187342,
+          "user_usec": 175320
+        },
+        "memory.events": {
+          "high": 0,
+          "low": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_group_kill": 0,
+          "oom_kill": 0
+        },
+        "memory.peak": 27115520
+      },
+      "validated_ii": 3,
+      "validation": "VALID_PRE_RA_WITNESS",
+      "validator_exit_code": 0,
+      "validator_wall_seconds": 0.03178015400044387,
+      "witness_sha256": "4f7e29fb17a3dd16fb5ea0aa94a6690d4504d00f121b7d31ccf6b3cfa5471503"
+    },
+    "prod1-bit-count1-research-r06": {
+      "adapter_claim": "MAPPED",
+      "adapter_result_sha256": "1e424ca0310d29cf8cc36dc9d2e9965943e58811910f959f9d1948d2b6fc63f3",
+      "cleanup_seconds": 0.21688174299924867,
+      "comparison_eligible": true,
+      "completed_at": "2026-12-14T03:26:56.197904+00:00",
+      "dispatched_at": "2026-12-14T03:26:55.696774+00:00",
+      "evidence": "prod1-bit-count1-research-r06/result.json",
+      "execution_wall_seconds": 0.21060327500163112,
+      "exit_code": 0,
+      "failure": null,
+      "release_sha256": "d910cf1884542cd5804bd08e30344cc19c0f79f9d31f17942cda6ecb75b8e0c0",
+      "started_at": "2026-12-14T03:26:55.738137+00:00",
+      "status": "MAPPED",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "trial_id": "prod1-bit-count1-research-r06",
+      "usage": {
+        "cgroup.events": {
+          "frozen": 0,
+          "populated": 0
+        },
+        "cpu.stat": {
+          "core_sched.force_idle_usec": 0,
+          "system_usec": 14059,
+          "usage_usec": 184781,
+          "user_usec": 170721
+        },
+        "memory.events": {
+          "high": 0,
+          "low": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_group_kill": 0,
+          "oom_kill": 0
+        },
+        "memory.peak": 27058176
+      },
+      "validated_ii": 3,
+      "validation": "VALID_PRE_RA_WITNESS",
+      "validator_exit_code": 0,
+      "validator_wall_seconds": 0.031885529999271967,
+      "witness_sha256": "4f7e29fb17a3dd16fb5ea0aa94a6690d4504d00f121b7d31ccf6b3cfa5471503"
+    },
+    "prod1-bit-count1-research-r07": {
+      "adapter_claim": "MAPPED",
+      "adapter_result_sha256": "e9f88cbeda42a2475e8d7b9cd54df5e06213689438bb1b1b3191fdb9948f5d10",
+      "cleanup_seconds": 0.21695426999940537,
+      "comparison_eligible": true,
+      "completed_at": "2026-12-14T03:27:00.259965+00:00",
+      "dispatched_at": "2026-12-14T03:26:59.757589+00:00",
+      "evidence": "prod1-bit-count1-research-r07/result.json",
+      "execution_wall_seconds": 0.21099357699858956,
+      "exit_code": 0,
+      "failure": null,
+      "release_sha256": "d910cf1884542cd5804bd08e30344cc19c0f79f9d31f17942cda6ecb75b8e0c0",
+      "started_at": "2026-12-14T03:26:59.799777+00:00",
+      "status": "MAPPED",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "trial_id": "prod1-bit-count1-research-r07",
+      "usage": {
+        "cgroup.events": {
+          "frozen": 0,
+          "populated": 0
+        },
+        "cpu.stat": {
+          "core_sched.force_idle_usec": 0,
+          "system_usec": 14044,
+          "usage_usec": 186585,
+          "user_usec": 172541
+        },
+        "memory.events": {
+          "high": 0,
+          "low": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_group_kill": 0,
+          "oom_kill": 0
+        },
+        "memory.peak": 26796032
+      },
+      "validated_ii": 3,
+      "validation": "VALID_PRE_RA_WITNESS",
+      "validator_exit_code": 0,
+      "validator_wall_seconds": 0.031831986001634505,
+      "witness_sha256": "4f7e29fb17a3dd16fb5ea0aa94a6690d4504d00f121b7d31ccf6b3cfa5471503"
+    },
+    "prod1-bit-count1-research-r08": {
+      "adapter_claim": "MAPPED",
+      "adapter_result_sha256": "585c419c992f8069b4d646d7765ac6536d88b3c30d605eb2734b1477ff89e27a",
+      "cleanup_seconds": 0.21692677200189792,
+      "comparison_eligible": true,
+      "completed_at": "2026-12-14T03:27:05.246798+00:00",
+      "dispatched_at": "2026-12-14T03:27:04.744120+00:00",
+      "evidence": "prod1-bit-count1-research-r08/result.json",
+      "execution_wall_seconds": 0.20814423100091517,
+      "exit_code": 0,
+      "failure": null,
+      "release_sha256": "d910cf1884542cd5804bd08e30344cc19c0f79f9d31f17942cda6ecb75b8e0c0",
+      "started_at": "2026-12-14T03:27:04.789697+00:00",
+      "status": "MAPPED",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "trial_id": "prod1-bit-count1-research-r08",
+      "usage": {
+        "cgroup.events": {
+          "frozen": 0,
+          "populated": 0
+        },
+        "cpu.stat": {
+          "core_sched.force_idle_usec": 0,
+          "system_usec": 15037,
+          "usage_usec": 183452,
+          "user_usec": 168415
+        },
+        "memory.events": {
+          "high": 0,
+          "low": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_group_kill": 0,
+          "oom_kill": 0
+        },
+        "memory.peak": 26800128
+      },
+      "validated_ii": 3,
+      "validation": "VALID_PRE_RA_WITNESS",
+      "validator_exit_code": 0,
+      "validator_wall_seconds": 0.031651921999582555,
+      "witness_sha256": "4f7e29fb17a3dd16fb5ea0aa94a6690d4504d00f121b7d31ccf6b3cfa5471503"
+    },
+    "prod1-bit-count1-research-r09": {
+      "adapter_claim": "MAPPED",
+      "adapter_result_sha256": "cffaca58d9ab6e7de8208f9cd0fe8d9df58eae2cda0059ed4640699d6d1c5c75",
+      "cleanup_seconds": 0.21632890799810411,
+      "comparison_eligible": true,
+      "completed_at": "2026-12-14T03:27:16.145483+00:00",
+      "dispatched_at": "2026-12-14T03:27:15.647281+00:00",
+      "evidence": "prod1-bit-count1-research-r09/result.json",
+      "execution_wall_seconds": 0.2085500899993349,
+      "exit_code": 0,
+      "failure": null,
+      "release_sha256": "d910cf1884542cd5804bd08e30344cc19c0f79f9d31f17942cda6ecb75b8e0c0",
+      "started_at": "2026-12-14T03:27:15.688223+00:00",
+      "status": "MAPPED",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "trial_id": "prod1-bit-count1-research-r09",
+      "usage": {
+        "cgroup.events": {
+          "frozen": 0,
+          "populated": 0
+        },
+        "cpu.stat": {
+          "core_sched.force_idle_usec": 0,
+          "system_usec": 16027,
+          "usage_usec": 183316,
+          "user_usec": 167288
+        },
+        "memory.events": {
+          "high": 0,
+          "low": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_group_kill": 0,
+          "oom_kill": 0
+        },
+        "memory.peak": 26804224
+      },
+      "validated_ii": 3,
+      "validation": "VALID_PRE_RA_WITNESS",
+      "validator_exit_code": 0,
+      "validator_wall_seconds": 0.03195608100213576,
+      "witness_sha256": "4f7e29fb17a3dd16fb5ea0aa94a6690d4504d00f121b7d31ccf6b3cfa5471503"
+    },
+    "prod1-bit-count1-research-r10": {
+      "adapter_claim": "MAPPED",
+      "adapter_result_sha256": "af6676912a364cac95a830e260d7bfbf05db9fd4060cfe0bd15761b74f748ec7",
+      "cleanup_seconds": 0.21716176400514087,
+      "comparison_eligible": true,
+      "completed_at": "2026-12-14T03:27:29.713138+00:00",
+      "dispatched_at": "2026-12-14T03:27:29.212860+00:00",
+      "evidence": "prod1-bit-count1-research-r10/result.json",
+      "execution_wall_seconds": 0.20852569599810522,
+      "exit_code": 0,
+      "failure": null,
+      "release_sha256": "d910cf1884542cd5804bd08e30344cc19c0f79f9d31f17942cda6ecb75b8e0c0",
+      "started_at": "2026-12-14T03:27:29.255225+00:00",
+      "status": "MAPPED",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "trial_id": "prod1-bit-count1-research-r10",
+      "usage": {
+        "cgroup.events": {
+          "frozen": 0,
+          "populated": 0
+        },
+        "cpu.stat": {
+          "core_sched.force_idle_usec": 0,
+          "system_usec": 12022,
+          "usage_usec": 182344,
+          "user_usec": 170321
+        },
+        "memory.events": {
+          "high": 0,
+          "low": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_group_kill": 0,
+          "oom_kill": 0
+        },
+        "memory.peak": 27041792
+      },
+      "validated_ii": 3,
+      "validation": "VALID_PRE_RA_WITNESS",
+      "validator_exit_code": 0,
+      "validator_wall_seconds": 0.03181799799494911,
+      "witness_sha256": "4f7e29fb17a3dd16fb5ea0aa94a6690d4504d00f121b7d31ccf6b3cfa5471503"
+    },
+    "prod1-reverse-bits1-lite-r01": {
+      "adapter_claim": "MAPPED",
+      "adapter_result_sha256": "3d63fda8ec5a5354b37c97f20a48b45f6ea4d35a6756c458d280a27f80cf02d9",
+      "cleanup_seconds": 0.11621834800462238,
+      "comparison_eligible": true,
+      "completed_at": "2026-12-14T03:26:12.609537+00:00",
+      "dispatched_at": "2026-12-14T03:26:12.108849+00:00",
+      "evidence": "prod1-reverse-bits1-lite-r01/result.json",
+      "execution_wall_seconds": 0.3093924959975993,
+      "exit_code": 0,
+      "failure": null,
+      "release_sha256": "d910cf1884542cd5804bd08e30344cc19c0f79f9d31f17942cda6ecb75b8e0c0",
+      "started_at": "2026-12-14T03:26:12.151942+00:00",
+      "status": "MAPPED",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "1e8f330f7394d3230d511a026f3ae0b1af69ede4585d530c8536e106d6a5cf5a",
+      "trial_id": "prod1-reverse-bits1-lite-r01",
+      "usage": {
+        "cgroup.events": {
+          "frozen": 0,
+          "populated": 0
+        },
+        "cpu.stat": {
+          "core_sched.force_idle_usec": 0,
+          "system_usec": 18032,
+          "usage_usec": 297535,
+          "user_usec": 279503
+        },
+        "memory.events": {
+          "high": 0,
+          "low": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_group_kill": 0,
+          "oom_kill": 0
+        },
+        "memory.peak": 40296448
+      },
+      "validated_ii": 3,
+      "validation": "VALID_PRE_RA_WITNESS",
+      "validator_exit_code": 0,
+      "validator_wall_seconds": 0.0316258029997698,
+      "witness_sha256": "bcca9b753f44a87afecfdeec735340b95eaff36ccb59601c8ee0b0855ce849e0"
+    },
+    "prod1-reverse-bits1-lite-r02": {
+      "adapter_claim": "MAPPED",
+      "adapter_result_sha256": "b42f5a9f73540d58359e136680fcc6f90cc6c5ce171f8a5f69b89465a844cd60",
+      "cleanup_seconds": 0.11644673199771205,
+      "comparison_eligible": true,
+      "completed_at": "2026-12-14T03:26:18.166476+00:00",
+      "dispatched_at": "2026-12-14T03:26:17.667310+00:00",
+      "evidence": "prod1-reverse-bits1-lite-r02/result.json",
+      "execution_wall_seconds": 0.3107765400054632,
+      "exit_code": 0,
+      "failure": null,
+      "release_sha256": "d910cf1884542cd5804bd08e30344cc19c0f79f9d31f17942cda6ecb75b8e0c0",
+      "started_at": "2026-12-14T03:26:17.707213+00:00",
+      "status": "MAPPED",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "8a6e47aeb5bd562f207ede28d4829b17350d4c51f3504d977f16fdbd5208b254",
+      "trial_id": "prod1-reverse-bits1-lite-r02",
+      "usage": {
+        "cgroup.events": {
+          "frozen": 0,
+          "populated": 0
+        },
+        "cpu.stat": {
+          "core_sched.force_idle_usec": 0,
+          "system_usec": 18050,
+          "usage_usec": 296833,
+          "user_usec": 278782
+        },
+        "memory.events": {
+          "high": 0,
+          "low": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_group_kill": 0,
+          "oom_kill": 0
+        },
+        "memory.peak": 40046592
+      },
+      "validated_ii": 3,
+      "validation": "VALID_PRE_RA_WITNESS",
+      "validator_exit_code": 0,
+      "validator_wall_seconds": 0.03165551799611421,
+      "witness_sha256": "bcca9b753f44a87afecfdeec735340b95eaff36ccb59601c8ee0b0855ce849e0"
+    },
+    "prod1-reverse-bits1-lite-r03": {
+      "adapter_claim": "MAPPED",
+      "adapter_result_sha256": "12250ae8bfc2930014b8c0b2ff8495ae301b845ec1e1b61c1b38ee100b0a64aa",
+      "cleanup_seconds": 0.11675988500064705,
+      "comparison_eligible": true,
+      "completed_at": "2026-12-14T03:26:30.185936+00:00",
+      "dispatched_at": "2026-12-14T03:26:29.688355+00:00",
+      "evidence": "prod1-reverse-bits1-lite-r03/result.json",
+      "execution_wall_seconds": 0.3088448390044505,
+      "exit_code": 0,
+      "failure": null,
+      "release_sha256": "d910cf1884542cd5804bd08e30344cc19c0f79f9d31f17942cda6ecb75b8e0c0",
+      "started_at": "2026-12-14T03:26:29.728142+00:00",
+      "status": "MAPPED",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "ca54f58d360028cc36f2d8caa58c757c97bcb5136948e330b1d1082471a3fe23",
+      "trial_id": "prod1-reverse-bits1-lite-r03",
+      "usage": {
+        "cgroup.events": {
+          "frozen": 0,
+          "populated": 0
+        },
+        "cpu.stat": {
+          "core_sched.force_idle_usec": 0,
+          "system_usec": 17038,
+          "usage_usec": 300670,
+          "user_usec": 283632
+        },
+        "memory.events": {
+          "high": 0,
+          "low": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_group_kill": 0,
+          "oom_kill": 0
+        },
+        "memory.peak": 40284160
+      },
+      "validated_ii": 3,
+      "validation": "VALID_PRE_RA_WITNESS",
+      "validator_exit_code": 0,
+      "validator_wall_seconds": 0.03182365400425624,
+      "witness_sha256": "bcca9b753f44a87afecfdeec735340b95eaff36ccb59601c8ee0b0855ce849e0"
+    },
+    "prod1-reverse-bits1-lite-r04": {
+      "adapter_claim": "MAPPED",
+      "adapter_result_sha256": "0ecb49a724b681abadf14498aa746b7cbdf43df969e78ff4b4571c621bb08ecd",
+      "cleanup_seconds": 0.1163242730035563,
+      "comparison_eligible": true,
+      "completed_at": "2026-12-14T03:26:32.556733+00:00",
+      "dispatched_at": "2026-12-14T03:26:32.058201+00:00",
+      "evidence": "prod1-reverse-bits1-lite-r04/result.json",
+      "execution_wall_seconds": 0.30879963299958035,
+      "exit_code": 0,
+      "failure": null,
+      "release_sha256": "d910cf1884542cd5804bd08e30344cc19c0f79f9d31f17942cda6ecb75b8e0c0",
+      "started_at": "2026-12-14T03:26:32.099616+00:00",
+      "status": "MAPPED",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "64eaa13136f46e422c70762f7cc278cc1ab6f42379f482c9ebdb023655302ef2",
+      "trial_id": "prod1-reverse-bits1-lite-r04",
+      "usage": {
+        "cgroup.events": {
+          "frozen": 0,
+          "populated": 0
+        },
+        "cpu.stat": {
+          "core_sched.force_idle_usec": 0,
+          "system_usec": 15009,
+          "usage_usec": 299190,
+          "user_usec": 284181
+        },
+        "memory.events": {
+          "high": 0,
+          "low": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_group_kill": 0,
+          "oom_kill": 0
+        },
+        "memory.peak": 40099840
+      },
+      "validated_ii": 3,
+      "validation": "VALID_PRE_RA_WITNESS",
+      "validator_exit_code": 0,
+      "validator_wall_seconds": 0.03161890200135531,
+      "witness_sha256": "bcca9b753f44a87afecfdeec735340b95eaff36ccb59601c8ee0b0855ce849e0"
+    },
+    "prod1-reverse-bits1-lite-r05": {
+      "adapter_claim": "MAPPED",
+      "adapter_result_sha256": "d2f314c47f3200658065e96bfc5d357f21f7f53a82e94a427ae6cac467c2f5c0",
+      "cleanup_seconds": 0.11917639300372684,
+      "comparison_eligible": true,
+      "completed_at": "2026-12-14T03:26:47.816160+00:00",
+      "dispatched_at": "2026-12-14T03:26:47.307848+00:00",
+      "evidence": "prod1-reverse-bits1-lite-r05/result.json",
+      "execution_wall_seconds": 0.3155606569998781,
+      "exit_code": 0,
+      "failure": null,
+      "release_sha256": "d910cf1884542cd5804bd08e30344cc19c0f79f9d31f17942cda6ecb75b8e0c0",
+      "started_at": "2026-12-14T03:26:47.349386+00:00",
+      "status": "MAPPED",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "41cb1d73f5e19ab4e63ab3cb833662192604a7846d84c0f71468c655439d06c8",
+      "trial_id": "prod1-reverse-bits1-lite-r05",
+      "usage": {
+        "cgroup.events": {
+          "frozen": 0,
+          "populated": 0
+        },
+        "cpu.stat": {
+          "core_sched.force_idle_usec": 0,
+          "system_usec": 20020,
+          "usage_usec": 296306,
+          "user_usec": 276286
+        },
+        "memory.events": {
+          "high": 0,
+          "low": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_group_kill": 0,
+          "oom_kill": 0
+        },
+        "memory.peak": 40030208
+      },
+      "validated_ii": 3,
+      "validation": "VALID_PRE_RA_WITNESS",
+      "validator_exit_code": 0,
+      "validator_wall_seconds": 0.03168969199759886,
+      "witness_sha256": "bcca9b753f44a87afecfdeec735340b95eaff36ccb59601c8ee0b0855ce849e0"
+    },
+    "prod1-reverse-bits1-lite-r06": {
+      "adapter_claim": "MAPPED",
+      "adapter_result_sha256": "64eeed884629948ebe967eab30ea1e398270937a8e52f78e8c01d8b8c5dfed90",
+      "cleanup_seconds": 0.11612558899651049,
+      "comparison_eligible": true,
+      "completed_at": "2026-12-14T03:26:53.806435+00:00",
+      "dispatched_at": "2026-12-14T03:26:53.307708+00:00",
+      "evidence": "prod1-reverse-bits1-lite-r06/result.json",
+      "execution_wall_seconds": 0.3081375730034779,
+      "exit_code": 0,
+      "failure": null,
+      "release_sha256": "d910cf1884542cd5804bd08e30344cc19c0f79f9d31f17942cda6ecb75b8e0c0",
+      "started_at": "2026-12-14T03:26:53.350013+00:00",
+      "status": "MAPPED",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "09c64103fed8b1ed7082b6bd164c40158bd72481d272e94899dc936299fd5b87",
+      "trial_id": "prod1-reverse-bits1-lite-r06",
+      "usage": {
+        "cgroup.events": {
+          "frozen": 0,
+          "populated": 0
+        },
+        "cpu.stat": {
+          "core_sched.force_idle_usec": 0,
+          "system_usec": 20036,
+          "usage_usec": 295531,
+          "user_usec": 275495
+        },
+        "memory.events": {
+          "high": 0,
+          "low": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_group_kill": 0,
+          "oom_kill": 0
+        },
+        "memory.peak": 40046592
+      },
+      "validated_ii": 3,
+      "validation": "VALID_PRE_RA_WITNESS",
+      "validator_exit_code": 0,
+      "validator_wall_seconds": 0.03178274100355338,
+      "witness_sha256": "bcca9b753f44a87afecfdeec735340b95eaff36ccb59601c8ee0b0855ce849e0"
+    },
+    "prod1-reverse-bits1-lite-r07": {
+      "adapter_claim": "MAPPED",
+      "adapter_result_sha256": "c028294226f528910f0b408ee6d6a6a65d5db5244100a0c80de76d0008e1ae5b",
+      "cleanup_seconds": 0.11640359499870101,
+      "comparison_eligible": true,
+      "completed_at": "2026-12-14T03:27:00.912602+00:00",
+      "dispatched_at": "2026-12-14T03:27:00.414743+00:00",
+      "evidence": "prod1-reverse-bits1-lite-r07/result.json",
+      "execution_wall_seconds": 0.3082302120019449,
+      "exit_code": 0,
+      "failure": null,
+      "release_sha256": "d910cf1884542cd5804bd08e30344cc19c0f79f9d31f17942cda6ecb75b8e0c0",
+      "started_at": "2026-12-14T03:27:00.455829+00:00",
+      "status": "MAPPED",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "807a61ba857a55187364b1a6aff3d5a2a20a87bff85ce2c50178039dfc9b8fcc",
+      "trial_id": "prod1-reverse-bits1-lite-r07",
+      "usage": {
+        "cgroup.events": {
+          "frozen": 0,
+          "populated": 0
+        },
+        "cpu.stat": {
+          "core_sched.force_idle_usec": 0,
+          "system_usec": 19000,
+          "usage_usec": 294014,
+          "user_usec": 275013
+        },
+        "memory.events": {
+          "high": 0,
+          "low": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_group_kill": 0,
+          "oom_kill": 0
+        },
+        "memory.peak": 40292352
+      },
+      "validated_ii": 3,
+      "validation": "VALID_PRE_RA_WITNESS",
+      "validator_exit_code": 0,
+      "validator_wall_seconds": 0.03177886000048602,
+      "witness_sha256": "bcca9b753f44a87afecfdeec735340b95eaff36ccb59601c8ee0b0855ce849e0"
+    },
+    "prod1-reverse-bits1-lite-r08": {
+      "adapter_claim": "MAPPED",
+      "adapter_result_sha256": "08b62bc54cf84f3374c486493133eace23976d4c78d5d69a78c837583bcd7746",
+      "cleanup_seconds": 0.11743352100165794,
+      "comparison_eligible": true,
+      "completed_at": "2026-12-14T03:27:09.295155+00:00",
+      "dispatched_at": "2026-12-14T03:27:08.795372+00:00",
+      "evidence": "prod1-reverse-bits1-lite-r08/result.json",
+      "execution_wall_seconds": 0.30913504699856276,
+      "exit_code": 0,
+      "failure": null,
+      "release_sha256": "d910cf1884542cd5804bd08e30344cc19c0f79f9d31f17942cda6ecb75b8e0c0",
+      "started_at": "2026-12-14T03:27:08.836430+00:00",
+      "status": "MAPPED",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "e43782d8bbdbd4070e4e785f38550b906cd417f21dbcee94a5cae055a4f86e10",
+      "trial_id": "prod1-reverse-bits1-lite-r08",
+      "usage": {
+        "cgroup.events": {
+          "frozen": 0,
+          "populated": 0
+        },
+        "cpu.stat": {
+          "core_sched.force_idle_usec": 0,
+          "system_usec": 23057,
+          "usage_usec": 290728,
+          "user_usec": 267670
+        },
+        "memory.events": {
+          "high": 0,
+          "low": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_group_kill": 0,
+          "oom_kill": 0
+        },
+        "memory.peak": 40034304
+      },
+      "validated_ii": 3,
+      "validation": "VALID_PRE_RA_WITNESS",
+      "validator_exit_code": 0,
+      "validator_wall_seconds": 0.03181548499560449,
+      "witness_sha256": "bcca9b753f44a87afecfdeec735340b95eaff36ccb59601c8ee0b0855ce849e0"
+    },
+    "prod1-reverse-bits1-lite-r09": {
+      "adapter_claim": "MAPPED",
+      "adapter_result_sha256": "acdcb15fde87dbbc418d5b0edbe5e4ed6aa32c3e0902226d6be21ba9e14c1023",
+      "cleanup_seconds": 0.11650630299845943,
+      "comparison_eligible": true,
+      "completed_at": "2026-12-14T03:27:21.329659+00:00",
+      "dispatched_at": "2026-12-14T03:27:20.829432+00:00",
+      "evidence": "prod1-reverse-bits1-lite-r09/result.json",
+      "execution_wall_seconds": 0.31000496599881444,
+      "exit_code": 0,
+      "failure": null,
+      "release_sha256": "d910cf1884542cd5804bd08e30344cc19c0f79f9d31f17942cda6ecb75b8e0c0",
+      "started_at": "2026-12-14T03:27:20.871067+00:00",
+      "status": "MAPPED",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "a5200554c4bf6975650c0002d93674a335d76e683db570279ef597ca09589046",
+      "trial_id": "prod1-reverse-bits1-lite-r09",
+      "usage": {
+        "cgroup.events": {
+          "frozen": 0,
+          "populated": 0
+        },
+        "cpu.stat": {
+          "core_sched.force_idle_usec": 0,
+          "system_usec": 24025,
+          "usage_usec": 293310,
+          "user_usec": 269285
+        },
+        "memory.events": {
+          "high": 0,
+          "low": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_group_kill": 0,
+          "oom_kill": 0
+        },
+        "memory.peak": 40284160
+      },
+      "validated_ii": 3,
+      "validation": "VALID_PRE_RA_WITNESS",
+      "validator_exit_code": 0,
+      "validator_wall_seconds": 0.031740759004605934,
+      "witness_sha256": "bcca9b753f44a87afecfdeec735340b95eaff36ccb59601c8ee0b0855ce849e0"
+    },
+    "prod1-reverse-bits1-lite-r10": {
+      "adapter_claim": "MAPPED",
+      "adapter_result_sha256": "0d27cb6a06119eb4b1de47baded56b94634ab430ac72ee74b17f58ab8ff42511",
+      "cleanup_seconds": 0.11727814999903785,
+      "comparison_eligible": true,
+      "completed_at": "2026-12-14T03:27:27.380497+00:00",
+      "dispatched_at": "2026-12-14T03:27:26.878615+00:00",
+      "evidence": "prod1-reverse-bits1-lite-r10/result.json",
+      "execution_wall_seconds": 0.31060804199660197,
+      "exit_code": 0,
+      "failure": null,
+      "release_sha256": "d910cf1884542cd5804bd08e30344cc19c0f79f9d31f17942cda6ecb75b8e0c0",
+      "started_at": "2026-12-14T03:27:26.920428+00:00",
+      "status": "MAPPED",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "d6273803e3411cba95f960762a94699b1e92faa338efdcd0791ed233a486e5aa",
+      "trial_id": "prod1-reverse-bits1-lite-r10",
+      "usage": {
+        "cgroup.events": {
+          "frozen": 0,
+          "populated": 0
+        },
+        "cpu.stat": {
+          "core_sched.force_idle_usec": 0,
+          "system_usec": 21051,
+          "usage_usec": 289709,
+          "user_usec": 268657
+        },
+        "memory.events": {
+          "high": 0,
+          "low": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_group_kill": 0,
+          "oom_kill": 0
+        },
+        "memory.peak": 40288256
+      },
+      "validated_ii": 3,
+      "validation": "VALID_PRE_RA_WITNESS",
+      "validator_exit_code": 0,
+      "validator_wall_seconds": 0.03178990900050849,
+      "witness_sha256": "bcca9b753f44a87afecfdeec735340b95eaff36ccb59601c8ee0b0855ce849e0"
+    },
+    "prod1-reverse-bits1-research-r01": {
+      "adapter_claim": "MAPPED",
+      "adapter_result_sha256": "3e2c441d6a03eca71b466d43ebadf48ae979ba6d13399596eaedf802b3c9e10d",
+      "cleanup_seconds": 0.21697415000380715,
+      "comparison_eligible": true,
+      "completed_at": "2026-12-14T03:26:13.670272+00:00",
+      "dispatched_at": "2026-12-14T03:26:12.771361+00:00",
+      "evidence": "prod1-reverse-bits1-research-r01/result.json",
+      "execution_wall_seconds": 0.6106031359959161,
+      "exit_code": 0,
+      "failure": null,
+      "release_sha256": "d910cf1884542cd5804bd08e30344cc19c0f79f9d31f17942cda6ecb75b8e0c0",
+      "started_at": "2026-12-14T03:26:12.810423+00:00",
+      "status": "MAPPED",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "trial_id": "prod1-reverse-bits1-research-r01",
+      "usage": {
+        "cgroup.events": {
+          "frozen": 0,
+          "populated": 0
+        },
+        "cpu.stat": {
+          "core_sched.force_idle_usec": 0,
+          "system_usec": 36023,
+          "usage_usec": 566376,
+          "user_usec": 530352
+        },
+        "memory.events": {
+          "high": 0,
+          "low": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_group_kill": 0,
+          "oom_kill": 0
+        },
+        "memory.peak": 71417856
+      },
+      "validated_ii": 3,
+      "validation": "VALID_PRE_RA_WITNESS",
+      "validator_exit_code": 0,
+      "validator_wall_seconds": 0.031865355995250866,
+      "witness_sha256": "c90b9b35168831a409ddf6d55ceb3183e2d9a0cd1a9109d1eefb25daade8516f"
+    },
+    "prod1-reverse-bits1-research-r02": {
+      "adapter_claim": "MAPPED",
+      "adapter_result_sha256": "bae1ed419b1996ba185fc3b880f499457703db4312367772458900d5cb31b7a0",
+      "cleanup_seconds": 0.06627677999495063,
+      "comparison_eligible": true,
+      "completed_at": "2026-12-14T03:26:22.692011+00:00",
+      "dispatched_at": "2026-12-14T03:26:21.991325+00:00",
+      "evidence": "prod1-reverse-bits1-research-r02/result.json",
+      "execution_wall_seconds": 0.5621270710034878,
+      "exit_code": 0,
+      "failure": null,
+      "release_sha256": "d910cf1884542cd5804bd08e30344cc19c0f79f9d31f17942cda6ecb75b8e0c0",
+      "started_at": "2026-12-14T03:26:22.031376+00:00",
+      "status": "MAPPED",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "trial_id": "prod1-reverse-bits1-research-r02",
+      "usage": {
+        "cgroup.events": {
+          "frozen": 0,
+          "populated": 0
+        },
+        "cpu.stat": {
+          "core_sched.force_idle_usec": 0,
+          "system_usec": 34019,
+          "usage_usec": 542316,
+          "user_usec": 508297
+        },
+        "memory.events": {
+          "high": 0,
+          "low": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_group_kill": 0,
+          "oom_kill": 0
+        },
+        "memory.peak": 71667712
+      },
+      "validated_ii": 3,
+      "validation": "VALID_PRE_RA_WITNESS",
+      "validator_exit_code": 0,
+      "validator_wall_seconds": 0.03185379299975466,
+      "witness_sha256": "c90b9b35168831a409ddf6d55ceb3183e2d9a0cd1a9109d1eefb25daade8516f"
+    },
+    "prod1-reverse-bits1-research-r03": {
+      "adapter_claim": "MAPPED",
+      "adapter_result_sha256": "ad00fd22f18478ce3711d62e1f70e5e0f770cebdb7569f1a18e4b20b498aee29",
+      "cleanup_seconds": 0.06628881700453348,
+      "comparison_eligible": true,
+      "completed_at": "2026-12-14T03:26:31.046735+00:00",
+      "dispatched_at": "2026-12-14T03:26:30.348880+00:00",
+      "evidence": "prod1-reverse-bits1-research-r03/result.json",
+      "execution_wall_seconds": 0.5599623719972442,
+      "exit_code": 0,
+      "failure": null,
+      "release_sha256": "d910cf1884542cd5804bd08e30344cc19c0f79f9d31f17942cda6ecb75b8e0c0",
+      "started_at": "2026-12-14T03:26:30.388464+00:00",
+      "status": "MAPPED",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "trial_id": "prod1-reverse-bits1-research-r03",
+      "usage": {
+        "cgroup.events": {
+          "frozen": 0,
+          "populated": 0
+        },
+        "cpu.stat": {
+          "core_sched.force_idle_usec": 0,
+          "system_usec": 25037,
+          "usage_usec": 542804,
+          "user_usec": 517766
+        },
+        "memory.events": {
+          "high": 0,
+          "low": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_group_kill": 0,
+          "oom_kill": 0
+        },
+        "memory.peak": 71659520
+      },
+      "validated_ii": 3,
+      "validation": "VALID_PRE_RA_WITNESS",
+      "validator_exit_code": 0,
+      "validator_wall_seconds": 0.031656143997679465,
+      "witness_sha256": "c90b9b35168831a409ddf6d55ceb3183e2d9a0cd1a9109d1eefb25daade8516f"
+    },
+    "prod1-reverse-bits1-research-r04": {
+      "adapter_claim": "MAPPED",
+      "adapter_result_sha256": "e0695e6c9496cc514c318ac6a108ec0c7187ec4d7356dcfdb2100c2db278a4f7",
+      "cleanup_seconds": 0.06687905699800467,
+      "comparison_eligible": true,
+      "completed_at": "2026-12-14T03:26:34.088099+00:00",
+      "dispatched_at": "2026-12-14T03:26:33.387195+00:00",
+      "evidence": "prod1-reverse-bits1-research-r04/result.json",
+      "execution_wall_seconds": 0.5619410280050943,
+      "exit_code": 0,
+      "failure": null,
+      "release_sha256": "d910cf1884542cd5804bd08e30344cc19c0f79f9d31f17942cda6ecb75b8e0c0",
+      "started_at": "2026-12-14T03:26:33.427120+00:00",
+      "status": "MAPPED",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "trial_id": "prod1-reverse-bits1-research-r04",
+      "usage": {
+        "cgroup.events": {
+          "frozen": 0,
+          "populated": 0
+        },
+        "cpu.stat": {
+          "core_sched.force_idle_usec": 0,
+          "system_usec": 44056,
+          "usage_usec": 540698,
+          "user_usec": 496641
+        },
+        "memory.events": {
+          "high": 0,
+          "low": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_group_kill": 0,
+          "oom_kill": 0
+        },
+        "memory.peak": 71421952
+      },
+      "validated_ii": 3,
+      "validation": "VALID_PRE_RA_WITNESS",
+      "validator_exit_code": 0,
+      "validator_wall_seconds": 0.03180352599883918,
+      "witness_sha256": "c90b9b35168831a409ddf6d55ceb3183e2d9a0cd1a9109d1eefb25daade8516f"
+    },
+    "prod1-reverse-bits1-research-r05": {
+      "adapter_claim": "MAPPED",
+      "adapter_result_sha256": "f42d4b8fb789d535ace820be4775630951b5f8e0f2ca3b8c7fbf64f46f1d2467",
+      "cleanup_seconds": 0.06608341600076528,
+      "comparison_eligible": true,
+      "completed_at": "2026-12-14T03:26:40.282791+00:00",
+      "dispatched_at": "2026-12-14T03:26:39.583196+00:00",
+      "evidence": "prod1-reverse-bits1-research-r05/result.json",
+      "execution_wall_seconds": 0.5611497870049789,
+      "exit_code": 0,
+      "failure": null,
+      "release_sha256": "d910cf1884542cd5804bd08e30344cc19c0f79f9d31f17942cda6ecb75b8e0c0",
+      "started_at": "2026-12-14T03:26:39.623427+00:00",
+      "status": "MAPPED",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "trial_id": "prod1-reverse-bits1-research-r05",
+      "usage": {
+        "cgroup.events": {
+          "frozen": 0,
+          "populated": 0
+        },
+        "cpu.stat": {
+          "core_sched.force_idle_usec": 0,
+          "system_usec": 34025,
+          "usage_usec": 545404,
+          "user_usec": 511378
+        },
+        "memory.events": {
+          "high": 0,
+          "low": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_group_kill": 0,
+          "oom_kill": 0
+        },
+        "memory.peak": 71421952
+      },
+      "validated_ii": 3,
+      "validation": "VALID_PRE_RA_WITNESS",
+      "validator_exit_code": 0,
+      "validator_wall_seconds": 0.031773994996910915,
+      "witness_sha256": "c90b9b35168831a409ddf6d55ceb3183e2d9a0cd1a9109d1eefb25daade8516f"
+    },
+    "prod1-reverse-bits1-research-r06": {
+      "adapter_claim": "MAPPED",
+      "adapter_result_sha256": "9668efd9a5123258307f13c135f74315f3bef7df7e0e37651630a8aaa5d3adab",
+      "cleanup_seconds": 0.06617774299957091,
+      "comparison_eligible": true,
+      "completed_at": "2026-12-14T03:26:55.531927+00:00",
+      "dispatched_at": "2026-12-14T03:26:54.827806+00:00",
+      "evidence": "prod1-reverse-bits1-research-r06/result.json",
+      "execution_wall_seconds": 0.5620969139999943,
+      "exit_code": 0,
+      "failure": null,
+      "release_sha256": "d910cf1884542cd5804bd08e30344cc19c0f79f9d31f17942cda6ecb75b8e0c0",
+      "started_at": "2026-12-14T03:26:54.871478+00:00",
+      "status": "MAPPED",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "trial_id": "prod1-reverse-bits1-research-r06",
+      "usage": {
+        "cgroup.events": {
+          "frozen": 0,
+          "populated": 0
+        },
+        "cpu.stat": {
+          "core_sched.force_idle_usec": 0,
+          "system_usec": 31005,
+          "usage_usec": 541098,
+          "user_usec": 510093
+        },
+        "memory.events": {
+          "high": 0,
+          "low": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_group_kill": 0,
+          "oom_kill": 0
+        },
+        "memory.peak": 71667712
+      },
+      "validated_ii": 3,
+      "validation": "VALID_PRE_RA_WITNESS",
+      "validator_exit_code": 0,
+      "validator_wall_seconds": 0.03180665199761279,
+      "witness_sha256": "c90b9b35168831a409ddf6d55ceb3183e2d9a0cd1a9109d1eefb25daade8516f"
+    },
+    "prod1-reverse-bits1-research-r07": {
+      "adapter_claim": "MAPPED",
+      "adapter_result_sha256": "201a3044566bda0e0d905984d851f7382a4c2c336c351ff332f2a08b01bc20fe",
+      "cleanup_seconds": 0.06790506000106689,
+      "comparison_eligible": true,
+      "completed_at": "2026-12-14T03:26:57.927481+00:00",
+      "dispatched_at": "2026-12-14T03:26:57.219265+00:00",
+      "evidence": "prod1-reverse-bits1-research-r07/result.json",
+      "execution_wall_seconds": 0.5613886170031037,
+      "exit_code": 0,
+      "failure": null,
+      "release_sha256": "d910cf1884542cd5804bd08e30344cc19c0f79f9d31f17942cda6ecb75b8e0c0",
+      "started_at": "2026-12-14T03:26:57.266057+00:00",
+      "status": "MAPPED",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "trial_id": "prod1-reverse-bits1-research-r07",
+      "usage": {
+        "cgroup.events": {
+          "frozen": 0,
+          "populated": 0
+        },
+        "cpu.stat": {
+          "core_sched.force_idle_usec": 0,
+          "system_usec": 24034,
+          "usage_usec": 539764,
+          "user_usec": 515730
+        },
+        "memory.events": {
+          "high": 0,
+          "low": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_group_kill": 0,
+          "oom_kill": 0
+        },
+        "memory.peak": 71417856
+      },
+      "validated_ii": 3,
+      "validation": "VALID_PRE_RA_WITNESS",
+      "validator_exit_code": 0,
+      "validator_wall_seconds": 0.03171372900396818,
+      "witness_sha256": "c90b9b35168831a409ddf6d55ceb3183e2d9a0cd1a9109d1eefb25daade8516f"
+    },
+    "prod1-reverse-bits1-research-r08": {
+      "adapter_claim": "MAPPED",
+      "adapter_result_sha256": "ad4e633e43018103b00521c3c21887ad20ba0a2194afc35c3ad972e2ff44c4c0",
+      "cleanup_seconds": 0.06710862700128928,
+      "comparison_eligible": true,
+      "completed_at": "2026-12-14T03:27:06.115546+00:00",
+      "dispatched_at": "2026-12-14T03:27:05.413483+00:00",
+      "evidence": "prod1-reverse-bits1-research-r08/result.json",
+      "execution_wall_seconds": 0.5608033759999671,
+      "exit_code": 0,
+      "failure": null,
+      "release_sha256": "d910cf1884542cd5804bd08e30344cc19c0f79f9d31f17942cda6ecb75b8e0c0",
+      "started_at": "2026-12-14T03:27:05.455585+00:00",
+      "status": "MAPPED",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "trial_id": "prod1-reverse-bits1-research-r08",
+      "usage": {
+        "cgroup.events": {
+          "frozen": 0,
+          "populated": 0
+        },
+        "cpu.stat": {
+          "core_sched.force_idle_usec": 0,
+          "system_usec": 39040,
+          "usage_usec": 537554,
+          "user_usec": 498514
+        },
+        "memory.events": {
+          "high": 0,
+          "low": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_group_kill": 0,
+          "oom_kill": 0
+        },
+        "memory.peak": 71655424
+      },
+      "validated_ii": 3,
+      "validation": "VALID_PRE_RA_WITNESS",
+      "validator_exit_code": 0,
+      "validator_wall_seconds": 0.031673716999648605,
+      "witness_sha256": "c90b9b35168831a409ddf6d55ceb3183e2d9a0cd1a9109d1eefb25daade8516f"
+    },
+    "prod1-reverse-bits1-research-r09": {
+      "adapter_claim": "MAPPED",
+      "adapter_result_sha256": "442b75a9c825693e81459b36566068ca17626c4ecb30f3b00f935d03f21b4b46",
+      "cleanup_seconds": 0.06666958599817008,
+      "comparison_eligible": true,
+      "completed_at": "2026-12-14T03:27:17.010931+00:00",
+      "dispatched_at": "2026-12-14T03:27:16.309027+00:00",
+      "evidence": "prod1-reverse-bits1-research-r09/result.json",
+      "execution_wall_seconds": 0.5605361690031714,
+      "exit_code": 0,
+      "failure": null,
+      "release_sha256": "d910cf1884542cd5804bd08e30344cc19c0f79f9d31f17942cda6ecb75b8e0c0",
+      "started_at": "2026-12-14T03:27:16.351431+00:00",
+      "status": "MAPPED",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "trial_id": "prod1-reverse-bits1-research-r09",
+      "usage": {
+        "cgroup.events": {
+          "frozen": 0,
+          "populated": 0
+        },
+        "cpu.stat": {
+          "core_sched.force_idle_usec": 0,
+          "system_usec": 34054,
+          "usage_usec": 536856,
+          "user_usec": 502801
+        },
+        "memory.events": {
+          "high": 0,
+          "low": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_group_kill": 0,
+          "oom_kill": 0
+        },
+        "memory.peak": 71675904
+      },
+      "validated_ii": 3,
+      "validation": "VALID_PRE_RA_WITNESS",
+      "validator_exit_code": 0,
+      "validator_wall_seconds": 0.03190709599584807,
+      "witness_sha256": "c90b9b35168831a409ddf6d55ceb3183e2d9a0cd1a9109d1eefb25daade8516f"
+    },
+    "prod1-reverse-bits1-research-r10": {
+      "adapter_claim": "MAPPED",
+      "adapter_result_sha256": "c984f7048e890c673b28d477131d1eb9baafd66df74417be7851ce357c05d8d9",
+      "cleanup_seconds": 0.06618796700058738,
+      "comparison_eligible": true,
+      "completed_at": "2026-12-14T03:27:22.196453+00:00",
+      "dispatched_at": "2026-12-14T03:27:21.494569+00:00",
+      "evidence": "prod1-reverse-bits1-research-r10/result.json",
+      "execution_wall_seconds": 0.5617734159968677,
+      "exit_code": 0,
+      "failure": null,
+      "release_sha256": "d910cf1884542cd5804bd08e30344cc19c0f79f9d31f17942cda6ecb75b8e0c0",
+      "started_at": "2026-12-14T03:27:21.536100+00:00",
+      "status": "MAPPED",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "trial_id": "prod1-reverse-bits1-research-r10",
+      "usage": {
+        "cgroup.events": {
+          "frozen": 0,
+          "populated": 0
+        },
+        "cpu.stat": {
+          "core_sched.force_idle_usec": 0,
+          "system_usec": 32023,
+          "usage_usec": 538396,
+          "user_usec": 506372
+        },
+        "memory.events": {
+          "high": 0,
+          "low": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_group_kill": 0,
+          "oom_kill": 0
+        },
+        "memory.peak": 71667712
+      },
+      "validated_ii": 3,
+      "validation": "VALID_PRE_RA_WITNESS",
+      "validator_exit_code": 0,
+      "validator_wall_seconds": 0.03199330699862912,
+      "witness_sha256": "c90b9b35168831a409ddf6d55ceb3183e2d9a0cd1a9109d1eefb25daade8516f"
+    },
+    "prod1-stringsearch1-lite-r01": {
+      "adapter_claim": "MAPPED",
+      "adapter_result_sha256": "7dd84bff76d6f7f9d324239a8f4b4e1074f9b9d715bcb8b2ab51bcd6f20a9cac",
+      "cleanup_seconds": 0.16677421400527237,
+      "comparison_eligible": true,
+      "completed_at": "2026-12-14T03:26:09.439060+00:00",
+      "dispatched_at": "2026-12-14T03:26:05.937584+00:00",
+      "evidence": "prod1-stringsearch1-lite-r01/result.json",
+      "execution_wall_seconds": 3.2636055779948947,
+      "exit_code": 0,
+      "failure": null,
+      "release_sha256": "d910cf1884542cd5804bd08e30344cc19c0f79f9d31f17942cda6ecb75b8e0c0",
+      "started_at": "2026-12-14T03:26:05.976381+00:00",
+      "status": "MAPPED",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "503d8f23e73db7682cdf316200e902624675d1a53226fb19b1b3cd21c582d538",
+      "trial_id": "prod1-stringsearch1-lite-r01",
+      "usage": {
+        "cgroup.events": {
+          "frozen": 0,
+          "populated": 0
+        },
+        "cpu.stat": {
+          "core_sched.force_idle_usec": 0,
+          "system_usec": 41004,
+          "usage_usec": 3229375,
+          "user_usec": 3188370
+        },
+        "memory.events": {
+          "high": 0,
+          "low": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_group_kill": 0,
+          "oom_kill": 0
+        },
+        "memory.peak": 68366336
+      },
+      "validated_ii": 2,
+      "validation": "VALID_PRE_RA_WITNESS",
+      "validator_exit_code": 0,
+      "validator_wall_seconds": 0.03189448599732714,
+      "witness_sha256": "7a248e4f3fce3420a0359dc7f6467bec9dabe6e789048be0e177004a532a3344"
+    },
+    "prod1-stringsearch1-lite-r02": {
+      "adapter_claim": "MAPPED",
+      "adapter_result_sha256": "c78f4adeb9f0b682ab5d9ce91b6944a90b2ed3af417b224e4fb279a94e9a5393",
+      "cleanup_seconds": 0.11728076800500276,
+      "comparison_eligible": true,
+      "completed_at": "2026-12-14T03:26:21.827535+00:00",
+      "dispatched_at": "2026-12-14T03:26:18.322051+00:00",
+      "evidence": "prod1-stringsearch1-lite-r02/result.json",
+      "execution_wall_seconds": 3.3159547499963082,
+      "exit_code": 0,
+      "failure": null,
+      "release_sha256": "d910cf1884542cd5804bd08e30344cc19c0f79f9d31f17942cda6ecb75b8e0c0",
+      "started_at": "2026-12-14T03:26:18.362244+00:00",
+      "status": "MAPPED",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "324cc530eec69350c300af9f470486b4e1ee146a75af92221826326848117aa0",
+      "trial_id": "prod1-stringsearch1-lite-r02",
+      "usage": {
+        "cgroup.events": {
+          "frozen": 0,
+          "populated": 0
+        },
+        "cpu.stat": {
+          "core_sched.force_idle_usec": 0,
+          "system_usec": 27006,
+          "usage_usec": 3280827,
+          "user_usec": 3253820
+        },
+        "memory.events": {
+          "high": 0,
+          "low": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_group_kill": 0,
+          "oom_kill": 0
+        },
+        "memory.peak": 68636672
+      },
+      "validated_ii": 2,
+      "validation": "VALID_PRE_RA_WITNESS",
+      "validator_exit_code": 0,
+      "validator_wall_seconds": 0.03166903899546014,
+      "witness_sha256": "7a248e4f3fce3420a0359dc7f6467bec9dabe6e789048be0e177004a532a3344"
+    },
+    "prod1-stringsearch1-lite-r03": {
+      "adapter_claim": "MAPPED",
+      "adapter_result_sha256": "4e04eff4aca2057a22d7ed2546a967f802984353ecb81a94c459042ed245b00f",
+      "cleanup_seconds": 0.2167229269980453,
+      "comparison_eligible": true,
+      "completed_at": "2026-12-14T03:26:28.679796+00:00",
+      "dispatched_at": "2026-12-14T03:26:25.175603+00:00",
+      "evidence": "prod1-stringsearch1-lite-r03/result.json",
+      "execution_wall_seconds": 3.214792191000015,
+      "exit_code": 0,
+      "failure": null,
+      "release_sha256": "d910cf1884542cd5804bd08e30344cc19c0f79f9d31f17942cda6ecb75b8e0c0",
+      "started_at": "2026-12-14T03:26:25.216059+00:00",
+      "status": "MAPPED",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "a049313c9066591515fd5a5792f3740dd55ef31b083a95c561b32aa9c998bbd9",
+      "trial_id": "prod1-stringsearch1-lite-r03",
+      "usage": {
+        "cgroup.events": {
+          "frozen": 0,
+          "populated": 0
+        },
+        "cpu.stat": {
+          "core_sched.force_idle_usec": 0,
+          "system_usec": 27005,
+          "usage_usec": 3205667,
+          "user_usec": 3178662
+        },
+        "memory.events": {
+          "high": 0,
+          "low": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_group_kill": 0,
+          "oom_kill": 0
+        },
+        "memory.peak": 68374528
+      },
+      "validated_ii": 2,
+      "validation": "VALID_PRE_RA_WITNESS",
+      "validator_exit_code": 0,
+      "validator_wall_seconds": 0.031810986998607405,
+      "witness_sha256": "7a248e4f3fce3420a0359dc7f6467bec9dabe6e789048be0e177004a532a3344"
+    },
+    "prod1-stringsearch1-lite-r04": {
+      "adapter_claim": "MAPPED",
+      "adapter_result_sha256": "297327e0a87dd8649c7d806d66ed0c1e8b8260e1c2b1c000898a6844a004b70b",
+      "cleanup_seconds": 0.1670872400063672,
+      "comparison_eligible": true,
+      "completed_at": "2026-12-14T03:26:37.750802+00:00",
+      "dispatched_at": "2026-12-14T03:26:34.243494+00:00",
+      "evidence": "prod1-stringsearch1-lite-r04/result.json",
+      "execution_wall_seconds": 3.2673848349950276,
+      "exit_code": 0,
+      "failure": null,
+      "release_sha256": "d910cf1884542cd5804bd08e30344cc19c0f79f9d31f17942cda6ecb75b8e0c0",
+      "started_at": "2026-12-14T03:26:34.284094+00:00",
+      "status": "MAPPED",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "296c8c09e7db4f50c7f1fa300f3742883fdcaf10abce251595ff60721951ccf8",
+      "trial_id": "prod1-stringsearch1-lite-r04",
+      "usage": {
+        "cgroup.events": {
+          "frozen": 0,
+          "populated": 0
+        },
+        "cpu.stat": {
+          "core_sched.force_idle_usec": 0,
+          "system_usec": 39002,
+          "usage_usec": 3222182,
+          "user_usec": 3183180
+        },
+        "memory.events": {
+          "high": 0,
+          "low": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_group_kill": 0,
+          "oom_kill": 0
+        },
+        "memory.peak": 68374528
+      },
+      "validated_ii": 2,
+      "validation": "VALID_PRE_RA_WITNESS",
+      "validator_exit_code": 0,
+      "validator_wall_seconds": 0.03184055699966848,
+      "witness_sha256": "7a248e4f3fce3420a0359dc7f6467bec9dabe6e789048be0e177004a532a3344"
+    },
+    "prod1-stringsearch1-lite-r05": {
+      "adapter_claim": "MAPPED",
+      "adapter_result_sha256": "ef31cd959f6afcf8861338bc1b78088f33c5f555ff9f6f01683befe2649dc790",
+      "cleanup_seconds": 0.11718479899718659,
+      "comparison_eligible": true,
+      "completed_at": "2026-12-14T03:26:45.473601+00:00",
+      "dispatched_at": "2026-12-14T03:26:41.965043+00:00",
+      "evidence": "prod1-stringsearch1-lite-r05/result.json",
+      "execution_wall_seconds": 3.31583725100063,
+      "exit_code": 0,
+      "failure": null,
+      "release_sha256": "d910cf1884542cd5804bd08e30344cc19c0f79f9d31f17942cda6ecb75b8e0c0",
+      "started_at": "2026-12-14T03:26:42.008522+00:00",
+      "status": "MAPPED",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "0c2cc5012ebb2d6f528e89f7f8590ac01fdd90697c2b60376d747d20afb31f72",
+      "trial_id": "prod1-stringsearch1-lite-r05",
+      "usage": {
+        "cgroup.events": {
+          "frozen": 0,
+          "populated": 0
+        },
+        "cpu.stat": {
+          "core_sched.force_idle_usec": 0,
+          "system_usec": 36004,
+          "usage_usec": 3260368,
+          "user_usec": 3224364
+        },
+        "memory.events": {
+          "high": 0,
+          "low": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_group_kill": 0,
+          "oom_kill": 0
+        },
+        "memory.peak": 68632576
+      },
+      "validated_ii": 2,
+      "validation": "VALID_PRE_RA_WITNESS",
+      "validator_exit_code": 0,
+      "validator_wall_seconds": 0.031684816000051796,
+      "witness_sha256": "7a248e4f3fce3420a0359dc7f6467bec9dabe6e789048be0e177004a532a3344"
+    },
+    "prod1-stringsearch1-lite-r06": {
+      "adapter_claim": "MAPPED",
+      "adapter_result_sha256": "a690fef9d1c50d8fbd1a86e972b348fc8b4797d5a15dd3bc1fd57a34db3ec91c",
+      "cleanup_seconds": 0.16662921800161712,
+      "comparison_eligible": true,
+      "completed_at": "2026-12-14T03:26:53.150735+00:00",
+      "dispatched_at": "2026-12-14T03:26:49.645252+00:00",
+      "evidence": "prod1-stringsearch1-lite-r06/result.json",
+      "execution_wall_seconds": 3.265995057001419,
+      "exit_code": 0,
+      "failure": null,
+      "release_sha256": "d910cf1884542cd5804bd08e30344cc19c0f79f9d31f17942cda6ecb75b8e0c0",
+      "started_at": "2026-12-14T03:26:49.686049+00:00",
+      "status": "MAPPED",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "cfdfaa0d931ec3d95e3f3d3d1fdb10619fd450570896342ecdae869ac0a49b9e",
+      "trial_id": "prod1-stringsearch1-lite-r06",
+      "usage": {
+        "cgroup.events": {
+          "frozen": 0,
+          "populated": 0
+        },
+        "cpu.stat": {
+          "core_sched.force_idle_usec": 0,
+          "system_usec": 37009,
+          "usage_usec": 3232846,
+          "user_usec": 3195836
+        },
+        "memory.events": {
+          "high": 0,
+          "low": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_group_kill": 0,
+          "oom_kill": 0
+        },
+        "memory.peak": 68526080
+      },
+      "validated_ii": 2,
+      "validation": "VALID_PRE_RA_WITNESS",
+      "validator_exit_code": 0,
+      "validator_wall_seconds": 0.031666692993894685,
+      "witness_sha256": "7a248e4f3fce3420a0359dc7f6467bec9dabe6e789048be0e177004a532a3344"
+    },
+    "prod1-stringsearch1-lite-r07": {
+      "adapter_claim": "MAPPED",
+      "adapter_result_sha256": "2c3d2e5b9f966cd2c7eb950e8a01d40669bffe5cdda252e1f876734517bc2a25",
+      "cleanup_seconds": 0.11757507600123063,
+      "comparison_eligible": true,
+      "completed_at": "2026-12-14T03:27:04.578466+00:00",
+      "dispatched_at": "2026-12-14T03:27:01.071316+00:00",
+      "evidence": "prod1-stringsearch1-lite-r07/result.json",
+      "execution_wall_seconds": 3.3160789210014627,
+      "exit_code": 0,
+      "failure": null,
+      "release_sha256": "d910cf1884542cd5804bd08e30344cc19c0f79f9d31f17942cda6ecb75b8e0c0",
+      "started_at": "2026-12-14T03:27:01.112585+00:00",
+      "status": "MAPPED",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "3b096695f837230646e9fadeb90bdc9427e6b733d945e2c13ecc308784738b0a",
+      "trial_id": "prod1-stringsearch1-lite-r07",
+      "usage": {
+        "cgroup.events": {
+          "frozen": 0,
+          "populated": 0
+        },
+        "cpu.stat": {
+          "core_sched.force_idle_usec": 0,
+          "system_usec": 33007,
+          "usage_usec": 3307743,
+          "user_usec": 3274735
+        },
+        "memory.events": {
+          "high": 0,
+          "low": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_group_kill": 0,
+          "oom_kill": 0
+        },
+        "memory.peak": 68636672
+      },
+      "validated_ii": 2,
+      "validation": "VALID_PRE_RA_WITNESS",
+      "validator_exit_code": 0,
+      "validator_wall_seconds": 0.03183140300097875,
+      "witness_sha256": "7a248e4f3fce3420a0359dc7f6467bec9dabe6e789048be0e177004a532a3344"
+    },
+    "prod1-stringsearch1-lite-r08": {
+      "adapter_claim": "MAPPED",
+      "adapter_result_sha256": "c932131748280308bef60dc5a05f1d9ce5637e596477da23a8531c9b57663c8f",
+      "cleanup_seconds": 0.2172256709964131,
+      "comparison_eligible": true,
+      "completed_at": "2026-12-14T03:27:12.956480+00:00",
+      "dispatched_at": "2026-12-14T03:27:09.449867+00:00",
+      "evidence": "prod1-stringsearch1-lite-r08/result.json",
+      "execution_wall_seconds": 3.215627728997788,
+      "exit_code": 0,
+      "failure": null,
+      "release_sha256": "d910cf1884542cd5804bd08e30344cc19c0f79f9d31f17942cda6ecb75b8e0c0",
+      "started_at": "2026-12-14T03:27:09.491552+00:00",
+      "status": "MAPPED",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "efaa0215d0b75bcb93c85babf49dbd8792b51f8e5ca7e448f6a50a6a36ffb9ad",
+      "trial_id": "prod1-stringsearch1-lite-r08",
+      "usage": {
+        "cgroup.events": {
+          "frozen": 0,
+          "populated": 0
+        },
+        "cpu.stat": {
+          "core_sched.force_idle_usec": 0,
+          "system_usec": 31003,
+          "usage_usec": 3187366,
+          "user_usec": 3156363
+        },
+        "memory.events": {
+          "high": 0,
+          "low": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_group_kill": 0,
+          "oom_kill": 0
+        },
+        "memory.peak": 68374528
+      },
+      "validated_ii": 2,
+      "validation": "VALID_PRE_RA_WITNESS",
+      "validator_exit_code": 0,
+      "validator_wall_seconds": 0.031667940005718265,
+      "witness_sha256": "7a248e4f3fce3420a0359dc7f6467bec9dabe6e789048be0e177004a532a3344"
+    },
+    "prod1-stringsearch1-lite-r09": {
+      "adapter_claim": "MAPPED",
+      "adapter_result_sha256": "ecb50f19e1c4c8721f2dc3e8cf346dbc607fb75c7f6de09b4f5c349ccab4bcb6",
+      "cleanup_seconds": 0.2166767910021008,
+      "comparison_eligible": true,
+      "completed_at": "2026-12-14T03:27:20.675090+00:00",
+      "dispatched_at": "2026-12-14T03:27:17.166321+00:00",
+      "evidence": "prod1-stringsearch1-lite-r09/result.json",
+      "execution_wall_seconds": 3.2182970930007286,
+      "exit_code": 0,
+      "failure": null,
+      "release_sha256": "d910cf1884542cd5804bd08e30344cc19c0f79f9d31f17942cda6ecb75b8e0c0",
+      "started_at": "2026-12-14T03:27:17.208034+00:00",
+      "status": "MAPPED",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "00ddb28ea54bfdc6c5cd6b4f1aaeadc6610e80cc5bfe3a0a32b8d8f1896f6eaa",
+      "trial_id": "prod1-stringsearch1-lite-r09",
+      "usage": {
+        "cgroup.events": {
+          "frozen": 0,
+          "populated": 0
+        },
+        "cpu.stat": {
+          "core_sched.force_idle_usec": 0,
+          "system_usec": 31999,
+          "usage_usec": 3184975,
+          "user_usec": 3152976
+        },
+        "memory.events": {
+          "high": 0,
+          "low": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_group_kill": 0,
+          "oom_kill": 0
+        },
+        "memory.peak": 68636672
+      },
+      "validated_ii": 2,
+      "validation": "VALID_PRE_RA_WITNESS",
+      "validator_exit_code": 0,
+      "validator_wall_seconds": 0.03168946399819106,
+      "witness_sha256": "7a248e4f3fce3420a0359dc7f6467bec9dabe6e789048be0e177004a532a3344"
+    },
+    "prod1-stringsearch1-lite-r10": {
+      "adapter_claim": "MAPPED",
+      "adapter_result_sha256": "04499aed27400d1917b1fd8fe8ad5a8ee2ca117b9110d2d906699a65f0b1a4b8",
+      "cleanup_seconds": 0.16694465299951844,
+      "comparison_eligible": true,
+      "completed_at": "2026-12-14T03:27:25.861296+00:00",
+      "dispatched_at": "2026-12-14T03:27:22.352332+00:00",
+      "evidence": "prod1-stringsearch1-lite-r10/result.json",
+      "execution_wall_seconds": 3.268586170001072,
+      "exit_code": 0,
+      "failure": null,
+      "release_sha256": "d910cf1884542cd5804bd08e30344cc19c0f79f9d31f17942cda6ecb75b8e0c0",
+      "started_at": "2026-12-14T03:27:22.393578+00:00",
+      "status": "MAPPED",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "090f09cad3b6e1013f170752b5277466cd3fbae05182fb91c2e444fd9ca3197b",
+      "trial_id": "prod1-stringsearch1-lite-r10",
+      "usage": {
+        "cgroup.events": {
+          "frozen": 0,
+          "populated": 0
+        },
+        "cpu.stat": {
+          "core_sched.force_idle_usec": 0,
+          "system_usec": 39010,
+          "usage_usec": 3216868,
+          "user_usec": 3177857
+        },
+        "memory.events": {
+          "high": 0,
+          "low": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_group_kill": 0,
+          "oom_kill": 0
+        },
+        "memory.peak": 68857856
+      },
+      "validated_ii": 2,
+      "validation": "VALID_PRE_RA_WITNESS",
+      "validator_exit_code": 0,
+      "validator_wall_seconds": 0.031816716997127514,
+      "witness_sha256": "7a248e4f3fce3420a0359dc7f6467bec9dabe6e789048be0e177004a532a3344"
+    },
+    "prod1-stringsearch1-research-r01": {
+      "adapter_claim": "MAPPED",
+      "adapter_result_sha256": "a1d927873191ab2bdd1639e0437527996fa6481db95a55805314f433dbf24fb4",
+      "cleanup_seconds": 0.21665982499689562,
+      "comparison_eligible": true,
+      "completed_at": "2026-12-14T03:26:11.953912+00:00",
+      "dispatched_at": "2026-12-14T03:26:10.455994+00:00",
+      "evidence": "prod1-stringsearch1-research-r01/result.json",
+      "execution_wall_seconds": 1.2106539730011718,
+      "exit_code": 0,
+      "failure": null,
+      "release_sha256": "d910cf1884542cd5804bd08e30344cc19c0f79f9d31f17942cda6ecb75b8e0c0",
+      "started_at": "2026-12-14T03:26:10.494517+00:00",
+      "status": "MAPPED",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "trial_id": "prod1-stringsearch1-research-r01",
+      "usage": {
+        "cgroup.events": {
+          "frozen": 0,
+          "populated": 0
+        },
+        "cpu.stat": {
+          "core_sched.force_idle_usec": 0,
+          "system_usec": 58028,
+          "usage_usec": 1177584,
+          "user_usec": 1119555
+        },
+        "memory.events": {
+          "high": 0,
+          "low": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_group_kill": 0,
+          "oom_kill": 0
+        },
+        "memory.peak": 150151168
+      },
+      "validated_ii": 2,
+      "validation": "VALID_PRE_RA_WITNESS",
+      "validator_exit_code": 0,
+      "validator_wall_seconds": 0.031689316005213186,
+      "witness_sha256": "72bc72b524009689db4e5a1a028dfc658de88a04b1f2ae7a8f0aec330d04e008"
+    },
+    "prod1-stringsearch1-research-r02": {
+      "adapter_claim": "MAPPED",
+      "adapter_result_sha256": "fd11d416c5a53177ba31134a73c82f8e573fde1a974c77b2702d17f75d4680b3",
+      "cleanup_seconds": 0.21695938099583145,
+      "comparison_eligible": true,
+      "completed_at": "2026-12-14T03:26:16.660017+00:00",
+      "dispatched_at": "2026-12-14T03:26:15.157977+00:00",
+      "evidence": "prod1-stringsearch1-research-r02/result.json",
+      "execution_wall_seconds": 1.2125874539997312,
+      "exit_code": 0,
+      "failure": null,
+      "release_sha256": "d910cf1884542cd5804bd08e30344cc19c0f79f9d31f17942cda6ecb75b8e0c0",
+      "started_at": "2026-12-14T03:26:15.198140+00:00",
+      "status": "MAPPED",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "trial_id": "prod1-stringsearch1-research-r02",
+      "usage": {
+        "cgroup.events": {
+          "frozen": 0,
+          "populated": 0
+        },
+        "cpu.stat": {
+          "core_sched.force_idle_usec": 0,
+          "system_usec": 54026,
+          "usage_usec": 1183587,
+          "user_usec": 1129560
+        },
+        "memory.events": {
+          "high": 0,
+          "low": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_group_kill": 0,
+          "oom_kill": 0
+        },
+        "memory.peak": 149925888
+      },
+      "validated_ii": 2,
+      "validation": "VALID_PRE_RA_WITNESS",
+      "validator_exit_code": 0,
+      "validator_wall_seconds": 0.03189887599728536,
+      "witness_sha256": "72bc72b524009689db4e5a1a028dfc658de88a04b1f2ae7a8f0aec330d04e008"
+    },
+    "prod1-stringsearch1-research-r03": {
+      "adapter_claim": "MAPPED",
+      "adapter_result_sha256": "7df2f4e91dc4fc2197f1991d1d86737eb43589afeda6d0effb2ef50de647f278",
+      "cleanup_seconds": 0.2177386609982932,
+      "comparison_eligible": true,
+      "completed_at": "2026-12-14T03:26:24.361797+00:00",
+      "dispatched_at": "2026-12-14T03:26:22.855174+00:00",
+      "evidence": "prod1-stringsearch1-research-r03/result.json",
+      "execution_wall_seconds": 1.2169538110028952,
+      "exit_code": 0,
+      "failure": null,
+      "release_sha256": "d910cf1884542cd5804bd08e30344cc19c0f79f9d31f17942cda6ecb75b8e0c0",
+      "started_at": "2026-12-14T03:26:22.894896+00:00",
+      "status": "MAPPED",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "trial_id": "prod1-stringsearch1-research-r03",
+      "usage": {
+        "cgroup.events": {
+          "frozen": 0,
+          "populated": 0
+        },
+        "cpu.stat": {
+          "core_sched.force_idle_usec": 0,
+          "system_usec": 63021,
+          "usage_usec": 1200401,
+          "user_usec": 1137380
+        },
+        "memory.events": {
+          "high": 0,
+          "low": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_group_kill": 0,
+          "oom_kill": 0
+        },
+        "memory.peak": 149901312
+      },
+      "validated_ii": 2,
+      "validation": "VALID_PRE_RA_WITNESS",
+      "validator_exit_code": 0,
+      "validator_wall_seconds": 0.03179287599778036,
+      "witness_sha256": "72bc72b524009689db4e5a1a028dfc658de88a04b1f2ae7a8f0aec330d04e008"
+    },
+    "prod1-stringsearch1-research-r04": {
+      "adapter_claim": "MAPPED",
+      "adapter_result_sha256": "6ec1ab3e1db197703cf86756f5f3f5fb46a27e98cc3f06ad8c7b0141e4859c32",
+      "cleanup_seconds": 0.21712879600090673,
+      "comparison_eligible": true,
+      "completed_at": "2026-12-14T03:26:39.419388+00:00",
+      "dispatched_at": "2026-12-14T03:26:37.916873+00:00",
+      "evidence": "prod1-stringsearch1-research-r04/result.json",
+      "execution_wall_seconds": 1.213401466004143,
+      "exit_code": 0,
+      "failure": null,
+      "release_sha256": "d910cf1884542cd5804bd08e30344cc19c0f79f9d31f17942cda6ecb75b8e0c0",
+      "started_at": "2026-12-14T03:26:37.956739+00:00",
+      "status": "MAPPED",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "trial_id": "prod1-stringsearch1-research-r04",
+      "usage": {
+        "cgroup.events": {
+          "frozen": 0,
+          "populated": 0
+        },
+        "cpu.stat": {
+          "core_sched.force_idle_usec": 0,
+          "system_usec": 66021,
+          "usage_usec": 1186390,
+          "user_usec": 1120368
+        },
+        "memory.events": {
+          "high": 0,
+          "low": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_group_kill": 0,
+          "oom_kill": 0
+        },
+        "memory.peak": 149663744
+      },
+      "validated_ii": 2,
+      "validation": "VALID_PRE_RA_WITNESS",
+      "validator_exit_code": 0,
+      "validator_wall_seconds": 0.03169552600593306,
+      "witness_sha256": "72bc72b524009689db4e5a1a028dfc658de88a04b1f2ae7a8f0aec330d04e008"
+    },
+    "prod1-stringsearch1-research-r05": {
+      "adapter_claim": "MAPPED",
+      "adapter_result_sha256": "7f243d997ffd325709dda4da3b95d1821c027a86238cc6c748a3486e11e93ed1",
+      "cleanup_seconds": 0.21679164999659406,
+      "comparison_eligible": true,
+      "completed_at": "2026-12-14T03:26:47.145512+00:00",
+      "dispatched_at": "2026-12-14T03:26:45.639763+00:00",
+      "evidence": "prod1-stringsearch1-research-r05/result.json",
+      "execution_wall_seconds": 1.2151176260013017,
+      "exit_code": 0,
+      "failure": null,
+      "release_sha256": "d910cf1884542cd5804bd08e30344cc19c0f79f9d31f17942cda6ecb75b8e0c0",
+      "started_at": "2026-12-14T03:26:45.681298+00:00",
+      "status": "MAPPED",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "trial_id": "prod1-stringsearch1-research-r05",
+      "usage": {
+        "cgroup.events": {
+          "frozen": 0,
+          "populated": 0
+        },
+        "cpu.stat": {
+          "core_sched.force_idle_usec": 0,
+          "system_usec": 64017,
+          "usage_usec": 1197332,
+          "user_usec": 1133314
+        },
+        "memory.events": {
+          "high": 0,
+          "low": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_group_kill": 0,
+          "oom_kill": 0
+        },
+        "memory.peak": 149659648
+      },
+      "validated_ii": 2,
+      "validation": "VALID_PRE_RA_WITNESS",
+      "validator_exit_code": 0,
+      "validator_wall_seconds": 0.03186222799558891,
+      "witness_sha256": "72bc72b524009689db4e5a1a028dfc658de88a04b1f2ae7a8f0aec330d04e008"
+    },
+    "prod1-stringsearch1-research-r06": {
+      "adapter_claim": "MAPPED",
+      "adapter_result_sha256": "17822df1533db394794650380be20d0429e6d957e51b7f012d4c594ef973a114",
+      "cleanup_seconds": 0.2168319989941665,
+      "comparison_eligible": true,
+      "completed_at": "2026-12-14T03:26:49.487336+00:00",
+      "dispatched_at": "2026-12-14T03:26:47.983114+00:00",
+      "evidence": "prod1-stringsearch1-research-r06/result.json",
+      "execution_wall_seconds": 1.2133445180006674,
+      "exit_code": 0,
+      "failure": null,
+      "release_sha256": "d910cf1884542cd5804bd08e30344cc19c0f79f9d31f17942cda6ecb75b8e0c0",
+      "started_at": "2026-12-14T03:26:48.024983+00:00",
+      "status": "MAPPED",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "trial_id": "prod1-stringsearch1-research-r06",
+      "usage": {
+        "cgroup.events": {
+          "frozen": 0,
+          "populated": 0
+        },
+        "cpu.stat": {
+          "core_sched.force_idle_usec": 0,
+          "system_usec": 70030,
+          "usage_usec": 1182509,
+          "user_usec": 1112479
+        },
+        "memory.events": {
+          "high": 0,
+          "low": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_group_kill": 0,
+          "oom_kill": 0
+        },
+        "memory.peak": 149929984
+      },
+      "validated_ii": 2,
+      "validation": "VALID_PRE_RA_WITNESS",
+      "validator_exit_code": 0,
+      "validator_wall_seconds": 0.031731761002447456,
+      "witness_sha256": "72bc72b524009689db4e5a1a028dfc658de88a04b1f2ae7a8f0aec330d04e008"
+    },
+    "prod1-stringsearch1-research-r07": {
+      "adapter_claim": "MAPPED",
+      "adapter_result_sha256": "76067c8547e5eae05d5ce1f85bc4ad89d492dd18846298360176d276d1b3e38f",
+      "cleanup_seconds": 0.21694439699786017,
+      "comparison_eligible": true,
+      "completed_at": "2026-12-14T03:26:59.593955+00:00",
+      "dispatched_at": "2026-12-14T03:26:58.090563+00:00",
+      "evidence": "prod1-stringsearch1-research-r07/result.json",
+      "execution_wall_seconds": 1.2130449420001241,
+      "exit_code": 0,
+      "failure": null,
+      "release_sha256": "d910cf1884542cd5804bd08e30344cc19c0f79f9d31f17942cda6ecb75b8e0c0",
+      "started_at": "2026-12-14T03:26:58.131714+00:00",
+      "status": "MAPPED",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "trial_id": "prod1-stringsearch1-research-r07",
+      "usage": {
+        "cgroup.events": {
+          "frozen": 0,
+          "populated": 0
+        },
+        "cpu.stat": {
+          "core_sched.force_idle_usec": 0,
+          "system_usec": 61046,
+          "usage_usec": 1172888,
+          "user_usec": 1111842
+        },
+        "memory.events": {
+          "high": 0,
+          "low": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_group_kill": 0,
+          "oom_kill": 0
+        },
+        "memory.peak": 149667840
+      },
+      "validated_ii": 2,
+      "validation": "VALID_PRE_RA_WITNESS",
+      "validator_exit_code": 0,
+      "validator_wall_seconds": 0.031852584004809614,
+      "witness_sha256": "72bc72b524009689db4e5a1a028dfc658de88a04b1f2ae7a8f0aec330d04e008"
+    },
+    "prod1-stringsearch1-research-r08": {
+      "adapter_claim": "MAPPED",
+      "adapter_result_sha256": "b7576552809d60cabafbee6f17864dea1ef07931279190295334970e60ede34c",
+      "cleanup_seconds": 0.21760911700403085,
+      "comparison_eligible": true,
+      "completed_at": "2026-12-14T03:27:08.640195+00:00",
+      "dispatched_at": "2026-12-14T03:27:07.136667+00:00",
+      "evidence": "prod1-stringsearch1-research-r08/result.json",
+      "execution_wall_seconds": 1.2121809879972716,
+      "exit_code": 0,
+      "failure": null,
+      "release_sha256": "d910cf1884542cd5804bd08e30344cc19c0f79f9d31f17942cda6ecb75b8e0c0",
+      "started_at": "2026-12-14T03:27:07.178305+00:00",
+      "status": "MAPPED",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "trial_id": "prod1-stringsearch1-research-r08",
+      "usage": {
+        "cgroup.events": {
+          "frozen": 0,
+          "populated": 0
+        },
+        "cpu.stat": {
+          "core_sched.force_idle_usec": 0,
+          "system_usec": 63034,
+          "usage_usec": 1172636,
+          "user_usec": 1109602
+        },
+        "memory.events": {
+          "high": 0,
+          "low": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_group_kill": 0,
+          "oom_kill": 0
+        },
+        "memory.peak": 149737472
+      },
+      "validated_ii": 2,
+      "validation": "VALID_PRE_RA_WITNESS",
+      "validator_exit_code": 0,
+      "validator_wall_seconds": 0.031699969003966544,
+      "witness_sha256": "72bc72b524009689db4e5a1a028dfc658de88a04b1f2ae7a8f0aec330d04e008"
+    },
+    "prod1-stringsearch1-research-r09": {
+      "adapter_claim": "MAPPED",
+      "adapter_result_sha256": "85c0196b3c1f399d1f04d3bf5e595baa4d3f2192eb2d04b5b6793bee71756466",
+      "cleanup_seconds": 0.217212258001382,
+      "comparison_eligible": true,
+      "completed_at": "2026-12-14T03:27:15.484065+00:00",
+      "dispatched_at": "2026-12-14T03:27:13.978915+00:00",
+      "evidence": "prod1-stringsearch1-research-r09/result.json",
+      "execution_wall_seconds": 1.214723427001445,
+      "exit_code": 0,
+      "failure": null,
+      "release_sha256": "d910cf1884542cd5804bd08e30344cc19c0f79f9d31f17942cda6ecb75b8e0c0",
+      "started_at": "2026-12-14T03:27:14.019912+00:00",
+      "status": "MAPPED",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "trial_id": "prod1-stringsearch1-research-r09",
+      "usage": {
+        "cgroup.events": {
+          "frozen": 0,
+          "populated": 0
+        },
+        "cpu.stat": {
+          "core_sched.force_idle_usec": 0,
+          "system_usec": 61003,
+          "usage_usec": 1171059,
+          "user_usec": 1110056
+        },
+        "memory.events": {
+          "high": 0,
+          "low": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_group_kill": 0,
+          "oom_kill": 0
+        },
+        "memory.peak": 149663744
+      },
+      "validated_ii": 2,
+      "validation": "VALID_PRE_RA_WITNESS",
+      "validator_exit_code": 0,
+      "validator_wall_seconds": 0.0318155399945681,
+      "witness_sha256": "72bc72b524009689db4e5a1a028dfc658de88a04b1f2ae7a8f0aec330d04e008"
+    },
+    "prod1-stringsearch1-research-r10": {
+      "adapter_claim": "MAPPED",
+      "adapter_result_sha256": "d0b11301ff9da2af552dc7558a27d0ca48a8c255964c7795bb2820ea415b3f4f",
+      "cleanup_seconds": 0.21843720899778418,
+      "comparison_eligible": true,
+      "completed_at": "2026-12-14T03:27:29.048555+00:00",
+      "dispatched_at": "2026-12-14T03:27:27.545702+00:00",
+      "evidence": "prod1-stringsearch1-research-r10/result.json",
+      "execution_wall_seconds": 1.2109637829998974,
+      "exit_code": 0,
+      "failure": null,
+      "release_sha256": "d910cf1884542cd5804bd08e30344cc19c0f79f9d31f17942cda6ecb75b8e0c0",
+      "started_at": "2026-12-14T03:27:27.587068+00:00",
+      "status": "MAPPED",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "trial_id": "prod1-stringsearch1-research-r10",
+      "usage": {
+        "cgroup.events": {
+          "frozen": 0,
+          "populated": 0
+        },
+        "cpu.stat": {
+          "core_sched.force_idle_usec": 0,
+          "system_usec": 58000,
+          "usage_usec": 1172019,
+          "user_usec": 1114018
+        },
+        "memory.events": {
+          "high": 0,
+          "low": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_group_kill": 0,
+          "oom_kill": 0
+        },
+        "memory.peak": 149909504
+      },
+      "validated_ii": 2,
+      "validation": "VALID_PRE_RA_WITNESS",
+      "validator_exit_code": 0,
+      "validator_wall_seconds": 0.03167018800013466,
+      "witness_sha256": "72bc72b524009689db4e5a1a028dfc658de88a04b1f2ae7a8f0aec330d04e008"
+    }
+  }
+}

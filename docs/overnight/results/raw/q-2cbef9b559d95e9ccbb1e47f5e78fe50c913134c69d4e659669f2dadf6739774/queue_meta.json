@@ -1,0 +1,7 @@
+{
+  "phase": "production",
+  "batch_id": "g6_ra_sha1_r10",
+  "research_tool": "research-stage4-ra",
+  "release_file": "prod_ra2r_sha1_10.json",
+  "release_sha256": "2cbef9b559d95e9ccbb1e47f5e78fe50c913134c69d4e659669f2dadf6739774"
+}

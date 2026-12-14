@@ -1,0 +1,42 @@
+{
+  "adapter_claim": "MAPPED",
+  "adapter_result_sha256": "4fff9e518e28951e3d2f3f261ba82d1d825aa6a857f46662da16ce94d81509c6",
+  "cleanup_seconds": 0.11763153899664758,
+  "comparison_eligible": true,
+  "completed_at": "2026-12-14T03:49:46.327002+00:00",
+  "execution_wall_seconds": 7.1232990409989725,
+  "exit_code": 0,
+  "failure": null,
+  "release_sha256": "5b82292683ce8b0b8a3f2018d5f036b59b0ff38097c4d16a64e25ee8d7682a07",
+  "started_at": "2026-12-14T03:49:39.054009+00:00",
+  "status": "MAPPED",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdout_sha256": "9bbdb71c9068b2936352ea7edcf66f5d8ef73676a0038b970fad3ab4e808d3a2",
+  "trial_id": "prod2b-sha-transform1-lite-r09",
+  "usage": {
+    "cgroup.events": {
+      "frozen": 0,
+      "populated": 0
+    },
+    "cpu.stat": {
+      "core_sched.force_idle_usec": 0,
+      "system_usec": 37002,
+      "usage_usec": 7096469,
+      "user_usec": 7059466
+    },
+    "memory.events": {
+      "high": 0,
+      "low": 0,
+      "max": 0,
+      "oom": 0,
+      "oom_group_kill": 0,
+      "oom_kill": 0
+    },
+    "memory.peak": 74801152
+  },
+  "validated_ii": 3,
+  "validation": "VALID_PRE_RA_WITNESS",
+  "validator_exit_code": 0,
+  "validator_wall_seconds": 0.031680234998930246,
+  "witness_sha256": "77287bdad47fa2c8232e1bfb7077e3a4dbb6d898f394cb62333510410e00f436"
+}

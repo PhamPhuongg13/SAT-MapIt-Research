@@ -1,0 +1,7 @@
+{
+  "phase": "production",
+  "batch_id": "g6_ra_res_large",
+  "research_tool": "research-stage4-ra",
+  "release_file": "prod_ra_res_large.json",
+  "release_sha256": "aa953e0799b73d42bb32574978e28fbd8031a150c6bece74f83cfa93d68c8938"
+}

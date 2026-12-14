@@ -1,0 +1,109 @@
+{
+  "ii": 3,
+  "register_count": 10,
+  "horizon": 31,
+  "placements": [
+    {
+      "node": 2,
+      "pe": 1,
+      "cycle": 0,
+      "time": 0
+    },
+    {
+      "node": 1,
+      "pe": 0,
+      "cycle": 0,
+      "time": 0
+    },
+    {
+      "node": 0,
+      "pe": 1,
+      "cycle": 2,
+      "time": 2
+    },
+    {
+      "node": 4,
+      "pe": 2,
+      "cycle": 2,
+      "time": 2
+    },
+    {
+      "node": 8,
+      "pe": 0,
+      "cycle": 2,
+      "time": 2
+    },
+    {
+      "node": 6,
+      "pe": 13,
+      "cycle": 1,
+      "time": 1
+    },
+    {
+      "node": 3,
+      "pe": 2,
+      "cycle": 0,
+      "time": 3
+    },
+    {
+      "node": 7,
+      "pe": 0,
+      "cycle": 1,
+      "time": 1
+    },
+    {
+      "node": 5,
+      "pe": 2,
+      "cycle": 1,
+      "time": 4
+    }
+  ],
+  "folded_mapping": {
+    "0": [
+      1,
+      1,
+      9
+    ],
+    "3": [
+      2,
+      2,
+      9
+    ],
+    "1": [
+      0,
+      2,
+      10
+    ],
+    "7": [
+      0,
+      0,
+      9
+    ],
+    "2": [
+      1,
+      2,
+      10
+    ],
+    "6": [
+      13,
+      0,
+      9
+    ],
+    "4": [
+      2,
+      1,
+      9
+    ],
+    "5": [
+      2,
+      0,
+      8
+    ],
+    "8": [
+      0,
+      1,
+      9
+    ]
+  },
+  "register_allocation_status": "PROVEN_FEASIBLE"
+}

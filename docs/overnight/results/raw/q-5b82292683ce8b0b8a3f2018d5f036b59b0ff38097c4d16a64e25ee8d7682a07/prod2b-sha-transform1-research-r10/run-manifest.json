@@ -1,0 +1,184 @@
+{
+  "argv": [
+    "/usr/bin/python3.10",
+    "-I",
+    "-S",
+    "-B",
+    "/home/phamvuphuong2008/CGRA-Research/staging/agy-overnight-20261214/docs/overnight/g3/map_candidate.py",
+    "--candidate=/home/phamvuphuong2008/CGRA-Research/staging/agy-overnight-20261214/docs/overnight/g3/candidate_v2.json",
+    "--row",
+    "sha-transform1",
+    "--architecture=/home/phamvuphuong2008/CGRA-Research/staging/agy-overnight-20261214/docs/overnight/g3/architecture.json",
+    "--nodes=/home/phamvuphuong2008/CGRA-Research/staging/agy-overnight-20261214/.pinned/SAT-MapIt-Lite/benchmarks/SHA1/sha_transform1_nodes",
+    "--edges=/home/phamvuphuong2008/CGRA-Research/staging/agy-overnight-20261214/.pinned/SAT-MapIt-Lite/benchmarks/SHA1/sha_transform1_edges",
+    "--tool",
+    "research-stage4",
+    "--mapper-root=/home/phamvuphuong2008/CGRA-Research/staging/agy-overnight-20261214/.pinned/SAT-MapIt-Research",
+    "--dependency-root=/home/phamvuphuong2008/CGRA-Research/environment/research/lib/python3.10/site-packages",
+    "--trial-id",
+    "prod2b-sha-transform1-research-r10"
+  ],
+  "cpu_id": 0,
+  "cwd": "/home/phamvuphuong2008/CGRA-Research/results/overnight/q-5b82292683ce8b0b8a3f2018d5f036b59b0ff38097c4d16a64e25ee8d7682a07/prod2b-sha-transform1-research-r10",
+  "environment": {
+    "HOME": "/home/phamvuphuong2008/CGRA-Research/results/overnight/q-5b82292683ce8b0b8a3f2018d5f036b59b0ff38097c4d16a64e25ee8d7682a07/prod2b-sha-transform1-research-r10",
+    "LC_ALL": "C.UTF-8",
+    "MKL_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "PATH": "/usr/bin:/bin",
+    "TMPDIR": "/home/phamvuphuong2008/CGRA-Research/results/overnight/q-5b82292683ce8b0b8a3f2018d5f036b59b0ff38097c4d16a64e25ee8d7682a07/prod2b-sha-transform1-research-r10"
+  },
+  "hard_deadline": "2026-12-14T06:30:29+00:00",
+  "limits": {
+    "memory.max": 8589934592,
+    "memory.swap.max": 0,
+    "pids.max": 64
+  },
+  "release_sha256": "5b82292683ce8b0b8a3f2018d5f036b59b0ff38097c4d16a64e25ee8d7682a07",
+  "trial": {
+    "adapter_invocation": {
+      "adapter_revision": "e49ed4deb2c0fe5b1fc202125c77d4a1bbf3c403",
+      "entrypoint": "/home/phamvuphuong2008/CGRA-Research/staging/agy-overnight-20261214/docs/overnight/g3/map_candidate.py",
+      "entrypoint_sha256": "a9f65acf2d89586ebbc37f0cb2a4e2be0c8207e515625558287d5074305f96ff",
+      "interpreter": "/usr/bin/python3.10",
+      "interpreter_sha256": "badbe6a9bedb0a7c3ac0effa50119a7b55c20437fb921c67f871052f5d6467b9",
+      "kind": "python_script",
+      "mapper_binary": "/home/phamvuphuong2008/CGRA-Research/staging/agy-overnight-20261214/.pinned/SAT-MapIt-Research/src/cgra_min_ii_verified.py",
+      "mapper_revision": "120fe154d80eab7caf987bde697bdff957aae1ff",
+      "mapper_sha256": "7166bd6b797e5932b853a90eeccc80a0a8c796cf3271761bcb79f68f0291287f",
+      "python_extra_roots": [
+        "/home/phamvuphuong2008/CGRA-Research/environment/research/lib/python3.10/site-packages"
+      ],
+      "python_roots": [
+        "/home/phamvuphuong2008/CGRA-Research/staging/agy-overnight-20261214/docs/overnight/g3",
+        "/home/phamvuphuong2008/CGRA-Research/staging/agy-overnight-20261214/.pinned/SAT-MapIt-Research"
+      ]
+    },
+    "architecture_config": {
+      "argv_option": "--architecture",
+      "path": "/home/phamvuphuong2008/CGRA-Research/staging/agy-overnight-20261214/docs/overnight/g3/architecture.json",
+      "reviewed_sha256": "38e797e08fa6d788639c4ab342cd15871912d4a75807f49c40a514c5c4158ffc",
+      "sha256": "38e797e08fa6d788639c4ab342cd15871912d4a75807f49c40a514c5c4158ffc"
+    },
+    "argv": [
+      "/usr/bin/python3.10",
+      "-I",
+      "-S",
+      "-B",
+      "/home/phamvuphuong2008/CGRA-Research/staging/agy-overnight-20261214/docs/overnight/g3/map_candidate.py",
+      "--candidate=/home/phamvuphuong2008/CGRA-Research/staging/agy-overnight-20261214/docs/overnight/g3/candidate_v2.json",
+      "--row",
+      "sha-transform1",
+      "--architecture=/home/phamvuphuong2008/CGRA-Research/staging/agy-overnight-20261214/docs/overnight/g3/architecture.json",
+      "--nodes=/home/phamvuphuong2008/CGRA-Research/staging/agy-overnight-20261214/.pinned/SAT-MapIt-Lite/benchmarks/SHA1/sha_transform1_nodes",
+      "--edges=/home/phamvuphuong2008/CGRA-Research/staging/agy-overnight-20261214/.pinned/SAT-MapIt-Lite/benchmarks/SHA1/sha_transform1_edges",
+      "--tool",
+      "research-stage4",
+      "--mapper-root=/home/phamvuphuong2008/CGRA-Research/staging/agy-overnight-20261214/.pinned/SAT-MapIt-Research",
+      "--dependency-root=/home/phamvuphuong2008/CGRA-Research/environment/research/lib/python3.10/site-packages",
+      "--trial-id",
+      "prod2b-sha-transform1-research-r10"
+    ],
+    "candidate_id": "sha-transform1",
+    "cohort": "INDEPENDENT_EVALUATION",
+    "contract_id": "lite-research-stage4-pre-ra-v2",
+    "eligibility": {
+      "author_revision_verified": true,
+      "ii_comparable": true,
+      "paper_input_verified": false,
+      "review_id": "g3-pre-ra-sha-transform1-research-v1",
+      "reviewed_adapter_revision": "e49ed4deb2c0fe5b1fc202125c77d4a1bbf3c403",
+      "reviewed_adapter_sha256": "a9f65acf2d89586ebbc37f0cb2a4e2be0c8207e515625558287d5074305f96ff",
+      "reviewed_architecture_argv_option": "--architecture",
+      "reviewed_architecture_sha256": "38e797e08fa6d788639c4ab342cd15871912d4a75807f49c40a514c5c4158ffc",
+      "reviewed_argv_sha256": "579652482d4b9486f3c6af9b459bf8c50e08d0408d30bc3c1012d0ab6b3898ec",
+      "reviewed_graph_argv_option": "--edges",
+      "reviewed_graph_sha256": "727f57bf688f957c89edcea9a300705376ff381e6bdd0564489518689f7a651b",
+      "reviewed_mapper_revision": "120fe154d80eab7caf987bde697bdff957aae1ff",
+      "reviewed_mapper_sha256": "7166bd6b797e5932b853a90eeccc80a0a8c796cf3271761bcb79f68f0291287f",
+      "runtime_comparable": false,
+      "same_arch_verified": true,
+      "same_graph_verified": true,
+      "same_output_contract_verified": true
+    },
+    "exec_chain": [
+      "/usr/bin/python3.10",
+      "/home/phamvuphuong2008/CGRA-Research/staging/agy-overnight-20261214/docs/overnight/g3/map_candidate.py"
+    ],
+    "input_graph": {
+      "argv_option": "--edges",
+      "path": "/home/phamvuphuong2008/CGRA-Research/staging/agy-overnight-20261214/.pinned/SAT-MapIt-Lite/benchmarks/SHA1/sha_transform1_edges",
+      "reviewed_sha256": "727f57bf688f957c89edcea9a300705376ff381e6bdd0564489518689f7a651b",
+      "sha256": "727f57bf688f957c89edcea9a300705376ff381e6bdd0564489518689f7a651b"
+    },
+    "mapper": "research",
+    "reviewed_argv_sha256": "579652482d4b9486f3c6af9b459bf8c50e08d0408d30bc3c1012d0ab6b3898ec",
+    "row_review": {
+      "adapter_revision": "e49ed4deb2c0fe5b1fc202125c77d4a1bbf3c403",
+      "adapter_sha256": "a9f65acf2d89586ebbc37f0cb2a4e2be0c8207e515625558287d5074305f96ff",
+      "architecture_argv_option": "--architecture",
+      "architecture_sha256": "38e797e08fa6d788639c4ab342cd15871912d4a75807f49c40a514c5c4158ffc",
+      "argv_sha256": "579652482d4b9486f3c6af9b459bf8c50e08d0408d30bc3c1012d0ab6b3898ec",
+      "evidence": "row_reviews/prod2b-sha-transform1-research-r10.json",
+      "evidence_sha256": "a2ef9a5b1cc8e089d0358a620fa5eaeab74fd63791b4f1caaac19fdbb3086d35",
+      "graph_argv_option": "--edges",
+      "graph_sha256": "727f57bf688f957c89edcea9a300705376ff381e6bdd0564489518689f7a651b",
+      "interpreter_sha256": "badbe6a9bedb0a7c3ac0effa50119a7b55c20437fb921c67f871052f5d6467b9",
+      "mapper_revision": "120fe154d80eab7caf987bde697bdff957aae1ff",
+      "mapper_sha256": "7166bd6b797e5932b853a90eeccc80a0a8c796cf3271761bcb79f68f0291287f",
+      "review_id": "g3-pre-ra-sha-transform1-research-v1",
+      "reviewer": "Independent AGY G3/G4 Reviewer",
+      "validator_argv_sha256": "8e5899cb01d4a7fde172eb137942d3e9e33b7c1ae9bfc8c7663c67bb0883b52c",
+      "validator_sha256": "46f38d50c7591ea868ddcd0570a7d9344235a4c2dde1dfda6fa815e76f936be4"
+    },
+    "seed": null,
+    "seed_policy": "pysat_g3_deterministic_no_cli_seed",
+    "timeout_seconds": 4000,
+    "trial_id": "prod2b-sha-transform1-research-r10",
+    "verified_files": {
+      "/home/phamvuphuong2008/CGRA-Research/staging/agy-overnight-20261214/.pinned/SAT-MapIt-Lite/benchmarks/SHA1/sha_transform1_edges": "727f57bf688f957c89edcea9a300705376ff381e6bdd0564489518689f7a651b",
+      "/home/phamvuphuong2008/CGRA-Research/staging/agy-overnight-20261214/.pinned/SAT-MapIt-Lite/benchmarks/SHA1/sha_transform1_nodes": "e608d9c0ef9cf6f5b05ce5da4eeb31fcf76f6159c002d2b1b9aa311ef0f56bd4",
+      "/home/phamvuphuong2008/CGRA-Research/staging/agy-overnight-20261214/.pinned/SAT-MapIt-Research/src/cgra_min_ii_verified.py": "7166bd6b797e5932b853a90eeccc80a0a8c796cf3271761bcb79f68f0291287f",
+      "/home/phamvuphuong2008/CGRA-Research/staging/agy-overnight-20261214/docs/overnight/g3/architecture.json": "38e797e08fa6d788639c4ab342cd15871912d4a75807f49c40a514c5c4158ffc",
+      "/home/phamvuphuong2008/CGRA-Research/staging/agy-overnight-20261214/docs/overnight/g3/candidate_v2.json": "dd487edf83b336f2792a289c05c51b6709746781869cd489b20c91f562f74ab2",
+      "/home/phamvuphuong2008/CGRA-Research/staging/agy-overnight-20261214/docs/overnight/g3/check_contract.py": "46f38d50c7591ea868ddcd0570a7d9344235a4c2dde1dfda6fa815e76f936be4",
+      "/home/phamvuphuong2008/CGRA-Research/staging/agy-overnight-20261214/docs/overnight/g3/map_candidate.py": "a9f65acf2d89586ebbc37f0cb2a4e2be0c8207e515625558287d5074305f96ff",
+      "/usr/bin/python3.10": "badbe6a9bedb0a7c3ac0effa50119a7b55c20437fb921c67f871052f5d6467b9"
+    },
+    "verified_trees": {
+      "/home/phamvuphuong2008/CGRA-Research/environment/research/lib/python3.10/site-packages": "6d358783ad7764ea4f2caa36310c6f49777ed5c5b305ec4c0bd6a8ae83d6f525",
+      "/home/phamvuphuong2008/CGRA-Research/staging/agy-overnight-20261214/.pinned/SAT-MapIt-Research": "153aa4382e12463cb73bc7e500514106b87ead6a3a5781a851e6f0d78dd03106",
+      "/home/phamvuphuong2008/CGRA-Research/staging/agy-overnight-20261214/docs/overnight/g3": "9db22124df6963a7056e3b609d8ddf30dc27551e7f40a11c3f5aae2b0eb3ba3b"
+    },
+    "witness_validator": {
+      "argv": [
+        "/usr/bin/python3.10",
+        "-I",
+        "-S",
+        "-B",
+        "/home/phamvuphuong2008/CGRA-Research/staging/agy-overnight-20261214/docs/overnight/g3/check_contract.py",
+        "--candidate=/home/phamvuphuong2008/CGRA-Research/staging/agy-overnight-20261214/docs/overnight/g3/candidate_v2.json",
+        "--row",
+        "sha-transform1",
+        "--architecture=/home/phamvuphuong2008/CGRA-Research/staging/agy-overnight-20261214/docs/overnight/g3/architecture.json",
+        "--nodes=/home/phamvuphuong2008/CGRA-Research/staging/agy-overnight-20261214/.pinned/SAT-MapIt-Lite/benchmarks/SHA1/sha_transform1_nodes",
+        "--edges=/home/phamvuphuong2008/CGRA-Research/staging/agy-overnight-20261214/.pinned/SAT-MapIt-Lite/benchmarks/SHA1/sha_transform1_edges",
+        "--reference-root=/home/phamvuphuong2008/CGRA-Research/staging/agy-overnight-20261214/.pinned/SAT-MapIt-Research"
+      ],
+      "entrypoint": "/home/phamvuphuong2008/CGRA-Research/staging/agy-overnight-20261214/docs/overnight/g3/check_contract.py",
+      "entrypoint_sha256": "46f38d50c7591ea868ddcd0570a7d9344235a4c2dde1dfda6fa815e76f936be4",
+      "exec_chain": [
+        "/usr/bin/python3.10",
+        "/home/phamvuphuong2008/CGRA-Research/staging/agy-overnight-20261214/docs/overnight/g3/check_contract.py"
+      ],
+      "interpreter": "/usr/bin/python3.10",
+      "interpreter_sha256": "badbe6a9bedb0a7c3ac0effa50119a7b55c20437fb921c67f871052f5d6467b9",
+      "kind": "python_script",
+      "reviewed_argv_sha256": "8e5899cb01d4a7fde172eb137942d3e9e33b7c1ae9bfc8c7663c67bb0883b52c",
+      "timeout_seconds": 30,
+      "witness_option": "--witness"
+    }
+  },
+  "trial_cutoff": "2026-12-14T04:56:33.967088+00:00"
+}

@@ -1,32 +1,16 @@
-# SAT-MapIt overnight status
+# SAT-MapIt Overnight & Controlled Comparative Evaluation Status
 
-**As of:** 14 December 2026, 09:23 ICT. **Engineering branch:** `codex/overnight-benchmark`. **Pushed G4 candidate:** `0882eb3fe4e68226dec22fd35691afb79a3a0cc7`; it passed 36/36 VM schema tests and is awaiting AGY's independent review.
+**As of:** 14 December 2026, ~12:55 ICT (`05:55 UTC`). **Orchestration Branch:** `agy/overnight-20261214`.
+**Accepted Stage 4 Baseline (`src/`, `tests/`):** `120fe154d80eab7caf987bde697bdff957aae1ff` (unmodified; verified `git diff origin/main -- src/ tests/` empty).
 
-**Active stage:** G2 remediation/re-review and Stage 5B infrastructure qualification. No production release exists. No measured comparative trial has run.
-
-**Baseline and accepted research record:** Stage 4 implementation baseline is main `120fe154d80eab7caf987bde697bdff957aae1ff`; no changes to Stage 4 source. Stage 5A research audit closure `c8343553d1029b19d668d798c1c1b8c3abd0776c` is integrated as a documentation-only merge. Its 94/100 audit approval is limited to research provenance review and does not approve any benchmark input or execution.
-
-**Owner window:** restarted 14 December 2026 09:00:29 ICT, as authorized in the latest instruction. Hard stop is 13:30:29 ICT (270 minutes after start). Flush reserve begins at 13:10:29 ICT. Supervisor and workbook use this window.
-
-| Gate | Status | Evidence / blocker |
+| Gate | Status | Evidence / Reviewer / Score |
 |---|---|---|
-| G0 VM and access | PASS | Existing `cgra`, SSH and host-key check; Google Cloud account can query/start the existing VM; workspace writable; GitHub fetch, commit and push work; checkpoint/background tools available. No cloud size, IAM or network-policy changes. |
-| G1 DATE input eligibility | BLOCKED | All 44 DATE configurations lack run-linked input identity. 11 source input records remain unresolved; 24 public candidate graphs are not confirmed DATE inputs. PathSeeker implementation/revision unverified. |
-| G2 environment | PASS for G2 scope | Independent static review of exact environment commit `6700048d2b7d597d9f98631a5532988383aacdd1` scored 92/100, zero HIGH/CRITICAL, and recommended acceptance for G2 only. VM runner suite is 33/33 PASS. Environment scope is formally closed; this does not release benchmark execution. One MEDIUM trust-anchor limitation remains for dependency payload/control-file integrity and test-hash capture. |
-| G3 comparison contract | BLOCKED | The newest `work/overnight-research` revision is `c834355`; it contains the Stage 5A closure and no G3 common-VM comparison contract artifact. No eligible row has an independently approved model/measurement contract. |
-| G4 runner/supervisor | CHANGES_REQUIRED / re-review pending | Independent review of `7a28625c3f79db7cc23b9515c4800d24c72d8081` scored 81/100, zero CRITICAL, one HIGH and one MEDIUM. Candidate commit `0882eb3fe4e68226dec22fd35691afb79a3a0cc7` removes interpreter execution from check-only, accepts valid Python argv flags, uses exact unique graph/config options, pins row-review evidence and applies the 270-minute owner window. Exact sources pass 36/36 on `cgra` (`evidence/supervisor-tests-v12.log`). Awaiting AGY's independent review. Independent witness validation and delegated hard resource controls remain absent; no pilot or production dispatch. |
-| G5 pilot | BLOCKED / NOT RUN | Requires G2, G3 and G4 approvals plus resource controls. |
-| G6 production | NOT RUN | No approved release/queue exists. No full benchmark or Stage 5B/5C measured execution. |
-| G7 analysis/reporting | PREPARED, NO TRIALS | Workbook scaffold and provenance/blocker tables exist. Measured-trial, matched-comparison, optimality, runtime and witness result rows are empty by design. |
-
-**Preflight:** SSH, GitHub fetch/commit/push and existing VM access work. VM `cgra` is online with no active benchmark process. The `memory` and `pids` controllers and session `cgroup.events` exist, but `memory.max=max`, `pids.max=max` and this session cannot write `cgroup.subtree_control`. Hard limits are not delegated. The owner can arrange delegation; awaiting VM administrator configuration. Evidence: `evidence/cgroup-preflight-2026-12-14.txt`. No cgroup or sandbox bypass will be attempted.
-
-**Next actions:** AGY to independently review commit `0882eb3`; check again for a Codex 1 G3 contract; recheck cgroup delegation only after the VM administrator configures it. Preserve the empty queue unless all gates pass and an independently reviewed release is supplied. Reserve 13:10–13:30 ICT for cleanup and checkpoint. Do not self-approve or run the full benchmark.
-
-**Evidence paths:**
-
-- Environment and run logs: `docs/cgra_environment_setup/`
-- Stage 5A research audit: `docs/05_paper_reproduction/`
-- Supervisor and tests: `docs/overnight/supervisor/`
-- Workbook, exports and result analysis: `docs/overnight/results/`
-- VM workspace: `~/CGRA-Research/`; remediation evidence: `~/CGRA-Research/logs/remediation.Zywsjbem/`
+| G0 VM & Access | **PASS (`APPROVED`)** | Delegated cgroup v2 `user@1002.service/app.slice` (`memory.max=8 GiB`, `memory.swap.max=0`, `pids.max=64`, `cpu_id=0`); zero lingering cgroup dirs after every batch (`evidence/cgroup-preflight-delegated-2026-12-14.txt`). |
+| G1 DATE Identity & PathSeeker | **BLOCKED (Track Preserved)** | All 44 DATE 2023 configs remain `BLOCKED` pending run-linked IR/loop extraction; `PathSeeker` remains `BLOCKED`. Scope shifted per owner update to controlled comparative evaluation on `cgra`. |
+| G2 Environment | **PASS (`PASS_G2_SCOPE`, 92/100)** | Commit `6700048d2b7d597d9f98631a5532988383aacdd1`; 33/33 VM tests. |
+| G3 Pre-RA Contract (v1 & v2) | **APPROVED (93/100 & 96/100)** | AGY `research` review `93/100`; Codex CLI review `96/100` (`G3_V2_CODEX_INDEPENDENT_REVIEW.md`, `candidate_v2.json`, 6 benchmarks; `isqrt321` excluded). |
+| G3 Full-RA Contract (`Original 4c2b0945`) | **APPROVED (100/100)** | Codex CLI review `100/100` on `02a5d16` (`G3_ORIGINAL_RA_CODEX_REVIEW_V4.md`, `original_ra_candidate.json`, `R in {4, 10}`, 42 legacy files verified, 3/3 unittest OK). |
+| G4 Supervisor & External Validator | **APPROVED (95/100)** | AGY `research` review `95/100` on `42ac7685` (`RUNNER_INDEPENDENT_REVIEW.md`), 47/47 supervisor tests + 8/8 pre-RA contract tests on `cgra`. |
+| G5 Pilot | **PASS** | `q-00b6aa3e` Stage 4 (`II=2`, `1.218s`) vs Lite (`II=2`, `3.219s`); `q-b3c14e05` Stage 2 `OOM` (`78.757s`) preserved (`PILOT_REPORT.md`). |
+| G6 Production Controlled Evaluation | **COMPLETED WITHIN WINDOW** | 16 executed queues, 145 executed trials, 139 `VALID_PRE_RA_WITNESS`, 6 OOMs preserved; 11 production matched II comparison groups (**2 Research wins, 9 ties, 0 losses**). Dispatch stopped cleanly at `12:44:55 ICT`. |
+| G7 Workbook, Reports & Final Audit | **AUDIT_PASS / CODEX FINAL AUDIT IN PROGRESS** | 19-sheet `SAT_MapIt_Benchmark_Results.xlsx` + 8 exports + `SHA256SUMS` pass `audit_workbook.py` cleanly; see `FINAL_4H30_REPORT.md`. |

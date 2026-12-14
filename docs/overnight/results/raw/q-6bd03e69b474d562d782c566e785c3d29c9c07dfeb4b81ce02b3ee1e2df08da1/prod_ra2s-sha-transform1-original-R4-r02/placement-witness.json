@@ -1,0 +1,435 @@
+{
+  "ii": 3,
+  "register_count": 4,
+  "placements": [
+    {
+      "node": 0,
+      "pe": 13,
+      "cycle": 0,
+      "time": 0
+    },
+    {
+      "node": 5,
+      "pe": 9,
+      "cycle": 0,
+      "time": 3
+    },
+    {
+      "node": 63,
+      "pe": 14,
+      "cycle": 0,
+      "time": 3
+    },
+    {
+      "node": 2,
+      "pe": 4,
+      "cycle": 0,
+      "time": 3
+    },
+    {
+      "node": 65,
+      "pe": 1,
+      "cycle": 0,
+      "time": 3
+    },
+    {
+      "node": 14,
+      "pe": 6,
+      "cycle": 0,
+      "time": 6
+    },
+    {
+      "node": 11,
+      "pe": 10,
+      "cycle": 0,
+      "time": 6
+    },
+    {
+      "node": 61,
+      "pe": 5,
+      "cycle": 2,
+      "time": 2
+    },
+    {
+      "node": 19,
+      "pe": 10,
+      "cycle": 2,
+      "time": 2
+    },
+    {
+      "node": 7,
+      "pe": 6,
+      "cycle": 2,
+      "time": 5
+    },
+    {
+      "node": 59,
+      "pe": 0,
+      "cycle": 2,
+      "time": 2
+    },
+    {
+      "node": 16,
+      "pe": 8,
+      "cycle": 2,
+      "time": 5
+    },
+    {
+      "node": 10,
+      "pe": 11,
+      "cycle": 2,
+      "time": 5
+    },
+    {
+      "node": 67,
+      "pe": 12,
+      "cycle": 2,
+      "time": 2
+    },
+    {
+      "node": 8,
+      "pe": 13,
+      "cycle": 2,
+      "time": 2
+    },
+    {
+      "node": 12,
+      "pe": 1,
+      "cycle": 2,
+      "time": 2
+    },
+    {
+      "node": 17,
+      "pe": 9,
+      "cycle": 2,
+      "time": 8
+    },
+    {
+      "node": 3,
+      "pe": 7,
+      "cycle": 1,
+      "time": 4
+    },
+    {
+      "node": 4,
+      "pe": 9,
+      "cycle": 1,
+      "time": 1
+    },
+    {
+      "node": 6,
+      "pe": 5,
+      "cycle": 1,
+      "time": 4
+    },
+    {
+      "node": 9,
+      "pe": 15,
+      "cycle": 1,
+      "time": 4
+    },
+    {
+      "node": 13,
+      "pe": 2,
+      "cycle": 1,
+      "time": 4
+    },
+    {
+      "node": 15,
+      "pe": 10,
+      "cycle": 1,
+      "time": 7
+    },
+    {
+      "node": 18,
+      "pe": 14,
+      "cycle": 1,
+      "time": 1
+    },
+    {
+      "node": 1,
+      "pe": 1,
+      "cycle": 1,
+      "time": 1
+    }
+  ],
+  "register_allocation_returned": true,
+  "assembly_returned": true,
+  "instructions": [
+    {
+      "node": 0,
+      "pe": 13,
+      "cycle": 0,
+      "registers": [
+        -1,
+        "CONST",
+        "RCR",
+        -1
+      ]
+    },
+    {
+      "node": 8,
+      "pe": 13,
+      "cycle": 2,
+      "registers": [
+        -1,
+        "ROUT",
+        "CONST",
+        -1
+      ]
+    },
+    {
+      "node": 5,
+      "pe": 9,
+      "cycle": 0,
+      "registers": [
+        -1,
+        "R0",
+        "RCT",
+        -1
+      ]
+    },
+    {
+      "node": 17,
+      "pe": 9,
+      "cycle": 2,
+      "registers": [
+        -1,
+        "RCR",
+        "RCL",
+        -1
+      ]
+    },
+    {
+      "node": 4,
+      "pe": 9,
+      "cycle": 1,
+      "registers": [
+        -1,
+        "RCB",
+        "CONST",
+        -1
+      ]
+    },
+    {
+      "node": 63,
+      "pe": 14,
+      "cycle": 0,
+      "registers": [
+        -1,
+        "RCL",
+        "CONST",
+        -1
+      ]
+    },
+    {
+      "node": 18,
+      "pe": 14,
+      "cycle": 1,
+      "registers": [
+        -1,
+        "RCL",
+        "1",
+        -1
+      ]
+    },
+    {
+      "node": 2,
+      "pe": 4,
+      "cycle": 0,
+      "registers": [
+        -1,
+        "R0",
+        "RCT",
+        -1
+      ]
+    },
+    {
+      "node": 65,
+      "pe": 1,
+      "cycle": 0,
+      "registers": [
+        -1,
+        "ROUT",
+        "CONST",
+        -1
+      ]
+    },
+    {
+      "node": 12,
+      "pe": 1,
+      "cycle": 2,
+      "registers": [
+        -1,
+        "RCT",
+        "CONST",
+        -1
+      ]
+    },
+    {
+      "node": 1,
+      "pe": 1,
+      "cycle": 1,
+      "registers": [
+        -1,
+        "RCT",
+        "CONST",
+        -1
+      ]
+    },
+    {
+      "node": 14,
+      "pe": 6,
+      "cycle": 0,
+      "registers": [
+        -1,
+        "RCT",
+        -1,
+        -1
+      ]
+    },
+    {
+      "node": 7,
+      "pe": 6,
+      "cycle": 2,
+      "registers": [
+        -1,
+        "RCL",
+        "RCR",
+        -1
+      ]
+    },
+    {
+      "node": 11,
+      "pe": 10,
+      "cycle": 0,
+      "registers": [
+        -1,
+        "RCT",
+        "RCR",
+        -1
+      ]
+    },
+    {
+      "node": 19,
+      "pe": 10,
+      "cycle": 2,
+      "registers": [
+        -1,
+        "RCB",
+        "R0",
+        -1
+      ]
+    },
+    {
+      "node": 15,
+      "pe": 10,
+      "cycle": 1,
+      "registers": [
+        -1,
+        "ROUT",
+        "RCT",
+        -1
+      ]
+    },
+    {
+      "node": 61,
+      "pe": 5,
+      "cycle": 2,
+      "registers": [
+        -1,
+        "RCB",
+        "CONST",
+        -1
+      ]
+    },
+    {
+      "node": 6,
+      "pe": 5,
+      "cycle": 1,
+      "registers": [
+        -1,
+        "RCB",
+        -1,
+        -1
+      ]
+    },
+    {
+      "node": 59,
+      "pe": 0,
+      "cycle": 2,
+      "registers": [
+        -1,
+        "RCR",
+        "CONST",
+        -1
+      ]
+    },
+    {
+      "node": 16,
+      "pe": 8,
+      "cycle": 2,
+      "registers": [
+        -1,
+        "R0",
+        "RCB",
+        -1
+      ]
+    },
+    {
+      "node": 10,
+      "pe": 11,
+      "cycle": 2,
+      "registers": [
+        -1,
+        "RCB",
+        -1,
+        -1
+      ]
+    },
+    {
+      "node": 67,
+      "pe": 12,
+      "cycle": 2,
+      "registers": [
+        -1,
+        "RCR",
+        "CONST",
+        -1
+      ]
+    },
+    {
+      "node": 3,
+      "pe": 7,
+      "cycle": 1,
+      "registers": [
+        -1,
+        "RCR",
+        -1,
+        -1
+      ]
+    },
+    {
+      "node": 9,
+      "pe": 15,
+      "cycle": 1,
+      "registers": [
+        -1,
+        "R0",
+        "RCL",
+        -1
+      ]
+    },
+    {
+      "node": 13,
+      "pe": 2,
+      "cycle": 1,
+      "registers": [
+        -1,
+        "R0",
+        "RCL",
+        -1
+      ]
+    }
+  ]
+}

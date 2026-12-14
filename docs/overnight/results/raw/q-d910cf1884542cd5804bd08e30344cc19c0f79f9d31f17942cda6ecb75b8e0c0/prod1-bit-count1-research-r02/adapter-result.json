@@ -1,0 +1,18 @@
+{
+  "trial_id": "prod1-bit-count1-research-r02",
+  "validation": "NOT_EVALUATED",
+  "mii": 3,
+  "lb": 3,
+  "ub": 3,
+  "horizon": 9,
+  "placement_vars": 448,
+  "clauses": 67477,
+  "sat_calls": 1,
+  "unsat_calls": 0,
+  "examined_ii": [
+    3
+  ],
+  "proof_scope": "M_abstract_pre_RA_exact_min_ii",
+  "status": "MAPPED",
+  "ii": 3
+}
