@@ -145,8 +145,28 @@ class WitnessTests(unittest.TestCase):
                     check_witness(problem, invalid, 50, RESEARCH)
 
     def test_unknown_row_raises_value_error_before_reading_inputs(self):
+        base = {
+            "cohort": "INDEPENDENT_EVALUATION",
+            "paper_input_verified": False,
+            "date_eligibility": "BLOCKED",
+            "pathseeker_eligibility": "BLOCKED",
+            "runtime_comparable": False,
+            "reviewable_metric": "validated achieved II on dual-success pairs",
+            "rows": [{"id": "known"}],
+        }
         with self.assertRaisesRegex(ValueError, "unknown or ambiguous row_id: unknown"):
-            load_problem({"rows": [{"id": "known"}]}, "unknown", None, None, None)
+            load_problem(base, "unknown", None, None, None)
+        for field, bad_val in (
+            ("cohort", "DATE_INPUT_RESEARCH_VM"),
+            ("paper_input_verified", True),
+            ("date_eligibility", "ELIGIBLE"),
+            ("pathseeker_eligibility", "ELIGIBLE"),
+            ("runtime_comparable", True),
+            ("reviewable_metric", "runtime"),
+        ):
+            mutated = dict(base, **{field: bad_val})
+            with self.subTest(field=field), self.assertRaises(ValueError):
+                load_problem(mutated, "known", None, None, None)
 
 
 class AdapterTests(unittest.TestCase):
@@ -184,7 +204,10 @@ class AdapterTests(unittest.TestCase):
         solver_cm = Mock(__enter__=Mock(return_value=solver_instance), __exit__=Mock(return_value=False))
         modules = {
             "pysat.solvers": Mock(Solver=Mock(return_value=solver_cm)),
-            "src.cgra_min_ii_verified": Mock(compute_mii=Mock(return_value=2)),
+            "src.cgra_min_ii_verified": Mock(
+                compute_mii=Mock(return_value=2),
+                get_selected_literals=Mock(return_value=[1]),
+            ),
             "src.minimum_ii_domain": Mock(
                 offset_time_domains=Mock(return_value=({7: (0, 2)}, 2)),
                 build_offset_problem=Mock(return_value={"var_info": {1: (7, 4, 0, 0)}, "clauses": [[1]]}),
@@ -195,9 +218,36 @@ class AdapterTests(unittest.TestCase):
             witness, metrics = map_candidate.research_stage4_mapping(Path("research"), problem, 5, "g3")
         self.assertEqual(witness, {"ii": 3, "placements": [{"node": 7, "pe": 4, "cycle": 0, "time": 3}]})
         self.assertEqual(metrics["mii"], 2)
+        self.assertEqual(metrics["placement_vars"], 1)
         self.assertEqual(metrics["sat_calls"], 2)
         self.assertEqual(metrics["unsat_calls"], 1)
         self.assertEqual(metrics["examined_ii"], [2, 3])
+
+    def test_research_stage4_zero_distance_cycle_and_real_domain_roundtrip(self):
+        torus = {i: {((i // 4 + dr) % 4) * 4 + (i % 4 + dc) % 4
+                     for dr, dc in ((0, 1), (0, -1), (1, 0), (-1, 0))} for i in range(16)}
+        cyclic = ([0, 1], [(0, 1, 0), (1, 0, 0)], torus)
+        fake_pysat = Mock(Solver=Mock())
+        with patch.dict(sys.modules, {"pysat.solvers": fake_pysat}), patch.object(sys, "path", sys.path.copy()):
+            witness, metrics = map_candidate.research_stage4_mapping(RESEARCH, cyclic, 5, "g3")
+        self.assertIsNone(witness)
+        self.assertEqual(metrics["status"], "PROVEN_INFEASIBLE")
+        self.assertEqual(metrics["proof_scope"], "M_abstract_zero_distance_cycle")
+
+        # Real Stage 4 domain + encoder + decoder with an UNKNOWN solver response
+        unknown_solver = Mock()
+        unknown_solver.solve.return_value = None
+        unknown_cm = Mock(__enter__=Mock(return_value=unknown_solver), __exit__=Mock(return_value=False))
+        with patch.dict(sys.modules, {"pysat.solvers": Mock(Solver=Mock(return_value=unknown_cm))}), \
+             patch.object(sys, "path", sys.path.copy()):
+            witness_u, metrics_u = map_candidate.research_stage4_mapping(
+                RESEARCH, ([0, 1], [(0, 1, 0)], torus), 3, "g3"
+            )
+        self.assertIsNone(witness_u)
+        self.assertEqual(metrics_u["status"], "UNKNOWN")
+        self.assertEqual(metrics_u["examined_ii"], [1])
+        self.assertGreater(metrics_u["placement_vars"], 0)
+        self.assertGreater(metrics_u["clauses"], 0)
 
     def test_adapter_cli_writes_json_for_mapping_and_ii_limit(self):
         witness = {"ii": 2, "placements": [{"node": 7, "pe": 4, "cycle": 1, "time": 3}]}

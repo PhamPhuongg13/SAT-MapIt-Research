@@ -6,14 +6,21 @@ import hashlib
 import json
 from pathlib import Path
 import random
+import subprocess
 
 
 WINDOW_START = "2026-12-14T02:00:29+00:00"
 HARD_DEADLINE = "2026-12-14T06:30:29+00:00"
-ADAPTER_REV = "42ac76853289a967f179b985f5ccf3e116ab0be0"
 LITE_REV = "65f042e4f1e8cf488b366cbc58a5daeea9a308f4"
 RESEARCH_REV = "120fe154d80eab7caf987bde697bdff957aae1ff"
 ARCH_SHA = "38e797e08fa6d788639c4ab342cd15871912d4a75807f49c40a514c5c4158ffc"
+
+
+def current_adapter_rev() -> str:
+    return subprocess.check_output(
+        ["git", "-C", str(Path(__file__).resolve().parent), "rev-parse", "HEAD"],
+        text=True,
+    ).strip()
 
 
 def sha256_bytes(data: bytes) -> str:
@@ -73,6 +80,8 @@ def make_trial(
     candidate_key: str,
     timeout_seconds: int,
     trial_index: int,
+    adapter_rev: str,
+    research_tool: str = "research-stage4",
 ) -> dict:
     f = pins["files"]
     t = pins["trees"]
@@ -85,6 +94,7 @@ def make_trial(
     edges = f[f"{row_id}_edges"]
 
     if mapper == "lite":
+        cli_tool = "lite"
         mapper_root = t["lite_root"]
         dep_root = t["lite_site"]
         mapper_bin = f["lite_mapper_py"]
@@ -99,9 +109,10 @@ def make_trial(
         }
         seed_policy = "z3_default_deterministic_no_cli_seed"
     elif mapper == "research":
+        cli_tool = research_tool
         mapper_root = t["research_root"]
         dep_root = t["research_site"]
-        mapper_bin = f["research_mapper_py"]
+        mapper_bin = f["research_stage4_mapper_py"] if research_tool == "research-stage4" else f["research_mapper_py"]
         mapper_rev = RESEARCH_REV
         py_roots = [t["g3_dir"]["path"], t["research_root"]["path"]]
         verified_trees = {
@@ -120,7 +131,7 @@ def make_trial(
         f"--architecture={arch['path']}",
         f"--nodes={nodes['path']}",
         f"--edges={edges['path']}",
-        "--tool", mapper,
+        "--tool", cli_tool,
         f"--mapper-root={mapper_root['path']}",
         f"--dependency-root={dep_root['path']}",
         "--trial-id", trial_id,
@@ -191,7 +202,7 @@ def make_trial(
             "entrypoint_sha256": adapter["sha256"],
             "mapper_binary": mapper_bin["path"],
             "mapper_sha256": mapper_bin["sha256"],
-            "adapter_revision": ADAPTER_REV,
+            "adapter_revision": adapter_rev,
             "mapper_revision": mapper_rev,
             "python_roots": py_roots,
             "python_extra_roots": [dep_root["path"]],
@@ -237,7 +248,7 @@ def make_trial(
             "reviewed_argv_sha256": a_digest,
             "reviewed_graph_argv_option": "--edges",
             "reviewed_architecture_argv_option": "--architecture",
-            "reviewed_adapter_revision": ADAPTER_REV,
+            "reviewed_adapter_revision": adapter_rev,
             "reviewed_mapper_revision": mapper_rev,
             "reviewed_adapter_sha256": adapter["sha256"],
             "reviewed_mapper_sha256": mapper_bin["sha256"],
@@ -252,7 +263,7 @@ def make_trial(
             "argv_sha256": a_digest,
             "graph_argv_option": "--edges",
             "architecture_argv_option": "--architecture",
-            "adapter_revision": ADAPTER_REV,
+            "adapter_revision": adapter_rev,
             "mapper_revision": mapper_rev,
             "adapter_sha256": adapter["sha256"],
             "mapper_sha256": mapper_bin["sha256"],
@@ -270,9 +281,14 @@ def main():
     parser.add_argument("--mode", choices=("pilot", "prod_v1", "prod_v2"), required=True)
     parser.add_argument("--reps", type=int, default=10)
     parser.add_argument("--timeout", type=int, default=4000)
+    parser.add_argument("--research-tool", choices=("research", "research-stage4"), default="research-stage4")
+    parser.add_argument("--candidate-key", choices=("candidate_json", "candidate_v2_json"), default="candidate_v2_json")
+    parser.add_argument("--contract-id", default="lite-research-stage4-pre-ra-v2")
+    parser.add_argument("--adapter-revision", default=None)
     parser.add_argument("--g5-evidence", default="G5 Pilot pre-authorized for stringsearch1 under G3 93/100 and G4 95/100 approvals; operator launched inside systemd-run --user --scope under user@1002.service/app.slice.\n")
     args = parser.parse_args()
 
+    adapter_rev = args.adapter_revision or current_adapter_rev()
     pins = json.loads(args.pins.read_text())
     releases_dir = args.out.parent.resolve()
     gates = build_gate_evidence(releases_dir, "APPROVED", args.g5_evidence)
@@ -280,17 +296,16 @@ def main():
     trials = []
     if args.mode == "pilot":
         for idx, mapper in enumerate(("lite", "research"), start=1):
+            label = "research-stage4" if (mapper == "research" and args.research_tool == "research-stage4") else mapper
             trials.append(make_trial(
-                pins, releases_dir, f"pilot-stringsearch1-{mapper}-1",
-                "stringsearch1", mapper, "lite-research-pre-ra-v1", "candidate_json",
-                args.timeout, idx,
+                pins, releases_dir, f"pilot-stringsearch1-{label}-1",
+                "stringsearch1", mapper, args.contract_id, args.candidate_key,
+                args.timeout, idx, adapter_rev, research_tool=args.research_tool,
             ))
     elif args.mode in ("prod_v1", "prod_v2"):
         rows = (["stringsearch1", "bit-count1", "reverse-bits1"]
                 if args.mode == "prod_v1"
                 else ["gsm1", "sha-transform1", "sha11"])
-        contract_id = "lite-research-pre-ra-v1" if args.mode == "prod_v1" else "lite-research-pre-ra-v2"
-        candidate_key = "candidate_json" if args.mode == "prod_v1" else "candidate_v2_json"
         rng = random.Random(2023)
         pairs = []
         for rep in range(1, args.reps + 1):
@@ -302,8 +317,8 @@ def main():
             prefix = "prod1" if args.mode == "prod_v1" else "prod2"
             trials.append(make_trial(
                 pins, releases_dir, f"{prefix}-{row_id}-{mapper}-r{rep:02d}",
-                row_id, mapper, contract_id, candidate_key,
-                args.timeout, idx,
+                row_id, mapper, args.contract_id, args.candidate_key,
+                args.timeout, idx, adapter_rev, research_tool=args.research_tool,
             ))
 
     release = {

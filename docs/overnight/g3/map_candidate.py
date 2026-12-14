@@ -51,21 +51,33 @@ def research_stage4_mapping(mapper_root, problem, max_ii, solver):
     sys.path.insert(0, str(mapper_root))
     from pysat.solvers import Solver
     from src.cgra_fixed_ii_verified import decode_mapping
-    from src.cgra_min_ii_verified import compute_mii
+    from src.cgra_min_ii_verified import compute_mii, get_selected_literals
     from src.minimum_ii_domain import build_offset_problem, offset_time_domains
 
     nodes, edges, connections = problem
-    mii = max(1, compute_mii(nodes, edges, len(connections)))
+    try:
+        mii = max(1, compute_mii(nodes, edges, len(connections)))
+    except ValueError as error:
+        if "zero-distance dependencies must form a DAG" in str(error):
+            return None, {
+                "status": "PROVEN_INFEASIBLE",
+                "reason": str(error),
+                "proof_scope": "M_abstract_zero_distance_cycle",
+                "mii": None, "lb": None, "horizon": 0,
+                "placement_vars": 0, "clauses": 0,
+                "sat_calls": 0, "unsat_calls": 0, "examined_ii": [],
+            }
+        raise
     examined_ii = []
     sat_calls = 0
     unsat_calls = 0
-    last_vars = 0
+    last_placement_vars = 0
     last_clauses = 0
     last_horizon = 0
     for ii in range(mii, max_ii + 1):
         domains, horizon = offset_time_domains(nodes, edges, ii)
         encoded = build_offset_problem(nodes, edges, connections, ii, domains, horizon)
-        last_vars = len(encoded["var_info"])
+        last_placement_vars = len(encoded["var_info"])
         last_clauses = len(encoded["clauses"])
         last_horizon = horizon
         examined_ii.append(ii)
@@ -73,8 +85,7 @@ def research_stage4_mapping(mapper_root, problem, max_ii, solver):
             sat = sat_solver.solve()
             sat_calls += 1
             if sat is True:
-                selected = [lit for lit in sat_solver.get_model()
-                            if lit > 0 and lit in encoded["var_info"]]
+                selected = get_selected_literals(sat_solver.get_model(), encoded["var_info"], nodes)
                 mapping = decode_mapping(selected, encoded["var_info"], ii, horizon)
                 witness = {"ii": ii, "placements": [
                     {"node": node, "pe": pe, "cycle": time % ii, "time": time}
@@ -82,7 +93,7 @@ def research_stage4_mapping(mapper_root, problem, max_ii, solver):
                 ]}
                 metrics = {
                     "mii": mii, "lb": mii, "ub": ii, "horizon": last_horizon,
-                    "vars": last_vars, "clauses": last_clauses,
+                    "placement_vars": last_placement_vars, "clauses": last_clauses,
                     "sat_calls": sat_calls, "unsat_calls": unsat_calls,
                     "examined_ii": examined_ii,
                     "proof_scope": "M_abstract_pre_RA_exact_min_ii",
@@ -92,14 +103,16 @@ def research_stage4_mapping(mapper_root, problem, max_ii, solver):
                 unsat_calls += 1
                 continue
             return None, {
+                "status": "UNKNOWN",
                 "mii": mii, "lb": ii, "horizon": last_horizon,
-                "vars": last_vars, "clauses": last_clauses,
+                "placement_vars": last_placement_vars, "clauses": last_clauses,
                 "sat_calls": sat_calls, "unsat_calls": unsat_calls,
                 "examined_ii": examined_ii, "reason": "SAT_UNRESOLVED",
             }
     return None, {
-        "mii": mii, "lb": max_ii + 1, "horizon": last_horizon,
-        "vars": last_vars, "clauses": last_clauses,
+        "status": "II_LIMIT",
+        "mii": mii, "lb": max(mii, max_ii + 1), "horizon": last_horizon,
+        "placement_vars": last_placement_vars, "clauses": last_clauses,
         "sat_calls": sat_calls, "unsat_calls": unsat_calls,
         "examined_ii": examined_ii,
         "reason": "Research Stage 4 exhausted the configured II range",

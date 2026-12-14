@@ -18,7 +18,24 @@ def pinned_bytes(path, digest):
     return raw
 
 
+def validate_contract_scope(candidate):
+    require(isinstance(candidate, dict), "candidate contract must be an object")
+    require(candidate.get("cohort") == "INDEPENDENT_EVALUATION",
+            "contract cohort must be INDEPENDENT_EVALUATION")
+    require(candidate.get("paper_input_verified") is False,
+            "paper_input_verified must remain false")
+    require(candidate.get("date_eligibility") == "BLOCKED",
+            "date_eligibility must remain BLOCKED")
+    require(candidate.get("pathseeker_eligibility") == "BLOCKED",
+            "pathseeker_eligibility must remain BLOCKED")
+    require(candidate.get("runtime_comparable") is False,
+            "runtime_comparable must remain false")
+    require(candidate.get("reviewable_metric") == "validated achieved II on dual-success pairs",
+            "reviewable_metric must remain validated achieved II on dual-success pairs")
+
+
 def load_problem(candidate, row_id, architecture, node_file, edge_file):
+    validate_contract_scope(candidate)
     matching_rows = [row for row in candidate["rows"] if row["id"] == row_id]
     require(len(matching_rows) == 1, f"unknown or ambiguous row_id: {row_id}")
     row = matching_rows[0]
