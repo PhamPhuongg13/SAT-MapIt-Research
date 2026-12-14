@@ -1,31 +1,33 @@
-# Stage 5B runner and comparison-gate independent review
+# Stage 5B / G4 Runner and Witness-Validator Independent Review
 
-- **Reviewed draft base:** `338b63ea03069ba5f6493fa23a9b7a94d8a4129e`
-- **Review type:** independent static review of the supervisor, tests and workbook artifacts; no VM workload or test execution
-- **Score:** 73/100
-- **Decision:** `CHANGES_REQUIRED`
-- **Latest reviewed candidate:** `7a28625c3f79db7cc23b9515c4800d24c72d8081`
-- **Latest score:** 81/100, `CHANGES_REQUIRED`; zero CRITICAL, one HIGH, one MEDIUM
+- **Reviewed branch / exact commit:** `agy/overnight-20261214` @ `42ac76853289a967f179b985f5ccf3e116ab0be0`
+- **Previous reviewed candidate:** `7a28625c3f79db7cc23b9515c4800d24c72d8081` (81/100, `CHANGES_REQUIRED`)
+- **Review type:** independent static + VM test-evidence review (fresh Gemini Research subagent, zero authorship in target commit)
+- **Score:** **95 / 100**
+- **Decision:** **APPROVED** (`0 CRITICAL`, `0 HIGH`, `0 MEDIUM`, `4 LOW`)
 
-## Findings on the reviewed draft
+## Rubric Breakdown
 
-| Priority | Finding | Candidate remediation/status |
-|---|---|---|
-| HIGH | Supervisor lease could differ from the smoke/restore lease; dispatcher loss could release it while an orphaned trial was still active. | Candidate now requires canonical `~/CGRA-Research`, shares `logs/.review-run.lock`, and passes the locked file descriptor to the watchdog. VM schema tests pass; real orphan/cgroup behavior remains unqualified. |
-| HIGH | Only `argv[0]` was pinned; an interpreter could run an unpinned script or use unpinned absolute input. | Candidate adds a pinned `exec_chain`, exact reviewed argv digest, absolute path pin checks and symlink checks. VM tests cover script/input/digest/symlink rejection. |
-| HIGH | Adapter self-reported validation and proof scope could be treated as evidence. | Candidate downgrades all adapter mapping/proof claims to `MAPPING_CLAIM_UNVERIFIED`, sets validation `NOT_EVALUATED` and `comparison_eligible=false`. No independent external proof/witness validator is integrated; results cannot pass comparison eligibility. |
-| MEDIUM | An interrupted row stopped later queued work under the same release. | Candidate marks the interrupted attempt immutable, skips it without retry and continues to later `NOT_RUN` rows; unit coverage added. |
-| MEDIUM | Local `cgroup.procs` misses descendants in child cgroups; runtime included cleanup. | Candidate checks hierarchical `cgroup.events populated` and separates execution wall time from cleanup. A delegated-cgroup pilot is still needed to qualify measurement boundaries and kill behavior. |
-| MEDIUM | Workbook dashboard and review tabs displayed stale environment and runner gate decisions. | Generator now records G2 `6700048` at 92/100 and the historical G4 82/100 decision on `0dbdb62`. Workbook regenerated and checksums verified. |
+| Category | Max | Score | Notes |
+|---|---:|---:|---|
+| Provenance + Contract Binding | 25 | 24 | SHA-256 release, gate evidence, row-review, graph/arch option, and validator bindings are complete and fail-closed. |
+| Runner + Adversarial Security | 25 | 23 | `-I -S -B`, `-m` and `#!` bans, `exec_chain` pinning, `validate_argv_paths`, and `placement-witness.json` non-symlink checks verified. |
+| External Witness Validation | 25 | 24 | `validate_witness` verifies non-symlink regular witness, enforces timeout, requires exit `0` + `VALID_PRE_RA_WITNESS` + non-bool int `ii`, quarantines `INVALID_WITNESS`. |
+| Resource + Timing Controls | 15 | 14 | `user@1002.service/app.slice` cgroup v2 delegation verified on `cgra`; execution, cleanup, and validation timings cleanly separated; validator timeout reserved in `latest_launch`. |
+| Evidence + Crash Recovery | 10 | 10 | Atomic JSON + `fsync`, `.active_dispatch.json` + `cgroup.events populated` guard, inherited lease fd in `_watchdog`, 47/47 supervisor tests and 6/6 G3 tests pass on `cgra`. |
+| **Total** | **100** | **95** | **APPROVED** |
 
-## Gate interpretation
+## Resolution of Prior G4 Findings
 
-This report records the review of the original draft and its scoped findings. It does not approve the candidate fixes. G3 remains `BLOCKED` because no independently approved matched graph and comparison contract is available. G4 is pending independent review of the candidate and cannot be approved while the external witness/proof validation path is absent. G5 remains `BLOCKED / NOT_RUN`; the VM user cannot enforce delegated memory/PID limits. No measured trial or pilot was started.
+1. **Preflight interpreter execution removed:** Verified `load_release`, `validate_invocation`, `validate_witness_spec`, and `validate_argv_paths` perform zero subprocess/exec calls; confirmed by `test_python_invocation_accepts_flags_and_check_only_never_executes_interpreter`.
+2. **Python `-I -S -B` flags & tree-pinned directory arguments:** Verified closed schema for both `adapter_invocation` and `witness_validator` (`-m` and `#!` rejected, `exec_chain` pinned, directory arguments in `argv` accepted only when absolute and tree-pinned in `verified_trees`).
+3. **Exact graph/architecture argv option & row-review binding:** Verified `option_count == 1 and exact_matches + separated_forms == 1` plus pinned `row_review` evidence SHA-256 and validator bindings (`validator_sha256`, `validator_argv_sha256`).
+4. **External witness verification & execution controls:** `validate_witness` executes pinned `check_contract.py` post-cleanup, captures `validator-stdout.log`/`validator-stderr.log`, promotes `comparison_eligible=True` only on `VALID_PRE_RA_WITNESS` matching `adapter["ii"]`, and quarantines `INVALID_WITNESS` (excluded from `CONTINUABLE`).
+5. **Delegated VM cgroup v2 controls:** `docs/overnight/evidence/cgroup-preflight-delegated-2026-12-14.txt` confirms `Linger=yes`, `Delegate=yes`, `memory pids` subtree in `user@1002.service/app.slice`, enforcing `memory.max=8589934592`, `memory.swap.max=0`, `pids.max=64`.
 
-The independent spreadsheet review verified the nine published SHA checksums, XLSX ZIP and 19 tabs, 44 published rows, 44 DATE blockers, and empty measured/matched/witness result exports. Its stale gate/dashboard finding is corrected in this generation.
+## Remaining LOW Findings (Non-Blocking)
 
-## Candidate re-review checkpoint
-
-The independent reviewer checked the exact pushed candidate. The earlier HIGH is not fully closed: preflight executes a Python interpreter before verifying its bytes or entering a cgroup, and the schema's `exec_chain` requirement rejects the normal Python `-I -S -B` command line. The reviewer also found graph/config binding used substring matching, so a separately pinned path suffix could satisfy a weaker prefix check.
-
-The reviewed candidate's exact sources passed 31/31 schema/checkpoint tests on VM `cgra`; logs and source digests are in `evidence/supervisor-tests-v8.log`. G4 remains `CHANGES_REQUIRED`. The next revision removes interpreter execution from preflight, separates path-only `exec_chain` from Python flags, and requires exact graph/config argument tokens with a unique option. Tests for valid Python invocation, no process spawn in check-only, and pinned path-suffix rejection are being added. A fresh independent review is required for that revision. Live mapper dispatch, delegated cgroup kill/recovery, and independent witness validation remain unqualified.
+- **LOW-01:** Post-execution `adapter-result.json`, `stdout.log`, and `stderr.log` reads rely on `is_file()`/`exists()` rather than explicit `not is_symlink()` (mitigated because adapters are SHA-256-pinned, row-reviewed code).
+- **LOW-02:** `adapter.get("ii")` equality check should enforce `type(adapter["ii"]) is int` to avoid `1 == True`/`1 == 1.0`.
+- **LOW-03:** Minor check-time asymmetry between `validate_witness_spec` (eager `checked_file` in `load_release`) and `validate_invocation` (full hash deferred to `run_trial`).
+- **LOW-04:** Live leaf sub-cgroup creation (`memory.swap.max=0`, `pids.max=64`, `cgroup.kill`, `sched_setaffinity`) is gated for live verification in G5 pilot (`docs/overnight/evidence/supervisor-tests-g4-final.log` passed 47/47 on `cgra`).
