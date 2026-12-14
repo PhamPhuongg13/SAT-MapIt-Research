@@ -314,10 +314,10 @@ def build_a2_dashboard(wb, recs, stats):
         ("Đối tượng so sánh", "SAT-MapIt Original (4c2b0945) & SAT-MapIt-Lite (65f042e4) vs. Research Stage 4 (120fe154)", "So sánh cùng lúc hai tầng: Full-RA (có R=4, 10 thanh ghi) so với Original; Pre-RA (không thanh ghi) so với Lite.", FILL_WHITE),
         ("Bộ dữ liệu chuẩn (hợp lệ / loại trừ)", "6 benchmark công khai (+ 1 loại trừ: isqrt321)", "6 đồ thị chính chủ có đủ 7 tệp vai trò khóa SHA-256; isqrt321 bị loại vì chứa cạnh lặp (dup=1). 44 cấu hình DATE 2023 tách riêng ở Nhóm B (BLOCKED).", FILL_SUBGRP),
         ("Tổng số lượt trong sổ cái / Đã chạy thực tế", "215 dòng sổ cái | 145 lượt đã thực thi | 70 chưa chạy", "Gồm 4 lượt Pilot thử nghiệm và 141 lượt Production. Không loại bỏ các lượt OOM hay hàng đợi dừng giữa chừng.", FILL_WHITE),
-        ("Kết quả kiểm chứng nghiệm độc lập", "139 nghiệm Đạt (VALID) | 6 lượt Hết RAM (OOM)", "100% nghiệm MAPPED đều qua kiểm tra ngoại tuyến độc lập. 6 ca OOM bị ngắt sạch ở ngưỡng 8.192 MiB RAM.", FILL_SUBGRP),
-        ("Tổng kết thắng / hòa / thua về II (11 nhóm hợp lệ)", "2 Thắng · 9 Hòa · 0 Thua (chỉ tính cặp đôi bên có nghiệm)", "Thắng ở bit-count1 Full-RA (R=4 và R=10: II=3 vs II=4, −25% II). Hòa ở 5 bài Pre-RA & 2 cặp Full-RA (reverse-bits1, sha-transform1).", FILL_WIN),
+        ("Kết quả kiểm chứng độc lập (siết chặt H-02)", "139 nghiệm Đạt phạm vi gốc | 24/24 thử nghiệm đối kháng bị chặn", "24 Original đạt hợp ngữ vật lý; 18 Research Full-RA đạt M_abstract (chỉ 6/18 đạt nhánh cuối); 97 Pre-RA đạt đặt-định tuyến. 6 ca OOM bị ngắt ở 8.192 MiB.", FILL_SUBGRP),
+        ("Tổng kết đầy đủ 18 nhóm cấu hình sản xuất", "2 Quan sát khác hợp đồng (II thấp hơn) · 9 Hòa II · 5 OOM · 2 Chưa chạy", "Không đếm tách rời thắng/thua cùng mô hình: bit-count1 (R=4,10) là quan sát khác hợp đồng (H-01). Hòa II ở 5 Pre-RA & 4 Full-RA; 5 nhóm OOM; 2 nhóm chưa chạy.", FILL_WARN),
         ("Cảnh báo trung thực (Không giải được / Chậm)", "5 nhóm cấu hình sản xuất Research gặp OOM (stringsearch1 Full-RA, sha11) & 2 nhóm NOT_RUN (gsm1 Full-RA)", "Author giải được 100% (12/12 cấu hình Full-RA & 6/6 Pre-RA). Research còn hạn chế về thời gian ở gsm1 (896,5s) và trần 8 GiB RAM ở sha11 (3 nhóm), stringsearch1 Full-RA (2 nhóm), cộng 1 Pilot Stage 2.", FILL_WARN),
-        ("Benchmark nổi bật nhất", "bit-count1 (Full-RA, R=4 và R=10): II = 3 vs II = 4", "Research đạt ngay II=3 (mappings_tested=1, mappings_blocked=0) dưới M_abstract trong khi Original dừng ở II=4 dưới kiểm tra thanh ghi vật lý + hợp ngữ (+33,33% thông lượng lý thuyết).", FILL_WIN),
+        ("Trọng tâm kiểm toán (H-01)", "bit-count1 (Full-RA, R=4 và R=10): Res II=3 (M_abstract) vs Orig II=4", "Quan sát khác hợp đồng: Original loại II=3 tại C3 cạnh 4→5 trước Z3 (z3_calls=0) do ép beq ở II-1; Research đặt beq tại cycle=1 ≠ 2 với mappings_blocked=0. Chưa kết luận ưu thế vật lý.", FILL_WARN),
         ("Benchmark gặp vấn đề lớn nhất", "sha11 (OOM 8 GiB ở mọi tầng) & gsm1 (896,54s Pre-RA)", "Cho thấy giới hạn của việc dựng hàng triệu mệnh đề CNF bằng Python thuần khi RecMII cao (sha11 RecMII=8) hoặc đồ thị dày (gsm1 6,02M clauses).", FILL_OOM),
     ]
     for idx, (k, v, desc, bg) in enumerate(kpis, start=6):
@@ -336,9 +336,9 @@ def build_a2_dashboard(wb, recs, stats):
         style_cell(ws.cell(r0 + 1, c, h), font=FONT_HDR, fill=FILL_HDR, align="center", border=BORDER_HDR)
 
     notes_bm = {
-        "bit-count1": "Đóng góp nổi bật nhất: Research hạ II từ 4 xuống 3 ở Full-RA (−25% II, +33,33% thông lượng lý thuyết; dưới M_abstract).",
-        "reverse-bits1": "Hòa II=3 ở cả hai tầng; telemetry Full-RA ghi nhận H=31 (suy luận rẽ nhánh legacy) và RAM vọt lên 1.603 MiB.",
-        "stringsearch1": "Pre-RA giải hợp lệ trong 1,21s (II=2); Full-RA gặp OOM 8 GiB (~71s, suy luận rẽ nhánh Stage 2 dưới ngưỡng 20.000).",
+        "bit-count1": "Quan sát khác hợp đồng: Research II=3 (M_abstract, beq cyc=1) vs Original II=4 (C3 chặn beq ở II=3 trước Z3). Tạm giữ kết luận tương đương ISA.",
+        "reverse-bits1": "Hòa II=3 ở cả hai tầng (đạt cả nhánh cuối 6/6); profiler Full-RA xác nhận nhánh legacy (H=31, 6,91M clauses, 11,38s dựng) ngốn 1.603 MiB.",
+        "stringsearch1": "Pre-RA giải hợp lệ trong 1,21s (II=2); profiler xác nhận Full-RA đi vào nhánh legacy (H=58, tích 13.920 ≤ 20.000) trước khi chạm OOM 8 GiB.",
         "sha-transform1": "Hòa II=3 (Research chứng minh II=2 vô nghiệm); Full-RA giữ nhánh offset (H=21) nên chạy mượt ~10,5s, ~725 MiB.",
         "gsm1": "Pre-RA hòa II=4 nhưng tốn 896,5s (6,02 triệu mệnh đề); Full-RA chưa chạy kịp trong cửa sổ 270 phút.",
         "sha11": "Đồ thị khó nhất (RecMII=8): Tác giả giải nhanh ~9,5s ở II=8, Research chạm trần 8 GiB OOM ở cả Pre-RA và Full-RA.",
@@ -363,7 +363,7 @@ def build_a2_dashboard(wb, recs, stats):
 
         if st_r4["ii"] is not None:
             is_win = st_r4["ii"] < st_o4["ii"]
-            style_cell(ws.cell(i, 6, st_r4["ii"]), font=FONT_WIN if is_win else FONT_BODY_B, fill=FILL_WIN if is_win else FILL_TIE, align="center")
+            style_cell(ws.cell(i, 6, st_r4["ii"]), font=FONT_WARN if is_win else FONT_BODY_B, fill=FILL_WARN if is_win else FILL_TIE, align="center")
         elif "OOM" in st_r4["status"]:
             style_status_cell(ws.cell(i, 6, "Hết RAM (OOM)"), "OOM")
         else:
@@ -412,7 +412,7 @@ def build_a3_original(wb, stats):
         wb,
         "A3_So_Sanh_Original",
         "SO SÁNH VỚI SAT-MAPIT ORIGINAL (FULL REGISTER ALLOCATION — R = 4 VÀ R = 10)",
-        "Bảng so sánh song song hai tầng: SAT-MapIt Original (4c2b0945, Z3 + thanh ghi vật lý + hợp ngữ) vs. Research Stage 4 (120fe154, M_abstract Full-RA)",
+        "Cảnh báo H-01: Original ép lệnh nhánh (beq) ở chu kỳ cuối II-1 + thanh ghi vật lý + hợp ngữ; Research (M_abstract) không ép nhánh cuối. Do đó chênh lệch bit-count1 là quan sát khác hợp đồng.",
         16,
         freeze="B6",
     )
@@ -467,7 +467,7 @@ def build_a3_original(wb, stats):
             # Research
             if res["ii"] is not None:
                 is_win = res["ii"] < o["ii"]
-                style_cell(ws.cell(r, 10, res["ii"]), font=FONT_WIN if is_win else FONT_BODY_B, fill=FILL_WIN if is_win else FILL_TIE, align="center")
+                style_cell(ws.cell(r, 10, res["ii"]), font=FONT_WARN if is_win else FONT_BODY_B, fill=FILL_WARN if is_win else FILL_TIE, align="center")
                 style_cell(ws.cell(r, 11, res["med_s"]), font=FONT_BODY, fill=bg, align="right", num_format="0.000")
                 style_cell(ws.cell(r, 12, res["med_mib"]), font=FONT_WARN if (res["med_mib"] or 0) > 1000 else FONT_BODY, fill=FILL_WARN if (res["med_mib"] or 0) > 1000 else bg, align="right", num_format="#,##0.00")
                 style_status_cell(ws.cell(r, 13, f"Đạt ({res['val']}/{res['tot']})"), "Đạt")
@@ -486,15 +486,15 @@ def build_a3_original(wb, stats):
             if res["ii"] is not None:
                 delta = o["ii"] - res["ii"]
                 pct = delta / o["ii"]
-                style_cell(ws.cell(r, 14, delta), font=FONT_WIN if delta > 0 else FONT_BODY_B, fill=FILL_WIN if delta > 0 else FILL_TIE, align="center", num_format="+0;-0;0")
-                style_cell(ws.cell(r, 15, pct), font=FONT_WIN if delta > 0 else FONT_BODY_B, fill=FILL_WIN if delta > 0 else FILL_TIE, align="center", num_format="0.0%")
+                style_cell(ws.cell(r, 14, delta), font=FONT_WARN if delta > 0 else FONT_BODY_B, fill=FILL_WARN if delta > 0 else FILL_TIE, align="center", num_format="+0;-0;0")
+                style_cell(ws.cell(r, 15, pct), font=FONT_WARN if delta > 0 else FONT_BODY_B, fill=FILL_WARN if delta > 0 else FILL_TIE, align="center", num_format="0.0%")
                 if delta > 0:
-                    cmt = f"Research thắng: giảm II 25% (4→3), +33,33% thông lượng lý thuyết dưới M_abstract (tuy mất {res['med_s']:.2f}s vs {o['med_s']:.2f}s)."
+                    cmt = f"Quan sát khác hợp đồng (−25% số học): Res M_abstract đạt II=3 (beq cyc=1, mappings_blocked=0); Orig loại II=3 ở C3 trước Z3 (beq cyc=II-1). Chưa kết luận ưu thế vật lý."
                 elif bm == "reverse-bits1":
-                    cmt = f"Hòa II=3; telemetry Research Full-RA ghi nhận horizon=31 (suy luận kích hoạt nhánh legacy) khiến RAM vọt lên {res['med_mib']:.0f} MiB."
+                    cmt = f"Hòa II=3 (đạt cả beq cyc=II-1); profiler xác nhận nhánh legacy (H=31, 6,91M clauses) khiến RAM đạt {res['med_mib']:.0f} MiB."
                 else:
-                    cmt = f"Hòa II=3 (Research chứng minh II=2 UNSAT); thời gian và RAM ổn định trong ngưỡng cho phép."
-                style_cell(ws.cell(r, 16, cmt), font=FONT_BODY, fill=FILL_WIN if delta > 0 else bg)
+                    cmt = f"Hòa II=3 (Research chứng minh II=2 UNSAT, nhưng đặt beq cyc≠II-1); RAM ~{res['med_mib']:.0f} MiB."
+                style_cell(ws.cell(r, 16, cmt), font=FONT_BODY, fill=FILL_WARN if delta > 0 else bg)
             elif "OOM" in res["status"]:
                 style_cell(ws.cell(r, 14, "—"), font=FONT_OOM, fill=FILL_OOM, align="center")
                 style_cell(ws.cell(r, 15, "—"), font=FONT_OOM, fill=FILL_OOM, align="center")
@@ -700,13 +700,13 @@ def build_a5_ii_quality(wb, stats):
             pct_red = delta / au["ii"]
             tp_gain = (au["ii"] / rs["ii"]) - 1.0
             is_win = delta > 0
-            style_cell(ws.cell(r, 6, rs["ii"]), font=FONT_WIN if is_win else FONT_BODY_B, fill=FILL_WIN if is_win else FILL_TIE, align="center")
-            style_cell(ws.cell(r, 7, delta), font=FONT_WIN if is_win else FONT_BODY_B, fill=FILL_WIN if is_win else FILL_TIE, align="center", num_format="+0;-0;0")
-            style_cell(ws.cell(r, 8, pct_red), font=FONT_WIN if is_win else FONT_BODY_B, fill=FILL_WIN if is_win else FILL_TIE, align="center", num_format="0.0%")
-            style_cell(ws.cell(r, 9, tp_gain), font=FONT_WIN if is_win else FONT_BODY_B, fill=FILL_WIN if is_win else FILL_TIE, align="center", num_format="+0.00%;-0.00%;0.00%")
+            style_cell(ws.cell(r, 6, rs["ii"]), font=FONT_WARN if is_win else FONT_BODY_B, fill=FILL_WARN if is_win else FILL_TIE, align="center")
+            style_cell(ws.cell(r, 7, delta), font=FONT_WARN if is_win else FONT_BODY_B, fill=FILL_WARN if is_win else FILL_TIE, align="center", num_format="+0;-0;0")
+            style_cell(ws.cell(r, 8, pct_red), font=FONT_WARN if is_win else FONT_BODY_B, fill=FILL_WARN if is_win else FILL_TIE, align="center", num_format="0.0%")
+            style_cell(ws.cell(r, 9, tp_gain), font=FONT_WARN if is_win else FONT_BODY_B, fill=FILL_WARN if is_win else FILL_TIE, align="center", num_format="+0.00%;-0.00%;0.00%")
             style_status_cell(ws.cell(r, 10, f"100% ({rate})"), "Đạt")
-            concl = "Thắng — Đạt cận dưới MII (nghiệm đầu tiên hợp lệ theo M_abstract)" if is_win else "Hòa — Cùng đạt II trong phạm vi mô hình của mỗi bên"
-            style_cell(ws.cell(r, 11, concl), font=FONT_WIN if is_win else FONT_BODY, fill=FILL_WIN if is_win else bg)
+            concl = "Quan sát khác hợp đồng (M_abstract, beq cyc=1 ≠ 2 — chưa chứng minh cùng ISA)" if is_win else "Hòa II — Hai bên trả về cùng giá trị II trong hợp đồng riêng"
+            style_cell(ws.cell(r, 11, concl), font=FONT_WARN if is_win else FONT_BODY, fill=FILL_WARN if is_win else bg)
         elif "OOM" in rs["status"]:
             style_status_cell(ws.cell(r, 6, "Hết RAM (OOM)"), "OOM")
             style_cell(ws.cell(r, 7, "—"), font=FONT_OOM, fill=FILL_OOM, align="center")
@@ -807,7 +807,7 @@ def build_a6_runtime(wb, stats):
                 elif bm == "gsm1":
                     note = "Chứng minh II=3 UNSAT + tạo 6,02M danh sách mệnh đề bằng Python thuần khiến tốn ~14,9 phút."
                 elif bm == "reverse-bits1" and reg is not None:
-                    note = "SAT thuần chỉ mất 0,46s; ~13,9s còn lại (suy luận từ tổng thời gian − SAT & mã nguồn) nằm ngoài solver ở tiền xử lý/dựng mệnh đề Python cho legacy horizon=31."
+                    note = "Profiler đo trực tiếp (R=4): nhánh legacy_build_fixed_ii_problem (H=31) dựng 6,91M clauses mất 11,38s; giải SAT 0,59s; tổng 14,35s."
                 elif bm == "sha-transform1":
                     note = "Chạy nhánh offset gọn; thời gian ~10,5–11,0s (gồm ~3,6s giải SAT, 0,0002s RA)."
                 else:
@@ -818,6 +818,7 @@ def build_a6_runtime(wb, stats):
                 r += 1
 
     rc = r + 1
+    ws.row_breaks.append(Break(id=rc - 1))
     add_section_banner(ws, rc, "Biểu đồ đối chiếu thời gian tường trung vị trên các cặp giải thành công (giây)", 10)
     style_cell(ws.cell(rc + 1, 1, "Cấu hình"), font=FONT_HDR, fill=FILL_HDR, align="center", border=BORDER_HDR)
     style_cell(ws.cell(rc + 1, 2, "Author (s)"), font=FONT_HDR, fill=FILL_HDR, align="center", border=BORDER_HDR)
@@ -842,7 +843,7 @@ def build_a7_memory(wb, stats):
         wb,
         "A7_Su_Dung_Bo_Nho",
         "MỨC SỬ DỤNG BỘ NHỚ RAM ĐỈNH SO VỚI TRẦN CỨNG 8 GiB (8.192 MiB)",
-        "Số liệu cgroup v2 memory.peak đo trực tiếp từ nhân Linux (không swap). Phát hiện nổi bật: reverse-bits1 Full-RA vọt lên 1.603 MiB do ngưỡng 20.000.",
+        "Số liệu cgroup v2 memory.peak đo trực tiếp (không swap); profiler xác nhận legacy_build_fixed_ii_problem trên reverse-bits1 & stringsearch1 R=4.",
         10,
         freeze="C5",
     )
@@ -855,9 +856,9 @@ def build_a7_memory(wb, stats):
     ws.row_dimensions[4].height = 30
 
     mem_notes = {
-        "bit-count1": "Full-RA ghi nhận horizon=21 (tích 2.016 ≤ 20.000, suy luận rẽ nhánh legacy), tăng RAM từ 25,7 MiB lên 354,6 MiB nhưng vẫn giải nhanh.",
-        "reverse-bits1": "Cảnh báo nút thắt: telemetry Full-RA ghi nhận horizon=31 (tích 4.464 ≤ 20.000, suy luận rẽ nhánh legacy), RAM tăng 23,5 lần lên 1.603 MiB.",
-        "stringsearch1": "Pre-RA gọn nhẹ (142,9 MiB, H=16); Full-RA ngắt OOM 8.192 MiB (suy luận từ mã nguồn rẽ nhánh legacy H=58, tích 13.920 ≤ 20.000).",
+        "bit-count1": "Profiler xác nhận đi vào nhánh legacy (H=21, 1,49M clauses, tích 2.016 ≤ 20.000), RAM tăng từ 25,7 lên 354,6 MiB nhưng vẫn giải nhanh.",
+        "reverse-bits1": "Profiler xác nhận đi vào nhánh legacy (H=31, 6,91M clauses, 11,38s dựng), đẩy RAM tăng 23,5 lần lên 1.603 MiB.",
+        "stringsearch1": "Pre-RA gọn nhẹ (142,9 MiB, H=16); profiler ghi log trực tiếp Full-RA R=4 đi vào nhánh legacy (H=58, tích 13.920 ≤ 20.000) trước khi OOM 8 GiB.",
         "sha-transform1": "Tích 39.200 > 20.000 nên Full-RA giữ được nhánh offset (H=21), RAM ổn định ~724,6 MiB (xấp xỉ Pre-RA 744,1 MiB).",
         "gsm1": "Pre-RA dựng 6,02M mệnh đề tiêu tốn 1.500,5 MiB (~1,46 GiB); Full-RA chưa chạy trong phiên này.",
         "sha11": "off_H=88 và 18.096 biến vị trí làm bùng nổ bộ nhớ vượt 8.192 MiB ở cả Pre-RA và Full-RA.",
@@ -939,9 +940,9 @@ def build_a8_per_benchmark(wb, stats):
     ws.row_dimensions[4].height = 32
 
     summaries = {
-        "bit-count1": "Đồ thị nhỏ nhất nhưng đạt chênh lệch II đáng chú ý: thắng Original II=3 vs 4 ở R=4,10 (mappings_blocked=0, kiểm chứng theo M_abstract).",
-        "reverse-bits1": "Telemetry Full-RA ghi nhận horizon=31 (tích 4.464 ≤ 20.000) và RAM 1.603 MiB; suy luận từ mã nguồn Stage 4 do kích hoạt nhánh không-offset dưới ngưỡng 20.000.",
-        "stringsearch1": "Stage 4 Pre-RA hoàn thành hợp lệ ở 1,21s (Pilot Stage 2 cũ từng OOM); Full-RA bị ngắt OOM ~71s — suy luận từ mã nguồn do rẽ nhánh legacy (13.920 ≤ 20.000, chưa có log adapter).",
+        "bit-count1": "Quan sát khác hợp đồng: Res II=3 (M_abstract, beq cyc=1, mappings_blocked=0) vs Orig II=4 (C3 chặn beq ở II=3 trước Z3).",
+        "reverse-bits1": "Profiler Full-RA xác nhận nhánh legacy (H=31, 6,91M clauses) và RAM 1.603 MiB; thỏa điều kiện nhánh cuối trên cả 6/6 lượt.",
+        "stringsearch1": "Stage 4 Pre-RA hoàn thành 1,21s (Pilot Stage 2 cũ OOM); profiler xác nhận Full-RA R=4 vào nhánh legacy (H=58 ≤ 20.000) trước OOM.",
         "sha-transform1": "Vượt ngưỡng 20.000 (39.200) nên dùng offset ở cả hai tầng; giải mượt tại II=3 (~10,5–11,0s) và chứng minh II=2 UNSAT.",
         "gsm1": "Tạo 6,02M mệnh đề ở II=4 khiến thời gian giải kéo dài 896,54s (~14,9 phút).",
         "sha11": "RecMII=8 kéo off_H lên 88; 18.096 biến vị trí dẫn tới ngắt OOM 8 GiB ở cả Pre-RA và Full-RA.",
@@ -1005,12 +1006,12 @@ def build_a9_conclusions(wb):
         style_cell(ws.cell(5, c, h), font=FONT_HDR, fill=FILL_HDR, align="center", border=BORDER_HDR)
 
     concl_rows = [
-        ("Điểm vượt trội hơn tác giả", "Chất lượng nghiệm II ở bài toán bị ràng buộc thanh ghi",
-         "Trên bit-count1 Full-RA (R=4 và R=10): Research đạt II=3 so với Original II=4 (giảm 25% II, tăng 33,33% thông lượng lý thuyết).",
-         "So sánh dưới hợp đồng tương thích M_abstract vs cấp phát thanh ghi vật lý Original.", FILL_WIN),
-        ("Điểm tương đương tác giả", "Đạt cùng độ tối ưu II trên phần lớn đồ thị giải được",
-         "Hòa II ở cả 5/5 benchmark Pre-RA (bit-count1 II=3, reverse-bits1 II=3, stringsearch1 II=2, sha-transform1 II=3, gsm1 II=4) và 2/2 cặp Full-RA (reverse-bits1, sha-transform1).",
-         "Trên sha-transform1, Research chứng minh toán học II=2 vô nghiệm (UNSAT).", FILL_TIE),
+        ("Quan sát khác hợp đồng (Cần kiểm chứng thêm)", "Chưa đủ bằng chứng kết luận vượt trội cùng mô hình vật lý trên bit-count1",
+         "bit-count1 Full-RA (R=4,10): Res II=3 (M_abstract, beq cyc=1) vs Orig II=4 (Original loại II=3 ở C3 trước Z3 do ép beq ở II-1).",
+         "Chỉ là quan sát khác hợp đồng; cần kiểm chứng chung với beq cuối + ISA đích đơn.", FILL_WARN),
+        ("Điểm tương đương tác giả", "Trả về cùng giá trị II trên phần lớn đồ thị giải được (9/18 nhóm sản xuất)",
+         "Hòa II ở 5/5 benchmark Pre-RA (II=2..4) và 4 nhóm Full-RA (reverse-bits1 & sha-transform1 ở R=4,10).",
+         "Research xuất UNSAT II=2 trên sha-transform1; chỉ reverse-bits1 Full-RA đạt nhánh cuối.", FILL_TIE),
         ("Điểm kém hơn tác giả", "Khả năng mở rộng RAM (OOM) & tốc độ giải ở đồ thị dày",
          "Original/Lite giải 100% (6/6 bài) chỉ trong 0,3–9,6s và ≤142 MiB. Research gặp OOM 8 GiB ở sha11 & stringsearch1 Full-RA (~71–77s) và mất 896,54s ở gsm1 Pre-RA.",
          "Phản ánh chi phí dựng mệnh đề C3 bậc ba bằng Python thuần.", FILL_OOM),
@@ -1031,10 +1032,10 @@ def build_a9_conclusions(wb):
         style_cell(ws.cell(r2 + 1, c, h), font=FONT_HDR, fill=FILL_HDR, align="center", border=BORDER_HDR)
 
     roadmap = [
-        ("Ưu tiên 1 (Nhanh, ít rủi ro)", "Hạ LEGACY_DOMAIN_PLACEMENTS từ 20.000 xuống 0 trong cgra_min_ii_verified.py để bật offset_time_domains vô điều kiện.", "Giải phóng stringsearch1 Full-RA khỏi OOM và giảm RAM reverse-bits1 Full-RA từ 1.603 MiB xuống ~70 MiB.", "Tạo nhánh research-v2 riêng biệt, không sửa 120fe154."),
-        ("Ưu tiên 2 (Trọng tâm kiến trúc)", "Thay mã hóa C3 bậc ba bằng biến phụ trợ trạng thái sống (Tseitin/busy-PE) và streaming add_clause thay vì giữ list 6M phần tử trong Python.", "Giảm bậc độ lớn bộ nhớ để giải quyết OOM trên sha11 và rút ngắn thời gian 15 phút trên gsm1.", "Cần kiểm chứng lại 256 unit test tương đương toán học."),
-        ("Ưu tiên 3 (Thu hẹp miền & hoàn thiện bảng)", "Thay BFS offset đơn giản bằng cận dưới/trên đường đi ngắn nhất mọi cặp (ASAP/ALAP chặt) và chạy bù gsm1 Full-RA.", "Thu hẹp off_H(sha11) xuống nhỏ hơn 88 và hoàn tất 6/6 cặp Full-RA.", "Chạy lại trên VM cgra theo quy trình cũ."),
-        ("Ưu tiên 4 (Mở rộng chuẩn đối chiếu)", "Tích hợp chuẩn đồ thị mới từ RAMP (CCF v1.00/v2.0) sau khi thống nhất bộ trích xuất LLVM-IR.", "Mở rộng tập đánh giá ngoài 6 benchmark kế thừa.", "Xây dựng hợp đồng so sánh G3 mới."),
+        ("Ưu tiên 1 (Bắt buộc trước tối ưu v2)", "Kiểm chứng Research với ràng buộc nhánh beq ở chu kỳ cuối II-1, mô hình ISA đích đơn và sinh hợp ngữ trên bit-count1.", "Xác định dứt khoát liệu II=3 trên bit-count1 có giữ được khi chung hợp đồng vật lý với Original hay không.", "Giữ nguyên Stage 4 (120fe154); đánh giá trên nhánh kiểm chứng chung."),
+        ("Ưu tiên 2 (Nhánh v2 tách riêng)", "Hạ LEGACY_DOMAIN_PLACEMENTS từ 20.000 xuống 0 trong nhánh v2 để bật offset_time_domains vô điều kiện.", "Giải phóng stringsearch1 Full-RA khỏi nhánh legacy H=58 và giảm RAM reverse-bits1 Full-RA.", "Chỉ thực hiện sau Ưu tiên 1 trên nhánh research-v2 riêng."),
+        ("Ưu tiên 3 (Trọng tâm kiến trúc v2)", "Thay mã hóa C3 bậc ba bằng biến phụ trợ trạng thái sống (Tseitin) + streaming PySAT và thu hẹp off_H bằng ASAP/ALAP chặt.", "Giảm bậc bộ nhớ để xử lý OOM sha11, tăng tốc gsm1 và chạy bù gsm1 Full-RA.", "Phải qua bộ kiểm thử hồi quy 256 unit tests + strict_ra_validator."),
+        ("Ưu tiên 4 (Mở rộng chuẩn đối chiếu)", "Tích hợp chuẩn đồ thị mới từ RAMP (CCF v1.00/v2.0) sau khi thống nhất bộ chuyển đổi LLVM-IR.", "Mở rộng tập đánh giá ngoài 6 benchmark kế thừa.", "Xây dựng hợp đồng so sánh độc lập mới."),
     ]
     for idx, row in enumerate(roadmap, start=r2 + 2):
         bg = FILL_WHITE if idx % 2 == 0 else FILL_ZEBRA
@@ -1045,14 +1046,11 @@ def build_a9_conclusions(wb):
 
 
 def reorder_and_style_group_b(wb):
-    # Preserve all 19 original Group B sheets verbatim (AutoFilters, Hyperlinks, Formulas, Fonts)
-    # Move all 9 newly created Group A sheets to positions 0..8 and style Group B tabs cleanly.
+    # Preserve all 19 original Group B sheets verbatim (including tab colors, view flags, AutoFilters, Hyperlinks, Formulas, Fonts)
+    # Move all 9 newly created Group A sheets to positions 0..8 without mutating Group B sheets.
     orig_count = 19
     group_a_sheets = wb._sheets[orig_count:]
     group_b_sheets = wb._sheets[:orig_count]
-    for ws in group_b_sheets:
-        ws.sheet_properties.tabColor = "A6A6A6"
-        ws.views.sheetView[0].showGridLines = False
     wb._sheets = group_a_sheets + group_b_sheets
 
 

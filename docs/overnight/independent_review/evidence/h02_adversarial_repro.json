@@ -1,0 +1,22 @@
+{
+  "test": "H-02 adversarial INVALID_REGISTER_TOKEN counterexample against docs/overnight/g3/check_ra_witness.py",
+  "source_witness": "docs/overnight/results/raw/q-034a13a78cd6af8397bd58961f84143eef4c9163679caf2d657ee43fd3d561f3/prod_ra1-bit-count1-original-R4-r01/placement-witness.json",
+  "mutated_instructions_count": 6,
+  "sample_mutated_instruction": {
+    "node": 1,
+    "pe": 7,
+    "cycle": 0,
+    "registers": [
+      "INVALID_REGISTER_TOKEN",
+      "INVALID_REGISTER_TOKEN",
+      "INVALID_REGISTER_TOKEN",
+      "INVALID_REGISTER_TOKEN"
+    ]
+  },
+  "returned_verdict": {
+    "status": "VALID_PRE_RA_WITNESS",
+    "ra_scope": "original_partial_ra_and_assembly",
+    "ii": 4
+  },
+  "accepted_invalid_registers": true
+}

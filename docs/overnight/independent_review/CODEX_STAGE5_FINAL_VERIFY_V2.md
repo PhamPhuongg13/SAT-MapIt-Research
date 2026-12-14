@@ -1,0 +1,11 @@
+**Verdict: CHANGES_REQUIRED**
+
+The four requested regression cases now reject, and all 139 historical witnesses pass under their documented scopes. The Original validator still certifies assembly that drops a required register read or substitutes an invalid Fini store operand.
+
+1. **Original assembly binding and mandatory Fini.** Bare `BNE`, `BNE INVALID, INVALID, 99999`, and a missing Fini header with live-out edges were all rejected. A branch with valid operands and target `99999` was also rejected. All **24/24** genuine Original witnesses returned `VALID_ORIGINAL_PHYSICAL_RA_AND_ASM`. However, changing `SWD ROUT` to `SWD INVALID` in the genuine `bit-count1` log still returned that status. The Fini check counts store mnemonics without validating their operands.
+
+2. **Clobbered same-PE `ROUT`.** Removing node 4’s `R0` read from the witness was rejected for edge `0→4` on PE 15, where node 3 clobbers `ROUT` at `t=1`. Removing that same read from the emitted assembly alone, by changing `LAND ROUT, ROUT, R0` to `LAND ROUT, ROUT, ZERO`, still returned `VALID_ORIGINAL_PHYSICAL_RA_AND_ASM`. The response’s **22/22** and **139/139** counts reproduced. The 139 comprise **24 Original**, **18 abstract Full-RA**, and **97 abstract Pre-RA** witnesses. With branch-last enforced, **6/18** abstract Full-RA witnesses pass and **12/18** fail. The counts are accurate. The assembly-binding claim remains too broad.
+
+3. **Group B preservation.** All **19** sheets retained their names and relative order, tab colors, gridline settings, **18 AutoFilters**, **276 hyperlinks**, and **19,112 populated cell values**. Both copies contain zero Group B formulas. The worksheet XML serializes **506 timestamps** and **67 numeric values** differently, with zero differences after decoding. The requested workbook properties match.
+
+4. **Git immutability.** Both requested `git diff --exit-code` checks returned **0** with **zero diff lines**. I audited the working tree on `review/stage5-scientific-remediation-20261214` at `52073cf1`, including the untracked remediation files. The audit made no file changes.

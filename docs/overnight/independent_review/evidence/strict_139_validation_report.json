@@ -1,0 +1,140 @@
+{
+  "all_negative_adversarial_tests_rejected": true,
+  "negative_test_count": 24,
+  "negative_tests": [
+    {
+      "test": "neg_1_malformed_register_token",
+      "rejected": true,
+      "reason": "node 1 slot 0: rejected disallowed register token 'INVALID_REGISTER_TOKEN'"
+    },
+    {
+      "test": "neg_2a_wrong_same_pe_producer_register",
+      "rejected": true,
+      "reason": "same-PE edge 0->3: producer writes R0, consumer 3 reads ['R2', 'CONST', -1]"
+    },
+    {
+      "test": "neg_2b_wrong_neighbor_direction_token",
+      "rejected": true,
+      "reason": "cross-PE edge 4(PE 15)->5(PE 14) missing valid neighbor read pointing to PE 15: got ['RCL', 'R0', -1]"
+    },
+    {
+      "test": "neg_3_overlapping_physical_live_ranges",
+      "rejected": true,
+      "reason": "physical register conflict on PE 15 R0: producers 0 and 3 overlap at cycles [1]"
+    },
+    {
+      "test": "neg_4_incorrect_branch_cycle_non_last",
+      "rejected": true,
+      "reason": "branch node 5 at cycle 1 != II-1 (2)"
+    },
+    {
+      "test": "neg_5_missing_livein_lwd_in_assembly",
+      "rejected": true,
+      "reason": "Init assembly missing valid LWD/LWI loads for live-in edges"
+    },
+    {
+      "test": "neg_6a_bad_undeclared_constant_999",
+      "rejected": true,
+      "reason": "node 2: constant literal '999' not declared in constants for node 2 ({'1'})"
+    },
+    {
+      "test": "neg_6b_codex_undeclared_constant_0",
+      "rejected": true,
+      "reason": "node 2: constant literal '0' not declared in constants for node 2 ({'1'})"
+    },
+    {
+      "test": "neg_7a_bogus_all_nop_assembly",
+      "rejected": true,
+      "reason": "assembly opcode mismatch for node 1 (phi) at T=1 PE=7: got NOP"
+    },
+    {
+      "test": "neg_7b_duplicate_nodes",
+      "rejected": true,
+      "reason": "duplicate witness node: 1"
+    },
+    {
+      "test": "neg_8_codex_original_missing_stdout_log",
+      "rejected": true,
+      "reason": "Original physical validation requires stdout assembly log"
+    },
+    {
+      "test": "neg_9_codex_garbage_asm_and_1cycle_kernel",
+      "rejected": true,
+      "reason": "Kernel length 1 != II=4"
+    },
+    {
+      "test": "neg_10_codex_dropped_cross_pe_rcr_token",
+      "rejected": true,
+      "reason": "cross-PE edge 4(PE 15)->5(PE 14) missing valid neighbor read pointing to PE 15: got [-1, 'R0', -1]"
+    },
+    {
+      "test": "neg_11_codex_dropped_producer_outreg",
+      "rejected": true,
+      "reason": "same-PE edge 0->4 is overwritten on PE 15: requires physical RNone in consumer 4 (['ROUT', 'R0', -1]), ROUT alone insufficient"
+    },
+    {
+      "test": "neg_12_codex_int_in_nonmux_slot3",
+      "rejected": true,
+      "reason": "node 0 (phi): slot 3 (muxflag) must be -1 for non-mux opcode, got 0"
+    },
+    {
+      "test": "neg_13a_codex_3_clique_interference_R1_rejected",
+      "rejected": true,
+      "reason": "independent exact periodic interference solver rejected M_abstract on PE 0 with R=1"
+    },
+    {
+      "test": "neg_13b_codex_3_clique_interference_R2_rejected",
+      "rejected": true,
+      "reason": "independent exact periodic interference solver rejected M_abstract on PE 0 with R=2"
+    },
+    {
+      "test": "neg_14_codex_negative_folded_stage",
+      "rejected": true,
+      "reason": "node 5 time 7 >= horizon 6 yields negative folded stage -1"
+    },
+    {
+      "test": "neg_15_codex_asm_bare_bne",
+      "rejected": true,
+      "reason": "branch assembly for node 5 must have 3 operands (<opA>, <opB>, <target>), got 'BNE'"
+    },
+    {
+      "test": "neg_16_codex_asm_bne_invalid_target_99999",
+      "rejected": true,
+      "reason": "invalid branch operand 'INVALID' in 'BNE INVALID, INVALID, 99999'"
+    },
+    {
+      "test": "neg_17_codex_missing_fini_liveout",
+      "rejected": true,
+      "reason": "assembly missing Fini header despite declared live-out edges"
+    },
+    {
+      "test": "neg_18_codex_dropped_node4_R0_clobbered_rout",
+      "rejected": true,
+      "reason": "same-PE edge 0->4 is overwritten on PE 15: requires physical R0 in consumer 4 (['ROUT', 'ZERO', -1]), ROUT alone insufficient"
+    },
+    {
+      "test": "neg_19_codex_asm_swd_invalid_operand",
+      "rejected": true,
+      "reason": "malformed Fini store operand in 'SWD INVALID'"
+    },
+    {
+      "test": "neg_20_codex_asm_dropped_r0_in_land",
+      "rejected": true,
+      "reason": "asm for node 4 missing required same-PE register operand R0 (from 0): 'LAND ROUT, ROUT, ZERO'"
+    }
+  ],
+  "positive_139_witness_audit": {
+    "total_witnesses_validated": 139,
+    "counts_by_strict_scope": {
+      "VALID_ABSTRACT_PRE_RA": 97,
+      "VALID_ORIGINAL_PHYSICAL_RA_AND_ASM": 24,
+      "VALID_ABSTRACT_M_ABSTRACT_RA": 18
+    },
+    "all_139_passed_under_native_scope": true,
+    "failures": [],
+    "research_full_ra_under_branch_last_enforcement": {
+      "research_full_ra_branch_last_fail": 12,
+      "research_full_ra_branch_last_pass": 6
+    }
+  }
+}

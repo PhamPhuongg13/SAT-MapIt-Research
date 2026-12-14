@@ -1,0 +1,6 @@
+{
+  "probe": "4-node M_abstract vs single-destination physical ISA boundary",
+  "m_abstract_R0_status": "PROVEN_INFEASIBLE",
+  "m_abstract_R1_status": "PROVEN_FEASIBLE",
+  "physical_single_dest_conflict": "Node 0 must supply PE1 (needs ROUT at t=0) AND simultaneously supply node 2 after node 3 overwrites PE0 ROUT at t=1 (needs IR at t=0). M_abstract accepts R=1 because HardwareSpec allows ROUT + IR; single-destination ISA allows only one destination per instruction."
+}

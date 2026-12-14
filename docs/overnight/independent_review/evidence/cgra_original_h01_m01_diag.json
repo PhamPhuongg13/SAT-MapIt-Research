@@ -1,0 +1,1338 @@
+{
+  "all_runs_count": 24,
+  "failures": [],
+  "runs": [
+    {
+      "benchmark": "bit-count1",
+      "R": 4,
+      "variant": "native_unmodified",
+      "ii": 4,
+      "trace_per_ii": [
+        {
+          "ii": 3,
+          "c3_ok": false,
+          "assertions_after_c3": 0,
+          "assertions_after_return": 0
+        },
+        {
+          "ii": 4,
+          "c3_ok": true,
+          "assertions_after_c3": 77,
+          "assertions_after_return": 77
+        }
+      ],
+      "z3_check_calls_by_ii": {
+        "4": 1
+      },
+      "kernel_signature": {
+        "0": {
+          "7": 1,
+          "15": 0
+        },
+        "1": {
+          "7": 2,
+          "15": 3
+        },
+        "2": {
+          "15": 4
+        },
+        "3": {
+          "14": 5
+        }
+      },
+      "stdout_head": [
+        "REC 3",
+        "RES 1",
+        "",
+        "ASAP Schedule",
+        "0 1 ",
+        "2 3 ",
+        "4 ",
+        "5 ",
+        "",
+        "",
+        "ALAP Schedule",
+        "0 ",
+        "3 ",
+        "1 4 ",
+        "2 5 ",
+        "",
+        "",
+        "Mobility Schedule",
+        "0 1 ",
+        "1 2 3 ",
+        "1 2 4 ",
+        "2 5 ",
+        "",
+        "II: 3",
+        "nit 4/3= 1.3333333333333333= 2",
+        "KMS",
+        "[(0, 0), (0, 1), (1, 2), (1, 5)]",
+        "[(0, 1), (0, 2), (0, 3)]",
+        "[(0, 1), (0, 2), (0, 4)]",
+        "Adding C1...",
+        "Time: 0.1738450527191162",
+        "Adding C2...",
+        "Time: 0.015434741973876953",
+        "Adding C3...",
+        "[0, 4]",
+        "[0, 3]",
+        "[1, 2]",
+        "[3, 4]",
+        "[4, 5]",
+        "No constraint for this dep. Need to check",
+        "4 5",
+        "Can't encode all the dependency - II too small",
+        "Manually add routing nodes to solve this dep or let the code run.",
+        "II: 4",
+        "nit 4/4= 1.0= 1",
+        "KMS",
+        "[(0, 0), (0, 1)]",
+        "[(0, 1), (0, 2), (0, 3)]",
+        "[(0, 1), (0, 2), (0, 4)]",
+        "[(0, 2), (0, 5)]"
+      ]
+    },
+    {
+      "benchmark": "bit-count1",
+      "R": 4,
+      "variant": "diagnostic_outer_reset",
+      "ii": 4,
+      "trace_per_ii": [
+        {
+          "ii": 3,
+          "c3_ok": false,
+          "assertions_after_c3": 0,
+          "assertions_after_return": 0
+        },
+        {
+          "ii": 4,
+          "c3_ok": true,
+          "assertions_after_c3": 77,
+          "assertions_after_return": 77
+        }
+      ],
+      "z3_check_calls_by_ii": {
+        "4": 1
+      },
+      "kernel_signature": {
+        "0": {
+          "7": 1,
+          "15": 0
+        },
+        "1": {
+          "7": 2,
+          "15": 3
+        },
+        "2": {
+          "15": 4
+        },
+        "3": {
+          "14": 5
+        }
+      },
+      "stdout_head": [
+        "REC 3",
+        "RES 1",
+        "",
+        "ASAP Schedule",
+        "0 1 ",
+        "2 3 ",
+        "4 ",
+        "5 ",
+        "",
+        "",
+        "ALAP Schedule",
+        "0 ",
+        "3 ",
+        "1 4 ",
+        "2 5 ",
+        "",
+        "",
+        "Mobility Schedule",
+        "0 1 ",
+        "1 2 3 ",
+        "1 2 4 ",
+        "2 5 ",
+        "",
+        "II: 3",
+        "nit 4/3= 1.3333333333333333= 2",
+        "KMS",
+        "[(0, 0), (0, 1), (1, 2), (1, 5)]",
+        "[(0, 1), (0, 2), (0, 3)]",
+        "[(0, 1), (0, 2), (0, 4)]",
+        "Adding C1...",
+        "Time: 0.17540311813354492",
+        "Adding C2...",
+        "Time: 0.01592087745666504",
+        "Adding C3...",
+        "[0, 4]",
+        "[0, 3]",
+        "[1, 2]",
+        "[3, 4]",
+        "[4, 5]",
+        "No constraint for this dep. Need to check",
+        "4 5",
+        "Can't encode all the dependency - II too small",
+        "Manually add routing nodes to solve this dep or let the code run.",
+        "II: 4",
+        "nit 4/4= 1.0= 1",
+        "KMS",
+        "[(0, 0), (0, 1)]",
+        "[(0, 1), (0, 2), (0, 3)]",
+        "[(0, 1), (0, 2), (0, 4)]",
+        "[(0, 2), (0, 5)]"
+      ]
+    },
+    {
+      "benchmark": "bit-count1",
+      "R": 10,
+      "variant": "native_unmodified",
+      "ii": 4,
+      "trace_per_ii": [
+        {
+          "ii": 3,
+          "c3_ok": false,
+          "assertions_after_c3": 0,
+          "assertions_after_return": 0
+        },
+        {
+          "ii": 4,
+          "c3_ok": true,
+          "assertions_after_c3": 77,
+          "assertions_after_return": 77
+        }
+      ],
+      "z3_check_calls_by_ii": {
+        "4": 1
+      },
+      "kernel_signature": {
+        "0": {
+          "7": 1,
+          "15": 0
+        },
+        "1": {
+          "7": 2,
+          "15": 3
+        },
+        "2": {
+          "15": 4
+        },
+        "3": {
+          "14": 5
+        }
+      },
+      "stdout_head": [
+        "REC 3",
+        "RES 1",
+        "",
+        "ASAP Schedule",
+        "0 1 ",
+        "2 3 ",
+        "4 ",
+        "5 ",
+        "",
+        "",
+        "ALAP Schedule",
+        "0 ",
+        "3 ",
+        "1 4 ",
+        "2 5 ",
+        "",
+        "",
+        "Mobility Schedule",
+        "0 1 ",
+        "1 2 3 ",
+        "1 2 4 ",
+        "2 5 ",
+        "",
+        "II: 3",
+        "nit 4/3= 1.3333333333333333= 2",
+        "KMS",
+        "[(0, 0), (0, 1), (1, 2), (1, 5)]",
+        "[(0, 1), (0, 2), (0, 3)]",
+        "[(0, 1), (0, 2), (0, 4)]",
+        "Adding C1...",
+        "Time: 0.17405319213867188",
+        "Adding C2...",
+        "Time: 0.0157320499420166",
+        "Adding C3...",
+        "[0, 4]",
+        "[0, 3]",
+        "[1, 2]",
+        "[3, 4]",
+        "[4, 5]",
+        "No constraint for this dep. Need to check",
+        "4 5",
+        "Can't encode all the dependency - II too small",
+        "Manually add routing nodes to solve this dep or let the code run.",
+        "II: 4",
+        "nit 4/4= 1.0= 1",
+        "KMS",
+        "[(0, 0), (0, 1)]",
+        "[(0, 1), (0, 2), (0, 3)]",
+        "[(0, 1), (0, 2), (0, 4)]",
+        "[(0, 2), (0, 5)]"
+      ]
+    },
+    {
+      "benchmark": "bit-count1",
+      "R": 10,
+      "variant": "diagnostic_outer_reset",
+      "ii": 4,
+      "trace_per_ii": [
+        {
+          "ii": 3,
+          "c3_ok": false,
+          "assertions_after_c3": 0,
+          "assertions_after_return": 0
+        },
+        {
+          "ii": 4,
+          "c3_ok": true,
+          "assertions_after_c3": 77,
+          "assertions_after_return": 77
+        }
+      ],
+      "z3_check_calls_by_ii": {
+        "4": 1
+      },
+      "kernel_signature": {
+        "0": {
+          "7": 1,
+          "15": 0
+        },
+        "1": {
+          "7": 2,
+          "15": 3
+        },
+        "2": {
+          "15": 4
+        },
+        "3": {
+          "14": 5
+        }
+      },
+      "stdout_head": [
+        "REC 3",
+        "RES 1",
+        "",
+        "ASAP Schedule",
+        "0 1 ",
+        "2 3 ",
+        "4 ",
+        "5 ",
+        "",
+        "",
+        "ALAP Schedule",
+        "0 ",
+        "3 ",
+        "1 4 ",
+        "2 5 ",
+        "",
+        "",
+        "Mobility Schedule",
+        "0 1 ",
+        "1 2 3 ",
+        "1 2 4 ",
+        "2 5 ",
+        "",
+        "II: 3",
+        "nit 4/3= 1.3333333333333333= 2",
+        "KMS",
+        "[(0, 0), (0, 1), (1, 2), (1, 5)]",
+        "[(0, 1), (0, 2), (0, 3)]",
+        "[(0, 1), (0, 2), (0, 4)]",
+        "Adding C1...",
+        "Time: 0.17752981185913086",
+        "Adding C2...",
+        "Time: 0.015178680419921875",
+        "Adding C3...",
+        "[0, 4]",
+        "[0, 3]",
+        "[1, 2]",
+        "[3, 4]",
+        "[4, 5]",
+        "No constraint for this dep. Need to check",
+        "4 5",
+        "Can't encode all the dependency - II too small",
+        "Manually add routing nodes to solve this dep or let the code run.",
+        "II: 4",
+        "nit 4/4= 1.0= 1",
+        "KMS",
+        "[(0, 0), (0, 1)]",
+        "[(0, 1), (0, 2), (0, 3)]",
+        "[(0, 1), (0, 2), (0, 4)]",
+        "[(0, 2), (0, 5)]"
+      ]
+    },
+    {
+      "benchmark": "reverse-bits1",
+      "R": 4,
+      "variant": "native_unmodified",
+      "ii": 3,
+      "trace_per_ii": [
+        {
+          "ii": 3,
+          "c3_ok": true,
+          "assertions_after_c3": 67,
+          "assertions_after_return": 67
+        }
+      ],
+      "z3_check_calls_by_ii": {
+        "3": 1
+      },
+      "kernel_signature": {
+        "0": {
+          "0": 2,
+          "14": 0,
+          "15": 1
+        },
+        "1": {
+          "2": 3,
+          "3": 4,
+          "15": 7
+        },
+        "2": {
+          "2": 5,
+          "4": 6,
+          "12": 8
+        }
+      },
+      "stdout_head": []
+    },
+    {
+      "benchmark": "reverse-bits1",
+      "R": 4,
+      "variant": "diagnostic_outer_reset",
+      "ii": 3,
+      "trace_per_ii": [
+        {
+          "ii": 3,
+          "c3_ok": true,
+          "assertions_after_c3": 67,
+          "assertions_after_return": 67
+        }
+      ],
+      "z3_check_calls_by_ii": {
+        "3": 1
+      },
+      "kernel_signature": {
+        "0": {
+          "0": 2,
+          "14": 0,
+          "15": 1
+        },
+        "1": {
+          "2": 3,
+          "3": 4,
+          "15": 7
+        },
+        "2": {
+          "2": 5,
+          "4": 6,
+          "12": 8
+        }
+      },
+      "stdout_head": []
+    },
+    {
+      "benchmark": "reverse-bits1",
+      "R": 10,
+      "variant": "native_unmodified",
+      "ii": 3,
+      "trace_per_ii": [
+        {
+          "ii": 3,
+          "c3_ok": true,
+          "assertions_after_c3": 67,
+          "assertions_after_return": 67
+        }
+      ],
+      "z3_check_calls_by_ii": {
+        "3": 1
+      },
+      "kernel_signature": {
+        "0": {
+          "0": 2,
+          "14": 0,
+          "15": 1
+        },
+        "1": {
+          "2": 3,
+          "3": 4,
+          "15": 7
+        },
+        "2": {
+          "2": 5,
+          "4": 6,
+          "12": 8
+        }
+      },
+      "stdout_head": []
+    },
+    {
+      "benchmark": "reverse-bits1",
+      "R": 10,
+      "variant": "diagnostic_outer_reset",
+      "ii": 3,
+      "trace_per_ii": [
+        {
+          "ii": 3,
+          "c3_ok": true,
+          "assertions_after_c3": 67,
+          "assertions_after_return": 67
+        }
+      ],
+      "z3_check_calls_by_ii": {
+        "3": 1
+      },
+      "kernel_signature": {
+        "0": {
+          "0": 2,
+          "14": 0,
+          "15": 1
+        },
+        "1": {
+          "2": 3,
+          "3": 4,
+          "15": 7
+        },
+        "2": {
+          "2": 5,
+          "4": 6,
+          "12": 8
+        }
+      },
+      "stdout_head": []
+    },
+    {
+      "benchmark": "stringsearch1",
+      "R": 4,
+      "variant": "native_unmodified",
+      "ii": 2,
+      "trace_per_ii": [
+        {
+          "ii": 2,
+          "c3_ok": true,
+          "assertions_after_c3": 64,
+          "assertions_after_return": 64
+        }
+      ],
+      "z3_check_calls_by_ii": {
+        "2": 1
+      },
+      "kernel_signature": {
+        "0": {
+          "6": 13,
+          "9": 6,
+          "10": 8,
+          "11": 0,
+          "12": 3,
+          "14": 2,
+          "15": 10
+        },
+        "1": {
+          "2": 1,
+          "3": 9,
+          "8": 12,
+          "9": 14,
+          "10": 7,
+          "13": 4,
+          "14": 11,
+          "15": 58
+        }
+      },
+      "stdout_head": []
+    },
+    {
+      "benchmark": "stringsearch1",
+      "R": 4,
+      "variant": "diagnostic_outer_reset",
+      "ii": 2,
+      "trace_per_ii": [
+        {
+          "ii": 2,
+          "c3_ok": true,
+          "assertions_after_c3": 64,
+          "assertions_after_return": 64
+        }
+      ],
+      "z3_check_calls_by_ii": {
+        "2": 1
+      },
+      "kernel_signature": {
+        "0": {
+          "6": 13,
+          "9": 6,
+          "10": 8,
+          "11": 0,
+          "12": 3,
+          "14": 2,
+          "15": 10
+        },
+        "1": {
+          "2": 1,
+          "3": 9,
+          "8": 12,
+          "9": 14,
+          "10": 7,
+          "13": 4,
+          "14": 11,
+          "15": 58
+        }
+      },
+      "stdout_head": []
+    },
+    {
+      "benchmark": "stringsearch1",
+      "R": 10,
+      "variant": "native_unmodified",
+      "ii": 2,
+      "trace_per_ii": [
+        {
+          "ii": 2,
+          "c3_ok": true,
+          "assertions_after_c3": 64,
+          "assertions_after_return": 64
+        }
+      ],
+      "z3_check_calls_by_ii": {
+        "2": 1
+      },
+      "kernel_signature": {
+        "0": {
+          "6": 13,
+          "9": 6,
+          "10": 8,
+          "11": 0,
+          "12": 3,
+          "14": 2,
+          "15": 10
+        },
+        "1": {
+          "2": 1,
+          "3": 9,
+          "8": 12,
+          "9": 14,
+          "10": 7,
+          "13": 4,
+          "14": 11,
+          "15": 58
+        }
+      },
+      "stdout_head": []
+    },
+    {
+      "benchmark": "stringsearch1",
+      "R": 10,
+      "variant": "diagnostic_outer_reset",
+      "ii": 2,
+      "trace_per_ii": [
+        {
+          "ii": 2,
+          "c3_ok": true,
+          "assertions_after_c3": 64,
+          "assertions_after_return": 64
+        }
+      ],
+      "z3_check_calls_by_ii": {
+        "2": 1
+      },
+      "kernel_signature": {
+        "0": {
+          "6": 13,
+          "9": 6,
+          "10": 8,
+          "11": 0,
+          "12": 3,
+          "14": 2,
+          "15": 10
+        },
+        "1": {
+          "2": 1,
+          "3": 9,
+          "8": 12,
+          "9": 14,
+          "10": 7,
+          "13": 4,
+          "14": 11,
+          "15": 58
+        }
+      },
+      "stdout_head": []
+    },
+    {
+      "benchmark": "gsm1",
+      "R": 4,
+      "variant": "native_unmodified",
+      "ii": 4,
+      "trace_per_ii": [
+        {
+          "ii": 3,
+          "c3_ok": true,
+          "assertions_after_c3": 82,
+          "assertions_after_return": 82
+        },
+        {
+          "ii": 4,
+          "c3_ok": true,
+          "assertions_after_c3": 98,
+          "assertions_after_return": 98
+        }
+      ],
+      "z3_check_calls_by_ii": {
+        "3": 1,
+        "4": 1
+      },
+      "kernel_signature": {
+        "0": {
+          "0": 10,
+          "3": 5,
+          "6": 6,
+          "15": 0
+        },
+        "1": {
+          "1": 1,
+          "3": 4,
+          "7": 7,
+          "15": 54
+        },
+        "2": {
+          "3": 8,
+          "14": 2,
+          "15": 11
+        },
+        "3": {
+          "0": 9,
+          "2": 3,
+          "14": 12
+        }
+      },
+      "stdout_head": []
+    },
+    {
+      "benchmark": "gsm1",
+      "R": 4,
+      "variant": "diagnostic_outer_reset",
+      "ii": 4,
+      "trace_per_ii": [
+        {
+          "ii": 3,
+          "c3_ok": true,
+          "assertions_after_c3": 82,
+          "assertions_after_return": 82
+        },
+        {
+          "ii": 4,
+          "c3_ok": true,
+          "assertions_after_c3": 98,
+          "assertions_after_return": 98
+        }
+      ],
+      "z3_check_calls_by_ii": {
+        "3": 1,
+        "4": 1
+      },
+      "kernel_signature": {
+        "0": {
+          "0": 10,
+          "3": 5,
+          "6": 6,
+          "15": 0
+        },
+        "1": {
+          "1": 1,
+          "3": 4,
+          "7": 7,
+          "15": 54
+        },
+        "2": {
+          "3": 8,
+          "14": 2,
+          "15": 11
+        },
+        "3": {
+          "0": 9,
+          "2": 3,
+          "14": 12
+        }
+      },
+      "stdout_head": []
+    },
+    {
+      "benchmark": "gsm1",
+      "R": 10,
+      "variant": "native_unmodified",
+      "ii": 4,
+      "trace_per_ii": [
+        {
+          "ii": 3,
+          "c3_ok": true,
+          "assertions_after_c3": 82,
+          "assertions_after_return": 82
+        },
+        {
+          "ii": 4,
+          "c3_ok": true,
+          "assertions_after_c3": 98,
+          "assertions_after_return": 98
+        }
+      ],
+      "z3_check_calls_by_ii": {
+        "3": 1,
+        "4": 1
+      },
+      "kernel_signature": {
+        "0": {
+          "0": 10,
+          "3": 5,
+          "6": 6,
+          "15": 0
+        },
+        "1": {
+          "1": 1,
+          "3": 4,
+          "7": 7,
+          "15": 54
+        },
+        "2": {
+          "3": 8,
+          "14": 2,
+          "15": 11
+        },
+        "3": {
+          "0": 9,
+          "2": 3,
+          "14": 12
+        }
+      },
+      "stdout_head": []
+    },
+    {
+      "benchmark": "gsm1",
+      "R": 10,
+      "variant": "diagnostic_outer_reset",
+      "ii": 4,
+      "trace_per_ii": [
+        {
+          "ii": 3,
+          "c3_ok": true,
+          "assertions_after_c3": 82,
+          "assertions_after_return": 82
+        },
+        {
+          "ii": 4,
+          "c3_ok": true,
+          "assertions_after_c3": 98,
+          "assertions_after_return": 98
+        }
+      ],
+      "z3_check_calls_by_ii": {
+        "3": 1,
+        "4": 1
+      },
+      "kernel_signature": {
+        "0": {
+          "0": 10,
+          "3": 5,
+          "6": 6,
+          "15": 0
+        },
+        "1": {
+          "1": 1,
+          "3": 4,
+          "7": 7,
+          "15": 54
+        },
+        "2": {
+          "3": 8,
+          "14": 2,
+          "15": 11
+        },
+        "3": {
+          "0": 9,
+          "2": 3,
+          "14": 12
+        }
+      },
+      "stdout_head": []
+    },
+    {
+      "benchmark": "sha-transform1",
+      "R": 4,
+      "variant": "native_unmodified",
+      "ii": 3,
+      "trace_per_ii": [
+        {
+          "ii": 2,
+          "c3_ok": true,
+          "assertions_after_c3": 86,
+          "assertions_after_return": 86
+        },
+        {
+          "ii": 3,
+          "c3_ok": true,
+          "assertions_after_c3": 102,
+          "assertions_after_return": 102
+        }
+      ],
+      "z3_check_calls_by_ii": {
+        "2": 1,
+        "3": 1
+      },
+      "kernel_signature": {
+        "0": {
+          "0": 0,
+          "8": 63,
+          "9": 11,
+          "11": 5,
+          "12": 2,
+          "13": 14
+        },
+        "1": {
+          "4": 4,
+          "5": 65,
+          "8": 3,
+          "9": 9,
+          "11": 6,
+          "12": 1,
+          "13": 15
+        },
+        "2": {
+          "0": 19,
+          "1": 67,
+          "2": 16,
+          "3": 18,
+          "4": 12,
+          "7": 61,
+          "8": 7,
+          "9": 13,
+          "12": 8,
+          "13": 10,
+          "14": 17,
+          "15": 59
+        }
+      },
+      "stdout_head": []
+    },
+    {
+      "benchmark": "sha-transform1",
+      "R": 4,
+      "variant": "diagnostic_outer_reset",
+      "ii": 3,
+      "trace_per_ii": [
+        {
+          "ii": 2,
+          "c3_ok": true,
+          "assertions_after_c3": 86,
+          "assertions_after_return": 86
+        },
+        {
+          "ii": 3,
+          "c3_ok": true,
+          "assertions_after_c3": 102,
+          "assertions_after_return": 102
+        }
+      ],
+      "z3_check_calls_by_ii": {
+        "2": 1,
+        "3": 1
+      },
+      "kernel_signature": {
+        "0": {
+          "0": 0,
+          "8": 63,
+          "9": 11,
+          "11": 5,
+          "12": 2,
+          "13": 14
+        },
+        "1": {
+          "4": 4,
+          "5": 65,
+          "8": 3,
+          "9": 9,
+          "11": 6,
+          "12": 1,
+          "13": 15
+        },
+        "2": {
+          "0": 19,
+          "1": 67,
+          "2": 16,
+          "3": 18,
+          "4": 12,
+          "7": 61,
+          "8": 7,
+          "9": 13,
+          "12": 8,
+          "13": 10,
+          "14": 17,
+          "15": 59
+        }
+      },
+      "stdout_head": []
+    },
+    {
+      "benchmark": "sha-transform1",
+      "R": 10,
+      "variant": "native_unmodified",
+      "ii": 3,
+      "trace_per_ii": [
+        {
+          "ii": 2,
+          "c3_ok": true,
+          "assertions_after_c3": 86,
+          "assertions_after_return": 86
+        },
+        {
+          "ii": 3,
+          "c3_ok": true,
+          "assertions_after_c3": 102,
+          "assertions_after_return": 102
+        }
+      ],
+      "z3_check_calls_by_ii": {
+        "2": 1,
+        "3": 1
+      },
+      "kernel_signature": {
+        "0": {
+          "0": 0,
+          "8": 63,
+          "9": 11,
+          "11": 5,
+          "12": 2,
+          "13": 14
+        },
+        "1": {
+          "4": 4,
+          "5": 65,
+          "8": 3,
+          "9": 9,
+          "11": 6,
+          "12": 1,
+          "13": 15
+        },
+        "2": {
+          "0": 19,
+          "1": 67,
+          "2": 16,
+          "3": 18,
+          "4": 12,
+          "7": 61,
+          "8": 7,
+          "9": 13,
+          "12": 8,
+          "13": 10,
+          "14": 17,
+          "15": 59
+        }
+      },
+      "stdout_head": []
+    },
+    {
+      "benchmark": "sha-transform1",
+      "R": 10,
+      "variant": "diagnostic_outer_reset",
+      "ii": 3,
+      "trace_per_ii": [
+        {
+          "ii": 2,
+          "c3_ok": true,
+          "assertions_after_c3": 86,
+          "assertions_after_return": 86
+        },
+        {
+          "ii": 3,
+          "c3_ok": true,
+          "assertions_after_c3": 102,
+          "assertions_after_return": 102
+        }
+      ],
+      "z3_check_calls_by_ii": {
+        "2": 1,
+        "3": 1
+      },
+      "kernel_signature": {
+        "0": {
+          "0": 0,
+          "8": 63,
+          "9": 11,
+          "11": 5,
+          "12": 2,
+          "13": 14
+        },
+        "1": {
+          "4": 4,
+          "5": 65,
+          "8": 3,
+          "9": 9,
+          "11": 6,
+          "12": 1,
+          "13": 15
+        },
+        "2": {
+          "0": 19,
+          "1": 67,
+          "2": 16,
+          "3": 18,
+          "4": 12,
+          "7": 61,
+          "8": 7,
+          "9": 13,
+          "12": 8,
+          "13": 10,
+          "14": 17,
+          "15": 59
+        }
+      },
+      "stdout_head": []
+    },
+    {
+      "benchmark": "sha11",
+      "R": 4,
+      "variant": "native_unmodified",
+      "ii": 8,
+      "trace_per_ii": [
+        {
+          "ii": 8,
+          "c3_ok": true,
+          "assertions_after_c3": 186,
+          "assertions_after_return": 186
+        }
+      ],
+      "z3_check_calls_by_ii": {
+        "8": 1
+      },
+      "kernel_signature": {
+        "0": {
+          "0": 1,
+          "1": 2,
+          "3": 0,
+          "4": 4,
+          "8": 5
+        },
+        "1": {
+          "0": 10,
+          "5": 19,
+          "7": 20,
+          "9": 7,
+          "11": 6
+        },
+        "2": {
+          "0": 11,
+          "5": 3,
+          "6": 21,
+          "7": 75,
+          "10": 8
+        },
+        "3": {
+          "4": 9,
+          "11": 14
+        },
+        "4": {
+          "4": 12,
+          "7": 15
+        },
+        "5": {
+          "3": 16,
+          "4": 13,
+          "7": 22
+        },
+        "6": {
+          "0": 17
+        },
+        "7": {
+          "4": 18,
+          "11": 23
+        }
+      },
+      "stdout_head": []
+    },
+    {
+      "benchmark": "sha11",
+      "R": 4,
+      "variant": "diagnostic_outer_reset",
+      "ii": 8,
+      "trace_per_ii": [
+        {
+          "ii": 8,
+          "c3_ok": true,
+          "assertions_after_c3": 186,
+          "assertions_after_return": 186
+        }
+      ],
+      "z3_check_calls_by_ii": {
+        "8": 1
+      },
+      "kernel_signature": {
+        "0": {
+          "0": 1,
+          "1": 2,
+          "3": 0,
+          "4": 4,
+          "8": 5
+        },
+        "1": {
+          "0": 10,
+          "5": 19,
+          "7": 20,
+          "9": 7,
+          "11": 6
+        },
+        "2": {
+          "0": 11,
+          "5": 3,
+          "6": 21,
+          "7": 75,
+          "10": 8
+        },
+        "3": {
+          "4": 9,
+          "11": 14
+        },
+        "4": {
+          "4": 12,
+          "7": 15
+        },
+        "5": {
+          "3": 16,
+          "4": 13,
+          "7": 22
+        },
+        "6": {
+          "0": 17
+        },
+        "7": {
+          "4": 18,
+          "11": 23
+        }
+      },
+      "stdout_head": []
+    },
+    {
+      "benchmark": "sha11",
+      "R": 10,
+      "variant": "native_unmodified",
+      "ii": 8,
+      "trace_per_ii": [
+        {
+          "ii": 8,
+          "c3_ok": true,
+          "assertions_after_c3": 186,
+          "assertions_after_return": 186
+        }
+      ],
+      "z3_check_calls_by_ii": {
+        "8": 1
+      },
+      "kernel_signature": {
+        "0": {
+          "0": 1,
+          "1": 2,
+          "3": 0,
+          "4": 4,
+          "8": 5
+        },
+        "1": {
+          "0": 10,
+          "5": 19,
+          "7": 20,
+          "9": 7,
+          "11": 6
+        },
+        "2": {
+          "0": 11,
+          "5": 3,
+          "6": 21,
+          "7": 75,
+          "10": 8
+        },
+        "3": {
+          "4": 9,
+          "11": 14
+        },
+        "4": {
+          "4": 12,
+          "7": 15
+        },
+        "5": {
+          "3": 16,
+          "4": 13,
+          "7": 22
+        },
+        "6": {
+          "0": 17
+        },
+        "7": {
+          "4": 18,
+          "11": 23
+        }
+      },
+      "stdout_head": []
+    },
+    {
+      "benchmark": "sha11",
+      "R": 10,
+      "variant": "diagnostic_outer_reset",
+      "ii": 8,
+      "trace_per_ii": [
+        {
+          "ii": 8,
+          "c3_ok": true,
+          "assertions_after_c3": 186,
+          "assertions_after_return": 186
+        }
+      ],
+      "z3_check_calls_by_ii": {
+        "8": 1
+      },
+      "kernel_signature": {
+        "0": {
+          "0": 1,
+          "1": 2,
+          "3": 0,
+          "4": 4,
+          "8": 5
+        },
+        "1": {
+          "0": 10,
+          "5": 19,
+          "7": 20,
+          "9": 7,
+          "11": 6
+        },
+        "2": {
+          "0": 11,
+          "5": 3,
+          "6": 21,
+          "7": 75,
+          "10": 8
+        },
+        "3": {
+          "4": 9,
+          "11": 14
+        },
+        "4": {
+          "4": 12,
+          "7": 15
+        },
+        "5": {
+          "3": 16,
+          "4": 13,
+          "7": 22
+        },
+        "6": {
+          "0": 17
+        },
+        "7": {
+          "4": 18,
+          "11": 23
+        }
+      },
+      "stdout_head": []
+    }
+  ]
+}

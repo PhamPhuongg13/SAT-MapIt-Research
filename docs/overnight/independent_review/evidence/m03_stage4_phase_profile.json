@@ -1,0 +1,98 @@
+[
+  {
+    "benchmark": "bit-count1",
+    "R": 4,
+    "total_s": 2.9693,
+    "peak_rss_MiB": 361.64,
+    "status": "PROVEN_FEASIBLE",
+    "ii": 3,
+    "sat_time_s": 0.0727,
+    "ra_time_s": 0.000107,
+    "events": [
+      {
+        "branch": "legacy_build_fixed_ii_problem",
+        "II": 3,
+        "encode_build_s": 2.346,
+        "horizon": 21,
+        "vars": null,
+        "clauses": 1491973
+      }
+    ]
+  },
+  {
+    "benchmark": "reverse-bits1",
+    "R": 4,
+    "total_s": 14.3546,
+    "peak_rss_MiB": 1610.63,
+    "status": "PROVEN_FEASIBLE",
+    "ii": 3,
+    "sat_time_s": 0.5909,
+    "ra_time_s": 0.000112,
+    "events": [
+      {
+        "branch": "legacy_build_fixed_ii_problem",
+        "II": 3,
+        "encode_build_s": 11.3803,
+        "horizon": 31,
+        "vars": null,
+        "clauses": 6909247
+      }
+    ]
+  },
+  {
+    "benchmark": "sha-transform1",
+    "R": 4,
+    "total_s": 8.3016,
+    "peak_rss_MiB": 716.74,
+    "status": "PROVEN_FEASIBLE",
+    "ii": 3,
+    "sat_time_s": 1.609,
+    "ra_time_s": 0.000127,
+    "events": [
+      {
+        "branch": "offset_time_domains",
+        "II": 2,
+        "dom_s": 3e-05,
+        "off_H": 14
+      },
+      {
+        "branch": "build_offset_problem",
+        "II": 2,
+        "encode_build_s": 0.7569,
+        "horizon": 14,
+        "clauses": 529410
+      },
+      {
+        "branch": "offset_time_domains",
+        "II": 3,
+        "dom_s": 4e-05,
+        "off_H": 21
+      },
+      {
+        "branch": "build_offset_problem",
+        "II": 3,
+        "encode_build_s": 4.6899,
+        "horizon": 21,
+        "clauses": 3032290
+      }
+    ]
+  },
+  {
+    "benchmark": "stringsearch1",
+    "R": 4,
+    "total_s": 0.0002,
+    "peak_rss_MiB": 18.62,
+    "status": "SAFE_PROBE_ABORT_BEFORE_OOM",
+    "ii": null,
+    "sat_time_s": null,
+    "ra_time_s": null,
+    "events": [
+      {
+        "branch": "legacy_build_fixed_ii_problem_ENTERED",
+        "II": 2,
+        "legacy_horizon": 58,
+        "product": 13920
+      }
+    ]
+  }
+]

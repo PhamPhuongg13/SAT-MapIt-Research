@@ -1,0 +1,516 @@
+{
+  "total_witnesses_checked": 139,
+  "all_139_abstract_placement_pass": true,
+  "abstract_failures": [],
+  "benchmark_branch_nodes": {
+    "bit-count1": {
+      "branch_nodes": [
+        5
+      ],
+      "opcodes": {
+        "5": "beq"
+      }
+    },
+    "reverse-bits1": {
+      "branch_nodes": [
+        8
+      ],
+      "opcodes": {
+        "8": "beq"
+      }
+    },
+    "stringsearch1": {
+      "branch_nodes": [
+        14
+      ],
+      "opcodes": {
+        "14": "beq"
+      }
+    },
+    "gsm1": {
+      "branch_nodes": [
+        12
+      ],
+      "opcodes": {
+        "12": "beq"
+      }
+    },
+    "sha-transform1": {
+      "branch_nodes": [
+        19
+      ],
+      "opcodes": {
+        "19": "beq"
+      }
+    },
+    "sha11": {
+      "branch_nodes": [
+        23
+      ],
+      "opcodes": {
+        "23": "beq"
+      }
+    }
+  },
+  "group_breakdown_cohort_mapper_bm_R_II_absPass_brLastPass": {
+    "('INDEPENDENT_EVALUATION (pilot)', 'lite', 'stringsearch1', '', 2, True, False)": 2,
+    "('INDEPENDENT_EVALUATION (pilot)', 'research-stage4', 'stringsearch1', '', 2, True, False)": 1,
+    "('INDEPENDENT_EVALUATION (production)', 'lite', 'bit-count1', '', 3, True, False)": 10,
+    "('INDEPENDENT_EVALUATION (production)', 'lite', 'gsm1', '', 4, True, False)": 6,
+    "('INDEPENDENT_EVALUATION (production)', 'lite', 'reverse-bits1', '', 3, True, True)": 10,
+    "('INDEPENDENT_EVALUATION (production)', 'lite', 'sha-transform1', '', 3, True, False)": 11,
+    "('INDEPENDENT_EVALUATION (production)', 'lite', 'sha11', '', 8, True, True)": 1,
+    "('INDEPENDENT_EVALUATION (production)', 'lite', 'stringsearch1', '', 2, True, False)": 10,
+    "('INDEPENDENT_EVALUATION (production)', 'research-stage4', 'bit-count1', '', 3, True, False)": 10,
+    "('INDEPENDENT_EVALUATION (production)', 'research-stage4', 'gsm1', '', 4, True, False)": 6,
+    "('INDEPENDENT_EVALUATION (production)', 'research-stage4', 'reverse-bits1', '', 3, True, True)": 10,
+    "('INDEPENDENT_EVALUATION (production)', 'research-stage4', 'sha-transform1', '', 3, True, False)": 10,
+    "('INDEPENDENT_EVALUATION (production)', 'research-stage4', 'stringsearch1', '', 2, True, False)": 10,
+    "('INDEPENDENT_EVALUATION (production, full-RA)', 'original', 'bit-count1', '10', 4, True, True)": 3,
+    "('INDEPENDENT_EVALUATION (production, full-RA)', 'original', 'bit-count1', '4', 4, True, True)": 3,
+    "('INDEPENDENT_EVALUATION (production, full-RA)', 'original', 'gsm1', '10', 4, True, True)": 1,
+    "('INDEPENDENT_EVALUATION (production, full-RA)', 'original', 'gsm1', '4', 4, True, True)": 1,
+    "('INDEPENDENT_EVALUATION (production, full-RA)', 'original', 'reverse-bits1', '10', 3, True, True)": 3,
+    "('INDEPENDENT_EVALUATION (production, full-RA)', 'original', 'reverse-bits1', '4', 3, True, True)": 3,
+    "('INDEPENDENT_EVALUATION (production, full-RA)', 'original', 'sha-transform1', '10', 3, True, True)": 3,
+    "('INDEPENDENT_EVALUATION (production, full-RA)', 'original', 'sha-transform1', '4', 3, True, True)": 3,
+    "('INDEPENDENT_EVALUATION (production, full-RA)', 'original', 'sha11', '10', 8, True, True)": 1,
+    "('INDEPENDENT_EVALUATION (production, full-RA)', 'original', 'sha11', '4', 8, True, True)": 1,
+    "('INDEPENDENT_EVALUATION (production, full-RA)', 'original', 'stringsearch1', '10', 2, True, True)": 1,
+    "('INDEPENDENT_EVALUATION (production, full-RA)', 'original', 'stringsearch1', '4', 2, True, True)": 1,
+    "('INDEPENDENT_EVALUATION (production, full-RA)', 'research-stage4-ra', 'bit-count1', '10', 3, True, False)": 3,
+    "('INDEPENDENT_EVALUATION (production, full-RA)', 'research-stage4-ra', 'bit-count1', '4', 3, True, False)": 3,
+    "('INDEPENDENT_EVALUATION (production, full-RA)', 'research-stage4-ra', 'reverse-bits1', '10', 3, True, True)": 3,
+    "('INDEPENDENT_EVALUATION (production, full-RA)', 'research-stage4-ra', 'reverse-bits1', '4', 3, True, True)": 3,
+    "('INDEPENDENT_EVALUATION (production, full-RA)', 'research-stage4-ra', 'sha-transform1', '10', 3, True, False)": 3,
+    "('INDEPENDENT_EVALUATION (production, full-RA)', 'research-stage4-ra', 'sha-transform1', '4', 3, True, False)": 3
+  },
+  "bit_count1_full_ra_branch_audit": [
+    {
+      "run_id": "g6_ra_small/prod_ra1-bit-count1-original-R10-r01",
+      "mapper": "original",
+      "R": "10",
+      "ii": 4,
+      "branch_cycles": {
+        "5": 3
+      },
+      "branch_last_pass": true,
+      "abstract_placement_pass": true
+    },
+    {
+      "run_id": "g6_ra_small/prod_ra1-bit-count1-original-R10-r02",
+      "mapper": "original",
+      "R": "10",
+      "ii": 4,
+      "branch_cycles": {
+        "5": 3
+      },
+      "branch_last_pass": true,
+      "abstract_placement_pass": true
+    },
+    {
+      "run_id": "g6_ra_small/prod_ra1-bit-count1-original-R10-r03",
+      "mapper": "original",
+      "R": "10",
+      "ii": 4,
+      "branch_cycles": {
+        "5": 3
+      },
+      "branch_last_pass": true,
+      "abstract_placement_pass": true
+    },
+    {
+      "run_id": "g6_ra_small/prod_ra1-bit-count1-original-R4-r01",
+      "mapper": "original",
+      "R": "4",
+      "ii": 4,
+      "branch_cycles": {
+        "5": 3
+      },
+      "branch_last_pass": true,
+      "abstract_placement_pass": true
+    },
+    {
+      "run_id": "g6_ra_small/prod_ra1-bit-count1-original-R4-r02",
+      "mapper": "original",
+      "R": "4",
+      "ii": 4,
+      "branch_cycles": {
+        "5": 3
+      },
+      "branch_last_pass": true,
+      "abstract_placement_pass": true
+    },
+    {
+      "run_id": "g6_ra_small/prod_ra1-bit-count1-original-R4-r03",
+      "mapper": "original",
+      "R": "4",
+      "ii": 4,
+      "branch_cycles": {
+        "5": 3
+      },
+      "branch_last_pass": true,
+      "abstract_placement_pass": true
+    },
+    {
+      "run_id": "g6_ra_small/prod_ra1-bit-count1-research-R10-r01",
+      "mapper": "research-stage4-ra",
+      "R": "10",
+      "ii": 3,
+      "branch_cycles": {
+        "5": 1
+      },
+      "branch_last_pass": false,
+      "abstract_placement_pass": true
+    },
+    {
+      "run_id": "g6_ra_small/prod_ra1-bit-count1-research-R10-r02",
+      "mapper": "research-stage4-ra",
+      "R": "10",
+      "ii": 3,
+      "branch_cycles": {
+        "5": 1
+      },
+      "branch_last_pass": false,
+      "abstract_placement_pass": true
+    },
+    {
+      "run_id": "g6_ra_small/prod_ra1-bit-count1-research-R10-r03",
+      "mapper": "research-stage4-ra",
+      "R": "10",
+      "ii": 3,
+      "branch_cycles": {
+        "5": 1
+      },
+      "branch_last_pass": false,
+      "abstract_placement_pass": true
+    },
+    {
+      "run_id": "g6_ra_small/prod_ra1-bit-count1-research-R4-r01",
+      "mapper": "research-stage4-ra",
+      "R": "4",
+      "ii": 3,
+      "branch_cycles": {
+        "5": 1
+      },
+      "branch_last_pass": false,
+      "abstract_placement_pass": true
+    },
+    {
+      "run_id": "g6_ra_small/prod_ra1-bit-count1-research-R4-r02",
+      "mapper": "research-stage4-ra",
+      "R": "4",
+      "ii": 3,
+      "branch_cycles": {
+        "5": 1
+      },
+      "branch_last_pass": false,
+      "abstract_placement_pass": true
+    },
+    {
+      "run_id": "g6_ra_small/prod_ra1-bit-count1-research-R4-r03",
+      "mapper": "research-stage4-ra",
+      "R": "4",
+      "ii": 3,
+      "branch_cycles": {
+        "5": 1
+      },
+      "branch_last_pass": false,
+      "abstract_placement_pass": true
+    },
+    {
+      "run_id": "g6_pre_ra_v1/prod1-bit-count1-lite-r01",
+      "mapper": "lite",
+      "R": "",
+      "ii": 3,
+      "branch_cycles": {
+        "5": 0
+      },
+      "branch_last_pass": false,
+      "abstract_placement_pass": true
+    },
+    {
+      "run_id": "g6_pre_ra_v1/prod1-bit-count1-lite-r02",
+      "mapper": "lite",
+      "R": "",
+      "ii": 3,
+      "branch_cycles": {
+        "5": 0
+      },
+      "branch_last_pass": false,
+      "abstract_placement_pass": true
+    },
+    {
+      "run_id": "g6_pre_ra_v1/prod1-bit-count1-lite-r03",
+      "mapper": "lite",
+      "R": "",
+      "ii": 3,
+      "branch_cycles": {
+        "5": 0
+      },
+      "branch_last_pass": false,
+      "abstract_placement_pass": true
+    },
+    {
+      "run_id": "g6_pre_ra_v1/prod1-bit-count1-lite-r04",
+      "mapper": "lite",
+      "R": "",
+      "ii": 3,
+      "branch_cycles": {
+        "5": 0
+      },
+      "branch_last_pass": false,
+      "abstract_placement_pass": true
+    },
+    {
+      "run_id": "g6_pre_ra_v1/prod1-bit-count1-lite-r05",
+      "mapper": "lite",
+      "R": "",
+      "ii": 3,
+      "branch_cycles": {
+        "5": 0
+      },
+      "branch_last_pass": false,
+      "abstract_placement_pass": true
+    },
+    {
+      "run_id": "g6_pre_ra_v1/prod1-bit-count1-lite-r06",
+      "mapper": "lite",
+      "R": "",
+      "ii": 3,
+      "branch_cycles": {
+        "5": 0
+      },
+      "branch_last_pass": false,
+      "abstract_placement_pass": true
+    },
+    {
+      "run_id": "g6_pre_ra_v1/prod1-bit-count1-lite-r07",
+      "mapper": "lite",
+      "R": "",
+      "ii": 3,
+      "branch_cycles": {
+        "5": 0
+      },
+      "branch_last_pass": false,
+      "abstract_placement_pass": true
+    },
+    {
+      "run_id": "g6_pre_ra_v1/prod1-bit-count1-lite-r08",
+      "mapper": "lite",
+      "R": "",
+      "ii": 3,
+      "branch_cycles": {
+        "5": 0
+      },
+      "branch_last_pass": false,
+      "abstract_placement_pass": true
+    },
+    {
+      "run_id": "g6_pre_ra_v1/prod1-bit-count1-lite-r09",
+      "mapper": "lite",
+      "R": "",
+      "ii": 3,
+      "branch_cycles": {
+        "5": 0
+      },
+      "branch_last_pass": false,
+      "abstract_placement_pass": true
+    },
+    {
+      "run_id": "g6_pre_ra_v1/prod1-bit-count1-lite-r10",
+      "mapper": "lite",
+      "R": "",
+      "ii": 3,
+      "branch_cycles": {
+        "5": 0
+      },
+      "branch_last_pass": false,
+      "abstract_placement_pass": true
+    },
+    {
+      "run_id": "g6_pre_ra_v1/prod1-bit-count1-research-r01",
+      "mapper": "research-stage4",
+      "R": "",
+      "ii": 3,
+      "branch_cycles": {
+        "5": 1
+      },
+      "branch_last_pass": false,
+      "abstract_placement_pass": true
+    },
+    {
+      "run_id": "g6_pre_ra_v1/prod1-bit-count1-research-r02",
+      "mapper": "research-stage4",
+      "R": "",
+      "ii": 3,
+      "branch_cycles": {
+        "5": 1
+      },
+      "branch_last_pass": false,
+      "abstract_placement_pass": true
+    },
+    {
+      "run_id": "g6_pre_ra_v1/prod1-bit-count1-research-r03",
+      "mapper": "research-stage4",
+      "R": "",
+      "ii": 3,
+      "branch_cycles": {
+        "5": 1
+      },
+      "branch_last_pass": false,
+      "abstract_placement_pass": true
+    },
+    {
+      "run_id": "g6_pre_ra_v1/prod1-bit-count1-research-r04",
+      "mapper": "research-stage4",
+      "R": "",
+      "ii": 3,
+      "branch_cycles": {
+        "5": 1
+      },
+      "branch_last_pass": false,
+      "abstract_placement_pass": true
+    },
+    {
+      "run_id": "g6_pre_ra_v1/prod1-bit-count1-research-r05",
+      "mapper": "research-stage4",
+      "R": "",
+      "ii": 3,
+      "branch_cycles": {
+        "5": 1
+      },
+      "branch_last_pass": false,
+      "abstract_placement_pass": true
+    },
+    {
+      "run_id": "g6_pre_ra_v1/prod1-bit-count1-research-r06",
+      "mapper": "research-stage4",
+      "R": "",
+      "ii": 3,
+      "branch_cycles": {
+        "5": 1
+      },
+      "branch_last_pass": false,
+      "abstract_placement_pass": true
+    },
+    {
+      "run_id": "g6_pre_ra_v1/prod1-bit-count1-research-r07",
+      "mapper": "research-stage4",
+      "R": "",
+      "ii": 3,
+      "branch_cycles": {
+        "5": 1
+      },
+      "branch_last_pass": false,
+      "abstract_placement_pass": true
+    },
+    {
+      "run_id": "g6_pre_ra_v1/prod1-bit-count1-research-r08",
+      "mapper": "research-stage4",
+      "R": "",
+      "ii": 3,
+      "branch_cycles": {
+        "5": 1
+      },
+      "branch_last_pass": false,
+      "abstract_placement_pass": true
+    },
+    {
+      "run_id": "g6_pre_ra_v1/prod1-bit-count1-research-r09",
+      "mapper": "research-stage4",
+      "R": "",
+      "ii": 3,
+      "branch_cycles": {
+        "5": 1
+      },
+      "branch_last_pass": false,
+      "abstract_placement_pass": true
+    },
+    {
+      "run_id": "g6_pre_ra_v1/prod1-bit-count1-research-r10",
+      "mapper": "research-stage4",
+      "R": "",
+      "ii": 3,
+      "branch_cycles": {
+        "5": 1
+      },
+      "branch_last_pass": false,
+      "abstract_placement_pass": true
+    }
+  ],
+  "bit_count1_global_phase_shift_diagnostic": [
+    {
+      "run_id": "g6_ra_small/prod_ra1-bit-count1-research-R10-r01",
+      "R": "10",
+      "shift": "+1",
+      "ii": 3,
+      "shifted_branch_cycles": {
+        "5": 2
+      },
+      "shifted_abstract_pass": true,
+      "shifted_branch_last_pass": true,
+      "note": "Shifting t'=t+1 satisfies branch-last (cycle=2) & abstract placement; does NOT prove Original physical single-destination ISA or assembly emission."
+    },
+    {
+      "run_id": "g6_ra_small/prod_ra1-bit-count1-research-R10-r02",
+      "R": "10",
+      "shift": "+1",
+      "ii": 3,
+      "shifted_branch_cycles": {
+        "5": 2
+      },
+      "shifted_abstract_pass": true,
+      "shifted_branch_last_pass": true,
+      "note": "Shifting t'=t+1 satisfies branch-last (cycle=2) & abstract placement; does NOT prove Original physical single-destination ISA or assembly emission."
+    },
+    {
+      "run_id": "g6_ra_small/prod_ra1-bit-count1-research-R10-r03",
+      "R": "10",
+      "shift": "+1",
+      "ii": 3,
+      "shifted_branch_cycles": {
+        "5": 2
+      },
+      "shifted_abstract_pass": true,
+      "shifted_branch_last_pass": true,
+      "note": "Shifting t'=t+1 satisfies branch-last (cycle=2) & abstract placement; does NOT prove Original physical single-destination ISA or assembly emission."
+    },
+    {
+      "run_id": "g6_ra_small/prod_ra1-bit-count1-research-R4-r01",
+      "R": "4",
+      "shift": "+1",
+      "ii": 3,
+      "shifted_branch_cycles": {
+        "5": 2
+      },
+      "shifted_abstract_pass": true,
+      "shifted_branch_last_pass": true,
+      "note": "Shifting t'=t+1 satisfies branch-last (cycle=2) & abstract placement; does NOT prove Original physical single-destination ISA or assembly emission."
+    },
+    {
+      "run_id": "g6_ra_small/prod_ra1-bit-count1-research-R4-r02",
+      "R": "4",
+      "shift": "+1",
+      "ii": 3,
+      "shifted_branch_cycles": {
+        "5": 2
+      },
+      "shifted_abstract_pass": true,
+      "shifted_branch_last_pass": true,
+      "note": "Shifting t'=t+1 satisfies branch-last (cycle=2) & abstract placement; does NOT prove Original physical single-destination ISA or assembly emission."
+    },
+    {
+      "run_id": "g6_ra_small/prod_ra1-bit-count1-research-R4-r03",
+      "R": "4",
+      "shift": "+1",
+      "ii": 3,
+      "shifted_branch_cycles": {
+        "5": 2
+      },
+      "shifted_abstract_pass": true,
+      "shifted_branch_last_pass": true,
+      "note": "Shifting t'=t+1 satisfies branch-last (cycle=2) & abstract placement; does NOT prove Original physical single-destination ISA or assembly emission."
+    }
+  ]
+}

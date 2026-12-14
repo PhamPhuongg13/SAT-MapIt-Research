@@ -1,0 +1,100 @@
+{
+  "total_rows": 215,
+  "status_counts": {
+    "MAPPED": 139,
+    "OOM": 6,
+    "NOT_RUN": 70
+  },
+  "cohort_mapper_status": {
+    "INDEPENDENT_EVALUATION (pilot) | lite | MAPPED": 2,
+    "INDEPENDENT_EVALUATION (pilot) | research | MAPPED": 1,
+    "INDEPENDENT_EVALUATION (pilot) | research | OOM": 1,
+    "INDEPENDENT_EVALUATION (production) | lite | MAPPED": 48,
+    "INDEPENDENT_EVALUATION (production) | lite | NOT_RUN": 31,
+    "INDEPENDENT_EVALUATION (production) | research | MAPPED": 46,
+    "INDEPENDENT_EVALUATION (production) | research | NOT_RUN": 32,
+    "INDEPENDENT_EVALUATION (production) | research | OOM": 1,
+    "INDEPENDENT_EVALUATION (production, full-RA) | original | MAPPED": 24,
+    "INDEPENDENT_EVALUATION (production, full-RA) | research | MAPPED": 18,
+    "INDEPENDENT_EVALUATION (production, full-RA) | research | NOT_RUN": 7,
+    "INDEPENDENT_EVALUATION (production, full-RA) | research | OOM": 4
+  },
+  "sha256sums_all_match": true,
+  "sha256sums": [
+    {
+      "file": "SAT_MapIt_Benchmark_Results.xlsx",
+      "bytes": 184588,
+      "expected": "388b26b6edff583d54ad7501f098a4c3ed7f2e05cfb8ea49720df4f509905a40",
+      "actual": "388b26b6edff583d54ad7501f098a4c3ed7f2e05cfb8ea49720df4f509905a40",
+      "match": true
+    },
+    {
+      "file": "benchmark_provenance.csv",
+      "bytes": 44708,
+      "expected": "16e61a20ff4ad1c68ae7a44bbb8bab9cb9432edb920aa3ba64cb866dad3a67a6",
+      "actual": "16e61a20ff4ad1c68ae7a44bbb8bab9cb9432edb920aa3ba64cb866dad3a67a6",
+      "match": true
+    },
+    {
+      "file": "blocked_rows.csv",
+      "bytes": 22469,
+      "expected": "c2ce408f32860ecbe62684e3d94b9acaba1533272dbbaa66b6d7756bc18b2cc0",
+      "actual": "c2ce408f32860ecbe62684e3d94b9acaba1533272dbbaa66b6d7756bc18b2cc0",
+      "match": true
+    },
+    {
+      "file": "comparison_ii.csv",
+      "bytes": 5417,
+      "expected": "895f4701f7c822610981c31ba00574138ed72f850082b09615e0c8a0924edc80",
+      "actual": "895f4701f7c822610981c31ba00574138ed72f850082b09615e0c8a0924edc80",
+      "match": true
+    },
+    {
+      "file": "comparison_runtime.csv",
+      "bytes": 6134,
+      "expected": "5576a2a6d1b40f696aab06333fc8315582ed514009548190e9339bcc0bfaec37",
+      "actual": "5576a2a6d1b40f696aab06333fc8315582ed514009548190e9339bcc0bfaec37",
+      "match": true
+    },
+    {
+      "file": "published_date_2023.csv",
+      "bytes": 11554,
+      "expected": "53bbe8cb554536114dfd2375941f5a78dbe029ee3cdd9d15e728525dc204bced",
+      "actual": "53bbe8cb554536114dfd2375941f5a78dbe029ee3cdd9d15e728525dc204bced",
+      "match": true
+    },
+    {
+      "file": "raw_trials.csv",
+      "bytes": 487762,
+      "expected": "d6d96d62280fd70f4a08cce8078a0ef748cc667b0cb0813afcc59e3fda0f2270",
+      "actual": "d6d96d62280fd70f4a08cce8078a0ef748cc667b0cb0813afcc59e3fda0f2270",
+      "match": true
+    },
+    {
+      "file": "raw_trials.jsonl",
+      "bytes": 758061,
+      "expected": "fa482193f1f0a27367a2d86c70b12c1e3a87dfe6996a2e14f10613427cad7b03",
+      "actual": "fa482193f1f0a27367a2d86c70b12c1e3a87dfe6996a2e14f10613427cad7b03",
+      "match": true
+    },
+    {
+      "file": "witness_validation.csv",
+      "bytes": 49836,
+      "expected": "620f7c0b9b954fe6f5008cfa5fe457d6b95d631562ad4514fa1b01dfbb786af3",
+      "actual": "620f7c0b9b954fe6f5008cfa5fe457d6b95d631562ad4514fa1b01dfbb786af3",
+      "match": true
+    }
+  ],
+  "m02_broken_csv_paths": {
+    "stdout": 145,
+    "stderr": 145,
+    "witness": 139
+  },
+  "resolved_via_manifest_parent": {
+    "stdout_sha_ok": 145,
+    "stderr_sha_ok": 145,
+    "witness_sha_ok": 139
+  },
+  "hash_mismatches": [],
+  "remediated_index_sha256": "46507e2552ce9fac7deb5768c1c7c4d4199705267cab9ffbe5e4a28dffc2122e"
+}
