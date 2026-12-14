@@ -8,7 +8,7 @@ from pysat.solvers import NoSuchSolverError, Solver
 
 from src.cgra_fixed_ii_verified import build_fixed_ii_problem, decode_mapping, sufficient_horizon
 from src.minimum_ii_domain import (
-    build_offset_problem, offset_time_domains, recurrence_bound_relaxation, recurrence_cycles,
+    build_offset_problem, offset_time_domains, recurrence_bound_relaxation, recurrence_bound_scc, recurrence_cycles,
 )
 from src.fixed_ii_reference import validate_mapping
 from src.register_allocator_verified import (
@@ -85,6 +85,8 @@ def compute_res_ii(node_count, pe_count):
 def compute_rec_ii(nodes, edges, *, recurrence_method="cycles"):
     """Return the maximum rounded recurrence ratio for unit latencies."""
     nodes, edges = _checked_graph(nodes, edges)
+    if recurrence_method == "scc":
+        return recurrence_bound_scc(nodes, edges)[0]
     if recurrence_method == "relaxation":
         return recurrence_bound_relaxation(nodes, edges)
     if recurrence_method != "cycles":
@@ -92,6 +94,12 @@ def compute_rec_ii(nodes, edges, *, recurrence_method="cycles"):
     cycles = recurrence_cycles(nodes, edges, dict.fromkeys(nodes, 1))
     return max(((latency + distance - 1) // distance
                 for latency, distance in cycles), default=0)
+
+
+def compute_rec_ii_certificate(nodes, edges):
+    """Return (RecMII, ordered original edges) for a checked unit-latency graph."""
+    nodes, edges = _checked_graph(nodes, edges)
+    return recurrence_bound_scc(nodes, edges)
 
 
 def compute_mii(nodes, edges, pe_count, *, recurrence_method="cycles"):

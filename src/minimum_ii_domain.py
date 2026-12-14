@@ -164,3 +164,63 @@ def build_offset_problem(nodes, edges, connections, II, domains, horizon):
     )
     clauses += dependency_clauses
     return {"clauses": clauses, "var_info": var_info, "horizon": horizon}
+
+
+def recurrence_bound_scc(nodes, edges):
+    """Return the exact unit-latency bound and a cycle ruling out bound - 1."""
+    outgoing = {node: [] for node in nodes}
+    incoming = {node: [] for node in nodes}
+    for source, destination, distance in edges:
+        outgoing[source].append((destination, distance))
+        incoming[destination].append(source)
+    best = 0
+    witness = ()
+    for component in _strong_components(nodes, outgoing, incoming):
+        members = set(component)
+        internal = [(u, v, d) for u in component for v, d in outgoing[u] if v in members]
+        if not internal or len(component) <= best:
+            continue
+
+        low, high = best, len(component)
+        while low < high:
+            ii = (low + high) // 2
+            if _positive_cycle(component, internal, ii):
+                low = ii + 1
+            else:
+                high = ii
+        if low > best:
+            best = low
+            witness = _positive_cycle(component, internal, best - 1)
+            if not witness:
+                raise AssertionError("recurrence lower bound lacks a positive cycle")
+    return best, witness
+
+
+def _positive_cycle(nodes, edges, ii):
+    offsets = dict.fromkeys(nodes, 0)
+    predecessor = {}
+    for _ in nodes:
+        updated = None
+        for source, destination, distance in edges:
+            required = offsets[source] + 1 - ii * distance
+            if required > offsets[destination]:
+                offsets[destination] = required
+                predecessor[destination] = (source, destination, distance)
+                updated = destination
+        if updated is None:
+            return ()
+    # N predecessor steps land on a cycle downstream of the final relaxation.
+    node = updated
+    for _ in nodes:
+        node = predecessor[node][0]
+    anchor = node
+    cycle = []
+    while True:
+        edge = predecessor[node]
+        cycle.append(edge)
+        node = edge[0]
+        if node == anchor:
+            break
+    if sum(1 - ii * distance for _, _, distance in cycle) <= 0:
+        raise AssertionError("expected a strictly positive recurrence certificate")
+    return tuple(reversed(cycle))
