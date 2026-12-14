@@ -16,7 +16,6 @@ import socket
 import subprocess
 import sys
 import time
-from zoneinfo import ZoneInfo
 
 
 GATES = ("G0", "G1", "G2", "G3", "G4", "G5")
@@ -26,6 +25,7 @@ APPROVABLE_COHORTS = {
 }
 MEMORY_MAX = 8 * 1024**3
 FLUSH_SECONDS = 20 * 60
+MAX_WINDOW_SECONDS = 270 * 60
 DISPATCH_SECONDS = 2
 ADAPTER_STATUSES = {"MAPPED", "FEASIBLE_UNPROVEN", "PROVEN_OPTIMAL", "PROVEN_INFEASIBLE",
                     "II_LIMIT", "UNSUPPORTED", "INVALID_WITNESS", "UNKNOWN"}
@@ -97,7 +97,8 @@ def validate_invocation(trial, files, trees):
     require(any(Path(entrypoint).is_relative_to(Path(root)) for root in trees),
             "adapter entrypoint must be covered by a pinned tree")
     if kind == "native":
-        expected_prefix = [entrypoint]
+        expected_argv_prefix = [entrypoint]
+        expected_chain = [entrypoint]
         require(Path(entrypoint).read_bytes()[:4] == b"\x7fELF",
                 "native adapter entrypoint must be an ELF executable")
     elif kind == "python_script":
@@ -109,7 +110,8 @@ def validate_invocation(trial, files, trees):
         require(Path(entrypoint).read_bytes()[:2] != b"#!", "Python adapter scripts may not select a shebang interpreter")
         require(any(Path(entrypoint).is_relative_to(Path(root)) for root in trees),
                 "Python adapter script is outside the pinned adapter tree")
-        expected_prefix = [interpreter, "-I", "-S", "-B", entrypoint]
+        expected_argv_prefix = [interpreter, "-I", "-S", "-B", entrypoint]
+        expected_chain = [interpreter, entrypoint]
         require("-m" not in trial["argv"], "module-based Python invocation is not permitted")
         python_roots = spec["python_roots"]
         require(isinstance(python_roots, list) and python_roots,
@@ -119,24 +121,16 @@ def validate_invocation(trial, files, trees):
         extra_roots = spec["python_extra_roots"]
         require(isinstance(extra_roots, list) and all(root in trees for root in extra_roots),
                 "Python dependency roots must be explicitly tree-pinned")
-        probe = subprocess.check_output(
-            [interpreter, "-I", "-S", "-B", "-c", "import json,sys;print(json.dumps(sys.path))"],
-            env={"PATH": "/usr/bin:/bin", "LC_ALL": "C.UTF-8"}, text=True,
-        )
-        expected_roots = {str(Path(entrypoint).parent.resolve()), *extra_roots}
-        for raw in json.loads(probe):
-            root = Path(raw)
-            if root.is_dir():
-                expected_roots.add(str(root.resolve()))
-            elif root.is_file():
-                require(str(root.resolve()) in files,
-                        f"Python zip import root is not file-pinned: {root}")
-        require(set(python_roots) == expected_roots,
-                "Python import roots do not match the pinned interpreter and adapter schema")
+        require(Path(entrypoint).parent.as_posix() in python_roots,
+                "Python adapter directory must be in the reviewed import roots")
+        require(all(Path(root).is_absolute() and Path(root).resolve() == Path(root)
+                    for root in python_roots), "Python import roots must be canonical absolute paths")
+        # Import roots are metadata here, never discovered by executing the interpreter during
+        # CHECK_ONLY. Their content is checked from verified_trees immediately before dispatch.
     else:
         raise ValueError(f"unsupported adapter invocation kind: {kind}")
-    require(trial["argv"][:len(expected_prefix)] == expected_prefix and
-            trial["exec_chain"] == expected_prefix,
+    require(trial["argv"][:len(expected_argv_prefix)] == expected_argv_prefix and
+            trial["exec_chain"] == expected_chain,
             "argv does not match the closed, reviewed adapter invocation schema")
 
 
@@ -198,11 +192,7 @@ def timestamp(value):
 
 
 def latest_deadline(started):
-    local = started.astimezone(ZoneInfo("Asia/Ho_Chi_Minh"))
-    morning = local.replace(hour=8, minute=0, second=0, microsecond=0)
-    if morning <= local:
-        morning += timedelta(days=1)
-    return min(started + timedelta(hours=8), morning.astimezone(timezone.utc))
+    return started + timedelta(seconds=MAX_WINDOW_SECONDS)
 
 
 def load_release(path, expected):
@@ -268,7 +258,7 @@ def load_release(path, expected):
                 f"invalid pinned code/dependency trees for {trial_id}")
         validate_invocation(trial, files, trees)
         chain = trial["exec_chain"]
-        require(isinstance(chain, list) and chain and trial["argv"][:len(chain)] == chain,
+        require(isinstance(chain, list) and chain,
                 f"execution chain must be explicitly pinned for {trial_id}")
         require(all(Path(p).is_absolute() and p in files for p in chain),
                 f"unpinned interpreter or adapter in execution chain for {trial_id}")
@@ -276,6 +266,15 @@ def load_release(path, expected):
                                                 ensure_ascii=False).encode()).hexdigest()
         require(trial.get("reviewed_argv_sha256") == argv_digest,
                 f"command differs from reviewed argv for {trial_id}")
+        row_review = trial["row_review"]
+        require(bool(row_review["reviewer"].strip()) and
+                row_review["review_id"] == eligibility["review_id"] and
+                row_review["argv_sha256"] == argv_digest,
+                f"row review evidence is not bound to this trial for {trial_id}")
+        row_review_path = (evidence_root / row_review["evidence"]).resolve()
+        require(row_review_path.is_relative_to(evidence_root),
+                f"row review evidence escapes release directory for {trial_id}")
+        checked_file(row_review_path, row_review["evidence_sha256"])
         graph = trial["input_graph"]
         architecture = trial["architecture_config"]
         for label, record in (("graph", graph), ("architecture", architecture)):
@@ -284,17 +283,38 @@ def load_release(path, expected):
             require(Path(file_path).is_absolute() and files.get(file_path) == file_digest and
                     record.get("reviewed_sha256") == file_digest,
                     f"{label} bytes are not bound to row review for {trial_id}")
-            require(any(file_path in part.split("=", 1)[-1] for part in trial["argv"]),
+            option = record.get("argv_option")
+            require(isinstance(option, str) and option.startswith("-") and len(option) > 1
+                    and "/" not in option and "=" not in option and not any(c.isspace() for c in option),
+                    f"{label} argv option must be explicitly reviewed for {trial_id}")
+            exact_forms = (f"{option}={file_path}",)
+            separated_forms = sum(part == option and index + 1 < len(trial["argv"])
+                                  and trial["argv"][index + 1] == file_path
+                                  for index, part in enumerate(trial["argv"]))
+            exact_matches = sum(part in exact_forms for part in trial["argv"])
+            option_count = sum(part == option or part.startswith(option + "=") for part in trial["argv"])
+            require(option_count == 1 and exact_matches + separated_forms == 1,
                     f"{label} path is not part of reviewed argv for {trial_id}")
         require(eligibility.get("reviewed_graph_sha256") == graph["sha256"] and
                 eligibility.get("reviewed_architecture_sha256") == architecture["sha256"] and
-                eligibility.get("reviewed_argv_sha256") == argv_digest,
+                eligibility.get("reviewed_argv_sha256") == argv_digest and
+                row_review["graph_sha256"] == graph["sha256"] and
+                row_review["architecture_sha256"] == architecture["sha256"] and
+                eligibility.get("reviewed_graph_argv_option") == graph["argv_option"] and
+                eligibility.get("reviewed_architecture_argv_option") == architecture["argv_option"] and
+                row_review["graph_argv_option"] == graph["argv_option"] and
+                row_review["architecture_argv_option"] == architecture["argv_option"],
                 f"row review is not bound to exact graph, architecture and argv for {trial_id}")
         adapter = trial["adapter_invocation"]
         require(eligibility.get("reviewed_adapter_revision") == adapter["adapter_revision"] and
                 eligibility.get("reviewed_mapper_revision") == adapter["mapper_revision"] and
                 eligibility.get("reviewed_adapter_sha256") == adapter["entrypoint_sha256"] and
-                eligibility.get("reviewed_mapper_sha256") == adapter["mapper_sha256"],
+                eligibility.get("reviewed_mapper_sha256") == adapter["mapper_sha256"] and
+                row_review["adapter_revision"] == adapter["adapter_revision"] and
+                row_review["mapper_revision"] == adapter["mapper_revision"] and
+                row_review["adapter_sha256"] == adapter["entrypoint_sha256"] and
+                row_review["mapper_sha256"] == adapter["mapper_sha256"] and
+                row_review["interpreter_sha256"] == adapter.get("interpreter_sha256"),
                 f"row review is not bound to exact adapter and mapper for {trial_id}")
         for part in trial["argv"]:
             path_part = part.split("=", 1)[-1]

@@ -1,0 +1,44 @@
+COMMAND: /usr/bin/python3 -I -S -B -m unittest -v
+ebc3ed51e2abb544f94447bb8666ae7424667b61121a513a5baee2fcad828759  supervisor.py
+02441fd8f96ba4145a9a8bb25484887d233346c73fbbad474a32c3690664dbeb  test_supervisor.py
+test_active_dispatch_marker_blocks_populated_cgroup (test_supervisor.QueueTests) ... ok
+test_adapter_claim_never_becomes_validation_or_comparison_result (test_supervisor.QueueTests) ... ok
+test_changed_release_bytes_rejected (test_supervisor.QueueTests) ... ok
+test_changed_review_evidence_rejected (test_supervisor.QueueTests) ... ok
+test_changed_row_review_evidence_rejected (test_supervisor.QueueTests) ... ok
+test_checkpoint_preserves_interrupted_attempt_without_implicit_retry (test_supervisor.QueueTests) ... ok
+test_checkpoint_rejects_different_release (test_supervisor.QueueTests) ... ok
+test_current_session_cgroup_does_not_pass_hard_limit_preflight (test_supervisor.QueueTests) ... ok
+test_deadline_is_capped_to_authorized_window (test_supervisor.QueueTests) ... ok
+test_draft_release_rejected (test_supervisor.QueueTests) ... ok
+test_drained_active_dispatch_marker_is_preserved (test_supervisor.QueueTests) ... ok
+test_duplicate_trial_rejected (test_supervisor.QueueTests) ... ok
+test_graph_and_architecture_paths_accept_exact_separate_tokens (test_supervisor.QueueTests) ... ok
+test_graph_digest_must_match_independent_row_review (test_supervisor.QueueTests) ... ok
+test_graph_option_must_match_independent_row_review (test_supervisor.QueueTests) ... ok
+test_graph_path_prefix_substitution_is_rejected (test_supervisor.QueueTests) ... ok
+test_hierarchical_cgroup_population_parser (test_supervisor.QueueTests) ... ok
+test_historical_published_cohort_rejected (test_supervisor.QueueTests) ... ok
+test_interrupted_attempt_is_skipped_without_blocking_later_trials (test_supervisor.QueueTests) ... ok
+test_mapper_digest_must_match_independent_row_review (test_supervisor.QueueTests) ... ok
+test_missing_pilot_gate_rejected (test_supervisor.QueueTests) ... ok
+test_no_launch_inside_flush_reserve (test_supervisor.QueueTests) ... ok
+test_noncanonical_active_cgroup_path_is_rejected (test_supervisor.QueueTests) ... ok
+test_pinned_tree_hash_detects_content_change (test_supervisor.QueueTests) ... ok
+test_python_invocation_accepts_flags_and_check_only_never_executes_interpreter (test_supervisor.QueueTests) ... ok
+test_python_module_invocation_rejected (test_supervisor.QueueTests) ... ok
+test_release_accepts_reviewed_schema_without_dispatch (test_supervisor.QueueTests) ... ok
+test_reviewed_argv_digest_mismatch_rejected (test_supervisor.QueueTests) ... ok
+test_shared_lease_rejects_a_second_dispatcher (test_supervisor.QueueTests) ... ok
+test_symlinked_artifact_path_rejected (test_supervisor.QueueTests) ... ok
+test_unmatched_contract_rejected (test_supervisor.QueueTests) ... ok
+test_unpinned_absolute_input_rejected (test_supervisor.QueueTests) ... ok
+test_unpinned_executable_rejected (test_supervisor.QueueTests) ... ok
+test_unresolved_high_finding_rejected (test_supervisor.QueueTests) ... ok
+test_unverified_date_trial_rejected (test_supervisor.QueueTests) ... ok
+test_unverified_pathseeker_rejected (test_supervisor.QueueTests) ... ok
+
+----------------------------------------------------------------------
+Ran 36 tests in 0.060s
+
+OK

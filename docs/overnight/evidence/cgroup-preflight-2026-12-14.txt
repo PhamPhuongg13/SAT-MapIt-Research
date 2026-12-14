@@ -1,0 +1,11 @@
+host=cgra
+2026-12-14T02:21:52+00:00
+session_cgroup=0::/user.slice/user-1002.slice/session-184.scope
+available_controllers=cpuset cpu io memory hugetlb pids rdma misc
+enabled_at_root=cpuset cpu io memory pids
+root_controller_file_writable=no
+session_cgroup_path=/sys/fs/cgroup/user.slice/user-1002.slice/session-184.scope
+populated 1
+frozen 0
+session_memory_max=max
+session_pids_max=max

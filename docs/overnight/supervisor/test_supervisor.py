@@ -11,6 +11,7 @@ import socket
 import sys
 from tempfile import TemporaryDirectory
 import unittest
+from unittest.mock import patch
 
 from supervisor import (
     GATES, atomic_json, initial_state, latest_deadline, latest_launch, load_release,
@@ -33,6 +34,9 @@ class QueueTests(unittest.TestCase):
         evidence = self.directory / "review.md"
         evidence.write_text("Synthetic review metadata for schema testing only\n")
         stamp = hashlib.sha256(evidence.read_bytes()).hexdigest()
+        row_evidence = self.directory / "row-review.md"
+        row_evidence.write_text("Synthetic row review metadata for schema testing only\n")
+        row_stamp = hashlib.sha256(row_evidence.read_bytes()).hexdigest()
         self.adapter_root = self.directory / "adapter"
         self.adapter_root.mkdir()
         executable = str(self.adapter_root / "mapper")
@@ -71,8 +75,10 @@ class QueueTests(unittest.TestCase):
                     "mapper_binary": executable, "mapper_sha256": executable_hash,
                     "adapter_revision": "a" * 40, "mapper_revision": "b" * 40,
                 },
-                "input_graph": {"path": graph_path, "sha256": graph_hash, "reviewed_sha256": graph_hash},
+                "input_graph": {"path": graph_path, "sha256": graph_hash, "reviewed_sha256": graph_hash,
+                                "argv_option": "--graph"},
                 "architecture_config": {"path": architecture_path, "sha256": architecture_hash,
+                                         "argv_option": "--architecture",
                                          "reviewed_sha256": architecture_hash},
                 "timeout_seconds": 10, "seed": None, "seed_policy": "uncontrolled",
                 "eligibility": {
@@ -85,6 +91,18 @@ class QueueTests(unittest.TestCase):
                     "reviewed_mapper_revision": "b" * 40,
                     "reviewed_adapter_sha256": executable_hash,
                     "reviewed_mapper_sha256": executable_hash,
+                    "reviewed_graph_argv_option": "--graph",
+                    "reviewed_architecture_argv_option": "--architecture",
+                },
+                "row_review": {
+                    "review_id": "schema-test", "reviewer": "schema-test",
+                    "evidence": "row-review.md", "evidence_sha256": row_stamp,
+                    "graph_sha256": graph_hash, "architecture_sha256": architecture_hash,
+                    "argv_sha256": None, "graph_argv_option": "--graph",
+                    "architecture_argv_option": "--architecture",
+                    "adapter_revision": "a" * 40, "mapper_revision": "b" * 40,
+                    "adapter_sha256": executable_hash, "mapper_sha256": executable_hash,
+                    "interpreter_sha256": None,
                 },
             }],
         }
@@ -93,6 +111,8 @@ class QueueTests(unittest.TestCase):
         command = json.dumps(self.release["trials"][0]["argv"], separators=(",", ":"), ensure_ascii=False)
         self.release["trials"][0]["reviewed_argv_sha256"] = hashlib.sha256(command.encode()).hexdigest()
         self.release["trials"][0]["eligibility"]["reviewed_argv_sha256"] = \
+            self.release["trials"][0]["reviewed_argv_sha256"]
+        self.release["trials"][0]["row_review"]["argv_sha256"] = \
             self.release["trials"][0]["reviewed_argv_sha256"]
         self.release_path.write_text(json.dumps(self.release))
         return hashlib.sha256(self.release_path.read_bytes()).hexdigest()
@@ -129,6 +149,11 @@ class QueueTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "SHA-256 mismatch"):
             self.parse()
 
+    def test_changed_row_review_evidence_rejected(self):
+        (self.directory / "row-review.md").write_text("changed")
+        with self.assertRaisesRegex(ValueError, "SHA-256 mismatch"):
+            self.parse()
+
     def test_historical_published_cohort_rejected(self):
         self.release["trials"][0]["cohort"] = "PUBLISHED_DATE_2023"
         with self.assertRaisesRegex(ValueError, "cohort"):
@@ -151,6 +176,11 @@ class QueueTests(unittest.TestCase):
 
     def test_graph_digest_must_match_independent_row_review(self):
         self.release["trials"][0]["eligibility"]["reviewed_graph_sha256"] = "f" * 64
+        with self.assertRaisesRegex(ValueError, "row review is not bound to exact graph"):
+            self.parse()
+
+    def test_graph_option_must_match_independent_row_review(self):
+        self.release["trials"][0]["eligibility"]["reviewed_graph_argv_option"] = "--input"
         with self.assertRaisesRegex(ValueError, "row review is not bound to exact graph"):
             self.parse()
 
@@ -187,7 +217,7 @@ class QueueTests(unittest.TestCase):
         old_args = self.release["trials"][0]["argv"][1:]
         self.release["trials"][0].update(
             argv=[interpreter, "-I", "-S", "-B", script_path, "-m", "unverified_module", *old_args],
-            exec_chain=[interpreter, "-I", "-S", "-B", script_path],
+            exec_chain=[interpreter, script_path],
             verified_files={executable: hashlib.sha256(Path(executable).read_bytes()).hexdigest(),
                             interpreter: interpreter_hash, script_path: script_hash},
             verified_trees={str(self.adapter_root): tree_sha256(self.adapter_root)},
@@ -204,8 +234,69 @@ class QueueTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "module-based Python invocation"):
             self.parse()
 
+    def configure_python_invocation(self):
+        trial = self.release["trials"][0]
+        script = self.adapter_root / "adapter.py"
+        script.write_text("print('adapter')\n")
+        script_path = str(script)
+        interpreter = str(self.adapter_root / "python")
+        # A minimal fake ELF header is enough for schema preflight. It must never be executed
+        # while loading/checking a release; the real content digest is checked before dispatch.
+        Path(interpreter).write_bytes(b"\x7fELF" + b"X" * 128)
+        Path(interpreter).chmod(0o755)
+        interpreter_hash = hashlib.sha256(Path(interpreter).read_bytes()).hexdigest()
+        script_hash = hashlib.sha256(script.read_bytes()).hexdigest()
+        old_args = trial["argv"][1:]
+        trial.update(
+            argv=[interpreter, "-I", "-S", "-B", script_path, *old_args],
+            exec_chain=[interpreter, script_path],
+            verified_files={trial["argv"][0]: hashlib.sha256(Path(trial["argv"][0]).read_bytes()).hexdigest(),
+                            interpreter: interpreter_hash, script_path: script_hash,
+                            trial["input_graph"]["path"]: trial["input_graph"]["sha256"],
+                            trial["architecture_config"]["path"]: trial["architecture_config"]["sha256"]},
+            verified_trees={str(self.adapter_root): tree_sha256(self.adapter_root)},
+            adapter_invocation={
+                "kind": "python_script", "entrypoint": script_path, "entrypoint_sha256": script_hash,
+                "interpreter": interpreter, "interpreter_sha256": interpreter_hash,
+                "mapper_binary": trial["argv"][0], "mapper_sha256": trial["verified_files"][trial["argv"][0]],
+                "adapter_revision": "a" * 40, "mapper_revision": "b" * 40,
+                "python_roots": [str(self.adapter_root)], "python_extra_roots": [],
+            },
+        )
+        trial["eligibility"]["reviewed_adapter_sha256"] = script_hash
+        trial["row_review"]["adapter_sha256"] = script_hash
+        trial["row_review"]["interpreter_sha256"] = interpreter_hash
+        return interpreter
+
+    def test_python_invocation_accepts_flags_and_check_only_never_executes_interpreter(self):
+        interpreter = self.configure_python_invocation()
+        Path(interpreter).write_bytes(b"\x7fELF" + b"M" * 128)
+        with patch("supervisor.subprocess.check_output", side_effect=AssertionError("preflight executed interpreter")), \
+             patch("supervisor.subprocess.Popen", side_effect=AssertionError("preflight spawned interpreter")):
+            self.parse()
+        original_hash = self.release["trials"][0]["verified_files"][interpreter]
+        with self.assertRaisesRegex(ValueError, "SHA-256 mismatch"):
+            checked_file(Path(interpreter), original_hash)
+
+    def test_graph_path_prefix_substitution_is_rejected(self):
+        trial = self.release["trials"][0]
+        graph_path = trial["input_graph"]["path"]
+        neighbor = Path(graph_path + ".old")
+        neighbor.write_text("different graph\n")
+        trial["verified_files"][str(neighbor)] = hashlib.sha256(neighbor.read_bytes()).hexdigest()
+        trial["argv"].append(f"--graph={neighbor}")
+        with self.assertRaisesRegex(ValueError, "graph path is not part of reviewed argv"):
+            self.parse()
+
+    def test_graph_and_architecture_paths_accept_exact_separate_tokens(self):
+        trial = self.release["trials"][0]
+        graph = trial["input_graph"]["path"]
+        architecture = trial["architecture_config"]["path"]
+        trial["argv"] = [trial["argv"][0], "--graph", graph, "--architecture", architecture]
+        self.assertEqual(self.parse()[0], self.release)
+
     def test_unpinned_absolute_input_rejected(self):
-        self.release["trials"][0]["argv"].append("--graph=/tmp/input.dot")
+        self.release["trials"][0]["argv"].append("--extra=/tmp/input.dot")
         with self.assertRaisesRegex(ValueError, "command path must be absolute and pinned"):
             self.parse()
 
@@ -273,11 +364,11 @@ class QueueTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "not canonical"):
             check_active_dispatch(self.directory)
 
-    def test_deadline_uses_earlier_limit(self):
-        self.assertEqual(latest_deadline(START), START + timedelta(hours=8))
-        dawn = datetime(2026, 12, 14, 0, 30, tzinfo=timezone.utc)
-        self.assertEqual(latest_deadline(dawn), datetime(2026, 12, 14, 1, 0, tzinfo=timezone.utc))
-        self.release["hard_deadline"] = (START + timedelta(hours=9)).isoformat()
+    def test_deadline_is_capped_to_authorized_window(self):
+        self.assertEqual(latest_deadline(START), START + timedelta(minutes=270))
+        restarted = datetime(2026, 12, 14, 2, 0, 29, tzinfo=timezone.utc)
+        self.assertEqual(latest_deadline(restarted), datetime(2026, 12, 14, 6, 30, 29, tzinfo=timezone.utc))
+        self.release["hard_deadline"] = (START + timedelta(minutes=271)).isoformat()
         with self.assertRaisesRegex(ValueError, "deadline"):
             self.parse()
 

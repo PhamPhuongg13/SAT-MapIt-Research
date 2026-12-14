@@ -1,0 +1,67 @@
+COMMAND: /usr/bin/python3 -I -S -B -m unittest -v
+7afe831e80969ddb49e326fa7875f37d74e189daef4e6fe4a5295f7e66fe7195  supervisor.py
+1a42f72612c211dba17c9f4b68e523f106f904ab968a7cb4c984ce694c07ed00  test_supervisor.py
+test_active_dispatch_marker_blocks_populated_cgroup (test_supervisor.QueueTests) ... ok
+test_adapter_claim_never_becomes_validation_or_comparison_result (test_supervisor.QueueTests) ... ok
+test_changed_release_bytes_rejected (test_supervisor.QueueTests) ... ok
+test_changed_review_evidence_rejected (test_supervisor.QueueTests) ... ok
+test_checkpoint_preserves_interrupted_attempt_without_implicit_retry (test_supervisor.QueueTests) ... ok
+test_checkpoint_rejects_different_release (test_supervisor.QueueTests) ... ok
+test_current_session_cgroup_does_not_pass_hard_limit_preflight (test_supervisor.QueueTests) ... ok
+test_deadline_is_capped_to_authorized_window (test_supervisor.QueueTests) ... ok
+test_draft_release_rejected (test_supervisor.QueueTests) ... ok
+test_drained_active_dispatch_marker_is_preserved (test_supervisor.QueueTests) ... ok
+test_duplicate_trial_rejected (test_supervisor.QueueTests) ... ok
+test_graph_digest_must_match_independent_row_review (test_supervisor.QueueTests) ... ok
+test_graph_path_prefix_substitution_is_rejected (test_supervisor.QueueTests) ... ok
+test_hierarchical_cgroup_population_parser (test_supervisor.QueueTests) ... ok
+test_historical_published_cohort_rejected (test_supervisor.QueueTests) ... ok
+test_interrupted_attempt_is_skipped_without_blocking_later_trials (test_supervisor.QueueTests) ... ok
+test_mapper_digest_must_match_independent_row_review (test_supervisor.QueueTests) ... ok
+test_missing_pilot_gate_rejected (test_supervisor.QueueTests) ... ok
+test_no_launch_inside_flush_reserve (test_supervisor.QueueTests) ... ok
+test_noncanonical_active_cgroup_path_is_rejected (test_supervisor.QueueTests) ... ok
+test_pinned_tree_hash_detects_content_change (test_supervisor.QueueTests) ... ok
+test_python_invocation_accepts_flags_and_check_only_never_executes_interpreter (test_supervisor.QueueTests) ... ERROR
+test_python_module_invocation_rejected (test_supervisor.QueueTests) ... ok
+test_release_accepts_reviewed_schema_without_dispatch (test_supervisor.QueueTests) ... ok
+test_reviewed_argv_digest_mismatch_rejected (test_supervisor.QueueTests) ... ok
+test_shared_lease_rejects_a_second_dispatcher (test_supervisor.QueueTests) ... ok
+test_symlinked_artifact_path_rejected (test_supervisor.QueueTests) ... ok
+test_unmatched_contract_rejected (test_supervisor.QueueTests) ... ok
+test_unpinned_absolute_input_rejected (test_supervisor.QueueTests) ... FAIL
+test_unpinned_executable_rejected (test_supervisor.QueueTests) ... ok
+test_unresolved_high_finding_rejected (test_supervisor.QueueTests) ... ok
+test_unverified_date_trial_rejected (test_supervisor.QueueTests) ... ok
+test_unverified_pathseeker_rejected (test_supervisor.QueueTests) ... ok
+
+======================================================================
+ERROR: test_python_invocation_accepts_flags_and_check_only_never_executes_interpreter (test_supervisor.QueueTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/phamvuphuong2008/CGRA-Research/staging/overnight-supervisor-review.v9/test_supervisor.py", line 246, in test_python_invocation_accepts_flags_and_check_only_never_executes_interpreter
+    self.parse()
+  File "/home/phamvuphuong2008/CGRA-Research/staging/overnight-supervisor-review.v9/test_supervisor.py", line 104, in parse
+    return load_release(self.release_path, self.write_release())
+  File "/home/phamvuphuong2008/CGRA-Research/staging/overnight-supervisor-review.v9/supervisor.py", line 294, in load_release
+    require(eligibility.get("reviewed_adapter_revision") == adapter["adapter_revision"] and
+  File "/home/phamvuphuong2008/CGRA-Research/staging/overnight-supervisor-review.v9/supervisor.py", line 41, in require
+    raise ValueError(message)
+ValueError: row review is not bound to exact adapter and mapper for fixture-1
+
+======================================================================
+FAIL: test_unpinned_absolute_input_rejected (test_supervisor.QueueTests)
+----------------------------------------------------------------------
+ValueError: graph path is not part of reviewed argv for fixture-1
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/phamvuphuong2008/CGRA-Research/staging/overnight-supervisor-review.v9/test_supervisor.py", line 263, in test_unpinned_absolute_input_rejected
+    with self.assertRaisesRegex(ValueError, "command path must be absolute and pinned"):
+AssertionError: "command path must be absolute and pinned" does not match "graph path is not part of reviewed argv for fixture-1"
+
+----------------------------------------------------------------------
+Ran 33 tests in 0.055s
+
+FAILED (failures=1, errors=1)

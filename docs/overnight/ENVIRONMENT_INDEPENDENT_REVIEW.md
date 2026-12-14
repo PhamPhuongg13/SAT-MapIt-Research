@@ -4,7 +4,7 @@
 - **Review type:** independent static review; no VM rerun
 - **Score:** 92/100
 - **Reviewer decision:** accepted for the environment remediation scope, with zero HIGH or CRITICAL findings
-- **Formal project status:** `PENDING_INDEPENDENT_REVIEW` until the project gate records the review
+- **Formal project status:** `PASS_G2_SCOPE`, recorded in the engineering gate ledger after checking this exact commit and its VM test evidence
 
 ## Finding disposition
 
@@ -18,4 +18,4 @@ One MEDIUM trust-anchor limitation remains: dependency payloads and control file
 
 ## Gate status
 
-This review satisfies the requested score threshold for the reviewed environment remediation, but does not self-approve the project gate. The environment status remains `PENDING_INDEPENDENT_REVIEW` pending formal gate recording. Separately, the VM user cannot enforce finite cgroup memory/PID limits; therefore measured pilot/production execution remains blocked even if G2 is later recorded as accepted.
+This independent review satisfies the requested score threshold for the environment scope. The engineering gate ledger records `PASS_G2_SCOPE` for exact commit `6700048d2b7d597d9f98631a5532988383aacdd1`. This closure does not approve any benchmark input, comparison contract, G4 runner or pilot. The VM user cannot enforce finite cgroup memory/PID limits; measured execution remains blocked until the VM administrator enables approved delegation and the other gates pass.

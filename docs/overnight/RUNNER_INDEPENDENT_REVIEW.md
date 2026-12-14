@@ -4,7 +4,8 @@
 - **Review type:** independent static review of the supervisor, tests and workbook artifacts; no VM workload or test execution
 - **Score:** 73/100
 - **Decision:** `CHANGES_REQUIRED`
-- **Current candidate:** uncommitted at the time of this record; awaiting exact-SHA independent re-review
+- **Latest reviewed candidate:** `7a28625c3f79db7cc23b9515c4800d24c72d8081`
+- **Latest score:** 81/100, `CHANGES_REQUIRED`; zero CRITICAL, one HIGH, one MEDIUM
 
 ## Findings on the reviewed draft
 
@@ -25,6 +26,6 @@ The independent spreadsheet review verified the nine published SHA checksums, XL
 
 ## Candidate re-review checkpoint
 
-The exact candidate is now pushed at the engineering branch tip recorded by Git. It addresses the earlier HIGH command-closure finding with a closed invocation schema and byte-pinned executable/interpreter, adapter and mapper revisions, graph and architecture hashes bound to row review, and hashed dependency trees. It addresses watchdog/lease loss with monitor polling, inherited lease ownership, and a persistent active-dispatch marker checked before subsequent tool runs. Adapter claims remain unverified, with `comparison_eligible=false`.
+The independent reviewer checked the exact pushed candidate. The earlier HIGH is not fully closed: preflight executes a Python interpreter before verifying its bytes or entering a cgroup, and the schema's `exec_chain` requirement rejects the normal Python `-I -S -B` command line. The reviewer also found graph/config binding used substring matching, so a separately pinned path suffix could satisfy a weaker prefix check.
 
-The candidate's exact sources passed 31/31 schema/checkpoint tests on VM `cgra`; current logs and source digests are in `evidence/supervisor-tests-v8.log`. This does not exercise real mapper dispatch, delegated cgroup kill/recovery, or independent witness validation. A fresh independent review is pending. G4/G5 remain blocked while the validation and resource-control gaps remain.
+The reviewed candidate's exact sources passed 31/31 schema/checkpoint tests on VM `cgra`; logs and source digests are in `evidence/supervisor-tests-v8.log`. G4 remains `CHANGES_REQUIRED`. The next revision removes interpreter execution from preflight, separates path-only `exec_chain` from Python flags, and requires exact graph/config argument tokens with a unique option. Tests for valid Python invocation, no process spawn in check-only, and pinned path-suffix rejection are being added. A fresh independent review is required for that revision. Live mapper dispatch, delegated cgroup kill/recovery, and independent witness validation remain unqualified.
