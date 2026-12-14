@@ -1,0 +1,275 @@
+{
+  "contract_id": "original-research-stage4-ra-v1",
+  "decision": "PENDING_INDEPENDENT_REVIEW",
+  "cohort": "INDEPENDENT_EVALUATION",
+  "paper_input_verified": false,
+  "date_eligibility": "BLOCKED",
+  "pathseeker_eligibility": "BLOCKED",
+  "production_release": false,
+  "author": {
+    "repository": "https://github.com/CristianTirelli/SAT-MapIt",
+    "revision": "4c2b09452f6cfccd708449da9a2630a39fd32833",
+    "entrypoint": "Mapper.findMapping + generateInstructions + RegisterAllocator.generateMapping + printAssembly"
+  },
+  "research": {
+    "repository": "https://github.com/PhamPhuongg13/SAT-MapIt-Research",
+    "revision": "120fe154d80eab7caf987bde697bdff957aae1ff",
+    "entrypoint": "src.cgra_min_ii_verified.solve_minimum_ii",
+    "solver": "g3"
+  },
+  "architecture": {
+    "file": "architecture.json",
+    "sha256": "38e797e08fa6d788639c4ab342cd15871912d4a75807f49c40a514c5c4158ffc"
+  },
+  "register_counts": [
+    4,
+    10
+  ],
+  "outcome_scope": "full-RA mapping (Original partial physical RA+assembly vs Research M_abstract proven-feasible RA)",
+  "reviewable_metric": "validated achieved II on dual-success pairs",
+  "runtime_comparable": false,
+  "maximum_accepted_ii": 50,
+  "trial_timeout_seconds": 900,
+  "rows": [
+    {
+      "id": "bit-count1",
+      "artifacts": {
+        "nodes": {
+          "path": "benchmarks/BitCount/bit_count1_nodes",
+          "sha256": "49517485a09f76314dcaf04f3cc1f9e610b577d51a8f91d08a1fc66c70e81052",
+          "records": 6
+        },
+        "edges": {
+          "path": "benchmarks/BitCount/bit_count1_edges",
+          "sha256": "932b77df6737c578af8065837a2fa251fdae5bae75ed4aa44cc6db36a20a5389",
+          "records": 7
+        },
+        "liveinnodes": {
+          "path": "benchmarks/BitCount/bit_count1_liveinnodes",
+          "sha256": "fb8fb6e085176b1ea1582f5bfec5f37db665a13c165e5683d07ed3d9e1b85db4",
+          "records": 2
+        },
+        "liveoutnodes": {
+          "path": "benchmarks/BitCount/bit_count1_liveoutnodes",
+          "sha256": "084c799cd551dd1d8d5c5f9a5d593b2e931f5e36122ee5c793c1d08a19839cc0",
+          "records": 1
+        },
+        "livein_edges": {
+          "path": "benchmarks/BitCount/bit_count1_livein_edges",
+          "sha256": "8eac64a97c2600e9814c3599455470ecb1effcd80fca418ea622e59d86967e1f",
+          "records": 2
+        },
+        "liveout_edges": {
+          "path": "benchmarks/BitCount/bit_count1_liveout_edges",
+          "sha256": "22e41b851ff9f34845b919679482c80d531c038d1fdcbc7688861cc1efe96c65",
+          "records": 1
+        },
+        "constants": {
+          "path": "benchmarks/BitCount/bit_count1_constants",
+          "sha256": "ef3b43ed55f0635f29229eb6925e827f0b42e240dcda69b4f903eea7022b916d",
+          "records": 3
+        }
+      }
+    },
+    {
+      "id": "reverse-bits1",
+      "artifacts": {
+        "nodes": {
+          "path": "benchmarks/ReverseBits/ReverseBits1_nodes",
+          "sha256": "d460f9583c6fb2f7397b088baf82434a80e35dd8636c1d7b004424e908dc7d8b",
+          "records": 9
+        },
+        "edges": {
+          "path": "benchmarks/ReverseBits/ReverseBits1_edges",
+          "sha256": "4d783563e96469dbef02756494590fd26940aa815047c73a51e805bb60ba255a",
+          "records": 10
+        },
+        "liveinnodes": {
+          "path": "benchmarks/ReverseBits/ReverseBits1_liveinnodes",
+          "sha256": "321797b76e0b311b4b187f19fc8419ae560c5994aa6180b07eeaf62b014f7a7a",
+          "records": 2
+        },
+        "liveoutnodes": {
+          "path": "benchmarks/ReverseBits/ReverseBits1_liveoutnodes",
+          "sha256": "654ee9da442fa353f59f11beb688fc7f76c8de62a6c18b2a181fdde2a27cc3ef",
+          "records": 1
+        },
+        "livein_edges": {
+          "path": "benchmarks/ReverseBits/ReverseBits1_livein_edges",
+          "sha256": "5d2e8569e3ed9c9820d12bf9b4b85867c7e52b8bd008c50fa6dbca960dae6fd0",
+          "records": 2
+        },
+        "liveout_edges": {
+          "path": "benchmarks/ReverseBits/ReverseBits1_liveout_edges",
+          "sha256": "82e0967e718b7acefce5982af71256a61030c700d2ea7b2f2f4ab130ac4bc95d",
+          "records": 1
+        },
+        "constants": {
+          "path": "benchmarks/ReverseBits/ReverseBits1_constants",
+          "sha256": "ec87d9c3952f81bee8fcc1a32df5a7cf319ce61d9809ca745834decc954824e3",
+          "records": 6
+        }
+      }
+    },
+    {
+      "id": "stringsearch1",
+      "artifacts": {
+        "nodes": {
+          "path": "benchmarks/StringSearch/stringsearch1_nodes",
+          "sha256": "0614b04d37eb620891cf5771c951209e236fa689228518352aa4eacc6439b8e2",
+          "records": 15
+        },
+        "edges": {
+          "path": "benchmarks/StringSearch/stringsearch1_edges",
+          "sha256": "7dd8383685e2ae3e44bc841128e2bd10d9c740d66aaa8aae49d3ff43ee11b801",
+          "records": 17
+        },
+        "liveinnodes": {
+          "path": "benchmarks/StringSearch/stringsearch1_liveinnodes",
+          "sha256": "ffe979abd54c63c5940491072a13136babee7a03dd9a0a6ac0b2ec40ebfe4769",
+          "records": 6
+        },
+        "liveoutnodes": {
+          "path": "benchmarks/StringSearch/stringsearch1_liveoutnodes",
+          "sha256": "1326faec3eb42dc72ddffe46daf3940b932f48b9799f6cbf28e80504e7b34958",
+          "records": 1
+        },
+        "livein_edges": {
+          "path": "benchmarks/StringSearch/stringsearch1_livein_edges",
+          "sha256": "0776e0a9bb26f6604714f1a8960026eea65462a23cc74a24a8dcc017848adab8",
+          "records": 6
+        },
+        "liveout_edges": {
+          "path": "benchmarks/StringSearch/stringsearch1_liveout_edges",
+          "sha256": "402bc177dc77870eecee119dc984a09819e5de613418ff94f842a4b8866c542f",
+          "records": 1
+        },
+        "constants": {
+          "path": "benchmarks/StringSearch/stringsearch1_constants",
+          "sha256": "7b319a2b4302b377bf1e88376a5cfd98ac4eaa5f217195ade79b1bff8bc0adae",
+          "records": 6
+        }
+      }
+    },
+    {
+      "id": "gsm1",
+      "artifacts": {
+        "nodes": {
+          "path": "benchmarks/GSM/gsm1_nodes",
+          "sha256": "a56640364adf9cc62389c2391fc3ef70b5cd3cd03416d27379e03b8ba9537fb1",
+          "records": 14
+        },
+        "edges": {
+          "path": "benchmarks/GSM/gsm1_edges",
+          "sha256": "e2dd14d2e99e6a0eec737940b9c55db43822ea901c7dec16c2b938066713d279",
+          "records": 20
+        },
+        "liveinnodes": {
+          "path": "benchmarks/GSM/gsm1_liveinnodes",
+          "sha256": "ba49f540fa228423c20bfdcbc10fceddf8be8c170f06d8c74b7928c76526321e",
+          "records": 4
+        },
+        "liveoutnodes": {
+          "path": "benchmarks/GSM/gsm1_liveoutnodes",
+          "sha256": "877a8799041017f1719854e4e295c6dca56cd1cf1b1914d1bfed9281f7fc2686",
+          "records": 1
+        },
+        "livein_edges": {
+          "path": "benchmarks/GSM/gsm1_livein_edges",
+          "sha256": "1c7a1ed0b0b3f491d8cb5bfa265f249595749ef5df459cc87ed3cef2732883ab",
+          "records": 4
+        },
+        "liveout_edges": {
+          "path": "benchmarks/GSM/gsm1_liveout_edges",
+          "sha256": "fbdfcc06889297d9d2c55a4c065788484431980e32caa3528004298a8e1bb51a",
+          "records": 1
+        },
+        "constants": {
+          "path": "benchmarks/GSM/gsm1_constants",
+          "sha256": "a9c1cdfaf74ecd31ad600d792a6e3ab18b9d9a86d6a7a4e12b3518113bcab587",
+          "records": 6
+        }
+      }
+    },
+    {
+      "id": "sha-transform1",
+      "artifacts": {
+        "nodes": {
+          "path": "benchmarks/SHA1/sha_transform1_nodes",
+          "sha256": "e608d9c0ef9cf6f5b05ce5da4eeb31fcf76f6159c002d2b1b9aa311ef0f56bd4",
+          "records": 25
+        },
+        "edges": {
+          "path": "benchmarks/SHA1/sha_transform1_edges",
+          "sha256": "727f57bf688f957c89edcea9a300705376ff381e6bdd0564489518689f7a651b",
+          "records": 29
+        },
+        "liveinnodes": {
+          "path": "benchmarks/SHA1/sha_transform1_liveinnodes",
+          "sha256": "afa2d7a8ddd295e910416f50bed1ccf4440937634b9b158d7a47fa6ac0a942bb",
+          "records": 2
+        },
+        "liveoutnodes": {
+          "path": "benchmarks/SHA1/sha_transform1_liveoutnodes",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "records": 0
+        },
+        "livein_edges": {
+          "path": "benchmarks/SHA1/sha_transform1_livein_edges",
+          "sha256": "e413f090a2cacd78ab5a4204d124ed62afdf5b44f3ee7233abab2111e8a37f5d",
+          "records": 6
+        },
+        "liveout_edges": {
+          "path": "benchmarks/SHA1/sha_transform1_liveout_edges",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "records": 0
+        },
+        "constants": {
+          "path": "benchmarks/SHA1/sha_transform1_constants",
+          "sha256": "51e410988f836255f89a36d43d541346127c56ac3a8578569168b65442dd9713",
+          "records": 11
+        }
+      }
+    },
+    {
+      "id": "sha11",
+      "artifacts": {
+        "nodes": {
+          "path": "benchmarks/SHA2/sha11_nodes",
+          "sha256": "513f5680611b3e1f210b837e4bf7bf2e3a652d87c7bd605f75da0d11d04b4d3b",
+          "records": 25
+        },
+        "edges": {
+          "path": "benchmarks/SHA2/sha11_edges",
+          "sha256": "204d425bb4ad2cd6eb791d1da05d2e15da39c5b1c6bb625e966fc382b7f00239",
+          "records": 33
+        },
+        "liveinnodes": {
+          "path": "benchmarks/SHA2/sha11_liveinnodes",
+          "sha256": "a5e7f964ef04332a9219c59b975aa1cb0dea269d6078e8b55aa52dedcb39bcfb",
+          "records": 2
+        },
+        "liveoutnodes": {
+          "path": "benchmarks/SHA2/sha11_liveoutnodes",
+          "sha256": "df3191503bbc1f0d9751011233d16da64e3011885a43d1847936993a3661dc02",
+          "records": 5
+        },
+        "livein_edges": {
+          "path": "benchmarks/SHA2/sha11_livein_edges",
+          "sha256": "44468827d08489c93780f1c5da8e521f1e972322e8f8396d07fdf0c3f60eb061",
+          "records": 2
+        },
+        "liveout_edges": {
+          "path": "benchmarks/SHA2/sha11_liveout_edges",
+          "sha256": "a8f08a665d974cf2299c32cde210122a56277a312c658bef2ffec189e7c9c363",
+          "records": 5
+        },
+        "constants": {
+          "path": "benchmarks/SHA2/sha11_constants",
+          "sha256": "3dfdd33f866e6812a86f8557c4d9009068d3af2c98153f447528d9b6db676c2e",
+          "records": 14
+        }
+      }
+    }
+  ]
+}

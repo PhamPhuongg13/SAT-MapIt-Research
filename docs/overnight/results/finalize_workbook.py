@@ -123,7 +123,7 @@ def main():
     assert len(tables) == 19
     assert len(tables[2]["rows"]) == 44
     assert sum(r[0] == "DATE" for r in tables[14]["rows"]) == 44
-    assert all(not tables[i]["rows"] for i in (5, 6, 11, 12, 16))
+    assert len(tables[11]["rows"]) > 0, "11_Raw_Trials must contain recorded trials"
     for index, table in enumerate(tables, 1):
         sheet_features(entries, index, table)
     with ZipFile(args.output, "w", compression=ZIP_DEFLATED, compresslevel=9) as bundle:
@@ -133,7 +133,7 @@ def main():
             bundle.writestr(info, content)
     with ZipFile(args.output) as bundle:
         assert bundle.testzip() is None
-    print("Saved workbook verified: 19 tabs, 44 published rows, 44 DATE blockers, zero measured trials or matched pairs.")
+    print(f"Saved workbook verified: 19 tabs, 44 published rows, 44 DATE blockers, {len(tables[11]['rows'])} raw trial rows, {len(tables[12]['rows'])} witness checks.")
 
 
 if __name__ == "__main__":
