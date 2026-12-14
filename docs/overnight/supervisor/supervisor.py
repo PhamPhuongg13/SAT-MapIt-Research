@@ -15,6 +15,7 @@ import signal
 import socket
 import subprocess
 import sys
+import tempfile
 import time
 
 
@@ -221,18 +222,38 @@ def update_active_dispatch(workspace, trial_id, release_digest, group, status):
 
 
 def atomic_json(path, value):
-    tmp = path.with_suffix(path.suffix + ".tmp")
-    with tmp.open("w", encoding="utf-8") as handle:
-        json.dump(value, handle, sort_keys=True, indent=2)
-        handle.write("\n")
-        handle.flush()
-        os.fsync(handle.fileno())
-    tmp.replace(path)
-    descriptor = os.open(path.parent, os.O_RDONLY | os.O_DIRECTORY)
+    tmp = None
     try:
-        os.fsync(descriptor)
+        with tempfile.NamedTemporaryFile(
+            mode="w", encoding="utf-8", dir=path.parent, prefix=f".{path.name}.",
+            delete=False,
+        ) as handle:
+            tmp = Path(handle.name)
+            json.dump(value, handle, sort_keys=True, indent=2)
+            handle.write("\n")
+            handle.flush()
+            os.fsync(handle.fileno())
+        tmp.replace(path)
+        descriptor = os.open(path.parent, os.O_RDONLY | os.O_DIRECTORY)
+        try:
+            os.fsync(descriptor)
+        finally:
+            os.close(descriptor)
     finally:
-        os.close(descriptor)
+        if tmp is not None:
+            tmp.unlink(missing_ok=True)
+
+
+def raw_log_digest(path):
+    if not path.is_file():
+        return None
+    require(not path.is_symlink(), f"raw log is a symlink: {path.name}")
+    with path.open("rb") as handle:
+        digest = hashlib.sha256()
+        for block in iter(lambda: handle.read(1024 * 1024), b""):
+            digest.update(block)
+        os.fsync(handle.fileno())
+    return digest.hexdigest()
 
 
 def utc():
@@ -262,6 +283,9 @@ def load_release(path, expected):
     started = timestamp(release["window_started_at"])
     deadline = timestamp(release["hard_deadline"])
     require(started < deadline <= latest_deadline(started), "deadline outside owner window")
+    reserve = release.get("flush_reserve_seconds", FLUSH_SECONDS)
+    require(type(reserve) is int and FLUSH_SECONDS <= reserve < (deadline - started).total_seconds(),
+            "invalid release flush reserve")
     evidence_root = path.parent.resolve()
     for name in GATES:
         gate = release["gates"][name]
@@ -482,8 +506,17 @@ def recover(state, checkpoint, state_dir, cgroup_root):
                         finished["status"] not in {"RUNNING", "NOT_RUN"}, "inconsistent durable result")
                 item.update(finished)
             else:
-                item.update(status="INTERRUPTED", completed_at=utc().isoformat(),
-                            reason="Recovered unfinished attempt; no automatic retry")
+                raw.parent.mkdir(exist_ok=True)
+                finished = {
+                    "status": "INTERRUPTED", "completed_at": utc().isoformat(),
+                    "reason": "Recovered unfinished attempt; no automatic retry",
+                    "trial_id": trial_id, "release_sha256": state["release_sha256"],
+                    "stdout_sha256": raw_log_digest(raw.parent / "stdout.log"),
+                    "stderr_sha256": raw_log_digest(raw.parent / "stderr.log"),
+                    "comparison_eligible": False,
+                }
+                atomic_json(raw, finished)
+                item.update(finished)
             atomic_json(checkpoint, state)
         elif group.exists():
             # A failed cleanup must not be hidden by launching another trial.
@@ -491,9 +524,9 @@ def recover(state, checkpoint, state_dir, cgroup_root):
             retire_cgroup(group)
 
 
-def latest_launch(now, deadline, timeout):
+def latest_launch(now, deadline, timeout, flush_reserve=FLUSH_SECONDS):
     return (now + timedelta(seconds=timeout + DISPATCH_SECONDS) <=
-            deadline - timedelta(seconds=FLUSH_SECONDS))
+            deadline - timedelta(seconds=flush_reserve))
 
 
 def queue_action(status):
@@ -591,7 +624,9 @@ def run_trial(trial, release, deadline, state, checkpoint, state_dir, cgroup_roo
     # Hashing can take time. Check again directly before reserving the attempt.
     validator = trial.get("witness_validator")
     validation_budget = validator["timeout_seconds"] if validator is not None else 0
-    if not latest_launch(utc(), deadline, trial["timeout_seconds"] + validation_budget) or stopping():
+    flush_reserve = release.get("flush_reserve_seconds", FLUSH_SECONDS)
+    if (not latest_launch(utc(), deadline, trial["timeout_seconds"] + validation_budget, flush_reserve)
+            or stopping()):
         return False
     item.update(status="RUNNING", dispatched_at=utc().isoformat(), evidence=f"{trial_id}/result.json")
     atomic_json(checkpoint, state)
@@ -615,6 +650,7 @@ def run_trial(trial, release, deadline, state, checkpoint, state_dir, cgroup_roo
         "release_sha256": state["release_sha256"], "trial": trial, "argv": trial["argv"],
         "cwd": str(attempt), "environment": environment, "cpu_id": release["cpu_id"], "limits": limits,
         "hard_deadline": deadline.isoformat(), "trial_cutoff": cutoff.isoformat(),
+        "flush_reserve_seconds": flush_reserve,
     }
     atomic_json(attempt / "run-manifest.json", metadata)
     monitor = None
@@ -736,8 +772,9 @@ def run_trial(trial, release, deadline, state, checkpoint, state_dir, cgroup_roo
         "usage": usage, "failure": failure, "validation": validation,
         "adapter_claim": claim, **witness_evidence,
         "adapter_result_sha256": sha256(adapter_report) if adapter_report.is_file() else None,
-        "stdout_sha256": sha256(attempt / "stdout.log") if (attempt / "stdout.log").exists() else None,
-        "stderr_sha256": sha256(attempt / "stderr.log") if (attempt / "stderr.log").exists() else None,
+        "stdout_sha256": raw_log_digest(attempt / "stdout.log"),
+        "stderr_sha256": raw_log_digest(attempt / "stderr.log"),
+        "manifest_sha256": sha256(attempt / "run-manifest.json"),
     }
     atomic_json(attempt / "result.json", completed)
     item.update(completed)

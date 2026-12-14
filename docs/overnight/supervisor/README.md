@@ -20,3 +20,24 @@ Workspace dùng lease `logs/.review-run.lock` chung với smoke runner. Marker `
 CPU time và peak memory là số đo ở cấp cgroup, gồm các tiến trình của adapter chạy trong đó. Validator chạy sau khi cgroup của adapter đã được dọn dẹp. Supervisor lưu log validator riêng và ghi SHA-256 của witness, mã thoát và thời gian chạy validator trong kết quả và checkpoint. Các số đo của adapter chưa đủ để công bố runtime so sánh nếu adapter đưa giai đoạn chuẩn bị vào cùng cửa sổ với mapper. Pilot phải kiểm tra ranh giới đo, CPU affinity, số thread, VM contention, timeout, kill cả descendant thực tế, và phục hồi sau gián đoạn. Supervisor không tạo workbook sản xuất.
 
 Các test source chỉ dùng dữ liệu schema giả lập và chưa thay thế thử nghiệm tiến trình/cgroup thật. Test suite đã chạy trên VM `cgra`; kết quả và giới hạn được ghi trong `SUPERVISOR_TEST_REPORT.md`. Không có trial, build mapper hoặc pilot nào được thực thi. Workspace hiện không cấp cgroup delegation nên dispatcher từ chối fail-closed.
+
+## Nghiệm thu Stage 6
+
+Bộ kiểm kiểu dữ liệu, lineage, atomic write, checkpoint và subprocess giả lập chạy được trên macOS hoặc Linux. Trên VM có thể gọi bằng Python chuẩn để dùng các test portable mà không cài thêm gói.
+
+```sh
+python3 docs/overnight/supervisor/test_supervisor.py
+```
+
+Bài test Linux riêng chạy trong một transient systemd user service mới và kiểm tra kernel thật. Chỉ chạy khi VM đã được cấp quyền bật để nghiệm thu, đã xác nhận đúng identity, và đã có cơ chế dừng VM độc lập. Kiểm tra chỉ dùng tác vụ tổng hợp. Ca OOM bị giới hạn ở 64 MiB. Các ca còn lại kiểm chính sách 8 GiB, swap 0, 64 PID và một CPU. Service có giới hạn 60 giây. Script kiểm tra đúng một process ở cgroup cha trước khi chuyển process đó sang nhánh control và bật controller cho nhánh trials. Cgroup cha và nhánh con thuộc riêng service này.
+
+```sh
+base="$PWD/docs/overnight/supervisor"
+systemd-run --user --unit=stage6-supervisor-integration --wait --pipe --collect \
+  -p Delegate=yes -p RuntimeMaxSec=60s \
+  "$base/delegated_scope.sh" /usr/bin/python3 "$base/test_linux_integration.py"
+```
+
+Nếu tài khoản hiện tại không có memory/pids controller ở service con, bước kiểm tra sẽ dừng khi chưa khởi chạy fixture. Kiểm tra quyền hiện hữu trước khi chọn cơ chế khác. Lệnh trên không thay đổi IAM, firewall hoặc cấu hình systemd bền vững.
+
+Khi đã có release được duyệt, trường `flush_reserve_seconds` trong release Stage 6 là `1800`. Manifest ghi giá trị đã dùng. Lệnh production vẫn phải dùng cờ `--execute`, checksum và đầy đủ release gates. Để resume cùng một release, dùng lại cùng tên transient service và cùng canonical workspace. Kết quả thô và checkpoint nằm dưới workspace, tách khỏi cgroup dùng một lần. Test mất dispatcher chủ động giết đúng process điều khiển fixture, đợi watchdog dọn cây rồi kiểm trạng thái resume và log đã lưu.
