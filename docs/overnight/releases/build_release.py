@@ -23,6 +23,21 @@ def current_adapter_rev() -> str:
     ).strip()
 
 
+def verify_adapter_blobs(adapter_rev: str, pins: dict) -> None:
+    repo_root = Path(__file__).resolve().parents[3]
+    for key, rel in (("map_candidate", "docs/overnight/g3/map_candidate.py"),
+                     ("check_contract", "docs/overnight/g3/check_contract.py")):
+        raw = subprocess.check_output(
+            ["git", "-C", str(repo_root), "cat-file", "blob", f"{adapter_rev}:{rel}"]
+        )
+        expected = pins["files"][key]["sha256"]
+        actual = sha256_bytes(raw)
+        if actual != expected:
+            raise ValueError(
+                f"{rel} blob at {adapter_rev} ({actual}) != pinned SHA-256 ({expected})"
+            )
+
+
 def sha256_bytes(data: bytes) -> str:
     return hashlib.sha256(data).hexdigest()
 
@@ -290,6 +305,7 @@ def main():
 
     adapter_rev = args.adapter_revision or current_adapter_rev()
     pins = json.loads(args.pins.read_text())
+    verify_adapter_blobs(adapter_rev, pins)
     releases_dir = args.out.parent.resolve()
     gates = build_gate_evidence(releases_dir, "APPROVED", args.g5_evidence)
 
