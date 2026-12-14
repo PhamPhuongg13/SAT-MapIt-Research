@@ -1,0 +1,35 @@
+## V2 — NOT APPROVED · 87/100
+
+**CRITICAL 0 · HIGH 1 · MEDIUM 3 · LOW 2.** Điều kiện phê duyệt là ít nhất 90/100 và không có phát hiện CRITICAL hoặc HIGH.
+
+| Tiêu chí | Điểm | Căn cứ |
+|---|---:|---|
+| Khả năng đọc và hiểu của người chưa biết dự án | **23/25** | Hai hướng dẫn có lộ trình đọc và liên kết trực tiếp. Bảng xuất đã đúng cấu trúc, nhưng một số tiêu đề, số liệu và chú thích vẫn khó đọc. |
+| Chất lượng giải thích kiến thức và kết quả | **20/25** | Báo cáo giải thích rõ hơn `II`, phạm vi kiểm chứng thanh ghi và bằng chứng `UNSAT`. Workbook vẫn trình bày một số suy luận nhân quả như kết quả đã được chứng minh. |
+| Workbook UI/UX và mức độ bám sát thiết kế mẫu | **24/25** | A1–A9 dùng đúng font và bảng màu. Biểu đồ RAM và hai lỗi ngắt trang V1 đã được xử lý trong bản in kiểm tra. |
+| Tính chính xác khoa học và bảo toàn số liệu | **20/25** | Dữ liệu gốc và Nhóm B khớp. Phần diễn giải còn quy kết sai nguyên nhân cho kết quả chính, so sánh thời gian hoàn thành với thời gian đến OOM, và gọi một giá trị trung vị là cực đại. |
+| **Tổng** | **87/100** | |
+
+### Phát hiện V2
+
+1. **HIGH — Workbook quy kết kết quả chính `bit-count1` cho blocking clauses.** `A2!C12` gọi chênh lệch `II = 3` so với `II = 4` là bằng chứng trực tiếp cho vòng lặp CEGAR, và A8 lặp lại cách diễn giải này. Cả sáu lượt Research Full-RA trên `bit-count1` đều có `mappings_blocked = 0`. Số liệu xác nhận chênh lệch `II` đạt được trong hai phạm vi mô hình đã công bố. Chính các lượt chạy này không chứng minh rằng việc loại nghiệm bằng blocking clause tạo ra chênh lệch. [Workbook](/Users/vuphuongpham/.gemini/antigravity/brain/743022d1-6f8d-4ab6-8c72-7c04c789e52c/scratch/agy-worktree/docs/research_presentation/SAT_MapIt_Research_Workbook_VI.xlsx) · [Sổ cái gốc](/Users/vuphuongpham/.gemini/antigravity/brain/743022d1-6f8d-4ab6-8c72-7c04c789e52c/scratch/agy-worktree/docs/overnight/results/raw_trials.jsonl)
+2. **MEDIUM — Tóm tắt vẫn gọi các kết quả hòa là “độ tối ưu tương đương tuyệt đối”.** Kết quả xác nhận hai bên đạt cùng `II` ở chín cấu hình. Riêng `sha-transform1`, hồ sơ Research ghi nhận đã xét `II = 2` và `II = 3` trong phạm vi chứng minh tương ứng. Lite và Original trả về `II = 3` mà không có metadata chứng minh `II = 2` vô nghiệm. §6.3 diễn đạt đúng sự khác biệt này, nhưng tóm tắt ở trang 1 vẫn dùng kết luận mạnh hơn. [Tóm tắt báo cáo](/Users/vuphuongpham/.gemini/antigravity/brain/743022d1-6f8d-4ab6-8c72-7c04c789e52c/scratch/agy-worktree/docs/research_presentation/RESEARCH_REPORT_VI.md:14)
+3. **MEDIUM — Workbook trình bày suy luận về nút thắt như số đo trực tiếp.** A6 quy toàn bộ `>13 s` còn lại của `reverse-bits1` Full-RA cho bước dựng mệnh đề Python. A8 gọi tác động của ngưỡng `20.000` là “chứng minh trực tiếp” và mô tả nhánh Full-RA của `stringsearch1` như quan sát đã xác nhận. Telemetry ghi nhận thời gian giải SAT, `horizon` ở các lượt thành công và các lần bị ngắt OOM. Việc quy phần thời gian còn lại cho một bước cụ thể và xác định nhánh ở lượt bị ngắt dựa trên suy luận. [Workbook](/Users/vuphuongpham/.gemini/antigravity/brain/743022d1-6f8d-4ab6-8c72-7c04c789e52c/scratch/agy-worktree/docs/research_presentation/SAT_MapIt_Research_Workbook_VI.xlsx) · [Phân tích gốc](/Users/vuphuongpham/.gemini/antigravity/brain/743022d1-6f8d-4ab6-8c72-7c04c789e52c/scratch/agy-worktree/docs/overnight/results/RESULT_ANALYSIS.md)
+4. **MEDIUM — Bảng Pre-RA gọi Stage 4 “nhanh hơn” một lượt pilot đã OOM.** `1,213 s` là trung vị hoàn thành của Stage 4 production. `78,757 s` là thời gian đến khi pilot Stage 2 bị ngắt, với kết quả OOM. Hai số mô tả hai kết cục khác nhau. [Báo cáo §6.2](/Users/vuphuongpham/.gemini/antigravity/brain/743022d1-6f8d-4ab6-8c72-7c04c789e52c/scratch/agy-worktree/docs/research_presentation/RESEARCH_REPORT_VI.md:185)
+5. **LOW — §7.2 ghi sai thống kê RAM của `gsm1` Pre-RA.** `1.500,52 MiB` là trung vị của sáu lượt Research. Cực đại là `1.500,94 MiB`. [Báo cáo §7.2](/Users/vuphuongpham/.gemini/antigravity/brain/743022d1-6f8d-4ab6-8c72-7c04c789e52c/scratch/agy-worktree/docs/research_presentation/RESEARCH_REPORT_VI.md:256)
+6. **LOW — DOCX và PDF vẫn còn lỗi trình bày ở Chương 6.** Chú thích dấu sao hiện hai backtick và một dấu `*` thừa ở PDF trang 11. Trang 12 ngắt chữ số cuối của `3.032.290` và `6.016.634` sang dòng kế tiếp. Lưới bảng và dữ liệu vẫn đầy đủ. [PDF](/Users/vuphuongpham/.gemini/antigravity/brain/743022d1-6f8d-4ab6-8c72-7c04c789e52c/scratch/agy-worktree/docs/research_presentation/RESEARCH_REPORT_VI.pdf)
+
+### Đối chiếu tám phát hiện V1
+
+| Phát hiện V1 | Kết quả V2 |
+|---|---|
+| Phạm vi kiểm chứng Full-RA | **Đã sửa.** Cả hai hướng dẫn đặt giới hạn ngay cạnh kết quả `bit-count1`. Research xác nhận tính khả thi theo `M_abstract`. Original chạy cấp phát vật lý và sinh hợp ngữ qua `printAssembly()`, với kiểm tra độc lập ở mức bán phần. Cả hai hướng dẫn có 0 mã tác vụ `G0`–`G7`. |
+| Tỷ số runtime `205×` | **Đã sửa.** Không thấy tỷ số này trong Markdown, DOCX hoặc PDF. Cột speedup của A6 trống và cả 20 dòng so sánh runtime gốc đều không đủ điều kiện, với ô speedup trống. |
+| Mẫu số và số ca OOM | **Đã sửa.** `gsm1` Pre-RA có `13/19 NOT_RUN` ở mỗi công cụ. Báo cáo và dashboard khớp sổ cái với 5 cấu hình production OOM cộng 1 pilot Stage 2, tổng cộng 6 ca. |
+| Phạm vi chứng minh và suy luận nhân quả | **Sửa một phần.** §6.3 phân biệt đúng metadata `UNSAT` của Research với kết quả `II` của Lite và Original. §7 tách tốt hơn telemetry và suy luận từ mã nguồn. Các kết luận quá mức còn lại được ghi ở phát hiện 1–3. |
+| Bảo toàn Nhóm B | **Đã sửa.** Đủ 19 trang tính đúng thứ tự. Khớp chính xác 19.112 ô theo tọa độ, giá trị và kiểu dữ liệu. Cả 18 AutoFilter và 276 hyperlink đều khớp theo trang tính. |
+| Bảng xuất và alt text | **Sửa một phần.** DOCX có đúng 9 cột ở Chương 4 và 10 cột ở mỗi bảng Chương 6. Cả 8 PNG có `wp:docPr/@descr`. Bản xuất còn các lỗi trình bày ở phát hiện 6. |
+| Dữ liệu biểu đồ và ngắt trang | **Đã sửa.** A7 dùng số đo hoặc ô trống cho các chuỗi RAM. Bảy biểu đồ dùng khoảng trống cho dữ liệu thiếu, không chèn 0 thay cho phép đo OOM hoặc `NOT_RUN`. Các số 0 còn lại là số đếm, chênh lệch hoặc IQR. Ảnh QA xác nhận hàng `sha11` nằm cùng biểu đồ A2 và tiêu đề bảng hành động nằm cùng các hàng A9. Cả chín trang A dùng Times New Roman và có đủ `#5B9BD4`, `#DDEBF7`, `#EDF5FA` như `ref_design.xlsx`. |
+| Liên kết trong hướng dẫn | **Đã sửa.** Cả sáu liên kết tương đối trong mỗi hướng dẫn đều trỏ đến tệp tồn tại từ đúng thư mục chứa hướng dẫn. |
+
+Tôi kiểm tra chỉ đọc trên nhánh `docs/research-presentation-redesign`. `HEAD` đúng commit `8a6b2ea3bb84e8cd7945b83a0b535feeadadfa83`, và `git diff` cho `src/`, `tests/`, `docs/overnight/` rỗng. Cả 215 dòng sổ cái workbook khớp JSONL theo run ID, `II`, thời gian ở độ chính xác lưu trong workbook, RAM đỉnh, trạng thái, kết quả kiểm chứng và điều kiện so sánh runtime. Cả 44 cấu hình DATE 2023 vẫn `BLOCKED`. Điểm áp dụng cho các tệp V2 chưa được Git theo dõi trong working tree. Phần trực quan dựa trên các PNG QA liên quan và PDF xuất. Hiển thị trong Excel gốc và việc cắt chữ trên toàn bộ bản in Nhóm B chưa được xác minh.
