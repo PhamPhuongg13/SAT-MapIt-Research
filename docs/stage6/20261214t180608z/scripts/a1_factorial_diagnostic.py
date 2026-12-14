@@ -83,7 +83,6 @@ def main():
     parser.add_argument("--registers", type=int, default=4)
     parser.add_argument("--max-ii", type=int, default=4)
     parser.add_argument("--ra-timeout", type=float, default=15.0)
-    parser.add_argument("--propagation", default="none", choices=("none", "occupancy", "arc_once", "arc", "combined"))
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
     if args.output.exists():
@@ -100,7 +99,7 @@ def main():
     start = perf_counter()
     result = solve_minimum_ii(
         nodes, edges, links, args.registers, max_II=args.max_ii, ra_timeout_seconds=args.ra_timeout,
-        domain_policy=domain, c3_encoding=c3, propagation=args.propagation,
+        domain_policy=domain, c3_encoding=c3,
     )
     elapsed = perf_counter() - start
     witness = None
@@ -126,7 +125,6 @@ def main():
         "variant": args.variant,
         "domain_policy": domain,
         "c3_encoding": c3,
-        "propagation": args.propagation,
         "solver": "g3",
         "architecture": "4x4_torus",
         "contract": "A1_M_abstract",
