@@ -78,6 +78,38 @@ def recurrence_cycles(nodes, edges, latency):
                                   total_latency + latency[destination], total_distance + distance))
 
 
+def recurrence_bound_relaxation(nodes, edges):
+    """Exact rounded recurrence bound for a checked unit-latency graph.
+
+    Distances are nonnegative and the zero-distance subgraph is acyclic.
+    The caller must enforce those conditions.
+    """
+    node_count = len(nodes)
+
+    def has_positive_cycle(ii):
+        weights = [(u, v, 1 - ii * distance) for u, v, distance in edges]
+        offsets = dict.fromkeys(nodes, 0)
+        for _ in nodes:
+            updated = False
+            for source, destination, weight in weights:
+                required = offsets[source] + weight
+                if required > offsets[destination]:
+                    offsets[destination] = required
+                    updated = True
+            if not updated:
+                return False
+        return node_count > 0
+
+    low, high = 0, node_count
+    while low < high:
+        mid = (low + high) // 2
+        if has_positive_cycle(mid):
+            low = mid + 1
+        else:
+            high = mid
+    return low
+
+
 # 3. Bound absolute candidate times without scanning gaps between offsets.
 def offset_time_domains(nodes, edges, II):
     adjacency = {node: [] for node in nodes}

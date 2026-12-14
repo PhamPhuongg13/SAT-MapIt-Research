@@ -7,7 +7,9 @@ from pysolvers import error as SatBackendError
 from pysat.solvers import NoSuchSolverError, Solver
 
 from src.cgra_fixed_ii_verified import build_fixed_ii_problem, decode_mapping, sufficient_horizon
-from src.minimum_ii_domain import build_offset_problem, offset_time_domains, recurrence_cycles
+from src.minimum_ii_domain import (
+    build_offset_problem, offset_time_domains, recurrence_bound_relaxation, recurrence_cycles,
+)
 from src.fixed_ii_reference import validate_mapping
 from src.register_allocator_verified import (
     STATUS_CONSERVATIVE_REJECT,
@@ -80,17 +82,24 @@ def compute_res_ii(node_count, pe_count):
     return (node_count + pe_count - 1) // pe_count
 
 
-def compute_rec_ii(nodes, edges):
+def compute_rec_ii(nodes, edges, *, recurrence_method="cycles"):
     """Return the maximum rounded recurrence ratio for unit latencies."""
     nodes, edges = _checked_graph(nodes, edges)
+    if recurrence_method == "relaxation":
+        return recurrence_bound_relaxation(nodes, edges)
+    if recurrence_method != "cycles":
+        raise ValueError("unknown recurrence_method")
     cycles = recurrence_cycles(nodes, edges, dict.fromkeys(nodes, 1))
     return max(((latency + distance - 1) // distance
                 for latency, distance in cycles), default=0)
 
 
-def compute_mii(nodes, edges, pe_count):
+def compute_mii(nodes, edges, pe_count, *, recurrence_method="cycles"):
     nodes = tuple(nodes)
-    return max(1, compute_res_ii(len(nodes), pe_count), compute_rec_ii(nodes, edges))
+    return max(
+        1, compute_res_ii(len(nodes), pe_count),
+        compute_rec_ii(nodes, edges, recurrence_method=recurrence_method),
+    )
 
 
 # ==================================================
@@ -258,7 +267,7 @@ def _search_mappings(result, problem, nodes, edges, connections, register_count,
 
 def solve_minimum_ii(
     nodes, edges, connections, register_count, *, max_II=None,
-    solver_name="g3", ra_timeout_seconds=None,
+    solver_name="g3", ra_timeout_seconds=None, recurrence_method="cycles",
 ):
     """Return a certified minimum, the first unresolved II, or a bounded limit."""
     start = perf_counter()
@@ -268,7 +277,7 @@ def solve_minimum_ii(
     nodes = tuple(nodes)
     edges = tuple(tuple(edge) for edge in edges)
     connections = _checked_connections(connections)
-    lower_bound = compute_mii(nodes, edges, len(connections))
+    lower_bound = compute_mii(nodes, edges, len(connections), recurrence_method=recurrence_method)
     result = {
         "status": SEARCH_LIMIT_REACHED,
         "minimum_ii": None,
