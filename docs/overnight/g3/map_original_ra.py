@@ -36,11 +36,15 @@ def original_ra_mapping(mapper_root, file_map, registers, row_id, trial_id):
         for node in nodes:
             require(node not in times, "duplicate node in Original schedule")
             times[node] = time
-    placements = [
-        {"node": node, "pe": pe, "cycle": cycle, "time": times[node]}
-        for cycle, row in kernel.items() for pe, node in row.items()
-    ]
-    require(len(placements) == len(times), "Original kernel and schedule lengths differ")
+    seen_nodes = set()
+    placements = []
+    for cycle, row in kernel.items():
+        for pe, node in row.items():
+            require(node in times, "Original kernel node missing from schedule")
+            require(node not in seen_nodes, "duplicate node in Original kernel")
+            seen_nodes.add(node)
+            placements.append({"node": node, "pe": pe, "cycle": cycle, "time": times[node]})
+    require(seen_nodes == set(times), "Original kernel and schedule node sets differ")
 
     # Upstream RegisterAllocator/printAssembly may invoke exit(0) on coloring failure.
     # Write a fail-closed marker first; overwrite with MAPPED only if both return cleanly.

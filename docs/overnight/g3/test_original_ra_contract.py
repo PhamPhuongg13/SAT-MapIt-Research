@@ -109,11 +109,15 @@ class OriginalRAContractTests(unittest.TestCase):
                 "mappings_tested": 1, "mappings_blocked": 0, "sat_time_seconds": 0.0, "ra_time_seconds": 0.0,
                 "failure_reason": None,
             }
-            with patch.object(stage, "solve_fixed_ii_with_ra", return_value=fixed_res):
+            with patch.object(
+                stage,
+                "solve_fixed_ii_with_ra",
+                side_effect=lambda *a, **kw: fixed_res if a[3] == 2 else {**fixed_res, "status": ra.STATUS_PROVEN_INFEASIBLE},
+            ):
                 res_w, rep = map_original_ra.research_stage4_ra_mapping(RESEARCH, problem, 50, 4, "g3")
             serialized = json.loads(json.dumps(res_w))
             self.assertEqual(rep["status"], "MAPPED")
-            self.assertEqual(rep["mappings_tested"], 1)
+            self.assertEqual(rep["mappings_tested"], 2)
             res2 = check_ra_witness(problem, serialized, 50, 4, "research-stage4-ra", RESEARCH)
         self.assertEqual(res2, {"status": "VALID_PRE_RA_WITNESS", "ra_scope": "M_abstract_full_ra_proven_feasible", "ii": 2})
 
@@ -129,6 +133,14 @@ class OriginalRAContractTests(unittest.TestCase):
             w_empty, rep_empty = map_original_ra.original_ra_mapping(Path("orig"), file_map, 4, "bit-count1", "t0")
         self.assertIsNone(w_empty)
         self.assertEqual(rep_empty["status"], "UNKNOWN")
+
+        dup_mapper = Mock(II=2, schedule={0: [0], 1: [1]}, kernel={0: {0: 0}, 1: {1: 0}})
+        dup_mapper.getKernel.return_value = dup_mapper.kernel
+        with patch.dict(sys.modules, {"main": Mock(Mapper=Mock(return_value=dup_mapper), Parser=Mock(return_value=parser),
+                                                  generateInstructions=Mock())}), \
+             patch.object(sys, "path", sys.path.copy()):
+            with self.assertRaises(ValueError):
+                map_original_ra.original_ra_mapping(Path("orig"), file_map, 4, "bit-count1", "t_dup")
 
         mapper = Mock(II=2, schedule={0: [0]}, kernel={0: {0: 0}})
         mapper.getKernel.return_value = mapper.kernel
