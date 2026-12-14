@@ -254,25 +254,24 @@ class AdapterTests(unittest.TestCase):
 
         # Real Stage 4 encoder + decoder + check_witness end-to-end on a 2-node chain
         from itertools import product
-        with patch.object(sys, "path", [str(RESEARCH), *sys.path]):
-            from src.minimum_ii_domain import build_offset_problem, offset_time_domains
         links = {0: {1}, 1: {0}}
         nodes_2, edges_2 = [0, 1], [(0, 1, 0)]
-        domains, horizon = offset_time_domains(nodes_2, edges_2, 1)
-        encoded = build_offset_problem(nodes_2, edges_2, links, 1, domains, horizon)
-        nvars = max(abs(lit) for c in encoded["clauses"] for lit in c)
-        sat_model = next(
-            [i for i, b in enumerate(bits, 1) if b]
-            for bits in product((False, True), repeat=nvars)
-            if all(any(bits[abs(lit) - 1] == (lit > 0) for lit in clause) for clause in encoded["clauses"])
-        )
         sat_solver = Mock()
-        sat_solver.solve.return_value = True
-        sat_solver.get_model.return_value = sat_model
         sat_cm = Mock(__enter__=Mock(return_value=sat_solver), __exit__=Mock(return_value=False))
         with patch.dict(sys.modules, {"pysat": Mock(), "pysat.solvers": Mock(Solver=Mock(return_value=sat_cm)),
                                       "pysolvers": fake_pysolvers}), \
-             patch.object(sys, "path", sys.path.copy()):
+             patch.object(sys, "path", [str(RESEARCH), *sys.path]):
+            from src.minimum_ii_domain import build_offset_problem, offset_time_domains
+            domains, horizon = offset_time_domains(nodes_2, edges_2, 1)
+            encoded = build_offset_problem(nodes_2, edges_2, links, 1, domains, horizon)
+            nvars = max(abs(lit) for c in encoded["clauses"] for lit in c)
+            sat_model = next(
+                [i for i, b in enumerate(bits, 1) if b]
+                for bits in product((False, True), repeat=nvars)
+                if all(any(bits[abs(lit) - 1] == (lit > 0) for lit in clause) for clause in encoded["clauses"])
+            )
+            sat_solver.solve.return_value = True
+            sat_solver.get_model.return_value = sat_model
             witness_ok, metrics_ok = map_candidate.research_stage4_mapping(
                 RESEARCH, (nodes_2, edges_2, links), 3, "g3"
             )
