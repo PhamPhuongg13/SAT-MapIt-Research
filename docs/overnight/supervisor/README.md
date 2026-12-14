@@ -41,3 +41,28 @@ systemd-run --user --unit=stage6-supervisor-integration --wait --pipe --collect 
 Nếu tài khoản hiện tại không có memory/pids controller ở service con, bước kiểm tra sẽ dừng khi chưa khởi chạy fixture. Kiểm tra quyền hiện hữu trước khi chọn cơ chế khác. Lệnh trên không thay đổi IAM, firewall hoặc cấu hình systemd bền vững.
 
 Khi đã có release được duyệt, trường `flush_reserve_seconds` trong release Stage 6 là `1800`. Manifest ghi giá trị đã dùng. Lệnh production vẫn phải dùng cờ `--execute`, checksum và đầy đủ release gates. Để resume cùng một release, dùng lại cùng tên transient service và cùng canonical workspace. Kết quả thô và checkpoint nằm dưới workspace, tách khỏi cgroup dùng một lần. Test mất dispatcher chủ động giết đúng process điều khiển fixture, đợi watchdog dọn cây rồi kiểm trạng thái resume và log đã lưu.
+
+## Sealing a Stage 6 production release
+
+Store the review bundle in one directory. `plan.json` includes exactly
+`window_started_at`, `hard_deadline`, `cpu_id`, `candidate_author`,
+`runner_revision`, `runner_sha256` (the actual supervisor file), and the
+`trials` records pinned by the supervisor schema. Preserve the plan bytes
+once the reviews start. Each certificate `reviews/G0.json` through
+`reviews/G5.json` records `schema_version: 1`,
+`scope: "STAGE6_PRODUCTION"`, its `gate`, the `plan_sha256`, the reviewer's
+`decision` and `reviewer`, and `artifacts` with bundle-relative `path`
+and `sha256` for independent evidence. The two scored gates include
+`score`, `high` and `critical`. Approval and scores come from the reviewer,
+and the assembler reads their existing certificates without generating them.
+
+```sh
+python3 docs/overnight/supervisor/assemble_stage6_release.py \
+  /absolute/bundle/plan.json /absolute/bundle/reviews /absolute/bundle/release.json
+```
+
+The command seals a new release only after the supervisor's full check-only
+parser accepts it. The JSON and exact release hash do not launch a job. At
+dispatch the supervisor checks the plan, binary lineage, existing reviewed
+artifacts and bound approvals again. Certificates identify review records
+but do not authenticate reviewer identities like a cryptographic signature.
