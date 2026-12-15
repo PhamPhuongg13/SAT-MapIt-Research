@@ -1,0 +1,35 @@
+{
+  "c3_encoding": "support",
+  "domain_policy": "offset",
+  "ii": 2,
+  "inner_elapsed_s": 0.9156820680000237,
+  "lb": 2,
+  "measurement_scope": "input_load_to_adapter_output",
+  "mii": 2,
+  "model": "a0",
+  "per_ii": [
+    {
+      "encode_s": 0.7137463159999697,
+      "horizon": 16,
+      "ii": 2,
+      "load_s": 0.13163833099997646,
+      "primary_variables": 1712,
+      "sat": true,
+      "solve_s": 0.007075553000049695,
+      "solver_stats": {
+        "conflicts": 17,
+        "decisions": 175,
+        "propagations": 5862,
+        "restarts": 1
+      },
+      "solver_variables": 3409,
+      "total_clauses": 428051,
+      "total_literals": 1252808
+    }
+  ],
+  "proof_claim": "EXACT_MINIMUM_II_BY_REVIEWED_SEARCH",
+  "status": "MAPPED",
+  "trial_id": "s6-a0-stringsearch1-r0-d12-01",
+  "ub": 2,
+  "variant": "d12"
+}

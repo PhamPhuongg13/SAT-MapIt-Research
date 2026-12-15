@@ -1,0 +1,2889 @@
+{
+  "approval_scope": "STAGE6_PRODUCTION",
+  "cgroup_root": "/sys/fs/cgroup/user.slice/user-1002.slice/user@1002.service/app.slice/stage6-production-screen-r1.service/trials",
+  "checkpoint_version": 2,
+  "hard_deadline": "2026-12-15T08:12:31.381422+00:00",
+  "release_sha256": "ed26e5f99b93a11efe53ca5b55777f7ca05fd02b2eccdce4bd04561e5c6f4929",
+  "trials": {
+    "s6-a0-bit-count1-r0-d12-01": {
+      "adapter_claim": "MAPPED",
+      "adapter_result_sha256": "d78eaf30702d499a3b551c3c371cdac63cdec1e61556001eb88e6cc3271f622b",
+      "cleanup_seconds": 0.22145343500005765,
+      "comparison_eligible": true,
+      "completed_at": "2026-12-15T06:07:24.997866+00:00",
+      "dispatched_at": "2026-12-15T06:07:24.446052+00:00",
+      "evidence": "s6-a0-bit-count1-r0-d12-01/result.json",
+      "execution_wall_seconds": 0.20858555700010584,
+      "exit_code": 0,
+      "failure": null,
+      "manifest_sha256": "7bc8a813e95dfeeacb186ac73caf1d65fce8e1e138741613fd75faf23bab3c75",
+      "release_sha256": "ed26e5f99b93a11efe53ca5b55777f7ca05fd02b2eccdce4bd04561e5c6f4929",
+      "result_sha256": "5480246f617b37a498ea553e883bf1bfb13a86c514b82feeaad9bc09c9430a25",
+      "started_at": "2026-12-15T06:07:24.501396+00:00",
+      "status": "MAPPED",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "trial_id": "s6-a0-bit-count1-r0-d12-01",
+      "usage": {
+        "cgroup.events": {
+          "frozen": 0,
+          "populated": 0
+        },
+        "cpu.stat": {
+          "core_sched.force_idle_usec": 0,
+          "system_usec": 20041,
+          "usage_usec": 165342,
+          "user_usec": 145301
+        },
+        "memory.events": {
+          "high": 0,
+          "low": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_group_kill": 0,
+          "oom_kill": 0
+        },
+        "memory.peak": 23232512
+      },
+      "validated_ii": 3,
+      "validation": "VALID_PRE_RA_WITNESS",
+      "validator_exit_code": 0,
+      "validator_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "validator_stdout_sha256": "7a9839928ecfb17a8e0d86183de69680fe1657b80b3aa550943623ab072230d7",
+      "validator_wall_seconds": 0.06397495800001707,
+      "witness_sha256": "a63188c2416e0a7eef43f4ef74fddb2a19f279f7d36318c49b386c59ddb617d3"
+    },
+    "s6-a0-bit-count1-r0-v1-01": {
+      "adapter_claim": "MAPPED",
+      "adapter_result_sha256": "89db5cdc6f5398ae70f57ada4992f42d80fe0ecc0f93a946e492efb9aaa8d1cb",
+      "cleanup_seconds": 0.16948032300001614,
+      "comparison_eligible": true,
+      "completed_at": "2026-12-15T06:07:24.276509+00:00",
+      "dispatched_at": "2026-12-15T06:07:23.732295+00:00",
+      "evidence": "s6-a0-bit-count1-r0-v1-01/result.json",
+      "execution_wall_seconds": 0.2592419760001121,
+      "exit_code": 0,
+      "failure": null,
+      "manifest_sha256": "c586514159d52b7095d8816985cf76c3c6db891157f91734af290a292ef0d8ce",
+      "release_sha256": "ed26e5f99b93a11efe53ca5b55777f7ca05fd02b2eccdce4bd04561e5c6f4929",
+      "result_sha256": "0603bd7e409a52c3806ca92da280f67ab395f874394df82ed6a82f897f457c2b",
+      "started_at": "2026-12-15T06:07:23.781878+00:00",
+      "status": "MAPPED",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "trial_id": "s6-a0-bit-count1-r0-v1-01",
+      "usage": {
+        "cgroup.events": {
+          "frozen": 0,
+          "populated": 0
+        },
+        "cpu.stat": {
+          "core_sched.force_idle_usec": 0,
+          "system_usec": 15014,
+          "usage_usec": 202195,
+          "user_usec": 187181
+        },
+        "memory.events": {
+          "high": 0,
+          "low": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_group_kill": 0,
+          "oom_kill": 0
+        },
+        "memory.peak": 28086272
+      },
+      "validated_ii": 3,
+      "validation": "VALID_PRE_RA_WITNESS",
+      "validator_exit_code": 0,
+      "validator_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "validator_stdout_sha256": "7a9839928ecfb17a8e0d86183de69680fe1657b80b3aa550943623ab072230d7",
+      "validator_wall_seconds": 0.06384580300004927,
+      "witness_sha256": "2192f8d03f6710d0f12b09ba87e6e0de8e7b5d399ffcfca2d0ff1cf754289db1"
+    },
+    "s6-a0-gsm1-r0-d12-01": {
+      "adapter_claim": "MAPPED",
+      "adapter_result_sha256": "0832e4d8b2bad5f2ccf708236f2965c651dbc7a6f8f412095eb49e9019d57110",
+      "cleanup_seconds": 0.2182993640000177,
+      "comparison_eligible": true,
+      "completed_at": "2026-12-15T05:46:37.588513+00:00",
+      "dispatched_at": "2026-12-15T05:46:22.205534+00:00",
+      "evidence": "s6-a0-gsm1-r0-d12-01/result.json",
+      "execution_wall_seconds": 15.052805105999994,
+      "exit_code": 0,
+      "failure": null,
+      "manifest_sha256": "71baece6e33ab6338fcb7107cc956d3b6e92b60eb8ed9b6fc4754b072ab2df5b",
+      "release_sha256": "ed26e5f99b93a11efe53ca5b55777f7ca05fd02b2eccdce4bd04561e5c6f4929",
+      "result_sha256": "b15eeec0b93eb2d74754a56068f9ff6a9310e175fd10ba46ffee67cb3fa10816",
+      "started_at": "2026-12-15T05:46:22.251935+00:00",
+      "status": "MAPPED",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "trial_id": "s6-a0-gsm1-r0-d12-01",
+      "usage": {
+        "cgroup.events": {
+          "frozen": 0,
+          "populated": 0
+        },
+        "cpu.stat": {
+          "core_sched.force_idle_usec": 0,
+          "system_usec": 653980,
+          "usage_usec": 15001563,
+          "user_usec": 14347582
+        },
+        "memory.events": {
+          "high": 0,
+          "low": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_group_kill": 0,
+          "oom_kill": 0
+        },
+        "memory.peak": 1160134656
+      },
+      "validated_ii": 4,
+      "validation": "VALID_PRE_RA_WITNESS",
+      "validator_exit_code": 0,
+      "validator_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "validator_stdout_sha256": "68cc2a525b10ad43ae0220ca9f702c505a4369ca35186dd515960bb26e8774c2",
+      "validator_wall_seconds": 0.06384143899998662,
+      "witness_sha256": "828e5d4bf508c877b00a49474615426d42dd4c655d234ab666f507cc3638c915"
+    },
+    "s6-a0-gsm1-r0-v1-01": {
+      "adapter_claim": null,
+      "adapter_result_sha256": null,
+      "cleanup_seconds": 0.21810726800003977,
+      "comparison_eligible": false,
+      "completed_at": "2026-12-15T05:48:38.009363+00:00",
+      "dispatched_at": "2026-12-15T05:46:37.750636+00:00",
+      "evidence": "s6-a0-gsm1-r0-v1-01/result.json",
+      "execution_wall_seconds": 119.99642418899998,
+      "exit_code": -9,
+      "failure": null,
+      "manifest_sha256": "842c4d3e1f6da221ceef3428e9b3ae7a1177fa878aaecc3d6df14e180825155a",
+      "release_sha256": "ed26e5f99b93a11efe53ca5b55777f7ca05fd02b2eccdce4bd04561e5c6f4929",
+      "result_sha256": "aca74cfa16f4e67434d522d0c333a7c9c752cdfac5d989cfaf9e11ea2baa953f",
+      "started_at": "2026-12-15T05:46:37.794770+00:00",
+      "status": "TIMEOUT",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "trial_id": "s6-a0-gsm1-r0-v1-01",
+      "usage": {
+        "cgroup.events": {
+          "frozen": 0,
+          "populated": 0
+        },
+        "cpu.stat": {
+          "core_sched.force_idle_usec": 0,
+          "system_usec": 665952,
+          "usage_usec": 119966442,
+          "user_usec": 119300490
+        },
+        "memory.events": {
+          "high": 0,
+          "low": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_group_kill": 0,
+          "oom_kill": 0
+        },
+        "memory.peak": 787562496
+      },
+      "validated_ii": null,
+      "validation": "NOT_EVALUATED",
+      "validator_exit_code": null,
+      "validator_stderr_sha256": null,
+      "validator_stdout_sha256": null,
+      "validator_wall_seconds": null,
+      "witness_sha256": null
+    },
+    "s6-a0-reverse-bits1-r0-d12-01": {
+      "adapter_claim": "MAPPED",
+      "adapter_result_sha256": "46c2938a4cba55ff70e283067b0382cadf00146a7834ff1344c03105f524c86b",
+      "cleanup_seconds": 0.16717085700000212,
+      "comparison_eligible": true,
+      "completed_at": "2026-12-15T05:45:34.913572+00:00",
+      "dispatched_at": "2026-12-15T05:45:34.174141+00:00",
+      "evidence": "s6-a0-reverse-bits1-r0-d12-01/result.json",
+      "execution_wall_seconds": 0.46005000400000995,
+      "exit_code": 0,
+      "failure": null,
+      "manifest_sha256": "feb11dcee7c89a897ab6f70c1f18de0f555fe788cecc848f2e0764960fcad087",
+      "release_sha256": "ed26e5f99b93a11efe53ca5b55777f7ca05fd02b2eccdce4bd04561e5c6f4929",
+      "result_sha256": "9b7175fb8ab9009b8ea0e4ce265e01fe058131b71dd88f8fd6ee03a67a647856",
+      "started_at": "2026-12-15T05:45:34.221039+00:00",
+      "status": "MAPPED",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "trial_id": "s6-a0-reverse-bits1-r0-d12-01",
+      "usage": {
+        "cgroup.events": {
+          "frozen": 0,
+          "populated": 0
+        },
+        "cpu.stat": {
+          "core_sched.force_idle_usec": 0,
+          "system_usec": 25968,
+          "usage_usec": 440472,
+          "user_usec": 414503
+        },
+        "memory.events": {
+          "high": 0,
+          "low": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_group_kill": 0,
+          "oom_kill": 0
+        },
+        "memory.peak": 56074240
+      },
+      "validated_ii": 3,
+      "validation": "VALID_PRE_RA_WITNESS",
+      "validator_exit_code": 0,
+      "validator_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "validator_stdout_sha256": "7a9839928ecfb17a8e0d86183de69680fe1657b80b3aa550943623ab072230d7",
+      "validator_wall_seconds": 0.06382362300001887,
+      "witness_sha256": "e2d58cff934a012082d978de05ab21f7342de830bf5b61a8924b5fcb555ceee9"
+    },
+    "s6-a0-reverse-bits1-r0-v1-01": {
+      "adapter_claim": "MAPPED",
+      "adapter_result_sha256": "5f4b7755c0f5b6b3193bd686fe109345d569aca9172a06dd4f5ac01d8bd74664",
+      "cleanup_seconds": 0.21695632099999784,
+      "comparison_eligible": true,
+      "completed_at": "2026-12-15T05:45:34.012146+00:00",
+      "dispatched_at": "2026-12-15T05:45:33.073184+00:00",
+      "evidence": "s6-a0-reverse-bits1-r0-v1-01/result.json",
+      "execution_wall_seconds": 0.609777777000005,
+      "exit_code": 0,
+      "failure": null,
+      "manifest_sha256": "04c3f07ab5447b5215a48aa430cfacb95a690a38948f917a57f55e9efee99506",
+      "release_sha256": "ed26e5f99b93a11efe53ca5b55777f7ca05fd02b2eccdce4bd04561e5c6f4929",
+      "result_sha256": "014f09c614e2ed24f8cd372ca59c1b70a1718ae049a475652070d09afbc15f3a",
+      "started_at": "2026-12-15T05:45:33.120068+00:00",
+      "status": "MAPPED",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "trial_id": "s6-a0-reverse-bits1-r0-v1-01",
+      "usage": {
+        "cgroup.events": {
+          "frozen": 0,
+          "populated": 0
+        },
+        "cpu.stat": {
+          "core_sched.force_idle_usec": 0,
+          "system_usec": 29031,
+          "usage_usec": 582641,
+          "user_usec": 553609
+        },
+        "memory.events": {
+          "high": 0,
+          "low": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_group_kill": 0,
+          "oom_kill": 0
+        },
+        "memory.peak": 72335360
+      },
+      "validated_ii": 3,
+      "validation": "VALID_PRE_RA_WITNESS",
+      "validator_exit_code": 0,
+      "validator_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "validator_stdout_sha256": "7a9839928ecfb17a8e0d86183de69680fe1657b80b3aa550943623ab072230d7",
+      "validator_wall_seconds": 0.06389083999999912,
+      "witness_sha256": "0d7553eb3886f22c4aed5b8344fce99f65666639d9ea156895c10490fe72496e"
+    },
+    "s6-a0-sha-transform1-r0-d12-01": {
+      "adapter_claim": "MAPPED",
+      "adapter_result_sha256": "7b4327822d8fb6a7225daef87f37746734c95522631c986e888b18a4c1445c9e",
+      "cleanup_seconds": 0.11837997000000655,
+      "comparison_eligible": true,
+      "completed_at": "2026-12-15T05:45:50.756555+00:00",
+      "dispatched_at": "2026-12-15T05:45:44.799883+00:00",
+      "evidence": "s6-a0-sha-transform1-r0-d12-01/result.json",
+      "execution_wall_seconds": 5.725725788999995,
+      "exit_code": 0,
+      "failure": null,
+      "manifest_sha256": "3050e43c929cf3d4d6283c766d4804fa5301b06330d340f87d29347acee86d2c",
+      "release_sha256": "ed26e5f99b93a11efe53ca5b55777f7ca05fd02b2eccdce4bd04561e5c6f4929",
+      "result_sha256": "dac5ade11a6d04d11d01554ae18e32ce8ded6865f3ad46ab5f618f2a35759ead",
+      "started_at": "2026-12-15T05:45:44.846854+00:00",
+      "status": "MAPPED",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "trial_id": "s6-a0-sha-transform1-r0-d12-01",
+      "usage": {
+        "cgroup.events": {
+          "frozen": 0,
+          "populated": 0
+        },
+        "cpu.stat": {
+          "core_sched.force_idle_usec": 0,
+          "system_usec": 283942,
+          "usage_usec": 5672853,
+          "user_usec": 5388910
+        },
+        "memory.events": {
+          "high": 0,
+          "low": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_group_kill": 0,
+          "oom_kill": 0
+        },
+        "memory.peak": 594579456
+      },
+      "validated_ii": 3,
+      "validation": "VALID_PRE_RA_WITNESS",
+      "validator_exit_code": 0,
+      "validator_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "validator_stdout_sha256": "7a9839928ecfb17a8e0d86183de69680fe1657b80b3aa550943623ab072230d7",
+      "validator_wall_seconds": 0.06387398100000041,
+      "witness_sha256": "816fee9c36e2a11f81ecb0681f90cfb31ccd910a381633ff9eee0670d045ed05"
+    },
+    "s6-a0-sha-transform1-r0-v1-01": {
+      "adapter_claim": "MAPPED",
+      "adapter_result_sha256": "bd642292272da5b2fd755463e0a08985eecbe32e746a0904965a559115f839c9",
+      "cleanup_seconds": 0.16736745399998654,
+      "comparison_eligible": true,
+      "completed_at": "2026-12-15T05:45:44.636426+00:00",
+      "dispatched_at": "2026-12-15T05:45:35.076686+00:00",
+      "evidence": "s6-a0-sha-transform1-r0-v1-01/result.json",
+      "execution_wall_seconds": 9.28160625000001,
+      "exit_code": 0,
+      "failure": null,
+      "manifest_sha256": "6412ecaa2c561848abbee3c99787af292b6fb81d5c87cb104990f4d3122a4bea",
+      "release_sha256": "ed26e5f99b93a11efe53ca5b55777f7ca05fd02b2eccdce4bd04561e5c6f4929",
+      "result_sha256": "6aec0af443dd3cf5a968ed0fe7ce6acd2a016f70956b6d5f13911f9ef832c801",
+      "started_at": "2026-12-15T05:45:35.122118+00:00",
+      "status": "MAPPED",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "trial_id": "s6-a0-sha-transform1-r0-v1-01",
+      "usage": {
+        "cgroup.events": {
+          "frozen": 0,
+          "populated": 0
+        },
+        "cpu.stat": {
+          "core_sched.force_idle_usec": 0,
+          "system_usec": 392982,
+          "usage_usec": 9224581,
+          "user_usec": 8831599
+        },
+        "memory.events": {
+          "high": 0,
+          "low": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_group_kill": 0,
+          "oom_kill": 0
+        },
+        "memory.peak": 745259008
+      },
+      "validated_ii": 3,
+      "validation": "VALID_PRE_RA_WITNESS",
+      "validator_exit_code": 0,
+      "validator_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "validator_stdout_sha256": "7a9839928ecfb17a8e0d86183de69680fe1657b80b3aa550943623ab072230d7",
+      "validator_wall_seconds": 0.06382484999997473,
+      "witness_sha256": "28c9b7b18ebdd42ce34c12d8746c1ae5711fe2932730d56f1976a928ea45fb9b"
+    },
+    "s6-a0-sha11-r0-d12-01": {
+      "adapter_claim": null,
+      "adapter_result_sha256": null,
+      "cleanup_seconds": 0.06742281800006822,
+      "comparison_eligible": false,
+      "completed_at": "2026-12-15T06:13:33.161431+00:00",
+      "dispatched_at": "2026-12-15T06:12:15.970367+00:00",
+      "evidence": "s6-a0-sha11-r0-d12-01/result.json",
+      "execution_wall_seconds": 77.07405643900006,
+      "exit_code": -9,
+      "failure": null,
+      "manifest_sha256": "f814e72e4fe536051231a59fb8e37760405d43be3d2c9e663579f45b11d833ff",
+      "release_sha256": "ed26e5f99b93a11efe53ca5b55777f7ca05fd02b2eccdce4bd04561e5c6f4929",
+      "result_sha256": "77ba1fcedeee9566b8d22a7b23bfd80b4a58cd41d11d83c600668d6243a4416e",
+      "started_at": "2026-12-15T06:12:16.019903+00:00",
+      "status": "OOM",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "trial_id": "s6-a0-sha11-r0-d12-01",
+      "usage": {
+        "cgroup.events": {
+          "frozen": 0,
+          "populated": 0
+        },
+        "cpu.stat": {
+          "core_sched.force_idle_usec": 0,
+          "system_usec": 3587584,
+          "usage_usec": 77027540,
+          "user_usec": 73439956
+        },
+        "memory.events": {
+          "high": 0,
+          "low": 0,
+          "max": 35,
+          "oom": 1,
+          "oom_group_kill": 0,
+          "oom_kill": 1
+        },
+        "memory.peak": 8589934592
+      },
+      "validated_ii": null,
+      "validation": "NOT_EVALUATED",
+      "validator_exit_code": null,
+      "validator_stderr_sha256": null,
+      "validator_stdout_sha256": null,
+      "validator_wall_seconds": null,
+      "witness_sha256": null
+    },
+    "s6-a0-sha11-r0-v1-01": {
+      "adapter_claim": null,
+      "adapter_result_sha256": null,
+      "cleanup_seconds": 0.1669345320001412,
+      "comparison_eligible": false,
+      "completed_at": "2026-12-15T06:14:57.727891+00:00",
+      "dispatched_at": "2026-12-15T06:13:33.324380+00:00",
+      "evidence": "s6-a0-sha11-r0-v1-01/result.json",
+      "execution_wall_seconds": 84.18942082900003,
+      "exit_code": -9,
+      "failure": null,
+      "manifest_sha256": "6989fc1ba05788926e3447528e6d90c3e1a68d83a4b706551f450258fc6cd152",
+      "release_sha256": "ed26e5f99b93a11efe53ca5b55777f7ca05fd02b2eccdce4bd04561e5c6f4929",
+      "result_sha256": "ad5feca62c5c4f2ffe0336d89d2063a95aa706af5356082517d42389e5caaf10",
+      "started_at": "2026-12-15T06:13:33.371476+00:00",
+      "status": "OOM",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "trial_id": "s6-a0-sha11-r0-v1-01",
+      "usage": {
+        "cgroup.events": {
+          "frozen": 0,
+          "populated": 0
+        },
+        "cpu.stat": {
+          "core_sched.force_idle_usec": 0,
+          "system_usec": 3515521,
+          "usage_usec": 84160478,
+          "user_usec": 80644957
+        },
+        "memory.events": {
+          "high": 0,
+          "low": 0,
+          "max": 35,
+          "oom": 1,
+          "oom_group_kill": 0,
+          "oom_kill": 1
+        },
+        "memory.peak": 8589934592
+      },
+      "validated_ii": null,
+      "validation": "NOT_EVALUATED",
+      "validator_exit_code": null,
+      "validator_stderr_sha256": null,
+      "validator_stdout_sha256": null,
+      "validator_wall_seconds": null,
+      "witness_sha256": null
+    },
+    "s6-a0-stringsearch1-r0-d12-01": {
+      "adapter_claim": "MAPPED",
+      "adapter_result_sha256": "6fad02b49a834f9a2c0ad8e7988fd4989fa1f32762d2b22856874425c553b59b",
+      "cleanup_seconds": 0.21906269200007955,
+      "comparison_eligible": true,
+      "completed_at": "2026-12-15T05:59:14.685819+00:00",
+      "dispatched_at": "2026-12-15T05:59:13.341966+00:00",
+      "evidence": "s6-a0-stringsearch1-r0-d12-01/result.json",
+      "execution_wall_seconds": 1.0116357299998526,
+      "exit_code": 0,
+      "failure": null,
+      "manifest_sha256": "f14248a6be3471fbdad0a26f4e5d5ec00f237e2c74bad41b08c59b5b5304e838",
+      "release_sha256": "ed26e5f99b93a11efe53ca5b55777f7ca05fd02b2eccdce4bd04561e5c6f4929",
+      "result_sha256": "93e3dd84bba169ccd9a3a9cdf1c1b87d02a1d264bd4f1d0dd4fc4ecadd7a4631",
+      "started_at": "2026-12-15T05:59:13.389252+00:00",
+      "status": "MAPPED",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "trial_id": "s6-a0-stringsearch1-r0-d12-01",
+      "usage": {
+        "cgroup.events": {
+          "frozen": 0,
+          "populated": 0
+        },
+        "cpu.stat": {
+          "core_sched.force_idle_usec": 0,
+          "system_usec": 52082,
+          "usage_usec": 958510,
+          "user_usec": 906428
+        },
+        "memory.events": {
+          "high": 0,
+          "low": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_group_kill": 0,
+          "oom_kill": 0
+        },
+        "memory.peak": 119525376
+      },
+      "validated_ii": 2,
+      "validation": "VALID_PRE_RA_WITNESS",
+      "validator_exit_code": 0,
+      "validator_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "validator_stdout_sha256": "0b747fb6afe24fd32519a7429dee4b52e5dcd803ed6a7fc89b3042a767df67d6",
+      "validator_wall_seconds": 0.06389049300014449,
+      "witness_sha256": "0c016447057d5a9f15adebbd0cccc3654085cd81b6e0b7e201c2ab2e0c37db34"
+    },
+    "s6-a0-stringsearch1-r0-v1-01": {
+      "adapter_claim": "MAPPED",
+      "adapter_result_sha256": "69a94e53658e8a5bbfef328e6b29ec6dd9c64ec9a4c14e6d1bbd460e9e4ac44d",
+      "cleanup_seconds": 0.1670257200000833,
+      "comparison_eligible": true,
+      "completed_at": "2026-12-15T05:59:16.395903+00:00",
+      "dispatched_at": "2026-12-15T05:59:14.852615+00:00",
+      "evidence": "s6-a0-stringsearch1-r0-v1-01/result.json",
+      "execution_wall_seconds": 1.2616695879999043,
+      "exit_code": 0,
+      "failure": null,
+      "manifest_sha256": "2c9c71d5c3d6876b0c5d9af6790613e8fdd0d4260373193e170ebddad1a54220",
+      "release_sha256": "ed26e5f99b93a11efe53ca5b55777f7ca05fd02b2eccdce4bd04561e5c6f4929",
+      "result_sha256": "9f48ea6e79fbcb5ea40b2354fadaca13a1d1c252cbab775c26e46abf35d67a95",
+      "started_at": "2026-12-15T05:59:14.901578+00:00",
+      "status": "MAPPED",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "trial_id": "s6-a0-stringsearch1-r0-v1-01",
+      "usage": {
+        "cgroup.events": {
+          "frozen": 0,
+          "populated": 0
+        },
+        "cpu.stat": {
+          "core_sched.force_idle_usec": 0,
+          "system_usec": 74004,
+          "usage_usec": 1212066,
+          "user_usec": 1138062
+        },
+        "memory.events": {
+          "high": 0,
+          "low": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_group_kill": 0,
+          "oom_kill": 0
+        },
+        "memory.peak": 151085056
+      },
+      "validated_ii": 2,
+      "validation": "VALID_PRE_RA_WITNESS",
+      "validator_exit_code": 0,
+      "validator_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "validator_stdout_sha256": "0b747fb6afe24fd32519a7429dee4b52e5dcd803ed6a7fc89b3042a767df67d6",
+      "validator_wall_seconds": 0.06398074000003362,
+      "witness_sha256": "632f35da28aee834a63c4ec96aac3b83f78c4a6d342f3ef6bd80443df52ea575"
+    },
+    "s6-a1-bit-count1-r10-c03-01": {
+      "adapter_claim": "MAPPED",
+      "adapter_result_sha256": "959471672d636cef432a91fa1c36829f455ab507e36fabe868acc29a17e502f1",
+      "cleanup_seconds": 0.1674945409999964,
+      "comparison_eligible": true,
+      "completed_at": "2026-12-15T06:15:05.984009+00:00",
+      "dispatched_at": "2026-12-15T06:15:05.437578+00:00",
+      "evidence": "s6-a1-bit-count1-r10-c03-01/result.json",
+      "execution_wall_seconds": 0.26503483200008304,
+      "exit_code": 0,
+      "failure": null,
+      "manifest_sha256": "e1f8a06c54544a802871099b43e84fde96941c23e3ad82aad6c7b60ce30e9f9c",
+      "release_sha256": "ed26e5f99b93a11efe53ca5b55777f7ca05fd02b2eccdce4bd04561e5c6f4929",
+      "result_sha256": "61f9540cfe6c0c508e0680b8c0fbc6717aa2c0f1b8b76fe1187a14a38d35ce2a",
+      "started_at": "2026-12-15T06:15:05.486196+00:00",
+      "status": "MAPPED",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "trial_id": "s6-a1-bit-count1-r10-c03-01",
+      "usage": {
+        "cgroup.events": {
+          "frozen": 0,
+          "populated": 0
+        },
+        "cpu.stat": {
+          "core_sched.force_idle_usec": 0,
+          "system_usec": 19131,
+          "usage_usec": 212455,
+          "user_usec": 193324
+        },
+        "memory.events": {
+          "high": 0,
+          "low": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_group_kill": 0,
+          "oom_kill": 0
+        },
+        "memory.peak": 28229632
+      },
+      "validated_ii": 3,
+      "validation": "VALID_M_ABSTRACT_RA_WITNESS",
+      "validator_exit_code": 0,
+      "validator_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "validator_stdout_sha256": "fa03cb30f5c0e420f967c36d07cf699191e8cf3bdb1068bddeed4937c6697fef",
+      "validator_wall_seconds": 0.06395424500010449,
+      "witness_sha256": "e7ae54e9cd23c92ef4dc0b93e06d99cbcbfac1b2613a61a6b070f1dab282ea3c"
+    },
+    "s6-a1-bit-count1-r10-combined-01": {
+      "adapter_claim": "MAPPED",
+      "adapter_result_sha256": "41935b0b0f882cc46cf7e9964724e5fb5d8d6db2fe906b8f4b2ba5c6bf480d8a",
+      "cleanup_seconds": 0.2170635970001058,
+      "comparison_eligible": true,
+      "completed_at": "2026-12-15T06:14:58.433294+00:00",
+      "dispatched_at": "2026-12-15T06:14:57.890466+00:00",
+      "evidence": "s6-a1-bit-count1-r10-combined-01/result.json",
+      "execution_wall_seconds": 0.2105609549998917,
+      "exit_code": 0,
+      "failure": null,
+      "manifest_sha256": "15e9f3a27efcbb9e13a05cac2a4cabf9e8699070b5b6df296c791a718c5e7866",
+      "release_sha256": "ed26e5f99b93a11efe53ca5b55777f7ca05fd02b2eccdce4bd04561e5c6f4929",
+      "result_sha256": "10077b0b427199b5819fce90e9a53f3142ed612723a9992edd3cc8306f7a4c9e",
+      "started_at": "2026-12-15T06:14:57.938470+00:00",
+      "status": "MAPPED",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "trial_id": "s6-a1-bit-count1-r10-combined-01",
+      "usage": {
+        "cgroup.events": {
+          "frozen": 0,
+          "populated": 0
+        },
+        "cpu.stat": {
+          "core_sched.force_idle_usec": 0,
+          "system_usec": 14098,
+          "usage_usec": 164142,
+          "user_usec": 150044
+        },
+        "memory.events": {
+          "high": 0,
+          "low": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_group_kill": 0,
+          "oom_kill": 0
+        },
+        "memory.peak": 23220224
+      },
+      "validated_ii": 3,
+      "validation": "VALID_M_ABSTRACT_RA_WITNESS",
+      "validator_exit_code": 0,
+      "validator_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "validator_stdout_sha256": "ab609465ee34a22307cc45b2f541282202ecaee1c129b4f7f171d6523a5b7251",
+      "validator_wall_seconds": 0.06384908299992276,
+      "witness_sha256": "92465fb9ffd6e7c580e50d40b998155ed1cdf23e9523c0ee3fd1b70a63044ee2"
+    },
+    "s6-a1-bit-count1-r10-d12-01": {
+      "adapter_claim": "MAPPED",
+      "adapter_result_sha256": "0f561705c8a53fc482584a36f17a809b6c718dba566f2abb2dd6fefc2a3a2d76",
+      "cleanup_seconds": 0.21716783500005477,
+      "comparison_eligible": true,
+      "completed_at": "2026-12-15T06:15:05.268559+00:00",
+      "dispatched_at": "2026-12-15T06:15:02.314714+00:00",
+      "evidence": "s6-a1-bit-count1-r10-d12-01/result.json",
+      "execution_wall_seconds": 2.6203446709998843,
+      "exit_code": 0,
+      "failure": null,
+      "manifest_sha256": "7e1fef0a3d3f735ad7fa5215c7a234338b94879e2bcd263d6456cff901cdf343",
+      "release_sha256": "ed26e5f99b93a11efe53ca5b55777f7ca05fd02b2eccdce4bd04561e5c6f4929",
+      "result_sha256": "ac5313579f9ad7ea011450cb5e9748b9538ae08e1469605e48863ec555cd80e3",
+      "started_at": "2026-12-15T06:15:02.365396+00:00",
+      "status": "MAPPED",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "trial_id": "s6-a1-bit-count1-r10-d12-01",
+      "usage": {
+        "cgroup.events": {
+          "frozen": 0,
+          "populated": 0
+        },
+        "cpu.stat": {
+          "core_sched.force_idle_usec": 0,
+          "system_usec": 133020,
+          "usage_usec": 2562385,
+          "user_usec": 2429365
+        },
+        "memory.events": {
+          "high": 0,
+          "low": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_group_kill": 0,
+          "oom_kill": 0
+        },
+        "memory.peak": 291094528
+      },
+      "validated_ii": 3,
+      "validation": "VALID_M_ABSTRACT_RA_WITNESS",
+      "validator_exit_code": 0,
+      "validator_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "validator_stdout_sha256": "0d7dddec8eb1987d1bccfc3d990666e19c16b7317e11c43bee1824719750b319",
+      "validator_wall_seconds": 0.06382085700010975,
+      "witness_sha256": "739a1cfdbf7d869b6be320ab3d5a83dafabc2b87247eeb23be3847801e1be346"
+    },
+    "s6-a1-bit-count1-r10-v1-01": {
+      "adapter_claim": "MAPPED",
+      "adapter_result_sha256": "4a5219fb983ac50ee2887ff258b9e1923368831abfdbcab1ac2cb656a6f6e52f",
+      "cleanup_seconds": 0.1681329220000407,
+      "comparison_eligible": true,
+      "completed_at": "2026-12-15T06:15:02.149339+00:00",
+      "dispatched_at": "2026-12-15T06:14:58.600039+00:00",
+      "evidence": "s6-a1-bit-count1-r10-v1-01/result.json",
+      "execution_wall_seconds": 3.267084072999978,
+      "exit_code": 0,
+      "failure": null,
+      "manifest_sha256": "26376b23434c39e9b9a275191d688dadfb4eca0a876e0434cf3366dda756bce4",
+      "release_sha256": "ed26e5f99b93a11efe53ca5b55777f7ca05fd02b2eccdce4bd04561e5c6f4929",
+      "result_sha256": "f3c8b2fd8c14c40f8acf1bfc75cdb55c9d33cd4345b354810e397b085b73081a",
+      "started_at": "2026-12-15T06:14:58.648862+00:00",
+      "status": "MAPPED",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "trial_id": "s6-a1-bit-count1-r10-v1-01",
+      "usage": {
+        "cgroup.events": {
+          "frozen": 0,
+          "populated": 0
+        },
+        "cpu.stat": {
+          "core_sched.force_idle_usec": 0,
+          "system_usec": 180028,
+          "usage_usec": 3211510,
+          "user_usec": 3031481
+        },
+        "memory.events": {
+          "high": 0,
+          "low": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_group_kill": 0,
+          "oom_kill": 0
+        },
+        "memory.peak": 372023296
+      },
+      "validated_ii": 3,
+      "validation": "VALID_M_ABSTRACT_RA_WITNESS",
+      "validator_exit_code": 0,
+      "validator_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "validator_stdout_sha256": "fa03cb30f5c0e420f967c36d07cf699191e8cf3bdb1068bddeed4937c6697fef",
+      "validator_wall_seconds": 0.06387124999992011,
+      "witness_sha256": "efa641be2f0f4e29a96ca05e894496dbbe963111c0411b96ab0aff40264d3257"
+    },
+    "s6-a1-bit-count1-r4-c03-01": {
+      "adapter_claim": "MAPPED",
+      "adapter_result_sha256": "b8911ff4595240772533fddd6aa8e21380525e89ecbc3ef6906059c491f2ce21",
+      "cleanup_seconds": 0.16712981199999888,
+      "comparison_eligible": true,
+      "completed_at": "2026-12-15T05:43:06.995255+00:00",
+      "dispatched_at": "2026-12-15T05:43:06.459037+00:00",
+      "evidence": "s6-a1-bit-count1-r4-c03-01/result.json",
+      "execution_wall_seconds": 0.2597683580000023,
+      "exit_code": 0,
+      "failure": null,
+      "manifest_sha256": "e0479900acb53f88bfe3b1f043ee0b9c02a836d38e881b0ba2294f6ddd2b7ea6",
+      "release_sha256": "ed26e5f99b93a11efe53ca5b55777f7ca05fd02b2eccdce4bd04561e5c6f4929",
+      "result_sha256": "c68040998a1bcf92798ff778a6d03402ade630a79ab2ad02e83533d9ecea3590",
+      "started_at": "2026-12-15T05:43:06.502506+00:00",
+      "status": "MAPPED",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "trial_id": "s6-a1-bit-count1-r4-c03-01",
+      "usage": {
+        "cgroup.events": {
+          "frozen": 0,
+          "populated": 0
+        },
+        "cpu.stat": {
+          "core_sched.force_idle_usec": 0,
+          "system_usec": 16031,
+          "usage_usec": 205400,
+          "user_usec": 189369
+        },
+        "memory.events": {
+          "high": 0,
+          "low": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_group_kill": 0,
+          "oom_kill": 0
+        },
+        "memory.peak": 27971584
+      },
+      "validated_ii": 3,
+      "validation": "VALID_M_ABSTRACT_RA_WITNESS",
+      "validator_exit_code": 0,
+      "validator_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "validator_stdout_sha256": "fa03cb30f5c0e420f967c36d07cf699191e8cf3bdb1068bddeed4937c6697fef",
+      "validator_wall_seconds": 0.0642384339999893,
+      "witness_sha256": "bd52aa8dccc753fa45eedb3fc1f89eba85b16f1e1291574a9796daeddc19cbb6"
+    },
+    "s6-a1-bit-count1-r4-combined-01": {
+      "adapter_claim": "MAPPED",
+      "adapter_result_sha256": "b36634e8c76bc0f67b994e9aeb605e464171ad98f16592b446546a49c0b038fc",
+      "cleanup_seconds": 0.21761621800000341,
+      "comparison_eligible": true,
+      "completed_at": "2026-12-15T05:43:03.191733+00:00",
+      "dispatched_at": "2026-12-15T05:43:02.653630+00:00",
+      "evidence": "s6-a1-bit-count1-r4-combined-01/result.json",
+      "execution_wall_seconds": 0.208681215999988,
+      "exit_code": 0,
+      "failure": null,
+      "manifest_sha256": "8af4c9b2e5df197e244b6c39ed1fa73ac6af04232c21ee3c9226c1b9c0722e8a",
+      "release_sha256": "ed26e5f99b93a11efe53ca5b55777f7ca05fd02b2eccdce4bd04561e5c6f4929",
+      "result_sha256": "a8fc28549a2a7e3e02f125d2c7d09b644166a702e6728c886baf7036d979f166",
+      "started_at": "2026-12-15T05:43:02.699346+00:00",
+      "status": "MAPPED",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "trial_id": "s6-a1-bit-count1-r4-combined-01",
+      "usage": {
+        "cgroup.events": {
+          "frozen": 0,
+          "populated": 0
+        },
+        "cpu.stat": {
+          "core_sched.force_idle_usec": 0,
+          "system_usec": 11000,
+          "usage_usec": 165008,
+          "user_usec": 154007
+        },
+        "memory.events": {
+          "high": 0,
+          "low": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_group_kill": 0,
+          "oom_kill": 0
+        },
+        "memory.peak": 23232512
+      },
+      "validated_ii": 3,
+      "validation": "VALID_M_ABSTRACT_RA_WITNESS",
+      "validator_exit_code": 0,
+      "validator_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "validator_stdout_sha256": "ab609465ee34a22307cc45b2f541282202ecaee1c129b4f7f171d6523a5b7251",
+      "validator_wall_seconds": 0.06385497499999815,
+      "witness_sha256": "a1317f4ff10a2f42c8aa14b56412d6e57aba44840947f6cd6f678d549355d4e5"
+    },
+    "s6-a1-bit-count1-r4-d12-01": {
+      "adapter_claim": "MAPPED",
+      "adapter_result_sha256": "deca814588943fc92e594e01cb0764940a44b1016db4f1420a5e01dc160d4fb6",
+      "cleanup_seconds": 0.21839373999999623,
+      "comparison_eligible": true,
+      "completed_at": "2026-12-15T05:43:06.295612+00:00",
+      "dispatched_at": "2026-12-15T05:43:03.350178+00:00",
+      "evidence": "s6-a1-bit-count1-r4-d12-01/result.json",
+      "execution_wall_seconds": 2.616231217999996,
+      "exit_code": 0,
+      "failure": null,
+      "manifest_sha256": "97577a5e7872f55945a865e3d6d2064667d97db5f6f77ff16adeb5847ee1db0c",
+      "release_sha256": "ed26e5f99b93a11efe53ca5b55777f7ca05fd02b2eccdce4bd04561e5c6f4929",
+      "result_sha256": "55f048319afe191d74ea7e3d4d55014502804745175b43bddb6ef8b41441956b",
+      "started_at": "2026-12-15T05:43:03.395391+00:00",
+      "status": "MAPPED",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "trial_id": "s6-a1-bit-count1-r4-d12-01",
+      "usage": {
+        "cgroup.events": {
+          "frozen": 0,
+          "populated": 0
+        },
+        "cpu.stat": {
+          "core_sched.force_idle_usec": 0,
+          "system_usec": 140055,
+          "usage_usec": 2556020,
+          "user_usec": 2415964
+        },
+        "memory.events": {
+          "high": 0,
+          "low": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_group_kill": 0,
+          "oom_kill": 0
+        },
+        "memory.peak": 291078144
+      },
+      "validated_ii": 3,
+      "validation": "VALID_M_ABSTRACT_RA_WITNESS",
+      "validator_exit_code": 0,
+      "validator_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "validator_stdout_sha256": "0d7dddec8eb1987d1bccfc3d990666e19c16b7317e11c43bee1824719750b319",
+      "validator_wall_seconds": 0.06393411700000229,
+      "witness_sha256": "101df49e61bd7afe2cf2ad3358479c0021e5f492012f01dd2dbd37c31a437a0f"
+    },
+    "s6-a1-bit-count1-r4-v1-01": {
+      "adapter_claim": "MAPPED",
+      "adapter_result_sha256": "a05d254c0132956f64d844050862a35e7e8a7fe634d598f913a21503ed04c42d",
+      "cleanup_seconds": 0.1675913029999947,
+      "comparison_eligible": true,
+      "completed_at": "2026-12-15T05:43:10.714389+00:00",
+      "dispatched_at": "2026-12-15T05:43:07.159494+00:00",
+      "evidence": "s6-a1-bit-count1-r4-v1-01/result.json",
+      "execution_wall_seconds": 3.268844440999999,
+      "exit_code": 0,
+      "failure": null,
+      "manifest_sha256": "9e671ac479901369673245f4c4402fbfe02add02dae493e375ca905fe4da70b5",
+      "release_sha256": "ed26e5f99b93a11efe53ca5b55777f7ca05fd02b2eccdce4bd04561e5c6f4929",
+      "result_sha256": "d77767c02b12bbe25d57d33520dfc1bbf839709a180b9cf0d60243830859028a",
+      "started_at": "2026-12-15T05:43:07.209357+00:00",
+      "status": "MAPPED",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "trial_id": "s6-a1-bit-count1-r4-v1-01",
+      "usage": {
+        "cgroup.events": {
+          "frozen": 0,
+          "populated": 0
+        },
+        "cpu.stat": {
+          "core_sched.force_idle_usec": 0,
+          "system_usec": 154047,
+          "usage_usec": 3219997,
+          "user_usec": 3065949
+        },
+        "memory.events": {
+          "high": 0,
+          "low": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_group_kill": 0,
+          "oom_kill": 0
+        },
+        "memory.peak": 372031488
+      },
+      "validated_ii": 3,
+      "validation": "VALID_M_ABSTRACT_RA_WITNESS",
+      "validator_exit_code": 0,
+      "validator_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "validator_stdout_sha256": "fa03cb30f5c0e420f967c36d07cf699191e8cf3bdb1068bddeed4937c6697fef",
+      "validator_wall_seconds": 0.06399632400000144,
+      "witness_sha256": "4df87a4e19064074f4ad212c96d98508defb113f8c237fce95932ab455c0beee"
+    },
+    "s6-a1-gsm1-r10-c03-01": {
+      "adapter_claim": null,
+      "adapter_result_sha256": null,
+      "cleanup_seconds": 0.20084278099989206,
+      "comparison_eligible": false,
+      "completed_at": "2026-12-15T06:12:15.808269+00:00",
+      "dispatched_at": "2026-12-15T06:10:15.589574+00:00",
+      "evidence": "s6-a1-gsm1-r10-c03-01/result.json",
+      "execution_wall_seconds": 119.96814840000002,
+      "exit_code": -9,
+      "failure": null,
+      "manifest_sha256": "6dd5ac52c40bf657464dd7eaf2dc857067c94321e17957ecc423736825b1261e",
+      "release_sha256": "ed26e5f99b93a11efe53ca5b55777f7ca05fd02b2eccdce4bd04561e5c6f4929",
+      "result_sha256": "a6c13fa2a0a3f23b130f88af46e6cd9b6ec31ce564889251beb6f03145027cc8",
+      "started_at": "2026-12-15T06:10:15.639215+00:00",
+      "status": "TIMEOUT",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "trial_id": "s6-a1-gsm1-r10-c03-01",
+      "usage": {
+        "cgroup.events": {
+          "frozen": 0,
+          "populated": 0
+        },
+        "cpu.stat": {
+          "core_sched.force_idle_usec": 0,
+          "system_usec": 653954,
+          "usage_usec": 119953656,
+          "user_usec": 119299701
+        },
+        "memory.events": {
+          "high": 0,
+          "low": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_group_kill": 0,
+          "oom_kill": 0
+        },
+        "memory.peak": 787791872
+      },
+      "validated_ii": null,
+      "validation": "NOT_EVALUATED",
+      "validator_exit_code": null,
+      "validator_stderr_sha256": null,
+      "validator_stdout_sha256": null,
+      "validator_wall_seconds": null,
+      "witness_sha256": null
+    },
+    "s6-a1-gsm1-r10-combined-01": {
+      "adapter_claim": "MAPPED",
+      "adapter_result_sha256": "96b6cff3c061e627eb069a1c4310e2688b9ef712a5b097bfbd01a2adbcd223a5",
+      "cleanup_seconds": 0.03612606199999391,
+      "comparison_eligible": true,
+      "completed_at": "2026-12-15T06:10:15.420749+00:00",
+      "dispatched_at": "2026-12-15T06:10:00.870173+00:00",
+      "evidence": "s6-a1-gsm1-r10-combined-01/result.json",
+      "execution_wall_seconds": 14.398576827999932,
+      "exit_code": 0,
+      "failure": null,
+      "manifest_sha256": "ea54c85b54546a5ce82e4f7ff2a74edb8d94837035fbef4f8933b60dd90bfdcd",
+      "release_sha256": "ed26e5f99b93a11efe53ca5b55777f7ca05fd02b2eccdce4bd04561e5c6f4929",
+      "result_sha256": "8bb98f220d4c9d07e5166bd0df2f3a42d0f31487755e4095d27bda235020f76a",
+      "started_at": "2026-12-15T06:10:00.920797+00:00",
+      "status": "MAPPED",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "trial_id": "s6-a1-gsm1-r10-combined-01",
+      "usage": {
+        "cgroup.events": {
+          "frozen": 0,
+          "populated": 0
+        },
+        "cpu.stat": {
+          "core_sched.force_idle_usec": 0,
+          "system_usec": 659906,
+          "usage_usec": 14367967,
+          "user_usec": 13708060
+        },
+        "memory.events": {
+          "high": 0,
+          "low": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_group_kill": 0,
+          "oom_kill": 0
+        },
+        "memory.peak": 1160048640
+      },
+      "validated_ii": 4,
+      "validation": "VALID_M_ABSTRACT_RA_WITNESS",
+      "validator_exit_code": 0,
+      "validator_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "validator_stdout_sha256": "af2f021a9f58c16573639fdbc010911cda6e6c24d1c063b4f541aa15379fe978",
+      "validator_wall_seconds": 0.06382593400007863,
+      "witness_sha256": "f216ff6fac432ccee54ad89fe463666221b820852662c57483b8960451940a78"
+    },
+    "s6-a1-gsm1-r10-d12-01": {
+      "adapter_claim": null,
+      "adapter_result_sha256": null,
+      "cleanup_seconds": 0.020208611000043675,
+      "comparison_eligible": false,
+      "completed_at": "2026-12-15T06:10:00.695310+00:00",
+      "dispatched_at": "2026-12-15T06:08:42.511805+00:00",
+      "evidence": "s6-a1-gsm1-r10-d12-01/result.json",
+      "execution_wall_seconds": 78.11440307099997,
+      "exit_code": -9,
+      "failure": null,
+      "manifest_sha256": "159fc4c8a790823b8e61576e4c50b6470edf7e67616c676b0c611404c8690463",
+      "release_sha256": "ed26e5f99b93a11efe53ca5b55777f7ca05fd02b2eccdce4bd04561e5c6f4929",
+      "result_sha256": "4a933469e6cd910524e724d2cc5654e2084543139099a67a081645dbd2c28147",
+      "started_at": "2026-12-15T06:08:42.560674+00:00",
+      "status": "OOM",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "trial_id": "s6-a1-gsm1-r10-d12-01",
+      "usage": {
+        "cgroup.events": {
+          "frozen": 0,
+          "populated": 0
+        },
+        "cpu.stat": {
+          "core_sched.force_idle_usec": 0,
+          "system_usec": 3481542,
+          "usage_usec": 78089168,
+          "user_usec": 74607625
+        },
+        "memory.events": {
+          "high": 0,
+          "low": 0,
+          "max": 35,
+          "oom": 1,
+          "oom_group_kill": 0,
+          "oom_kill": 1
+        },
+        "memory.peak": 8589934592
+      },
+      "validated_ii": null,
+      "validation": "NOT_EVALUATED",
+      "validator_exit_code": null,
+      "validator_stderr_sha256": null,
+      "validator_stdout_sha256": null,
+      "validator_wall_seconds": null,
+      "witness_sha256": null
+    },
+    "s6-a1-gsm1-r10-v1-01": {
+      "adapter_claim": null,
+      "adapter_result_sha256": null,
+      "cleanup_seconds": 0.0109108379999725,
+      "comparison_eligible": false,
+      "completed_at": "2026-12-15T06:08:42.349588+00:00",
+      "dispatched_at": "2026-12-15T06:07:25.165610+00:00",
+      "evidence": "s6-a1-gsm1-r10-v1-01/result.json",
+      "execution_wall_seconds": 77.12480904199992,
+      "exit_code": -9,
+      "failure": null,
+      "manifest_sha256": "58fc3ed5225e6623a78e7509c5436565d5a2bc010673ef623419101a79be97ed",
+      "release_sha256": "ed26e5f99b93a11efe53ca5b55777f7ca05fd02b2eccdce4bd04561e5c6f4929",
+      "result_sha256": "2255528fefe8091bf7c811468315ed6731ba5f76e87b28d236b8c4540ab748ca",
+      "started_at": "2026-12-15T06:07:25.213845+00:00",
+      "status": "OOM",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "trial_id": "s6-a1-gsm1-r10-v1-01",
+      "usage": {
+        "cgroup.events": {
+          "frozen": 0,
+          "populated": 0
+        },
+        "cpu.stat": {
+          "core_sched.force_idle_usec": 0,
+          "system_usec": 3561549,
+          "usage_usec": 77097905,
+          "user_usec": 73536355
+        },
+        "memory.events": {
+          "high": 0,
+          "low": 0,
+          "max": 35,
+          "oom": 1,
+          "oom_group_kill": 0,
+          "oom_kill": 1
+        },
+        "memory.peak": 8589934592
+      },
+      "validated_ii": null,
+      "validation": "NOT_EVALUATED",
+      "validator_exit_code": null,
+      "validator_stderr_sha256": null,
+      "validator_stdout_sha256": null,
+      "validator_wall_seconds": null,
+      "witness_sha256": null
+    },
+    "s6-a1-gsm1-r4-c03-01": {
+      "adapter_claim": null,
+      "adapter_result_sha256": null,
+      "cleanup_seconds": 0.21823702200003936,
+      "comparison_eligible": false,
+      "completed_at": "2026-12-15T05:56:36.876572+00:00",
+      "dispatched_at": "2026-12-15T05:54:36.623105+00:00",
+      "evidence": "s6-a1-gsm1-r4-c03-01/result.json",
+      "execution_wall_seconds": 119.99049026900002,
+      "exit_code": -9,
+      "failure": null,
+      "manifest_sha256": "e2f5fbf1ac96cd5e333a3df27f7864baae0661c0f642ed74ecb8c655ffa7c887",
+      "release_sha256": "ed26e5f99b93a11efe53ca5b55777f7ca05fd02b2eccdce4bd04561e5c6f4929",
+      "result_sha256": "447144746abdf8df0d92c0c26c91ca0acbe8f2bf9ad14a8caedd37fdbf0ca309",
+      "started_at": "2026-12-15T05:54:36.667768+00:00",
+      "status": "TIMEOUT",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "trial_id": "s6-a1-gsm1-r4-c03-01",
+      "usage": {
+        "cgroup.events": {
+          "frozen": 0,
+          "populated": 0
+        },
+        "cpu.stat": {
+          "core_sched.force_idle_usec": 0,
+          "system_usec": 607942,
+          "usage_usec": 119965611,
+          "user_usec": 119357669
+        },
+        "memory.events": {
+          "high": 0,
+          "low": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_group_kill": 0,
+          "oom_kill": 0
+        },
+        "memory.peak": 787824640
+      },
+      "validated_ii": null,
+      "validation": "NOT_EVALUATED",
+      "validator_exit_code": null,
+      "validator_stderr_sha256": null,
+      "validator_stdout_sha256": null,
+      "validator_wall_seconds": null,
+      "witness_sha256": null
+    },
+    "s6-a1-gsm1-r4-combined-01": {
+      "adapter_claim": "MAPPED",
+      "adapter_result_sha256": "54116525b05bfa2450cd60b5709e9ee2413f9d739286aa29229d3ef608a5516c",
+      "cleanup_seconds": 0.11636879299999237,
+      "comparison_eligible": true,
+      "completed_at": "2026-12-15T05:54:36.462985+00:00",
+      "dispatched_at": "2026-12-15T05:54:21.887364+00:00",
+      "evidence": "s6-a1-gsm1-r4-combined-01/result.json",
+      "execution_wall_seconds": 14.348137864000023,
+      "exit_code": 0,
+      "failure": null,
+      "manifest_sha256": "ef01266dded904004337290c37ead53efd44b73c6bdab1e8d69f3a41931438bc",
+      "release_sha256": "ed26e5f99b93a11efe53ca5b55777f7ca05fd02b2eccdce4bd04561e5c6f4929",
+      "result_sha256": "5f1ce730f5c66f01d56cc2d35a2701064ef8c1b8c063e7cdfae7e3b6b991784f",
+      "started_at": "2026-12-15T05:54:21.933150+00:00",
+      "status": "MAPPED",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "trial_id": "s6-a1-gsm1-r4-combined-01",
+      "usage": {
+        "cgroup.events": {
+          "frozen": 0,
+          "populated": 0
+        },
+        "cpu.stat": {
+          "core_sched.force_idle_usec": 0,
+          "system_usec": 636019,
+          "usage_usec": 14291447,
+          "user_usec": 13655427
+        },
+        "memory.events": {
+          "high": 0,
+          "low": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_group_kill": 0,
+          "oom_kill": 0
+        },
+        "memory.peak": 1160486912
+      },
+      "validated_ii": 4,
+      "validation": "VALID_M_ABSTRACT_RA_WITNESS",
+      "validator_exit_code": 0,
+      "validator_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "validator_stdout_sha256": "af2f021a9f58c16573639fdbc010911cda6e6c24d1c063b4f541aa15379fe978",
+      "validator_wall_seconds": 0.06381136999993942,
+      "witness_sha256": "73083464420446d1df0416794f16de7016e4ae29cc32f8cc42bd3a9681560a51"
+    },
+    "s6-a1-gsm1-r4-d12-01": {
+      "adapter_claim": null,
+      "adapter_result_sha256": null,
+      "cleanup_seconds": 0.2179809029998978,
+      "comparison_eligible": false,
+      "completed_at": "2026-12-15T05:57:55.423159+00:00",
+      "dispatched_at": "2026-12-15T05:56:37.037426+00:00",
+      "evidence": "s6-a1-gsm1-r4-d12-01/result.json",
+      "execution_wall_seconds": 78.12249023800007,
+      "exit_code": -9,
+      "failure": null,
+      "manifest_sha256": "5e631883ea42f3a0d9ed5968168bbf2c1d52ca6f4fb50dd49b53a39aa22f826d",
+      "release_sha256": "ed26e5f99b93a11efe53ca5b55777f7ca05fd02b2eccdce4bd04561e5c6f4929",
+      "result_sha256": "70f708959ccf36fcdf767ba9ac3d46263565d35b4a22b82605cb04391f53a295",
+      "started_at": "2026-12-15T05:56:37.082632+00:00",
+      "status": "OOM",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "trial_id": "s6-a1-gsm1-r4-d12-01",
+      "usage": {
+        "cgroup.events": {
+          "frozen": 0,
+          "populated": 0
+        },
+        "cpu.stat": {
+          "core_sched.force_idle_usec": 0,
+          "system_usec": 3478610,
+          "usage_usec": 78090699,
+          "user_usec": 74612089
+        },
+        "memory.events": {
+          "high": 0,
+          "low": 0,
+          "max": 35,
+          "oom": 1,
+          "oom_group_kill": 0,
+          "oom_kill": 1
+        },
+        "memory.peak": 8589934592
+      },
+      "validated_ii": null,
+      "validation": "NOT_EVALUATED",
+      "validator_exit_code": null,
+      "validator_stderr_sha256": null,
+      "validator_stdout_sha256": null,
+      "validator_wall_seconds": null,
+      "witness_sha256": null
+    },
+    "s6-a1-gsm1-r4-v1-01": {
+      "adapter_claim": null,
+      "adapter_result_sha256": null,
+      "cleanup_seconds": 0.11754246899999998,
+      "comparison_eligible": false,
+      "completed_at": "2026-12-15T05:59:13.181004+00:00",
+      "dispatched_at": "2026-12-15T05:57:55.587659+00:00",
+      "evidence": "s6-a1-gsm1-r4-v1-01/result.json",
+      "execution_wall_seconds": 77.42304418799995,
+      "exit_code": -9,
+      "failure": null,
+      "manifest_sha256": "22f7c8dd92224771bc7bd3df1963cdb14812708a88247e15af2634def07aa8b5",
+      "release_sha256": "ed26e5f99b93a11efe53ca5b55777f7ca05fd02b2eccdce4bd04561e5c6f4929",
+      "result_sha256": "430c7559030b49a25a2c58eb0ae43436a5117803f54e8757f5dfb876deef4c47",
+      "started_at": "2026-12-15T05:57:55.640362+00:00",
+      "status": "OOM",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "trial_id": "s6-a1-gsm1-r4-v1-01",
+      "usage": {
+        "cgroup.events": {
+          "frozen": 0,
+          "populated": 0
+        },
+        "cpu.stat": {
+          "core_sched.force_idle_usec": 0,
+          "system_usec": 3628549,
+          "usage_usec": 77403713,
+          "user_usec": 73775164
+        },
+        "memory.events": {
+          "high": 0,
+          "low": 0,
+          "max": 35,
+          "oom": 1,
+          "oom_group_kill": 0,
+          "oom_kill": 1
+        },
+        "memory.peak": 8589934592
+      },
+      "validated_ii": null,
+      "validation": "NOT_EVALUATED",
+      "validator_exit_code": null,
+      "validator_stderr_sha256": null,
+      "validator_stdout_sha256": null,
+      "validator_wall_seconds": null,
+      "witness_sha256": null
+    },
+    "s6-a1-reverse-bits1-r10-c03-01": {
+      "adapter_claim": "MAPPED",
+      "adapter_result_sha256": "0e48199a811fe7ba112f00dab789477bbd54975bdf4a0b4ecb1324e77f26e6ef",
+      "cleanup_seconds": 0.21716690900007052,
+      "comparison_eligible": true,
+      "completed_at": "2026-12-15T05:54:09.787777+00:00",
+      "dispatched_at": "2026-12-15T05:54:08.847297+00:00",
+      "evidence": "s6-a1-reverse-bits1-r10-c03-01/result.json",
+      "execution_wall_seconds": 0.6111190699999725,
+      "exit_code": 0,
+      "failure": null,
+      "manifest_sha256": "b9bd4269435e515b586f2699c8b013a4b13dc234768588267c6e5a68e8c7d886",
+      "release_sha256": "ed26e5f99b93a11efe53ca5b55777f7ca05fd02b2eccdce4bd04561e5c6f4929",
+      "result_sha256": "63251948c58e3e92ca27c817cbf096405ec4f94939a72af019dfc53275d415e9",
+      "started_at": "2026-12-15T05:54:08.894093+00:00",
+      "status": "MAPPED",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "trial_id": "s6-a1-reverse-bits1-r10-c03-01",
+      "usage": {
+        "cgroup.events": {
+          "frozen": 0,
+          "populated": 0
+        },
+        "cpu.stat": {
+          "core_sched.force_idle_usec": 0,
+          "system_usec": 27983,
+          "usage_usec": 576661,
+          "user_usec": 548677
+        },
+        "memory.events": {
+          "high": 0,
+          "low": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_group_kill": 0,
+          "oom_kill": 0
+        },
+        "memory.peak": 72441856
+      },
+      "validated_ii": 3,
+      "validation": "VALID_M_ABSTRACT_RA_WITNESS",
+      "validator_exit_code": 0,
+      "validator_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "validator_stdout_sha256": "2b699c77a0f828ca0b72d2f980273f82b93e54342f94b5ee82d2a4533705159f",
+      "validator_wall_seconds": 0.06393695899998875,
+      "witness_sha256": "8a261e811c8dc40d85304e7d204665c676991c6dc69862800287548e64ae7fcb"
+    },
+    "s6-a1-reverse-bits1-r10-combined-01": {
+      "adapter_claim": "MAPPED",
+      "adapter_result_sha256": "20e1390b69cea3fd670e7a6cae65f0c33628a944aff0cb186131902803226791",
+      "cleanup_seconds": 0.11818252099999427,
+      "comparison_eligible": true,
+      "completed_at": "2026-12-15T05:53:53.136523+00:00",
+      "dispatched_at": "2026-12-15T05:53:52.394825+00:00",
+      "evidence": "s6-a1-reverse-bits1-r10-combined-01/result.json",
+      "execution_wall_seconds": 0.5092087059999812,
+      "exit_code": 0,
+      "failure": null,
+      "manifest_sha256": "1145b1119643ca672c8753d94b17a49eb36610fcafe293330e0589d3cff58573",
+      "release_sha256": "ed26e5f99b93a11efe53ca5b55777f7ca05fd02b2eccdce4bd04561e5c6f4929",
+      "result_sha256": "8477210f227925604e9e8195dec4b6417d9cbec0034c120a0e1c9710824b85e4",
+      "started_at": "2026-12-15T05:53:52.443635+00:00",
+      "status": "MAPPED",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "trial_id": "s6-a1-reverse-bits1-r10-combined-01",
+      "usage": {
+        "cgroup.events": {
+          "frozen": 0,
+          "populated": 0
+        },
+        "cpu.stat": {
+          "core_sched.force_idle_usec": 0,
+          "system_usec": 17999,
+          "usage_usec": 447996,
+          "user_usec": 429996
+        },
+        "memory.events": {
+          "high": 0,
+          "low": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_group_kill": 0,
+          "oom_kill": 0
+        },
+        "memory.peak": 55898112
+      },
+      "validated_ii": 3,
+      "validation": "VALID_M_ABSTRACT_RA_WITNESS",
+      "validator_exit_code": 0,
+      "validator_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "validator_stdout_sha256": "dfdad29b179265ffeca113e384ed061eacdebcf2104f7b0ff6a961b5b5ebb0ff",
+      "validator_wall_seconds": 0.06381004100001064,
+      "witness_sha256": "b445df393ca6e00f463cf6bbc85a80c98bd59885b387044003d47ad23a810990"
+    },
+    "s6-a1-reverse-bits1-r10-d12-01": {
+      "adapter_claim": "MAPPED",
+      "adapter_result_sha256": "736b305a8fc60d3d82e5d4f5a8401a880af0a80e963cddab060552195a6da9f9",
+      "cleanup_seconds": 0.06634264299998449,
+      "comparison_eligible": true,
+      "completed_at": "2026-12-15T05:54:21.721399+00:00",
+      "dispatched_at": "2026-12-15T05:54:09.952243+00:00",
+      "evidence": "s6-a1-reverse-bits1-r10-d12-01/result.json",
+      "execution_wall_seconds": 11.591108001000066,
+      "exit_code": 0,
+      "failure": null,
+      "manifest_sha256": "5b94c066ddadca3b32ba35005baa6d904a1574c79b4c70865bae962831673303",
+      "release_sha256": "ed26e5f99b93a11efe53ca5b55777f7ca05fd02b2eccdce4bd04561e5c6f4929",
+      "result_sha256": "229443d449ccf0d24a33c9dd6484e77bf44f5745b51aa4c8f86cd8d630adf5ba",
+      "started_at": "2026-12-15T05:54:09.997579+00:00",
+      "status": "MAPPED",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "trial_id": "s6-a1-reverse-bits1-r10-d12-01",
+      "usage": {
+        "cgroup.events": {
+          "frozen": 0,
+          "populated": 0
+        },
+        "cpu.stat": {
+          "core_sched.force_idle_usec": 0,
+          "system_usec": 588979,
+          "usage_usec": 11560600,
+          "user_usec": 10971620
+        },
+        "memory.events": {
+          "high": 0,
+          "low": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_group_kill": 0,
+          "oom_kill": 0
+        },
+        "memory.peak": 1342533632
+      },
+      "validated_ii": 3,
+      "validation": "VALID_M_ABSTRACT_RA_WITNESS",
+      "validator_exit_code": 0,
+      "validator_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "validator_stdout_sha256": "dfdad29b179265ffeca113e384ed061eacdebcf2104f7b0ff6a961b5b5ebb0ff",
+      "validator_wall_seconds": 0.06398754500003179,
+      "witness_sha256": "d3a625bcafca3a4f2dd7a5c8de18348a251d393509bb0322a3f06d818e505b65"
+    },
+    "s6-a1-reverse-bits1-r10-v1-01": {
+      "adapter_claim": "MAPPED",
+      "adapter_result_sha256": "778e7af24df84742b55d9417fc73c57dc90b5e33a556aab085766de27993f5cb",
+      "cleanup_seconds": 0.11777030599989757,
+      "comparison_eligible": true,
+      "completed_at": "2026-12-15T05:54:08.679914+00:00",
+      "dispatched_at": "2026-12-15T05:53:53.301608+00:00",
+      "evidence": "s6-a1-reverse-bits1-r10-v1-01/result.json",
+      "execution_wall_seconds": 15.147552957000016,
+      "exit_code": 0,
+      "failure": null,
+      "manifest_sha256": "dae6e6502a2a4c7cc1c974caf7eab59f93fd40b41816b024fc4ffb5a71566fa7",
+      "release_sha256": "ed26e5f99b93a11efe53ca5b55777f7ca05fd02b2eccdce4bd04561e5c6f4929",
+      "result_sha256": "b19bc4e9d835aabe856a35886e5641a046c1403acfe3fd09303c1ca01b883281",
+      "started_at": "2026-12-15T05:53:53.349399+00:00",
+      "status": "MAPPED",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "trial_id": "s6-a1-reverse-bits1-r10-v1-01",
+      "usage": {
+        "cgroup.events": {
+          "frozen": 0,
+          "populated": 0
+        },
+        "cpu.stat": {
+          "core_sched.force_idle_usec": 0,
+          "system_usec": 746950,
+          "usage_usec": 15091990,
+          "user_usec": 14345040
+        },
+        "memory.events": {
+          "high": 0,
+          "low": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_group_kill": 0,
+          "oom_kill": 0
+        },
+        "memory.peak": 1684803584
+      },
+      "validated_ii": 3,
+      "validation": "VALID_M_ABSTRACT_RA_WITNESS",
+      "validator_exit_code": 0,
+      "validator_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "validator_stdout_sha256": "2b699c77a0f828ca0b72d2f980273f82b93e54342f94b5ee82d2a4533705159f",
+      "validator_wall_seconds": 0.06380476899994392,
+      "witness_sha256": "b9b5ef78f783fdb2751d587336230a90cf1d6921f9a7d49b7207a17532fce753"
+    },
+    "s6-a1-reverse-bits1-r4-c03-01": {
+      "adapter_claim": "MAPPED",
+      "adapter_result_sha256": "c4481282cfa56366a74f08798a173770c4f153fe5d07bb55da2a99f8dd61204f",
+      "cleanup_seconds": 0.2166602349999991,
+      "comparison_eligible": true,
+      "completed_at": "2026-12-15T05:42:46.059185+00:00",
+      "dispatched_at": "2026-12-15T05:42:45.117773+00:00",
+      "evidence": "s6-a1-reverse-bits1-r4-c03-01/result.json",
+      "execution_wall_seconds": 0.6128780889999987,
+      "exit_code": 0,
+      "failure": null,
+      "manifest_sha256": "5705f1e7bf557815c82a47563fb122a79c0f1ce2785e8fda05ac9d21a6a2ddff",
+      "release_sha256": "ed26e5f99b93a11efe53ca5b55777f7ca05fd02b2eccdce4bd04561e5c6f4929",
+      "result_sha256": "50476b324a02e0f5623bc4766a947784b03f5384bac7c578af7e364dbf90e910",
+      "started_at": "2026-12-15T05:42:45.164380+00:00",
+      "status": "MAPPED",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "trial_id": "s6-a1-reverse-bits1-r4-c03-01",
+      "usage": {
+        "cgroup.events": {
+          "frozen": 0,
+          "populated": 0
+        },
+        "cpu.stat": {
+          "core_sched.force_idle_usec": 0,
+          "system_usec": 38072,
+          "usage_usec": 575098,
+          "user_usec": 537025
+        },
+        "memory.events": {
+          "high": 0,
+          "low": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_group_kill": 0,
+          "oom_kill": 0
+        },
+        "memory.peak": 72437760
+      },
+      "validated_ii": 3,
+      "validation": "VALID_M_ABSTRACT_RA_WITNESS",
+      "validator_exit_code": 0,
+      "validator_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "validator_stdout_sha256": "2b699c77a0f828ca0b72d2f980273f82b93e54342f94b5ee82d2a4533705159f",
+      "validator_wall_seconds": 0.06387585800000295,
+      "witness_sha256": "5eabaa5237103f4a06132d170affc3c5edb8819e790fe2edd5ac3920800471a5"
+    },
+    "s6-a1-reverse-bits1-r4-combined-01": {
+      "adapter_claim": "MAPPED",
+      "adapter_result_sha256": "49a944c952d2e54e6a75d6fdd4c6b4408d8d59defc0699e8f3bfbf4c7478b13d",
+      "cleanup_seconds": 0.1664701959999988,
+      "comparison_eligible": true,
+      "completed_at": "2026-12-15T05:42:46.961336+00:00",
+      "dispatched_at": "2026-12-15T05:42:46.219343+00:00",
+      "evidence": "s6-a1-reverse-bits1-r4-combined-01/result.json",
+      "execution_wall_seconds": 0.4654855009999963,
+      "exit_code": 0,
+      "failure": null,
+      "manifest_sha256": "193e11cc36751fe8e3f414728fdec64852bf3f81c9557999fc97ebcb50713bc6",
+      "release_sha256": "ed26e5f99b93a11efe53ca5b55777f7ca05fd02b2eccdce4bd04561e5c6f4929",
+      "result_sha256": "edb836d681a7482491e6f4285d08c38cf3e3c5c94ec4021a87d67ab5c6e0455e",
+      "started_at": "2026-12-15T05:42:46.264080+00:00",
+      "status": "MAPPED",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "trial_id": "s6-a1-reverse-bits1-r4-combined-01",
+      "usage": {
+        "cgroup.events": {
+          "frozen": 0,
+          "populated": 0
+        },
+        "cpu.stat": {
+          "core_sched.force_idle_usec": 0,
+          "system_usec": 22051,
+          "usage_usec": 444033,
+          "user_usec": 421981
+        },
+        "memory.events": {
+          "high": 0,
+          "low": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_group_kill": 0,
+          "oom_kill": 0
+        },
+        "memory.peak": 56156160
+      },
+      "validated_ii": 3,
+      "validation": "VALID_M_ABSTRACT_RA_WITNESS",
+      "validator_exit_code": 0,
+      "validator_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "validator_stdout_sha256": "dfdad29b179265ffeca113e384ed061eacdebcf2104f7b0ff6a961b5b5ebb0ff",
+      "validator_wall_seconds": 0.06380544600000349,
+      "witness_sha256": "0735a865175bda4f24160dad41c229edb7ce9e4f182943201c95d348e5bc08b7"
+    },
+    "s6-a1-reverse-bits1-r4-d12-01": {
+      "adapter_claim": "MAPPED",
+      "adapter_result_sha256": "55777d91be4755b12a2ff9cd44c70abf9adf5f1023393896a2560cc9518c40bf",
+      "cleanup_seconds": 0.21757983999999908,
+      "comparison_eligible": true,
+      "completed_at": "2026-12-15T05:42:44.954219+00:00",
+      "dispatched_at": "2026-12-15T05:42:32.983114+00:00",
+      "evidence": "s6-a1-reverse-bits1-r4-d12-01/result.json",
+      "execution_wall_seconds": 11.644597284999996,
+      "exit_code": 0,
+      "failure": null,
+      "manifest_sha256": "0144cc1b5536e8399d8ef4b663d94ebaf8eaff35d3e7533c0e8eb31a45ccc279",
+      "release_sha256": "ed26e5f99b93a11efe53ca5b55777f7ca05fd02b2eccdce4bd04561e5c6f4929",
+      "result_sha256": "95e6b0d60e9323f1f32b41cd4c8f76dfaa482eff2f001533f551d950e61e1078",
+      "started_at": "2026-12-15T05:42:33.026473+00:00",
+      "status": "MAPPED",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "trial_id": "s6-a1-reverse-bits1-r4-d12-01",
+      "usage": {
+        "cgroup.events": {
+          "frozen": 0,
+          "populated": 0
+        },
+        "cpu.stat": {
+          "core_sched.force_idle_usec": 0,
+          "system_usec": 554092,
+          "usage_usec": 11569921,
+          "user_usec": 11015829
+        },
+        "memory.events": {
+          "high": 0,
+          "low": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_group_kill": 0,
+          "oom_kill": 0
+        },
+        "memory.peak": 1342795776
+      },
+      "validated_ii": 3,
+      "validation": "VALID_M_ABSTRACT_RA_WITNESS",
+      "validator_exit_code": 0,
+      "validator_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "validator_stdout_sha256": "dfdad29b179265ffeca113e384ed061eacdebcf2104f7b0ff6a961b5b5ebb0ff",
+      "validator_wall_seconds": 0.06402774700000435,
+      "witness_sha256": "242419e96297809ff28247511aafb680c8602e6581f1f8b076111c2a5bb60604"
+    },
+    "s6-a1-reverse-bits1-r4-v1-01": {
+      "adapter_claim": "MAPPED",
+      "adapter_result_sha256": "d709936a89bf027ea8c991282d41cff46563c2a1554b4c73f5d2ed7ecf232ca1",
+      "cleanup_seconds": 0.11665962300000388,
+      "comparison_eligible": true,
+      "completed_at": "2026-12-15T05:43:02.496808+00:00",
+      "dispatched_at": "2026-12-15T05:42:47.122011+00:00",
+      "evidence": "s6-a1-reverse-bits1-r4-v1-01/result.json",
+      "execution_wall_seconds": 15.148416892999997,
+      "exit_code": 0,
+      "failure": null,
+      "manifest_sha256": "0f2c10e62099c71afbcca24f63bbce66053f2f04364c6079ef82e4b72498ceed",
+      "release_sha256": "ed26e5f99b93a11efe53ca5b55777f7ca05fd02b2eccdce4bd04561e5c6f4929",
+      "result_sha256": "a14df375771cf06b0fa5595e868450be1c60d51f4ac767c822a2fe5ab73977d0",
+      "started_at": "2026-12-15T05:42:47.166746+00:00",
+      "status": "MAPPED",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "trial_id": "s6-a1-reverse-bits1-r4-v1-01",
+      "usage": {
+        "cgroup.events": {
+          "frozen": 0,
+          "populated": 0
+        },
+        "cpu.stat": {
+          "core_sched.force_idle_usec": 0,
+          "system_usec": 741982,
+          "usage_usec": 15105634,
+          "user_usec": 14363652
+        },
+        "memory.events": {
+          "high": 0,
+          "low": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_group_kill": 0,
+          "oom_kill": 0
+        },
+        "memory.peak": 1684480000
+      },
+      "validated_ii": 3,
+      "validation": "VALID_M_ABSTRACT_RA_WITNESS",
+      "validator_exit_code": 0,
+      "validator_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "validator_stdout_sha256": "2b699c77a0f828ca0b72d2f980273f82b93e54342f94b5ee82d2a4533705159f",
+      "validator_wall_seconds": 0.06376013900000999,
+      "witness_sha256": "821bbe4b7bcc90fc2e3a4d328762c74c8f9e9194abf2afe33e1dc555a5a2a1da"
+    },
+    "s6-a1-sha-transform1-r10-c03-01": {
+      "adapter_claim": "MAPPED",
+      "adapter_result_sha256": "f7972fdd29a2d66ca5666921a7dfa4c1117fc9d1b5796a0c4be2b1a2fb2d4e28",
+      "cleanup_seconds": 0.06717001199990591,
+      "comparison_eligible": true,
+      "completed_at": "2026-12-15T06:07:08.321367+00:00",
+      "dispatched_at": "2026-12-15T06:06:59.359213+00:00",
+      "evidence": "s6-a1-sha-transform1-r10-c03-01/result.json",
+      "execution_wall_seconds": 8.7775141420002,
+      "exit_code": 0,
+      "failure": null,
+      "manifest_sha256": "0d49d19678d000e0dc442ea0131531ffec4a81c6d6c19e3fb031449ebc8aac93",
+      "release_sha256": "ed26e5f99b93a11efe53ca5b55777f7ca05fd02b2eccdce4bd04561e5c6f4929",
+      "result_sha256": "7f8b1aed2e9ff16f2b68e2466454a5c509fb34039f99e4ce73bfbf8bdf6be3e6",
+      "started_at": "2026-12-15T06:06:59.410648+00:00",
+      "status": "MAPPED",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "trial_id": "s6-a1-sha-transform1-r10-c03-01",
+      "usage": {
+        "cgroup.events": {
+          "frozen": 0,
+          "populated": 0
+        },
+        "cpu.stat": {
+          "core_sched.force_idle_usec": 0,
+          "system_usec": 401977,
+          "usage_usec": 8757519,
+          "user_usec": 8355541
+        },
+        "memory.events": {
+          "high": 0,
+          "low": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_group_kill": 0,
+          "oom_kill": 0
+        },
+        "memory.peak": 745152512
+      },
+      "validated_ii": 3,
+      "validation": "VALID_M_ABSTRACT_RA_WITNESS",
+      "validator_exit_code": 0,
+      "validator_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "validator_stdout_sha256": "7cdc70013f8f485526a54e3a5215e05b309fe3875a10d8c6b6a856d7bce29f8a",
+      "validator_wall_seconds": 0.0639506170000459,
+      "witness_sha256": "40c81405e89d64e50b8e2248d724e0de4a5a935b1539106ab4832d7a3641e84c"
+    },
+    "s6-a1-sha-transform1-r10-combined-01": {
+      "adapter_claim": "MAPPED",
+      "adapter_result_sha256": "8bd2b80512a3d13ddce19ba6816fecc837c9f792a7dbc0953c2877873a86b5c0",
+      "cleanup_seconds": 0.21710951599993678,
+      "comparison_eligible": true,
+      "completed_at": "2026-12-15T06:06:59.192956+00:00",
+      "dispatched_at": "2026-12-15T06:06:53.229043+00:00",
+      "evidence": "s6-a1-sha-transform1-r10-combined-01/result.json",
+      "execution_wall_seconds": 5.626091805999977,
+      "exit_code": 0,
+      "failure": null,
+      "manifest_sha256": "1913613aceed6a5e3bb5074ffd04b1d23491d1a0c71e2d82e306d5e16cfc25d1",
+      "release_sha256": "ed26e5f99b93a11efe53ca5b55777f7ca05fd02b2eccdce4bd04561e5c6f4929",
+      "result_sha256": "68397a91334980a446a3c1fd8b779d283046aef79b7e9fada4bd2a69520d6d96",
+      "started_at": "2026-12-15T06:06:53.275860+00:00",
+      "status": "MAPPED",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "trial_id": "s6-a1-sha-transform1-r10-combined-01",
+      "usage": {
+        "cgroup.events": {
+          "frozen": 0,
+          "populated": 0
+        },
+        "cpu.stat": {
+          "core_sched.force_idle_usec": 0,
+          "system_usec": 327004,
+          "usage_usec": 5609073,
+          "user_usec": 5282069
+        },
+        "memory.events": {
+          "high": 0,
+          "low": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_group_kill": 0,
+          "oom_kill": 0
+        },
+        "memory.peak": 594538496
+      },
+      "validated_ii": 3,
+      "validation": "VALID_M_ABSTRACT_RA_WITNESS",
+      "validator_exit_code": 0,
+      "validator_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "validator_stdout_sha256": "7cdc70013f8f485526a54e3a5215e05b309fe3875a10d8c6b6a856d7bce29f8a",
+      "validator_wall_seconds": 0.06412773200008814,
+      "witness_sha256": "a8599499f567ac4cd31a06a0a518b20aec820c92b1e42bcfd8193b6ef2ebba2b"
+    },
+    "s6-a1-sha-transform1-r10-d12-01": {
+      "adapter_claim": "MAPPED",
+      "adapter_result_sha256": "fd05de8a5befb789b59a2e4297eea952f76c509575c3ed8a83e2d66bb0c695a8",
+      "cleanup_seconds": 0.1683855900000708,
+      "comparison_eligible": true,
+      "completed_at": "2026-12-15T06:07:14.441722+00:00",
+      "dispatched_at": "2026-12-15T06:07:08.484629+00:00",
+      "evidence": "s6-a1-sha-transform1-r10-d12-01/result.json",
+      "execution_wall_seconds": 5.672244152999838,
+      "exit_code": 0,
+      "failure": null,
+      "manifest_sha256": "6be88a32eebdcaee22dd684fa5fcffa95b6d8c000743c64764f8fe300cb21e04",
+      "release_sha256": "ed26e5f99b93a11efe53ca5b55777f7ca05fd02b2eccdce4bd04561e5c6f4929",
+      "result_sha256": "96c6e2486d967447b86084ac86101729666cd7c5172f486796d9887d2bc284c7",
+      "started_at": "2026-12-15T06:07:08.535455+00:00",
+      "status": "MAPPED",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "trial_id": "s6-a1-sha-transform1-r10-d12-01",
+      "usage": {
+        "cgroup.events": {
+          "frozen": 0,
+          "populated": 0
+        },
+        "cpu.stat": {
+          "core_sched.force_idle_usec": 0,
+          "system_usec": 279124,
+          "usage_usec": 5636519,
+          "user_usec": 5357394
+        },
+        "memory.events": {
+          "high": 0,
+          "low": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_group_kill": 0,
+          "oom_kill": 0
+        },
+        "memory.peak": 594890752
+      },
+      "validated_ii": 3,
+      "validation": "VALID_M_ABSTRACT_RA_WITNESS",
+      "validator_exit_code": 0,
+      "validator_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "validator_stdout_sha256": "7cdc70013f8f485526a54e3a5215e05b309fe3875a10d8c6b6a856d7bce29f8a",
+      "validator_wall_seconds": 0.06387109799993596,
+      "witness_sha256": "a8599499f567ac4cd31a06a0a518b20aec820c92b1e42bcfd8193b6ef2ebba2b"
+    },
+    "s6-a1-sha-transform1-r10-v1-01": {
+      "adapter_claim": "MAPPED",
+      "adapter_result_sha256": "658914fb95052e949601bd7ce21dfe29ed74e8d7f6c934900af2e683fffc7d26",
+      "cleanup_seconds": 0.06811182600017673,
+      "comparison_eligible": true,
+      "completed_at": "2026-12-15T06:07:23.569074+00:00",
+      "dispatched_at": "2026-12-15T06:07:14.608498+00:00",
+      "evidence": "s6-a1-sha-transform1-r10-v1-01/result.json",
+      "execution_wall_seconds": 8.77848340699984,
+      "exit_code": 0,
+      "failure": null,
+      "manifest_sha256": "647a802bc66a4344c3c25dddf20424b2d084f24125e0c559e5b67a0a473fbc87",
+      "release_sha256": "ed26e5f99b93a11efe53ca5b55777f7ca05fd02b2eccdce4bd04561e5c6f4929",
+      "result_sha256": "e5db2fdc3d94121d7f2ef9722405665e84a923e42dc3fb8113cf6ac39e5efc79",
+      "started_at": "2026-12-15T06:07:14.656003+00:00",
+      "status": "MAPPED",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "trial_id": "s6-a1-sha-transform1-r10-v1-01",
+      "usage": {
+        "cgroup.events": {
+          "frozen": 0,
+          "populated": 0
+        },
+        "cpu.stat": {
+          "core_sched.force_idle_usec": 0,
+          "system_usec": 368991,
+          "usage_usec": 8758789,
+          "user_usec": 8389798
+        },
+        "memory.events": {
+          "high": 0,
+          "low": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_group_kill": 0,
+          "oom_kill": 0
+        },
+        "memory.peak": 745144320
+      },
+      "validated_ii": 3,
+      "validation": "VALID_M_ABSTRACT_RA_WITNESS",
+      "validator_exit_code": 0,
+      "validator_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "validator_stdout_sha256": "7cdc70013f8f485526a54e3a5215e05b309fe3875a10d8c6b6a856d7bce29f8a",
+      "validator_wall_seconds": 0.06396356999994168,
+      "witness_sha256": "40c81405e89d64e50b8e2248d724e0de4a5a935b1539106ab4832d7a3641e84c"
+    },
+    "s6-a1-sha-transform1-r4-c03-01": {
+      "adapter_claim": "MAPPED",
+      "adapter_result_sha256": "99a60849028fcd8778924f9696d923ed182a8b468bbed2d1b9d7192c8906c8a2",
+      "cleanup_seconds": 0.0666447680000033,
+      "comparison_eligible": true,
+      "completed_at": "2026-12-15T05:46:05.997759+00:00",
+      "dispatched_at": "2026-12-15T05:45:57.036575+00:00",
+      "evidence": "s6-a1-sha-transform1-r4-c03-01/result.json",
+      "execution_wall_seconds": 8.782939147999969,
+      "exit_code": 0,
+      "failure": null,
+      "manifest_sha256": "20b216e2f823ed6ad3c58059cca384d4889b9bcd1a4a998a981bb772c1c2798b",
+      "release_sha256": "ed26e5f99b93a11efe53ca5b55777f7ca05fd02b2eccdce4bd04561e5c6f4929",
+      "result_sha256": "cc35a8e70384ad295b00fafc1d92f3de26fe4ed2a15f648f738151d64bcfaf89",
+      "started_at": "2026-12-15T05:45:57.082584+00:00",
+      "status": "MAPPED",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "trial_id": "s6-a1-sha-transform1-r4-c03-01",
+      "usage": {
+        "cgroup.events": {
+          "frozen": 0,
+          "populated": 0
+        },
+        "cpu.stat": {
+          "core_sched.force_idle_usec": 0,
+          "system_usec": 350026,
+          "usage_usec": 8741660,
+          "user_usec": 8391634
+        },
+        "memory.events": {
+          "high": 0,
+          "low": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_group_kill": 0,
+          "oom_kill": 0
+        },
+        "memory.peak": 745357312
+      },
+      "validated_ii": 3,
+      "validation": "VALID_M_ABSTRACT_RA_WITNESS",
+      "validator_exit_code": 0,
+      "validator_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "validator_stdout_sha256": "7cdc70013f8f485526a54e3a5215e05b309fe3875a10d8c6b6a856d7bce29f8a",
+      "validator_wall_seconds": 0.06393072500003427,
+      "witness_sha256": "c66e64c08092fb856759d20b81d43aa0d8742ddc070041f9ffa041bcc3d064b1"
+    },
+    "s6-a1-sha-transform1-r4-combined-01": {
+      "adapter_claim": "MAPPED",
+      "adapter_result_sha256": "aee1161080e3edccf29b016eb2b6438643060a406c9b1fe86b4639e241cd688a",
+      "cleanup_seconds": 0.11631518000001506,
+      "comparison_eligible": true,
+      "completed_at": "2026-12-15T05:46:12.118903+00:00",
+      "dispatched_at": "2026-12-15T05:46:06.163490+00:00",
+      "evidence": "s6-a1-sha-transform1-r4-combined-01/result.json",
+      "execution_wall_seconds": 5.72520803499998,
+      "exit_code": 0,
+      "failure": null,
+      "manifest_sha256": "4f606cc12f7fb3011e601ed4868b66df37d0258e4471236d63d713cb500390a7",
+      "release_sha256": "ed26e5f99b93a11efe53ca5b55777f7ca05fd02b2eccdce4bd04561e5c6f4929",
+      "result_sha256": "f58697518eb2f45e243282086f385004e4cf719e0000baac590a4b7a621bcbb2",
+      "started_at": "2026-12-15T05:46:06.212035+00:00",
+      "status": "MAPPED",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "trial_id": "s6-a1-sha-transform1-r4-combined-01",
+      "usage": {
+        "cgroup.events": {
+          "frozen": 0,
+          "populated": 0
+        },
+        "cpu.stat": {
+          "core_sched.force_idle_usec": 0,
+          "system_usec": 304914,
+          "usage_usec": 5676411,
+          "user_usec": 5371496
+        },
+        "memory.events": {
+          "high": 0,
+          "low": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_group_kill": 0,
+          "oom_kill": 0
+        },
+        "memory.peak": 594587648
+      },
+      "validated_ii": 3,
+      "validation": "VALID_M_ABSTRACT_RA_WITNESS",
+      "validator_exit_code": 0,
+      "validator_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "validator_stdout_sha256": "7cdc70013f8f485526a54e3a5215e05b309fe3875a10d8c6b6a856d7bce29f8a",
+      "validator_wall_seconds": 0.06421761299998252,
+      "witness_sha256": "1cd2a58534b1e9469928a1eae7cc88790717f049ca671237b4c567ec8c6f35ac"
+    },
+    "s6-a1-sha-transform1-r4-d12-01": {
+      "adapter_claim": "MAPPED",
+      "adapter_result_sha256": "41aa7eea2ba986ed1b2cc88c44fd50adadb7139292a212ac775ac6d146b23715",
+      "cleanup_seconds": 0.16686027200000808,
+      "comparison_eligible": true,
+      "completed_at": "2026-12-15T05:45:56.875258+00:00",
+      "dispatched_at": "2026-12-15T05:45:50.919859+00:00",
+      "evidence": "s6-a1-sha-transform1-r4-d12-01/result.json",
+      "execution_wall_seconds": 5.675129611999978,
+      "exit_code": 0,
+      "failure": null,
+      "manifest_sha256": "042ef2d7883600bafee75fc8b9590072d508b49ee92ea955e75311540cd40471",
+      "release_sha256": "ed26e5f99b93a11efe53ca5b55777f7ca05fd02b2eccdce4bd04561e5c6f4929",
+      "result_sha256": "d98282a8c8add3b84dca060e6cfd3d0b4cfffdcaa4a8ddcfe2f01f03197bc208",
+      "started_at": "2026-12-15T05:45:50.967847+00:00",
+      "status": "MAPPED",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "trial_id": "s6-a1-sha-transform1-r4-d12-01",
+      "usage": {
+        "cgroup.events": {
+          "frozen": 0,
+          "populated": 0
+        },
+        "cpu.stat": {
+          "core_sched.force_idle_usec": 0,
+          "system_usec": 295995,
+          "usage_usec": 5651922,
+          "user_usec": 5355926
+        },
+        "memory.events": {
+          "high": 0,
+          "low": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_group_kill": 0,
+          "oom_kill": 0
+        },
+        "memory.peak": 594640896
+      },
+      "validated_ii": 3,
+      "validation": "VALID_M_ABSTRACT_RA_WITNESS",
+      "validator_exit_code": 0,
+      "validator_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "validator_stdout_sha256": "7cdc70013f8f485526a54e3a5215e05b309fe3875a10d8c6b6a856d7bce29f8a",
+      "validator_wall_seconds": 0.06381812100002549,
+      "witness_sha256": "1cd2a58534b1e9469928a1eae7cc88790717f049ca671237b4c567ec8c6f35ac"
+    },
+    "s6-a1-sha-transform1-r4-v1-01": {
+      "adapter_claim": "MAPPED",
+      "adapter_result_sha256": "df79df4a3ba901cb0b78ef62c1c56c6480ce7c16a7f6338ddbc16e4de1f881b7",
+      "cleanup_seconds": 0.16643052799997804,
+      "comparison_eligible": true,
+      "completed_at": "2026-12-15T05:46:22.041043+00:00",
+      "dispatched_at": "2026-12-15T05:46:12.279343+00:00",
+      "evidence": "s6-a1-sha-transform1-r4-v1-01/result.json",
+      "execution_wall_seconds": 9.486082783000029,
+      "exit_code": 0,
+      "failure": null,
+      "manifest_sha256": "89347806539f39fe6f456389c89c96539f1df294e20942413f8940f11c56c251",
+      "release_sha256": "ed26e5f99b93a11efe53ca5b55777f7ca05fd02b2eccdce4bd04561e5c6f4929",
+      "result_sha256": "1be826207c008d01958d4acb827ec0d2754f3f89a80f3d735bc543d8db25c328",
+      "started_at": "2026-12-15T05:46:12.323289+00:00",
+      "status": "MAPPED",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "trial_id": "s6-a1-sha-transform1-r4-v1-01",
+      "usage": {
+        "cgroup.events": {
+          "frozen": 0,
+          "populated": 0
+        },
+        "cpu.stat": {
+          "core_sched.force_idle_usec": 0,
+          "system_usec": 337942,
+          "usage_usec": 9461377,
+          "user_usec": 9123435
+        },
+        "memory.events": {
+          "high": 0,
+          "low": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_group_kill": 0,
+          "oom_kill": 0
+        },
+        "memory.peak": 745349120
+      },
+      "validated_ii": 3,
+      "validation": "VALID_M_ABSTRACT_RA_WITNESS",
+      "validator_exit_code": 0,
+      "validator_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "validator_stdout_sha256": "7cdc70013f8f485526a54e3a5215e05b309fe3875a10d8c6b6a856d7bce29f8a",
+      "validator_wall_seconds": 0.06390801899999587,
+      "witness_sha256": "c66e64c08092fb856759d20b81d43aa0d8742ddc070041f9ffa041bcc3d064b1"
+    },
+    "s6-a1-sha11-r10-c03-01": {
+      "adapter_claim": null,
+      "adapter_result_sha256": null,
+      "cleanup_seconds": 0.1678305509999518,
+      "comparison_eligible": false,
+      "completed_at": "2026-12-15T06:02:58.742161+00:00",
+      "dispatched_at": "2026-12-15T06:01:38.554285+00:00",
+      "evidence": "s6-a1-sha11-r10-c03-01/result.json",
+      "execution_wall_seconds": 79.97292861699998,
+      "exit_code": -9,
+      "failure": null,
+      "manifest_sha256": "e5e3d790384d7258f741a6fa36ed4918979528f926ffff4efab90c5ec1ecc615",
+      "release_sha256": "ed26e5f99b93a11efe53ca5b55777f7ca05fd02b2eccdce4bd04561e5c6f4929",
+      "result_sha256": "a7a30dcff0b99e77d891d8c0142d1e2eb59b0988a20a58fa816198470d53dcd3",
+      "started_at": "2026-12-15T06:01:38.601337+00:00",
+      "status": "OOM",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "trial_id": "s6-a1-sha11-r10-c03-01",
+      "usage": {
+        "cgroup.events": {
+          "frozen": 0,
+          "populated": 0
+        },
+        "cpu.stat": {
+          "core_sched.force_idle_usec": 0,
+          "system_usec": 3685488,
+          "usage_usec": 79952597,
+          "user_usec": 76267108
+        },
+        "memory.events": {
+          "high": 0,
+          "low": 0,
+          "max": 35,
+          "oom": 1,
+          "oom_group_kill": 0,
+          "oom_kill": 1
+        },
+        "memory.peak": 8589934592
+      },
+      "validated_ii": null,
+      "validation": "NOT_EVALUATED",
+      "validator_exit_code": null,
+      "validator_stderr_sha256": null,
+      "validator_stdout_sha256": null,
+      "validator_wall_seconds": null,
+      "witness_sha256": null
+    },
+    "s6-a1-sha11-r10-combined-01": {
+      "adapter_claim": null,
+      "adapter_result_sha256": null,
+      "cleanup_seconds": 0.1684611919999952,
+      "comparison_eligible": false,
+      "completed_at": "2026-12-15T06:05:33.299731+00:00",
+      "dispatched_at": "2026-12-15T06:04:16.309973+00:00",
+      "evidence": "s6-a1-sha11-r10-combined-01/result.json",
+      "execution_wall_seconds": 76.76520327200001,
+      "exit_code": -9,
+      "failure": null,
+      "manifest_sha256": "c765896661a6b1cd842c02928c6740db6d0b0fbfc4595daff03abaf05d101f3a",
+      "release_sha256": "ed26e5f99b93a11efe53ca5b55777f7ca05fd02b2eccdce4bd04561e5c6f4929",
+      "result_sha256": "e04c63128d4e7da9e161b690d55d08e68a24414470f4180762567f5e7cbd6b2c",
+      "started_at": "2026-12-15T06:04:16.366031+00:00",
+      "status": "OOM",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "trial_id": "s6-a1-sha11-r10-combined-01",
+      "usage": {
+        "cgroup.events": {
+          "frozen": 0,
+          "populated": 0
+        },
+        "cpu.stat": {
+          "core_sched.force_idle_usec": 0,
+          "system_usec": 3477662,
+          "usage_usec": 76709613,
+          "user_usec": 73231950
+        },
+        "memory.events": {
+          "high": 0,
+          "low": 0,
+          "max": 35,
+          "oom": 1,
+          "oom_group_kill": 0,
+          "oom_kill": 1
+        },
+        "memory.peak": 8589934592
+      },
+      "validated_ii": null,
+      "validation": "NOT_EVALUATED",
+      "validator_exit_code": null,
+      "validator_stderr_sha256": null,
+      "validator_stdout_sha256": null,
+      "validator_wall_seconds": null,
+      "witness_sha256": null
+    },
+    "s6-a1-sha11-r10-d12-01": {
+      "adapter_claim": null,
+      "adapter_result_sha256": null,
+      "cleanup_seconds": 0.1192683679998936,
+      "comparison_eligible": false,
+      "completed_at": "2026-12-15T06:04:16.141318+00:00",
+      "dispatched_at": "2026-12-15T06:02:58.908228+00:00",
+      "evidence": "s6-a1-sha11-r10-d12-01/result.json",
+      "execution_wall_seconds": 77.06524948600008,
+      "exit_code": -9,
+      "failure": null,
+      "manifest_sha256": "010181327fa8d177598a1ac80890f856da36000eb3c16e77d4c8f34355dea526",
+      "release_sha256": "ed26e5f99b93a11efe53ca5b55777f7ca05fd02b2eccdce4bd04561e5c6f4929",
+      "result_sha256": "517de796b7964c4ad54f13786515bad550fea93f3128674b3b6c1546227d1458",
+      "started_at": "2026-12-15T06:02:58.956747+00:00",
+      "status": "OOM",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "trial_id": "s6-a1-sha11-r10-d12-01",
+      "usage": {
+        "cgroup.events": {
+          "frozen": 0,
+          "populated": 0
+        },
+        "cpu.stat": {
+          "core_sched.force_idle_usec": 0,
+          "system_usec": 3465598,
+          "usage_usec": 77004294,
+          "user_usec": 73538696
+        },
+        "memory.events": {
+          "high": 0,
+          "low": 0,
+          "max": 35,
+          "oom": 1,
+          "oom_group_kill": 0,
+          "oom_kill": 1
+        },
+        "memory.peak": 8589934592
+      },
+      "validated_ii": null,
+      "validation": "NOT_EVALUATED",
+      "validator_exit_code": null,
+      "validator_stderr_sha256": null,
+      "validator_stdout_sha256": null,
+      "validator_wall_seconds": null,
+      "witness_sha256": null
+    },
+    "s6-a1-sha11-r10-v1-01": {
+      "adapter_claim": null,
+      "adapter_result_sha256": null,
+      "cleanup_seconds": 0.01321062199986045,
+      "comparison_eligible": false,
+      "completed_at": "2026-12-15T06:06:53.051966+00:00",
+      "dispatched_at": "2026-12-15T06:05:33.464417+00:00",
+      "evidence": "s6-a1-sha11-r10-v1-01/result.json",
+      "execution_wall_seconds": 79.52674751400014,
+      "exit_code": -9,
+      "failure": null,
+      "manifest_sha256": "982543c6a3f33719bf9d1a2d5db5d87944a323c3d40818658979bd6c2c52563c",
+      "release_sha256": "ed26e5f99b93a11efe53ca5b55777f7ca05fd02b2eccdce4bd04561e5c6f4929",
+      "result_sha256": "22883d6cabefddf995cfe1ad4da23bb541d999e8e3130b46734a910c229078b2",
+      "started_at": "2026-12-15T06:05:33.511985+00:00",
+      "status": "OOM",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "trial_id": "s6-a1-sha11-r10-v1-01",
+      "usage": {
+        "cgroup.events": {
+          "frozen": 0,
+          "populated": 0
+        },
+        "cpu.stat": {
+          "core_sched.force_idle_usec": 0,
+          "system_usec": 3623542,
+          "usage_usec": 79497902,
+          "user_usec": 75874360
+        },
+        "memory.events": {
+          "high": 0,
+          "low": 0,
+          "max": 35,
+          "oom": 1,
+          "oom_group_kill": 0,
+          "oom_kill": 1
+        },
+        "memory.peak": 8589934592
+      },
+      "validated_ii": null,
+      "validation": "NOT_EVALUATED",
+      "validator_exit_code": null,
+      "validator_stderr_sha256": null,
+      "validator_stdout_sha256": null,
+      "validator_wall_seconds": null,
+      "witness_sha256": null
+    },
+    "s6-a1-sha11-r4-c03-01": {
+      "adapter_claim": null,
+      "adapter_result_sha256": null,
+      "cleanup_seconds": 0.11774372200000016,
+      "comparison_eligible": false,
+      "completed_at": "2026-12-15T05:49:57.961311+00:00",
+      "dispatched_at": "2026-12-15T05:48:38.168644+00:00",
+      "evidence": "s6-a1-sha11-r4-c03-01/result.json",
+      "execution_wall_seconds": 79.629008065,
+      "exit_code": -9,
+      "failure": null,
+      "manifest_sha256": "c40e5be49c763303fd6a7e99e5c05bfd55f42a33c04af1e0f69d4e9a9ff08154",
+      "release_sha256": "ed26e5f99b93a11efe53ca5b55777f7ca05fd02b2eccdce4bd04561e5c6f4929",
+      "result_sha256": "d2c1a0947ec34f08b5ddf9d519a0edbffb5490804ef56125a96cccdc7d7b0dbb",
+      "started_at": "2026-12-15T05:48:38.214504+00:00",
+      "status": "OOM",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "trial_id": "s6-a1-sha11-r4-c03-01",
+      "usage": {
+        "cgroup.events": {
+          "frozen": 0,
+          "populated": 0
+        },
+        "cpu.stat": {
+          "core_sched.force_idle_usec": 0,
+          "system_usec": 3570587,
+          "usage_usec": 79578087,
+          "user_usec": 76007499
+        },
+        "memory.events": {
+          "high": 0,
+          "low": 0,
+          "max": 35,
+          "oom": 1,
+          "oom_group_kill": 0,
+          "oom_kill": 1
+        },
+        "memory.peak": 8589934592
+      },
+      "validated_ii": null,
+      "validation": "NOT_EVALUATED",
+      "validator_exit_code": null,
+      "validator_stderr_sha256": null,
+      "validator_stdout_sha256": null,
+      "validator_wall_seconds": null,
+      "witness_sha256": null
+    },
+    "s6-a1-sha11-r4-combined-01": {
+      "adapter_claim": null,
+      "adapter_result_sha256": null,
+      "cleanup_seconds": 0.035805090999929234,
+      "comparison_eligible": false,
+      "completed_at": "2026-12-15T05:51:14.920140+00:00",
+      "dispatched_at": "2026-12-15T05:49:58.121524+00:00",
+      "evidence": "s6-a1-sha11-r4-combined-01/result.json",
+      "execution_wall_seconds": 76.71513587200002,
+      "exit_code": -9,
+      "failure": null,
+      "manifest_sha256": "72fed651b0d832b565c771f40efa1bf742c74e76c2f1dc4489dc59d085a7f77a",
+      "release_sha256": "ed26e5f99b93a11efe53ca5b55777f7ca05fd02b2eccdce4bd04561e5c6f4929",
+      "result_sha256": "2d253c13c94d7871a08817995e82c0dab6baa2a36a957dc9e20e357bf19f9cf9",
+      "started_at": "2026-12-15T05:49:58.169159+00:00",
+      "status": "OOM",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "trial_id": "s6-a1-sha11-r4-combined-01",
+      "usage": {
+        "cgroup.events": {
+          "frozen": 0,
+          "populated": 0
+        },
+        "cpu.stat": {
+          "core_sched.force_idle_usec": 0,
+          "system_usec": 3358625,
+          "usage_usec": 76698293,
+          "user_usec": 73339667
+        },
+        "memory.events": {
+          "high": 0,
+          "low": 0,
+          "max": 35,
+          "oom": 1,
+          "oom_group_kill": 0,
+          "oom_kill": 1
+        },
+        "memory.peak": 8589934592
+      },
+      "validated_ii": null,
+      "validation": "NOT_EVALUATED",
+      "validator_exit_code": null,
+      "validator_stderr_sha256": null,
+      "validator_stdout_sha256": null,
+      "validator_wall_seconds": null,
+      "witness_sha256": null
+    },
+    "s6-a1-sha11-r4-d12-01": {
+      "adapter_claim": null,
+      "adapter_result_sha256": null,
+      "cleanup_seconds": 0.16837562299997444,
+      "comparison_eligible": false,
+      "completed_at": "2026-12-15T05:52:32.268011+00:00",
+      "dispatched_at": "2026-12-15T05:51:15.079240+00:00",
+      "evidence": "s6-a1-sha11-r4-d12-01/result.json",
+      "execution_wall_seconds": 76.97448994600006,
+      "exit_code": -9,
+      "failure": null,
+      "manifest_sha256": "321350ea0ec1d4ce99467b1094a488b021046d9bc367ae964c971962eaecb824",
+      "release_sha256": "ed26e5f99b93a11efe53ca5b55777f7ca05fd02b2eccdce4bd04561e5c6f4929",
+      "result_sha256": "c63edd780f044c23139f9db5795f868dc8f6936f5d9779c9b1b16ba42edcad80",
+      "started_at": "2026-12-15T05:51:15.125083+00:00",
+      "status": "OOM",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "trial_id": "s6-a1-sha11-r4-d12-01",
+      "usage": {
+        "cgroup.events": {
+          "frozen": 0,
+          "populated": 0
+        },
+        "cpu.stat": {
+          "core_sched.force_idle_usec": 0,
+          "system_usec": 3399524,
+          "usage_usec": 76923864,
+          "user_usec": 73524340
+        },
+        "memory.events": {
+          "high": 0,
+          "low": 0,
+          "max": 35,
+          "oom": 1,
+          "oom_group_kill": 0,
+          "oom_kill": 1
+        },
+        "memory.peak": 8589934592
+      },
+      "validated_ii": null,
+      "validation": "NOT_EVALUATED",
+      "validator_exit_code": null,
+      "validator_stderr_sha256": null,
+      "validator_stdout_sha256": null,
+      "validator_wall_seconds": null,
+      "witness_sha256": null
+    },
+    "s6-a1-sha11-r4-v1-01": {
+      "adapter_claim": null,
+      "adapter_result_sha256": null,
+      "cleanup_seconds": 0.2190218040000218,
+      "comparison_eligible": false,
+      "completed_at": "2026-12-15T05:53:52.232553+00:00",
+      "dispatched_at": "2026-12-15T05:52:32.428133+00:00",
+      "evidence": "s6-a1-sha11-r4-v1-01/result.json",
+      "execution_wall_seconds": 79.53666483899997,
+      "exit_code": -9,
+      "failure": null,
+      "manifest_sha256": "b08e384fef6f8ebb9d8f2adf65ae09799d2c6a9f051855fe71dbc8126c2f7707",
+      "release_sha256": "ed26e5f99b93a11efe53ca5b55777f7ca05fd02b2eccdce4bd04561e5c6f4929",
+      "result_sha256": "88821b10420a1b2ffed1dcf0206e46f1c105447338cb0c7df129bd0ae1e4195f",
+      "started_at": "2026-12-15T05:52:32.476791+00:00",
+      "status": "OOM",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "trial_id": "s6-a1-sha11-r4-v1-01",
+      "usage": {
+        "cgroup.events": {
+          "frozen": 0,
+          "populated": 0
+        },
+        "cpu.stat": {
+          "core_sched.force_idle_usec": 0,
+          "system_usec": 3561558,
+          "usage_usec": 79496469,
+          "user_usec": 75934911
+        },
+        "memory.events": {
+          "high": 0,
+          "low": 0,
+          "max": 35,
+          "oom": 1,
+          "oom_group_kill": 0,
+          "oom_kill": 1
+        },
+        "memory.peak": 8589934592
+      },
+      "validated_ii": null,
+      "validation": "NOT_EVALUATED",
+      "validator_exit_code": null,
+      "validator_stderr_sha256": null,
+      "validator_stdout_sha256": null,
+      "validator_wall_seconds": null,
+      "witness_sha256": null
+    },
+    "s6-a1-stringsearch1-r10-c03-01": {
+      "adapter_claim": "MAPPED",
+      "adapter_result_sha256": "8bcd9f6864c9ee70df9c37fb114c237d1af37e8564daba8b270042571f881d31",
+      "cleanup_seconds": 0.16765845899999476,
+      "comparison_eligible": true,
+      "completed_at": "2026-12-15T05:44:19.548757+00:00",
+      "dispatched_at": "2026-12-15T05:44:18.005817+00:00",
+      "evidence": "s6-a1-stringsearch1-r10-c03-01/result.json",
+      "execution_wall_seconds": 1.2618381849999878,
+      "exit_code": 0,
+      "failure": null,
+      "manifest_sha256": "f55d8b79f812f37343d0e3b72c8a19fde44338aeb856e5595d1fa1e5186aeed0",
+      "release_sha256": "ed26e5f99b93a11efe53ca5b55777f7ca05fd02b2eccdce4bd04561e5c6f4929",
+      "result_sha256": "2fac7ad017c101cd3cc0c7c221d10e54d435b0fb7a12b091533b9be4a159d02a",
+      "started_at": "2026-12-15T05:44:18.053582+00:00",
+      "status": "MAPPED",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "trial_id": "s6-a1-stringsearch1-r10-c03-01",
+      "usage": {
+        "cgroup.events": {
+          "frozen": 0,
+          "populated": 0
+        },
+        "cpu.stat": {
+          "core_sched.force_idle_usec": 0,
+          "system_usec": 58047,
+          "usage_usec": 1206986,
+          "user_usec": 1148938
+        },
+        "memory.events": {
+          "high": 0,
+          "low": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_group_kill": 0,
+          "oom_kill": 0
+        },
+        "memory.peak": 151101440
+      },
+      "validated_ii": 2,
+      "validation": "VALID_M_ABSTRACT_RA_WITNESS",
+      "validator_exit_code": 0,
+      "validator_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "validator_stdout_sha256": "c5708f36b0d0a313ba91f8791a967e1b1a931155af43f1b635107e69eca4193c",
+      "validator_wall_seconds": 0.06393580899998597,
+      "witness_sha256": "3e00630063db3579a7960a902855899fe456611dd042e1025243966f1914d713"
+    },
+    "s6-a1-stringsearch1-r10-combined-01": {
+      "adapter_claim": "MAPPED",
+      "adapter_result_sha256": "88834e987b62604f583baeb36fb5367d2f483bb169f1c693626eb16bdafeac92",
+      "cleanup_seconds": 0.21740353500000253,
+      "comparison_eligible": true,
+      "completed_at": "2026-12-15T05:43:12.219819+00:00",
+      "dispatched_at": "2026-12-15T05:43:10.876003+00:00",
+      "evidence": "s6-a1-stringsearch1-r10-combined-01/result.json",
+      "execution_wall_seconds": 1.0130675690000004,
+      "exit_code": 0,
+      "failure": null,
+      "manifest_sha256": "d06fc29d3d26fcf31b60752f434e8abb4dc4761e83a36cd56ca3e975d500b71d",
+      "release_sha256": "ed26e5f99b93a11efe53ca5b55777f7ca05fd02b2eccdce4bd04561e5c6f4929",
+      "result_sha256": "7a1e340e5493489e6ee9e6f0ffdcb2a7ae881903037eedd2ed146c05aafd5343",
+      "started_at": "2026-12-15T05:43:10.923758+00:00",
+      "status": "MAPPED",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "trial_id": "s6-a1-stringsearch1-r10-combined-01",
+      "usage": {
+        "cgroup.events": {
+          "frozen": 0,
+          "populated": 0
+        },
+        "cpu.stat": {
+          "core_sched.force_idle_usec": 0,
+          "system_usec": 45031,
+          "usage_usec": 955663,
+          "user_usec": 910632
+        },
+        "memory.events": {
+          "high": 0,
+          "low": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_group_kill": 0,
+          "oom_kill": 0
+        },
+        "memory.peak": 119111680
+      },
+      "validated_ii": 2,
+      "validation": "VALID_M_ABSTRACT_RA_WITNESS",
+      "validator_exit_code": 0,
+      "validator_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "validator_stdout_sha256": "c5708f36b0d0a313ba91f8791a967e1b1a931155af43f1b635107e69eca4193c",
+      "validator_wall_seconds": 0.06386332700000708,
+      "witness_sha256": "5d4e94601f187179d4489863d4d286b91dba8a27e15642fc8f8b9031a5eaf4bc"
+    },
+    "s6-a1-stringsearch1-r10-d12-01": {
+      "adapter_claim": "MAPPED",
+      "adapter_result_sha256": "46f78fc99935eecd0edce6accb9ad156ad616e005d5d3200e578fa6def795fca",
+      "cleanup_seconds": 0.11662353900001676,
+      "comparison_eligible": true,
+      "completed_at": "2026-12-15T05:44:17.846637+00:00",
+      "dispatched_at": "2026-12-15T05:43:12.381437+00:00",
+      "evidence": "s6-a1-stringsearch1-r10-d12-01/result.json",
+      "execution_wall_seconds": 65.23679931899999,
+      "exit_code": 0,
+      "failure": null,
+      "manifest_sha256": "98792f461ac52ea32e442df758b6510e0b5ca5eb66f144432396889d7bb4889d",
+      "release_sha256": "ed26e5f99b93a11efe53ca5b55777f7ca05fd02b2eccdce4bd04561e5c6f4929",
+      "result_sha256": "9520278f103d5ccb511f5111beef3c5ef5254f17b9df8058acccd0cd851cd1e9",
+      "started_at": "2026-12-15T05:43:12.426870+00:00",
+      "status": "MAPPED",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "trial_id": "s6-a1-stringsearch1-r10-d12-01",
+      "usage": {
+        "cgroup.events": {
+          "frozen": 0,
+          "populated": 0
+        },
+        "cpu.stat": {
+          "core_sched.force_idle_usec": 0,
+          "system_usec": 3038801,
+          "usage_usec": 65201745,
+          "user_usec": 62162943
+        },
+        "memory.events": {
+          "high": 0,
+          "low": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_group_kill": 0,
+          "oom_kill": 0
+        },
+        "memory.peak": 7188815872
+      },
+      "validated_ii": 2,
+      "validation": "VALID_M_ABSTRACT_RA_WITNESS",
+      "validator_exit_code": 0,
+      "validator_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "validator_stdout_sha256": "c5708f36b0d0a313ba91f8791a967e1b1a931155af43f1b635107e69eca4193c",
+      "validator_wall_seconds": 0.06381676600000219,
+      "witness_sha256": "9bda270a62f3858a679c4bac92719e7a38f117e871dce096c03a299d06939831"
+    },
+    "s6-a1-stringsearch1-r10-v1-01": {
+      "adapter_claim": null,
+      "adapter_result_sha256": null,
+      "cleanup_seconds": 0.16798353500001895,
+      "comparison_eligible": false,
+      "completed_at": "2026-12-15T05:45:32.913018+00:00",
+      "dispatched_at": "2026-12-15T05:44:19.714058+00:00",
+      "evidence": "s6-a1-stringsearch1-r10-v1-01/result.json",
+      "execution_wall_seconds": 72.985373375,
+      "exit_code": -9,
+      "failure": null,
+      "manifest_sha256": "297aa9db9809fe5947c4b18ddf575bb890f19f0d472a6b70c80dca7d3f21f161",
+      "release_sha256": "ed26e5f99b93a11efe53ca5b55777f7ca05fd02b2eccdce4bd04561e5c6f4929",
+      "result_sha256": "c24ac1fea38bbc93c033e51942bd1f6302a5d1a9564a8980025217c13844e318",
+      "started_at": "2026-12-15T05:44:19.759603+00:00",
+      "status": "OOM",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "trial_id": "s6-a1-stringsearch1-r10-v1-01",
+      "usage": {
+        "cgroup.events": {
+          "frozen": 0,
+          "populated": 0
+        },
+        "cpu.stat": {
+          "core_sched.force_idle_usec": 0,
+          "system_usec": 3712728,
+          "usage_usec": 72919301,
+          "user_usec": 69206572
+        },
+        "memory.events": {
+          "high": 0,
+          "low": 0,
+          "max": 35,
+          "oom": 1,
+          "oom_group_kill": 0,
+          "oom_kill": 1
+        },
+        "memory.peak": 8589934592
+      },
+      "validated_ii": null,
+      "validation": "NOT_EVALUATED",
+      "validator_exit_code": null,
+      "validator_stderr_sha256": null,
+      "validator_stdout_sha256": null,
+      "validator_wall_seconds": null,
+      "witness_sha256": null
+    },
+    "s6-a1-stringsearch1-r4-c03-01": {
+      "adapter_claim": "MAPPED",
+      "adapter_result_sha256": "776cc6ee899e2c0c23021240d2262dd27a9f4911594172e575a38de6ae36ba3e",
+      "cleanup_seconds": 0.1668698690000383,
+      "comparison_eligible": true,
+      "completed_at": "2026-12-15T06:01:36.886342+00:00",
+      "dispatched_at": "2026-12-15T06:01:35.342864+00:00",
+      "evidence": "s6-a1-stringsearch1-r4-c03-01/result.json",
+      "execution_wall_seconds": 1.2620013709999967,
+      "exit_code": 0,
+      "failure": null,
+      "manifest_sha256": "7238aa7dfdadf3064eb00975259c4c28cbb1b78cac71f923fcc9b3c2f2ce8d45",
+      "release_sha256": "ed26e5f99b93a11efe53ca5b55777f7ca05fd02b2eccdce4bd04561e5c6f4929",
+      "result_sha256": "1d9f906d37a23c57d57bbb325bfc746ba2ee57e0579b21a69a5c7d7379a1d57b",
+      "started_at": "2026-12-15T06:01:35.391894+00:00",
+      "status": "MAPPED",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "trial_id": "s6-a1-stringsearch1-r4-c03-01",
+      "usage": {
+        "cgroup.events": {
+          "frozen": 0,
+          "populated": 0
+        },
+        "cpu.stat": {
+          "core_sched.force_idle_usec": 0,
+          "system_usec": 78038,
+          "usage_usec": 1212594,
+          "user_usec": 1134555
+        },
+        "memory.events": {
+          "high": 0,
+          "low": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_group_kill": 0,
+          "oom_kill": 0
+        },
+        "memory.peak": 151334912
+      },
+      "validated_ii": 2,
+      "validation": "VALID_M_ABSTRACT_RA_WITNESS",
+      "validator_exit_code": 0,
+      "validator_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "validator_stdout_sha256": "c5708f36b0d0a313ba91f8791a967e1b1a931155af43f1b635107e69eca4193c",
+      "validator_wall_seconds": 0.06407111599992277,
+      "witness_sha256": "ca67d72cdec84f65a41b81d4858a5f017d92b864dfaea1e06eb23d654e568049"
+    },
+    "s6-a1-stringsearch1-r4-combined-01": {
+      "adapter_claim": "MAPPED",
+      "adapter_result_sha256": "bf3aa4a740d83a50ed6dd315ba2f3fbe2be20cb160ed19645ca6e9a43d675c97",
+      "cleanup_seconds": 0.21692951499994706,
+      "comparison_eligible": true,
+      "completed_at": "2026-12-15T06:01:38.388423+00:00",
+      "dispatched_at": "2026-12-15T06:01:37.049465+00:00",
+      "evidence": "s6-a1-stringsearch1-r4-combined-01/result.json",
+      "execution_wall_seconds": 1.0105192309999893,
+      "exit_code": 0,
+      "failure": null,
+      "manifest_sha256": "f9a07f601810346db8527fc4b271b6be3393be6c2a627b4c0a98d1a26fe4aa10",
+      "release_sha256": "ed26e5f99b93a11efe53ca5b55777f7ca05fd02b2eccdce4bd04561e5c6f4929",
+      "result_sha256": "324f105f5074aba19b724b5ec3e9cb99c09020b3a8862c32984df40537452cd6",
+      "started_at": "2026-12-15T06:01:37.095585+00:00",
+      "status": "MAPPED",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "trial_id": "s6-a1-stringsearch1-r4-combined-01",
+      "usage": {
+        "cgroup.events": {
+          "frozen": 0,
+          "populated": 0
+        },
+        "cpu.stat": {
+          "core_sched.force_idle_usec": 0,
+          "system_usec": 46029,
+          "usage_usec": 954604,
+          "user_usec": 908575
+        },
+        "memory.events": {
+          "high": 0,
+          "low": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_group_kill": 0,
+          "oom_kill": 0
+        },
+        "memory.peak": 119316480
+      },
+      "validated_ii": 2,
+      "validation": "VALID_M_ABSTRACT_RA_WITNESS",
+      "validator_exit_code": 0,
+      "validator_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "validator_stdout_sha256": "c5708f36b0d0a313ba91f8791a967e1b1a931155af43f1b635107e69eca4193c",
+      "validator_wall_seconds": 0.06395483300002525,
+      "witness_sha256": "aa26f35ac81ce7d17a0a87a93db44e39d938c7d3933a01a8ab29e3c93e42a920"
+    },
+    "s6-a1-stringsearch1-r4-d12-01": {
+      "adapter_claim": "MAPPED",
+      "adapter_result_sha256": "a5b07c5c3fa55cd010361200d7e75071f371d2fe7c23ed836872f954c42ddf4e",
+      "cleanup_seconds": 0.11729375199979586,
+      "comparison_eligible": true,
+      "completed_at": "2026-12-15T06:01:35.181080+00:00",
+      "dispatched_at": "2026-12-15T06:00:29.912014+00:00",
+      "evidence": "s6-a1-stringsearch1-r4-d12-01/result.json",
+      "execution_wall_seconds": 65.03849227800015,
+      "exit_code": 0,
+      "failure": null,
+      "manifest_sha256": "d5ae3b2dfc1144e8e3fbf298985c4613557a700122e160100d60705c2fa94e9d",
+      "release_sha256": "ed26e5f99b93a11efe53ca5b55777f7ca05fd02b2eccdce4bd04561e5c6f4929",
+      "result_sha256": "3f22fcae0eeb50cea43bf8553c88b1f5f8a553a1add8f48f7318e647d4fb229b",
+      "started_at": "2026-12-15T06:00:29.959954+00:00",
+      "status": "MAPPED",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "trial_id": "s6-a1-stringsearch1-r4-d12-01",
+      "usage": {
+        "cgroup.events": {
+          "frozen": 0,
+          "populated": 0
+        },
+        "cpu.stat": {
+          "core_sched.force_idle_usec": 0,
+          "system_usec": 3031755,
+          "usage_usec": 64991748,
+          "user_usec": 61959993
+        },
+        "memory.events": {
+          "high": 0,
+          "low": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_group_kill": 0,
+          "oom_kill": 0
+        },
+        "memory.peak": 7189159936
+      },
+      "validated_ii": 2,
+      "validation": "VALID_M_ABSTRACT_RA_WITNESS",
+      "validator_exit_code": 0,
+      "validator_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "validator_stdout_sha256": "c5708f36b0d0a313ba91f8791a967e1b1a931155af43f1b635107e69eca4193c",
+      "validator_wall_seconds": 0.06385097400016093,
+      "witness_sha256": "48298ebb749bea551a2bfb56dea04454fb4097dd1a97390a9ef5d9c9545e7eb1"
+    },
+    "s6-a1-stringsearch1-r4-v1-01": {
+      "adapter_claim": null,
+      "adapter_result_sha256": null,
+      "cleanup_seconds": 0.066630473000032,
+      "comparison_eligible": false,
+      "completed_at": "2026-12-15T06:00:29.741309+00:00",
+      "dispatched_at": "2026-12-15T05:59:16.559919+00:00",
+      "evidence": "s6-a1-stringsearch1-r4-v1-01/result.json",
+      "execution_wall_seconds": 73.06762914799992,
+      "exit_code": -9,
+      "failure": null,
+      "manifest_sha256": "145682fa24dd5edf5394f795a212b7612bd3dca907d14f3731bf3b71c68cf30d",
+      "release_sha256": "ed26e5f99b93a11efe53ca5b55777f7ca05fd02b2eccdce4bd04561e5c6f4929",
+      "result_sha256": "b70691d862716a1371d5bb3512530b3825228bd9c1cb4acd3bb9a811f1d92287",
+      "started_at": "2026-12-15T05:59:16.607011+00:00",
+      "status": "OOM",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "trial_id": "s6-a1-stringsearch1-r4-v1-01",
+      "usage": {
+        "cgroup.events": {
+          "frozen": 0,
+          "populated": 0
+        },
+        "cpu.stat": {
+          "core_sched.force_idle_usec": 0,
+          "system_usec": 3594652,
+          "usage_usec": 73032263,
+          "user_usec": 69437610
+        },
+        "memory.events": {
+          "high": 0,
+          "low": 0,
+          "max": 35,
+          "oom": 1,
+          "oom_group_kill": 0,
+          "oom_kill": 1
+        },
+        "memory.peak": 8589934592
+      },
+      "validated_ii": null,
+      "validation": "NOT_EVALUATED",
+      "validator_exit_code": null,
+      "validator_stderr_sha256": null,
+      "validator_stdout_sha256": null,
+      "validator_wall_seconds": null,
+      "witness_sha256": null
+    }
+  }
+}

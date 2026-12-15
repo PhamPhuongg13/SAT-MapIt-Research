@@ -1,0 +1,50 @@
+{
+  "c3_encoding": "support",
+  "domain_policy": "offset",
+  "examined_ii": [
+    2,
+    3
+  ],
+  "failure_reason": null,
+  "ii": 3,
+  "inner_elapsed_s": 5.629171288000009,
+  "lb": 3,
+  "mII": 2,
+  "mappings_blocked": 0,
+  "mappings_tested": 1,
+  "measurement_scope": "input_load_to_adapter_output",
+  "model": "a1",
+  "per_ii": [
+    {
+      "II": 2,
+      "domain": "offset",
+      "failure_reason": "FIXED_II_EXHAUSTED",
+      "horizon": 14,
+      "mappings_blocked": 0,
+      "mappings_tested": 0,
+      "ra_time_seconds": 0.0,
+      "sat_time_seconds": 1.9038000004911737e-05,
+      "status": "PROVEN_INFEASIBLE",
+      "total_time_seconds": 0.735420495000028
+    },
+    {
+      "II": 3,
+      "domain": "offset",
+      "failure_reason": null,
+      "horizon": 21,
+      "mappings_blocked": 0,
+      "mappings_tested": 1,
+      "ra_time_seconds": 0.00015994700004284823,
+      "sat_time_seconds": 0.06483574300000328,
+      "status": "PROVEN_FEASIBLE",
+      "total_time_seconds": 4.734009167000011
+    }
+  ],
+  "proof_claim": "EXACT_MINIMUM_II_BY_REVIEWED_SEARCH",
+  "ra_time_seconds": 0.00015994700004284823,
+  "sat_time_seconds": 0.06485478100000819,
+  "status": "MAPPED",
+  "trial_id": "s6-a1-sha-transform1-r4-combined-01",
+  "ub": 3,
+  "variant": "combined"
+}

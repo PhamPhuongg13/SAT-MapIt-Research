@@ -1,13 +1,12 @@
 {
-  "status": "DISPATCHED_SCREEN_R1",
+  "status": "SCREEN_R1_COMPLETED_VM_TERMINATED",
   "vm": {
     "name": "cgra",
     "instance_id": "3830561019432142323",
     "project": "project-91efc1a9-daf9-4db1-89e",
     "zone": "us-central1-b",
-    "session_external_ip": "34.136.184.169",
-    "systemd_unit": "stage6-production-screen-r1.service",
-    "guest_cutoff_timer": "stage6-production-screen-r1-cutoff.timer"
+    "status": "TERMINATED",
+    "verified_utc": "2026-12-15T06:20:37Z"
   },
   "release": {
     "bundle_dir": "/home/phamvuphuong2008/CGRA-Research/results/stage6-releases/s6-screen-r1-20261215",
@@ -17,7 +16,10 @@
     "hard_deadline": "2026-12-15T08:12:31.381422+00:00",
     "flush_reserve_seconds": 1800,
     "trials_count": 60,
-    "review_id": "agy-p2-review-20261215"
+    "review_id": "agy-p2-review-20261215",
+    "summary": {"MAPPED": 41, "TIMEOUT": 3, "OOM": 16, "VALID_PRE_RA_WITNESS": 9, "VALID_M_ABSTRACT_RA_WITNESS": 32}
   },
-  "production_trials": []
+  "production_trials": [
+    "docs/stage6/20261214t180608z/raw/screen-r1/checkpoint.json"
+  ]
 }

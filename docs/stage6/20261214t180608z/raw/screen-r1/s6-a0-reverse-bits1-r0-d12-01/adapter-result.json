@@ -1,0 +1,35 @@
+{
+  "c3_encoding": "support",
+  "domain_policy": "offset",
+  "ii": 3,
+  "inner_elapsed_s": 0.3991924880000113,
+  "lb": 3,
+  "measurement_scope": "input_load_to_adapter_output",
+  "mii": 3,
+  "model": "a0",
+  "per_ii": [
+    {
+      "encode_s": 0.29494640400000094,
+      "horizon": 12,
+      "ii": 3,
+      "load_s": 0.05474027300002149,
+      "primary_variables": 880,
+      "sat": true,
+      "solve_s": 0.0024207089999777054,
+      "solver_stats": {
+        "conflicts": 5,
+        "decisions": 118,
+        "propagations": 2639,
+        "restarts": 1
+      },
+      "solver_variables": 1751,
+      "total_clauses": 175797,
+      "total_literals": 528248
+    }
+  ],
+  "proof_claim": "EXACT_MINIMUM_II_BY_REVIEWED_SEARCH",
+  "status": "MAPPED",
+  "trial_id": "s6-a0-reverse-bits1-r0-d12-01",
+  "ub": 3,
+  "variant": "d12"
+}

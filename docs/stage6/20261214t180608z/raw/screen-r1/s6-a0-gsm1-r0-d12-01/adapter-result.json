@@ -1,0 +1,53 @@
+{
+  "c3_encoding": "support",
+  "domain_policy": "offset",
+  "ii": 4,
+  "inner_elapsed_s": 14.958093968000014,
+  "lb": 4,
+  "measurement_scope": "input_load_to_adapter_output",
+  "mii": 3,
+  "model": "a0",
+  "per_ii": [
+    {
+      "encode_s": 3.1511665369999946,
+      "horizon": 18,
+      "ii": 3,
+      "load_s": 0.46059874400003764,
+      "primary_variables": 2144,
+      "sat": false,
+      "solve_s": 1.65915036399997,
+      "solver_stats": {
+        "conflicts": 22972,
+        "decisions": 65374,
+        "propagations": 6814977,
+        "restarts": 152
+      },
+      "solver_variables": 4274,
+      "total_clauses": 1471942,
+      "total_literals": 4401808
+    },
+    {
+      "encode_s": 7.788907213000016,
+      "horizon": 24,
+      "ii": 4,
+      "load_s": 1.4128980140000067,
+      "primary_variables": 3104,
+      "sat": true,
+      "solve_s": 0.08889685899998767,
+      "solver_stats": {
+        "conflicts": 28,
+        "decisions": 332,
+        "propagations": 20752,
+        "restarts": 1
+      },
+      "solver_variables": 6194,
+      "total_clauses": 4615014,
+      "total_literals": 13840048
+    }
+  ],
+  "proof_claim": "EXACT_MINIMUM_II_BY_REVIEWED_SEARCH",
+  "status": "MAPPED",
+  "trial_id": "s6-a0-gsm1-r0-d12-01",
+  "ub": 4,
+  "variant": "d12"
+}

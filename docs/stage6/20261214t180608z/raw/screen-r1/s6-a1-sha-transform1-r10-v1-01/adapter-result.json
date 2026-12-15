@@ -1,0 +1,48 @@
+{
+  "c3_encoding": "v1",
+  "domain_policy": "v1",
+  "examined_ii": [
+    2,
+    3
+  ],
+  "failure_reason": null,
+  "ii": 3,
+  "inner_elapsed_s": 8.712318847999995,
+  "lb": 3,
+  "mII": 2,
+  "mappings_blocked": 0,
+  "mappings_tested": 1,
+  "measurement_scope": "input_load_to_adapter_output",
+  "model": "a1",
+  "per_ii": [
+    {
+      "II": 2,
+      "failure_reason": "FIXED_II_EXHAUSTED",
+      "horizon": 14,
+      "mappings_blocked": 0,
+      "mappings_tested": 0,
+      "ra_time_seconds": 0.0,
+      "sat_time_seconds": 1.935499994942802e-05,
+      "status": "PROVEN_INFEASIBLE",
+      "total_time_seconds": 0.933611540000129
+    },
+    {
+      "II": 3,
+      "failure_reason": null,
+      "horizon": 21,
+      "mappings_blocked": 0,
+      "mappings_tested": 1,
+      "ra_time_seconds": 0.00014311699987956672,
+      "sat_time_seconds": 1.6320551129999785,
+      "status": "PROVEN_FEASIBLE",
+      "total_time_seconds": 7.537006582000004
+    }
+  ],
+  "proof_claim": "EXACT_MINIMUM_II_BY_REVIEWED_SEARCH",
+  "ra_time_seconds": 0.00014311699987956672,
+  "sat_time_seconds": 1.632074467999928,
+  "status": "MAPPED",
+  "trial_id": "s6-a1-sha-transform1-r10-v1-01",
+  "ub": 3,
+  "variant": "v1"
+}
