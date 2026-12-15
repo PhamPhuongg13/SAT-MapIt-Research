@@ -1,6 +1,7 @@
 """Exact temporal-master / O6 spatial-subproblem minimum-II search."""
 
 from dataclasses import dataclass
+from time import perf_counter
 
 from pysat.solvers import Solver
 
@@ -115,9 +116,16 @@ def _master_assignments(context, domains, II):
 
 def solve_exact_temporal_min_ii(
     nodes, edges, connections, register_count=None, *, min_ii=1, max_ii=12,
-    ra_timeout_seconds=25.0, use_hall_check=True,
+    ra_timeout_seconds=25.0, use_hall_check=True, max_temporal_checks=None,
+    temporal_timeout_seconds=None,
 ):
     """Search IIs exactly using temporal no-goods and a complete O6 spatial check."""
+    if (max_temporal_checks is not None
+            and (not isinstance(max_temporal_checks, int) or isinstance(max_temporal_checks, bool)
+                 or max_temporal_checks < 0)):
+        raise ValueError("max_temporal_checks must be a non-negative integer or None")
+    if temporal_timeout_seconds is not None and temporal_timeout_seconds < 0:
+        raise ValueError("temporal_timeout_seconds must be >= 0")
     context = _context(nodes, edges, connections)
     if not context.nodes:
         return {"status": STATUS_PROVEN_FEASIBLE, "minimum_ii": min_ii, "mapping": {}}
@@ -129,6 +137,9 @@ def solve_exact_temporal_min_ii(
         return {"status": SEARCH_LIMIT_REACHED, "minimum_ii": None}
 
     for II in range(start_ii, max_ii + 1):
+        checks = 0
+        deadline = (None if temporal_timeout_seconds is None
+                    else perf_counter() + temporal_timeout_seconds)
         domains, horizon, _ = tight_offset_time_domains(context.nodes, context.edges, II)
         if domains is None:
             continue
@@ -138,7 +149,15 @@ def solve_exact_temporal_min_ii(
             continue
         master, time_lits = _master_assignments(context, domains, II)
         try:
-            while master.solve():
+            while True:
+                if ((max_temporal_checks is not None and checks >= max_temporal_checks)
+                        or (deadline is not None and perf_counter() >= deadline)):
+                    return {"status": STATUS_UNKNOWN, "minimum_ii": None,
+                            "unresolved_ii": II, "mapping": None,
+                            "temporal_checks": checks, "reason": "TEMPORAL_BUDGET"}
+                if not master.solve():
+                    break
+                checks += 1
                 model = set(master.get_model())
                 chosen_times = {
                     node: next(t for t, lit in time_lits[node].items() if lit in model)

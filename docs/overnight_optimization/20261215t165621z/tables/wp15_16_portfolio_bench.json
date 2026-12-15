@@ -1,0 +1,754 @@
+{
+  "pinned_sha": "165e9ebfb4fa68ddd67f140829e30af724b9dfe1",
+  "architecture": "A1 4x4 torus; R=4 for all jobs",
+  "cap_s": 60,
+  "challenge_cap_s": 12,
+  "cases": [
+    "sha11",
+    "long_pres_16",
+    "high_fanout",
+    "scale_24",
+    "challenge:hard_unsat",
+    "challenge:large_encoding",
+    "challenge:high_fanout",
+    "challenge:ra_stress",
+    "challenge:hall_bottleneck",
+    "challenge:directed_sparse"
+  ],
+  "variants": [
+    "O0",
+    "O6",
+    "O19",
+    "O6-Prog g3 conflict_budget",
+    "O6-Prog cd195 conflict_budget",
+    "O6-Prog g3 producer",
+    "WP15-16 portfolio"
+  ],
+  "results": [
+    {
+      "case": "sha11",
+      "variant": "O0",
+      "status": "PROVEN_FEASIBLE",
+      "minimum_ii": 8,
+      "validator_ok": true,
+      "total_s": 0.4540449169871863,
+      "portfolio_trace": null,
+      "cap_s": 60
+    },
+    {
+      "case": "sha11",
+      "variant": "O6",
+      "status": "PROVEN_FEASIBLE",
+      "minimum_ii": 8,
+      "validator_ok": true,
+      "total_s": 0.2543548330140766,
+      "portfolio_trace": null,
+      "cap_s": 60
+    },
+    {
+      "case": "sha11",
+      "variant": "O19",
+      "status": "PROVEN_FEASIBLE",
+      "minimum_ii": 8,
+      "validator_ok": true,
+      "total_s": 0.02294700001948513,
+      "portfolio_trace": null,
+      "cap_s": 60
+    },
+    {
+      "case": "sha11",
+      "variant": "O6-Prog g3 conflict_budget",
+      "status": "PROVEN_FEASIBLE",
+      "minimum_ii": 8,
+      "validator_ok": true,
+      "total_s": 0.19061204200261272,
+      "portfolio_trace": null,
+      "cap_s": 60
+    },
+    {
+      "case": "sha11",
+      "variant": "O6-Prog cd195 conflict_budget",
+      "status": "PROVEN_FEASIBLE",
+      "minimum_ii": 8,
+      "validator_ok": true,
+      "total_s": 0.19325354197644629,
+      "portfolio_trace": null,
+      "cap_s": 60
+    },
+    {
+      "case": "sha11",
+      "variant": "O6-Prog g3 producer",
+      "status": "PROVEN_FEASIBLE",
+      "minimum_ii": 8,
+      "validator_ok": true,
+      "total_s": 0.14823716701357625,
+      "portfolio_trace": null,
+      "cap_s": 60
+    },
+    {
+      "case": "sha11",
+      "variant": "WP15-16 portfolio",
+      "status": "PROVEN_FEASIBLE",
+      "minimum_ii": 8,
+      "validator_ok": true,
+      "total_s": 0.023035457998048514,
+      "portfolio_trace": {
+        "phase": "exact_temporal",
+        "fallback": false
+      },
+      "cap_s": 60
+    },
+    {
+      "case": "long_pres_16",
+      "variant": "O0",
+      "status": "PROVEN_FEASIBLE",
+      "minimum_ii": 6,
+      "validator_ok": true,
+      "total_s": 0.051672250003321096,
+      "portfolio_trace": null,
+      "cap_s": 60
+    },
+    {
+      "case": "long_pres_16",
+      "variant": "O6",
+      "status": "PROVEN_FEASIBLE",
+      "minimum_ii": 6,
+      "validator_ok": true,
+      "total_s": 0.023229749989695847,
+      "portfolio_trace": null,
+      "cap_s": 60
+    },
+    {
+      "case": "long_pres_16",
+      "variant": "O19",
+      "status": "PROVEN_FEASIBLE",
+      "minimum_ii": 6,
+      "validator_ok": true,
+      "total_s": 0.006203124998137355,
+      "portfolio_trace": null,
+      "cap_s": 60
+    },
+    {
+      "case": "long_pres_16",
+      "variant": "O6-Prog g3 conflict_budget",
+      "status": "PROVEN_FEASIBLE",
+      "minimum_ii": 6,
+      "validator_ok": true,
+      "total_s": 0.016531166998902336,
+      "portfolio_trace": null,
+      "cap_s": 60
+    },
+    {
+      "case": "long_pres_16",
+      "variant": "O6-Prog cd195 conflict_budget",
+      "status": "PROVEN_FEASIBLE",
+      "minimum_ii": 6,
+      "validator_ok": true,
+      "total_s": 0.018866291997255757,
+      "portfolio_trace": null,
+      "cap_s": 60
+    },
+    {
+      "case": "long_pres_16",
+      "variant": "O6-Prog g3 producer",
+      "status": "PROVEN_FEASIBLE",
+      "minimum_ii": 6,
+      "validator_ok": true,
+      "total_s": 0.018562540994025767,
+      "portfolio_trace": null,
+      "cap_s": 60
+    },
+    {
+      "case": "long_pres_16",
+      "variant": "WP15-16 portfolio",
+      "status": "PROVEN_FEASIBLE",
+      "minimum_ii": 6,
+      "validator_ok": true,
+      "total_s": 0.006280417001107708,
+      "portfolio_trace": {
+        "phase": "exact_temporal",
+        "fallback": false
+      },
+      "cap_s": 60
+    },
+    {
+      "case": "high_fanout",
+      "variant": "O0",
+      "status": "PROVEN_FEASIBLE",
+      "minimum_ii": 3,
+      "validator_ok": true,
+      "total_s": 0.047807333001401275,
+      "portfolio_trace": null,
+      "cap_s": 60
+    },
+    {
+      "case": "high_fanout",
+      "variant": "O6",
+      "status": "PROVEN_FEASIBLE",
+      "minimum_ii": 3,
+      "validator_ok": true,
+      "total_s": 0.005004083999665454,
+      "portfolio_trace": null,
+      "cap_s": 60
+    },
+    {
+      "case": "high_fanout",
+      "variant": "O19",
+      "status": "PROVEN_FEASIBLE",
+      "minimum_ii": 3,
+      "validator_ok": true,
+      "total_s": 20.976157791010337,
+      "portfolio_trace": null,
+      "cap_s": 60
+    },
+    {
+      "case": "high_fanout",
+      "variant": "O6-Prog g3 conflict_budget",
+      "status": "PROVEN_FEASIBLE",
+      "minimum_ii": 3,
+      "validator_ok": true,
+      "total_s": 0.005541708000237122,
+      "portfolio_trace": null,
+      "cap_s": 60
+    },
+    {
+      "case": "high_fanout",
+      "variant": "O6-Prog cd195 conflict_budget",
+      "status": "PROVEN_FEASIBLE",
+      "minimum_ii": 3,
+      "validator_ok": true,
+      "total_s": 0.005045833997428417,
+      "portfolio_trace": null,
+      "cap_s": 60
+    },
+    {
+      "case": "high_fanout",
+      "variant": "O6-Prog g3 producer",
+      "status": "PROVEN_FEASIBLE",
+      "minimum_ii": 3,
+      "validator_ok": true,
+      "total_s": 0.005535584001336247,
+      "portfolio_trace": null,
+      "cap_s": 60
+    },
+    {
+      "case": "high_fanout",
+      "variant": "WP15-16 portfolio",
+      "status": "PROVEN_FEASIBLE",
+      "minimum_ii": 3,
+      "validator_ok": true,
+      "total_s": 0.0436827500234358,
+      "portfolio_trace": {
+        "phase": "fallback",
+        "fallback": "o6_prog",
+        "exact_status": "UNKNOWN",
+        "unresolved_ii": 2,
+        "temporal_checks": 4
+      },
+      "cap_s": 60
+    },
+    {
+      "case": "scale_24",
+      "variant": "O0",
+      "status": "PROVEN_FEASIBLE",
+      "minimum_ii": 9,
+      "validator_ok": true,
+      "total_s": 13.270225417014444,
+      "portfolio_trace": null,
+      "cap_s": 60
+    },
+    {
+      "case": "scale_24",
+      "variant": "O6",
+      "status": "PROVEN_FEASIBLE",
+      "minimum_ii": 9,
+      "validator_ok": true,
+      "total_s": 1.240546208980959,
+      "portfolio_trace": null,
+      "cap_s": 60
+    },
+    {
+      "case": "scale_24",
+      "variant": "O19",
+      "status": "WALL_TIMEOUT",
+      "minimum_ii": null,
+      "validator_ok": false,
+      "total_s": 60,
+      "cap_s": 60
+    },
+    {
+      "case": "scale_24",
+      "variant": "O6-Prog g3 conflict_budget",
+      "status": "PROVEN_FEASIBLE",
+      "minimum_ii": 9,
+      "validator_ok": true,
+      "total_s": 1.173108457995113,
+      "portfolio_trace": null,
+      "cap_s": 60
+    },
+    {
+      "case": "scale_24",
+      "variant": "O6-Prog cd195 conflict_budget",
+      "status": "PROVEN_FEASIBLE",
+      "minimum_ii": 9,
+      "validator_ok": true,
+      "total_s": 2.1950669169891626,
+      "portfolio_trace": null,
+      "cap_s": 60
+    },
+    {
+      "case": "scale_24",
+      "variant": "O6-Prog g3 producer",
+      "status": "PROVEN_FEASIBLE",
+      "minimum_ii": 9,
+      "validator_ok": true,
+      "total_s": 2.544185375008965,
+      "portfolio_trace": null,
+      "cap_s": 60
+    },
+    {
+      "case": "scale_24",
+      "variant": "WP15-16 portfolio",
+      "status": "PROVEN_FEASIBLE",
+      "minimum_ii": 9,
+      "validator_ok": true,
+      "total_s": 1.5832121249986812,
+      "portfolio_trace": {
+        "phase": "fallback",
+        "fallback": "o6_prog",
+        "exact_status": "UNKNOWN",
+        "unresolved_ii": 4,
+        "temporal_checks": 4
+      },
+      "cap_s": 60
+    },
+    {
+      "case": "challenge:hard_unsat",
+      "variant": "O0",
+      "status": "INVALID_INPUT",
+      "minimum_ii": null,
+      "validator_ok": false,
+      "total_s": 0.0,
+      "error": "zero-distance dependencies must form a DAG; this challenge includes a zero-distance self-loop",
+      "cap_s": 60
+    },
+    {
+      "case": "challenge:hard_unsat",
+      "variant": "O6",
+      "status": "INVALID_INPUT",
+      "minimum_ii": null,
+      "validator_ok": false,
+      "total_s": 0.0,
+      "error": "zero-distance dependencies must form a DAG; this challenge includes a zero-distance self-loop",
+      "cap_s": 60
+    },
+    {
+      "case": "challenge:hard_unsat",
+      "variant": "O19",
+      "status": "INVALID_INPUT",
+      "minimum_ii": null,
+      "validator_ok": false,
+      "total_s": 0.0,
+      "error": "zero-distance dependencies must form a DAG; this challenge includes a zero-distance self-loop",
+      "cap_s": 60
+    },
+    {
+      "case": "challenge:hard_unsat",
+      "variant": "O6-Prog g3 conflict_budget",
+      "status": "INVALID_INPUT",
+      "minimum_ii": null,
+      "validator_ok": false,
+      "total_s": 0.0,
+      "error": "zero-distance dependencies must form a DAG; this challenge includes a zero-distance self-loop",
+      "cap_s": 60
+    },
+    {
+      "case": "challenge:hard_unsat",
+      "variant": "O6-Prog cd195 conflict_budget",
+      "status": "INVALID_INPUT",
+      "minimum_ii": null,
+      "validator_ok": false,
+      "total_s": 0.0,
+      "error": "zero-distance dependencies must form a DAG; this challenge includes a zero-distance self-loop",
+      "cap_s": 60
+    },
+    {
+      "case": "challenge:hard_unsat",
+      "variant": "O6-Prog g3 producer",
+      "status": "INVALID_INPUT",
+      "minimum_ii": null,
+      "validator_ok": false,
+      "total_s": 0.0,
+      "error": "zero-distance dependencies must form a DAG; this challenge includes a zero-distance self-loop",
+      "cap_s": 60
+    },
+    {
+      "case": "challenge:hard_unsat",
+      "variant": "WP15-16 portfolio",
+      "status": "INVALID_INPUT",
+      "minimum_ii": null,
+      "validator_ok": false,
+      "total_s": 0.0,
+      "error": "zero-distance dependencies must form a DAG; this challenge includes a zero-distance self-loop",
+      "cap_s": 60
+    },
+    {
+      "case": "challenge:large_encoding",
+      "variant": "O0",
+      "status": "SEARCH_LIMIT_REACHED",
+      "minimum_ii": null,
+      "validator_ok": false,
+      "total_s": 0.011974333989201114,
+      "portfolio_trace": null,
+      "cap_s": 60
+    },
+    {
+      "case": "challenge:large_encoding",
+      "variant": "O6",
+      "status": "SEARCH_LIMIT_REACHED",
+      "minimum_ii": null,
+      "validator_ok": false,
+      "total_s": 0.012171832990134135,
+      "portfolio_trace": null,
+      "cap_s": 60
+    },
+    {
+      "case": "challenge:large_encoding",
+      "variant": "O19",
+      "status": "SEARCH_LIMIT_REACHED",
+      "minimum_ii": null,
+      "validator_ok": false,
+      "total_s": 0.010744250001152977,
+      "portfolio_trace": null,
+      "cap_s": 60
+    },
+    {
+      "case": "challenge:large_encoding",
+      "variant": "O6-Prog g3 conflict_budget",
+      "status": "SEARCH_LIMIT_REACHED",
+      "minimum_ii": null,
+      "validator_ok": false,
+      "total_s": 0.01212995802052319,
+      "portfolio_trace": null,
+      "cap_s": 60
+    },
+    {
+      "case": "challenge:large_encoding",
+      "variant": "O6-Prog cd195 conflict_budget",
+      "status": "SEARCH_LIMIT_REACHED",
+      "minimum_ii": null,
+      "validator_ok": false,
+      "total_s": 0.012436999997589737,
+      "portfolio_trace": null,
+      "cap_s": 60
+    },
+    {
+      "case": "challenge:large_encoding",
+      "variant": "O6-Prog g3 producer",
+      "status": "SEARCH_LIMIT_REACHED",
+      "minimum_ii": null,
+      "validator_ok": false,
+      "total_s": 0.011843958025565371,
+      "portfolio_trace": null,
+      "cap_s": 60
+    },
+    {
+      "case": "challenge:large_encoding",
+      "variant": "WP15-16 portfolio",
+      "status": "SEARCH_LIMIT_REACHED",
+      "minimum_ii": null,
+      "validator_ok": false,
+      "total_s": 0.009876041993265972,
+      "portfolio_trace": {
+        "phase": "exact_temporal",
+        "fallback": false
+      },
+      "cap_s": 60
+    },
+    {
+      "case": "challenge:high_fanout",
+      "variant": "O0",
+      "status": "WALL_TIMEOUT",
+      "minimum_ii": null,
+      "validator_ok": false,
+      "total_s": 60,
+      "cap_s": 60
+    },
+    {
+      "case": "challenge:high_fanout",
+      "variant": "O6",
+      "status": "WALL_TIMEOUT",
+      "minimum_ii": null,
+      "validator_ok": false,
+      "total_s": 60,
+      "cap_s": 60
+    },
+    {
+      "case": "challenge:high_fanout",
+      "variant": "O19",
+      "status": "WALL_TIMEOUT",
+      "minimum_ii": null,
+      "validator_ok": false,
+      "total_s": 60,
+      "cap_s": 60
+    },
+    {
+      "case": "challenge:high_fanout",
+      "variant": "O6-Prog g3 conflict_budget",
+      "status": "WALL_TIMEOUT",
+      "minimum_ii": null,
+      "validator_ok": false,
+      "total_s": 12,
+      "cap_s": 12
+    },
+    {
+      "case": "challenge:high_fanout",
+      "variant": "O6-Prog cd195 conflict_budget",
+      "status": "WALL_TIMEOUT",
+      "minimum_ii": null,
+      "validator_ok": false,
+      "total_s": 12,
+      "cap_s": 12
+    },
+    {
+      "case": "challenge:high_fanout",
+      "variant": "O6-Prog g3 producer",
+      "status": "WALL_TIMEOUT",
+      "minimum_ii": null,
+      "validator_ok": false,
+      "total_s": 12,
+      "cap_s": 12
+    },
+    {
+      "case": "challenge:high_fanout",
+      "variant": "WP15-16 portfolio",
+      "status": "WALL_TIMEOUT",
+      "minimum_ii": null,
+      "validator_ok": false,
+      "total_s": 12,
+      "cap_s": 12
+    },
+    {
+      "case": "challenge:ra_stress",
+      "variant": "O0",
+      "status": "SEARCH_LIMIT_REACHED",
+      "minimum_ii": null,
+      "validator_ok": false,
+      "total_s": 0.006471917004091665,
+      "portfolio_trace": null,
+      "cap_s": 60
+    },
+    {
+      "case": "challenge:ra_stress",
+      "variant": "O6",
+      "status": "SEARCH_LIMIT_REACHED",
+      "minimum_ii": null,
+      "validator_ok": false,
+      "total_s": 0.006737666990375146,
+      "portfolio_trace": null,
+      "cap_s": 60
+    },
+    {
+      "case": "challenge:ra_stress",
+      "variant": "O19",
+      "status": "SEARCH_LIMIT_REACHED",
+      "minimum_ii": null,
+      "validator_ok": false,
+      "total_s": 0.005788957991171628,
+      "portfolio_trace": null,
+      "cap_s": 60
+    },
+    {
+      "case": "challenge:ra_stress",
+      "variant": "O6-Prog g3 conflict_budget",
+      "status": "SEARCH_LIMIT_REACHED",
+      "minimum_ii": null,
+      "validator_ok": false,
+      "total_s": 0.00658854198991321,
+      "portfolio_trace": null,
+      "cap_s": 60
+    },
+    {
+      "case": "challenge:ra_stress",
+      "variant": "O6-Prog cd195 conflict_budget",
+      "status": "SEARCH_LIMIT_REACHED",
+      "minimum_ii": null,
+      "validator_ok": false,
+      "total_s": 0.006690000009257346,
+      "portfolio_trace": null,
+      "cap_s": 60
+    },
+    {
+      "case": "challenge:ra_stress",
+      "variant": "O6-Prog g3 producer",
+      "status": "SEARCH_LIMIT_REACHED",
+      "minimum_ii": null,
+      "validator_ok": false,
+      "total_s": 0.00681695801904425,
+      "portfolio_trace": null,
+      "cap_s": 60
+    },
+    {
+      "case": "challenge:ra_stress",
+      "variant": "WP15-16 portfolio",
+      "status": "SEARCH_LIMIT_REACHED",
+      "minimum_ii": null,
+      "validator_ok": false,
+      "total_s": 0.005865665996680036,
+      "portfolio_trace": {
+        "phase": "exact_temporal",
+        "fallback": false
+      },
+      "cap_s": 60
+    },
+    {
+      "case": "challenge:hall_bottleneck",
+      "variant": "O0",
+      "status": "PROVEN_FEASIBLE",
+      "minimum_ii": 1,
+      "validator_ok": true,
+      "total_s": 0.035707624978385866,
+      "portfolio_trace": null,
+      "cap_s": 60
+    },
+    {
+      "case": "challenge:hall_bottleneck",
+      "variant": "O6",
+      "status": "PROVEN_FEASIBLE",
+      "minimum_ii": 1,
+      "validator_ok": true,
+      "total_s": 0.03702533300383948,
+      "portfolio_trace": null,
+      "cap_s": 60
+    },
+    {
+      "case": "challenge:hall_bottleneck",
+      "variant": "O19",
+      "status": "PROVEN_FEASIBLE",
+      "minimum_ii": 1,
+      "validator_ok": true,
+      "total_s": 0.014896457985742018,
+      "portfolio_trace": null,
+      "cap_s": 60
+    },
+    {
+      "case": "challenge:hall_bottleneck",
+      "variant": "O6-Prog g3 conflict_budget",
+      "status": "PROVEN_FEASIBLE",
+      "minimum_ii": 1,
+      "validator_ok": true,
+      "total_s": 0.0360054999764543,
+      "portfolio_trace": null,
+      "cap_s": 60
+    },
+    {
+      "case": "challenge:hall_bottleneck",
+      "variant": "O6-Prog cd195 conflict_budget",
+      "status": "PROVEN_FEASIBLE",
+      "minimum_ii": 1,
+      "validator_ok": true,
+      "total_s": 0.018398916989099234,
+      "portfolio_trace": null,
+      "cap_s": 60
+    },
+    {
+      "case": "challenge:hall_bottleneck",
+      "variant": "O6-Prog g3 producer",
+      "status": "PROVEN_FEASIBLE",
+      "minimum_ii": 1,
+      "validator_ok": true,
+      "total_s": 0.035725041991099715,
+      "portfolio_trace": null,
+      "cap_s": 60
+    },
+    {
+      "case": "challenge:hall_bottleneck",
+      "variant": "WP15-16 portfolio",
+      "status": "PROVEN_FEASIBLE",
+      "minimum_ii": 1,
+      "validator_ok": true,
+      "total_s": 0.014704333007102832,
+      "portfolio_trace": {
+        "phase": "exact_temporal",
+        "fallback": false
+      },
+      "cap_s": 60
+    },
+    {
+      "case": "challenge:directed_sparse",
+      "variant": "O0",
+      "status": "PROVEN_FEASIBLE",
+      "minimum_ii": 1,
+      "validator_ok": true,
+      "total_s": 0.08412912499625236,
+      "portfolio_trace": null,
+      "cap_s": 60
+    },
+    {
+      "case": "challenge:directed_sparse",
+      "variant": "O6",
+      "status": "PROVEN_FEASIBLE",
+      "minimum_ii": 1,
+      "validator_ok": true,
+      "total_s": 0.061685916007263586,
+      "portfolio_trace": null,
+      "cap_s": 60
+    },
+    {
+      "case": "challenge:directed_sparse",
+      "variant": "O19",
+      "status": "PROVEN_FEASIBLE",
+      "minimum_ii": 1,
+      "validator_ok": true,
+      "total_s": 0.04324304198962636,
+      "portfolio_trace": null,
+      "cap_s": 60
+    },
+    {
+      "case": "challenge:directed_sparse",
+      "variant": "O6-Prog g3 conflict_budget",
+      "status": "PROVEN_FEASIBLE",
+      "minimum_ii": 1,
+      "validator_ok": true,
+      "total_s": 0.05747537498245947,
+      "portfolio_trace": null,
+      "cap_s": 60
+    },
+    {
+      "case": "challenge:directed_sparse",
+      "variant": "O6-Prog cd195 conflict_budget",
+      "status": "PROVEN_FEASIBLE",
+      "minimum_ii": 1,
+      "validator_ok": true,
+      "total_s": 0.04935241598286666,
+      "portfolio_trace": null,
+      "cap_s": 60
+    },
+    {
+      "case": "challenge:directed_sparse",
+      "variant": "O6-Prog g3 producer",
+      "status": "PROVEN_FEASIBLE",
+      "minimum_ii": 1,
+      "validator_ok": true,
+      "total_s": 0.057067584013566375,
+      "portfolio_trace": null,
+      "cap_s": 60
+    },
+    {
+      "case": "challenge:directed_sparse",
+      "variant": "WP15-16 portfolio",
+      "status": "PROVEN_FEASIBLE",
+      "minimum_ii": 1,
+      "validator_ok": true,
+      "total_s": 0.042458207986783236,
+      "portfolio_trace": {
+        "phase": "exact_temporal",
+        "fallback": false
+      },
+      "cap_s": 60
+    }
+  ],
+  "python": "3.15.2",
+  "platform": "macOS-14.8.1-arm64-arm-64bit-Mach-O",
+  "pysat": "1.9.dev25"
+}
