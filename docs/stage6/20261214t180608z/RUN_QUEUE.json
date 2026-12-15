@@ -38,6 +38,28 @@
       },
       "early_stop_root_cause": "VM_EARLY_SHUTDOWN_ROOT_CAUSE_VI.md (external GCE stop at 07:12:58Z)",
       "local_dir": "docs/stage6/20261214t180608z/raw/v2-confirm/"
+    },
+    {
+      "name": "v2-cont-158",
+      "release_sha256": "b71bec219e5e06c942781aaa8f225ce8930e5435d07aff91bc640dfa7dcf94c0",
+      "trials_count": 158,
+      "summary": {
+        "MAPPED": 131,
+        "OOM": 27,
+        "WATCHDOG_LOST": 0,
+        "NOT_RUN": 0
+      },
+      "local_dir": "docs/stage6/20261214t180608z/raw/v2-cont/"
+    },
+    {
+      "name": "v3-suite-51",
+      "trials_count": 51,
+      "summary": {
+        "v3_prod_PROVEN_FEASIBLE": 18,
+        "holdout_runs": 18,
+        "scalability_runs": 15
+      },
+      "local_dir": "docs/stage6/20261214t180608z/raw/v3-suite/"
     }
   ],
   "pending_continuation": {
