@@ -8,6 +8,7 @@ from src.cgra_order_ra_cert_o17_o24_o27 import (
     iter_order_clauses,
     iter_pressure_clauses,
     verify_unsat_certificate,
+    verify_rup_proof,
 )
 
 
@@ -47,5 +48,18 @@ def test_unsat_assumption_certificate_replays_and_binds_formula():
     clauses = [[1], [-1, 2]]
     certificate = certify_unsat(clauses, assumptions=[-2])
     assert verify_unsat_certificate(clauses, certificate)
+    assert certificate["certificate"] == "solver-replay"
     assert not verify_unsat_certificate([[1], [-1]], certificate)
     assert certify_unsat([[1]], assumptions=[1]) is None
+
+
+def test_cadical_rup_proof_certifies_infeasible_ii_and_rejects_mutations():
+    # Two operations each have one placement, but II=1 gives that PE one slot.
+    clauses = [[1], [2], [-1, -2]]
+    certificate = certify_unsat(clauses, solver_name="cadical153")
+    assert certificate["certificate"] == "verified-rup"
+    assert verify_unsat_certificate(clauses, certificate)
+    assert verify_rup_proof(clauses, certificate["proof"])
+    damaged = {**certificate, "proof": ["1 0"]}
+    assert not verify_unsat_certificate(clauses, damaged)
+    assert not verify_unsat_certificate([[1], [2], [-1, -3]], certificate)

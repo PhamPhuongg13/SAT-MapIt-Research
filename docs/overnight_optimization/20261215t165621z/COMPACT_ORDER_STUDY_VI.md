@@ -25,4 +25,6 @@ Bảng `o24_circular_pressure` trong JSON báo số mệnh đề trên các trư
 
 Mỗi mục ghi SHA-256 ổn định của CNF có thứ tự và giả thiết truy vấn. Bộ kiểm tra tái dựng cùng công thức, xác minh digest, rồi phát lại giả thiết qua SAT solver; khi `python-sat` không có mặt, dùng DPLL chính xác. Ledger hiện có một truy vấn Tier-0 nhỏ để kiểm thử định dạng và phát lại. Đây là chứng nhận dựa trên solver và tái lập công thức, không phải DRAT proof độc lập.
 
+WP17 thêm ledger riêng với trace CaDiCaL153/195 được kiểm tra độc lập bằng RUP cho hai ca CNF tài nguyên tổng hợp. Các trace đó được gắn `verified-rup`; chứng nhận từ solver không xuất trace vẫn gắn `solver-replay` và không được xem là proof.
+
 Chạy `python3 docs/overnight_optimization/20261215t165621z/tables/run_o17_o24_o27_bench.py` để tạo lại JSON và ledger. Kiểm thử mục tiêu nằm trong `tests/minimum_ii/test_overnight_o17_o24_o27.py`.
