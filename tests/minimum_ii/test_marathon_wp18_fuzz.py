@@ -117,7 +117,7 @@ def run_sweep():
                     mapping = result["mapping"]
                     assert validate_mapping(case.nodes, case.edges, LINKS, ii, mapping)[0]
                     witness = {"ii": ii, "placements": slots(mapping, ii)}
-                    assert stage6_validator.validate_abstract_placement(problem, witness, max_ii=4)[0] == ii
+                    assert strict_ra_validator.validate_abstract_placement(problem, witness, max_ii=4)[0] == ii
                     row["placement_valid"] = True
                     if model == "A1":
                         a1 = json.loads(json.dumps(_format_a1_witness(
