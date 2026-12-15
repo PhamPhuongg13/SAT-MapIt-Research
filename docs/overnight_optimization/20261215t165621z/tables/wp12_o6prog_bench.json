@@ -1,0 +1,1894 @@
+{
+  "pinned_sha": "90045c9b5270158c9afa891e82bba0974b3e9d61",
+  "cap_s": 60,
+  "architecture": "A1 4x4 torus",
+  "model": "M_abstract",
+  "registers": 4,
+  "solver": "g3",
+  "jobs": {
+    "sha11": [
+      "sha11",
+      1,
+      12
+    ],
+    "long_pres_16": [
+      "long_pres_16",
+      1,
+      10
+    ],
+    "scale_24": [
+      "scale_24",
+      1,
+      12
+    ],
+    "scale_24_ii7_unsat": [
+      "scale_24",
+      7,
+      7
+    ],
+    "scale_24_ii8_unsat": [
+      "scale_24",
+      8,
+      8
+    ]
+  },
+  "platform": "macOS-14.8.1-arm64-arm-64bit-Mach-O",
+  "python": "3.15.2",
+  "pysat": "1.9.dev25",
+  "sha11_input_sha256": {
+    "sha11_constants": "3dfdd33f866e6812a86f8557c4d9009068d3af2c98153f447528d9b6db676c2e",
+    "sha11_edges": "204d425bb4ad2cd6eb791d1da05d2e15da39c5b1c6bb625e966fc382b7f00239",
+    "sha11_livein_edges": "44468827d08489c93780f1c5da8e521f1e972322e8f8396d07fdf0c3f60eb061",
+    "sha11_liveinnodes": "a5e7f964ef04332a9219c59b975aa1cb0dea269d6078e8b55aa52dedcb39bcfb",
+    "sha11_liveout_edges": "a8f08a665d974cf2299c32cde210122a56277a312c658bef2ffec189e7c9c363",
+    "sha11_liveoutnodes": "df3191503bbc1f0d9751011233d16da64e3011885a43d1847936993a3661dc02",
+    "sha11_nodes": "513f5680611b3e1f210b837e4bf7bf2e3a652d87c7bd605f75da0d11d04b4d3b"
+  },
+  "results": [
+    {
+      "status": "PROVEN_FEASIBLE",
+      "minimum_ii": 8,
+      "validator_ok": true,
+      "total_s": 0.2487254579900764,
+      "runtime_feature_trace": {
+        "certified_lb_calls": 1,
+        "hall_checks": 1,
+        "hall_pruned_iis": [],
+        "policy_decisions": {
+          "8": "factorized_streaming"
+        },
+        "ra_calls": 1,
+        "ra_cuts_g05": 0,
+        "cegar_cuts": 0,
+        "policy_override": "always_eager",
+        "c3_generators": {
+          "8": "custom_eager"
+        }
+      },
+      "case": "sha11",
+      "variant": "O6"
+    },
+    {
+      "status": "PROVEN_FEASIBLE",
+      "minimum_ii": 8,
+      "validator_ok": true,
+      "total_s": 0.2132313750043977,
+      "runtime_feature_trace": {
+        "certified_lb_calls": 1,
+        "hall_checks": 1,
+        "hall_pruned_iis": [],
+        "policy_decisions": {
+          "8": "progressive_cegar"
+        },
+        "ra_calls": 1,
+        "ra_cuts_g05": 0,
+        "cegar_cuts": 222,
+        "policy_override": "always_eager",
+        "c3_generators": {
+          "8": "compact_progressive"
+        },
+        "progressive": {
+          "8": {
+            "rounds": 41,
+            "promotions": 57,
+            "promotion_clauses": 10648
+          }
+        }
+      },
+      "case": "sha11",
+      "variant": "O9 factorized"
+    },
+    {
+      "status": "PROVEN_FEASIBLE",
+      "minimum_ii": 8,
+      "validator_ok": true,
+      "total_s": 0.5154420409817249,
+      "runtime_feature_trace": {
+        "certified_lb_calls": 1,
+        "hall_checks": 1,
+        "hall_pruned_iis": [],
+        "policy_decisions": {
+          "8": "progressive_cegar"
+        },
+        "ra_calls": 1,
+        "ra_cuts_g05": 0,
+        "cegar_cuts": 954,
+        "policy_override": "always_eager",
+        "c3_generators": {
+          "8": "compact_progressive"
+        },
+        "progressive": {
+          "8": {
+            "rounds": 137,
+            "promotions": 233,
+            "promotion_clauses": 8160
+          }
+        }
+      },
+      "case": "sha11",
+      "variant": "O9 threshold"
+    },
+    {
+      "status": "PROVEN_FEASIBLE",
+      "minimum_ii": 8,
+      "validator_ok": true,
+      "total_s": 0.18748516601044685,
+      "runtime_feature_trace": {
+        "certified_lb_calls": 1,
+        "hall_checks": 1,
+        "hall_pruned_iis": [],
+        "policy_decisions": {
+          "8": "o6_prog:O5:conflict_budget"
+        },
+        "c3_generators": {
+          "8": "compact_o5_o6_progressive"
+        },
+        "ra_calls": 1,
+        "ra_cuts_g05": 0,
+        "cegar_cuts": 34,
+        "o6_progressive": {
+          "8": {
+            "base_variant": "O5",
+            "policy": "conflict_budget",
+            "group_level": "producer_pe",
+            "rounds": 5,
+            "cegar_cuts": 34,
+            "promotions": 8025,
+            "promoted_groups": 2,
+            "promotion_clauses": 56699,
+            "escalated": true,
+            "escalation_reason": "rounds",
+            "sat_conflicts": 296,
+            "sat_solves": 6
+          }
+        }
+      },
+      "case": "sha11",
+      "variant": "O6-Prog conflict_budget (O5)"
+    },
+    {
+      "status": "PROVEN_FEASIBLE",
+      "minimum_ii": 8,
+      "validator_ok": true,
+      "total_s": 0.21228495801915415,
+      "runtime_feature_trace": {
+        "certified_lb_calls": 1,
+        "hall_checks": 1,
+        "hall_pruned_iis": [],
+        "policy_decisions": {
+          "8": "o6_prog:O4:conflict_budget"
+        },
+        "c3_generators": {
+          "8": "compact_o4_o6_progressive"
+        },
+        "ra_calls": 1,
+        "ra_cuts_g05": 0,
+        "cegar_cuts": 107,
+        "o6_progressive": {
+          "8": {
+            "base_variant": "O4",
+            "policy": "conflict_budget",
+            "group_level": "producer_pe",
+            "rounds": 5,
+            "cegar_cuts": 107,
+            "promotions": 8025,
+            "promoted_groups": 7,
+            "promotion_clauses": 58480,
+            "escalated": true,
+            "escalation_reason": "rounds",
+            "sat_conflicts": 371,
+            "sat_solves": 6
+          }
+        }
+      },
+      "case": "sha11",
+      "variant": "O6-Prog conflict_budget (O4)"
+    },
+    {
+      "status": "PROVEN_FEASIBLE",
+      "minimum_ii": 8,
+      "validator_ok": true,
+      "total_s": 0.14247400002204813,
+      "runtime_feature_trace": {
+        "certified_lb_calls": 1,
+        "hall_checks": 1,
+        "hall_pruned_iis": [],
+        "policy_decisions": {
+          "8": "o6_prog:O5:edge"
+        },
+        "c3_generators": {
+          "8": "compact_o5_o6_progressive"
+        },
+        "ra_calls": 1,
+        "ra_cuts_g05": 0,
+        "cegar_cuts": 28,
+        "o6_progressive": {
+          "8": {
+            "base_variant": "O5",
+            "policy": "edge",
+            "group_level": "edge",
+            "rounds": 6,
+            "cegar_cuts": 28,
+            "promotions": 2003,
+            "promoted_groups": 7,
+            "promotion_clauses": 19943,
+            "escalated": false,
+            "escalation_reason": null,
+            "sat_conflicts": 59,
+            "sat_solves": 7
+          }
+        }
+      },
+      "case": "sha11",
+      "variant": "O6-Prog edge (O5)"
+    },
+    {
+      "status": "PROVEN_FEASIBLE",
+      "minimum_ii": 8,
+      "validator_ok": true,
+      "total_s": 0.14997345799929462,
+      "runtime_feature_trace": {
+        "certified_lb_calls": 1,
+        "hall_checks": 1,
+        "hall_pruned_iis": [],
+        "policy_decisions": {
+          "8": "o6_prog:O5:producer"
+        },
+        "c3_generators": {
+          "8": "compact_o5_o6_progressive"
+        },
+        "ra_calls": 1,
+        "ra_cuts_g05": 0,
+        "cegar_cuts": 28,
+        "o6_progressive": {
+          "8": {
+            "base_variant": "O5",
+            "policy": "producer",
+            "group_level": "producer",
+            "rounds": 6,
+            "cegar_cuts": 28,
+            "promotions": 3069,
+            "promoted_groups": 7,
+            "promotion_clauses": 26487,
+            "escalated": false,
+            "escalation_reason": null,
+            "sat_conflicts": 60,
+            "sat_solves": 7
+          }
+        }
+      },
+      "case": "sha11",
+      "variant": "O6-Prog producer (O5)"
+    },
+    {
+      "status": "PROVEN_FEASIBLE",
+      "minimum_ii": 8,
+      "validator_ok": true,
+      "total_s": 0.17125275000580586,
+      "runtime_feature_trace": {
+        "certified_lb_calls": 1,
+        "hall_checks": 1,
+        "hall_pruned_iis": [],
+        "policy_decisions": {
+          "8": "o6_prog:O5:producer_pe"
+        },
+        "c3_generators": {
+          "8": "compact_o5_o6_progressive"
+        },
+        "ra_calls": 1,
+        "ra_cuts_g05": 0,
+        "cegar_cuts": 143,
+        "o6_progressive": {
+          "8": {
+            "base_variant": "O5",
+            "policy": "producer_pe",
+            "group_level": "producer_pe",
+            "rounds": 19,
+            "cegar_cuts": 143,
+            "promotions": 1027,
+            "promoted_groups": 24,
+            "promotion_clauses": 12722,
+            "escalated": false,
+            "escalation_reason": null,
+            "sat_conflicts": 150,
+            "sat_solves": 20
+          }
+        }
+      },
+      "case": "sha11",
+      "variant": "O6-Prog producer_pe (O5)"
+    },
+    {
+      "status": "PROVEN_FEASIBLE",
+      "minimum_ii": 6,
+      "validator_ok": true,
+      "total_s": 0.023836082982597873,
+      "runtime_feature_trace": {
+        "certified_lb_calls": 1,
+        "hall_checks": 1,
+        "hall_pruned_iis": [],
+        "policy_decisions": {
+          "6": "factorized_streaming"
+        },
+        "ra_calls": 1,
+        "ra_cuts_g05": 0,
+        "cegar_cuts": 0,
+        "policy_override": "always_eager",
+        "c3_generators": {
+          "6": "custom_eager"
+        }
+      },
+      "case": "long_pres_16",
+      "variant": "O6"
+    },
+    {
+      "status": "PROVEN_FEASIBLE",
+      "minimum_ii": 6,
+      "validator_ok": true,
+      "total_s": 0.01739708401146345,
+      "runtime_feature_trace": {
+        "certified_lb_calls": 1,
+        "hall_checks": 1,
+        "hall_pruned_iis": [],
+        "policy_decisions": {
+          "6": "progressive_cegar"
+        },
+        "ra_calls": 1,
+        "ra_cuts_g05": 0,
+        "cegar_cuts": 5,
+        "policy_override": "always_eager",
+        "c3_generators": {
+          "6": "compact_progressive"
+        },
+        "progressive": {
+          "6": {
+            "rounds": 2,
+            "promotions": 1,
+            "promotion_clauses": 32
+          }
+        }
+      },
+      "case": "long_pres_16",
+      "variant": "O9 factorized"
+    },
+    {
+      "status": "PROVEN_FEASIBLE",
+      "minimum_ii": 6,
+      "validator_ok": true,
+      "total_s": 0.017991208005696535,
+      "runtime_feature_trace": {
+        "certified_lb_calls": 1,
+        "hall_checks": 1,
+        "hall_pruned_iis": [],
+        "policy_decisions": {
+          "6": "progressive_cegar"
+        },
+        "ra_calls": 1,
+        "ra_cuts_g05": 0,
+        "cegar_cuts": 5,
+        "policy_override": "always_eager",
+        "c3_generators": {
+          "6": "compact_progressive"
+        },
+        "progressive": {
+          "6": {
+            "rounds": 2,
+            "promotions": 1,
+            "promotion_clauses": 22
+          }
+        }
+      },
+      "case": "long_pres_16",
+      "variant": "O9 threshold"
+    },
+    {
+      "status": "PROVEN_FEASIBLE",
+      "minimum_ii": 6,
+      "validator_ok": true,
+      "total_s": 0.017129375017248094,
+      "runtime_feature_trace": {
+        "certified_lb_calls": 1,
+        "hall_checks": 1,
+        "hall_pruned_iis": [],
+        "policy_decisions": {
+          "6": "o6_prog:O5:conflict_budget"
+        },
+        "c3_generators": {
+          "6": "compact_o5_o6_progressive"
+        },
+        "ra_calls": 1,
+        "ra_cuts_g05": 0,
+        "cegar_cuts": 6,
+        "o6_progressive": {
+          "6": {
+            "base_variant": "O5",
+            "policy": "conflict_budget",
+            "group_level": "producer_pe",
+            "rounds": 2,
+            "cegar_cuts": 6,
+            "promotions": 4,
+            "promoted_groups": 1,
+            "promotion_clauses": 102,
+            "escalated": false,
+            "escalation_reason": null,
+            "sat_conflicts": 1,
+            "sat_solves": 3
+          }
+        }
+      },
+      "case": "long_pres_16",
+      "variant": "O6-Prog conflict_budget (O5)"
+    },
+    {
+      "status": "PROVEN_FEASIBLE",
+      "minimum_ii": 6,
+      "validator_ok": true,
+      "total_s": 0.016698791994713247,
+      "runtime_feature_trace": {
+        "certified_lb_calls": 1,
+        "hall_checks": 1,
+        "hall_pruned_iis": [],
+        "policy_decisions": {
+          "6": "o6_prog:O4:conflict_budget"
+        },
+        "c3_generators": {
+          "6": "compact_o4_o6_progressive"
+        },
+        "ra_calls": 1,
+        "ra_cuts_g05": 0,
+        "cegar_cuts": 6,
+        "o6_progressive": {
+          "6": {
+            "base_variant": "O4",
+            "policy": "conflict_budget",
+            "group_level": "producer_pe",
+            "rounds": 2,
+            "cegar_cuts": 6,
+            "promotions": 4,
+            "promoted_groups": 1,
+            "promotion_clauses": 124,
+            "escalated": false,
+            "escalation_reason": null,
+            "sat_conflicts": 1,
+            "sat_solves": 3
+          }
+        }
+      },
+      "case": "long_pres_16",
+      "variant": "O6-Prog conflict_budget (O4)"
+    },
+    {
+      "status": "PROVEN_FEASIBLE",
+      "minimum_ii": 6,
+      "validator_ok": true,
+      "total_s": 0.01757662498857826,
+      "runtime_feature_trace": {
+        "certified_lb_calls": 1,
+        "hall_checks": 1,
+        "hall_pruned_iis": [],
+        "policy_decisions": {
+          "6": "o6_prog:O5:edge"
+        },
+        "c3_generators": {
+          "6": "compact_o5_o6_progressive"
+        },
+        "ra_calls": 1,
+        "ra_cuts_g05": 0,
+        "cegar_cuts": 6,
+        "o6_progressive": {
+          "6": {
+            "base_variant": "O5",
+            "policy": "edge",
+            "group_level": "edge",
+            "rounds": 2,
+            "cegar_cuts": 6,
+            "promotions": 47,
+            "promoted_groups": 2,
+            "promotion_clauses": 1390,
+            "escalated": false,
+            "escalation_reason": null,
+            "sat_conflicts": 3,
+            "sat_solves": 3
+          }
+        }
+      },
+      "case": "long_pres_16",
+      "variant": "O6-Prog edge (O5)"
+    },
+    {
+      "status": "PROVEN_FEASIBLE",
+      "minimum_ii": 6,
+      "validator_ok": true,
+      "total_s": 0.018207750021247193,
+      "runtime_feature_trace": {
+        "certified_lb_calls": 1,
+        "hall_checks": 1,
+        "hall_pruned_iis": [],
+        "policy_decisions": {
+          "6": "o6_prog:O5:producer"
+        },
+        "c3_generators": {
+          "6": "compact_o5_o6_progressive"
+        },
+        "ra_calls": 1,
+        "ra_cuts_g05": 0,
+        "cegar_cuts": 6,
+        "o6_progressive": {
+          "6": {
+            "base_variant": "O5",
+            "policy": "producer",
+            "group_level": "producer",
+            "rounds": 2,
+            "cegar_cuts": 6,
+            "promotions": 94,
+            "promoted_groups": 2,
+            "promotion_clauses": 1737,
+            "escalated": false,
+            "escalation_reason": null,
+            "sat_conflicts": 3,
+            "sat_solves": 3
+          }
+        }
+      },
+      "case": "long_pres_16",
+      "variant": "O6-Prog producer (O5)"
+    },
+    {
+      "status": "PROVEN_FEASIBLE",
+      "minimum_ii": 6,
+      "validator_ok": true,
+      "total_s": 0.017652957991231233,
+      "runtime_feature_trace": {
+        "certified_lb_calls": 1,
+        "hall_checks": 1,
+        "hall_pruned_iis": [],
+        "policy_decisions": {
+          "6": "o6_prog:O5:producer_pe"
+        },
+        "c3_generators": {
+          "6": "compact_o5_o6_progressive"
+        },
+        "ra_calls": 1,
+        "ra_cuts_g05": 0,
+        "cegar_cuts": 6,
+        "o6_progressive": {
+          "6": {
+            "base_variant": "O5",
+            "policy": "producer_pe",
+            "group_level": "producer_pe",
+            "rounds": 2,
+            "cegar_cuts": 6,
+            "promotions": 4,
+            "promoted_groups": 1,
+            "promotion_clauses": 102,
+            "escalated": false,
+            "escalation_reason": null,
+            "sat_conflicts": 1,
+            "sat_solves": 3
+          }
+        }
+      },
+      "case": "long_pres_16",
+      "variant": "O6-Prog producer_pe (O5)"
+    },
+    {
+      "status": "PROVEN_FEASIBLE",
+      "minimum_ii": 9,
+      "validator_ok": true,
+      "total_s": 1.2162422500259709,
+      "runtime_feature_trace": {
+        "certified_lb_calls": 1,
+        "hall_checks": 6,
+        "hall_pruned_iis": [],
+        "policy_decisions": {
+          "4": "factorized_streaming",
+          "5": "factorized_streaming",
+          "6": "factorized_streaming",
+          "7": "factorized_streaming",
+          "8": "factorized_streaming",
+          "9": "factorized_streaming"
+        },
+        "ra_calls": 1,
+        "ra_cuts_g05": 0,
+        "cegar_cuts": 0,
+        "policy_override": "always_eager",
+        "c3_generators": {
+          "4": "custom_eager",
+          "5": "custom_eager",
+          "6": "custom_eager",
+          "7": "custom_eager",
+          "8": "custom_eager",
+          "9": "custom_eager"
+        }
+      },
+      "case": "scale_24",
+      "variant": "O6"
+    },
+    {
+      "status": "PROVEN_FEASIBLE",
+      "minimum_ii": 9,
+      "validator_ok": true,
+      "total_s": 9.631610165990423,
+      "runtime_feature_trace": {
+        "certified_lb_calls": 1,
+        "hall_checks": 6,
+        "hall_pruned_iis": [],
+        "policy_decisions": {
+          "4": "progressive_cegar",
+          "5": "progressive_cegar",
+          "6": "progressive_cegar",
+          "7": "progressive_cegar",
+          "8": "progressive_cegar",
+          "9": "progressive_cegar"
+        },
+        "ra_calls": 1,
+        "ra_cuts_g05": 0,
+        "cegar_cuts": 16165,
+        "policy_override": "always_eager",
+        "c3_generators": {
+          "4": "compact_progressive",
+          "5": "compact_progressive",
+          "6": "compact_progressive",
+          "7": "compact_progressive",
+          "8": "compact_progressive",
+          "9": "compact_progressive"
+        },
+        "progressive": {
+          "4": {
+            "rounds": 11,
+            "promotions": 28,
+            "promotion_clauses": 1454
+          },
+          "5": {
+            "rounds": 27,
+            "promotions": 81,
+            "promotion_clauses": 5736
+          },
+          "6": {
+            "rounds": 85,
+            "promotions": 263,
+            "promotion_clauses": 18638
+          },
+          "7": {
+            "rounds": 161,
+            "promotions": 543,
+            "promotion_clauses": 46930
+          },
+          "8": {
+            "rounds": 386,
+            "promotions": 1246,
+            "promotion_clauses": 133699
+          },
+          "9": {
+            "rounds": 641,
+            "promotions": 1967,
+            "promotion_clauses": 268626
+          }
+        }
+      },
+      "case": "scale_24",
+      "variant": "O9 factorized"
+    },
+    {
+      "status": "PROVEN_FEASIBLE",
+      "minimum_ii": 9,
+      "validator_ok": true,
+      "total_s": 7.353669624979375,
+      "runtime_feature_trace": {
+        "certified_lb_calls": 1,
+        "hall_checks": 6,
+        "hall_pruned_iis": [],
+        "policy_decisions": {
+          "4": "progressive_cegar",
+          "5": "progressive_cegar",
+          "6": "progressive_cegar",
+          "7": "progressive_cegar",
+          "8": "progressive_cegar",
+          "9": "progressive_cegar"
+        },
+        "ra_calls": 10,
+        "ra_cuts_g05": 9,
+        "cegar_cuts": 16520,
+        "policy_override": "always_eager",
+        "c3_generators": {
+          "4": "compact_progressive",
+          "5": "compact_progressive",
+          "6": "compact_progressive",
+          "7": "compact_progressive",
+          "8": "compact_progressive",
+          "9": "compact_progressive"
+        },
+        "progressive": {
+          "4": {
+            "rounds": 10,
+            "promotions": 25,
+            "promotion_clauses": 936
+          },
+          "5": {
+            "rounds": 25,
+            "promotions": 69,
+            "promotion_clauses": 2687
+          },
+          "6": {
+            "rounds": 89,
+            "promotions": 308,
+            "promotion_clauses": 6150
+          },
+          "7": {
+            "rounds": 157,
+            "promotions": 551,
+            "promotion_clauses": 9526
+          },
+          "8": {
+            "rounds": 373,
+            "promotions": 1207,
+            "promotion_clauses": 16174
+          },
+          "9": {
+            "rounds": 657,
+            "promotions": 2082,
+            "promotion_clauses": 25858
+          }
+        }
+      },
+      "case": "scale_24",
+      "variant": "O9 threshold"
+    },
+    {
+      "status": "PROVEN_FEASIBLE",
+      "minimum_ii": 9,
+      "validator_ok": true,
+      "total_s": 1.3975975830107927,
+      "runtime_feature_trace": {
+        "certified_lb_calls": 1,
+        "hall_checks": 6,
+        "hall_pruned_iis": [],
+        "policy_decisions": {
+          "4": "o6_prog:O5:conflict_budget",
+          "5": "o6_prog:O5:conflict_budget",
+          "6": "o6_prog:O5:conflict_budget",
+          "7": "o6_prog:O5:conflict_budget",
+          "8": "o6_prog:O5:conflict_budget",
+          "9": "o6_prog:O5:conflict_budget"
+        },
+        "c3_generators": {
+          "4": "compact_o5_o6_progressive",
+          "5": "compact_o5_o6_progressive",
+          "6": "compact_o5_o6_progressive",
+          "7": "compact_o5_o6_progressive",
+          "8": "compact_o5_o6_progressive",
+          "9": "compact_o5_o6_progressive"
+        },
+        "ra_calls": 1,
+        "ra_cuts_g05": 0,
+        "cegar_cuts": 538,
+        "o6_progressive": {
+          "4": {
+            "base_variant": "O5",
+            "policy": "conflict_budget",
+            "group_level": "producer_pe",
+            "rounds": 5,
+            "cegar_cuts": 88,
+            "promotions": 2178,
+            "promoted_groups": 5,
+            "promotion_clauses": 6332,
+            "escalated": true,
+            "escalation_reason": "rounds",
+            "sat_conflicts": 86,
+            "sat_solves": 6
+          },
+          "5": {
+            "base_variant": "O5",
+            "policy": "conflict_budget",
+            "group_level": "producer_pe",
+            "rounds": 5,
+            "cegar_cuts": 103,
+            "promotions": 4782,
+            "promoted_groups": 10,
+            "promotion_clauses": 19643,
+            "escalated": true,
+            "escalation_reason": "rounds",
+            "sat_conflicts": 726,
+            "sat_solves": 6
+          },
+          "6": {
+            "base_variant": "O5",
+            "policy": "conflict_budget",
+            "group_level": "producer_pe",
+            "rounds": 5,
+            "cegar_cuts": 89,
+            "promotions": 7386,
+            "promoted_groups": 7,
+            "promotion_clauses": 37974,
+            "escalated": true,
+            "escalation_reason": "rounds",
+            "sat_conflicts": 766,
+            "sat_solves": 6
+          },
+          "7": {
+            "base_variant": "O5",
+            "policy": "conflict_budget",
+            "group_level": "producer_pe",
+            "rounds": 5,
+            "cegar_cuts": 100,
+            "promotions": 9990,
+            "promoted_groups": 7,
+            "promotion_clauses": 61277,
+            "escalated": true,
+            "escalation_reason": "rounds",
+            "sat_conflicts": 1175,
+            "sat_solves": 6
+          },
+          "8": {
+            "base_variant": "O5",
+            "policy": "conflict_budget",
+            "group_level": "producer_pe",
+            "rounds": 5,
+            "cegar_cuts": 85,
+            "promotions": 12594,
+            "promoted_groups": 8,
+            "promotion_clauses": 89552,
+            "escalated": true,
+            "escalation_reason": "rounds",
+            "sat_conflicts": 5666,
+            "sat_solves": 6
+          },
+          "9": {
+            "base_variant": "O5",
+            "policy": "conflict_budget",
+            "group_level": "producer_pe",
+            "rounds": 5,
+            "cegar_cuts": 73,
+            "promotions": 15198,
+            "promoted_groups": 5,
+            "promotion_clauses": 122799,
+            "escalated": true,
+            "escalation_reason": "rounds",
+            "sat_conflicts": 15430,
+            "sat_solves": 6
+          }
+        }
+      },
+      "case": "scale_24",
+      "variant": "O6-Prog conflict_budget (O5)"
+    },
+    {
+      "status": "PROVEN_FEASIBLE",
+      "minimum_ii": 9,
+      "validator_ok": true,
+      "total_s": 1.1566116670146585,
+      "runtime_feature_trace": {
+        "certified_lb_calls": 1,
+        "hall_checks": 6,
+        "hall_pruned_iis": [],
+        "policy_decisions": {
+          "4": "o6_prog:O4:conflict_budget",
+          "5": "o6_prog:O4:conflict_budget",
+          "6": "o6_prog:O4:conflict_budget",
+          "7": "o6_prog:O4:conflict_budget",
+          "8": "o6_prog:O4:conflict_budget",
+          "9": "o6_prog:O4:conflict_budget"
+        },
+        "c3_generators": {
+          "4": "compact_o4_o6_progressive",
+          "5": "compact_o4_o6_progressive",
+          "6": "compact_o4_o6_progressive",
+          "7": "compact_o4_o6_progressive",
+          "8": "compact_o4_o6_progressive",
+          "9": "compact_o4_o6_progressive"
+        },
+        "ra_calls": 1,
+        "ra_cuts_g05": 0,
+        "cegar_cuts": 533,
+        "o6_progressive": {
+          "4": {
+            "base_variant": "O4",
+            "policy": "conflict_budget",
+            "group_level": "producer_pe",
+            "rounds": 5,
+            "cegar_cuts": 92,
+            "promotions": 2178,
+            "promoted_groups": 7,
+            "promotion_clauses": 6531,
+            "escalated": true,
+            "escalation_reason": "rounds",
+            "sat_conflicts": 216,
+            "sat_solves": 6
+          },
+          "5": {
+            "base_variant": "O4",
+            "policy": "conflict_budget",
+            "group_level": "producer_pe",
+            "rounds": 5,
+            "cegar_cuts": 80,
+            "promotions": 4782,
+            "promoted_groups": 9,
+            "promotion_clauses": 20175,
+            "escalated": true,
+            "escalation_reason": "rounds",
+            "sat_conflicts": 515,
+            "sat_solves": 6
+          },
+          "6": {
+            "base_variant": "O4",
+            "policy": "conflict_budget",
+            "group_level": "producer_pe",
+            "rounds": 5,
+            "cegar_cuts": 78,
+            "promotions": 7386,
+            "promoted_groups": 8,
+            "promotion_clauses": 38839,
+            "escalated": true,
+            "escalation_reason": "rounds",
+            "sat_conflicts": 836,
+            "sat_solves": 6
+          },
+          "7": {
+            "base_variant": "O4",
+            "policy": "conflict_budget",
+            "group_level": "producer_pe",
+            "rounds": 5,
+            "cegar_cuts": 93,
+            "promotions": 9990,
+            "promoted_groups": 4,
+            "promotion_clauses": 62475,
+            "escalated": true,
+            "escalation_reason": "rounds",
+            "sat_conflicts": 1527,
+            "sat_solves": 6
+          },
+          "8": {
+            "base_variant": "O4",
+            "policy": "conflict_budget",
+            "group_level": "producer_pe",
+            "rounds": 5,
+            "cegar_cuts": 113,
+            "promotions": 12594,
+            "promoted_groups": 9,
+            "promotion_clauses": 91083,
+            "escalated": true,
+            "escalation_reason": "rounds",
+            "sat_conflicts": 6818,
+            "sat_solves": 6
+          },
+          "9": {
+            "base_variant": "O4",
+            "policy": "conflict_budget",
+            "group_level": "producer_pe",
+            "rounds": 5,
+            "cegar_cuts": 77,
+            "promotions": 15198,
+            "promoted_groups": 3,
+            "promotion_clauses": 124663,
+            "escalated": true,
+            "escalation_reason": "rounds",
+            "sat_conflicts": 7204,
+            "sat_solves": 6
+          }
+        }
+      },
+      "case": "scale_24",
+      "variant": "O6-Prog conflict_budget (O4)"
+    },
+    {
+      "status": "PROVEN_FEASIBLE",
+      "minimum_ii": 9,
+      "validator_ok": true,
+      "total_s": 2.1902144589985255,
+      "runtime_feature_trace": {
+        "certified_lb_calls": 1,
+        "hall_checks": 6,
+        "hall_pruned_iis": [],
+        "policy_decisions": {
+          "4": "o6_prog:O5:edge",
+          "5": "o6_prog:O5:edge",
+          "6": "o6_prog:O5:edge",
+          "7": "o6_prog:O5:edge",
+          "8": "o6_prog:O5:edge",
+          "9": "o6_prog:O5:edge"
+        },
+        "c3_generators": {
+          "4": "compact_o5_o6_progressive",
+          "5": "compact_o5_o6_progressive",
+          "6": "compact_o5_o6_progressive",
+          "7": "compact_o5_o6_progressive",
+          "8": "compact_o5_o6_progressive",
+          "9": "compact_o5_o6_progressive"
+        },
+        "ra_calls": 1,
+        "ra_cuts_g05": 0,
+        "cegar_cuts": 477,
+        "o6_progressive": {
+          "4": {
+            "base_variant": "O5",
+            "policy": "edge",
+            "group_level": "edge",
+            "rounds": 2,
+            "cegar_cuts": 38,
+            "promotions": 363,
+            "promoted_groups": 7,
+            "promotion_clauses": 2452,
+            "escalated": false,
+            "escalation_reason": null,
+            "sat_conflicts": 26,
+            "sat_solves": 3
+          },
+          "5": {
+            "base_variant": "O5",
+            "policy": "edge",
+            "group_level": "edge",
+            "rounds": 3,
+            "cegar_cuts": 54,
+            "promotions": 1323,
+            "promoted_groups": 15,
+            "promotion_clauses": 8105,
+            "escalated": false,
+            "escalation_reason": null,
+            "sat_conflicts": 658,
+            "sat_solves": 4
+          },
+          "6": {
+            "base_variant": "O5",
+            "policy": "edge",
+            "group_level": "edge",
+            "rounds": 4,
+            "cegar_cuts": 76,
+            "promotions": 1904,
+            "promoted_groups": 15,
+            "promotion_clauses": 13823,
+            "escalated": false,
+            "escalation_reason": null,
+            "sat_conflicts": 4966,
+            "sat_solves": 5
+          },
+          "7": {
+            "base_variant": "O5",
+            "policy": "edge",
+            "group_level": "edge",
+            "rounds": 4,
+            "cegar_cuts": 78,
+            "promotions": 3383,
+            "promoted_groups": 17,
+            "promotion_clauses": 25907,
+            "escalated": false,
+            "escalation_reason": null,
+            "sat_conflicts": 7314,
+            "sat_solves": 5
+          },
+          "8": {
+            "base_variant": "O5",
+            "policy": "edge",
+            "group_level": "edge",
+            "rounds": 6,
+            "cegar_cuts": 101,
+            "promotions": 5169,
+            "promoted_groups": 22,
+            "promotion_clauses": 42809,
+            "escalated": false,
+            "escalation_reason": null,
+            "sat_conflicts": 18437,
+            "sat_solves": 7
+          },
+          "9": {
+            "base_variant": "O5",
+            "policy": "edge",
+            "group_level": "edge",
+            "rounds": 11,
+            "cegar_cuts": 130,
+            "promotions": 9157,
+            "promoted_groups": 28,
+            "promotion_clauses": 79133,
+            "escalated": false,
+            "escalation_reason": null,
+            "sat_conflicts": 17840,
+            "sat_solves": 12
+          }
+        }
+      },
+      "case": "scale_24",
+      "variant": "O6-Prog edge (O5)"
+    },
+    {
+      "status": "PROVEN_FEASIBLE",
+      "minimum_ii": 9,
+      "validator_ok": true,
+      "total_s": 1.5460379169962835,
+      "runtime_feature_trace": {
+        "certified_lb_calls": 1,
+        "hall_checks": 6,
+        "hall_pruned_iis": [],
+        "policy_decisions": {
+          "4": "o6_prog:O5:producer",
+          "5": "o6_prog:O5:producer",
+          "6": "o6_prog:O5:producer",
+          "7": "o6_prog:O5:producer",
+          "8": "o6_prog:O5:producer",
+          "9": "o6_prog:O5:producer"
+        },
+        "c3_generators": {
+          "4": "compact_o5_o6_progressive",
+          "5": "compact_o5_o6_progressive",
+          "6": "compact_o5_o6_progressive",
+          "7": "compact_o5_o6_progressive",
+          "8": "compact_o5_o6_progressive",
+          "9": "compact_o5_o6_progressive"
+        },
+        "ra_calls": 1,
+        "ra_cuts_g05": 0,
+        "cegar_cuts": 349,
+        "o6_progressive": {
+          "4": {
+            "base_variant": "O5",
+            "policy": "producer",
+            "group_level": "producer",
+            "rounds": 2,
+            "cegar_cuts": 38,
+            "promotions": 848,
+            "promoted_groups": 6,
+            "promotion_clauses": 3462,
+            "escalated": false,
+            "escalation_reason": null,
+            "sat_conflicts": 41,
+            "sat_solves": 3
+          },
+          "5": {
+            "base_variant": "O5",
+            "policy": "producer",
+            "group_level": "producer",
+            "rounds": 2,
+            "cegar_cuts": 42,
+            "promotions": 1584,
+            "promoted_groups": 7,
+            "promotion_clauses": 8560,
+            "escalated": false,
+            "escalation_reason": null,
+            "sat_conflicts": 285,
+            "sat_solves": 3
+          },
+          "6": {
+            "base_variant": "O5",
+            "policy": "producer",
+            "group_level": "producer",
+            "rounds": 3,
+            "cegar_cuts": 43,
+            "promotions": 2853,
+            "promoted_groups": 8,
+            "promotion_clauses": 17414,
+            "escalated": false,
+            "escalation_reason": null,
+            "sat_conflicts": 3325,
+            "sat_solves": 4
+          },
+          "7": {
+            "base_variant": "O5",
+            "policy": "producer",
+            "group_level": "producer",
+            "rounds": 4,
+            "cegar_cuts": 63,
+            "promotions": 6434,
+            "promoted_groups": 12,
+            "promotion_clauses": 42062,
+            "escalated": false,
+            "escalation_reason": null,
+            "sat_conflicts": 3658,
+            "sat_solves": 5
+          },
+          "8": {
+            "base_variant": "O5",
+            "policy": "producer",
+            "group_level": "producer",
+            "rounds": 5,
+            "cegar_cuts": 77,
+            "promotions": 9369,
+            "promoted_groups": 13,
+            "promotion_clauses": 69085,
+            "escalated": false,
+            "escalation_reason": null,
+            "sat_conflicts": 18823,
+            "sat_solves": 6
+          },
+          "9": {
+            "base_variant": "O5",
+            "policy": "producer",
+            "group_level": "producer",
+            "rounds": 7,
+            "cegar_cuts": 86,
+            "promotions": 11882,
+            "promoted_groups": 15,
+            "promotion_clauses": 98905,
+            "escalated": false,
+            "escalation_reason": null,
+            "sat_conflicts": 7859,
+            "sat_solves": 8
+          }
+        }
+      },
+      "case": "scale_24",
+      "variant": "O6-Prog producer (O5)"
+    },
+    {
+      "status": "PROVEN_FEASIBLE",
+      "minimum_ii": 9,
+      "validator_ok": true,
+      "total_s": 2.0639168330235407,
+      "runtime_feature_trace": {
+        "certified_lb_calls": 1,
+        "hall_checks": 6,
+        "hall_pruned_iis": [],
+        "policy_decisions": {
+          "4": "o6_prog:O5:producer_pe",
+          "5": "o6_prog:O5:producer_pe",
+          "6": "o6_prog:O5:producer_pe",
+          "7": "o6_prog:O5:producer_pe",
+          "8": "o6_prog:O5:producer_pe",
+          "9": "o6_prog:O5:producer_pe"
+        },
+        "c3_generators": {
+          "4": "compact_o5_o6_progressive",
+          "5": "compact_o5_o6_progressive",
+          "6": "compact_o5_o6_progressive",
+          "7": "compact_o5_o6_progressive",
+          "8": "compact_o5_o6_progressive",
+          "9": "compact_o5_o6_progressive"
+        },
+        "ra_calls": 1,
+        "ra_cuts_g05": 0,
+        "cegar_cuts": 2610,
+        "o6_progressive": {
+          "4": {
+            "base_variant": "O5",
+            "policy": "producer_pe",
+            "group_level": "producer_pe",
+            "rounds": 9,
+            "cegar_cuts": 145,
+            "promotions": 200,
+            "promoted_groups": 19,
+            "promotion_clauses": 1614,
+            "escalated": false,
+            "escalation_reason": null,
+            "sat_conflicts": 140,
+            "sat_solves": 10
+          },
+          "5": {
+            "base_variant": "O5",
+            "policy": "producer_pe",
+            "group_level": "producer_pe",
+            "rounds": 11,
+            "cegar_cuts": 224,
+            "promotions": 467,
+            "promoted_groups": 25,
+            "promotion_clauses": 4089,
+            "escalated": false,
+            "escalation_reason": null,
+            "sat_conflicts": 1000,
+            "sat_solves": 12
+          },
+          "6": {
+            "base_variant": "O5",
+            "policy": "producer_pe",
+            "group_level": "producer_pe",
+            "rounds": 20,
+            "cegar_cuts": 369,
+            "promotions": 1553,
+            "promoted_groups": 56,
+            "promotion_clauses": 11015,
+            "escalated": false,
+            "escalation_reason": null,
+            "sat_conflicts": 1137,
+            "sat_solves": 21
+          },
+          "7": {
+            "base_variant": "O5",
+            "policy": "producer_pe",
+            "group_level": "producer_pe",
+            "rounds": 20,
+            "cegar_cuts": 470,
+            "promotions": 2113,
+            "promoted_groups": 60,
+            "promotion_clauses": 16301,
+            "escalated": false,
+            "escalation_reason": null,
+            "sat_conflicts": 2974,
+            "sat_solves": 21
+          },
+          "8": {
+            "base_variant": "O5",
+            "policy": "producer_pe",
+            "group_level": "producer_pe",
+            "rounds": 36,
+            "cegar_cuts": 543,
+            "promotions": 4150,
+            "promoted_groups": 87,
+            "promotion_clauses": 34683,
+            "escalated": false,
+            "escalation_reason": null,
+            "sat_conflicts": 8889,
+            "sat_solves": 37
+          },
+          "9": {
+            "base_variant": "O5",
+            "policy": "producer_pe",
+            "group_level": "producer_pe",
+            "rounds": 56,
+            "cegar_cuts": 859,
+            "promotions": 6853,
+            "promoted_groups": 112,
+            "promotion_clauses": 60505,
+            "escalated": false,
+            "escalation_reason": null,
+            "sat_conflicts": 22891,
+            "sat_solves": 57
+          }
+        }
+      },
+      "case": "scale_24",
+      "variant": "O6-Prog producer_pe (O5)"
+    },
+    {
+      "status": "SEARCH_LIMIT_REACHED",
+      "minimum_ii": null,
+      "validator_ok": false,
+      "total_s": 0.160321166011272,
+      "runtime_feature_trace": {
+        "certified_lb_calls": 1,
+        "hall_checks": 1,
+        "hall_pruned_iis": [],
+        "policy_decisions": {
+          "7": "factorized_streaming"
+        },
+        "ra_calls": 0,
+        "ra_cuts_g05": 0,
+        "cegar_cuts": 0,
+        "policy_override": "always_eager",
+        "c3_generators": {
+          "7": "custom_eager"
+        }
+      },
+      "case": "scale_24_ii7_unsat",
+      "variant": "O6"
+    },
+    {
+      "status": "SEARCH_LIMIT_REACHED",
+      "minimum_ii": null,
+      "validator_ok": false,
+      "total_s": 0.6854982919758186,
+      "runtime_feature_trace": {
+        "certified_lb_calls": 1,
+        "hall_checks": 1,
+        "hall_pruned_iis": [],
+        "policy_decisions": {
+          "7": "progressive_cegar"
+        },
+        "ra_calls": 0,
+        "ra_cuts_g05": 0,
+        "cegar_cuts": 2394,
+        "policy_override": "always_eager",
+        "c3_generators": {
+          "7": "compact_progressive"
+        },
+        "progressive": {
+          "7": {
+            "rounds": 161,
+            "promotions": 543,
+            "promotion_clauses": 46930
+          }
+        }
+      },
+      "case": "scale_24_ii7_unsat",
+      "variant": "O9 factorized"
+    },
+    {
+      "status": "SEARCH_LIMIT_REACHED",
+      "minimum_ii": null,
+      "validator_ok": false,
+      "total_s": 0.5689887919870671,
+      "runtime_feature_trace": {
+        "certified_lb_calls": 1,
+        "hall_checks": 1,
+        "hall_pruned_iis": [],
+        "policy_decisions": {
+          "7": "progressive_cegar"
+        },
+        "ra_calls": 0,
+        "ra_cuts_g05": 0,
+        "cegar_cuts": 2358,
+        "policy_override": "always_eager",
+        "c3_generators": {
+          "7": "compact_progressive"
+        },
+        "progressive": {
+          "7": {
+            "rounds": 157,
+            "promotions": 551,
+            "promotion_clauses": 9526
+          }
+        }
+      },
+      "case": "scale_24_ii7_unsat",
+      "variant": "O9 threshold"
+    },
+    {
+      "status": "SEARCH_LIMIT_REACHED",
+      "minimum_ii": null,
+      "validator_ok": false,
+      "total_s": 0.13906587500241585,
+      "runtime_feature_trace": {
+        "certified_lb_calls": 1,
+        "hall_checks": 1,
+        "hall_pruned_iis": [],
+        "policy_decisions": {
+          "7": "o6_prog:O5:conflict_budget"
+        },
+        "c3_generators": {
+          "7": "compact_o5_o6_progressive"
+        },
+        "ra_calls": 0,
+        "ra_cuts_g05": 0,
+        "cegar_cuts": 100,
+        "o6_progressive": {
+          "7": {
+            "base_variant": "O5",
+            "policy": "conflict_budget",
+            "group_level": "producer_pe",
+            "rounds": 5,
+            "cegar_cuts": 100,
+            "promotions": 9990,
+            "promoted_groups": 7,
+            "promotion_clauses": 61277,
+            "escalated": true,
+            "escalation_reason": "rounds",
+            "sat_conflicts": 1175,
+            "sat_solves": 6
+          }
+        }
+      },
+      "case": "scale_24_ii7_unsat",
+      "variant": "O6-Prog conflict_budget (O5)"
+    },
+    {
+      "status": "SEARCH_LIMIT_REACHED",
+      "minimum_ii": null,
+      "validator_ok": false,
+      "total_s": 0.15912208400550298,
+      "runtime_feature_trace": {
+        "certified_lb_calls": 1,
+        "hall_checks": 1,
+        "hall_pruned_iis": [],
+        "policy_decisions": {
+          "7": "o6_prog:O4:conflict_budget"
+        },
+        "c3_generators": {
+          "7": "compact_o4_o6_progressive"
+        },
+        "ra_calls": 0,
+        "ra_cuts_g05": 0,
+        "cegar_cuts": 111,
+        "o6_progressive": {
+          "7": {
+            "base_variant": "O4",
+            "policy": "conflict_budget",
+            "group_level": "producer_pe",
+            "rounds": 5,
+            "cegar_cuts": 111,
+            "promotions": 9990,
+            "promoted_groups": 5,
+            "promotion_clauses": 62475,
+            "escalated": true,
+            "escalation_reason": "rounds",
+            "sat_conflicts": 1588,
+            "sat_solves": 6
+          }
+        }
+      },
+      "case": "scale_24_ii7_unsat",
+      "variant": "O6-Prog conflict_budget (O4)"
+    },
+    {
+      "status": "SEARCH_LIMIT_REACHED",
+      "minimum_ii": null,
+      "validator_ok": false,
+      "total_s": 0.26130124999326654,
+      "runtime_feature_trace": {
+        "certified_lb_calls": 1,
+        "hall_checks": 1,
+        "hall_pruned_iis": [],
+        "policy_decisions": {
+          "7": "o6_prog:O5:edge"
+        },
+        "c3_generators": {
+          "7": "compact_o5_o6_progressive"
+        },
+        "ra_calls": 0,
+        "ra_cuts_g05": 0,
+        "cegar_cuts": 77,
+        "o6_progressive": {
+          "7": {
+            "base_variant": "O5",
+            "policy": "edge",
+            "group_level": "edge",
+            "rounds": 4,
+            "cegar_cuts": 77,
+            "promotions": 3894,
+            "promoted_groups": 18,
+            "promotion_clauses": 28972,
+            "escalated": false,
+            "escalation_reason": null,
+            "sat_conflicts": 6635,
+            "sat_solves": 5
+          }
+        }
+      },
+      "case": "scale_24_ii7_unsat",
+      "variant": "O6-Prog edge (O5)"
+    },
+    {
+      "status": "SEARCH_LIMIT_REACHED",
+      "minimum_ii": null,
+      "validator_ok": false,
+      "total_s": 0.2389072079968173,
+      "runtime_feature_trace": {
+        "certified_lb_calls": 1,
+        "hall_checks": 1,
+        "hall_pruned_iis": [],
+        "policy_decisions": {
+          "7": "o6_prog:O5:producer"
+        },
+        "c3_generators": {
+          "7": "compact_o5_o6_progressive"
+        },
+        "ra_calls": 0,
+        "ra_cuts_g05": 0,
+        "cegar_cuts": 69,
+        "o6_progressive": {
+          "7": {
+            "base_variant": "O5",
+            "policy": "producer",
+            "group_level": "producer",
+            "rounds": 4,
+            "cegar_cuts": 69,
+            "promotions": 6434,
+            "promoted_groups": 12,
+            "promotion_clauses": 42062,
+            "escalated": false,
+            "escalation_reason": null,
+            "sat_conflicts": 5638,
+            "sat_solves": 5
+          }
+        }
+      },
+      "case": "scale_24_ii7_unsat",
+      "variant": "O6-Prog producer (O5)"
+    },
+    {
+      "status": "SEARCH_LIMIT_REACHED",
+      "minimum_ii": null,
+      "validator_ok": false,
+      "total_s": 0.1763111669861246,
+      "runtime_feature_trace": {
+        "certified_lb_calls": 1,
+        "hall_checks": 1,
+        "hall_pruned_iis": [],
+        "policy_decisions": {
+          "7": "o6_prog:O5:producer_pe"
+        },
+        "c3_generators": {
+          "7": "compact_o5_o6_progressive"
+        },
+        "ra_calls": 0,
+        "ra_cuts_g05": 0,
+        "cegar_cuts": 468,
+        "o6_progressive": {
+          "7": {
+            "base_variant": "O5",
+            "policy": "producer_pe",
+            "group_level": "producer_pe",
+            "rounds": 20,
+            "cegar_cuts": 468,
+            "promotions": 2228,
+            "promoted_groups": 60,
+            "promotion_clauses": 17369,
+            "escalated": false,
+            "escalation_reason": null,
+            "sat_conflicts": 3383,
+            "sat_solves": 21
+          }
+        }
+      },
+      "case": "scale_24_ii7_unsat",
+      "variant": "O6-Prog producer_pe (O5)"
+    },
+    {
+      "status": "SEARCH_LIMIT_REACHED",
+      "minimum_ii": null,
+      "validator_ok": false,
+      "total_s": 0.2705353330238722,
+      "runtime_feature_trace": {
+        "certified_lb_calls": 1,
+        "hall_checks": 1,
+        "hall_pruned_iis": [],
+        "policy_decisions": {
+          "8": "factorized_streaming"
+        },
+        "ra_calls": 0,
+        "ra_cuts_g05": 0,
+        "cegar_cuts": 0,
+        "policy_override": "always_eager",
+        "c3_generators": {
+          "8": "custom_eager"
+        }
+      },
+      "case": "scale_24_ii8_unsat",
+      "variant": "O6"
+    },
+    {
+      "status": "SEARCH_LIMIT_REACHED",
+      "minimum_ii": null,
+      "validator_ok": false,
+      "total_s": 2.4886276250181254,
+      "runtime_feature_trace": {
+        "certified_lb_calls": 1,
+        "hall_checks": 1,
+        "hall_pruned_iis": [],
+        "policy_decisions": {
+          "8": "progressive_cegar"
+        },
+        "ra_calls": 0,
+        "ra_cuts_g05": 0,
+        "cegar_cuts": 4691,
+        "policy_override": "always_eager",
+        "c3_generators": {
+          "8": "compact_progressive"
+        },
+        "progressive": {
+          "8": {
+            "rounds": 386,
+            "promotions": 1246,
+            "promotion_clauses": 133699
+          }
+        }
+      },
+      "case": "scale_24_ii8_unsat",
+      "variant": "O9 factorized"
+    },
+    {
+      "status": "SEARCH_LIMIT_REACHED",
+      "minimum_ii": null,
+      "validator_ok": false,
+      "total_s": 1.8608983340091072,
+      "runtime_feature_trace": {
+        "certified_lb_calls": 1,
+        "hall_checks": 1,
+        "hall_pruned_iis": [],
+        "policy_decisions": {
+          "8": "progressive_cegar"
+        },
+        "ra_calls": 0,
+        "ra_cuts_g05": 0,
+        "cegar_cuts": 4539,
+        "policy_override": "always_eager",
+        "c3_generators": {
+          "8": "compact_progressive"
+        },
+        "progressive": {
+          "8": {
+            "rounds": 373,
+            "promotions": 1207,
+            "promotion_clauses": 16174
+          }
+        }
+      },
+      "case": "scale_24_ii8_unsat",
+      "variant": "O9 threshold"
+    },
+    {
+      "status": "SEARCH_LIMIT_REACHED",
+      "minimum_ii": null,
+      "validator_ok": false,
+      "total_s": 0.29465708299539983,
+      "runtime_feature_trace": {
+        "certified_lb_calls": 1,
+        "hall_checks": 1,
+        "hall_pruned_iis": [],
+        "policy_decisions": {
+          "8": "o6_prog:O5:conflict_budget"
+        },
+        "c3_generators": {
+          "8": "compact_o5_o6_progressive"
+        },
+        "ra_calls": 0,
+        "ra_cuts_g05": 0,
+        "cegar_cuts": 85,
+        "o6_progressive": {
+          "8": {
+            "base_variant": "O5",
+            "policy": "conflict_budget",
+            "group_level": "producer_pe",
+            "rounds": 5,
+            "cegar_cuts": 85,
+            "promotions": 12594,
+            "promoted_groups": 8,
+            "promotion_clauses": 89552,
+            "escalated": true,
+            "escalation_reason": "rounds",
+            "sat_conflicts": 4646,
+            "sat_solves": 6
+          }
+        }
+      },
+      "case": "scale_24_ii8_unsat",
+      "variant": "O6-Prog conflict_budget (O5)"
+    },
+    {
+      "status": "SEARCH_LIMIT_REACHED",
+      "minimum_ii": null,
+      "validator_ok": false,
+      "total_s": 0.32475029199849814,
+      "runtime_feature_trace": {
+        "certified_lb_calls": 1,
+        "hall_checks": 1,
+        "hall_pruned_iis": [],
+        "policy_decisions": {
+          "8": "o6_prog:O4:conflict_budget"
+        },
+        "c3_generators": {
+          "8": "compact_o4_o6_progressive"
+        },
+        "ra_calls": 0,
+        "ra_cuts_g05": 0,
+        "cegar_cuts": 106,
+        "o6_progressive": {
+          "8": {
+            "base_variant": "O4",
+            "policy": "conflict_budget",
+            "group_level": "producer_pe",
+            "rounds": 5,
+            "cegar_cuts": 106,
+            "promotions": 12594,
+            "promoted_groups": 9,
+            "promotion_clauses": 91083,
+            "escalated": true,
+            "escalation_reason": "rounds",
+            "sat_conflicts": 6291,
+            "sat_solves": 6
+          }
+        }
+      },
+      "case": "scale_24_ii8_unsat",
+      "variant": "O6-Prog conflict_budget (O4)"
+    },
+    {
+      "status": "SEARCH_LIMIT_REACHED",
+      "minimum_ii": null,
+      "validator_ok": false,
+      "total_s": 0.7092918749840464,
+      "runtime_feature_trace": {
+        "certified_lb_calls": 1,
+        "hall_checks": 1,
+        "hall_pruned_iis": [],
+        "policy_decisions": {
+          "8": "o6_prog:O5:edge"
+        },
+        "c3_generators": {
+          "8": "compact_o5_o6_progressive"
+        },
+        "ra_calls": 0,
+        "ra_cuts_g05": 0,
+        "cegar_cuts": 108,
+        "o6_progressive": {
+          "8": {
+            "base_variant": "O5",
+            "policy": "edge",
+            "group_level": "edge",
+            "rounds": 6,
+            "cegar_cuts": 108,
+            "promotions": 5515,
+            "promoted_groups": 23,
+            "promotion_clauses": 45214,
+            "escalated": false,
+            "escalation_reason": null,
+            "sat_conflicts": 16563,
+            "sat_solves": 7
+          }
+        }
+      },
+      "case": "scale_24_ii8_unsat",
+      "variant": "O6-Prog edge (O5)"
+    },
+    {
+      "status": "SEARCH_LIMIT_REACHED",
+      "minimum_ii": null,
+      "validator_ok": false,
+      "total_s": 0.3600179159839172,
+      "runtime_feature_trace": {
+        "certified_lb_calls": 1,
+        "hall_checks": 1,
+        "hall_pruned_iis": [],
+        "policy_decisions": {
+          "8": "o6_prog:O5:producer"
+        },
+        "c3_generators": {
+          "8": "compact_o5_o6_progressive"
+        },
+        "ra_calls": 0,
+        "ra_cuts_g05": 0,
+        "cegar_cuts": 66,
+        "o6_progressive": {
+          "8": {
+            "base_variant": "O5",
+            "policy": "producer",
+            "group_level": "producer",
+            "rounds": 5,
+            "cegar_cuts": 66,
+            "promotions": 9200,
+            "promoted_groups": 15,
+            "promotion_clauses": 68234,
+            "escalated": false,
+            "escalation_reason": null,
+            "sat_conflicts": 7022,
+            "sat_solves": 6
+          }
+        }
+      },
+      "case": "scale_24_ii8_unsat",
+      "variant": "O6-Prog producer (O5)"
+    },
+    {
+      "status": "SEARCH_LIMIT_REACHED",
+      "minimum_ii": null,
+      "validator_ok": false,
+      "total_s": 0.5351771660207305,
+      "runtime_feature_trace": {
+        "certified_lb_calls": 1,
+        "hall_checks": 1,
+        "hall_pruned_iis": [],
+        "policy_decisions": {
+          "8": "o6_prog:O5:producer_pe"
+        },
+        "c3_generators": {
+          "8": "compact_o5_o6_progressive"
+        },
+        "ra_calls": 0,
+        "ra_cuts_g05": 0,
+        "cegar_cuts": 517,
+        "o6_progressive": {
+          "8": {
+            "base_variant": "O5",
+            "policy": "producer_pe",
+            "group_level": "producer_pe",
+            "rounds": 33,
+            "cegar_cuts": 517,
+            "promotions": 3956,
+            "promoted_groups": 78,
+            "promotion_clauses": 33111,
+            "escalated": false,
+            "escalation_reason": null,
+            "sat_conflicts": 11130,
+            "sat_solves": 34
+          }
+        }
+      },
+      "case": "scale_24_ii8_unsat",
+      "variant": "O6-Prog producer_pe (O5)"
+    }
+  ]
+}
