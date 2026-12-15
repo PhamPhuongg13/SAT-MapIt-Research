@@ -106,7 +106,7 @@ Tất cả 15 hàng ghi `PROVEN_FEASIBLE` và cùng II trong từng cấu hình.
 
 ## 18 · Cờ xác thực Linux và trạng thái VM
 
-Trường thô được gọi là `validator_ok` (brief gọi `valid_ok`). Cả 3 hàng A0 ghi `true`; cả 12 hàng A1 ghi `false`. Theo chẩn đoán trong brief, runner kiểm tra `ra_result` thay cho `ra_status`. JSON kết quả không chứa hai trường đó, nên riêng JSON chỉ xác nhận mẫu cờ và trạng thái solver. Cần chạy lại xác thực độc lập hoặc đối chiếu kết quả validator bằng trường đúng trước khi dùng các hàng Linux A1 làm bằng chứng xác thực chứng kiến RA. Dossier compact và các kiểm thử cục bộ là bằng chứng riêng. Hồ sơ chiến dịch ghi cgra `TERMINATED`; xác nhận trực tiếp từ cloud và thời điểm tắt máy chưa có trong tập bằng chứng được phép. [JSON Linux](raw/overnight_cgra_confirm.json) · [Báo cáo VM](VM_SHUTDOWN_REPORT.md)
+Trường thô được gọi là `validator_ok` (brief gọi `valid_ok`). Cả 3 hàng A0 ghi `true`; cả 12 hàng A1 ghi `false`. Runner ban đầu kiểm tra `ra_result`. Trường đúng là `register_allocation`, với `status == "PROVEN_FEASIBLE"` và `proven_feasible is True`. JSON kết quả không chứa hai trường đó, nên riêng JSON chỉ xác nhận mẫu cờ và trạng thái solver. Cần chạy lại xác thực độc lập hoặc đối chiếu kết quả validator bằng trường đúng trước khi dùng các hàng Linux A1 làm bằng chứng xác thực chứng kiến RA. Dossier compact và các kiểm thử cục bộ là bằng chứng riêng. Hồ sơ chiến dịch ghi cgra `TERMINATED`; xác nhận trực tiếp từ cloud và thời điểm tắt máy chưa có trong tập bằng chứng được phép. [JSON Linux](raw/overnight_cgra_confirm.json) · [Báo cáo VM](VM_SHUTDOWN_REPORT.md)
 
 ## 19 · Biên Pareto quan sát được
 
@@ -114,7 +114,7 @@ Xét wall time và số clause trong cùng lượt O7/O11, cùng tải và cùng
 
 ## 20 · Quyết định cho buổi sáng
 
-1. Xác thực lại các chứng kiến Linux A1 bằng `ra_status` và validator độc lập. Lặp các lượt Linux theo tiến trình riêng để có phân bố wall time, RSS theo biến thể và thống kê CNF.
+1. Xác thực lại các chứng kiến Linux A1 bằng `register_allocation` và validator độc lập. Lặp các lượt Linux theo tiến trình riêng để có phân bố wall time, RSS theo biến thể và thống kê CNF.
 2. Đưa O6 vào vòng review chính cùng O11, với O0 làm đối chứng. Dùng O7 khi đánh giá riêng giá trị của việc tái sử dụng bộ đếm, đo thêm ảnh hưởng của thứ tự mô hình.
 3. Giữ O8 cho tải có miền Hall tight và O9 cho tải phù hợp refinement. Với O10, mở rộng cohort RA, ghi riêng chi phí probe, số lượt allocation và độ dài cut.
 4. Chốt chính sách mặc định sau khi đối chiếu correctness, runtime, bộ nhớ và timeout trên tập đo rộng hơn. Giữ trạng thái O12/O13 là deferred cho đến khi có ngân sách và dữ liệu.

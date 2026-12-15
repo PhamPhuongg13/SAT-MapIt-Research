@@ -78,7 +78,12 @@ def main():
                 raw_map = res.get("mapping") or {k: (v[0], v[1]) for k, v in (res.get("folded_mapping") or {}).items()}
                 val_ok, _ = validate_mapping(nodes, edges, conn, ii, raw_map)
                 if model == "a1":
-                    val_ok = val_ok and (res.get("ra_result", {}).get("status") == "PROVEN_FEASIBLE")
+                    allocation = res.get("register_allocation") or {}
+                    val_ok = (
+                        val_ok
+                        and allocation.get("status") == "PROVEN_FEASIBLE"
+                        and allocation.get("proven_feasible") is True
+                    )
             row = {
                 "case": cname,
                 "model": model,
