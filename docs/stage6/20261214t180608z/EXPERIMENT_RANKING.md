@@ -1,22 +1,41 @@
-# Bảng xếp hạng 115 hướng nghiên cứu S/A theo từng bậc bằng chứng (`EXPERIMENT_RANKING`)
+# Bảng xếp hạng 115 hướng nghiên cứu S/A theo Master Handoff V2 §8.1 (`EXPERIMENT_RANKING`)
 
-> **Nguyên tắc khoa học:** Tuyệt đối không xếp chung một thang đo giữa các kỹ thuật đã đo trên Linux cgroup v2 (`cgra`), các kỹ thuật mới chạy ở mức cohort cục bộ (`LOCAL_COHORT_DIAGNOSTIC`), các fallback đối chứng trên Z3 (`I02, I03`) và các hướng mới hoàn thiện từng phần vật lý (`L01–L03 PHYSICAL_PARTIAL`).
+> **Nguyên tắc khoa học:** Tuyệt đối không xếp chung một thang đo giữa các kỹ thuật đã đo trên Linux cgroup v2 (`cgra`), các kỹ thuật mới chạy ở mức cohort cục bộ (`LOCAL_COHORT_DIAGNOSTIC`), các fallback đối chứng trên Z3 (`I02, I04`) và các hướng mới hoàn thiện từng phần vật lý (`L01–L03 PHYSICAL_PARTIAL`). **Correctness là Hard Gate:** bất kỳ candidate nào vi phạm hợp đồng đúng đắn hoặc chứng minh tối ưu đều bị `UNRANKED`.
 
-## Công thức xếp hạng định lượng (§8.1 — Round-1 Screening trên 16 khối khớp Linux cgroup v2)
+## 1. Xếp hạng chính thức theo Master Handoff V2 §8.1 (`PROVISIONAL — 113/270 lượt`)
 
-- **Công thức tổng hợp (`Score_100`):**
-  $$\text{Score}_{\text{§8.1}}(v) = 50 \cdot \frac{\text{MAPPED}(v)}{16} + 30 \cdot \min\!\left(1,\; \frac{1/\text{GM}_{\text{wall}}(v / \text{c03\_d12})}{10.08}\right) + 20 \cdot \min\!\left(1,\; \frac{1/\text{GM}_{\text{RAM}}(v / \text{c03\_d12})}{10.23}\right)$$
-- **Phạm vi dữ liệu:** Tính trực tiếp từ `raw/v2-confirm/` trên 16 khối Round 1 đủ cả 7 biến thể (trong đó `a1-sha11` ở `R=4` và `R=10` có `8/8` lượt `MAPPED` với `s2_only, v2_all, v2_cd19, v2_cegar` và `6/6` lượt `OOM` với `v1, c03_d12, s1_only`; còn `a0-sha11` có `1 WATCHDOG_LOST` ở `v1` và `6 NOT_RUN`). Đây là kết quả Round-1 single-repeat screening (`113/270` lượt).
+Theo [RUBRIC_AND_RANKING_SPEC.md](RUBRIC_AND_RANKING_SPEC.md), công thức §8.1 sử dụng **7 chiều cố định**:
+- **II quality (20)** + **Runtime (20)** + **RAM (15)** + **Scalability / Success (15)** + **Correctness (15, Hard Gate)** + **Novelty (10)** + **Combinability (5)** = **100 điểm**.
+- Do Round 2–3 (`144` lượt) và `a0-sha11` (`6 NOT_RUN` + `1 WATCHDOG_LOST`), `a1-bit-count1-r10` (`7 NOT_RUN`) chưa chạy xong, bảng này mang nhãn **`PROVISIONAL (Round-1 Screening: 16/18 khối khớp, 113/270 lượt)`**. Giá trị OOM giữ nguyên trong mẫu số tỷ lệ giải và **không** quy đổi thành speedup vô hạn.
 
-| Hạng | Biến thể | `MAPPED / 16` | `OOM` | Tỷ lệ giải | `GM_wall / c03_d12` | `GM_RAM / c03_d12` | Điểm §8.1 (/100) | Thành phần mã đại diện |
-|---:|---|---:|---:|---:|---:|---:|---:|---|
-| **#1** | `v2_all` | 16/16 | 0 | 1.0000 | 0.0992 | 0.0978 | **99.99** | `S1(C01,C02,C04,B02,F01,C06,C07,C10,C12) + S2(D09,D10,D13,D14,D21,K01,K03) + S3(G04,G05,F08)` trên `Glucose3` (`sha11 A1`: 0.96–0.97s, 56.2 MiB) |
-| **#2** | `v2_cd19` | 16/16 | 0 | 1.0000 | 0.1023 | 0.1033 | **98.04** | Giống `v2_all`, đổi backend sang `CaDiCaL 1.9.5` (`E01/E02`; `sha11 A1`: 1.81s, 160.3 MiB) |
-| **#3** | `v2_cegar` | 16/16 | 0 | 1.0000 | 0.1124 | 0.0919 | **96.49** | Giống `v2_all`, thay bảo toàn bằng `D17+I08` Lazy C3 CEGAR (`sha11 A1`: 3.42–3.47s, Peak RAM thấp nhất 31.1–31.3 MiB) |
-| **#4** | `s2_only` | 16/16 | 0 | 1.0000 | 0.1656 | 0.1089 | **85.91** | Cô lập `S2` (`D14+D21` factorized `occ[pe,cycle]` + `K01` streaming; `sha11 A1`: 3.02–3.07s, 166 MiB) |
-| **#5** | `s1_only` | 14/16 | 2 | 0.8750 | 0.2719 | 0.2686 | **61.98** | Cô lập `S1` (bounds + AC + symmetry; vẫn OOM `sha11 A1` ở 8192 MiB do thiếu nhân tử hóa C3) |
-| **#6** | `c03_d12` | 14/16 | 2 | 0.8750 | 1.0000 | 1.0000 | **48.68** | Screen-R1 baseline (`C03` offset + `D12` support tường minh; giải `gsm1`, OOM `sha11 A1`) |
-| **#7** | `v1` | 8/16 | 8 | 0.5000 | 8.3499 | 7.6722 | **25.61** | Baseline Stage 4 gốc (`A05, G01, M01, D01`; OOM ở `gsm1`, `stringsearch1`, `sha11 A1`) |
+| Hạng §8.1 | Biến thể | `MAPPED / 16` | Trạng thái | II (20) | Runtime (20) | RAM (15) | Scalability (15) | Correctness (15) | Novelty (10) | Combinability (5) | Tổng §8.1 (/100) |
+|---:|---|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| **#1** | `v2_all` | 16/16 | `PROVISIONAL` | 20.0 | 20.0 | 14.1 | 15.0 | 15.0 | 8.5 | 5.0 | **97.6** |
+| **#2** | `v2_cd19` | 16/16 | `PROVISIONAL` | 20.0 | 19.4 | 13.3 | 15.0 | 15.0 | 7.5 | 4.5 | **94.7** |
+| **#3** | `v2_cegar` | 16/16 | `PROVISIONAL` | 20.0 | 17.7 | 15.0 | 15.0 | 15.0 | 8.0 | 4.5 | **95.2** |
+| **#4** | `s2_only` | 16/16 | `PROVISIONAL` | 20.0 | 12.0 | 12.6 | 15.0 | 15.0 | 8.0 | 4.5 | **87.1** |
+| **#5** | `s1_only` | 14/16 | `PROVISIONAL` | 17.5 | 7.3 | 5.1 | 10.5 | 15.0 | 6.5 | 4.0 | **65.9** |
+| **#6** | `c03_d12` | 14/16 | `PROVISIONAL` | 17.5 | 2.0 | 1.4 | 10.5 | 15.0 | 3.0 | 3.0 | **52.4** |
+| **#7** | `v1` | 8/16 | `PROVISIONAL` | 10.0 | 0.2 | 0.2 | 3.0 | 15.0 | 0.0 | 2.0 | **30.4** |
+
+- **Biên Pareto (Pareto Frontier trên 16/16 khối giải được):**
+  - **`v2_all`** thống trị về **tốc độ** (`GM_wall / c03_d12 = 0.0992x`, `sha11 A1 = 0.960s`, `56.34 MiB`).
+  - **`v2_cegar`** thống trị về **bộ nhớ đỉnh** (`GM_RAM / c03_d12 = 0.0919x`, `sha11 A1 = 31.25 MiB`, `3.470s`).
+  - **`s2_only`** là **điểm tối giản** (`16/16 MAPPED`, không cần toàn bộ S1/S3, `sha11 A1 = 3.016s`, `166.25 MiB`).
+
+## 2. Chỉ số sàng lọc phụ trợ (Auxiliary Screening Index — 50/30/20)
+
+Chỉ số phụ trợ dưới đây chỉ dùng để tóm tắt nhanh hiệu năng thô trên Round-1 screening (50% Success + 30% Runtime + 20% RAM), **không** thay thế bảng §8.1 chính thức ở Mục 1:
+
+| Biến thể | `MAPPED / 16` | `OOM` | `GM_wall / c03_d12` | `GM_RAM / c03_d12` | Auxiliary Index (/100) | Thành phần mã đại diện |
+|---|---:|---:|---:|---:|---:|---|
+| `v2_all` | 16/16 | 0 | 0.0992 | 0.0978 | **99.99** | `S1(C01,C02,C04,B02,F01,C06,C07,C10,C12) + S2(D09,D10,D13,D14,D21,K01,K03) + S3(G05)` trên `Glucose3` |
+| `v2_cd19` | 16/16 | 0 | 0.1023 | 0.1033 | **98.04** | Giống `v2_all`, đổi SAT backend sang `CaDiCaL 1.9.5` (`E01`) |
+| `v2_cegar` | 16/16 | 0 | 0.1124 | 0.0919 | **96.49** | Giống `v2_all`, thay bảo toàn eager bằng `D17+I08` Lazy C3 CEGAR |
+| `s2_only` | 16/16 | 0 | 0.1656 | 0.1089 | **85.91** | Cô lập `S2` (`D14+D21` factorized `occ[pe,cycle]` + `K01` streaming) |
+| `s1_only` | 14/16 | 2 | 0.2719 | 0.2686 | **61.98** | Cô lập `S1` (bounds + AC + symmetry; OOM `sha11 A1`) |
+| `c03_d12` | 14/16 | 2 | 1.0000 | 1.0000 | **48.68** | Screen-R1 baseline (`C03` offset + `D12` support tường minh) |
+| `v1` | 8/16 | 8 | 8.3499 | 7.6722 | **25.61** | Baseline Stage 4 gốc (`A05, G01, M01, D01`) |
 
 ## Bậc 2 — Kỹ thuật đối chứng hoặc baseline gốc
 
@@ -122,10 +141,10 @@
 | `H10` | `A` | `REAL_IMPL` | Bậc 3 (Cohort/Approved) | `APPROVED_FOR_BENCHMARK` |
 | `I08` | `S` | `REAL_IMPL` | Bậc 1 (V2 Core/Ablation) | `PARTIAL_PRODUCTION` |
 | `I01` | `A` | `REAL_IMPL` | Bậc 3 (Cohort/Approved) | `APPROVED_FOR_BENCHMARK` |
-| `I02` | `A` | `FALLBACK_Z3` | Bậc 4 (FALLBACK_Z3) | `APPROVED_FOR_BENCHMARK` |
-| `I03` | `A` | `FALLBACK_Z3` | Bậc 4 (FALLBACK_Z3) | `APPROVED_FOR_BENCHMARK` |
-| `I04` | `A` | `REAL_IMPL` | Bậc 3 (Cohort/Approved) | `APPROVED_FOR_BENCHMARK` |
-| `I05` | `A` | `REAL_IMPL` | Bậc 3 (Cohort/Approved) | `APPROVED_FOR_BENCHMARK` |
+| `I02` | `A` | `FALLBACK_Z3` | Bậc 4 (`FALLBACK_Z3` — MILP) | `APPROVED_FOR_BENCHMARK` |
+| `I03` | `A` | `REAL_IMPL` | Bậc 3 (`solve_cp_backtracking`) | `APPROVED_FOR_BENCHMARK` |
+| `I04` | `A` | `FALLBACK_Z3` | Bậc 4 (`Z3_PB_CP_FALLBACK` — CP-SAT) | `APPROVED_FOR_BENCHMARK` |
+| `I05` | `A` | `REAL_IMPL` | Bậc 3 (`PYSAT_CARDENC` — PB) | `APPROVED_FOR_BENCHMARK` |
 | `I07` | `A` | `REAL_IMPL` | Bậc 3 (Cohort/Approved) | `APPROVED_FOR_BENCHMARK` |
 | `I09` | `A` | `REAL_IMPL` | Bậc 3 (Cohort/Approved) | `APPROVED_FOR_BENCHMARK` |
 | `I10` | `A` | `REAL_IMPL` | Bậc 3 (Cohort/Approved) | `APPROVED_FOR_BENCHMARK` |

@@ -1,0 +1,17 @@
+phase,wall_s,share_pct,primary_vars,clauses,mac_tracemalloc_kib,sat,mii_lb,certified_lb
+01_dfg_loading,1e-06,0.0,669,31854,6961.55,False,3,7
+02_res_rec_mii,0.000271,0.09,669,31854,6961.55,False,3,7
+03_certified_bounds,0.031201,10.02,669,31854,6961.55,False,3,7
+04_time_domains,0.001181,0.38,669,31854,6961.55,False,3,7
+05_symmetry,0.002492,0.8,669,31854,6961.55,False,3,7
+06_arc_consistency,0.067092,21.55,669,31854,6961.55,False,3,7
+07_compat_indexing,0.019082,6.13,669,31854,6961.55,False,3,7
+08_c1_encoding,0.003873,1.24,669,31854,6961.55,False,3,7
+09_c2_encoding,0.003872,1.24,669,31854,6961.55,False,3,7
+10_c3_timing_topology,0.093477,30.02,669,31854,6961.55,False,3,7
+11_c3_preservation,0.076481,24.56,669,31854,6961.55,False,3,7
+12_cnf_streaming,0.00729,2.34,669,31854,6961.55,False,3,7
+13_sat_initialization,0.00486,1.56,669,31854,6961.55,False,3,7
+14_sat_solving,0.000187,0.06,669,31854,6961.55,False,3,7
+15_ra_allocation,0.0,0.0,669,31854,6961.55,False,3,7
+16_validator,0.0,0.0,669,31854,6961.55,False,3,7
