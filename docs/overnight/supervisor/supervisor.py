@@ -154,10 +154,16 @@ def validate_argv_paths(argv, files, trees):
 
 
 def validate_witness_spec(spec, files, trees, row_review):
-    require(isinstance(spec, dict) and set(spec) == {
+    required = {
         "kind", "interpreter", "interpreter_sha256", "entrypoint", "entrypoint_sha256",
         "argv", "reviewed_argv_sha256", "exec_chain", "witness_option", "timeout_seconds",
-    }, "witness validator has unknown or missing fields")
+    }
+    require(isinstance(spec, dict) and set(spec) - {"validation_scope"} == required,
+            "witness validator has unknown or missing fields")
+    scope = spec.get("validation_scope")
+    if scope is not None:
+        require(scope in {"A0", "A1_M_abstract"} and row_review.get("validation_scope") == scope,
+                "witness validator scope is unknown or differs from row review")
     require(spec["kind"] == "python_script", "witness validator must be a Python script")
     interpreter, entrypoint = spec["interpreter"], spec["entrypoint"]
     for key, path in (("interpreter", interpreter), ("entrypoint", entrypoint)):
@@ -448,6 +454,11 @@ def load_release(path, expected):
         validate_argv_paths(trial["argv"], files, trees)
         if "witness_validator" in trial:
             validate_witness_spec(trial["witness_validator"], files, trees, row_review)
+        if stage6:
+            required_scope = {"STAGE6_A0": "A0", "STAGE6_A1_M_ABSTRACT": "A1_M_abstract"}.get(
+                trial["contract_id"])
+            require(required_scope and trial.get("witness_validator", {}).get("validation_scope") == required_scope,
+                    "Stage 6 trial requires the independently reviewed validator for its contract")
         require(bool(trial["seed_policy"].strip()) and
                 (trial["seed"] is None or type(trial["seed"]) is int), f"missing seed metadata for {trial_id}")
     return release, started, deadline
@@ -644,8 +655,9 @@ def latest_launch(now, deadline, timeout, flush_reserve=FLUSH_SECONDS):
             deadline - timedelta(seconds=flush_reserve))
 
 
-def queue_action(status):
-    if status not in CONTINUABLE:
+def queue_action(status, *, stage6=False):
+    completed_failures = {"OOM", "PROCESS_ERROR", "UNSUPPORTED"} if stage6 else set()
+    if status not in CONTINUABLE and status not in completed_failures:
         return "STOP"
     return "RUN" if status == "NOT_RUN" else "SKIP"
 
@@ -675,12 +687,14 @@ def validate_witness(spec, adapter, attempt, environment, evidence):
             require(process.returncode == 0, f"witness validator exited with code {process.returncode}")
             stdout.seek(0)
             verdict = json.load(stdout)
-        require(isinstance(verdict, dict) and verdict.get("status") == "VALID_PRE_RA_WITNESS"
+        expected_status = ("VALID_M_ABSTRACT_RA_WITNESS" if spec.get("validation_scope") == "A1_M_abstract"
+                           else "VALID_PRE_RA_WITNESS")
+        require(isinstance(verdict, dict) and verdict.get("status") == expected_status
                 and type(verdict.get("ii")) is int, "invalid witness validator verdict")
         ii = verdict["ii"]
         require(adapter.get("ii") is None or ii == adapter["ii"], "witness validator II mismatch")
         evidence.update(validated_ii=ii, comparison_eligible=True)
-        return adapter["status"], "VALID_PRE_RA_WITNESS", None
+        return adapter["status"], expected_status, None
     except (ValueError, OSError, RecursionError, subprocess.SubprocessError) as error:
         return "INVALID_WITNESS", "INVALID_WITNESS", str(error)
 
@@ -909,6 +923,7 @@ def execute(args, release, started, deadline):
     logs = workspace / "logs"
     require(logs.is_dir(), "workspace logs directory is missing")
     stop = False
+    stage6 = release.get("approval_scope") == STAGE6_SCOPE
 
     def on_signal(signum, _frame):
         nonlocal stop
@@ -928,7 +943,7 @@ def execute(args, release, started, deadline):
             if stop:
                 break
             status = state["trials"][trial["trial_id"]]["status"]
-            action = queue_action(status)
+            action = queue_action(status, stage6=stage6)
             if action == "STOP":
                 break
             if action == "SKIP":
@@ -937,7 +952,7 @@ def execute(args, release, started, deadline):
             if not run_trial(trial, release, deadline, state, checkpoint, state_dir, cgroup_root,
                              lambda: stop, lease_handle.fileno()):
                 break
-            if state["trials"][trial["trial_id"]]["status"] not in CONTINUABLE:
+            if queue_action(state["trials"][trial["trial_id"]]["status"], stage6=stage6) == "STOP":
                 break
     print(json.dumps({"checkpoint": str(checkpoint), "dispatch_stopped": stop}))
 

@@ -78,10 +78,14 @@ class Stage6ReleaseTests(unittest.TestCase):
         from test_supervisor import QueueTests
         fixture = QueueTests()
         fixture.setUp()
+        fixture.configure_witness_validator()
         fixture.write_release()
         self.addCleanup(fixture.doCleanups)
         root = self.output.parent
         trial = fixture.release["trials"][0]
+        trial["contract_id"] = "STAGE6_A0"
+        trial["witness_validator"]["validation_scope"] = "A0"
+        trial["row_review"]["validation_scope"] = "A0"
         evidence = fixture.directory / trial["row_review"]["evidence"]
         target = root / evidence.name
         target.write_bytes(evidence.read_bytes())

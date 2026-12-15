@@ -66,3 +66,31 @@ parser accepts it. The JSON and exact release hash do not launch a job. At
 dispatch the supervisor checks the plan, binary lineage, existing reviewed
 artifacts and bound approvals again. Certificates identify review records
 but do not authenticate reviewer identities like a cryptographic signature.
+
+## Drafting the C03/D12 production batch
+
+`draft_stage6_rows.py draft --help` lists all inputs. Run it using the
+reviewed adapter checkout on the VM, and point `--python` to the actual Linux
+interpreter and `--dependency-root` to the reviewed purelib tree. A new bundle
+directory receives the draft and source-only tree snapshots exported from the
+pinned Git objects. The planner checks the Original revision and all 42 role
+file hashes. Each round has 60 rows: six A0 V1/D12 pairs using the historical
+offset domain, and twelve A1 blocks of V1/C03/D12/combined. A1 covers R=4
+and R=10. The seed orders blocks and variants; it does not change solver
+parameters. The exact immutable Stage 4 source is used for V1.
+
+Before binding the draft, an independent reviewer supplies a JSON certificate
+with `scope: "STAGE6_ROW_COMPARABILITY"`, `decision: "APPROVED"`,
+`rows_sha256`, `reviewer` and `review_id` for the exact ordered draft. Store
+the certificate inside the release bundle. `draft_stage6_rows.py bind --help`
+shows the final reviewed run window fields. Binding produces the plan for the
+six separate gate reviews. It does not seal or run the queue.
+
+The adapter measures the full minimum-II task. The independent A0 validator
+checks absolute placement feasibility. The A1 validator additionally checks
+the supplied concrete register allocation and channel assignments against
+independently reconstructed live ranges and interference. The A1 witness
+status is `VALID_M_ABSTRACT_RA_WITNESS`. Neither validator independently
+solves the lower-II queries. The adapter preserves the mapper's exact
+minimum-II claim in its raw result. The runner's validated `MAPPED` outcome
+certifies the returned witness under the specified abstract contract.
