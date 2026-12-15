@@ -63,3 +63,9 @@ def test_validator_rejects_directed_link_and_unsupported_pe():
     )
     assert not valid
     assert any(reason["kind"] == "unsupported_op" for reason in reasons)
+
+    valid_no_op, reasons_no_op = validate_architecture_mapping(
+        ("u",), (), heterogeneous, 2, {"u": (1, 0)},
+    )
+    assert not valid_no_op
+    assert any(reason["kind"] == "unsupported_op" for reason in reasons_no_op)

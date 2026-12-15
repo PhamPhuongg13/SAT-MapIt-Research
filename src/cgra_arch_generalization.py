@@ -122,11 +122,12 @@ def validate_architecture_mapping(nodes, edges, architecture, II, mapping, *, op
     links = architecture["connections"]
     ok, reasons = validate_mapping(nodes, edges, links, II, mapping)
     reasons = list(reasons)
-    if op_by_node:
-        for node, op in op_by_node.items():
-            if node in mapping and mapping[node][0] not in architecture["ops"].get(node, set()):
-                reasons.append({"kind": "unsupported_op", "node": node, "op": op,
-                                "pe": mapping[node][0]})
+    for node, (pe, _) in mapping.items():
+        allowed_pes = architecture["ops"].get(node)
+        if allowed_pes is not None and pe not in allowed_pes:
+            reasons.append({"kind": "unsupported_op", "node": node,
+                            "op": op_by_node.get(node) if op_by_node else None,
+                            "pe": pe})
     live = defaultdict(list)
     for node, (pe, start) in mapping.items():
         ends = [mapping[v][1] + d * II for u, v, d in edges if u == node and v in mapping]
