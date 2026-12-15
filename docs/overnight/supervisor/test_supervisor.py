@@ -494,6 +494,13 @@ print(json.dumps({"status": "VALID_PRE_RA_WITNESS" if ii == 2 else "INVALID_WITN
         self.assertEqual(queue_action("INTERRUPTED"), "SKIP")
         self.assertEqual(queue_action("NOT_RUN"), "RUN")
 
+    def test_stage6_censored_and_failed_jobs_allow_independent_rows_but_infra_does_not(self):
+        for status in ("OOM", "PROCESS_ERROR", "UNSUPPORTED", "TIMEOUT"):
+            self.assertEqual(queue_action(status, stage6=True), "SKIP")
+        for status in ("WATCHDOG_BLOCKED", "RESOURCE_SETUP_BLOCKED", "INVALID_WITNESS"):
+            self.assertEqual(queue_action(status, stage6=True), "STOP")
+        self.assertEqual(queue_action("OOM"), "STOP")
+
     def test_adapter_claim_never_becomes_validation_or_comparison_result(self):
         status, validation = adapter_outcome("PROVEN_OPTIMAL")
         self.assertEqual((status, validation), ("MAPPING_CLAIM_UNVERIFIED", "NOT_EVALUATED"))
