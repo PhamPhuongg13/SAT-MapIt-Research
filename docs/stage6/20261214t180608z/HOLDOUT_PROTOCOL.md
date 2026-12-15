@@ -5,7 +5,7 @@
 ## 1. Thiết kế Holdout và kiểm tra mở rộng (`HOLDOUT_SCALE`)
 
 - **Tập UNSAT có chu trình nghẽn RecMII:** 5 đồ thị tổng hợp ngẫu nhiên có seed (`101..505`), quy mô `12, 18, 24, 32, 40` nút trên lưới torus `3x3, 4x4, 5x5`.
-- **Tập SAT khả thi đa kích thước:** 3 đồ thị tổng hợp có seed (`601, 702, 803`) quy mô `12, 24, 40` nút với khoảng cách hồi quy bảo đảm khả thi tại `II=3`, kiểm chứng ngược mọi witness bằng `validate_mapping`.
+- **Tập SAT khả thi đa kích thước:** 3 đồ thị tổng hợp có seed (`601, 702, 803`) quy mô `12, 20, 28` nút trên lưới `3x3, 4x4` với khoảng cách hồi quy bảo đảm khả thi tại `II=5`, kiểm chứng ngược mọi witness bằng `validate_mapping` (`c03_d12_ref` bỏ qua ở `>=20` nút SAT vì list Python vượt ngưỡng bộ nhớ).
 
 | Case | Variant | Kết quả | Thời gian (s) | Python Peak (MiB) | Số mệnh đề | Ghi chú |
 |---|---|---|---:|---:|---:|---|

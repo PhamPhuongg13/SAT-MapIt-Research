@@ -59,7 +59,7 @@ Cấm đồng thời nhóm literal nhỏ này bảo toàn tính đúng đắn tu
 Môi trường chuẩn: VM `cgra`, cgroup v2 giới hạn cứng `8192 MiB`, `memory.swap.max = 0`, `pids.max = 64`, `CPU 0`.
 
 - **Screen-R1 (`60/60` lượt hoàn tất):** `41 MAPPED` (`41/41` qua validator: `9 A0` + `32 A1`), `3 TIMEOUT`, `16 OOM`. Cho thấy `c03+d12` giải được `gsm1` (`14.3s`, `1106 MiB`) và `stringsearch1` (`0.91s`, `114 MiB`) nhưng vẫn `10/10 OOM` trên `sha11`.
-- **V2-Confirm (`113/270` lượt thu hoạch trước khi dừng VM, `100/100 MAPPED` qua validator):** Gồm trọn vẹn **16 khối khớp** trong Round 1 (`7 x 16 = 112` lượt) cộng `s6v2-a0-sha11-r0-v1-01` (`WATCHDOG_LOST` khi VM tắt ở `07:13:30Z`). Còn `157 NOT_RUN` chờ batch nối tiếp.
+- **V2-Confirm (`113/270` lượt Round-1 single-repeat screening thu hoạch trước khi dừng VM):** Gồm trọn vẹn **16/18 khối khớp Round 1** (`7 x 16 = 112` lượt, trong đó có đủ **`sha11 A1` ở `R=4` và `R=10`** với `8 MAPPED` trên `s2_only, v2_all, v2_cd19, v2_cegar` và `6 OOM` trên `v1, c03_d12, s1_only`) cộng `s6v2-a0-sha11-r0-v1-01` (`WATCHDOG_LOST` khi VM tắt ở `07:13:30Z`). Còn `157 NOT_RUN` (`a0-sha11` 6 lượt + `a1-bit-count1-r10` 7 lượt + toàn bộ Round 2–3) chờ batch nối tiếp. Do mới chạy 1 vòng, các số liệu V2 dưới đây là **Round-1 screening**; toàn bộ `100/100` lượt `MAPPED` đều qua validator (`33 VALID_PRE_RA_WITNESS + 67 VALID_M_ABSTRACT_RA_WITNESS`), còn `13/113` lượt lỗi/tràn RAM (`12 OOM + 1 WATCHDOG_LOST`) là `NOT_EVALUATED`. Xem bảng tách thành phần `ResMII`, `RecMII`, `mII`, `validated_ii` tại [tables/v2_mii_components.csv](tables/v2_mii_components.csv).
 
 ### Bảng tổng hợp 7 biến thể trên 16 khối khớp (Round 1 V2)
 
@@ -82,7 +82,7 @@ Trên `sha11` (`II = 8`), các biến thể `v1`, `c03_d12`, `s1_only` đều `O
 
 ## 5. Kết quả Holdout & Mở rộng quy mô (`LOCAL_MAC_DIAGNOSTIC`)
 
-Chạy độc lập trên 20 đồ thị UNSAT (12–40 nút) và 30 đồ thị SAT khả thi (12–40 nút) trên torus `3x3` đến `5x5`:
+Chạy độc lập trên 20 lượt thử nghiệm UNSAT (5 đồ thị `12–40` nút) và 30 lượt thử nghiệm SAT khả thi (3 đồ thị `12–28` nút) trên torus `3x3` đến `5x5`:
 - Toàn bộ witness khả thi đều pass `validate_mapping`.
 - Trên lưới `40` nút `5x5`, `v2_all` giải nhanh và gọn hơn rõ rệt so với tham chiếu không nhân tử hóa (`c03_d12_ref`). Chi tiết đầy đủ trong [HOLDOUT_PROTOCOL.md](HOLDOUT_PROTOCOL.md).
 

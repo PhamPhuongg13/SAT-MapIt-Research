@@ -126,22 +126,91 @@ def main():
         w.writeheader()
         w.writerows(summary_rows)
 
+    # Extract ResMII / RecMII / mII provenance from raw/b05-bound-local.csv + V2 adapter outputs
+    b05_path = ROOT / "raw" / "b05-bound-local.csv"
+    b05_info = {}
+    if b05_path.exists():
+        with b05_path.open(newline="") as bf:
+            for br in csv.DictReader(bf):
+                g = br["graph"]
+                if g not in b05_info:
+                    n = int(br["nodes"])
+                    res_mii = max(1, math.ceil(n / 16))
+                    rec_mii = int(br["rec_mii"])
+                    b05_info[g] = {
+                        "nodes": n,
+                        "edges": int(br["edges"]),
+                        "input_sha256": br["input_sha256"],
+                        "ResMII": res_mii,
+                        "RecMII": rec_mii,
+                        "mII": max(res_mii, rec_mii),
+                    }
+    mii_rows = []
+    seen_cells = set()
+    for tid, tmeta in sorted(trials.items()):
+        model, bench, reg_r, variant, round_idx = _parse_trial_id(tid)
+        if round_idx != 1 or tmeta.get("status") != "MAPPED":
+            continue
+        cell = (model, bench, reg_r)
+        if cell in seen_cells:
+            continue
+        adp_file = RAW_DIR / tid / "adapter-result.json"
+        if not adp_file.exists():
+            continue
+        adp = json.loads(adp_file.read_text())
+        seen_cells.add(cell)
+        b = b05_info.get(bench, {})
+        mii_rows.append({
+            "model": model,
+            "benchmark": bench,
+            "R": reg_r,
+            "nodes": b.get("nodes", ""),
+            "edges": b.get("edges", ""),
+            "ResMII": b.get("ResMII", ""),
+            "RecMII": b.get("RecMII", ""),
+            "mII": adp.get("mII", b.get("mII", "")),
+            "lb_v2_all": adp.get("lb", ""),
+            "validated_ii": adp.get("ii", ""),
+            "examined_ii": "/".join(map(str, adp.get("examined_ii", []))),
+            "proof_claim": adp.get("proof_claim", ""),
+            "input_sha256": b.get("input_sha256", ""),
+        })
+    if mii_rows:
+        mii_csv = TABLES_DIR / "v2_mii_components.csv"
+        with mii_csv.open("w", newline="") as mf:
+            w = csv.DictWriter(mf, fieldnames=list(mii_rows[0].keys()))
+            w.writeheader()
+            w.writerows(mii_rows)
+
     # Print digest to stdout and generate V2_RESULTS_VI.md
     valid_pass = validator_counts.get("VALID_PRE_RA_WITNESS", 0) + validator_counts.get("VALID_M_ABSTRACT_RA_WITNESS", 0)
+    not_eval = validator_counts.get("NOT_EVALUATED", 0)
     lines = [
-        "# Kết quả thu hoạch Stage 6 V2 (`s6-v2-confirm-20261215` — phần đã chạy trước khi VM dừng)",
+        "# Kết quả thu hoạch Stage 6 V2 (`s6-v2-confirm-20261215` — Round-1 Single-Repeat Screening)",
         "",
         f"- **Release SHA-256**: `{release_sha}`",
         f"- **Mismatched result SHAs**: `{mismatch_count}`",
-        f"- **Tổng số lượt trong queue**: `{len(trials)}` (`3` rounds x `90` cấu hình)",
-        f"- **Đã thực thi**: `{len(trials) - status_counts['NOT_RUN']}` lượt (`113/270`, gồm `100 MAPPED`, `12 OOM`, `1 WATCHDOG_LOST`), còn `{status_counts['NOT_RUN']} NOT_RUN` do VM `cgra` dừng lúc `07:13:49Z` (~22 phút sau khi khởi chạy).",
-        f"- **Validator pass trên lượt MAPPED**: `{valid_pass}/{status_counts['MAPPED']}` (`{dict(validator_counts)}`)",
+        f"- **Tổng số lượt trong queue**: `{len(trials)}` (`3` rounds dự kiến x `90` cấu hình); **phạm vi đã thực thi thực tế:** `{len(trials) - status_counts['NOT_RUN']}/270` lượt trong Round 1 (`16/18` khối hoàn chỉnh cả 7 variant + `a0-sha11` mới chạy `v1 WATCHDOG_LOST`), còn `{status_counts['NOT_RUN']} NOT_RUN` (gồm Round 2–3 và `a1-bit-count1-r10`). Do mới hoàn tất 1 vòng lặp, đây là kết quả **Round-1 screening**, chưa phải trung vị 3 vòng lặp.",
+        f"- **Phân tích trạng thái 113 lượt đã chạy:** `{status_counts['MAPPED']} MAPPED`, `{status_counts['OOM']} OOM` (ở mức 8192 MiB), `{status_counts['WATCHDOG_LOST']} WATCHDOG_LOST` (`s6v2-a0-sha11-r0-v1-01`).",
+        f"- **Đối chiếu Validator trên toàn bộ 113 lượt đã chạy:** `{valid_pass}/{status_counts['MAPPED']}` lượt `MAPPED` pass validator (`VALID_PRE_RA_WITNESS: {validator_counts.get('VALID_PRE_RA_WITNESS', 0)}`, `VALID_M_ABSTRACT_RA_WITNESS: {validator_counts.get('VALID_M_ABSTRACT_RA_WITNESS', 0)}`); riêng `{not_eval}/113` lượt không `MAPPED` (`12 OOM + 1 WATCHDOG_LOST`) có trạng thái `NOT_EVALUATED`.",
+        f"- **Điểm nhấn `sha11` (chỉ mới chạy ở `A1 R=4` và `A1 R=10`, Round 1):** `8/8` lượt thuộc `s2_only, v2_all, v2_cd19, v2_cegar` đều `MAPPED` tại `II=8` (`VALID_M_ABSTRACT_RA_WITNESS`), trong khi `6/6` lượt `sha11 A1` thuộc `v1, c03_d12, s1_only` đều `OOM` (`8192 MiB`). Còn `a0-sha11` mới chạy 1 lượt `v1` (`WATCHDOG_LOST`), 6 lượt còn lại của `a0-sha11` đang `NOT_RUN`.",
+        "",
+        "## Bảng đối chiếu cận dưới `ResMII`, `RecMII`, `mII` và `validated_ii` (nguồn `raw/b05-bound-local.csv` + `adapter-result.json`)",
+        "",
+        "| Model | Benchmark | R | Nodes | Edges | ResMII | RecMII | mII | Examined II | `validated_ii` | Proof Claim |",
+        "|---|---|---:|---:|---:|---:|---:|---:|---|---:|---|",
+    ]
+    for mr in mii_rows:
+        lines.append(
+            f"| `{mr['model']}` | `{mr['benchmark']}` | {mr['R']} | {mr['nodes']} | {mr['edges']} | {mr['ResMII']} | {mr['RecMII']} | {mr['mII']} | `{mr['examined_ii']}` | {mr['validated_ii']} | `{mr['proof_claim']}` |"
+        )
+    lines.extend([
         "",
         "## Tổng hợp theo variant (giữ nguyên OOM/WATCHDOG_LOST/NOT_RUN trong mẫu số)",
         "",
         "| Variant | Tổng | Đã chạy | MAPPED | OOM | WATCHDOG_LOST | NOT_RUN | Median wall_s (MAPPED) | Median peak_MiB (MAPPED) |",
         "|---|---:|---:|---:|---:|---:|---:|---:|---:|",
-    ]
+    ])
     for v in sorted(by_variant):
         items = by_variant[v]
         st = Counter(it["checkpoint_status"] for it in items)

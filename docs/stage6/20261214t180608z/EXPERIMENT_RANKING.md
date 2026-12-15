@@ -1,19 +1,22 @@
 # Bảng xếp hạng 115 hướng nghiên cứu S/A theo từng bậc bằng chứng (`EXPERIMENT_RANKING`)
 
-> **Nguyên tắc khoa học:** Tuyệt đối không xếp chung một thang đo giữa các kỹ thuật đã đo trên Linux cgroup v2 (`cgra`), các kỹ thuật mới chạy ở mức cohort cục bộ (`LOCAL_COHORT_DIAGNOSTIC`), các fallback đối chứng trên Z3 (`I02, I04`) và các hướng mới hoàn thiện từng phần vật lý (`L01–L03 PHYSICAL_PARTIAL`).
+> **Nguyên tắc khoa học:** Tuyệt đối không xếp chung một thang đo giữa các kỹ thuật đã đo trên Linux cgroup v2 (`cgra`), các kỹ thuật mới chạy ở mức cohort cục bộ (`LOCAL_COHORT_DIAGNOSTIC`), các fallback đối chứng trên Z3 (`I02, I03`) và các hướng mới hoàn thiện từng phần vật lý (`L01–L03 PHYSICAL_PARTIAL`).
 
-## Bậc 1 — Nhóm lõi đã chứng minh trên Linux cgroup v2 (`V2 Confirm`, 16 khối khớp + `sha11`)
+## Công thức xếp hạng định lượng (§8.1 — Round-1 Screening trên 16 khối khớp Linux cgroup v2)
 
-| Hạng | Nhóm kỹ thuật | Đóng góp chính theo thực nghiệm cgroup v2 (`sha11` & 16 khối khớp) |
-|---:|---|---|
-| **#1** | **`D14 + D21` (`iter_factorized_c3_clauses`) + `K01/K03` Streaming** | Cứu `sha11` khỏi OOM > 8192 MiB: biến `s2_only` đạt `16/16 MAPPED`, `sha11` trong `3.02–3.07s` / `166 MiB`. Là thành phần bắt buộc quan trọng nhất. |
-| **#2** | **`v2_all` (`S1 + S2 + S3` trên `Glucose3`)** | Nhanh nhất trên toàn khối: `16/16 MAPPED`, median `0.163s` / `17.52 MiB`, giải `sha11` trong **`0.960–0.967s`** / `56.2 MiB` (`10.08x` nhanh hơn `c03_d12`). |
-| **#3** | **`S1` (`C01, C02, C04, B02, F01, C06, C07, C10, C12`)** | Giảm horizon `sha11` `88 -> 35`, giảm biến chính `18096 -> 6895`; khi ghép với `S2+S3` làm thời gian solve `sha11` giảm `37x`. Đứng riêng (`s1_only`) vẫn OOM `sha11`. |
-| **#4** | **`D17 + I08` (`solve_lazy_c3_cegar`, `v2_cegar`)** | Đạt Peak RAM thấp nhất toàn chiến dịch: `sha11` chỉ còn **`31.1–31.3 MiB`** (`56,298` mệnh đề), đổi lại giải lâu hơn `v2_all` (`3.42s` so với `0.96s`). |
-| **#5** | **`G05 + G04 + F08` (`extract_ra_conflict_clause`)** | Cắt xung đột RA cục bộ đúng chứng minh trên `M_abstract` và giữ trạng thái solver tăng dần theo `II`. |
-| **#6** | **`D09 + D10 + D13 + K10 + J12`** | Hybrid AMO (`threshold=6`), lập chỉ mục hỗ trợ và bộ chọn ngưỡng thích nghi `K10`. |
-| **#7** | **`E01/E02` (`v2_cd19` CaDiCaL 1.9.5)** | Giải đủ `16/16`, nhưng trên đồ thị lớn chậm hơn `1.111x` và tốn RAM gấp `1.196x` so với `Glucose3` (`sha11`: `1.81s` / `160.3 MiB`). |
-| **#8** | **`C03 + D12` (`c03_d12`, Screen-R1)** | Vượt trội `v1` trên `gsm1` và `stringsearch1` (`14/16`), nhưng vẫn OOM trên `sha11` (`8192 MiB`). |
+- **Công thức tổng hợp (`Score_100`):**
+  $$\text{Score}_{\text{§8.1}}(v) = 50 \cdot \frac{\text{MAPPED}(v)}{16} + 30 \cdot \min\!\left(1,\; \frac{1/\text{GM}_{\text{wall}}(v / \text{c03\_d12})}{10.08}\right) + 20 \cdot \min\!\left(1,\; \frac{1/\text{GM}_{\text{RAM}}(v / \text{c03\_d12})}{10.23}\right)$$
+- **Phạm vi dữ liệu:** Tính trực tiếp từ `raw/v2-confirm/` trên 16 khối Round 1 đủ cả 7 biến thể (trong đó `a1-sha11` ở `R=4` và `R=10` có `8/8` lượt `MAPPED` với `s2_only, v2_all, v2_cd19, v2_cegar` và `6/6` lượt `OOM` với `v1, c03_d12, s1_only`; còn `a0-sha11` có `1 WATCHDOG_LOST` ở `v1` và `6 NOT_RUN`). Đây là kết quả Round-1 single-repeat screening (`113/270` lượt).
+
+| Hạng | Biến thể | `MAPPED / 16` | `OOM` | Tỷ lệ giải | `GM_wall / c03_d12` | `GM_RAM / c03_d12` | Điểm §8.1 (/100) | Thành phần mã đại diện |
+|---:|---|---:|---:|---:|---:|---:|---:|---|
+| **#1** | `v2_all` | 16/16 | 0 | 1.0000 | 0.0992 | 0.0978 | **99.99** | `S1(C01,C02,C04,B02,F01,C06,C07,C10,C12) + S2(D09,D10,D13,D14,D21,K01,K03) + S3(G04,G05,F08)` trên `Glucose3` (`sha11 A1`: 0.96–0.97s, 56.2 MiB) |
+| **#2** | `v2_cd19` | 16/16 | 0 | 1.0000 | 0.1023 | 0.1033 | **98.04** | Giống `v2_all`, đổi backend sang `CaDiCaL 1.9.5` (`E01/E02`; `sha11 A1`: 1.81s, 160.3 MiB) |
+| **#3** | `v2_cegar` | 16/16 | 0 | 1.0000 | 0.1124 | 0.0919 | **96.49** | Giống `v2_all`, thay bảo toàn bằng `D17+I08` Lazy C3 CEGAR (`sha11 A1`: 3.42–3.47s, Peak RAM thấp nhất 31.1–31.3 MiB) |
+| **#4** | `s2_only` | 16/16 | 0 | 1.0000 | 0.1656 | 0.1089 | **85.91** | Cô lập `S2` (`D14+D21` factorized `occ[pe,cycle]` + `K01` streaming; `sha11 A1`: 3.02–3.07s, 166 MiB) |
+| **#5** | `s1_only` | 14/16 | 2 | 0.8750 | 0.2719 | 0.2686 | **61.98** | Cô lập `S1` (bounds + AC + symmetry; vẫn OOM `sha11 A1` ở 8192 MiB do thiếu nhân tử hóa C3) |
+| **#6** | `c03_d12` | 14/16 | 2 | 0.8750 | 1.0000 | 1.0000 | **48.68** | Screen-R1 baseline (`C03` offset + `D12` support tường minh; giải `gsm1`, OOM `sha11 A1`) |
+| **#7** | `v1` | 8/16 | 8 | 0.5000 | 8.3499 | 7.6722 | **25.61** | Baseline Stage 4 gốc (`A05, G01, M01, D01`; OOM ở `gsm1`, `stringsearch1`, `sha11 A1`) |
 
 ## Bậc 2 — Kỹ thuật đối chứng hoặc baseline gốc
 

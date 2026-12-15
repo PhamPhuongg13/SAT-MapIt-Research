@@ -1,10 +1,32 @@
-# Kết quả thu hoạch Stage 6 V2 (`s6-v2-confirm-20261215` — phần đã chạy trước khi VM dừng)
+# Kết quả thu hoạch Stage 6 V2 (`s6-v2-confirm-20261215` — Round-1 Single-Repeat Screening)
 
 - **Release SHA-256**: `68f335d244e792ca2e88f51d92f87f8be24821ab6fa7ebe2b0b8f68387876d7d`
 - **Mismatched result SHAs**: `0`
-- **Tổng số lượt trong queue**: `270` (`3` rounds x `90` cấu hình)
-- **Đã thực thi**: `113` lượt (`113/270`, gồm `100 MAPPED`, `12 OOM`, `1 WATCHDOG_LOST`), còn `157 NOT_RUN` do VM `cgra` dừng lúc `07:13:49Z` (~22 phút sau khi khởi chạy).
-- **Validator pass trên lượt MAPPED**: `100/100` (`{'VALID_PRE_RA_WITNESS': 33, 'NOT_EVALUATED': 13, 'VALID_M_ABSTRACT_RA_WITNESS': 67}`)
+- **Tổng số lượt trong queue**: `270` (`3` rounds dự kiến x `90` cấu hình); **phạm vi đã thực thi thực tế:** `113/270` lượt trong Round 1 (`16/18` khối hoàn chỉnh cả 7 variant + `a0-sha11` mới chạy `v1 WATCHDOG_LOST`), còn `157 NOT_RUN` (gồm Round 2–3 và `a1-bit-count1-r10`). Do mới hoàn tất 1 vòng lặp, đây là kết quả **Round-1 screening**, chưa phải trung vị 3 vòng lặp.
+- **Phân tích trạng thái 113 lượt đã chạy:** `100 MAPPED`, `12 OOM` (ở mức 8192 MiB), `1 WATCHDOG_LOST` (`s6v2-a0-sha11-r0-v1-01`).
+- **Đối chiếu Validator trên toàn bộ 113 lượt đã chạy:** `100/100` lượt `MAPPED` pass validator (`VALID_PRE_RA_WITNESS: 33`, `VALID_M_ABSTRACT_RA_WITNESS: 67`); riêng `13/113` lượt không `MAPPED` (`12 OOM + 1 WATCHDOG_LOST`) có trạng thái `NOT_EVALUATED`.
+- **Điểm nhấn `sha11` (chỉ mới chạy ở `A1 R=4` và `A1 R=10`, Round 1):** `8/8` lượt thuộc `s2_only, v2_all, v2_cd19, v2_cegar` đều `MAPPED` tại `II=8` (`VALID_M_ABSTRACT_RA_WITNESS`), trong khi `6/6` lượt `sha11 A1` thuộc `v1, c03_d12, s1_only` đều `OOM` (`8192 MiB`). Còn `a0-sha11` mới chạy 1 lượt `v1` (`WATCHDOG_LOST`), 6 lượt còn lại của `a0-sha11` đang `NOT_RUN`.
+
+## Bảng đối chiếu cận dưới `ResMII`, `RecMII`, `mII` và `validated_ii` (nguồn `raw/b05-bound-local.csv` + `adapter-result.json`)
+
+| Model | Benchmark | R | Nodes | Edges | ResMII | RecMII | mII | Examined II | `validated_ii` | Proof Claim |
+|---|---|---:|---:|---:|---:|---:|---:|---|---:|---|
+| `a0` | `bit-count1` | 0 | 6 | 7 | 1 | 3 | 3 | `3` | 3 | `EXACT_MINIMUM_II_BY_REVIEWED_SEARCH` |
+| `a0` | `gsm1` | 0 | 14 | 20 | 1 | 3 | 3 | `3/4` | 4 | `EXACT_MINIMUM_II_BY_REVIEWED_SEARCH` |
+| `a0` | `reverse-bits1` | 0 | 9 | 10 | 1 | 3 | 3 | `3` | 3 | `EXACT_MINIMUM_II_BY_REVIEWED_SEARCH` |
+| `a0` | `sha-transform1` | 0 | 25 | 29 | 2 | 2 | 2 | `2/3` | 3 | `EXACT_MINIMUM_II_BY_REVIEWED_SEARCH` |
+| `a0` | `stringsearch1` | 0 | 15 | 17 | 1 | 2 | 2 | `2` | 2 | `EXACT_MINIMUM_II_BY_REVIEWED_SEARCH` |
+| `a1` | `bit-count1` | 4 | 6 | 7 | 1 | 3 | 3 | `3` | 3 | `EXACT_MINIMUM_II_BY_REVIEWED_SEARCH` |
+| `a1` | `gsm1` | 10 | 14 | 20 | 1 | 3 | 3 | `3/4` | 4 | `EXACT_MINIMUM_II_BY_REVIEWED_SEARCH` |
+| `a1` | `gsm1` | 4 | 14 | 20 | 1 | 3 | 3 | `3/4` | 4 | `EXACT_MINIMUM_II_BY_REVIEWED_SEARCH` |
+| `a1` | `reverse-bits1` | 10 | 9 | 10 | 1 | 3 | 3 | `3` | 3 | `EXACT_MINIMUM_II_BY_REVIEWED_SEARCH` |
+| `a1` | `reverse-bits1` | 4 | 9 | 10 | 1 | 3 | 3 | `3` | 3 | `EXACT_MINIMUM_II_BY_REVIEWED_SEARCH` |
+| `a1` | `sha-transform1` | 10 | 25 | 29 | 2 | 2 | 2 | `2/3` | 3 | `EXACT_MINIMUM_II_BY_REVIEWED_SEARCH` |
+| `a1` | `sha-transform1` | 4 | 25 | 29 | 2 | 2 | 2 | `2/3` | 3 | `EXACT_MINIMUM_II_BY_REVIEWED_SEARCH` |
+| `a1` | `sha11` | 10 | 25 | 33 | 2 | 8 | 8 | `8` | 8 | `EXACT_MINIMUM_II_BY_REVIEWED_SEARCH` |
+| `a1` | `sha11` | 4 | 25 | 33 | 2 | 8 | 8 | `8` | 8 | `EXACT_MINIMUM_II_BY_REVIEWED_SEARCH` |
+| `a1` | `stringsearch1` | 10 | 15 | 17 | 1 | 2 | 2 | `2` | 2 | `EXACT_MINIMUM_II_BY_REVIEWED_SEARCH` |
+| `a1` | `stringsearch1` | 4 | 15 | 17 | 1 | 2 | 2 | `2` | 2 | `EXACT_MINIMUM_II_BY_REVIEWED_SEARCH` |
 
 ## Tổng hợp theo variant (giữ nguyên OOM/WATCHDOG_LOST/NOT_RUN trong mẫu số)
 
