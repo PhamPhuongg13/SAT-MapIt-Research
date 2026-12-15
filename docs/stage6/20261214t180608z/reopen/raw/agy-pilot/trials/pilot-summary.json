@@ -1,0 +1,62 @@
+[
+  {
+    "trial_id": "s6-a1-bit-count1-r4-combined-01",
+    "contract_id": "STAGE6_A1_M_ABSTRACT",
+    "status": "MAPPED",
+    "ii": 3,
+    "inner_elapsed_s": 0.1057,
+    "systemd_wall_s": 0.1531,
+    "validator_status": "VALID_M_ABSTRACT_RA_WITNESS",
+    "validator_ii": 3
+  },
+  {
+    "trial_id": "s6-a1-bit-count1-r4-d12-01",
+    "contract_id": "STAGE6_A1_M_ABSTRACT",
+    "status": "MAPPED",
+    "ii": 3,
+    "inner_elapsed_s": 2.0055,
+    "systemd_wall_s": 2.0631,
+    "validator_status": "VALID_M_ABSTRACT_RA_WITNESS",
+    "validator_ii": 3
+  },
+  {
+    "trial_id": "s6-a1-bit-count1-r4-c03-01",
+    "contract_id": "STAGE6_A1_M_ABSTRACT",
+    "status": "MAPPED",
+    "ii": 3,
+    "inner_elapsed_s": 0.1383,
+    "systemd_wall_s": 0.1899,
+    "validator_status": "VALID_M_ABSTRACT_RA_WITNESS",
+    "validator_ii": 3
+  },
+  {
+    "trial_id": "s6-a1-bit-count1-r4-v1-01",
+    "contract_id": "STAGE6_A1_M_ABSTRACT",
+    "status": "MAPPED",
+    "ii": 3,
+    "inner_elapsed_s": 2.4962,
+    "systemd_wall_s": 2.5518,
+    "validator_status": "VALID_M_ABSTRACT_RA_WITNESS",
+    "validator_ii": 3
+  },
+  {
+    "trial_id": "s6-a0-bit-count1-r0-v1-01",
+    "contract_id": "STAGE6_A0",
+    "status": "MAPPED",
+    "ii": 3,
+    "inner_elapsed_s": 0.1363,
+    "systemd_wall_s": 0.1822,
+    "validator_status": "VALID_PRE_RA_WITNESS",
+    "validator_ii": 3
+  },
+  {
+    "trial_id": "s6-a0-bit-count1-r0-d12-01",
+    "contract_id": "STAGE6_A0",
+    "status": "MAPPED",
+    "ii": 3,
+    "inner_elapsed_s": 0.1038,
+    "systemd_wall_s": 0.1535,
+    "validator_status": "VALID_PRE_RA_WITNESS",
+    "validator_ii": 3
+  }
+]

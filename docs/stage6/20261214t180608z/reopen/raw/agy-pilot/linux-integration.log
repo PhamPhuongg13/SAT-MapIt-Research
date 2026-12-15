@@ -1,0 +1,11 @@
+Running as unit: stage6-supervisor-integration-agy3.service
+{"case": "ok", "observed": "UNKNOWN", "limits": {"memory.max": 8589934592, "memory.swap.max": 0, "pids.max": 64}, "cpu": 0, "exit": 0}
+{"case": "crash", "observed": "PROCESS_ERROR", "limits": {"memory.max": 8589934592, "memory.swap.max": 0, "pids.max": 64}, "cpu": 0, "exit": 77}
+{"case": "timeout", "observed": "TIMEOUT", "limits": {"memory.max": 8589934592, "memory.swap.max": 0, "pids.max": 64}, "cpu": 0, "exit": -9}
+{"case": "oom", "observed": "OOM", "limits": {"memory.max": 67108864, "memory.swap.max": 0, "pids.max": 64}, "cpu": 0, "exit": -9}
+{"case": "interrupt", "observed": "INTERRUPTED", "limits": {"memory.max": 8589934592, "memory.swap.max": 0, "pids.max": 64}, "cpu": 0, "exit": -9}
+{"case": "lost-dispatcher", "observed": "INTERRUPTED", "resumed_after_cleanup": true}
+Finished with result: success
+Main processes terminated with: code=exited/status=0
+Service runtime: 5.809s
+CPU time consumed: 580ms
