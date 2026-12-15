@@ -130,7 +130,7 @@ def run_sweep():
                     shift = 1 + (len(case.case_id) % 3)
                     shifted = {node: (pe, time + shift) for node, (pe, time) in mapping.items()}
                     assert validate_mapping(case.nodes, case.edges, LINKS, ii, shifted)[0]
-                    assert stage6_validator.validate_abstract_placement(
+                    assert strict_ra_validator.validate_abstract_placement(
                         problem, {"ii": ii, "placements": slots(shifted, ii)}, max_ii=4)[0] == ii
                     translated_witnesses += 1
                     torus_rotated = {
@@ -138,7 +138,7 @@ def run_sweep():
                         for node, (pe, time) in mapping.items()
                     }
                     assert validate_mapping(case.nodes, case.edges, LINKS, ii, torus_rotated)[0]
-                    assert stage6_validator.validate_abstract_placement(
+                    assert strict_ra_validator.validate_abstract_placement(
                         problem, {"ii": ii, "placements": slots(torus_rotated, ii)}, max_ii=4)[0] == ii
                     torus_witnesses += 1
                 rows.append(row)
