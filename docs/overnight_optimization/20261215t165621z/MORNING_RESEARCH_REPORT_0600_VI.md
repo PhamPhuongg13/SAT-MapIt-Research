@@ -1,6 +1,6 @@
 # Báo cáo nghiên cứu buổi sáng — Work Package CLOSURE
 
-**Campaign:** `20261215t165621z` · **checkout closure:** `4b5c97774bc0a794ab2da6b1d12e24c8e00ca6d3` · **nhánh:** `ovn/closure`
+**Campaign:** `20261215t165621z` · **nhánh tích hợp:** `agy/overnight-opt-20261215` · **baseline thực nghiệm closure:** `4b5c97774bc0a794ab2da6b1d12e24c8e00ca6d3`
 
 ## 1. Tóm tắt điều hành
 
@@ -8,7 +8,7 @@ Kết quả có bằng chứng mạnh nhất là O6: công thức gọn hơn O0 
 
 ## 2. Điểm xuất phát đã xác minh
 
-Checkout hiện tại ở `ovn/closure`, HEAD đúng SHA yêu cầu `4b5c97774bc0a794ab2da6b1d12e24c8e00ca6d3`. Campaign JSON ban đầu lưu branch `ovn/wp01`, parent checkpoint `90045c9b5270158c9afa891e82bba0974b3e9d61`, trạng thái `MARATHON_IN_PROGRESS`, budget 8 giờ, deadline `2026-12-15T23:00:00Z` và VM `TERMINATED`. Các dossier WP02–WP24 ghi những SHA/nhánh benchmark trước đó; số liệu giữ nguyên provenance thay vì được gán nhầm thành phép đo tại SHA closure.
+Báo cáo closure được tích hợp trên nhánh `agy/overnight-opt-20261215` từ baseline thực nghiệm `4b5c97774bc0a794ab2da6b1d12e24c8e00ca6d3`. Trước đó `CAMPAIGN_STATE.json` ở `WP01` ghi nhận nhánh `ovn/wp01`, parent checkpoint `90045c9b5270158c9afa891e82bba0974b3e9d61`, trạng thái `MARATHON_IN_PROGRESS`, budget 8 giờ và deadline `2026-12-15T23:00:00Z`; tại bản closure này `CAMPAIGN_STATE.json` cập nhật sang `agy/overnight-opt-20261215`, `MARATHON_CLOSURE_READY` và VM `TERMINATED`. Các dossier WP02–WP24 ghi những SHA/nhánh benchmark trước đó; số liệu giữ nguyên provenance thay vì được gán nhầm thành phép đo tại SHA closure.
 
 ## 3. Phương pháp và ranh giới suy luận
 

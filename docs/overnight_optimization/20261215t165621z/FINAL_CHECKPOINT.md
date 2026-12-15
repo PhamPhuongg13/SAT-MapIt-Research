@@ -1,8 +1,8 @@
 # Final Campaign Checkpoint — CLOSURE
 
 - Campaign: `20261215t165621z`
-- Branch: `ovn/closure`
-- Pinned checkout: `4b5c97774bc0a794ab2da6b1d12e24c8e00ca6d3`
+- Branch: `agy/overnight-opt-20261215`
+- Baseline experimental checkout: `4b5c97774bc0a794ab2da6b1d12e24c8e00ca6d3`
 - Status: `MARATHON_CLOSURE_READY`
 - cgra VM lifecycle recorded by campaign: `TERMINATED`
 - Codex routing: `gpt-6-luna`, effort `high`

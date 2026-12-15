@@ -1,6 +1,6 @@
 {
   "campaign_id": "20261215t165621z",
-  "branch": "ovn/closure",
+  "branch": "agy/overnight-opt-20261215",
   "parent_checkpoint_sha": "90045c9b5270158c9afa891e82bba0974b3e9d61",
   "started_utc": "2026-12-15T16:56:21Z",
   "budget_hours": 8,
@@ -21,6 +21,6 @@
     "v3_lazy",
     "v3_adaptive"
   ],
-  "pinned_sha": "4b5c97774bc0a794ab2da6b1d12e24c8e00ca6d3",
+  "baseline_experimental_sha": "4b5c97774bc0a794ab2da6b1d12e24c8e00ca6d3",
   "cgra_vm_status": "TERMINATED"
 }
