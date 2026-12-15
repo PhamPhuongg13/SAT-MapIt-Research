@@ -344,6 +344,7 @@ def solve_v3_adaptive_min_ii(
     cegar_lit_threshold=2_500_000,
     policy_override="adaptive",
     eager_c3_generator=iter_factorized_c3_clauses,
+    eager_formula_generator=None,
     progressive_c3=None,
     ra_cut_callback=None,
 ):
@@ -426,15 +427,22 @@ def solve_v3_adaptive_min_ii(
         with Solver(name=policy["solver_name"]) as solver:
             nxt = max(var_info, default=0) + 1
             c1_st, c2_st, c3_st = {}, {}, {}
-            for cl in _iter_c1_stream(placements, nxt, policy["amo_mode"], 6, c1_st):
-                solver.add_clause(cl)
-            nxt = c1_st["next_var"]
-            for cl in _iter_c2_stream(placements, var_info, nxt, policy["amo_mode"], 6, c2_st):
-                solver.add_clause(cl)
-            nxt = c2_st["next_var"]
+            if eager_formula_generator is None:
+                for cl in _iter_c1_stream(placements, nxt, policy["amo_mode"], 6, c1_st):
+                    solver.add_clause(cl)
+                nxt = c1_st["next_var"]
+                for cl in _iter_c2_stream(placements, var_info, nxt, policy["amo_mode"], 6, c2_st):
+                    solver.add_clause(cl)
+                nxt = c2_st["next_var"]
 
             if progressive_c3 is not None:
                 refine = progressive_c3(solver, placements, var_info, edges, connections, ii, nxt, trace)
+            elif eager_formula_generator is not None:
+                for cl in eager_formula_generator(
+                    placements, var_info, edges, connections, ii, nxt,
+                    mode=policy["c3_mode"], stats=c3_st,
+                ):
+                    solver.add_clause(cl)
             elif policy["use_lazy"]:
                 for item in _iter_c3_pairwise_and_collect_preservation(
                     placements, var_info, edges, connections, ii, policy["c3_mode"],

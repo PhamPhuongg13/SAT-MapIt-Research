@@ -1,0 +1,422 @@
+{
+  "baseline_sha": "90045c9b5270158c9afa891e82bba0974b3e9d61",
+  "model": "M_abstract A1",
+  "registers": 4,
+  "solver": "g3",
+  "cap_s": 60,
+  "max_ii": {
+    "sha11": 12,
+    "long_pres_16": 10,
+    "scale_24": 12
+  },
+  "platform": "macOS-14.8.1-arm64-arm-64bit-Mach-O",
+  "python": "3.15.2",
+  "pysat": "1.9.dev25",
+  "sha11_input_dir": "/private/tmp/stage6-sat-mapit-original/benchmarks/SHA2",
+  "sha11_input_sha256": {
+    "sha11_constants": "3dfdd33f866e6812a86f8557c4d9009068d3af2c98153f447528d9b6db676c2e",
+    "sha11_edges": "204d425bb4ad2cd6eb791d1da05d2e15da39c5b1c6bb625e966fc382b7f00239",
+    "sha11_livein_edges": "44468827d08489c93780f1c5da8e521f1e972322e8f8396d07fdf0c3f60eb061",
+    "sha11_liveinnodes": "a5e7f964ef04332a9219c59b975aa1cb0dea269d6078e8b55aa52dedcb39bcfb",
+    "sha11_liveout_edges": "a8f08a665d974cf2299c32cde210122a56277a312c658bef2ffec189e7c9c363",
+    "sha11_liveoutnodes": "df3191503bbc1f0d9751011233d16da64e3011885a43d1847936993a3661dc02",
+    "sha11_nodes": "513f5680611b3e1f210b837e4bf7bf2e3a652d87c7bd605f75da0d11d04b4d3b"
+  },
+  "results": [
+    {
+      "case": "sha11",
+      "variant": "O0",
+      "status": "PROVEN_FEASIBLE",
+      "minimum_ii": 8,
+      "solve_s": 0.008054582984186709,
+      "total_s": 0.6050288749975152,
+      "attempts": [
+        {
+          "clauses": 719247,
+          "literals": 2346896,
+          "encode_s": 0.4920465830073226
+        }
+      ],
+      "clauses": 719247,
+      "literals": 2346896,
+      "encode_s": 0.4920465830073226
+    },
+    {
+      "case": "sha11",
+      "variant": "O6",
+      "status": "PROVEN_FEASIBLE",
+      "minimum_ii": 8,
+      "solve_s": 0.08137616701424122,
+      "total_s": 0.28517966700019315,
+      "attempts": [
+        {
+          "clauses": 120165,
+          "literals": 347342,
+          "encode_s": 0.1012254589877557
+        }
+      ],
+      "clauses": 120165,
+      "literals": 347342,
+      "encode_s": 0.1012254589877557
+    },
+    {
+      "case": "sha11",
+      "variant": "O6-B",
+      "status": "PROVEN_FEASIBLE",
+      "minimum_ii": 8,
+      "solve_s": 0.7022715419880114,
+      "total_s": 0.9816042089951225,
+      "attempts": [
+        {
+          "clauses": 137037,
+          "literals": 345503,
+          "encode_s": 0.17633841600036249
+        }
+      ],
+      "clauses": 137037,
+      "literals": 345503,
+      "encode_s": 0.17633841600036249
+    },
+    {
+      "case": "sha11",
+      "variant": "O6-C",
+      "status": "PROVEN_FEASIBLE",
+      "minimum_ii": 8,
+      "solve_s": 1.4461356249812525,
+      "total_s": 1.7552722079853993,
+      "attempts": [
+        {
+          "clauses": 120165,
+          "literals": 347342,
+          "encode_s": 0.20583270900533535
+        }
+      ],
+      "clauses": 120165,
+      "literals": 347342,
+      "encode_s": 0.20583270900533535
+    },
+    {
+      "case": "sha11",
+      "variant": "O6-BC",
+      "status": "PROVEN_FEASIBLE",
+      "minimum_ii": 8,
+      "solve_s": 0.4608420839649625,
+      "total_s": 0.7430372920061927,
+      "attempts": [
+        {
+          "clauses": 137037,
+          "literals": 345503,
+          "encode_s": 0.17528970900457352
+        }
+      ],
+      "clauses": 137037,
+      "literals": 345503,
+      "encode_s": 0.17528970900457352
+    },
+    {
+      "case": "long_pres_16",
+      "variant": "O0",
+      "status": "PROVEN_FEASIBLE",
+      "minimum_ii": 6,
+      "solve_s": 0.001854667003499344,
+      "total_s": 0.08406200000899844,
+      "attempts": [
+        {
+          "clauses": 72988,
+          "literals": 238559,
+          "encode_s": 0.053110499982722104
+        }
+      ],
+      "clauses": 72988,
+      "literals": 238559,
+      "encode_s": 0.053110499982722104
+    },
+    {
+      "case": "long_pres_16",
+      "variant": "O6",
+      "status": "PROVEN_FEASIBLE",
+      "minimum_ii": 6,
+      "solve_s": 0.0004381669859867543,
+      "total_s": 0.04607599999872036,
+      "attempts": [
+        {
+          "clauses": 21308,
+          "literals": 56721,
+          "encode_s": 0.016573917004279792
+        }
+      ],
+      "clauses": 21308,
+      "literals": 56721,
+      "encode_s": 0.016573917004279792
+    },
+    {
+      "case": "long_pres_16",
+      "variant": "O6-B",
+      "status": "PROVEN_FEASIBLE",
+      "minimum_ii": 6,
+      "solve_s": 0.0007232080097310245,
+      "total_s": 0.05831449999823235,
+      "attempts": [
+        {
+          "clauses": 24444,
+          "literals": 59239,
+          "encode_s": 0.028524124994874
+        }
+      ],
+      "clauses": 24444,
+      "literals": 59239,
+      "encode_s": 0.028524124994874
+    },
+    {
+      "case": "long_pres_16",
+      "variant": "O6-C",
+      "status": "PROVEN_FEASIBLE",
+      "minimum_ii": 6,
+      "solve_s": 0.004582666006172076,
+      "total_s": 0.06385104201035574,
+      "attempts": [
+        {
+          "clauses": 21308,
+          "literals": 56721,
+          "encode_s": 0.03058983400114812
+        }
+      ],
+      "clauses": 21308,
+      "literals": 56721,
+      "encode_s": 0.03058983400114812
+    },
+    {
+      "case": "long_pres_16",
+      "variant": "O6-BC",
+      "status": "PROVEN_FEASIBLE",
+      "minimum_ii": 6,
+      "solve_s": 0.007842666993383318,
+      "total_s": 0.0652119999867864,
+      "attempts": [
+        {
+          "clauses": 24444,
+          "literals": 59239,
+          "encode_s": 0.02841687499312684
+        }
+      ],
+      "clauses": 24444,
+      "literals": 59239,
+      "encode_s": 0.02841687499312684
+    },
+    {
+      "case": "scale_24",
+      "variant": "O0",
+      "status": "PROVEN_FEASIBLE",
+      "minimum_ii": 9,
+      "solve_s": 9.253519332996802,
+      "total_s": 12.803942291997373,
+      "attempts": [
+        {
+          "clauses": 47215,
+          "literals": 161210,
+          "encode_s": 0.037482915999135
+        },
+        {
+          "clauses": 181817,
+          "literals": 619847,
+          "encode_s": 0.1391461250022985
+        },
+        {
+          "clauses": 419125,
+          "literals": 1411049,
+          "encode_s": 0.3042821249982808
+        },
+        {
+          "clauses": 787458,
+          "literals": 2619583,
+          "encode_s": 0.5738622090138961
+        },
+        {
+          "clauses": 1315488,
+          "literals": 4331480,
+          "encode_s": 0.9144952500064392
+        },
+        {
+          "clauses": 2031883,
+          "literals": 6632748,
+          "encode_s": 1.4000940830155741
+        }
+      ],
+      "clauses": 4782986,
+      "literals": 15775917,
+      "encode_s": 3.3693627080356237
+    },
+    {
+      "case": "scale_24",
+      "variant": "O6",
+      "status": "PROVEN_FEASIBLE",
+      "minimum_ii": 9,
+      "solve_s": 0.5260950840311125,
+      "total_s": 1.2795408749952912,
+      "attempts": [
+        {
+          "clauses": 19027,
+          "literals": 51660,
+          "encode_s": 0.015977917006239295
+        },
+        {
+          "clauses": 47489,
+          "literals": 135058,
+          "encode_s": 0.04017258298699744
+        },
+        {
+          "clauses": 80990,
+          "literals": 238481,
+          "encode_s": 0.07070079099503346
+        },
+        {
+          "clauses": 119468,
+          "literals": 361720,
+          "encode_s": 0.10678641698905267
+        },
+        {
+          "clauses": 162919,
+          "literals": 504767,
+          "encode_s": 0.14850570799899288
+        },
+        {
+          "clauses": 211339,
+          "literals": 667614,
+          "encode_s": 0.19722537501365878
+        }
+      ],
+      "clauses": 641232,
+      "literals": 1959300,
+      "encode_s": 0.5793687909899745
+    },
+    {
+      "case": "scale_24",
+      "variant": "O6-B",
+      "status": "PROVEN_FEASIBLE",
+      "minimum_ii": 9,
+      "solve_s": 1.4819799580436666,
+      "total_s": 2.803879290993791,
+      "attempts": [
+        {
+          "clauses": 23607,
+          "literals": 58369,
+          "encode_s": 0.030270625022239983
+        },
+        {
+          "clauses": 57847,
+          "literals": 144634,
+          "encode_s": 0.07712158400681801
+        },
+        {
+          "clauses": 97126,
+          "literals": 245997,
+          "encode_s": 0.13456475001294166
+        },
+        {
+          "clauses": 141382,
+          "literals": 362286,
+          "encode_s": 0.20718095797928981
+        },
+        {
+          "clauses": 190611,
+          "literals": 493493,
+          "encode_s": 0.28991462499834597
+        },
+        {
+          "clauses": 244809,
+          "literals": 639610,
+          "encode_s": 0.40119124998454936
+        }
+      ],
+      "clauses": 755382,
+      "literals": 1944389,
+      "encode_s": 1.1402437920041848
+    },
+    {
+      "case": "scale_24",
+      "variant": "O6-C",
+      "status": "PROVEN_FEASIBLE",
+      "minimum_ii": 9,
+      "solve_s": 2.283715999976266,
+      "total_s": 3.916230667004129,
+      "attempts": [
+        {
+          "clauses": 19027,
+          "literals": 51660,
+          "encode_s": 0.03294037500745617
+        },
+        {
+          "clauses": 47489,
+          "literals": 135058,
+          "encode_s": 0.0895052500127349
+        },
+        {
+          "clauses": 80990,
+          "literals": 238481,
+          "encode_s": 0.16368616599356756
+        },
+        {
+          "clauses": 119468,
+          "literals": 361720,
+          "encode_s": 0.2577820410078857
+        },
+        {
+          "clauses": 162919,
+          "literals": 504767,
+          "encode_s": 0.38106587500078604
+        },
+        {
+          "clauses": 211339,
+          "literals": 667614,
+          "encode_s": 0.5135216670169029
+        }
+      ],
+      "clauses": 641232,
+      "literals": 1959300,
+      "encode_s": 1.4385013740393333
+    },
+    {
+      "case": "scale_24",
+      "variant": "O6-BC",
+      "status": "PROVEN_FEASIBLE",
+      "minimum_ii": 9,
+      "solve_s": 0.7783998749800958,
+      "total_s": 2.1986995830084197,
+      "attempts": [
+        {
+          "clauses": 23607,
+          "literals": 58369,
+          "encode_s": 0.03278450001380406
+        },
+        {
+          "clauses": 57847,
+          "literals": 144634,
+          "encode_s": 0.0821622500079684
+        },
+        {
+          "clauses": 97126,
+          "literals": 245997,
+          "encode_s": 0.1483454170229379
+        },
+        {
+          "clauses": 141382,
+          "literals": 362286,
+          "encode_s": 0.2268414170248434
+        },
+        {
+          "clauses": 190611,
+          "literals": 493493,
+          "encode_s": 0.31368945800932124
+        },
+        {
+          "clauses": 244809,
+          "literals": 639610,
+          "encode_s": 0.41822675001458265
+        }
+      ],
+      "clauses": 755382,
+      "literals": 1944389,
+      "encode_s": 1.2220497920934577
+    }
+  ]
+}
