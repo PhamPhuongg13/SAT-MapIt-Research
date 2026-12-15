@@ -52,5 +52,12 @@ def test_challenge_generator_has_requested_scale_and_families():
         "hard_unsat", "large_encoding", "high_fanout", "ra_stress", "hall_bottleneck"
     }
     assert all(32 <= len(case["nodes"]) <= 48 for case in cases)
+    assert {tuple(case["grid"]) for case in cases} == {(4, 4), (6, 6), (8, 8)}
+    assert all(case["max_ii"] >= 16 and
+               len(case["connections"]) * case["max_ii"] >= len(case["nodes"])
+               for case in cases)
+    hard_unsat = cases[0]
+    assert hard_unsat["expected_outcome"] == "UNSAT"
+    assert (len(hard_unsat["nodes"]) - 1, len(hard_unsat["nodes"]) - 1, 0) in hard_unsat["edges"]
     resized = challenge_set(sizes={"high_fanout": 34})
     assert len(resized[2]["nodes"]) == 34

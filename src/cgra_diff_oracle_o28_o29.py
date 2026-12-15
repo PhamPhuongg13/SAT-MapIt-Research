@@ -93,8 +93,8 @@ def challenge_set(seed=29028, sizes=None):
         size = sizes.get(kind, default_size)
         if not isinstance(size, int) or isinstance(size, bool) or size < 2:
             raise ValueError(f"{kind} size must be an integer >= 2")
-        if kind == "hard_unsat" and size < 3:
-            raise ValueError("hard_unsat size must exceed the two available II=1 slots")
+        if not 32 <= size <= 48:
+            raise ValueError(f"{kind} size must be between 32 and 48")
         nodes = list(range(size))
         edges = []
         if kind == "high_fanout":
@@ -110,17 +110,25 @@ def challenge_set(seed=29028, sizes=None):
             edges = [(i, i + 1, 0) for i in range(size - 1)]
             edges += [(i, i + 8, 2) for i in range(size - 8)]
         elif kind == "hard_unsat":
-            # More operations than available modulo slots guarantees resource UNSAT.
             edges = [(i, i + 1, 0) for i in range(size - 1)]
+            edges.append((size - 1, size - 1, 0))  # impossible zero-distance recurrence
+        grid = (4, 4) if len(cases) % 3 == 0 else (6, 6) if len(cases) % 3 == 1 else (8, 8)
+        rows, cols = grid
+        connections = {
+            str(r * cols + c): [
+                str(((r + dr) % rows) * cols + ((c + dc) % cols))
+                for dr, dc in ((0, 1), (0, -1), (1, 0), (-1, 0))
+            ]
+            for r in range(rows) for c in range(cols)
+        }
         cases.append({
             "id": kind, "nodes": nodes, "edges": edges,
-            "connections": {"0": [1], "1": []},
+            "connections": connections,
             "register_count": 1 if kind in ("ra_stress", "hall_bottleneck") else 8,
-            "max_ii": 8,
+            "grid": [rows, cols],
+            "max_ii": 16,
             "expected_pressure": kind,
             "expected_outcome": "UNSAT" if kind == "hard_unsat" else "DISCOVERY",
-            "rationale": f"{size} operations exceed two PE-cycle slots at II=1" if kind == "hard_unsat" else None,
+            "rationale": "zero-distance self recurrence is impossible" if kind == "hard_unsat" else None,
         })
-    cases[0]["connections"] = {"0": [], "1": []}
-    cases[0]["max_ii"] = 1
     return cases

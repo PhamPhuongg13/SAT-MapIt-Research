@@ -1,14 +1,15 @@
 {
   "campaign_id": "20261215t165621z",
-  "branch": "agy/overnight-opt-20261215",
-  "parent_checkpoint_sha": "8f6b67ea21f5126822092db3d26e23dd75e0a5ec",
+  "branch": "ovn/wp01",
+  "parent_checkpoint_sha": "90045c9b5270158c9afa891e82bba0974b3e9d61",
   "started_utc": "2026-12-15T16:56:21Z",
   "budget_hours": 8,
-  "status": "COMPLETED_READY_FOR_MORNING_REVIEW",
+  "status": "MARATHON_IN_PROGRESS",
+  "hard_deadline_utc": "2026-12-15T23:00:00Z",
   "vm_status": "TERMINATED",
   "routing": {
-    "codex_model": "gpt-6.2-sol",
-    "codex_effort": "low",
+    "codex_model": "gpt-6-luna",
+    "codex_effort": "high",
     "orchestrator": "neon_low",
     "executor": "hydrogen_medium",
     "devin": "DISABLED"

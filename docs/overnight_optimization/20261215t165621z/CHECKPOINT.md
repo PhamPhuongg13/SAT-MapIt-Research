@@ -1,9 +1,9 @@
-# Overnight Campaign Checkpoint
+# WP01 Campaign Checkpoint
 
-- Campaign `20261215t165621z`, branch `agy/overnight-opt-20261215`, parent `8f6b67ea21f5126822092db3d26e23dd75e0a5ec`.
-- State `COMPLETED_READY_FOR_MORNING_REVIEW`. CORR-01 closed with 0/270 archived V2 trials affected.
-- Extended Linux cgra confirmation: 20/20 `PROVEN_FEASIBLE`, 20/20 `validator_ok=true`, including A1 register allocation. On scale_24 A1/R4, O0=16.393 s and O6=1.713 s at the same minimum II=9.
-- O6 remains the strongest overall measured reference; O9 leads long_pres_16 Linux. Keep the decision open across workload and Pareto objectives. The O28 artifact has zero recorded counterexamples, but its pytest run is blocked by missing dependencies.
-- Extended deliverables: [formulation comparison](FORMULATION_COMPARISON_VI.md), [certified search study](CERTIFIED_SEARCH_STUDY_VI.md), and [scientific discoveries](SCIENTIFIC_DISCOVERIES_VI.md).
-- The campaign state records cgra as `TERMINATED`; the shutdown report documents the earlier evidence limit. See the [Vietnamese handoff](OVERNIGHT_START_HERE_VI.md) and [Linux confirmation JSON](raw/extended_cgra_confirm.json).
-- The `sha` column in [RAW_EVIDENCE_INDEX.csv](RAW_EVIDENCE_INDEX.csv) stores file SHA-256 digests.
+- Campaign `20261215t165621z`, branch `ovn/wp01`, pinned base `90045c9b5270158c9afa891e82bba0974b3e9d61`.
+- State `MARATHON_IN_PROGRESS`; hard deadline `2026-12-15T23:00:00Z`.
+- WP01 adds `tables/run_isolated_confirm.py`: one fresh child per SHA11 trial, separate solver `inner_s` and process `wall_s`, per-child peak RSS, tracemalloc, input SHA-256 values, solver/runtime versions, placement and allocation witnesses, and independent Stage 6 witness validation for A0 and A1.
+- WP01 adds mutation coverage proving the Stage 6 validator rejects an invalid A0 placement and a corrupted A1 register-allocation witness.
+- O28/O29 challenge cases now use 4x4, 6x6, or 8x8 torus connectivity, `max_ii=16`, and the requested 32–48 node scale. `hard_unsat` is caused by an impossible zero-distance self recurrence rather than undersized PE capacity.
+- `/Users/vuphuongpham/Desktop/SAT-MapIt-Research/.venv/bin/python -m pytest -q -p no:cacheprovider tests/minimum_ii/test_marathon_wp01.py tests/minimum_ii/test_overnight_o28_o29.py` passed: 12 tests.
+- Verified bundle `/tmp/wp01.bundle` contains commit `b232d692586985ab7566faf00c3ee2b5b4688f02` based on the pinned SHA.
