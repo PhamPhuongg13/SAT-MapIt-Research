@@ -47,6 +47,7 @@ def _run_worker(input_dir, variant, model, registers, output_dir):
     from src import cgra_v3_research as v3
     from src.cgra_compact_o456 import solve_compact_min_ii
     from src.cgra_o6_progressive import solve_o6_progressive_min_ii
+    from src.cgra_portfolio_marathon import solve_portfolio_min_ii
     from src.cgra_progressive_cegar_o9 import solve_progressive_min_ii
     from run_o456_bench import load
 
@@ -62,6 +63,9 @@ def _run_worker(input_dir, variant, model, registers, output_dir):
     elif variant == "o6_prog":
         solve = lambda: solve_o6_progressive_min_ii(
             nodes, edges, links, reg_count, max_ii=12, promotion="conflict_budget")
+    elif variant == "o19_o6prog":
+        solve = lambda: solve_portfolio_min_ii(
+            nodes, edges, links, reg_count, max_ii=12, max_temporal_checks=4, fallback="o6_prog")
     else:
         solve = lambda: solve_progressive_min_ii(nodes, edges, links, reg_count, max_ii=12,
                                                   promotion="threshold")
@@ -147,7 +151,7 @@ def main():
     args.out.mkdir(parents=True, exist_ok=True)
     rows = []
     for model, registers in (("a0", 0), ("a1", 4)):
-        for variant in ("o0", "o6", "o9"):
+        for variant in ("o0", "o6", "o6_prog", "o9", "o19_o6prog"):
             trial_dir = args.out / f"sha11_{model}_{variant}"
             command = [sys.executable, str(Path(__file__).resolve()), str(args.sha11_dir),
                        "--out", str(trial_dir), "--worker", variant, model, str(registers)]
