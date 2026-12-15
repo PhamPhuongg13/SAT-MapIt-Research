@@ -13,25 +13,25 @@ O10,Certified RA Optimization,PHASE1,a675c5c6d3f3d8ac3a4a13b6d9aaf3f67176078e,sr
 O11,Factored Placement,PHASE1,a675c5c6d3f3d8ac3a4a13b6d9aaf3f67176078e,src/cgra_o7_o11.py,COMPLETED,PROMISING
 O12,Native Encoding / Solver Opt,PHASE1,a675c5c6d3f3d8ac3a4a13b6d9aaf3f67176078e,src/cgra_native_o12.py,DEFERRED_BY_BUDGET,DEFERRED_BY_BUDGET
 O13,Temporal-assisted Joint SAT,PHASE1,a675c5c6d3f3d8ac3a4a13b6d9aaf3f67176078e,src/cgra_temporal_o13.py,DEFERRED_BY_BUDGET,DEFERRED_BY_BUDGET
-O14,Modulo Phase Preservation,S++,a675c5c6d3f3d8ac3a4a13b6d9aaf3f67176078e,src/cgra_phase_o14.py,IN_PROGRESS_WAVE_E1,PENDING
-O15,Shared Next-Write Distance,S++,a675c5c6d3f3d8ac3a4a13b6d9aaf3f67176078e,src/cgra_nextwrite_producer_o15_o16.py,IN_PROGRESS_WAVE_E1,PENDING
-O16,Producer-Centric Preservation Aggregation,S++,a675c5c6d3f3d8ac3a4a13b6d9aaf3f67176078e,src/cgra_nextwrite_producer_o15_o16.py,IN_PROGRESS_WAVE_E1,PENDING
-O17,Compact Order & Hybrid Integer Encodings,S,a675c5c6d3f3d8ac3a4a13b6d9aaf3f67176078e,src/cgra_order_ra_cert_o17_o24_o27.py,IN_PROGRESS_WAVE_E1,PENDING
-O18,Decision Diagram / Table-Based Encoding,A+,a675c5c6d3f3d8ac3a4a13b6d9aaf3f67176078e,,QUEUED,PENDING
-O19,Exact Conflict-Driven Temporal Decomposition,S+,a675c5c6d3f3d8ac3a4a13b6d9aaf3f67176078e,,QUEUED,PENDING
-O20,Spatial Graph Constraint Propagation,S,a675c5c6d3f3d8ac3a4a13b6d9aaf3f67176078e,,QUEUED,PENDING
-O21,Structural Decomposition & Separator Search,A+,a675c5c6d3f3d8ac3a4a13b6d9aaf3f67176078e,,QUEUED,PENDING
-O22,Difference-Logic Propagation Inside Search,S+,a675c5c6d3f3d8ac3a4a13b6d9aaf3f67176078e,,QUEUED,PENDING
-O23,Certified Redundant Constraint Elimination,S,a675c5c6d3f3d8ac3a4a13b6d9aaf3f67176078e,,QUEUED,PENDING
-O24,Integrated Register-Pressure Constraints,S+,a675c5c6d3f3d8ac3a4a13b6d9aaf3f67176078e,src/cgra_order_ra_cert_o17_o24_o27.py,IN_PROGRESS_WAVE_E1,PENDING
-O25,Register-Allocation Solver Specialization,A+,a675c5c6d3f3d8ac3a4a13b6d9aaf3f67176078e,,QUEUED,PENDING
-O26,Search Across II With Certified Reuse,S,a675c5c6d3f3d8ac3a4a13b6d9aaf3f67176078e,,QUEUED,PENDING
-O27,Certified UNSAT & Optimality Proof Pipeline,S+,a675c5c6d3f3d8ac3a4a13b6d9aaf3f67176078e,src/cgra_order_ra_cert_o17_o24_o27.py,IN_PROGRESS_WAVE_E1,PENDING
-O28,Exact Oracle & Differential Fuzzing,S+,a675c5c6d3f3d8ac3a4a13b6d9aaf3f67176078e,src/cgra_diff_oracle_o28_o29.py,IN_PROGRESS_WAVE_E1,PENDING
-O29,Benchmark Hardness Discovery,S,a675c5c6d3f3d8ac3a4a13b6d9aaf3f67176078e,src/cgra_diff_oracle_o28_o29.py,IN_PROGRESS_WAVE_E1,PENDING
-O30,Low-Overhead Fast Paths,A+,a675c5c6d3f3d8ac3a4a13b6d9aaf3f67176078e,,QUEUED,PENDING
-O31,Adaptive Algorithm Portfolio,S+,a675c5c6d3f3d8ac3a4a13b6d9aaf3f67176078e,,QUEUED,PENDING
-O32,Multi-Core Portfolio & Parallel Search,A,a675c5c6d3f3d8ac3a4a13b6d9aaf3f67176078e,,QUEUED,PENDING
-O33,Engineering & Native Hot-Path Specialization,A+,a675c5c6d3f3d8ac3a4a13b6d9aaf3f67176078e,,QUEUED,PENDING
-O34,Multiobjective Optimization After Min-II,A,a675c5c6d3f3d8ac3a4a13b6d9aaf3f67176078e,,QUEUED,PENDING
-O35,Automatic Algorithm Configuration,S+,a675c5c6d3f3d8ac3a4a13b6d9aaf3f67176078e,,QUEUED,PENDING
+O14,Modulo Phase Preservation,S++,a675c5c6d3f3d8ac3a4a13b6d9aaf3f67176078e,src/cgra_phase_o14.py,COMPLETED,DOMINATED_BY_O6_BEATS_O0
+O15,Shared Next-Write Distance,S++,a675c5c6d3f3d8ac3a4a13b6d9aaf3f67176078e,src/cgra_nextwrite_producer_o15_o16.py,COMPLETED,DOMINATED_BY_O6_BEATS_O0
+O16,Producer-Centric Preservation Aggregation,S++,a675c5c6d3f3d8ac3a4a13b6d9aaf3f67176078e,src/cgra_nextwrite_producer_o15_o16.py,COMPLETED,NEGATIVE_RESULT
+O17,Compact Order & Hybrid Integer Encodings,S,a675c5c6d3f3d8ac3a4a13b6d9aaf3f67176078e,src/cgra_order_ra_cert_o17_o24_o27.py,COMPLETED,VERIFIED_IMPROVEMENT
+O18,Decision Diagram / Table-Based Encoding,A+,a675c5c6d3f3d8ac3a4a13b6d9aaf3f67176078e,,DEFERRED_BY_BUDGET,DEFERRED_BY_BUDGET
+O19,Exact Conflict-Driven Temporal Decomposition,S+,a675c5c6d3f3d8ac3a4a13b6d9aaf3f67176078e,,DEFERRED_BY_BUDGET,DEFERRED_BY_BUDGET
+O20,Spatial Graph Constraint Propagation,S,a675c5c6d3f3d8ac3a4a13b6d9aaf3f67176078e,,DEFERRED_BY_BUDGET,DEFERRED_BY_BUDGET
+O21,Structural Decomposition & Separator Search,A+,a675c5c6d3f3d8ac3a4a13b6d9aaf3f67176078e,,DEFERRED_BY_BUDGET,DEFERRED_BY_BUDGET
+O22,Difference-Logic Propagation Inside Search,S+,a675c5c6d3f3d8ac3a4a13b6d9aaf3f67176078e,,DEFERRED_BY_BUDGET,DEFERRED_BY_BUDGET
+O23,Certified Redundant Constraint Elimination,S,a675c5c6d3f3d8ac3a4a13b6d9aaf3f67176078e,,DEFERRED_BY_BUDGET,DEFERRED_BY_BUDGET
+O24,Integrated Register-Pressure Constraints,S+,a675c5c6d3f3d8ac3a4a13b6d9aaf3f67176078e,src/cgra_order_ra_cert_o17_o24_o27.py,COMPLETED,PROMISING
+O25,Register-Allocation Solver Specialization,A+,a675c5c6d3f3d8ac3a4a13b6d9aaf3f67176078e,,DEFERRED_BY_BUDGET,DEFERRED_BY_BUDGET
+O26,Search Across II With Certified Reuse,S,a675c5c6d3f3d8ac3a4a13b6d9aaf3f67176078e,,DEFERRED_BY_BUDGET,DEFERRED_BY_BUDGET
+O27,Certified UNSAT & Optimality Proof Pipeline,S+,a675c5c6d3f3d8ac3a4a13b6d9aaf3f67176078e,src/cgra_order_ra_cert_o17_o24_o27.py,COMPLETED,OPTIONAL_MODE
+O28,Exact Oracle & Differential Fuzzing,S+,a675c5c6d3f3d8ac3a4a13b6d9aaf3f67176078e,src/cgra_diff_oracle_o28_o29.py,COMPLETED,VERIFIED_ORACLE
+O29,Benchmark Hardness Discovery,S,a675c5c6d3f3d8ac3a4a13b6d9aaf3f67176078e,src/cgra_diff_oracle_o28_o29.py,COMPLETED,VERIFIED_CHALLENGE_SET
+O30,Low-Overhead Fast Paths,A+,a675c5c6d3f3d8ac3a4a13b6d9aaf3f67176078e,,DEFERRED_BY_BUDGET,DEFERRED_BY_BUDGET
+O31,Adaptive Algorithm Portfolio,S+,a675c5c6d3f3d8ac3a4a13b6d9aaf3f67176078e,,DEFERRED_BY_BUDGET,DEFERRED_BY_BUDGET
+O32,Multi-Core Portfolio & Parallel Search,A,a675c5c6d3f3d8ac3a4a13b6d9aaf3f67176078e,,DEFERRED_BY_BUDGET,DEFERRED_BY_BUDGET
+O33,Engineering & Native Hot-Path Specialization,A+,a675c5c6d3f3d8ac3a4a13b6d9aaf3f67176078e,,DEFERRED_BY_BUDGET,DEFERRED_BY_BUDGET
+O34,Multiobjective Optimization After Min-II,A,a675c5c6d3f3d8ac3a4a13b6d9aaf3f67176078e,,DEFERRED_BY_BUDGET,DEFERRED_BY_BUDGET
+O35,Automatic Algorithm Configuration,S+,a675c5c6d3f3d8ac3a4a13b6d9aaf3f67176078e,,DEFERRED_BY_BUDGET,DEFERRED_BY_BUDGET
