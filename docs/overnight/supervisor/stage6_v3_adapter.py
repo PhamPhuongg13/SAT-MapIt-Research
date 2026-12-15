@@ -49,7 +49,7 @@ def solve_problem_v3(problem, args):
             return report, {"ii": ii, "placements": slots(res["mapping"], ii)}
         return report, _format_a1_witness(
             ii, registers, res["horizon"], res["mapping"], res["folded_mapping"], res["register_allocation"])
-    status = {"SEARCH_LIMIT_REACHED": "II_LIMIT"}.get(res["status"], "UNKNOWN")
+    status = {"SEARCH_LIMIT_REACHED": "II_LIMIT", "TIMEOUT": "TIMEOUT"}.get(res["status"], "UNKNOWN")
     report.update(status=status, failure_reason=str(res["status"]))
     return report, None
 

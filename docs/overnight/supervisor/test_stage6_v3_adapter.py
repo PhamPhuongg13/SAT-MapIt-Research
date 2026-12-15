@@ -44,6 +44,18 @@ class V3AdapterEndToEnd(unittest.TestCase):
                         self.assertEqual(res["ii"], rep["ii"])
                         self.assertEqual(rep["runtime_feature_trace"]["policy_override"], V3_VARIANTS[variant])
 
+    def test_timeout_and_unknown_propagate_without_becoming_unsat(self):
+        from types import SimpleNamespace
+        from unittest.mock import patch
+        from stage6_v3_adapter import solve_problem_v3
+        problem = SimpleNamespace(nodes=["A", "B"], edges=[("A", "B", 0)], neighbors={0: {1}, 1: {0}})
+        for status_in, status_out in (("TIMEOUT", "TIMEOUT"), ("UNKNOWN", "UNKNOWN")):
+            args = SimpleNamespace(variant="v3_adaptive", model="a1", registers=4, max_ii=4, ra_timeout=1.0)
+            with patch("src.cgra_v3_research.solve_v3_adaptive_min_ii", return_value={"status": status_in, "certified_lb": 2, "runtime_feature_trace": {}}):
+                rep, wit = solve_problem_v3(problem, args)
+                self.assertEqual(rep["status"], status_out)
+                self.assertIsNone(wit)
+
 
 if __name__ == "__main__":
     unittest.main()

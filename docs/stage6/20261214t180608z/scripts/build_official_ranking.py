@@ -107,8 +107,12 @@ def main():
         unobs += W["novelty"] + W["combinability"]
         out["known_points"] = round(known, 2)
         out["unobserved_weight"] = round(unobs, 2)
-        out["interval"] = f"[{known:.1f}, {known + unobs:.1f}]"
-        out["rank_status"] = "UNRANKED_CONTROL" if v == BASE else "PROVISIONAL_ESSENTIAL_AXES_MISSING"
+        if mapped > 0 and not gate:
+            out["interval"] = "DISQUALIFIED_CORRECTNESS_GATE"
+            out["rank_status"] = "UNRANKED"
+        else:
+            out["interval"] = f"[{known:.1f}, {known + unobs:.1f}]"
+            out["rank_status"] = "UNRANKED_CONTROL" if v == BASE else "PROVISIONAL_ESSENTIAL_AXES_MISSING"
         out["median_gt"] = round(med(raw["gt"]), 3) if raw["gt"] else ""
         out["median_gm"] = round(med(raw["gm"]), 3) if raw["gm"] else ""
         summary.append(out)

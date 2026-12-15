@@ -649,8 +649,8 @@ def main():
     build_holdout_protocol(cohort_rows)
     formula_rows = build_ranking(reg_rows, cov_rows, v2_sum, v2_trials, cohort_rows)
     build_115_reports(reg_rows, cov_rows, v2_trials, cohort_rows)
-    build_master_report_and_exports(reg_rows, cov_rows, v2_trials, v2_sum, cohort_rows, formula_rows)
-    build_sha256sums()
+    from finalize_reports_and_workbook import main as _finalize_main
+    _finalize_main()
     print("All deliverables generated cleanly:")
     print("  experiments/*.md count:", len(list((ROOT / "experiments").glob("*.md"))))
     for fn in ("MASTER_REPORT_VI.md", "MASTER_REPORT_VI.docx", "MASTER_REPORT_VI.pdf", "EXPERIMENT_WORKBOOK.xlsx", "HOLDOUT_PROTOCOL.md", "EXPERIMENT_RANKING.md", "SHA256SUMS"):
