@@ -11,11 +11,11 @@ Tính tự động từ [tables/v2_confirm_trials.csv](tables/v2_confirm_trials.
 | Hạng §8.1 | Biến thể | Số lượt | Trạng thái | II (20) | Runtime (20) | RAM (15) | Scalability (15) | Correctness (15) | Novelty (10) | Combinability (5) | Khoảng `[known, max]` |
 |---|---|---:|---|---:|---:|---:|---:|---:|---:|---:|---|
 | **#1** | `s2_only` | 54 | `PROVISIONAL_ESSENTIAL_AXES_MISSING` | 10.0 | 20.0 | 15.0 | 11.25 | 15.0 (54/54) | — | — | `[71.2, 86.2]` |
-| **#2** | `v2_all` | 54 | `PROVISIONAL_ESSENTIAL_AXES_MISSING` | 10.0 | 20.0 | 15.0 | 11.25 | 15.0 (54/54) | — | — | `[71.2, 86.2]` |
-| **#3** | `v2_cd19` | 18 | `PROVISIONAL_ESSENTIAL_AXES_MISSING` | 10.0 | 20.0 | 15.0 | 11.25 | 15.0 (18/18) | — | — | `[71.2, 86.2]` |
-| **#4** | `v2_cegar` | 18 | `PROVISIONAL_ESSENTIAL_AXES_MISSING` | 10.0 | 20.0 | 15.0 | 11.25 | 15.0 (18/18) | — | — | `[71.2, 86.2]` |
-| **#5** | `s1_only` | 18 | `PROVISIONAL_ESSENTIAL_AXES_MISSING` | 10.0 | 20.0 | 15.0 | 10.0 | 15.0 (15/15) | — | — | `[70.0, 85.0]` |
-| **#6** | `c03_d12` | 54 | `PROVISIONAL_ESSENTIAL_AXES_MISSING` | 10.0 | 17.72 | 12.91 | 10.0 | 15.0 (45/45) | — | — | `[65.6, 80.6]` |
+| **#1** | `v2_all` | 54 | `PROVISIONAL_ESSENTIAL_AXES_MISSING` | 10.0 | 20.0 | 15.0 | 11.25 | 15.0 (54/54) | — | — | `[71.2, 86.2]` |
+| **#1** | `v2_cd19` | 18 | `PROVISIONAL_ESSENTIAL_AXES_MISSING` | 10.0 | 20.0 | 15.0 | 11.25 | 15.0 (18/18) | — | — | `[71.2, 86.2]` |
+| **#1** | `v2_cegar` | 18 | `PROVISIONAL_ESSENTIAL_AXES_MISSING` | 10.0 | 20.0 | 15.0 | 11.25 | 15.0 (18/18) | — | — | `[71.2, 86.2]` |
+| **#2** | `s1_only` | 18 | `PROVISIONAL_ESSENTIAL_AXES_MISSING` | 10.0 | 20.0 | 15.0 | 10.0 | 15.0 (15/15) | — | — | `[70.0, 85.0]` |
+| **#3** | `c03_d12` | 54 | `PROVISIONAL_ESSENTIAL_AXES_MISSING` | 10.0 | 17.72 | 12.91 | 10.0 | 15.0 (45/45) | — | — | `[65.6, 80.6]` |
 | CONTROL | `v1` | 54 | `UNRANKED_CONTROL` | 10.0 | 10.0 | 7.5 | 7.5 | 15.0 (27/27) | — | — | `[50.0, 65.0]` |
 
 - **Biên Pareto (Pareto Frontier trên 18/18 cấu hình chuẩn):**
@@ -38,7 +38,7 @@ Tính tự động từ [tables/v2_confirm_trials.csv](tables/v2_confirm_trials.
 
 ## Bậc 4 — Fallback & Partial (`NO` trong bảng xếp hạng lõi)
 
-- **`I02, I03` (`FALLBACK_Z3`):** Chạy qua `Z3_MILP_FALLBACK` và `Z3_PB_CP_FALLBACK` do thiếu `scipy`/`ortools` trong `.venv` (`I04` chạy qua `PYSAT_CARDENC`).
+- **Backend I02–I05:** `I02` dùng `Z3_MILP_FALLBACK` trong `cgra_a_wave4_stage6.py`; `v3_targeted_studies.csv` có đối chứng native `scipy.optimize.milp` 1.18.1 trên fixture riêng. `I03` dùng Python `solve_cp_backtracking` (không fallback Z3). `I04` dùng `Z3_PB_CP_FALLBACK` trong `cgra_a_wave4_stage6.py`; fixture đối chứng native `ortools.sat.python.cp_model` 10.0.0rc1 được ghi riêng. `I05` dùng `PYSAT_CARDENC`.
 - **`L01, L02, L03` (`PHYSICAL_PARTIAL`):** Đã kiểm chứng từ chối `7/7` đột biến ISA/branch/RF vật lý, tách biệt hoàn toàn khỏi hợp đồng trừu tượng `A0/A1`.
 
 ## Toàn bộ 115 mã S/A theo bậc và trạng thái hiện tại

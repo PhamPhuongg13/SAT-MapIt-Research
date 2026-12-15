@@ -37,5 +37,7 @@ Không bật máy móc toàn bộ 115 kỹ thuật vì nhiều kỹ thuật đ�
 
 - **`s1_only` đứng một mình:** vẫn OOM trên `sha11` vì danh sách mệnh đề bảo toàn không nhân tử hóa tràn bộ nhớ Python.
 - **`v2_cd19` làm mặc định:** thua `Glucose3` cả về thời gian lẫn Peak RAM trên các benchmark CGRA lớn.
-- **`I01–I05` (SMT/MILP/PB/CP):** chậm hơn nhiều bậc so với SAT khi kích thước đồ thị tăng (`I02`/`I03` dùng fallback Z3 do vắng `scipy`/`ortools`); chỉ dùng cho mục đích đối chứng hoặc mở rộng ràng buộc phần cứng phi-SAT (`L04–L07`).
+- **`I01–I05` (SMT/MILP/PB/CP):** các hướng đối chứng chậm hơn nhiều bậc so với SAT khi kích thước đồ thị tăng; chỉ dùng cho đối chứng hoặc mở rộng ràng buộc phần cứng phi-SAT (`L04–L07`). Backend thực tế được liệt kê riêng bên dưới.
+- **Backend I02–I05:** `I02` chạy `Z3_MILP_FALLBACK` trong `cgra_a_wave4_stage6.py`, với đối chứng native riêng `scipy.optimize.milp` 1.18.1 trong `v3_targeted_studies.csv`; `I03` chạy Python `solve_cp_backtracking` và không có Z3 fallback; `I04` chạy `Z3_PB_CP_FALLBACK` trong `cgra_a_wave4_stage6.py`, với đối chứng native riêng `ortools.sat.python.cp_model` 10.0.0rc1; `I05` dùng `PYSAT_CARDENC`.
+- **R9/G05 targeted comparison — INCONCLUSIVE:** trên `5nodes_fanout_1x2_r0`, cả `g05_on` lẫn `g05_off` đều `SEARCH_LIMIT_REACHED` với **244 RA calls / 244 cuts**. Kết quả này không chứng minh speedup hay lợi ích runtime cho R9; giữ `SAFE_FALLBACK_TO_G05`.
 - **`J01–J03` (Heuristic thuần):** không có khả năng chứng minh tối ưu (`II_MIN`), chỉ phù hợp làm cận trên (`J12` warm bound) khi được chứng nhận là hợp lệ.

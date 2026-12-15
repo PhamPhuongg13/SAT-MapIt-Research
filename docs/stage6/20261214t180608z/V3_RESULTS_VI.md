@@ -37,6 +37,12 @@
 - **Tỷ lệ giải & tính đúng đắn (18 cấu hình `v3_adaptive` ban đầu):** **18/18 `PROVEN_FEASIBLE`** (`100%` qua validator), bao gồm cả **`sha11 A0`** (`II=8`, `3.302s`, `28.88 MiB`).
 - **Hành vi điều phối thích nghi (`K10/R10`):** Trên 5 kernel nhỏ/vừa (`bit-count1`, `reverse-bits1`, `gsm1`, `stringsearch1`, `sha-transform1`), `select_v3_policy` chọn nhánh `eager_factorized` nên đạt tốc độ cực nhanh (`0.005s–0.142s`). Trên `sha11`, ước lượng literal vượt ngưỡng `2,500,000` nên `select_v3_policy` tự động chuyển sang `lazy_cegar`, giữ đỉnh RAM cgroup v2 chỉ ở **`28.84–28.95 MiB`** (thấp hơn cả `v2_all` `56.34 MiB` và `v2_cegar` `31.25 MiB` của V2).
 
+## 2.1. R9/G05 comparison — INCONCLUSIVE
+
+- **Nguồn:** `tables/v3_targeted_studies.csv`, targeted case `5nodes_fanout_1x2_r0`.
+- Cả `g05_on` và `g05_off` đều kết thúc ở `SEARCH_LIMIT_REACHED`, mỗi nhánh ghi nhận **244 RA calls / 244 cuts**. Vì cả hai lượt đều chạm giới hạn tìm kiếm, phép so sánh này **INCONCLUSIVE** và không chứng minh R9 speedup hay lợi ích runtime.
+- Giữ `SAFE_FALLBACK_TO_G05`; không suy rộng lợi ích R9 từ phép đo này.
+
 ## 3. Đối chứng có kiểm soát trên `cgra`: `v3_eager` vs `v3_interval` (R8) vs `v3_lazy` vs `v3_adaptive` (R10)
 
 - **Nguồn dữ liệu:** [raw/v3-r8-compare/v3_r8_cgra_results.json](raw/v3-r8-compare/v3_r8_cgra_results.json) (20 lượt trên VM `cgra`, timeout 90.0s, kiểm định độc lập bằng `stage6_validator.py` qua `stage6_v3_adapter.py`).

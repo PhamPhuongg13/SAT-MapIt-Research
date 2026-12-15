@@ -5,35 +5,35 @@ A04,A,APPROVED_FOR_BENCHMARK,
 A06,A,APPROVED_FOR_BENCHMARK,
 A07,A,APPROVED_FOR_BENCHMARK,
 A09,A,APPROVED_FOR_BENCHMARK,
-B02,S,PARTIAL_PRODUCTION,V2 confirm dừng ở 113/270 lượt; còn 157 NOT_RUN + 1 WATCHDOG_LOST chờ batch nối tiếp.
+B02,S,PARTIAL_PRODUCTION,"V2 campaign hoàn tất 270/270 lượt (231 MAPPED, 39 OOM, 0 NOT_RUN); shared cohort hoàn tất 81/81 PASS với oracle đúng. Không còn blocker do thiếu lượt chạy."
 B05,S,APPROVED_FOR_BENCHMARK,
 B01,A,APPROVED_FOR_BENCHMARK,
 B03,A,APPROVED_FOR_BENCHMARK,
 B06,A,APPROVED_FOR_BENCHMARK,
 B07,A,APPROVED_FOR_BENCHMARK,
 B08,A,APPROVED_FOR_BENCHMARK,
-C01,S,PARTIAL_PRODUCTION,V2 confirm dừng ở 113/270 lượt; còn 157 NOT_RUN + 1 WATCHDOG_LOST chờ batch nối tiếp.
-C02,S,PARTIAL_PRODUCTION,V2 confirm dừng ở 113/270 lượt; còn 157 NOT_RUN + 1 WATCHDOG_LOST chờ batch nối tiếp.
-C03,S,PARTIAL_PRODUCTION,V2 confirm dừng ở 113/270 lượt; còn 157 NOT_RUN + 1 WATCHDOG_LOST chờ batch nối tiếp.
-C04,S,PARTIAL_PRODUCTION,V2 confirm dừng ở 113/270 lượt; còn 157 NOT_RUN + 1 WATCHDOG_LOST chờ batch nối tiếp.
-C06,S,PARTIAL_PRODUCTION,V2 confirm dừng ở 113/270 lượt; còn 157 NOT_RUN + 1 WATCHDOG_LOST chờ batch nối tiếp.
-C07,S,PARTIAL_PRODUCTION,V2 confirm dừng ở 113/270 lượt; còn 157 NOT_RUN + 1 WATCHDOG_LOST chờ batch nối tiếp.
-C10,S,PARTIAL_PRODUCTION,V2 confirm dừng ở 113/270 lượt; còn 157 NOT_RUN + 1 WATCHDOG_LOST chờ batch nối tiếp.
-C12,S,PARTIAL_PRODUCTION,V2 confirm dừng ở 113/270 lượt; còn 157 NOT_RUN + 1 WATCHDOG_LOST chờ batch nối tiếp.
+C01,S,PARTIAL_PRODUCTION,"V2 campaign hoàn tất 270/270 lượt (231 MAPPED, 39 OOM, 0 NOT_RUN); shared cohort hoàn tất 81/81 PASS với oracle đúng. Không còn blocker do thiếu lượt chạy."
+C02,S,PARTIAL_PRODUCTION,"V2 campaign hoàn tất 270/270 lượt (231 MAPPED, 39 OOM, 0 NOT_RUN); shared cohort hoàn tất 81/81 PASS với oracle đúng. Không còn blocker do thiếu lượt chạy."
+C03,S,PARTIAL_PRODUCTION,"V2 campaign hoàn tất 270/270 lượt (231 MAPPED, 39 OOM, 0 NOT_RUN); shared cohort hoàn tất 81/81 PASS với oracle đúng. Không còn blocker do thiếu lượt chạy."
+C04,S,PARTIAL_PRODUCTION,"V2 campaign hoàn tất 270/270 lượt (231 MAPPED, 39 OOM, 0 NOT_RUN); shared cohort hoàn tất 81/81 PASS với oracle đúng. Không còn blocker do thiếu lượt chạy."
+C06,S,PARTIAL_PRODUCTION,"V2 campaign hoàn tất 270/270 lượt (231 MAPPED, 39 OOM, 0 NOT_RUN); shared cohort hoàn tất 81/81 PASS với oracle đúng. Không còn blocker do thiếu lượt chạy."
+C07,S,PARTIAL_PRODUCTION,"V2 campaign hoàn tất 270/270 lượt (231 MAPPED, 39 OOM, 0 NOT_RUN); shared cohort hoàn tất 81/81 PASS với oracle đúng. Không còn blocker do thiếu lượt chạy."
+C10,S,PARTIAL_PRODUCTION,"V2 campaign hoàn tất 270/270 lượt (231 MAPPED, 39 OOM, 0 NOT_RUN); shared cohort hoàn tất 81/81 PASS với oracle đúng. Không còn blocker do thiếu lượt chạy."
+C12,S,PARTIAL_PRODUCTION,"V2 campaign hoàn tất 270/270 lượt (231 MAPPED, 39 OOM, 0 NOT_RUN); shared cohort hoàn tất 81/81 PASS với oracle đúng. Không còn blocker do thiếu lượt chạy."
 C05,A,APPROVED_FOR_BENCHMARK,
 C08,A,APPROVED_FOR_BENCHMARK,
 C09,A,APPROVED_FOR_BENCHMARK,
 C11,A,APPROVED_FOR_BENCHMARK,
-D01,S,PARTIAL_PRODUCTION,V2 confirm dừng ở 113/270 lượt; còn 157 NOT_RUN + 1 WATCHDOG_LOST chờ batch nối tiếp.
-D02,S,PARTIAL_PRODUCTION,V2 confirm dừng ở 113/270 lượt; còn 157 NOT_RUN + 1 WATCHDOG_LOST chờ batch nối tiếp.
-D09,S,PARTIAL_PRODUCTION,V2 confirm dừng ở 113/270 lượt; còn 157 NOT_RUN + 1 WATCHDOG_LOST chờ batch nối tiếp.
-D10,S,PARTIAL_PRODUCTION,V2 confirm dừng ở 113/270 lượt; còn 157 NOT_RUN + 1 WATCHDOG_LOST chờ batch nối tiếp.
+D01,S,PARTIAL_PRODUCTION,"V2 campaign hoàn tất 270/270 lượt (231 MAPPED, 39 OOM, 0 NOT_RUN); shared cohort hoàn tất 81/81 PASS với oracle đúng. Không còn blocker do thiếu lượt chạy."
+D02,S,PARTIAL_PRODUCTION,"V2 campaign hoàn tất 270/270 lượt (231 MAPPED, 39 OOM, 0 NOT_RUN); shared cohort hoàn tất 81/81 PASS với oracle đúng. Không còn blocker do thiếu lượt chạy."
+D09,S,PARTIAL_PRODUCTION,"V2 campaign hoàn tất 270/270 lượt (231 MAPPED, 39 OOM, 0 NOT_RUN); shared cohort hoàn tất 81/81 PASS với oracle đúng. Không còn blocker do thiếu lượt chạy."
+D10,S,PARTIAL_PRODUCTION,"V2 campaign hoàn tất 270/270 lượt (231 MAPPED, 39 OOM, 0 NOT_RUN); shared cohort hoàn tất 81/81 PASS với oracle đúng. Không còn blocker do thiếu lượt chạy."
 D11,S,APPROVED_FOR_BENCHMARK,
-D12,S,PARTIAL_PRODUCTION,V2 confirm dừng ở 113/270 lượt; còn 157 NOT_RUN + 1 WATCHDOG_LOST chờ batch nối tiếp.
-D13,S,PARTIAL_PRODUCTION,V2 confirm dừng ở 113/270 lượt; còn 157 NOT_RUN + 1 WATCHDOG_LOST chờ batch nối tiếp.
-D14,S,PARTIAL_PRODUCTION,V2 confirm dừng ở 113/270 lượt; còn 157 NOT_RUN + 1 WATCHDOG_LOST chờ batch nối tiếp.
-D17,S,PARTIAL_PRODUCTION,V2 confirm dừng ở 113/270 lượt; còn 157 NOT_RUN + 1 WATCHDOG_LOST chờ batch nối tiếp.
-D21,S,PARTIAL_PRODUCTION,V2 confirm dừng ở 113/270 lượt; còn 157 NOT_RUN + 1 WATCHDOG_LOST chờ batch nối tiếp.
+D12,S,PARTIAL_PRODUCTION,"V2 campaign hoàn tất 270/270 lượt (231 MAPPED, 39 OOM, 0 NOT_RUN); shared cohort hoàn tất 81/81 PASS với oracle đúng. Không còn blocker do thiếu lượt chạy."
+D13,S,PARTIAL_PRODUCTION,"V2 campaign hoàn tất 270/270 lượt (231 MAPPED, 39 OOM, 0 NOT_RUN); shared cohort hoàn tất 81/81 PASS với oracle đúng. Không còn blocker do thiếu lượt chạy."
+D14,S,PARTIAL_PRODUCTION,"V2 campaign hoàn tất 270/270 lượt (231 MAPPED, 39 OOM, 0 NOT_RUN); shared cohort hoàn tất 81/81 PASS với oracle đúng. Không còn blocker do thiếu lượt chạy."
+D17,S,PARTIAL_PRODUCTION,"V2 campaign hoàn tất 270/270 lượt (231 MAPPED, 39 OOM, 0 NOT_RUN); shared cohort hoàn tất 81/81 PASS với oracle đúng. Không còn blocker do thiếu lượt chạy."
+D21,S,PARTIAL_PRODUCTION,"V2 campaign hoàn tất 270/270 lượt (231 MAPPED, 39 OOM, 0 NOT_RUN); shared cohort hoàn tất 81/81 PASS với oracle đúng. Không còn blocker do thiếu lượt chạy."
 D03,A,APPROVED_FOR_BENCHMARK,
 D04,A,APPROVED_FOR_BENCHMARK,
 D05,A,APPROVED_FOR_BENCHMARK,
@@ -43,8 +43,8 @@ D16,A,APPROVED_FOR_BENCHMARK,
 D18,A,APPROVED_FOR_BENCHMARK,
 D19,A,APPROVED_FOR_BENCHMARK,
 D20,A,APPROVED_FOR_BENCHMARK,
-E01,S,PARTIAL_PRODUCTION,V2 confirm dừng ở 113/270 lượt; còn 157 NOT_RUN + 1 WATCHDOG_LOST chờ batch nối tiếp.
-E02,S,PARTIAL_PRODUCTION,V2 confirm dừng ở 113/270 lượt; còn 157 NOT_RUN + 1 WATCHDOG_LOST chờ batch nối tiếp.
+E01,S,PARTIAL_PRODUCTION,"V2 campaign hoàn tất 270/270 lượt (231 MAPPED, 39 OOM, 0 NOT_RUN); shared cohort hoàn tất 81/81 PASS với oracle đúng. Không còn blocker do thiếu lượt chạy."
+E02,S,PARTIAL_PRODUCTION,"V2 campaign hoàn tất 270/270 lượt (231 MAPPED, 39 OOM, 0 NOT_RUN); shared cohort hoàn tất 81/81 PASS với oracle đúng. Không còn blocker do thiếu lượt chạy."
 E13,S,APPROVED_FOR_BENCHMARK,
 E03,A,APPROVED_FOR_BENCHMARK,
 E04,A,APPROVED_FOR_BENCHMARK,
@@ -52,8 +52,8 @@ E05,A,APPROVED_FOR_BENCHMARK,
 E06,A,APPROVED_FOR_BENCHMARK,
 E09,A,APPROVED_FOR_BENCHMARK,
 E10,A,APPROVED_FOR_BENCHMARK,
-F01,S,PARTIAL_PRODUCTION,V2 confirm dừng ở 113/270 lượt; còn 157 NOT_RUN + 1 WATCHDOG_LOST chờ batch nối tiếp.
-F08,S,PARTIAL_PRODUCTION,V2 confirm dừng ở 113/270 lượt; còn 157 NOT_RUN + 1 WATCHDOG_LOST chờ batch nối tiếp.
+F01,S,PARTIAL_PRODUCTION,"V2 campaign hoàn tất 270/270 lượt (231 MAPPED, 39 OOM, 0 NOT_RUN); shared cohort hoàn tất 81/81 PASS với oracle đúng. Không còn blocker do thiếu lượt chạy."
+F08,S,PARTIAL_PRODUCTION,"V2 campaign hoàn tất 270/270 lượt (231 MAPPED, 39 OOM, 0 NOT_RUN); shared cohort hoàn tất 81/81 PASS với oracle đúng. Không còn blocker do thiếu lượt chạy."
 F09,S,APPROVED_FOR_BENCHMARK,
 F02,A,APPROVED_FOR_BENCHMARK,
 F03,A,APPROVED_FOR_BENCHMARK,
@@ -61,8 +61,8 @@ F05,A,APPROVED_FOR_BENCHMARK,
 F06,A,APPROVED_FOR_BENCHMARK,
 F07,A,APPROVED_FOR_BENCHMARK,
 G01,S,ALREADY_IMPLEMENTED,Chưa đạt release production
-G04,S,PARTIAL_PRODUCTION,V2 confirm dừng ở 113/270 lượt; còn 157 NOT_RUN + 1 WATCHDOG_LOST chờ batch nối tiếp.
-G05,S,PARTIAL_PRODUCTION,V2 confirm dừng ở 113/270 lượt; còn 157 NOT_RUN + 1 WATCHDOG_LOST chờ batch nối tiếp.
+G04,S,PARTIAL_PRODUCTION,"V2 campaign hoàn tất 270/270 lượt (231 MAPPED, 39 OOM, 0 NOT_RUN); shared cohort hoàn tất 81/81 PASS với oracle đúng. Không còn blocker do thiếu lượt chạy."
+G05,S,PARTIAL_PRODUCTION,"V2 campaign hoàn tất 270/270 lượt (231 MAPPED, 39 OOM, 0 NOT_RUN); shared cohort hoàn tất 81/81 PASS với oracle đúng. Không còn blocker do thiếu lượt chạy."
 G02,A,APPROVED_FOR_BENCHMARK,
 G03,A,APPROVED_FOR_BENCHMARK,
 G06,A,APPROVED_FOR_BENCHMARK,
@@ -79,7 +79,7 @@ H07,A,APPROVED_FOR_BENCHMARK,
 H08,A,APPROVED_FOR_BENCHMARK,
 H09,A,APPROVED_FOR_BENCHMARK,
 H10,A,APPROVED_FOR_BENCHMARK,
-I08,S,PARTIAL_PRODUCTION,V2 confirm dừng ở 113/270 lượt; còn 157 NOT_RUN + 1 WATCHDOG_LOST chờ batch nối tiếp.
+I08,S,PARTIAL_PRODUCTION,"V2 campaign hoàn tất 270/270 lượt (231 MAPPED, 39 OOM, 0 NOT_RUN); shared cohort hoàn tất 81/81 PASS với oracle đúng. Không còn blocker do thiếu lượt chạy."
 I01,A,APPROVED_FOR_BENCHMARK,
 I02,A,APPROVED_FOR_BENCHMARK,
 I03,A,APPROVED_FOR_BENCHMARK,
@@ -88,14 +88,14 @@ I05,A,APPROVED_FOR_BENCHMARK,
 I07,A,APPROVED_FOR_BENCHMARK,
 I09,A,APPROVED_FOR_BENCHMARK,
 I10,A,APPROVED_FOR_BENCHMARK,
-J12,S,PARTIAL_PRODUCTION,V2 confirm dừng ở 113/270 lượt; còn 157 NOT_RUN + 1 WATCHDOG_LOST chờ batch nối tiếp.
+J12,S,PARTIAL_PRODUCTION,"V2 campaign hoàn tất 270/270 lượt (231 MAPPED, 39 OOM, 0 NOT_RUN); shared cohort hoàn tất 81/81 PASS với oracle đúng. Không còn blocker do thiếu lượt chạy."
 J01,A,APPROVED_FOR_BENCHMARK,
 J02,A,APPROVED_FOR_BENCHMARK,
 J03,A,APPROVED_FOR_BENCHMARK,
-K01,S,PARTIAL_PRODUCTION,V2 confirm dừng ở 113/270 lượt; còn 157 NOT_RUN + 1 WATCHDOG_LOST chờ batch nối tiếp.
-K02,S,PARTIAL_PRODUCTION,V2 confirm dừng ở 113/270 lượt; còn 157 NOT_RUN + 1 WATCHDOG_LOST chờ batch nối tiếp.
-K03,S,PARTIAL_PRODUCTION,V2 confirm dừng ở 113/270 lượt; còn 157 NOT_RUN + 1 WATCHDOG_LOST chờ batch nối tiếp.
-K10,S,PARTIAL_PRODUCTION,V2 confirm dừng ở 113/270 lượt; còn 157 NOT_RUN + 1 WATCHDOG_LOST chờ batch nối tiếp.
+K01,S,PARTIAL_PRODUCTION,"V2 campaign hoàn tất 270/270 lượt (231 MAPPED, 39 OOM, 0 NOT_RUN); shared cohort hoàn tất 81/81 PASS với oracle đúng. Không còn blocker do thiếu lượt chạy."
+K02,S,PARTIAL_PRODUCTION,"V2 campaign hoàn tất 270/270 lượt (231 MAPPED, 39 OOM, 0 NOT_RUN); shared cohort hoàn tất 81/81 PASS với oracle đúng. Không còn blocker do thiếu lượt chạy."
+K03,S,PARTIAL_PRODUCTION,"V2 campaign hoàn tất 270/270 lượt (231 MAPPED, 39 OOM, 0 NOT_RUN); shared cohort hoàn tất 81/81 PASS với oracle đúng. Không còn blocker do thiếu lượt chạy."
+K10,S,PARTIAL_PRODUCTION,"V2 campaign hoàn tất 270/270 lượt (231 MAPPED, 39 OOM, 0 NOT_RUN); shared cohort hoàn tất 81/81 PASS với oracle đúng. Không còn blocker do thiếu lượt chạy."
 K04,A,APPROVED_FOR_BENCHMARK,
 K05,A,APPROVED_FOR_BENCHMARK,
 K06,A,APPROVED_FOR_BENCHMARK,

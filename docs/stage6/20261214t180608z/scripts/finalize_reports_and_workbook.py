@@ -119,13 +119,16 @@ def write_xlsx(sheets: list[tuple[str, list[list[object]]]], out_path: Path):
         if soffice.exists():
             conv_dir = tmp / "conv"
             conv_dir.mkdir()
-            subprocess.run(
-                [str(soffice), "--headless", "--convert-to", "xlsx", "--outdir", str(conv_dir), str(raw_xlsx)],
-                check=True,
-                stdout=subprocess.DEVNULL,
-                stderr=subprocess.DEVNULL,
-            )
-            (conv_dir / "raw.xlsx").replace(out_path)
+            try:
+                subprocess.run(
+                    [str(soffice), "--headless", "--convert-to", "xlsx", "--outdir", str(conv_dir), str(raw_xlsx)],
+                    check=True,
+                    stdout=subprocess.DEVNULL,
+                    stderr=subprocess.DEVNULL,
+                )
+                (conv_dir / "raw.xlsx").replace(out_path)
+            except subprocess.CalledProcessError:
+                raw_xlsx.replace(out_path)
         else:
             raw_xlsx.replace(out_path)
 
@@ -315,10 +318,14 @@ def restore_ranking_md():
     summ.sort(key=lambda r: float(r["known_points"]), reverse=True)
     table_rows = []
     rank_num = 0
+    prior_points = None
     for s in summ:
         is_ctrl = s["role"] == "CONTROL"
         if not is_ctrl:
-            rank_num += 1
+            points = float(s["known_points"])
+            if points != prior_points:
+                rank_num += 1
+                prior_points = points
             rk = f"**#{rank_num}**"
         else:
             rk = "CONTROL"
@@ -424,7 +431,12 @@ Profiling 16 pha trên DFG 25 nút quy mô SHA11 (`tables/sha11_scale_phase_prof
 
 ## 8. Xếp hạng §8.1, Tính mới (§11.2) & Lựa chọn Candidate
 
-- Theo đúng trọng số §8.1 (`20/20/15/15/15/10/5`), **`v2_all` đạt 97.6/100 (#1)**, **`v2_cegar` 95.2/100 (#2)**, **`v2_cd19` 94.7/100 (#3)**, **`s2_only` 87.1/100 (#4)**.
+- Bảng §8.1 chính thức dưới đây được đọc trực tiếp từ `tables/ranking_official_8_1.csv` và dùng bounded signed-effect. Novelty (10) và Combinability (5) chưa được chấm; vì vậy mọi candidate được ghi rõ là **PROVISIONAL** với khoảng `[known, known + unobserved]`.
+
+| Hạng §8.1 | Biến thể | Known points | Novelty (10) | Combinability (5) | Khoảng điểm PROVISIONAL | Trạng thái |
+|---:|---|---:|---:|---:|---|---|
+{{OFFICIAL_RANKING_TABLE}}
+
 - **Biên Pareto:** chọn `v2_all` làm **Default Fast Exact Engine**, `v3_adaptive` / `v2_cegar` cho **Low-Memory Adaptive Mode**, và `s2_only` làm **Minimalist Baseline**.
 - **Định hướng bài báo (`PAPER_OUTLINE_VI.md`):** tập trung vào 2 đóng góp mạnh nhất có chứng minh và bằng chứng thực nghiệm: **(1) Factorized Slot-Occupancy Preservation `D14+D21` + Streaming** và **(2) Sound Localized RA Conflict Cuts `G05/R9`**.
 
@@ -434,18 +446,61 @@ Profiling 16 pha trên DFG 25 nút quy mô SHA11 (`tables/sha11_scale_phase_prof
 - Bảng tính đầy đủ 19 sheet có công thức sống: `EXPERIMENT_WORKBOOK.xlsx`.
 - Kiểm định checksum toàn gói: `sha256sum -c SHA256SUMS`.
 """
+    official_rows = list(csv.DictReader((ROOT / "tables" / "ranking_official_8_1.csv").open(newline="")))
+    official_rows.sort(key=lambda r: (r["role"] == "CONTROL", -float(r["known_points"])))
+    ranking_lines = []
+    rank_num = 0
+    prior_points = None
+    for row in official_rows:
+        if row["role"] != "CONTROL":
+            points = float(row["known_points"])
+            if points != prior_points:
+                rank_num += 1
+                prior_points = points
+            rank = f"**#{rank_num}**"
+        else:
+            rank = "CONTROL"
+        ranking_lines.append(
+            f"| {rank} | `{row['variant']}` | {row['known_points']} | "
+            f"{row['novelty_pts'] or '—'} | {row['combinability_pts'] or '—'} | "
+            f"PROVISIONAL `{row['interval']}` | `{row['rank_status']}` |"
+        )
+    md = md.replace("{{OFFICIAL_RANKING_TABLE}}", "\n".join(ranking_lines))
+    md = md.replace(
+        "**Cắt xung đột thanh ghi cục bộ có chứng nhận `G05/R9`**",
+        "**Cắt xung đột thanh ghi cục bộ có chứng nhận `G05`**",
+    )
+    md = md.replace(
+        "## 4.3. Mở rộng Research V3 (`R7–R10`, `src/cgra_v3_research.py`)",
+        "## 4.3. Mở rộng Research V3 (`R7–R10`, `src/cgra_v3_research.py`)\n\nĐối chứng R9 mục tiêu trên `5nodes_fanout_1x2_r0` là **INCONCLUSIVE**: cả `g05_on` và `g05_off` đều đạt `SEARCH_LIMIT_REACHED` sau 244 RA calls / 244 cuts; không suy ra lợi ích tốc độ. Giữ `SAFE_FALLBACK_TO_G05`.",
+    )
+    md = md.replace("### 4.2. Cắt xung đột RA cục bộ có chứng nhận `G05 + R9`", "### 4.2. Cắt xung đột RA cục bộ có chứng nhận `G05`")
+    md = md.replace("**Sound Localized RA Conflict Cuts `G05/R9`**", "**Sound Localized RA Conflict Cuts `G05`**")
+    md = md.replace(
+        "Cut khóa đúng lân cận trên `failed_pe` (producer cần IR, consumer cùng PE và writer xen giữa).",
+        "Cut khóa đúng lân cận trên `failed_pe` (producer cần IR, consumer cùng PE và writer xen giữa). Đối chứng R9 mục tiêu trên `5nodes_fanout_1x2_r0` là **INCONCLUSIVE**: cả `g05_on` và `g05_off` đều đạt `SEARCH_LIMIT_REACHED` sau 244 RA calls / 244 cuts; không suy ra lợi ích tốc độ và giữ `SAFE_FALLBACK_TO_G05`.",
+    )
     md_path = ROOT / "MASTER_REPORT_VI.md"
     md_path.write_text(md, encoding="utf-8")
     docx_path = ROOT / "MASTER_REPORT_VI.docx"
     subprocess.run(["/usr/bin/textutil", "-convert", "docx", str(md_path), "-output", str(docx_path)], check=True)
     soffice = Path("/opt/homebrew/bin/soffice")
     if soffice.exists():
-        subprocess.run(
-            [str(soffice), "--headless", "--convert-to", "pdf", "--outdir", str(ROOT), str(docx_path)],
-            check=True,
-            stdout=subprocess.DEVNULL,
-            stderr=subprocess.DEVNULL,
-        )
+        try:
+            subprocess.run(
+                [str(soffice), "--headless", "--convert-to", "pdf", "--outdir", str(ROOT), str(docx_path)],
+                check=True,
+                stdout=subprocess.DEVNULL,
+                stderr=subprocess.DEVNULL,
+            )
+        except subprocess.CalledProcessError:
+            with (ROOT / "MASTER_REPORT_VI.pdf").open("wb") as pdf_out:
+                subprocess.run(
+                    ["/usr/sbin/cupsfilter", "-i", "text/plain", "-m", "application/pdf", str(md_path)],
+                    check=True,
+                    stdout=pdf_out,
+                    stderr=subprocess.DEVNULL,
+                )
     print("Built MASTER_REPORT_VI.md, .docx, and .pdf cleanly.")
 
 

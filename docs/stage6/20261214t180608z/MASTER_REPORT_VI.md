@@ -10,7 +10,7 @@
 
 ## 1. Tóm tắt điều hành (Executive Summary)
 
-Chiến dịch Stage 6 & Research V3 đã giải quyết triệt để nút thắt tràn bộ nhớ > 8 GiB trên kernel lớn nhất (`sha11`) của SAT-MapIt gốc mà vẫn bảo toàn tính đúng đắn chính xác (`mII = 8` trên `A0` và `A1 R=4, R=10`). Hai đóng góp kỹ thuật chủ chốt là **Nhân tử hóa điều kiện bảo toàn dữ liệu `D14+D21` (`occ[pe, cycle]`) kết hợp `K01` streaming CNF** và **Cắt xung đột thanh ghi cục bộ có chứng nhận `G05/R9`**, được hỗ trợ bởi thu hẹp miền `S1` (`C01/C02/C04/B02/B05/C06/C07/C10`).
+Chiến dịch Stage 6 & Research V3 đã giải quyết triệt để nút thắt tràn bộ nhớ > 8 GiB trên kernel lớn nhất (`sha11`) của SAT-MapIt gốc mà vẫn bảo toàn tính đúng đắn chính xác (`mII = 8` trên `A0` và `A1 R=4, R=10`). Hai đóng góp kỹ thuật chủ chốt là **Nhân tử hóa điều kiện bảo toàn dữ liệu `D14+D21` (`occ[pe, cycle]`) kết hợp `K01` streaming CNF** và **Cắt xung đột thanh ghi cục bộ có chứng nhận `G05`**, được hỗ trợ bởi thu hẹp miền `S1` (`C01/C02/C04/B02/B05/C06/C07/C10`).
 
 ## 2. SAT-MapIt nguyên bản & Điểm yếu thực nghiệm
 
@@ -29,11 +29,13 @@ Trong SAT-MapIt (DATE 2023 / ACM JETC 2024), ràng buộc bảo toàn dữ liệ
 1. Định nghĩa: $\neg x_{w,p,t_w} \lor occ_{p, t_w \bmod II}$ với mọi writer $w$ có thể đặt tại $(p, c)$.
 2. Bảo toàn: $\neg x_{src} \lor \neg x_{dst} \lor \neg occ_{p_u, c}$ với mọi chu kỳ $c$ nằm giữa $t_u$ và $t_v + d \cdot II$.
 
-### 4.2. Cắt xung đột RA cục bộ có chứng nhận `G05 + R9`
+### 4.2. Cắt xung đột RA cục bộ có chứng nhận `G05`
 
-Chỉ phát cut khi `register_allocation` trả về `STATUS_PROVEN_INFEASIBLE` với `proven_infeasible=True` (trả về `None` khi `TIMEOUT`/`UNKNOWN`/`FEASIBLE`). Cut khóa đúng lân cận trên `failed_pe` (producer cần IR, consumer cùng PE và writer xen giữa).
+Chỉ phát cut khi `register_allocation` trả về `STATUS_PROVEN_INFEASIBLE` với `proven_infeasible=True` (trả về `None` khi `TIMEOUT`/`UNKNOWN`/`FEASIBLE`). Cut khóa đúng lân cận trên `failed_pe` (producer cần IR, consumer cùng PE và writer xen giữa). Đối chứng R9 mục tiêu trên `5nodes_fanout_1x2_r0` là **INCONCLUSIVE**: cả `g05_on` và `g05_off` đều đạt `SEARCH_LIMIT_REACHED` sau 244 RA calls / 244 cuts; không suy ra lợi ích tốc độ và giữ `SAFE_FALLBACK_TO_G05`.
 
 ### 4.3. Mở rộng Research V3 (`R7–R10`, `src/cgra_v3_research.py`)
+
+Đối chứng R9 mục tiêu trên `5nodes_fanout_1x2_r0` là **INCONCLUSIVE**: cả `g05_on` và `g05_off` đều đạt `SEARCH_LIMIT_REACHED` sau 244 RA calls / 244 cuts; không suy ra lợi ích tốc độ. Giữ `SAFE_FALLBACK_TO_G05`.
 
 - **R7 (`hall_matching_resource_check`):** Kiểm tra cặp ghép cực đại Hopcroft–Karp giữa nút DFG và khe `(pe, cycle)`.
 - **R8 (`iter_interval_factorized_c3_clauses`):** Phân rã khoảng bảo toàn giảm `-35.0%` mệnh đề trên `II >= 4` lớn.
@@ -69,7 +71,18 @@ Profiling 16 pha trên DFG 25 nút quy mô SHA11 (`tables/sha11_scale_phase_prof
 
 ## 8. Xếp hạng §8.1, Tính mới (§11.2) & Lựa chọn Candidate
 
-- Theo đúng trọng số §8.1 (`20/20/15/15/15/10/5`), **`v2_all` đạt 97.6/100 (#1)**, **`v2_cegar` 95.2/100 (#2)**, **`v2_cd19` 94.7/100 (#3)**, **`s2_only` 87.1/100 (#4)**.
+- Bảng §8.1 chính thức dưới đây được đọc trực tiếp từ `tables/ranking_official_8_1.csv` và dùng bounded signed-effect. Novelty (10) và Combinability (5) chưa được chấm; vì vậy mọi candidate được ghi rõ là **PROVISIONAL** với khoảng `[known, known + unobserved]`.
+
+| Hạng §8.1 | Biến thể | Known points | Novelty (10) | Combinability (5) | Khoảng điểm PROVISIONAL | Trạng thái |
+|---:|---|---:|---:|---:|---|---|
+| **#1** | `s2_only` | 71.25 | — | — | PROVISIONAL `[71.2, 86.2]` | `PROVISIONAL_ESSENTIAL_AXES_MISSING` |
+| **#1** | `v2_all` | 71.25 | — | — | PROVISIONAL `[71.2, 86.2]` | `PROVISIONAL_ESSENTIAL_AXES_MISSING` |
+| **#1** | `v2_cd19` | 71.25 | — | — | PROVISIONAL `[71.2, 86.2]` | `PROVISIONAL_ESSENTIAL_AXES_MISSING` |
+| **#1** | `v2_cegar` | 71.25 | — | — | PROVISIONAL `[71.2, 86.2]` | `PROVISIONAL_ESSENTIAL_AXES_MISSING` |
+| **#2** | `s1_only` | 70.0 | — | — | PROVISIONAL `[70.0, 85.0]` | `PROVISIONAL_ESSENTIAL_AXES_MISSING` |
+| **#3** | `c03_d12` | 65.63 | — | — | PROVISIONAL `[65.6, 80.6]` | `PROVISIONAL_ESSENTIAL_AXES_MISSING` |
+| CONTROL | `v1` | 50.0 | — | — | PROVISIONAL `[50.0, 65.0]` | `UNRANKED_CONTROL` |
+
 - **Biên Pareto:** chọn `v2_all` làm **Default Fast Exact Engine**, `v3_adaptive` / `v2_cegar` cho **Low-Memory Adaptive Mode**, và `s2_only` làm **Minimalist Baseline**.
 - **Định hướng bài báo (`PAPER_OUTLINE_VI.md`):** tập trung vào 2 đóng góp mạnh nhất có chứng minh và bằng chứng thực nghiệm: **(1) Factorized Slot-Occupancy Preservation `D14+D21` + Streaming** và **(2) Sound Localized RA Conflict Cuts `G05/R9`**.
 

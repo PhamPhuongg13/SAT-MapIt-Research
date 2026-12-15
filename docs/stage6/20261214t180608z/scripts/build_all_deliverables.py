@@ -226,13 +226,13 @@ def build_ranking(reg_rows, cov_rows, v2_summary, v2_trials, cohort_rows):
     lines = [
         "# Bảng xếp hạng 115 hướng nghiên cứu S/A theo từng bậc bằng chứng (`EXPERIMENT_RANKING`)",
         "",
-        "> **Nguyên tắc khoa học:** Tuyệt đối không xếp chung một thang đo giữa các kỹ thuật đã đo trên Linux cgroup v2 (`cgra`), các kỹ thuật mới chạy ở mức cohort cục bộ (`LOCAL_COHORT_DIAGNOSTIC`), các fallback đối chứng trên Z3 (`I02, I03`) và các hướng mới hoàn thiện từng phần vật lý (`L01–L03 PHYSICAL_PARTIAL`).",
+        "> **Nguyên tắc khoa học:** Tuyệt đối không xếp chung một thang đo giữa các kỹ thuật đã đo trên Linux cgroup v2 (`cgra`), các kỹ thuật mới chạy ở mức cohort cục bộ (`LOCAL_COHORT_DIAGNOSTIC`), các fallback đối chứng trên Z3 (`I02, I04`) và các hướng mới hoàn thiện từng phần vật lý (`L01–L03 PHYSICAL_PARTIAL`).",
         "",
         "## Công thức xếp hạng định lượng (§8.1 — Round-1 Screening trên 16 khối khớp Linux cgroup v2)",
         "",
         "- **Công thức tổng hợp (`Score_100`):**",
         "  $$\\text{Score}_{\\text{§8.1}}(v) = 50 \\cdot \\frac{\\text{MAPPED}(v)}{16} + 30 \\cdot \\min\\!\\left(1,\\; \\frac{1/\\text{GM}_{\\text{wall}}(v / \\text{c03\\_d12})}{10.08}\\right) + 20 \\cdot \\min\\!\\left(1,\\; \\frac{1/\\text{GM}_{\\text{RAM}}(v / \\text{c03\\_d12})}{10.23}\\right)$$",
-        "- **Phạm vi dữ liệu:** Tính trực tiếp từ `raw/v2-confirm/` trên 16 khối Round 1 đủ cả 7 biến thể (trong đó `a1-sha11` ở `R=4` và `R=10` có `8/8` lượt `MAPPED` với `s2_only, v2_all, v2_cd19, v2_cegar` và `6/6` lượt `OOM` với `v1, c03_d12, s1_only`; còn `a0-sha11` có `1 WATCHDOG_LOST` ở `v1` và `6 NOT_RUN`). Đây là kết quả Round-1 single-repeat screening (`113/270` lượt).",
+        "- **Phạm vi dữ liệu:** Điểm chính thức lấy từ `tables/ranking_official_8_1.csv`, được tính theo bounded signed-effect trên bằng chứng V2 đã hoàn tất; `Novelty (10)` và `Combinability (5)` chưa chấm nên mọi khoảng điểm vẫn là **PROVISIONAL**.",
         "",
         "| Hạng | Biến thể | `MAPPED / 16` | `OOM` | Tỷ lệ giải | `GM_wall / c03_d12` | `GM_RAM / c03_d12` | Điểm §8.1 (/100) | Thành phần mã đại diện |",
         "|---:|---|---:|---:|---:|---:|---:|---:|---|",
@@ -266,7 +266,7 @@ def build_ranking(reg_rows, cov_rows, v2_summary, v2_trials, cohort_rows):
         "",
         "## Bậc 4 — Fallback & Partial (`NO` trong bảng xếp hạng lõi)",
         "",
-        "- **`I02, I03` (`FALLBACK_Z3`):** Chạy qua `Z3_MILP_FALLBACK` và `Z3_PB_CP_FALLBACK` do thiếu `scipy`/`ortools` trong `.venv` (`I04` chạy qua `PYSAT_CARDENC`).",
+        "- **Backend I02–I05:** `I02` dùng `Z3_MILP_FALLBACK` trong `cgra_a_wave4_stage6.py`; `v3_targeted_studies.csv` có đối chứng native `scipy.optimize.milp` 1.18.1 trên fixture riêng. `I03` dùng Python `solve_cp_backtracking` (không fallback Z3). `I04` dùng `Z3_PB_CP_FALLBACK` trong `cgra_a_wave4_stage6.py`; fixture đối chứng native `ortools.sat.python.cp_model` 10.0.0rc1 được ghi riêng. `I05` dùng `PYSAT_CARDENC`.",
         "- **`L01, L02, L03` (`PHYSICAL_PARTIAL`):** Đã kiểm chứng từ chối `7/7` đột biến ISA/branch/RF vật lý, tách biệt hoàn toàn khỏi hợp đồng trừu tượng `A0/A1`.",
         "",
         "## Toàn bộ 115 mã S/A theo bậc và trạng thái hiện tại",
@@ -513,7 +513,7 @@ Cấm đồng thời nhóm literal nhỏ này bảo toàn tính đúng đắn tu
 Môi trường chuẩn: VM `cgra`, cgroup v2 giới hạn cứng `8192 MiB`, `memory.swap.max = 0`, `pids.max = 64`, `CPU 0`.
 
 - **Screen-R1 (`60/60` lượt hoàn tất):** `41 MAPPED` (`41/41` qua validator: `9 A0` + `32 A1`), `3 TIMEOUT`, `16 OOM`. Cho thấy `c03+d12` giải được `gsm1` (`14.3s`, `1106 MiB`) và `stringsearch1` (`0.91s`, `114 MiB`) nhưng vẫn `10/10 OOM` trên `sha11`.
-- **V2-Confirm (`113/270` lượt Round-1 single-repeat screening thu hoạch trước khi dừng VM):** Gồm trọn vẹn **16/18 khối khớp Round 1** (`7 x 16 = 112` lượt, trong đó có đủ **`sha11 A1` ở `R=4` và `R=10`** với `8 MAPPED` trên `s2_only, v2_all, v2_cd19, v2_cegar` và `6 OOM` trên `v1, c03_d12, s1_only`) cộng `s6v2-a0-sha11-r0-v1-01` (`WATCHDOG_LOST` khi VM tắt ở `07:13:30Z`). Còn `157 NOT_RUN` (`a0-sha11` 6 lượt + `a1-bit-count1-r10` 7 lượt + toàn bộ Round 2–3) chờ batch nối tiếp. Do mới chạy 1 vòng, các số liệu V2 dưới đây là **Round-1 screening**; toàn bộ `100/100` lượt `MAPPED` đều qua validator (`33 VALID_PRE_RA_WITNESS + 67 VALID_M_ABSTRACT_RA_WITNESS`), còn `13/113` lượt lỗi/tràn RAM (`12 OOM + 1 WATCHDOG_LOST`) là `NOT_EVALUATED`. Xem bảng tách thành phần `ResMII`, `RecMII`, `mII`, `validated_ii` tại [tables/v2_mii_components.csv](tables/v2_mii_components.csv).
+- **V2-Confirm:** Hoàn tất **270/270 lượt** qua ba vòng (`231 MAPPED`, `39 OOM`, `0 NOT_RUN`); mọi `231/231` lượt `MAPPED` qua validator. Phân tích đối chứng chia theo các cohort đúng thiết kế, không diễn giải OOM là thất bại về tính đúng đắn. Bằng chứng cohort chia sẻ bổ sung hoàn tất **81/81**, đều `PASS` với oracle đúng. Xem bảng thành phần `ResMII`, `RecMII`, `mII`, `validated_ii` tại [tables/v2_mii_components.csv](tables/v2_mii_components.csv).
 
 ### Bảng tổng hợp 7 biến thể trên 16 khối khớp (Round 1 V2)
 
@@ -547,9 +547,9 @@ Chạy độc lập trên {len(holdout_unsat)} lượt thử nghiệm UNSAT (5 �
 
 ## 7. Hạn chế và bước tiếp theo (Threats to Validity)
 
-1. Batch V2 trên `cgra` mới hoàn thành `113/270` lượt trước khi VM dừng; cần chạy batch nối tiếp cho `158` lượt còn lại (`a0-sha11` và Round 2–3) để khóa trung vị 3 vòng lặp.
+1. V2 đã hoàn tất `270/270` lượt và shared cohort hoàn tất `81/81`; các kết luận được giới hạn ở phạm vi thiết kế và bằng chứng đã thu thập.
 2. Nhóm `L01–L03` dừng ở mức `PHYSICAL_PARTIAL` (kiểm định validator từ chối 7/7 đột biến, chưa nối trình biên dịch vật lý đầu cuối).
-3. Nhóm `I02, I03` chạy ở chế độ `FALLBACK_Z3` (`Z3_MILP_FALLBACK` và `Z3_PB_CP_FALLBACK`) do môi trường thiếu `scipy` và `ortools` (`I04` dùng `PYSAT_CARDENC`).
+3. Nhóm backend thay thế được ghi theo từng hiện thực: I02/I04 fallback Z3 có fixture native tách riêng, I03 là Python backtracking, I05 dùng `PYSAT_CARDENC`.
 
 Tất cả hồ sơ 115 hướng được lưu riêng tại thư mục [experiments/](experiments/), kèm bảng xếp hạng [EXPERIMENT_RANKING.md](EXPERIMENT_RANKING.md), ma trận bao phủ [COVERAGE_MATRIX_VI.md](COVERAGE_MATRIX_VI.md) và sổ dữ liệu [EXPERIMENT_WORKBOOK.xlsx](EXPERIMENT_WORKBOOK.xlsx).
 """
@@ -584,7 +584,7 @@ Tất cả hồ sơ 115 hướng được lưu riêng tại thư mục [experime
             ("Lượt V2 OOM (công thức)", '=COUNTIF(V2_Trials_270!G2:G271,"OOM")'),
             ("Lượt V2 WATCHDOG_LOST (công thức)", '=COUNTIF(V2_Trials_270!G2:G271,"WATCHDOG_LOST")'),
             ("Lượt V2 NOT_RUN (công thức)", '=COUNTIF(V2_Trials_270!G2:G271,"NOT_RUN")'),
-            ("Phạm vi V2", "Round-1 screening 113/270 (16/18 khối hoàn chỉnh + a0-sha11 v1 WATCHDOG_LOST)"),
+            ("Phạm vi V2", "270/270 lượt hoàn tất; 231 MAPPED, 39 OOM, 0 NOT_RUN; shared cohort 81/81 PASS"),
             ("Trạng thái VM cgra", vm_info.get("status")),
             ("Thời điểm dừng VM cgra", vm_info.get("lastStopTimestamp")),
         ]),
