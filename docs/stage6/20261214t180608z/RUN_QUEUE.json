@@ -1,25 +1,33 @@
 {
-  "status": "SCREEN_R1_COMPLETED_VM_TERMINATED",
+  "status": "V2_CONFIRM_270_RUNNING_ON_CGRA",
   "vm": {
     "name": "cgra",
     "instance_id": "3830561019432142323",
     "project": "project-91efc1a9-daf9-4db1-89e",
     "zone": "us-central1-b",
-    "status": "TERMINATED",
-    "verified_utc": "2026-12-15T06:20:37Z"
+    "status": "RUNNING",
+    "session_external_ip": "35.253.150.155",
+    "systemd_unit": "stage6-production-v2-confirm.service",
+    "guest_cutoff_timer": "stage6-production-v2-confirm-cutoff.timer"
   },
-  "release": {
-    "bundle_dir": "/home/phamvuphuong2008/CGRA-Research/results/stage6-releases/s6-screen-r1-20261215",
-    "release_sha256": "ed26e5f99b93a11efe53ca5b55777f7ca05fd02b2eccdce4bd04561e5c6f4929",
-    "adapter_revision": "3abdfe7dd73cfae8ab46b971286784019e8020da",
-    "window_started_at": "2026-12-15T05:42:31.381422+00:00",
-    "hard_deadline": "2026-12-15T08:12:31.381422+00:00",
+  "completed_batches": [
+    {
+      "name": "screen-r1",
+      "release_sha256": "ed26e5f99b93a11efe53ca5b55777f7ca05fd02b2eccdce4bd04561e5c6f4929",
+      "trials_count": 60,
+      "summary": {"MAPPED": 41, "TIMEOUT": 3, "OOM": 16, "VALID_PRE_RA_WITNESS": 9, "VALID_M_ABSTRACT_RA_WITNESS": 32},
+      "local_dir": "docs/stage6/20261214t180608z/raw/screen-r1/"
+    }
+  ],
+  "active_release": {
+    "name": "v2-confirm-270",
+    "bundle_dir": "/home/phamvuphuong2008/CGRA-Research/results/stage6-releases/s6-v2-confirm-20261215",
+    "release_sha256": "68f335d244e792ca2e88f51d92f87f8be24821ab6fa7ebe2b0b8f68387876d7d",
+    "adapter_revision": "4a8664225904653e0a6f7829337540929a3ff264",
+    "window_started_at": "2026-12-15T06:52:59.543066+00:00",
+    "hard_deadline": "2026-12-15T10:52:59.543066+00:00",
     "flush_reserve_seconds": 1800,
-    "trials_count": 60,
-    "review_id": "agy-p2-review-20261215",
-    "summary": {"MAPPED": 41, "TIMEOUT": 3, "OOM": 16, "VALID_PRE_RA_WITNESS": 9, "VALID_M_ABSTRACT_RA_WITNESS": 32}
-  },
-  "production_trials": [
-    "docs/stage6/20261214t180608z/raw/screen-r1/checkpoint.json"
-  ]
+    "trials_count": 270,
+    "review_id": "agy-v2-review-20261215"
+  }
 }
