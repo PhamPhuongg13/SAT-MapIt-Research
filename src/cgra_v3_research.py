@@ -343,6 +343,7 @@ def solve_v3_adaptive_min_ii(
     ra_timeout_seconds=25.0,
     cegar_lit_threshold=2_500_000,
     policy_override="adaptive",
+    eager_c3_generator=iter_factorized_c3_clauses,
 ):
     """Unified Research V3 exact minimum-II solver with verified runtime feature trace."""
     _check_int(min_ii, 1, "min_ii")
@@ -412,7 +413,8 @@ def solve_v3_adaptive_min_ii(
         trace["policy_override"] = policy_override
         trace.setdefault("c3_generators", {})[ii] = (
             "lazy_pairwise_plus_cegar" if policy["use_lazy"]
-            else ("interval_factorized" if policy["use_interval"] else "factorized")
+            else ("interval_factorized" if policy["use_interval"] else
+                  ("factorized" if eager_c3_generator is iter_factorized_c3_clauses else "custom_eager"))
         )
 
         with Solver(name=policy["solver_name"]) as solver:
@@ -432,7 +434,7 @@ def solve_v3_adaptive_min_ii(
                 ):
                     solver.add_clause(item[1])
             else:
-                gen = iter_interval_factorized_c3_clauses if policy["use_interval"] else iter_factorized_c3_clauses
+                gen = iter_interval_factorized_c3_clauses if policy["use_interval"] else eager_c3_generator
                 for cl in gen(
                     placements, var_info, edges, connections, ii, nxt, mode=policy["c3_mode"], stats=c3_st
                 ):
