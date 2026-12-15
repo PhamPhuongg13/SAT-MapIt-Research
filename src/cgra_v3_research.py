@@ -265,81 +265,34 @@ def extract_certified_ra_core_cut(
     selected_literals=None,
     horizon=None,
 ):
-    """Minimize ``G05`` localized RA cut by greedy deletion with independent ``M_abstract`` re-certification.
+    """Return a sound localized RA conflict cut under ``M_abstract``.
 
-    Never emits a cut unless ``allocation_result`` is ``STATUS_PROVEN_INFEASIBLE``.
+    Never emits a cut unless ``allocation_result`` is strictly
+    ``STATUS_PROVEN_INFEASIBLE`` with ``proven_infeasible is True`` (returns ``None``
+    on ``TIMEOUT``, ``UNKNOWN``, or ``FEASIBLE``).
+
+    Soundness fallback (§7 R9): partial-mapping deletion without forbidding omitted
+    nodes from writing on ``failed_pe`` is unsound because an omitted node can
+    alter ``need_register`` / live ranges under another completion. Therefore, this
+    function delegates directly to the proven ``G05`` localized neighborhood cut
+    (``extract_ra_conflict_clause``) which retains all failing-PE writers,
+    producers, and consumers.
     """
-    base_cut = extract_ra_conflict_clause(
-        mapping, var_info, edges, II, allocation_result,
-        selected_literals=selected_literals, horizon=horizon,
+    if (
+        not isinstance(allocation_result, dict)
+        or allocation_result.get("status") != STATUS_PROVEN_INFEASIBLE
+        or allocation_result.get("proven_infeasible") is not True
+    ):
+        return None
+    return extract_ra_conflict_clause(
+        mapping,
+        var_info,
+        edges,
+        II,
+        allocation_result,
+        selected_literals=selected_literals,
+        horizon=horizon,
     )
-    if base_cut is None:
-        return None
-    if allocation_result.get("model") != "M_abstract":
-        return base_cut
-
-    failed_pe = allocation_result.get("failed_pe")
-    live_ranges = allocation_result.get("live_ranges") or {}
-    if failed_pe is None or failed_pe not in live_ranges:
-        return base_cut
-
-    ir_producers = sorted(live_ranges[failed_pe], key=str)
-    if len(ir_producers) <= 2:
-        return base_cut
-
-    lit_by_node = {var_info[-lit][0]: -lit for lit in base_cut}
-    base_nodes = set(lit_by_node)
-    # Build helper: given a producer subset, collect them + their same-PE consumers + intervening writers in base_nodes
-    kernel = allocation_result.get("kernel") or {}
-    pe_writers = {cyc: pe_map[failed_pe] for cyc, pe_map in kernel.items() if failed_pe in pe_map}
-
-    def _is_subset_proven_infeasible(prod_subset):
-        sub_nodes = set(prod_subset)
-        sub_edges = []
-        for u, v, d in edges:
-            if u not in prod_subset or v not in base_nodes:
-                continue
-            lu, lv = lit_by_node[u], lit_by_node[v]
-            _, pe_u, c_u, it_u = var_info[lu]
-            _, pe_v, c_v, it_v = var_info[lv]
-            if pe_u == failed_pe and pe_v == failed_pe:
-                delta = (it_u - it_v + d) * II + c_v - c_u
-                if 1 <= delta <= II:
-                    sub_nodes.add(v)
-                    sub_edges.append((u, v, d))
-                    for step in range(1, delta):
-                        w = pe_writers.get((c_u + step) % II)
-                        if w is not None and w in base_nodes:
-                            sub_nodes.add(w)
-        if not sub_edges:
-            return None
-        sub_folded = {
-            n: (var_info[lit_by_node[n]][1], var_info[lit_by_node[n]][2], var_info[lit_by_node[n]][3])
-            for n in sub_nodes
-        }
-        ra = register_allocation(
-            sub_folded, sub_edges, II, register_count,
-            nodes=sorted(sub_nodes, key=str), connections={failed_pe: set()},
-            iteration_convention="reverse",
-        )
-        if ra.get("status") == STATUS_PROVEN_INFEASIBLE and ra.get("proven_infeasible") is True:
-            return sub_nodes
-        return None
-
-    kept_prods = list(ir_producers)
-    best_nodes = None
-    for cand in ir_producers:
-        if len(kept_prods) <= 1:
-            break
-        trial = [p for p in kept_prods if p != cand]
-        res_nodes = _is_subset_proven_infeasible(set(trial))
-        if res_nodes is not None:
-            kept_prods = trial
-            best_nodes = res_nodes
-
-    if best_nodes is None or len(best_nodes) >= len(base_cut):
-        return base_cut
-    return [-lit_by_node[n] for n in lit_by_node if n in best_nodes]
 
 
 # ---------------------------------------------------------------------------

@@ -94,6 +94,9 @@ def test_r9_certified_ra_core_cut_soundness_and_no_cut_on_timeout():
     assert extract_certified_ra_core_cut(
         mapping, vi, edges, ii, 0, {"status": STATUS_TIMEOUT, "proven_infeasible": False}, horizon=horizon
     ) is None
+    assert extract_certified_ra_core_cut(
+        mapping, vi, edges, ii, 0, {"status": "UNKNOWN", "proven_infeasible": False}, horizon=horizon
+    ) is None
 
 
 def test_r10_v3_adaptive_min_ii_parity_and_trace():
