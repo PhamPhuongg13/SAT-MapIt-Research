@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Fair Linux cgroup v2 confirmation comparing O0 (v3_eager), O6 (threshold preservation), and O9 (progressive threshold CEGAR)."""
+"""Fair Linux confirmation comparing O0 (v3_eager), O6 (threshold preservation), and O9 (progressive threshold CEGAR)."""
 
 from __future__ import annotations
 
@@ -12,13 +12,19 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parents[4]
 sys.path.insert(0, str(REPO))
 sys.path.insert(0, str(REPO / "src"))
+sys.path.insert(0, str(REPO / "docs/overnight/independent_review/remediation"))
 sys.path.insert(0, str(REPO / "docs/overnight/supervisor"))
 sys.path.insert(0, str(REPO / "docs/stage6/20261214t180608z/scripts"))
+sys.path.insert(0, str(Path(__file__).resolve().parent))
 
+from strict_ra_validator import load_problem_from_dir
+from fixed_ii_reference import validate_mapping
+from cgra_physical_stage6 import torus_connections
 from cgra_v3_research import solve_v3_adaptive_min_ii
-from cgra_compact_o456 import solve_compact_o456_min_ii
-from cgra_progressive_cegar_o9 import solve_o9_progressive_min_ii
-from run_v3_r8_cgra_compare import load_sha11_roles, make_long_pres_16, make_scale_24, _validate_with_stage6_validator
+from cgra_compact_o456 import solve_compact_min_ii
+from cgra_progressive_cegar_o9 import solve_progressive_min_ii
+from run_o456_bench import load as load_syn
+from run_v3_r8_cgra_compare import BENCH_ROOT
 
 OUT = Path(__file__).resolve().parents[1] / "raw" / "overnight_cgra_confirm.json"
 if Path("/home/phamvuphuong2008/CGRA-Research/results").exists():
@@ -31,50 +37,48 @@ def _peak_rss_mib() -> float:
 
 def main():
     OUT.parent.mkdir(parents=True, exist_ok=True)
-    sha11_nodes, sha11_edges = load_sha11_roles()
-    lp_nodes, lp_edges = make_long_pres_16()
-    sc_nodes, sc_edges = make_scale_24()
+    sha_prob = load_problem_from_dir(BENCH_ROOT / "SHA2", "sha11")
+    sha11_nodes, sha11_edges, sha11_conn = tuple(sha_prob.nodes), tuple(map(tuple, sha_prob.edges)), sha_prob.neighbors
+    lp_nodes, lp_edges, lp_conn = load_syn("long_pres_16", None)
+    sc_nodes, sc_edges, sc_conn = load_syn("scale_24", None)
 
     cases = [
-        ("sha11", sha11_nodes, sha11_edges, "a0", None),
-        ("sha11", sha11_nodes, sha11_edges, "a1", 4),
-        ("sha11", sha11_nodes, sha11_edges, "a1", 10),
-        ("long_pres_16", lp_nodes, lp_edges, "a1", 4),
-        ("scale_24", sc_nodes, sc_edges, "a1", 4),
+        ("sha11", sha11_nodes, sha11_edges, sha11_conn, "a0", None),
+        ("sha11", sha11_nodes, sha11_edges, sha11_conn, "a1", 4),
+        ("sha11", sha11_nodes, sha11_edges, sha11_conn, "a1", 10),
+        ("long_pres_16", lp_nodes, lp_edges, lp_conn, "a1", 4),
+        ("scale_24", sc_nodes, sc_edges, sc_conn, "a1", 4),
     ]
     variants = ["o0_v3_eager", "o6_threshold", "o9_threshold_cegar"]
     results = []
 
-    for cname, nodes, edges, model, regs in cases:
+    for cname, nodes, edges, conn, model, regs in cases:
         for var in variants:
             t0 = time.perf_counter()
+            reg_arg = regs if model == "a1" else None
             if var == "o0_v3_eager":
                 res = solve_v3_adaptive_min_ii(
-                    nodes, edges, rows=4, cols=4, model=model,
-                    registers=(regs if model == "a1" else 0),
-                    max_ii=25, sat_solver="glucose3", policy_override="always_eager",
+                    nodes, edges, conn, register_count=reg_arg,
+                    max_ii=25, policy_override="always_eager",
                 )
             elif var == "o6_threshold":
-                res = solve_compact_o456_min_ii(
-                    nodes, edges, rows=4, cols=4, model=model,
-                    registers=(regs if model == "a1" else 0),
-                    max_ii=25, sat_solver="glucose3", mode="O6",
+                res = solve_compact_min_ii(
+                    nodes, edges, conn, register_count=reg_arg,
+                    max_ii=25, variant="O6",
                 )
             else:
-                res = solve_o9_progressive_min_ii(
-                    nodes, edges, rows=4, cols=4, model=model,
-                    registers=(regs if model == "a1" else 0),
-                    max_ii=25, sat_solver="glucose3", promotion_mode="threshold",
+                res = solve_progressive_min_ii(
+                    nodes, edges, conn, register_count=reg_arg,
+                    max_ii=25, promotion="threshold",
                 )
             wall_s = round(time.perf_counter() - t0, 6)
             ii = res.get("minimum_ii")
-            val_status = "NOT_MAPPED"
+            val_ok = False
             if res.get("status") == "PROVEN_FEASIBLE" and ii is not None:
-                val = _validate_with_stage6_validator(
-                    cname, nodes, edges, model, regs, ii,
-                    res.get("folded_mapping") or {}, res.get("ra_result") or {},
-                )
-                val_status = val.get("status", "UNKNOWN")
+                raw_map = res.get("mapping") or {k: (v[0], v[1]) for k, v in (res.get("folded_mapping") or {}).items()}
+                val_ok, _ = validate_mapping(nodes, edges, conn, ii, raw_map)
+                if model == "a1":
+                    val_ok = val_ok and (res.get("ra_result", {}).get("status") == "PROVEN_FEASIBLE")
             row = {
                 "case": cname,
                 "model": model,
@@ -82,7 +86,7 @@ def main():
                 "variant": var,
                 "status": res.get("status"),
                 "ii": ii,
-                "validator_status": val_status,
+                "validator_ok": bool(val_ok),
                 "wall_s": wall_s,
                 "rss_mib_cum": _peak_rss_mib(),
                 "clauses_total": res.get("total_clauses") or res.get("clauses"),
@@ -90,7 +94,7 @@ def main():
             }
             results.append(row)
             OUT.write_text(json.dumps(results, indent=2) + "\n")
-            print(f"{cname} {model} R={regs} | {var} | {row['status']} II={ii} | {wall_s:.3f}s | {val_status}", flush=True)
+            print(f"{cname} {model} R={regs} | {var} | {row['status']} II={ii} | {wall_s:.3f}s | valid={val_ok}", flush=True)
 
 
 if __name__ == "__main__":
