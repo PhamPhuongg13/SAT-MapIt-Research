@@ -1,0 +1,484 @@
+{
+  "baseline_sha": "38722f39a20dd74bafa2b83a0bf6fc10f7164c17",
+  "model": "M_abstract A1",
+  "registers": 4,
+  "solver": "g3",
+  "cap_s": 60,
+  "max_ii": {
+    "sha11": 12,
+    "long_pres_16": 10,
+    "scale_24": 12
+  },
+  "platform": "macOS-14.8.1-arm64-arm-64bit-Mach-O",
+  "python": "3.15.2",
+  "pysat": "1.9.dev25",
+  "sha11_input_sha256": {
+    "sha11_constants": "3dfdd33f866e6812a86f8557c4d9009068d3af2c98153f447528d9b6db676c2e",
+    "sha11_edges": "204d425bb4ad2cd6eb791d1da05d2e15da39c5b1c6bb625e966fc382b7f00239",
+    "sha11_livein_edges": "44468827d08489c93780f1c5da8e521f1e972322e8f8396d07fdf0c3f60eb061",
+    "sha11_liveinnodes": "a5e7f964ef04332a9219c59b975aa1cb0dea269d6078e8b55aa52dedcb39bcfb",
+    "sha11_liveout_edges": "a8f08a665d974cf2299c32cde210122a56277a312c658bef2ffec189e7c9c363",
+    "sha11_liveoutnodes": "df3191503bbc1f0d9751011233d16da64e3011885a43d1847936993a3661dc02",
+    "sha11_nodes": "513f5680611b3e1f210b837e4bf7bf2e3a652d87c7bd605f75da0d11d04b4d3b"
+  },
+  "results": [
+    {
+      "clauses": 719247,
+      "literals": 2346896,
+      "primary_vars": 6895,
+      "aux_vars": 13765,
+      "encode_s": 8.950025208003353,
+      "case": "sha11",
+      "variant": "O0",
+      "status": "PROVEN_FEASIBLE",
+      "minimum_ii": 8,
+      "solve_s": 0.06974183302372694,
+      "total_s": 10.32861654102453,
+      "python_peak_mib": 4.819862365722656,
+      "attempts": [
+        {
+          "clauses": 719247,
+          "literals": 2346896,
+          "ii": 8,
+          "primary_vars": 6895,
+          "aux_vars": 13765,
+          "encode_s": 8.950025208003353
+        }
+      ]
+    },
+    {
+      "clauses": 727089,
+      "literals": 2143598,
+      "primary_vars": 6895,
+      "aux_vars": 14681,
+      "encode_s": 14.634842708008364,
+      "case": "sha11",
+      "variant": "O4",
+      "status": "PROVEN_FEASIBLE",
+      "minimum_ii": 8,
+      "solve_s": 0.0556125000002794,
+      "total_s": 15.87798633298371,
+      "python_peak_mib": 4.819976806640625,
+      "attempts": [
+        {
+          "clauses": 727089,
+          "literals": 2143598,
+          "ii": 8,
+          "primary_vars": 6895,
+          "aux_vars": 14681,
+          "encode_s": 14.634842708008364
+        }
+      ]
+    },
+    {
+      "clauses": 733905,
+      "literals": 2145991,
+      "primary_vars": 6895,
+      "aux_vars": 14656,
+      "encode_s": 16.211229167005513,
+      "case": "sha11",
+      "variant": "O5",
+      "status": "PROVEN_FEASIBLE",
+      "minimum_ii": 8,
+      "solve_s": 0.8589176670357119,
+      "total_s": 18.398273958999198,
+      "python_peak_mib": 4.819976806640625,
+      "attempts": [
+        {
+          "clauses": 733905,
+          "literals": 2145991,
+          "ii": 8,
+          "primary_vars": 6895,
+          "aux_vars": 14656,
+          "encode_s": 16.211229167005513
+        }
+      ]
+    },
+    {
+      "clauses": 120165,
+      "literals": 347342,
+      "primary_vars": 6895,
+      "aux_vars": 14656,
+      "encode_s": 2.4989583749847952,
+      "case": "sha11",
+      "variant": "O6",
+      "status": "PROVEN_FEASIBLE",
+      "minimum_ii": 8,
+      "solve_s": 0.19165108402376063,
+      "total_s": 3.9151651249849238,
+      "python_peak_mib": 4.819976806640625,
+      "attempts": [
+        {
+          "clauses": 120165,
+          "literals": 347342,
+          "ii": 8,
+          "primary_vars": 6895,
+          "aux_vars": 14656,
+          "encode_s": 2.4989583749847952
+        }
+      ]
+    },
+    {
+      "clauses": 72988,
+      "literals": 238559,
+      "primary_vars": 1617,
+      "aux_vars": 3209,
+      "encode_s": 0.751558957999805,
+      "case": "long_pres_16",
+      "variant": "O0",
+      "status": "PROVEN_FEASIBLE",
+      "minimum_ii": 6,
+      "solve_s": 0.002625624998472631,
+      "total_s": 0.9474165419815108,
+      "python_peak_mib": 1.0035400390625,
+      "attempts": [
+        {
+          "clauses": 72988,
+          "literals": 238559,
+          "ii": 6,
+          "primary_vars": 1617,
+          "aux_vars": 3209,
+          "encode_s": 0.751558957999805
+        }
+      ]
+    },
+    {
+      "clauses": 75588,
+      "literals": 217568,
+      "primary_vars": 1617,
+      "aux_vars": 3502,
+      "encode_s": 1.8112574160040822,
+      "case": "long_pres_16",
+      "variant": "O4",
+      "status": "PROVEN_FEASIBLE",
+      "minimum_ii": 6,
+      "solve_s": 0.002863959001842886,
+      "total_s": 1.9840121250017546,
+      "python_peak_mib": 1.0035400390625,
+      "attempts": [
+        {
+          "clauses": 75588,
+          "literals": 217568,
+          "ii": 6,
+          "primary_vars": 1617,
+          "aux_vars": 3502,
+          "encode_s": 1.8112574160040822
+        }
+      ]
+    },
+    {
+      "clauses": 76852,
+      "literals": 218248,
+      "primary_vars": 1617,
+      "aux_vars": 3486,
+      "encode_s": 1.9737655409844592,
+      "case": "long_pres_16",
+      "variant": "O5",
+      "status": "PROVEN_FEASIBLE",
+      "minimum_ii": 6,
+      "solve_s": 0.007487291004508734,
+      "total_s": 2.1605671659926884,
+      "python_peak_mib": 1.0035400390625,
+      "attempts": [
+        {
+          "clauses": 76852,
+          "literals": 218248,
+          "ii": 6,
+          "primary_vars": 1617,
+          "aux_vars": 3486,
+          "encode_s": 1.9737655409844592
+        }
+      ]
+    },
+    {
+      "clauses": 21308,
+      "literals": 56721,
+      "primary_vars": 1617,
+      "aux_vars": 3486,
+      "encode_s": 0.3422175830055494,
+      "case": "long_pres_16",
+      "variant": "O6",
+      "status": "PROVEN_FEASIBLE",
+      "minimum_ii": 6,
+      "solve_s": 0.0009173750004265457,
+      "total_s": 0.5766430829826277,
+      "python_peak_mib": 1.0035400390625,
+      "attempts": [
+        {
+          "clauses": 21308,
+          "literals": 56721,
+          "ii": 6,
+          "primary_vars": 1617,
+          "aux_vars": 3486,
+          "encode_s": 0.3422175830055494
+        }
+      ]
+    },
+    {
+      "clauses": null,
+      "literals": null,
+      "primary_vars": null,
+      "aux_vars": null,
+      "encode_s": null,
+      "solve_s": null,
+      "minimum_ii": null,
+      "python_peak_mib": null,
+      "case": "scale_24",
+      "variant": "O0",
+      "status": "WALL_TIMEOUT",
+      "total_s": 60,
+      "last_completed_encoding": {
+        "clauses": 2751103,
+        "literals": 9143169,
+        "primary_vars": 23430,
+        "aux_vars": 46705,
+        "encode_s": 31.17675725001027,
+        "case": "scale_24",
+        "variant": "O0",
+        "status": "RUNNING",
+        "minimum_ii": null,
+        "solve_s": 0.21592087499448098,
+        "total_s": 33.80864516698057,
+        "python_peak_mib": 4.298095703125,
+        "attempts": [
+          {
+            "clauses": 47215,
+            "literals": 161210,
+            "ii": 4,
+            "primary_vars": 1400,
+            "aux_vars": 2771,
+            "encode_s": 0.553093041991815
+          },
+          {
+            "clauses": 181817,
+            "literals": 619847,
+            "ii": 5,
+            "primary_vars": 3043,
+            "aux_vars": 6056,
+            "encode_s": 2.5756120000150986
+          },
+          {
+            "clauses": 419125,
+            "literals": 1411049,
+            "ii": 6,
+            "primary_vars": 4686,
+            "aux_vars": 9341,
+            "encode_s": 5.1362636249978095
+          },
+          {
+            "clauses": 787458,
+            "literals": 2619583,
+            "ii": 7,
+            "primary_vars": 6329,
+            "aux_vars": 12626,
+            "encode_s": 9.021237500011921
+          },
+          {
+            "clauses": 1315488,
+            "literals": 4331480,
+            "ii": 8,
+            "primary_vars": 7972,
+            "aux_vars": 15911,
+            "encode_s": 13.890551082993625
+          }
+        ]
+      }
+    },
+    {
+      "clauses": null,
+      "literals": null,
+      "primary_vars": null,
+      "aux_vars": null,
+      "encode_s": null,
+      "solve_s": null,
+      "minimum_ii": null,
+      "python_peak_mib": null,
+      "case": "scale_24",
+      "variant": "O4",
+      "status": "WALL_TIMEOUT",
+      "total_s": 60,
+      "last_completed_encoding": {
+        "clauses": 1448268,
+        "literals": 4260191,
+        "primary_vars": 15458,
+        "aux_vars": 33036,
+        "encode_s": 33.21020779100945,
+        "case": "scale_24",
+        "variant": "O4",
+        "status": "RUNNING",
+        "minimum_ii": null,
+        "solve_s": 0.05650087501271628,
+        "total_s": 34.80009025000618,
+        "python_peak_mib": 3.7594146728515625,
+        "attempts": [
+          {
+            "clauses": 48921,
+            "literals": 139361,
+            "ii": 4,
+            "primary_vars": 1400,
+            "aux_vars": 3165,
+            "encode_s": 1.0710400830139406
+          },
+          {
+            "clauses": 184491,
+            "literals": 536674,
+            "ii": 5,
+            "primary_vars": 3043,
+            "aux_vars": 6561,
+            "encode_s": 4.055245124996873
+          },
+          {
+            "clauses": 422774,
+            "literals": 1242472,
+            "ii": 6,
+            "primary_vars": 4686,
+            "aux_vars": 9957,
+            "encode_s": 11.979622916987864
+          },
+          {
+            "clauses": 792082,
+            "literals": 2341684,
+            "ii": 7,
+            "primary_vars": 6329,
+            "aux_vars": 13353,
+            "encode_s": 16.104299666010775
+          }
+        ]
+      }
+    },
+    {
+      "clauses": null,
+      "literals": null,
+      "primary_vars": null,
+      "aux_vars": null,
+      "encode_s": null,
+      "solve_s": null,
+      "minimum_ii": null,
+      "python_peak_mib": null,
+      "case": "scale_24",
+      "variant": "O5",
+      "status": "WALL_TIMEOUT",
+      "total_s": 60,
+      "last_completed_encoding": {
+        "clauses": 2791025,
+        "literals": 8189140,
+        "primary_vars": 23430,
+        "aux_vars": 49665,
+        "encode_s": 49.28680466697551,
+        "case": "scale_24",
+        "variant": "O5",
+        "status": "RUNNING",
+        "minimum_ii": null,
+        "solve_s": 0.09915458402247168,
+        "total_s": 50.976839250011835,
+        "python_peak_mib": 4.30072021484375,
+        "attempts": [
+          {
+            "clauses": 49671,
+            "literals": 139268,
+            "ii": 4,
+            "primary_vars": 1400,
+            "aux_vars": 3141,
+            "encode_s": 0.8723214580095373
+          },
+          {
+            "clauses": 187021,
+            "literals": 537810,
+            "ii": 5,
+            "primary_vars": 3043,
+            "aux_vars": 6537,
+            "encode_s": 3.289473624987295
+          },
+          {
+            "clauses": 427102,
+            "literals": 1244526,
+            "ii": 6,
+            "primary_vars": 4686,
+            "aux_vars": 9933,
+            "encode_s": 8.063915749982698
+          },
+          {
+            "clauses": 798212,
+            "literals": 2344324,
+            "ii": 7,
+            "primary_vars": 6329,
+            "aux_vars": 13329,
+            "encode_s": 13.383585167001002
+          },
+          {
+            "clauses": 1329019,
+            "literals": 3923212,
+            "ii": 8,
+            "primary_vars": 7972,
+            "aux_vars": 16725,
+            "encode_s": 23.67750866699498
+          }
+        ]
+      }
+    },
+    {
+      "clauses": 641232,
+      "literals": 1959300,
+      "primary_vars": 33045,
+      "aux_vars": 69792,
+      "encode_s": 9.051349459012272,
+      "case": "scale_24",
+      "variant": "O6",
+      "status": "PROVEN_FEASIBLE",
+      "minimum_ii": 9,
+      "solve_s": 0.6292972909577657,
+      "total_s": 11.444259749987395,
+      "python_peak_mib": 4.822593688964844,
+      "attempts": [
+        {
+          "clauses": 19027,
+          "literals": 51660,
+          "ii": 4,
+          "primary_vars": 1400,
+          "aux_vars": 3141,
+          "encode_s": 0.19692566699814051
+        },
+        {
+          "clauses": 47489,
+          "literals": 135058,
+          "ii": 5,
+          "primary_vars": 3043,
+          "aux_vars": 6537,
+          "encode_s": 0.5426407910126727
+        },
+        {
+          "clauses": 80990,
+          "literals": 238481,
+          "ii": 6,
+          "primary_vars": 4686,
+          "aux_vars": 9933,
+          "encode_s": 1.0633535840024706
+        },
+        {
+          "clauses": 119468,
+          "literals": 361720,
+          "ii": 7,
+          "primary_vars": 6329,
+          "aux_vars": 13329,
+          "encode_s": 1.6696182080195285
+        },
+        {
+          "clauses": 162919,
+          "literals": 504767,
+          "ii": 8,
+          "primary_vars": 7972,
+          "aux_vars": 16725,
+          "encode_s": 2.4552199589961674
+        },
+        {
+          "clauses": 211339,
+          "literals": 667614,
+          "ii": 9,
+          "primary_vars": 9615,
+          "aux_vars": 20127,
+          "encode_s": 3.123591249983292
+        }
+      ]
+    }
+  ]
+}
