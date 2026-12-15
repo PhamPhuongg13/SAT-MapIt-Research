@@ -1,0 +1,65 @@
+{
+  "examined_ii": [
+    2,
+    3
+  ],
+  "failure_reason": null,
+  "ii": 3,
+  "inner_elapsed_s": 5.6047679539999535,
+  "lb": 3,
+  "mII": 2,
+  "mappings_blocked": 0,
+  "mappings_tested": 1,
+  "measurement_scope": "input_load_to_adapter_output",
+  "mii": 2,
+  "model": "a0",
+  "per_ii": [
+    {
+      "encode_s": 0.6364215090000016,
+      "horizon": 14,
+      "ii": 2,
+      "load_s": 0.11214036399996985,
+      "mappings_blocked": 0,
+      "primary_variables": 1808,
+      "ra_s": 0.0,
+      "sat": false,
+      "solve_s": 1.499700010754168e-05,
+      "solver_stats": {
+        "conflicts": 0,
+        "decisions": 0,
+        "propagations": 594,
+        "restarts": 0
+      },
+      "solver_variables": 3591,
+      "total_clauses": 395637,
+      "total_literals": 1145544
+    },
+    {
+      "encode_s": 3.9106775830000515,
+      "horizon": 21,
+      "ii": 3,
+      "load_s": 0.7086072160000185,
+      "mappings_blocked": 0,
+      "primary_variables": 3216,
+      "ra_s": 0.0,
+      "sat": true,
+      "solve_s": 0.056124499999896216,
+      "solver_stats": {
+        "conflicts": 91,
+        "decisions": 337,
+        "propagations": 26132,
+        "restarts": 1
+      },
+      "solver_variables": 6407,
+      "total_clauses": 2337205,
+      "total_literals": 6937064
+    }
+  ],
+  "proof_claim": "EXACT_MINIMUM_II_BY_REVIEWED_SEARCH",
+  "ra_time_seconds": 0.0,
+  "sat_time_seconds": 0.05613949700000376,
+  "status": "MAPPED",
+  "trial_id": "s6v2-a0-sha-transform1-r0-c03_d12-02",
+  "ub": 3,
+  "variant": "c03_d12"
+}

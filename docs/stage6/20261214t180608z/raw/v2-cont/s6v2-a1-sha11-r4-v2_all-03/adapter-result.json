@@ -1,0 +1,44 @@
+{
+  "examined_ii": [
+    8
+  ],
+  "failure_reason": null,
+  "ii": 8,
+  "inner_elapsed_s": 0.8436373849999654,
+  "lb": 8,
+  "mII": 8,
+  "mappings_blocked": 0,
+  "mappings_tested": 1,
+  "measurement_scope": "input_load_to_adapter_output",
+  "mii": 8,
+  "model": "a1",
+  "per_ii": [
+    {
+      "encode_s": 0.7208088090001183,
+      "horizon": 35,
+      "ii": 8,
+      "mappings_blocked": 0,
+      "occ_vars": 128,
+      "primary_variables": 6895,
+      "ra_s": 0.00016155899993464118,
+      "sat": true,
+      "solve_s": 0.010244678000162821,
+      "solver_stats": {
+        "conflicts": 33,
+        "decisions": 5510,
+        "propagations": 41807,
+        "restarts": 1
+      },
+      "solver_variables": 24373,
+      "total_clauses": 719247,
+      "total_literals": 2346896
+    }
+  ],
+  "proof_claim": "EXACT_MINIMUM_II_BY_REVIEWED_SEARCH",
+  "ra_time_seconds": 0.00016155899993464118,
+  "sat_time_seconds": 0.010244678000162821,
+  "status": "MAPPED",
+  "trial_id": "s6v2-a1-sha11-r4-v2_all-03",
+  "ub": 8,
+  "variant": "v2_all"
+}

@@ -1,0 +1,41 @@
+{
+  "ii": 3,
+  "placements": [
+    {
+      "cycle": 2,
+      "node": 0,
+      "pe": 1,
+      "time": 2
+    },
+    {
+      "cycle": 0,
+      "node": 1,
+      "pe": 0,
+      "time": 0
+    },
+    {
+      "cycle": 1,
+      "node": 2,
+      "pe": 0,
+      "time": 1
+    },
+    {
+      "cycle": 0,
+      "node": 3,
+      "pe": 1,
+      "time": 3
+    },
+    {
+      "cycle": 1,
+      "node": 4,
+      "pe": 1,
+      "time": 4
+    },
+    {
+      "cycle": 2,
+      "node": 5,
+      "pe": 0,
+      "time": 5
+    }
+  ]
+}

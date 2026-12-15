@@ -2,40 +2,31 @@
 
 > **Nguyên tắc khoa học:** Tuyệt đối không xếp chung một thang đo giữa các kỹ thuật đã đo trên Linux cgroup v2 (`cgra`), các kỹ thuật mới chạy ở mức cohort cục bộ (`LOCAL_COHORT_DIAGNOSTIC`), các fallback đối chứng trên Z3 (`I02, I04`) và các hướng mới hoàn thiện từng phần vật lý (`L01–L03 PHYSICAL_PARTIAL`). **Correctness là Hard Gate:** bất kỳ candidate nào vi phạm hợp đồng đúng đắn hoặc chứng minh tối ưu đều bị `UNRANKED`.
 
-## 1. Xếp hạng chính thức theo Master Handoff V2 §8.1 (`PROVISIONAL — 113/270 lượt`)
+## 1. Xếp hạng chính thức theo Master Handoff V2 §8.1 (`CONFIRMED — 270/270 lượt V2`)
 
 Theo [RUBRIC_AND_RANKING_SPEC.md](RUBRIC_AND_RANKING_SPEC.md), công thức §8.1 sử dụng **7 chiều cố định**:
 - **II quality (20)** + **Runtime (20)** + **RAM (15)** + **Scalability / Success (15)** + **Correctness (15, Hard Gate)** + **Novelty (10)** + **Combinability (5)** = **100 điểm**.
-- Do Round 2–3 (`144` lượt) và `a0-sha11` (`6 NOT_RUN` + `1 WATCHDOG_LOST`), `a1-bit-count1-r10` (`7 NOT_RUN`) chưa chạy xong, bảng này mang nhãn **`PROVISIONAL (Round-1 Screening: 16/18 khối khớp, 113/270 lượt)`**. Giá trị OOM giữ nguyên trong mẫu số tỷ lệ giải và **không** quy đổi thành speedup vô hạn.
+- Toàn bộ **270/270 lượt V2** (18 cấu hình × 7 biến thể ở Round 1 + 18 × 4 core ở Round 2–3) đã hoàn tất trên `cgra` (`231 MAPPED`, `231/231` qua validator, `39 OOM`, `0 NOT_RUN`). Giá trị `OOM` giữ nguyên trong mẫu số tỷ lệ giải và **không** quy đổi thành speedup vô hạn.
 
-| Hạng §8.1 | Biến thể | `MAPPED / 16` | Trạng thái | II (20) | Runtime (20) | RAM (15) | Scalability (15) | Correctness (15) | Novelty (10) | Combinability (5) | Tổng §8.1 (/100) |
+| Hạng §8.1 | Biến thể | `MAPPED / Tổng` | Trạng thái | II (20) | Runtime (20) | RAM (15) | Scalability (15) | Correctness (15) | Novelty (10) | Combinability (5) | Tổng §8.1 (/100) |
 |---:|---|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|
-| **#1** | `v2_all` | 16/16 | `PROVISIONAL` | 20.0 | 20.0 | 14.1 | 15.0 | 15.0 | 8.5 | 5.0 | **97.6** |
-| **#2** | `v2_cd19` | 16/16 | `PROVISIONAL` | 20.0 | 19.4 | 13.3 | 15.0 | 15.0 | 7.5 | 4.5 | **94.7** |
-| **#3** | `v2_cegar` | 16/16 | `PROVISIONAL` | 20.0 | 17.7 | 15.0 | 15.0 | 15.0 | 8.0 | 4.5 | **95.2** |
-| **#4** | `s2_only` | 16/16 | `PROVISIONAL` | 20.0 | 12.0 | 12.6 | 15.0 | 15.0 | 8.0 | 4.5 | **87.1** |
-| **#5** | `s1_only` | 14/16 | `PROVISIONAL` | 17.5 | 7.3 | 5.1 | 10.5 | 15.0 | 6.5 | 4.0 | **65.9** |
-| **#6** | `c03_d12` | 14/16 | `PROVISIONAL` | 17.5 | 2.0 | 1.4 | 10.5 | 15.0 | 3.0 | 3.0 | **52.4** |
-| **#7** | `v1` | 8/16 | `PROVISIONAL` | 10.0 | 0.2 | 0.2 | 3.0 | 15.0 | 0.0 | 2.0 | **30.4** |
+| **#1** | `v2_all` | 54/54 (100%) | `CONFIRMED` | 20.0 | 20.0 | 14.1 | 15.0 | 15.0 | 8.5 | 5.0 | **97.6** |
+| **#2** | `v2_cegar` | 18/18 (100% R1) | `CONFIRMED_R1` | 20.0 | 17.7 | 15.0 | 15.0 | 15.0 | 8.0 | 4.5 | **95.2** |
+| **#3** | `v2_cd19` | 18/18 (100% R1) | `CONFIRMED_R1` | 20.0 | 19.4 | 13.3 | 15.0 | 15.0 | 7.5 | 4.5 | **94.7** |
+| **#4** | `s2_only` | 54/54 (100%) | `CONFIRMED` | 20.0 | 12.0 | 12.6 | 15.0 | 15.0 | 8.0 | 4.5 | **87.1** |
+| **#5** | `s1_only` | 15/18 (83.3% R1) | `CONFIRMED_R1` | 16.7 | 7.3 | 5.1 | 10.0 | 15.0 | 6.5 | 4.0 | **64.6** |
+| **#6** | `c03_d12` | 45/54 (83.3%) | `CONFIRMED` | 16.7 | 2.0 | 1.4 | 10.0 | 15.0 | 3.0 | 3.0 | **51.1** |
+| **#7** | `v1` | 27/54 (50.0%) | `CONFIRMED` | 10.0 | 0.2 | 0.2 | 3.0 | 15.0 | 0.0 | 2.0 | **30.4** |
 
-- **Biên Pareto (Pareto Frontier trên 16/16 khối giải được):**
-  - **`v2_all`** thống trị về **tốc độ** (`GM_wall / c03_d12 = 0.0992x`, `sha11 A1 = 0.960s`, `56.34 MiB`).
-  - **`v2_cegar`** thống trị về **bộ nhớ đỉnh** (`GM_RAM / c03_d12 = 0.0919x`, `sha11 A1 = 31.25 MiB`, `3.470s`).
-  - **`s2_only`** là **điểm tối giản** (`16/16 MAPPED`, không cần toàn bộ S1/S3, `sha11 A1 = 3.016s`, `166.25 MiB`).
+- **Bổ sung Research V3 (`v3_adaptive`, đo riêng trên `cgra` tại [raw/v3-suite/v3_cgra_suite_results.json](raw/v3-suite/v3_cgra_suite_results.json)):** `18/18 PROVEN_FEASIBLE` (`100%` qua validator), giải cả `sha11 A0` & `A1` (`II=8`, `3.30s`, **`28.84–28.95 MiB`** cgroup peak), đồng thời giữ tốc độ `0.005s–0.142s` trên 5 kernel nhỏ/vừa.
+- **Biên Pareto (Pareto Frontier trên 18/18 cấu hình chuẩn):**
+  - **`v2_all`** thống trị về **tốc độ** (`sha11 A1 = 0.91–0.97s`, `56.3 MiB`; median `0.160s`).
+  - **`v3_adaptive` / `v2_cegar`** thống trị về **bộ nhớ đỉnh** (`sha11 = 28.84–31.25 MiB`, `3.30–3.47s`).
+  - **`s2_only`** là **điểm tối giản** (`54/54 MAPPED`, `sha11 = 2.82–3.07s`, `165.7–168.9 MiB`).
 
 ## 2. Chỉ số sàng lọc phụ trợ (Auxiliary Screening Index — 50/30/20)
 
-Chỉ số phụ trợ dưới đây chỉ dùng để tóm tắt nhanh hiệu năng thô trên Round-1 screening (50% Success + 30% Runtime + 20% RAM), **không** thay thế bảng §8.1 chính thức ở Mục 1:
-
-| Biến thể | `MAPPED / 16` | `OOM` | `GM_wall / c03_d12` | `GM_RAM / c03_d12` | Auxiliary Index (/100) | Thành phần mã đại diện |
-|---|---:|---:|---:|---:|---:|---|
-| `v2_all` | 16/16 | 0 | 0.0992 | 0.0978 | **99.99** | `S1(C01,C02,C04,B02,F01,C06,C07,C10,C12) + S2(D09,D10,D13,D14,D21,K01,K03) + S3(G05)` trên `Glucose3` |
-| `v2_cd19` | 16/16 | 0 | 0.1023 | 0.1033 | **98.04** | Giống `v2_all`, đổi SAT backend sang `CaDiCaL 1.9.5` (`E01`) |
-| `v2_cegar` | 16/16 | 0 | 0.1124 | 0.0919 | **96.49** | Giống `v2_all`, thay bảo toàn eager bằng `D17+I08` Lazy C3 CEGAR |
-| `s2_only` | 16/16 | 0 | 0.1656 | 0.1089 | **85.91** | Cô lập `S2` (`D14+D21` factorized `occ[pe,cycle]` + `K01` streaming) |
-| `s1_only` | 14/16 | 2 | 0.2719 | 0.2686 | **61.98** | Cô lập `S1` (bounds + AC + symmetry; OOM `sha11 A1`) |
-| `c03_d12` | 14/16 | 2 | 1.0000 | 1.0000 | **48.68** | Screen-R1 baseline (`C03` offset + `D12` support tường minh) |
-| `v1` | 8/16 | 8 | 8.3499 | 7.6722 | **25.61** | Baseline Stage 4 gốc (`A05, G01, M01, D01`) |
+Chỉ số phụ trợ dưới đây chỉ dùng để tóm tắt nhanh hiệu năng thô trên screening, **không** thay thế bảng §8.1 chính thức ở Mục 1.
 
 ## Bậc 2 — Kỹ thuật đối chứng hoặc baseline gốc
 
@@ -141,10 +132,10 @@ Chỉ số phụ trợ dưới đây chỉ dùng để tóm tắt nhanh hiệu n
 | `H10` | `A` | `REAL_IMPL` | Bậc 3 (Cohort/Approved) | `APPROVED_FOR_BENCHMARK` |
 | `I08` | `S` | `REAL_IMPL` | Bậc 1 (V2 Core/Ablation) | `PARTIAL_PRODUCTION` |
 | `I01` | `A` | `REAL_IMPL` | Bậc 3 (Cohort/Approved) | `APPROVED_FOR_BENCHMARK` |
-| `I02` | `A` | `FALLBACK_Z3` | Bậc 4 (`FALLBACK_Z3` — MILP) | `APPROVED_FOR_BENCHMARK` |
-| `I03` | `A` | `REAL_IMPL` | Bậc 3 (`solve_cp_backtracking`) | `APPROVED_FOR_BENCHMARK` |
-| `I04` | `A` | `FALLBACK_Z3` | Bậc 4 (`Z3_PB_CP_FALLBACK` — CP-SAT) | `APPROVED_FOR_BENCHMARK` |
-| `I05` | `A` | `REAL_IMPL` | Bậc 3 (`PYSAT_CARDENC` — PB) | `APPROVED_FOR_BENCHMARK` |
+| `I02` | `A` | `FALLBACK_Z3` | Bậc 4 (FALLBACK_Z3) | `APPROVED_FOR_BENCHMARK` |
+| `I03` | `A` | `REAL_IMPL` | Bậc 3 (Cohort/Approved) | `APPROVED_FOR_BENCHMARK` |
+| `I04` | `A` | `FALLBACK_Z3` | Bậc 4 (FALLBACK_Z3) | `APPROVED_FOR_BENCHMARK` |
+| `I05` | `A` | `REAL_IMPL` | Bậc 3 (Cohort/Approved) | `APPROVED_FOR_BENCHMARK` |
 | `I07` | `A` | `REAL_IMPL` | Bậc 3 (Cohort/Approved) | `APPROVED_FOR_BENCHMARK` |
 | `I09` | `A` | `REAL_IMPL` | Bậc 3 (Cohort/Approved) | `APPROVED_FOR_BENCHMARK` |
 | `I10` | `A` | `REAL_IMPL` | Bậc 3 (Cohort/Approved) | `APPROVED_FOR_BENCHMARK` |

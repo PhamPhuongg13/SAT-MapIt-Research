@@ -1,6 +1,8 @@
 {
-  "stage": "FINALIZATION_WAVE_1_REMEDIATION",
-  "vm": "TERMINATED",
-  "verified_utc": "2026-12-15T11:25:00Z",
-  "overall_verdict": "CHANGES_REQUIRED_PARTIAL_COMPLETION"
+  "timestamp": "2026-12-15T13:20:00Z",
+  "vm": "cgra",
+  "vm_status": "TERMINATED",
+  "v2_completed": 270,
+  "v2_not_run": 0,
+  "v3_completed": 51
 }

@@ -1,0 +1,37 @@
+{
+  "examined_ii": [
+    8
+  ],
+  "failure_reason": null,
+  "ii": 8,
+  "inner_elapsed_s": 3.3487331310000172,
+  "lb": 8,
+  "mII": 8,
+  "mappings_blocked": 0,
+  "mappings_tested": 1,
+  "measurement_scope": "input_load_to_adapter_output",
+  "mii": 8,
+  "model": "a0",
+  "per_ii": [
+    {
+      "encode_s": 0.7187131480036442,
+      "horizon": 35,
+      "ii": 8,
+      "mappings_blocked": 0,
+      "primary_variables": 6895,
+      "ra_s": 0.0,
+      "sat": true,
+      "solve_s": 2.5239219009963563,
+      "solver_variables": 24245,
+      "total_clauses": 56298,
+      "total_literals": 364944
+    }
+  ],
+  "proof_claim": "EXACT_MINIMUM_II_BY_REVIEWED_SEARCH",
+  "ra_time_seconds": 0.0,
+  "sat_time_seconds": 2.5239219009963563,
+  "status": "MAPPED",
+  "trial_id": "s6v2-a0-sha11-r0-v2_cegar-01",
+  "ub": 8,
+  "variant": "v2_cegar"
+}

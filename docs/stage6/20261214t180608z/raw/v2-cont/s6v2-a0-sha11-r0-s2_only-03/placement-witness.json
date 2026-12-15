@@ -1,0 +1,155 @@
+{
+  "ii": 8,
+  "placements": [
+    {
+      "cycle": 4,
+      "node": 0,
+      "pe": 8,
+      "time": 36
+    },
+    {
+      "cycle": 4,
+      "node": 1,
+      "pe": 5,
+      "time": 44
+    },
+    {
+      "cycle": 4,
+      "node": 2,
+      "pe": 1,
+      "time": 44
+    },
+    {
+      "cycle": 5,
+      "node": 3,
+      "pe": 13,
+      "time": 45
+    },
+    {
+      "cycle": 0,
+      "node": 4,
+      "pe": 15,
+      "time": 40
+    },
+    {
+      "cycle": 6,
+      "node": 5,
+      "pe": 11,
+      "time": 46
+    },
+    {
+      "cycle": 7,
+      "node": 6,
+      "pe": 15,
+      "time": 47
+    },
+    {
+      "cycle": 7,
+      "node": 7,
+      "pe": 10,
+      "time": 47
+    },
+    {
+      "cycle": 0,
+      "node": 8,
+      "pe": 11,
+      "time": 48
+    },
+    {
+      "cycle": 6,
+      "node": 9,
+      "pe": 12,
+      "time": 46
+    },
+    {
+      "cycle": 7,
+      "node": 10,
+      "pe": 12,
+      "time": 47
+    },
+    {
+      "cycle": 2,
+      "node": 11,
+      "pe": 0,
+      "time": 50
+    },
+    {
+      "cycle": 5,
+      "node": 12,
+      "pe": 11,
+      "time": 45
+    },
+    {
+      "cycle": 2,
+      "node": 13,
+      "pe": 11,
+      "time": 50
+    },
+    {
+      "cycle": 1,
+      "node": 14,
+      "pe": 8,
+      "time": 49
+    },
+    {
+      "cycle": 2,
+      "node": 15,
+      "pe": 12,
+      "time": 50
+    },
+    {
+      "cycle": 3,
+      "node": 16,
+      "pe": 0,
+      "time": 51
+    },
+    {
+      "cycle": 4,
+      "node": 17,
+      "pe": 4,
+      "time": 52
+    },
+    {
+      "cycle": 5,
+      "node": 18,
+      "pe": 7,
+      "time": 53
+    },
+    {
+      "cycle": 5,
+      "node": 19,
+      "pe": 14,
+      "time": 45
+    },
+    {
+      "cycle": 7,
+      "node": 20,
+      "pe": 14,
+      "time": 47
+    },
+    {
+      "cycle": 1,
+      "node": 21,
+      "pe": 14,
+      "time": 49
+    },
+    {
+      "cycle": 1,
+      "node": 22,
+      "pe": 9,
+      "time": 41
+    },
+    {
+      "cycle": 2,
+      "node": 23,
+      "pe": 10,
+      "time": 42
+    },
+    {
+      "cycle": 1,
+      "node": 75,
+      "pe": 11,
+      "time": 41
+    }
+  ]
+}

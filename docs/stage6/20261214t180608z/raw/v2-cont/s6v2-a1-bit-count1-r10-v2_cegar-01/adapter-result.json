@@ -1,0 +1,43 @@
+{
+  "examined_ii": [
+    3
+  ],
+  "failure_reason": null,
+  "ii": 3,
+  "inner_elapsed_s": 0.05696706100002302,
+  "lb": 3,
+  "mII": 3,
+  "mappings_blocked": 0,
+  "mappings_tested": 1,
+  "measurement_scope": "input_load_to_adapter_output",
+  "mii": 3,
+  "model": "a1",
+  "per_ii": [
+    {
+      "encode_s": 0.00242536999985532,
+      "horizon": 6,
+      "ii": 3,
+      "mappings_blocked": 0,
+      "primary_variables": 135,
+      "ra_s": 7.399700007226784e-05,
+      "sat": true,
+      "solve_s": 7.467199998245633e-05,
+      "solver_stats": {
+        "conflicts": 1,
+        "decisions": 159,
+        "propagations": 642,
+        "restarts": 2
+      },
+      "solver_variables": 320,
+      "total_clauses": 634,
+      "total_literals": 2522
+    }
+  ],
+  "proof_claim": "EXACT_MINIMUM_II_BY_REVIEWED_SEARCH",
+  "ra_time_seconds": 7.399700007226784e-05,
+  "sat_time_seconds": 7.467199998245633e-05,
+  "status": "MAPPED",
+  "trial_id": "s6v2-a1-bit-count1-r10-v2_cegar-01",
+  "ub": 3,
+  "variant": "v2_cegar"
+}

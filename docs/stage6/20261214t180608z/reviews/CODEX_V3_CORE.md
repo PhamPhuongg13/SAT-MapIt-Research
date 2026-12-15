@@ -1,0 +1,3 @@
+What this change does: It removes the R9 “shrunk cut” trace metric and strengthens the R9 status-gate assertions. The R7–R10 code and tests are consistent with the stated behaviors.
+
+**PASS.** Both prior R9 findings are fixed: cuts are gated on proven infeasibility and use the G05 conflict clause; tests cover timeout, unknown, feasible, and unproven results. The focused tests pass: **4 passed**. I ran them with `-s -p no:cacheprovider` because pytest’s default capture could not create a temporary file in the read-only environment.

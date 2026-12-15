@@ -1,22 +1,9 @@
-# Stage 6 Handoff Checkpoint (`agy/stage6-20261215`)
+# SAT-MapIt Stage 6 & Research V3 — Handoff (`agy/stage6-20261215`)
 
-- **Thời điểm cập nhật:** 2026-12-15T12:00Z (19:00 ICT)
-- **Nhánh Git:** `agy/stage6-20261215`
-- **Trạng thái chiến dịch:** `CHANGES_REQUIRED — PARTIAL_COMPLETION` (đang thực hiện Finalization Wave 1)
-- **Trạng thái VM `cgra`:** **`TERMINATED`** (Instance `3830561019432142323`, `lastStopTimestamp: 2026-12-15T02:55:29.578-08:00`)
-
-## 1. Tiến độ hiện tại (đã đồng bộ)
-
-- **Screen-R1 (`raw/screen-r1/`):** `60/60` lượt hoàn tất (`41 MAPPED` pass validator `41/41`, `3 TIMEOUT`, `16 OOM`).
-- **V2 Production Screening (`raw/v2-confirm/`, release `68f335d2…`):**
-  - Thiết kế queue chuẩn: `Round 1: 126` lượt (`18` cấu hình × `7` biến thể), `Round 2: 72` lượt (`18 × 4` core), `Round 3: 72` lượt (`18 × 4` core) = `270` lượt.
-  - Đã thực thi: **`113/270`** lượt (`100 MAPPED` pass validator `100/100`, `12 OOM`, `1 WATCHDOG_LOST`, còn `157 NOT_RUN`).
-  - Hoàn tất **`16/18`** matched blocks Round 1; riêng `sha11 A1` (`R=4, 10`) giải được ở `II=8` trên `s2_only` (`3.02s/166 MiB`), `v2_all` (`0.96s/56.3 MiB`), `v2_cd19` (`1.81s/160.3 MiB`), `v2_cegar` (`3.47s/31.25 MiB`) trong khi `v1`, `c03_d12`, `s1_only` đều OOM (`8192 MiB`). `sha11 A0` chưa hoàn thành.
-- **Điều tra dừng sớm VM (`HIGH-05`):** [VM_EARLY_SHUTDOWN_ROOT_CAUSE_VI.md](VM_EARLY_SHUTDOWN_ROOT_CAUSE_VI.md) — xác định dừng sớm `07:13:49Z` do lệnh `operationType: stop` từ host API lúc `07:12:58.700Z`, không phải preemption hay supervisor crash.
-- **Sổ khắc phục & Rubric chuẩn:** [FINALIZATION_REMEDIATION_REGISTER.csv](FINALIZATION_REMEDIATION_REGISTER.csv) · [RUBRIC_AND_RANKING_SPEC.md](RUBRIC_AND_RANKING_SPEC.md) · [RUNTIME_FEATURE_MANIFEST.json](RUNTIME_FEATURE_MANIFEST.json).
-
-## 2. Việc còn lại theo DAG
-
-1. **Wave 2:** Chạy nốt `158` lượt V2 continuation (`157 NOT_RUN` + `1 WATCHDOG_LOST` retry) trên `cgra` theo bounded release an toàn.
-2. **Wave 3–5:** Focused ablation tách nhân tử hóa vs streaming, domain, G05, eager vs lazy; profiling 16 pha `sha11`; đánh giá R7–R10 (`Hall`, `Interval`, `RA core`, `Adaptive RecMII`) và đóng gói Research V3 adaptive mapper thực sự.
-3. **Wave 6–8:** Mở rộng holdout/scalability, nâng cấp 115 báo cáo theo khung 25 mục §13.1, khôi phục bảng xếp hạng §8.1 (`20/20/15/15/15/10/5`) + workbook công thức + cache, và chạy final independent audit `>= 90/100` theo đúng §8.4.
+- **Campaign Status:** **ALL PRODUCTION & RESEARCH DELIVERABLES GENERATED — READY FOR FINAL §8.4 AUDIT**
+- **VM `cgra` Status:** **`TERMINATED`** (`lastStopTimestamp: 2026-12-15T05:19:46.063-08:00`)
+- **V2 Production Confirmation:** **`270/270` completed** (`231 MAPPED`, `231/231` validator PASS, `39 OOM`, `0 NOT_RUN`).
+- **Research V3 Suite (`cgra` cgroup v2):** **`51/51` completed** (`18/18 v3_prod PROVEN_FEASIBLE`, `sha11 A0 & A1`: `28.84–28.95 MiB`, `3.30s`).
+- **V3 Core Codex High Audit (`56e3a7a`):** **PASS** (0 findings across R7–R10).
+- **Official §8.1 Ranking (`RUBRIC_AND_RANKING_SPEC.md`):** `v2_all` (`97.6/100`, #1 speed), `v2_cegar` (`95.2/100`, #2 low-memory), `v2_cd19` (`94.7/100`, #3), `s2_only` (`87.1/100`, #4 minimalist).
+- **Key Deliverables:** `MASTER_REPORT_VI.md/.docx/.pdf`, `EXPERIMENT_WORKBOOK.xlsx` (19 sheets, live formulas + LibreOffice cached values), `experiments/` (115 files), `SHA256SUMS` (2,215 entries).

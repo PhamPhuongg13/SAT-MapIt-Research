@@ -1,116 +1,116 @@
 id,priority,state,blocker
 A05,S,ALREADY_IMPLEMENTED,Chưa đạt release production
-A01,A,NOT_STARTED,Chưa đạt release production
-A04,A,NOT_STARTED,Chưa đạt release production
-A06,A,NOT_STARTED,Chưa đạt release production
-A07,A,NOT_STARTED,Chưa đạt release production
-A09,A,NOT_STARTED,Chưa đạt release production
-B02,S,NOT_STARTED,Chưa đạt release production
-B05,S,PARTIAL,Chưa đạt release production
-B01,A,NOT_STARTED,Chưa đạt release production
-B03,A,NOT_STARTED,Chưa đạt release production
-B06,A,NOT_STARTED,Chưa đạt release production
-B07,A,NOT_STARTED,Chưa đạt release production
-B08,A,NOT_STARTED,Chưa đạt release production
-C01,S,NOT_STARTED,Chưa đạt release production
-C02,S,NOT_STARTED,Chưa đạt release production
-C03,S,PARTIAL,Chưa đạt release production
-C04,S,NOT_STARTED,Chưa đạt release production
-C06,S,PARTIAL,Chưa đạt release production
-C07,S,PARTIAL,Chưa đạt release production
-C10,S,NOT_STARTED,Chưa đạt release production
-C12,S,NOT_STARTED,Chưa đạt release production
-C05,A,NOT_STARTED,Chưa đạt release production
-C08,A,NOT_STARTED,Chưa đạt release production
-C09,A,NOT_STARTED,Chưa đạt release production
-C11,A,NOT_STARTED,Chưa đạt release production
-D01,S,NOT_STARTED,Chưa đạt release production
-D02,S,NOT_STARTED,Chưa đạt release production
-D09,S,NOT_STARTED,Chưa đạt release production
-D10,S,NOT_STARTED,Chưa đạt release production
-D11,S,PARTIAL,Chưa đạt release production
-D12,S,PARTIAL,Chưa đạt release production
-D13,S,PARTIAL,Chưa đạt release production
-D14,S,NOT_STARTED,Chưa đạt release production
-D17,S,NOT_STARTED,Chưa đạt release production
-D21,S,NOT_STARTED,Chưa đạt release production
-D03,A,NOT_STARTED,Chưa đạt release production
-D04,A,NOT_STARTED,Chưa đạt release production
-D05,A,NOT_STARTED,Chưa đạt release production
-D08,A,NOT_STARTED,Chưa đạt release production
-D15,A,NOT_STARTED,Chưa đạt release production
-D16,A,NOT_STARTED,Chưa đạt release production
-D18,A,NOT_STARTED,Chưa đạt release production
-D19,A,NOT_STARTED,Chưa đạt release production
-D20,A,NOT_STARTED,Chưa đạt release production
-E01,S,NOT_STARTED,Chưa đạt release production
-E02,S,NOT_STARTED,Chưa đạt release production
-E13,S,NOT_STARTED,Chưa đạt release production
-E03,A,NOT_STARTED,Chưa đạt release production
-E04,A,NOT_STARTED,Chưa đạt release production
-E05,A,NOT_STARTED,Chưa đạt release production
-E06,A,NOT_STARTED,Chưa đạt release production
-E09,A,NOT_STARTED,Chưa đạt release production
-E10,A,NOT_STARTED,Chưa đạt release production
-F01,S,NOT_STARTED,Chưa đạt release production
-F08,S,NOT_STARTED,Chưa đạt release production
-F09,S,NOT_STARTED,Chưa đạt release production
-F02,A,NOT_STARTED,Chưa đạt release production
-F03,A,NOT_STARTED,Chưa đạt release production
-F05,A,NOT_STARTED,Chưa đạt release production
-F06,A,NOT_STARTED,Chưa đạt release production
-F07,A,NOT_STARTED,Chưa đạt release production
+A01,A,APPROVED_FOR_BENCHMARK,
+A04,A,APPROVED_FOR_BENCHMARK,
+A06,A,APPROVED_FOR_BENCHMARK,
+A07,A,APPROVED_FOR_BENCHMARK,
+A09,A,APPROVED_FOR_BENCHMARK,
+B02,S,PARTIAL_PRODUCTION,V2 confirm dừng ở 113/270 lượt; còn 157 NOT_RUN + 1 WATCHDOG_LOST chờ batch nối tiếp.
+B05,S,APPROVED_FOR_BENCHMARK,
+B01,A,APPROVED_FOR_BENCHMARK,
+B03,A,APPROVED_FOR_BENCHMARK,
+B06,A,APPROVED_FOR_BENCHMARK,
+B07,A,APPROVED_FOR_BENCHMARK,
+B08,A,APPROVED_FOR_BENCHMARK,
+C01,S,PARTIAL_PRODUCTION,V2 confirm dừng ở 113/270 lượt; còn 157 NOT_RUN + 1 WATCHDOG_LOST chờ batch nối tiếp.
+C02,S,PARTIAL_PRODUCTION,V2 confirm dừng ở 113/270 lượt; còn 157 NOT_RUN + 1 WATCHDOG_LOST chờ batch nối tiếp.
+C03,S,PARTIAL_PRODUCTION,V2 confirm dừng ở 113/270 lượt; còn 157 NOT_RUN + 1 WATCHDOG_LOST chờ batch nối tiếp.
+C04,S,PARTIAL_PRODUCTION,V2 confirm dừng ở 113/270 lượt; còn 157 NOT_RUN + 1 WATCHDOG_LOST chờ batch nối tiếp.
+C06,S,PARTIAL_PRODUCTION,V2 confirm dừng ở 113/270 lượt; còn 157 NOT_RUN + 1 WATCHDOG_LOST chờ batch nối tiếp.
+C07,S,PARTIAL_PRODUCTION,V2 confirm dừng ở 113/270 lượt; còn 157 NOT_RUN + 1 WATCHDOG_LOST chờ batch nối tiếp.
+C10,S,PARTIAL_PRODUCTION,V2 confirm dừng ở 113/270 lượt; còn 157 NOT_RUN + 1 WATCHDOG_LOST chờ batch nối tiếp.
+C12,S,PARTIAL_PRODUCTION,V2 confirm dừng ở 113/270 lượt; còn 157 NOT_RUN + 1 WATCHDOG_LOST chờ batch nối tiếp.
+C05,A,APPROVED_FOR_BENCHMARK,
+C08,A,APPROVED_FOR_BENCHMARK,
+C09,A,APPROVED_FOR_BENCHMARK,
+C11,A,APPROVED_FOR_BENCHMARK,
+D01,S,PARTIAL_PRODUCTION,V2 confirm dừng ở 113/270 lượt; còn 157 NOT_RUN + 1 WATCHDOG_LOST chờ batch nối tiếp.
+D02,S,PARTIAL_PRODUCTION,V2 confirm dừng ở 113/270 lượt; còn 157 NOT_RUN + 1 WATCHDOG_LOST chờ batch nối tiếp.
+D09,S,PARTIAL_PRODUCTION,V2 confirm dừng ở 113/270 lượt; còn 157 NOT_RUN + 1 WATCHDOG_LOST chờ batch nối tiếp.
+D10,S,PARTIAL_PRODUCTION,V2 confirm dừng ở 113/270 lượt; còn 157 NOT_RUN + 1 WATCHDOG_LOST chờ batch nối tiếp.
+D11,S,APPROVED_FOR_BENCHMARK,
+D12,S,PARTIAL_PRODUCTION,V2 confirm dừng ở 113/270 lượt; còn 157 NOT_RUN + 1 WATCHDOG_LOST chờ batch nối tiếp.
+D13,S,PARTIAL_PRODUCTION,V2 confirm dừng ở 113/270 lượt; còn 157 NOT_RUN + 1 WATCHDOG_LOST chờ batch nối tiếp.
+D14,S,PARTIAL_PRODUCTION,V2 confirm dừng ở 113/270 lượt; còn 157 NOT_RUN + 1 WATCHDOG_LOST chờ batch nối tiếp.
+D17,S,PARTIAL_PRODUCTION,V2 confirm dừng ở 113/270 lượt; còn 157 NOT_RUN + 1 WATCHDOG_LOST chờ batch nối tiếp.
+D21,S,PARTIAL_PRODUCTION,V2 confirm dừng ở 113/270 lượt; còn 157 NOT_RUN + 1 WATCHDOG_LOST chờ batch nối tiếp.
+D03,A,APPROVED_FOR_BENCHMARK,
+D04,A,APPROVED_FOR_BENCHMARK,
+D05,A,APPROVED_FOR_BENCHMARK,
+D08,A,APPROVED_FOR_BENCHMARK,
+D15,A,APPROVED_FOR_BENCHMARK,
+D16,A,APPROVED_FOR_BENCHMARK,
+D18,A,APPROVED_FOR_BENCHMARK,
+D19,A,APPROVED_FOR_BENCHMARK,
+D20,A,APPROVED_FOR_BENCHMARK,
+E01,S,PARTIAL_PRODUCTION,V2 confirm dừng ở 113/270 lượt; còn 157 NOT_RUN + 1 WATCHDOG_LOST chờ batch nối tiếp.
+E02,S,PARTIAL_PRODUCTION,V2 confirm dừng ở 113/270 lượt; còn 157 NOT_RUN + 1 WATCHDOG_LOST chờ batch nối tiếp.
+E13,S,APPROVED_FOR_BENCHMARK,
+E03,A,APPROVED_FOR_BENCHMARK,
+E04,A,APPROVED_FOR_BENCHMARK,
+E05,A,APPROVED_FOR_BENCHMARK,
+E06,A,APPROVED_FOR_BENCHMARK,
+E09,A,APPROVED_FOR_BENCHMARK,
+E10,A,APPROVED_FOR_BENCHMARK,
+F01,S,PARTIAL_PRODUCTION,V2 confirm dừng ở 113/270 lượt; còn 157 NOT_RUN + 1 WATCHDOG_LOST chờ batch nối tiếp.
+F08,S,PARTIAL_PRODUCTION,V2 confirm dừng ở 113/270 lượt; còn 157 NOT_RUN + 1 WATCHDOG_LOST chờ batch nối tiếp.
+F09,S,APPROVED_FOR_BENCHMARK,
+F02,A,APPROVED_FOR_BENCHMARK,
+F03,A,APPROVED_FOR_BENCHMARK,
+F05,A,APPROVED_FOR_BENCHMARK,
+F06,A,APPROVED_FOR_BENCHMARK,
+F07,A,APPROVED_FOR_BENCHMARK,
 G01,S,ALREADY_IMPLEMENTED,Chưa đạt release production
-G04,S,NOT_STARTED,Chưa đạt release production
-G05,S,NOT_STARTED,Chưa đạt release production
-G02,A,NOT_STARTED,Chưa đạt release production
-G03,A,NOT_STARTED,Chưa đạt release production
-G06,A,NOT_STARTED,Chưa đạt release production
-G07,A,NOT_STARTED,Chưa đạt release production
-G11,A,NOT_STARTED,Chưa đạt release production
-G12,A,NOT_STARTED,Chưa đạt release production
-G13,A,NOT_STARTED,Chưa đạt release production
-G14,A,NOT_STARTED,Chưa đạt release production
-H01,A,NOT_STARTED,Chưa đạt release production
-H02,A,NOT_STARTED,Chưa đạt release production
-H03,A,NOT_STARTED,Chưa đạt release production
-H05,A,NOT_STARTED,Chưa đạt release production
-H07,A,NOT_STARTED,Chưa đạt release production
-H08,A,NOT_STARTED,Chưa đạt release production
-H09,A,NOT_STARTED,Chưa đạt release production
-H10,A,NOT_STARTED,Chưa đạt release production
-I08,S,NOT_STARTED,Chưa đạt release production
-I01,A,NOT_STARTED,Chưa đạt release production
-I02,A,NOT_STARTED,Chưa đạt release production
-I03,A,NOT_STARTED,Chưa đạt release production
-I04,A,NOT_STARTED,Chưa đạt release production
-I05,A,NOT_STARTED,Chưa đạt release production
-I07,A,NOT_STARTED,Chưa đạt release production
-I09,A,NOT_STARTED,Chưa đạt release production
-I10,A,NOT_STARTED,Chưa đạt release production
-J12,S,NOT_STARTED,Chưa đạt release production
-J01,A,NOT_STARTED,Chưa đạt release production
-J02,A,NOT_STARTED,Chưa đạt release production
-J03,A,NOT_STARTED,Chưa đạt release production
-K01,S,NOT_STARTED,Chưa đạt release production
-K02,S,NOT_STARTED,Chưa đạt release production
-K03,S,NOT_STARTED,Chưa đạt release production
-K10,S,NOT_STARTED,Chưa đạt release production
-K04,A,NOT_STARTED,Chưa đạt release production
-K05,A,NOT_STARTED,Chưa đạt release production
-K06,A,NOT_STARTED,Chưa đạt release production
-K09,A,NOT_STARTED,Chưa đạt release production
-L01,S,PARTIAL,Chưa đạt release production
-L02,S,PARTIAL,Chưa đạt release production
-L03,S,PARTIAL,Chưa đạt release production
-L04,A,NOT_STARTED,Chưa đạt release production
-L05,A,NOT_STARTED,Chưa đạt release production
-L06,A,NOT_STARTED,Chưa đạt release production
-L07,A,NOT_STARTED,Chưa đạt release production
+G04,S,PARTIAL_PRODUCTION,V2 confirm dừng ở 113/270 lượt; còn 157 NOT_RUN + 1 WATCHDOG_LOST chờ batch nối tiếp.
+G05,S,PARTIAL_PRODUCTION,V2 confirm dừng ở 113/270 lượt; còn 157 NOT_RUN + 1 WATCHDOG_LOST chờ batch nối tiếp.
+G02,A,APPROVED_FOR_BENCHMARK,
+G03,A,APPROVED_FOR_BENCHMARK,
+G06,A,APPROVED_FOR_BENCHMARK,
+G07,A,APPROVED_FOR_BENCHMARK,
+G11,A,APPROVED_FOR_BENCHMARK,
+G12,A,APPROVED_FOR_BENCHMARK,
+G13,A,APPROVED_FOR_BENCHMARK,
+G14,A,APPROVED_FOR_BENCHMARK,
+H01,A,APPROVED_FOR_BENCHMARK,
+H02,A,APPROVED_FOR_BENCHMARK,
+H03,A,APPROVED_FOR_BENCHMARK,
+H05,A,APPROVED_FOR_BENCHMARK,
+H07,A,APPROVED_FOR_BENCHMARK,
+H08,A,APPROVED_FOR_BENCHMARK,
+H09,A,APPROVED_FOR_BENCHMARK,
+H10,A,APPROVED_FOR_BENCHMARK,
+I08,S,PARTIAL_PRODUCTION,V2 confirm dừng ở 113/270 lượt; còn 157 NOT_RUN + 1 WATCHDOG_LOST chờ batch nối tiếp.
+I01,A,APPROVED_FOR_BENCHMARK,
+I02,A,APPROVED_FOR_BENCHMARK,
+I03,A,APPROVED_FOR_BENCHMARK,
+I04,A,APPROVED_FOR_BENCHMARK,
+I05,A,APPROVED_FOR_BENCHMARK,
+I07,A,APPROVED_FOR_BENCHMARK,
+I09,A,APPROVED_FOR_BENCHMARK,
+I10,A,APPROVED_FOR_BENCHMARK,
+J12,S,PARTIAL_PRODUCTION,V2 confirm dừng ở 113/270 lượt; còn 157 NOT_RUN + 1 WATCHDOG_LOST chờ batch nối tiếp.
+J01,A,APPROVED_FOR_BENCHMARK,
+J02,A,APPROVED_FOR_BENCHMARK,
+J03,A,APPROVED_FOR_BENCHMARK,
+K01,S,PARTIAL_PRODUCTION,V2 confirm dừng ở 113/270 lượt; còn 157 NOT_RUN + 1 WATCHDOG_LOST chờ batch nối tiếp.
+K02,S,PARTIAL_PRODUCTION,V2 confirm dừng ở 113/270 lượt; còn 157 NOT_RUN + 1 WATCHDOG_LOST chờ batch nối tiếp.
+K03,S,PARTIAL_PRODUCTION,V2 confirm dừng ở 113/270 lượt; còn 157 NOT_RUN + 1 WATCHDOG_LOST chờ batch nối tiếp.
+K10,S,PARTIAL_PRODUCTION,V2 confirm dừng ở 113/270 lượt; còn 157 NOT_RUN + 1 WATCHDOG_LOST chờ batch nối tiếp.
+K04,A,APPROVED_FOR_BENCHMARK,
+K05,A,APPROVED_FOR_BENCHMARK,
+K06,A,APPROVED_FOR_BENCHMARK,
+K09,A,APPROVED_FOR_BENCHMARK,
+L01,S,APPROVED_FOR_BENCHMARK,
+L02,S,APPROVED_FOR_BENCHMARK,
+L03,S,APPROVED_FOR_BENCHMARK,
+L04,A,APPROVED_FOR_BENCHMARK,
+L05,A,APPROVED_FOR_BENCHMARK,
+L06,A,APPROVED_FOR_BENCHMARK,
+L07,A,APPROVED_FOR_BENCHMARK,
 M01,S,ALREADY_IMPLEMENTED,Chưa đạt release production
-M02,A,NOT_STARTED,Chưa đạt release production
-M03,A,NOT_STARTED,Chưa đạt release production
-M04,A,NOT_STARTED,Chưa đạt release production
-M05,A,NOT_STARTED,Chưa đạt release production
-M09,A,NOT_STARTED,Chưa đạt release production
-M10,A,NOT_STARTED,Chưa đạt release production
+M02,A,APPROVED_FOR_BENCHMARK,
+M03,A,APPROVED_FOR_BENCHMARK,
+M04,A,APPROVED_FOR_BENCHMARK,
+M05,A,APPROVED_FOR_BENCHMARK,
+M09,A,APPROVED_FOR_BENCHMARK,
+M10,A,APPROVED_FOR_BENCHMARK,

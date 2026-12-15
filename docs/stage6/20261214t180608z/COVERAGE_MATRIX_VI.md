@@ -2,46 +2,46 @@
 
 - **Tổng số mã S/A kiểm tra:** `115/115` (`0` mã thiếu code).
 - **Phân loại implementation (`impl_kind`):** `{'EXISTING_BASELINE': 4, 'REAL_IMPL': 106, 'FALLBACK_Z3': 2, 'PHYSICAL_PARTIAL': 3}`.
-- **Phân loại bằng chứng thực nghiệm (`production_evidence`):** `{'V2_PARTIAL_AND_SCREEN_R1': 4, 'UNIT_OR_ORACLE_ONLY': 81, 'V2_CONFIRMED_PARTIAL_QUEUE': 29, 'PILOT_ONLY': 1}`.
+- **Phân loại bằng chứng thực nghiệm (`production_evidence`):** `{'V2_FULL_AND_SCREEN_R1': 4, 'UNIT_OR_ORACLE_ONLY': 81, 'V2_CONFIRMED_FULL_QUEUE_270': 29, 'PILOT_ONLY': 1}`.
 - **Lưu ý trung thực:** `I02`, `I04` dùng `FALLBACK_Z3` (`I02=Z3_MILP_FALLBACK`, `I04=Z3_PB_CP_FALLBACK` do thiếu `scipy`/`ortools`; còn `I03` là `solve_cp_backtracking` Python và `I05` là `solve_pb_fixed_ii` qua `PYSAT_CARDENC`); `L01–L03` là `PHYSICAL_PARTIAL` (tách tầng khỏi `A0`/`A1`). Không mã nào được xem là hoàn tất thực nghiệm chỉ nhờ unit test PASS.
 
 | ID | Loại ưu tiên | impl_kind | Module | Test file | Gate | Production evidence |
 |---|---|---|---|---|---|---|
-| `A05` | `S` | `EXISTING_BASELINE` | `src/minimum_ii_domain.py` | `tests/minimum_ii/test_stage6_s1_domain.py` | `BASELINE_VERIFIED` | `V2_PARTIAL_AND_SCREEN_R1` |
+| `A05` | `S` | `EXISTING_BASELINE` | `src/minimum_ii_domain.py` | `tests/minimum_ii/test_stage6_s1_domain.py` | `BASELINE_VERIFIED` | `V2_FULL_AND_SCREEN_R1` |
 | `A01` | `A` | `REAL_IMPL` | `src/cgra_a_wave1_stage6.py` | `tests/minimum_ii/test_stage6_a_wave12.py` | `CODEX_P0_FIXED_P0_01` | `UNIT_OR_ORACLE_ONLY` |
 | `A04` | `A` | `REAL_IMPL` | `src/cgra_a_wave1_stage6.py` | `tests/minimum_ii/test_stage6_a_wave12.py` | `CODEX_P0_FIXED_P0_01` | `UNIT_OR_ORACLE_ONLY` |
 | `A06` | `A` | `REAL_IMPL` | `src/cgra_a_wave1_stage6.py` | `tests/minimum_ii/test_stage6_a_wave12.py` | `CODEX_P0_FIXED_P0_01` | `UNIT_OR_ORACLE_ONLY` |
 | `A07` | `A` | `REAL_IMPL` | `src/cgra_a_wave1_stage6.py` | `tests/minimum_ii/test_stage6_a_wave12.py` | `CODEX_P0_FIXED_P0_01` | `UNIT_OR_ORACLE_ONLY` |
 | `A09` | `A` | `REAL_IMPL` | `src/cgra_a_wave1_stage6.py` | `tests/minimum_ii/test_stage6_a_wave12.py` | `CODEX_P0_FIXED_P0_01` | `UNIT_OR_ORACLE_ONLY` |
-| `B02` | `S` | `REAL_IMPL` | `src/cgra_domain_stage6.py` | `tests/minimum_ii/test_stage6_s1_domain.py` | `CODEX_P2_SOUND_AND_V2_96` | `V2_CONFIRMED_PARTIAL_QUEUE` |
+| `B02` | `S` | `REAL_IMPL` | `src/cgra_domain_stage6.py` | `tests/minimum_ii/test_stage6_s1_domain.py` | `CODEX_P2_SOUND_AND_V2_96` | `V2_CONFIRMED_FULL_QUEUE_270` |
 | `B05` | `S` | `REAL_IMPL` | `src/cgra_min_ii_verified.py` | `tests/minimum_ii/test_stage6_s1_domain.py` | `APPROVED_S1_S4_REV` | `PILOT_ONLY` |
 | `B01` | `A` | `REAL_IMPL` | `src/cgra_a_wave1_stage6.py` | `tests/minimum_ii/test_stage6_a_wave12.py` | `CODEX_P0_FIXED_P0_01` | `UNIT_OR_ORACLE_ONLY` |
 | `B03` | `A` | `REAL_IMPL` | `src/cgra_a_wave1_stage6.py` | `tests/minimum_ii/test_stage6_a_wave12.py` | `CODEX_P0_FIXED_P0_01` | `UNIT_OR_ORACLE_ONLY` |
 | `B06` | `A` | `REAL_IMPL` | `src/cgra_a_wave1_stage6.py` | `tests/minimum_ii/test_stage6_a_wave12.py` | `CODEX_P0_FIXED_P0_01` | `UNIT_OR_ORACLE_ONLY` |
 | `B07` | `A` | `REAL_IMPL` | `src/cgra_a_wave1_stage6.py` | `tests/minimum_ii/test_stage6_a_wave12.py` | `CODEX_P0_FIXED_P0_01` | `UNIT_OR_ORACLE_ONLY` |
 | `B08` | `A` | `REAL_IMPL` | `src/cgra_a_wave1_stage6.py` | `tests/minimum_ii/test_stage6_a_wave12.py` | `CODEX_P0_FIXED_P0_01` | `UNIT_OR_ORACLE_ONLY` |
-| `C01` | `S` | `REAL_IMPL` | `src/cgra_domain_stage6.py` | `tests/minimum_ii/test_stage6_s1_domain.py` | `CODEX_P2_SOUND_AND_V2_96` | `V2_CONFIRMED_PARTIAL_QUEUE` |
-| `C02` | `S` | `REAL_IMPL` | `src/cgra_domain_stage6.py` | `tests/minimum_ii/test_stage6_s1_domain.py` | `CODEX_P2_SOUND_AND_V2_96` | `V2_CONFIRMED_PARTIAL_QUEUE` |
-| `C03` | `S` | `EXISTING_BASELINE` | `src/minimum_ii_domain.py` | `tests/minimum_ii/test_stage6_s1_domain.py` | `G0_G5_APPROVED_V2_96` | `V2_PARTIAL_AND_SCREEN_R1` |
-| `C04` | `S` | `REAL_IMPL` | `src/cgra_domain_stage6.py` | `tests/minimum_ii/test_stage6_s1_domain.py` | `CODEX_P2_SOUND_AND_V2_96` | `V2_CONFIRMED_PARTIAL_QUEUE` |
-| `C06` | `S` | `REAL_IMPL` | `src/cgra_propagation_stage6.py` | `tests/minimum_ii/test_stage6_propagation.py` | `G0_G5_APPROVED_V2_96` | `V2_CONFIRMED_PARTIAL_QUEUE` |
-| `C07` | `S` | `REAL_IMPL` | `src/cgra_propagation_stage6.py` | `tests/minimum_ii/test_stage6_propagation.py` | `G0_G5_APPROVED_V2_96` | `V2_CONFIRMED_PARTIAL_QUEUE` |
-| `C10` | `S` | `REAL_IMPL` | `src/cgra_domain_stage6.py` | `tests/minimum_ii/test_stage6_s1_domain.py` | `CODEX_P2_SOUND_AND_V2_96` | `V2_CONFIRMED_PARTIAL_QUEUE` |
-| `C12` | `S` | `REAL_IMPL` | `src/cgra_domain_stage6.py` | `tests/minimum_ii/test_stage6_s1_domain.py` | `CODEX_P2_SOUND_AND_V2_96` | `V2_CONFIRMED_PARTIAL_QUEUE` |
+| `C01` | `S` | `REAL_IMPL` | `src/cgra_domain_stage6.py` | `tests/minimum_ii/test_stage6_s1_domain.py` | `CODEX_P2_SOUND_AND_V2_96` | `V2_CONFIRMED_FULL_QUEUE_270` |
+| `C02` | `S` | `REAL_IMPL` | `src/cgra_domain_stage6.py` | `tests/minimum_ii/test_stage6_s1_domain.py` | `CODEX_P2_SOUND_AND_V2_96` | `V2_CONFIRMED_FULL_QUEUE_270` |
+| `C03` | `S` | `EXISTING_BASELINE` | `src/minimum_ii_domain.py` | `tests/minimum_ii/test_stage6_s1_domain.py` | `G0_G5_APPROVED_V2_96` | `V2_FULL_AND_SCREEN_R1` |
+| `C04` | `S` | `REAL_IMPL` | `src/cgra_domain_stage6.py` | `tests/minimum_ii/test_stage6_s1_domain.py` | `CODEX_P2_SOUND_AND_V2_96` | `V2_CONFIRMED_FULL_QUEUE_270` |
+| `C06` | `S` | `REAL_IMPL` | `src/cgra_propagation_stage6.py` | `tests/minimum_ii/test_stage6_propagation.py` | `G0_G5_APPROVED_V2_96` | `V2_CONFIRMED_FULL_QUEUE_270` |
+| `C07` | `S` | `REAL_IMPL` | `src/cgra_propagation_stage6.py` | `tests/minimum_ii/test_stage6_propagation.py` | `G0_G5_APPROVED_V2_96` | `V2_CONFIRMED_FULL_QUEUE_270` |
+| `C10` | `S` | `REAL_IMPL` | `src/cgra_domain_stage6.py` | `tests/minimum_ii/test_stage6_s1_domain.py` | `CODEX_P2_SOUND_AND_V2_96` | `V2_CONFIRMED_FULL_QUEUE_270` |
+| `C12` | `S` | `REAL_IMPL` | `src/cgra_domain_stage6.py` | `tests/minimum_ii/test_stage6_s1_domain.py` | `CODEX_P2_SOUND_AND_V2_96` | `V2_CONFIRMED_FULL_QUEUE_270` |
 | `C05` | `A` | `REAL_IMPL` | `src/cgra_a_wave1_stage6.py` | `tests/minimum_ii/test_stage6_a_wave12.py` | `CODEX_P0_FIXED_P0_01` | `UNIT_OR_ORACLE_ONLY` |
 | `C08` | `A` | `REAL_IMPL` | `src/cgra_a_wave1_stage6.py` | `tests/minimum_ii/test_stage6_a_wave12.py` | `CODEX_P0_FIXED_P0_01` | `UNIT_OR_ORACLE_ONLY` |
 | `C09` | `A` | `REAL_IMPL` | `src/cgra_a_wave1_stage6.py` | `tests/minimum_ii/test_stage6_a_wave12.py` | `CODEX_P0_FIXED_P0_01` | `UNIT_OR_ORACLE_ONLY` |
 | `C11` | `A` | `REAL_IMPL` | `src/cgra_a_wave1_stage6.py` | `tests/minimum_ii/test_stage6_a_wave12.py` | `CODEX_P0_FIXED_P0_01` | `UNIT_OR_ORACLE_ONLY` |
-| `D01` | `S` | `REAL_IMPL` | `src/cgra_encoding_stage6.py` | `tests/minimum_ii/test_stage6_s2_encoding.py` | `G0_G5_APPROVED_V2_96` | `V2_CONFIRMED_PARTIAL_QUEUE` |
-| `D02` | `S` | `REAL_IMPL` | `src/cgra_encoding_stage6.py` | `tests/minimum_ii/test_stage6_s2_encoding.py` | `G0_G5_APPROVED_V2_96` | `V2_CONFIRMED_PARTIAL_QUEUE` |
-| `D09` | `S` | `REAL_IMPL` | `src/cgra_encoding_stage6.py` | `tests/minimum_ii/test_stage6_s2_encoding.py` | `G0_G5_APPROVED_V2_96` | `V2_CONFIRMED_PARTIAL_QUEUE` |
-| `D10` | `S` | `REAL_IMPL` | `src/cgra_encoding_stage6.py` | `tests/minimum_ii/test_stage6_s2_encoding.py` | `CODEX_P2_SOUND_AND_V2_96` | `V2_CONFIRMED_PARTIAL_QUEUE` |
+| `D01` | `S` | `REAL_IMPL` | `src/cgra_encoding_stage6.py` | `tests/minimum_ii/test_stage6_s2_encoding.py` | `G0_G5_APPROVED_V2_96` | `V2_CONFIRMED_FULL_QUEUE_270` |
+| `D02` | `S` | `REAL_IMPL` | `src/cgra_encoding_stage6.py` | `tests/minimum_ii/test_stage6_s2_encoding.py` | `G0_G5_APPROVED_V2_96` | `V2_CONFIRMED_FULL_QUEUE_270` |
+| `D09` | `S` | `REAL_IMPL` | `src/cgra_encoding_stage6.py` | `tests/minimum_ii/test_stage6_s2_encoding.py` | `G0_G5_APPROVED_V2_96` | `V2_CONFIRMED_FULL_QUEUE_270` |
+| `D10` | `S` | `REAL_IMPL` | `src/cgra_encoding_stage6.py` | `tests/minimum_ii/test_stage6_s2_encoding.py` | `CODEX_P2_SOUND_AND_V2_96` | `V2_CONFIRMED_FULL_QUEUE_270` |
 | `D11` | `S` | `REAL_IMPL` | `src/cgra_encoding_stage6.py` | `tests/minimum_ii/test_stage6_s2_encoding.py` | `APPROVED_S1_S4_REV` | `UNIT_OR_ORACLE_ONLY` |
-| `D12` | `S` | `REAL_IMPL` | `src/cgra_encoding_stage6.py` | `tests/minimum_ii/test_stage6_s2_encoding.py` | `G0_G5_APPROVED_V2_96` | `V2_CONFIRMED_PARTIAL_QUEUE` |
-| `D13` | `S` | `REAL_IMPL` | `src/cgra_encoding_stage6.py` | `tests/minimum_ii/test_stage6_s2_encoding.py` | `APPROVED_S1_S4_REV` | `V2_CONFIRMED_PARTIAL_QUEUE` |
-| `D14` | `S` | `REAL_IMPL` | `src/cgra_encoding_stage6.py` | `tests/minimum_ii/test_stage6_s2_encoding.py` | `CODEX_P2_SOUND_AND_V2_96` | `V2_CONFIRMED_PARTIAL_QUEUE` |
-| `D17` | `S` | `REAL_IMPL` | `src/cgra_encoding_stage6.py` | `tests/minimum_ii/test_stage6_s2_encoding.py` | `CODEX_P2_FIXED_P2_1` | `V2_CONFIRMED_PARTIAL_QUEUE` |
-| `D21` | `S` | `REAL_IMPL` | `src/cgra_encoding_stage6.py` | `tests/minimum_ii/test_stage6_s2_encoding.py` | `CODEX_P2_SOUND_AND_V2_96` | `V2_CONFIRMED_PARTIAL_QUEUE` |
+| `D12` | `S` | `REAL_IMPL` | `src/cgra_encoding_stage6.py` | `tests/minimum_ii/test_stage6_s2_encoding.py` | `G0_G5_APPROVED_V2_96` | `V2_CONFIRMED_FULL_QUEUE_270` |
+| `D13` | `S` | `REAL_IMPL` | `src/cgra_encoding_stage6.py` | `tests/minimum_ii/test_stage6_s2_encoding.py` | `APPROVED_S1_S4_REV` | `V2_CONFIRMED_FULL_QUEUE_270` |
+| `D14` | `S` | `REAL_IMPL` | `src/cgra_encoding_stage6.py` | `tests/minimum_ii/test_stage6_s2_encoding.py` | `CODEX_P2_SOUND_AND_V2_96` | `V2_CONFIRMED_FULL_QUEUE_270` |
+| `D17` | `S` | `REAL_IMPL` | `src/cgra_encoding_stage6.py` | `tests/minimum_ii/test_stage6_s2_encoding.py` | `CODEX_P2_FIXED_P2_1` | `V2_CONFIRMED_FULL_QUEUE_270` |
+| `D21` | `S` | `REAL_IMPL` | `src/cgra_encoding_stage6.py` | `tests/minimum_ii/test_stage6_s2_encoding.py` | `CODEX_P2_SOUND_AND_V2_96` | `V2_CONFIRMED_FULL_QUEUE_270` |
 | `D03` | `A` | `REAL_IMPL` | `src/cgra_a_wave2_stage6.py` | `tests/minimum_ii/test_stage6_a_wave12.py` | `APPROVED_A_WAVE2_REV` | `UNIT_OR_ORACLE_ONLY` |
 | `D04` | `A` | `REAL_IMPL` | `src/cgra_a_wave2_stage6.py` | `tests/minimum_ii/test_stage6_a_wave12.py` | `APPROVED_A_WAVE2_REV` | `UNIT_OR_ORACLE_ONLY` |
 | `D05` | `A` | `REAL_IMPL` | `src/cgra_a_wave2_stage6.py` | `tests/minimum_ii/test_stage6_a_wave12.py` | `APPROVED_A_WAVE2_REV` | `UNIT_OR_ORACLE_ONLY` |
@@ -51,8 +51,8 @@
 | `D18` | `A` | `REAL_IMPL` | `src/cgra_a_wave2_stage6.py` | `tests/minimum_ii/test_stage6_a_wave12.py` | `APPROVED_A_WAVE2_REV` | `UNIT_OR_ORACLE_ONLY` |
 | `D19` | `A` | `REAL_IMPL` | `src/cgra_a_wave2_stage6.py` | `tests/minimum_ii/test_stage6_a_wave12.py` | `APPROVED_A_WAVE2_REV` | `UNIT_OR_ORACLE_ONLY` |
 | `D20` | `A` | `REAL_IMPL` | `src/cgra_a_wave2_stage6.py` | `tests/minimum_ii/test_stage6_a_wave12.py` | `APPROVED_A_WAVE2_REV` | `UNIT_OR_ORACLE_ONLY` |
-| `E01` | `S` | `REAL_IMPL` | `src/cgra_search_stage6.py` | `tests/minimum_ii/test_stage6_s3_search_ra.py` | `G0_G5_APPROVED_V2_96` | `V2_CONFIRMED_PARTIAL_QUEUE` |
-| `E02` | `S` | `REAL_IMPL` | `src/cgra_search_stage6.py` | `tests/minimum_ii/test_stage6_s3_search_ra.py` | `APPROVED_S1_S4_REV` | `V2_CONFIRMED_PARTIAL_QUEUE` |
+| `E01` | `S` | `REAL_IMPL` | `src/cgra_search_stage6.py` | `tests/minimum_ii/test_stage6_s3_search_ra.py` | `G0_G5_APPROVED_V2_96` | `V2_CONFIRMED_FULL_QUEUE_270` |
+| `E02` | `S` | `REAL_IMPL` | `src/cgra_search_stage6.py` | `tests/minimum_ii/test_stage6_s3_search_ra.py` | `APPROVED_S1_S4_REV` | `V2_CONFIRMED_FULL_QUEUE_270` |
 | `E13` | `S` | `REAL_IMPL` | `src/cgra_search_stage6.py` | `tests/minimum_ii/test_stage6_s3_search_ra.py` | `APPROVED_S1_S4_REV` | `UNIT_OR_ORACLE_ONLY` |
 | `E03` | `A` | `REAL_IMPL` | `src/cgra_a_wave2_stage6.py` | `tests/minimum_ii/test_stage6_a_wave12.py` | `APPROVED_A_WAVE2_REV` | `UNIT_OR_ORACLE_ONLY` |
 | `E04` | `A` | `REAL_IMPL` | `src/cgra_a_wave2_stage6.py` | `tests/minimum_ii/test_stage6_a_wave12.py` | `APPROVED_A_WAVE2_REV` | `UNIT_OR_ORACLE_ONLY` |
@@ -60,17 +60,17 @@
 | `E06` | `A` | `REAL_IMPL` | `src/cgra_a_wave2_stage6.py` | `tests/minimum_ii/test_stage6_a_wave12.py` | `APPROVED_A_WAVE2_REV` | `UNIT_OR_ORACLE_ONLY` |
 | `E09` | `A` | `REAL_IMPL` | `src/cgra_a_wave2_stage6.py` | `tests/minimum_ii/test_stage6_a_wave12.py` | `APPROVED_A_WAVE2_REV` | `UNIT_OR_ORACLE_ONLY` |
 | `E10` | `A` | `REAL_IMPL` | `src/cgra_a_wave2_stage6.py` | `tests/minimum_ii/test_stage6_a_wave12.py` | `APPROVED_A_WAVE2_REV` | `UNIT_OR_ORACLE_ONLY` |
-| `F01` | `S` | `REAL_IMPL` | `src/cgra_domain_stage6.py` | `tests/minimum_ii/test_stage6_s1_domain.py` | `CODEX_P2_SOUND_AND_V2_96` | `V2_CONFIRMED_PARTIAL_QUEUE` |
-| `F08` | `S` | `REAL_IMPL` | `src/cgra_search_stage6.py` | `tests/minimum_ii/test_stage6_s3_search_ra.py` | `APPROVED_S1_S4_REV` | `V2_CONFIRMED_PARTIAL_QUEUE` |
+| `F01` | `S` | `REAL_IMPL` | `src/cgra_domain_stage6.py` | `tests/minimum_ii/test_stage6_s1_domain.py` | `CODEX_P2_SOUND_AND_V2_96` | `V2_CONFIRMED_FULL_QUEUE_270` |
+| `F08` | `S` | `REAL_IMPL` | `src/cgra_search_stage6.py` | `tests/minimum_ii/test_stage6_s3_search_ra.py` | `APPROVED_S1_S4_REV` | `V2_CONFIRMED_FULL_QUEUE_270` |
 | `F09` | `S` | `REAL_IMPL` | `src/cgra_search_stage6.py` | `tests/minimum_ii/test_stage6_s3_search_ra.py` | `APPROVED_S1_S4_REV` | `UNIT_OR_ORACLE_ONLY` |
 | `F02` | `A` | `REAL_IMPL` | `src/cgra_a_wave2_stage6.py` | `tests/minimum_ii/test_stage6_a_wave12.py` | `APPROVED_A_WAVE2_REV` | `UNIT_OR_ORACLE_ONLY` |
 | `F03` | `A` | `REAL_IMPL` | `src/cgra_a_wave2_stage6.py` | `tests/minimum_ii/test_stage6_a_wave12.py` | `APPROVED_A_WAVE2_REV` | `UNIT_OR_ORACLE_ONLY` |
 | `F05` | `A` | `REAL_IMPL` | `src/cgra_a_wave2_stage6.py` | `tests/minimum_ii/test_stage6_a_wave12.py` | `APPROVED_A_WAVE2_REV` | `UNIT_OR_ORACLE_ONLY` |
 | `F06` | `A` | `REAL_IMPL` | `src/cgra_a_wave2_stage6.py` | `tests/minimum_ii/test_stage6_a_wave12.py` | `APPROVED_A_WAVE2_REV` | `UNIT_OR_ORACLE_ONLY` |
 | `F07` | `A` | `REAL_IMPL` | `src/cgra_a_wave2_stage6.py` | `tests/minimum_ii/test_stage6_a_wave12.py` | `APPROVED_A_WAVE2_REV` | `UNIT_OR_ORACLE_ONLY` |
-| `G01` | `S` | `EXISTING_BASELINE` | `src/cgra_min_ii_verified.py` | `tests/minimum_ii/test_stage6_s3_search_ra.py` | `BASELINE_VERIFIED` | `V2_PARTIAL_AND_SCREEN_R1` |
-| `G04` | `S` | `REAL_IMPL` | `src/cgra_search_stage6.py` | `tests/minimum_ii/test_stage6_s3_search_ra.py` | `CODEX_P2_SOUND_AND_V2_96` | `V2_CONFIRMED_PARTIAL_QUEUE` |
-| `G05` | `S` | `REAL_IMPL` | `src/cgra_search_stage6.py` | `tests/minimum_ii/test_stage6_s3_search_ra.py` | `CODEX_P2_SOUND_AND_V2_96` | `V2_CONFIRMED_PARTIAL_QUEUE` |
+| `G01` | `S` | `EXISTING_BASELINE` | `src/cgra_min_ii_verified.py` | `tests/minimum_ii/test_stage6_s3_search_ra.py` | `BASELINE_VERIFIED` | `V2_FULL_AND_SCREEN_R1` |
+| `G04` | `S` | `REAL_IMPL` | `src/cgra_search_stage6.py` | `tests/minimum_ii/test_stage6_s3_search_ra.py` | `CODEX_P2_SOUND_AND_V2_96` | `V2_CONFIRMED_FULL_QUEUE_270` |
+| `G05` | `S` | `REAL_IMPL` | `src/cgra_search_stage6.py` | `tests/minimum_ii/test_stage6_s3_search_ra.py` | `CODEX_P2_SOUND_AND_V2_96` | `V2_CONFIRMED_FULL_QUEUE_270` |
 | `G02` | `A` | `REAL_IMPL` | `src/cgra_a_wave3_stage6.py` | `tests/minimum_ii/test_stage6_a_wave34.py` | `CODEX_P0_FIXED_P0_01` | `UNIT_OR_ORACLE_ONLY` |
 | `G03` | `A` | `REAL_IMPL` | `src/cgra_a_wave3_stage6.py` | `tests/minimum_ii/test_stage6_a_wave34.py` | `CODEX_P0_FIXED_P0_01` | `UNIT_OR_ORACLE_ONLY` |
 | `G06` | `A` | `REAL_IMPL` | `src/cgra_a_wave3_stage6.py` | `tests/minimum_ii/test_stage6_a_wave34.py` | `CODEX_P0_FIXED_P0_01` | `UNIT_OR_ORACLE_ONLY` |
@@ -87,7 +87,7 @@
 | `H08` | `A` | `REAL_IMPL` | `src/cgra_a_wave3_stage6.py` | `tests/minimum_ii/test_stage6_a_wave34.py` | `CODEX_P0_FIXED_P0_01` | `UNIT_OR_ORACLE_ONLY` |
 | `H09` | `A` | `REAL_IMPL` | `src/cgra_a_wave3_stage6.py` | `tests/minimum_ii/test_stage6_a_wave34.py` | `CODEX_P0_FIXED_P0_01` | `UNIT_OR_ORACLE_ONLY` |
 | `H10` | `A` | `REAL_IMPL` | `src/cgra_a_wave3_stage6.py` | `tests/minimum_ii/test_stage6_a_wave34.py` | `CODEX_P0_FIXED_P0_01` | `UNIT_OR_ORACLE_ONLY` |
-| `I08` | `S` | `REAL_IMPL` | `src/cgra_encoding_stage6.py` | `tests/minimum_ii/test_stage6_s2_encoding.py` | `CODEX_P2_FIXED_P2_1` | `V2_CONFIRMED_PARTIAL_QUEUE` |
+| `I08` | `S` | `REAL_IMPL` | `src/cgra_encoding_stage6.py` | `tests/minimum_ii/test_stage6_s2_encoding.py` | `CODEX_P2_FIXED_P2_1` | `V2_CONFIRMED_FULL_QUEUE_270` |
 | `I01` | `A` | `REAL_IMPL` | `src/cgra_a_wave4_stage6.py` | `tests/minimum_ii/test_stage6_a_wave34.py` | `CODEX_P0_FIXED_P0_01` | `UNIT_OR_ORACLE_ONLY` |
 | `I02` | `A` | `FALLBACK_Z3` | `src/cgra_a_wave4_stage6.py` | `tests/minimum_ii/test_stage6_a_wave34.py` | `CODEX_P0_FIXED_P0_01` | `UNIT_OR_ORACLE_ONLY` |
 | `I03` | `A` | `REAL_IMPL` | `src/cgra_a_wave4_stage6.py` | `tests/minimum_ii/test_stage6_a_wave34.py` | `CODEX_P0_FIXED_P0_01` | `UNIT_OR_ORACLE_ONLY` |
@@ -96,14 +96,14 @@
 | `I07` | `A` | `REAL_IMPL` | `src/cgra_a_wave4_stage6.py` | `tests/minimum_ii/test_stage6_a_wave34.py` | `CODEX_P0_FIXED_P0_01` | `UNIT_OR_ORACLE_ONLY` |
 | `I09` | `A` | `REAL_IMPL` | `src/cgra_a_wave4_stage6.py` | `tests/minimum_ii/test_stage6_a_wave34.py` | `CODEX_P0_FIXED_P0_01` | `UNIT_OR_ORACLE_ONLY` |
 | `I10` | `A` | `REAL_IMPL` | `src/cgra_a_wave4_stage6.py` | `tests/minimum_ii/test_stage6_a_wave34.py` | `CODEX_P0_FIXED_P0_01` | `UNIT_OR_ORACLE_ONLY` |
-| `J12` | `S` | `REAL_IMPL` | `src/cgra_search_stage6.py` | `tests/minimum_ii/test_stage6_s3_search_ra.py` | `APPROVED_S1_S4_REV` | `V2_CONFIRMED_PARTIAL_QUEUE` |
+| `J12` | `S` | `REAL_IMPL` | `src/cgra_search_stage6.py` | `tests/minimum_ii/test_stage6_s3_search_ra.py` | `APPROVED_S1_S4_REV` | `V2_CONFIRMED_FULL_QUEUE_270` |
 | `J01` | `A` | `REAL_IMPL` | `src/cgra_a_wave4_stage6.py` | `tests/minimum_ii/test_stage6_a_wave34.py` | `CODEX_P0_FIXED_P0_01` | `UNIT_OR_ORACLE_ONLY` |
 | `J02` | `A` | `REAL_IMPL` | `src/cgra_a_wave4_stage6.py` | `tests/minimum_ii/test_stage6_a_wave34.py` | `CODEX_P0_FIXED_P0_01` | `UNIT_OR_ORACLE_ONLY` |
 | `J03` | `A` | `REAL_IMPL` | `src/cgra_a_wave4_stage6.py` | `tests/minimum_ii/test_stage6_a_wave34.py` | `CODEX_P0_FIXED_P0_01` | `UNIT_OR_ORACLE_ONLY` |
-| `K01` | `S` | `REAL_IMPL` | `src/cgra_encoding_stage6.py` | `tests/minimum_ii/test_stage6_s2_encoding.py` | `CODEX_P2_SOUND_AND_V2_96` | `V2_CONFIRMED_PARTIAL_QUEUE` |
-| `K02` | `S` | `REAL_IMPL` | `src/cgra_encoding_stage6.py` | `tests/minimum_ii/test_stage6_s2_encoding.py` | `G0_G5_APPROVED_V2_96` | `V2_CONFIRMED_PARTIAL_QUEUE` |
-| `K03` | `S` | `REAL_IMPL` | `src/cgra_encoding_stage6.py` | `tests/minimum_ii/test_stage6_s2_encoding.py` | `G0_G5_APPROVED_V2_96` | `V2_CONFIRMED_PARTIAL_QUEUE` |
-| `K10` | `S` | `REAL_IMPL` | `src/cgra_encoding_stage6.py` | `tests/minimum_ii/test_stage6_s2_encoding.py` | `APPROVED_S1_S4_REV` | `V2_CONFIRMED_PARTIAL_QUEUE` |
+| `K01` | `S` | `REAL_IMPL` | `src/cgra_encoding_stage6.py` | `tests/minimum_ii/test_stage6_s2_encoding.py` | `CODEX_P2_SOUND_AND_V2_96` | `V2_CONFIRMED_FULL_QUEUE_270` |
+| `K02` | `S` | `REAL_IMPL` | `src/cgra_encoding_stage6.py` | `tests/minimum_ii/test_stage6_s2_encoding.py` | `G0_G5_APPROVED_V2_96` | `V2_CONFIRMED_FULL_QUEUE_270` |
+| `K03` | `S` | `REAL_IMPL` | `src/cgra_encoding_stage6.py` | `tests/minimum_ii/test_stage6_s2_encoding.py` | `G0_G5_APPROVED_V2_96` | `V2_CONFIRMED_FULL_QUEUE_270` |
+| `K10` | `S` | `REAL_IMPL` | `src/cgra_encoding_stage6.py` | `tests/minimum_ii/test_stage6_s2_encoding.py` | `APPROVED_S1_S4_REV` | `V2_CONFIRMED_FULL_QUEUE_270` |
 | `K04` | `A` | `REAL_IMPL` | `src/cgra_a_wave1_stage6.py` | `tests/minimum_ii/test_stage6_a_wave12.py` | `CODEX_P0_FIXED_P0_01` | `UNIT_OR_ORACLE_ONLY` |
 | `K05` | `A` | `REAL_IMPL` | `src/cgra_a_wave1_stage6.py` | `tests/minimum_ii/test_stage6_a_wave12.py` | `CODEX_P0_FIXED_P0_01` | `UNIT_OR_ORACLE_ONLY` |
 | `K06` | `A` | `REAL_IMPL` | `src/cgra_a_wave1_stage6.py` | `tests/minimum_ii/test_stage6_a_wave12.py` | `CODEX_P0_FIXED_P0_01` | `UNIT_OR_ORACLE_ONLY` |
@@ -115,7 +115,7 @@
 | `L05` | `A` | `REAL_IMPL` | `src/cgra_a_wave4_stage6.py` | `tests/minimum_ii/test_stage6_a_wave34.py` | `CODEX_P0_FIXED_P0_01` | `UNIT_OR_ORACLE_ONLY` |
 | `L06` | `A` | `REAL_IMPL` | `src/cgra_a_wave4_stage6.py` | `tests/minimum_ii/test_stage6_a_wave34.py` | `CODEX_P0_FIXED_P0_01` | `UNIT_OR_ORACLE_ONLY` |
 | `L07` | `A` | `REAL_IMPL` | `src/cgra_a_wave4_stage6.py` | `tests/minimum_ii/test_stage6_a_wave34.py` | `CODEX_P0_FIXED_P0_01` | `UNIT_OR_ORACLE_ONLY` |
-| `M01` | `S` | `EXISTING_BASELINE` | `src/cgra_min_ii_verified.py` | `tests/minimum_ii/test_stage6_s3_search_ra.py` | `BASELINE_VERIFIED` | `V2_PARTIAL_AND_SCREEN_R1` |
+| `M01` | `S` | `EXISTING_BASELINE` | `src/cgra_min_ii_verified.py` | `tests/minimum_ii/test_stage6_s3_search_ra.py` | `BASELINE_VERIFIED` | `V2_FULL_AND_SCREEN_R1` |
 | `M02` | `A` | `REAL_IMPL` | `src/cgra_a_wave4_stage6.py` | `tests/minimum_ii/test_stage6_a_wave34.py` | `CODEX_P0_FIXED_P0_01` | `UNIT_OR_ORACLE_ONLY` |
 | `M03` | `A` | `REAL_IMPL` | `src/cgra_a_wave4_stage6.py` | `tests/minimum_ii/test_stage6_a_wave34.py` | `CODEX_P0_FIXED_P0_01` | `UNIT_OR_ORACLE_ONLY` |
 | `M04` | `A` | `REAL_IMPL` | `src/cgra_a_wave4_stage6.py` | `tests/minimum_ii/test_stage6_a_wave34.py` | `CODEX_P0_FIXED_P0_01` | `UNIT_OR_ORACLE_ONLY` |

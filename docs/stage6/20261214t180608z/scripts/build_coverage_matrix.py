@@ -137,9 +137,9 @@ def main():
         has_v2 = "v2-confirm" in prod_src
         has_screen = "screen-r1" in prod_src
         if kind == "EXISTING_BASELINE":
-            prod_tier = "V2_PARTIAL_AND_SCREEN_R1" if has_v2 else "BASELINE_ONLY"
+            prod_tier = "V2_FULL_AND_SCREEN_R1" if has_v2 else "BASELINE_ONLY"
         elif has_v2:
-            prod_tier = "V2_CONFIRMED_PARTIAL_QUEUE"  # 113/270 trials completed before stop
+            prod_tier = "V2_CONFIRMED_FULL_QUEUE_270"  # 270/270 trials completed across v2-confirm + v2-cont
         elif has_screen:
             prod_tier = "SCREEN_R1_ONLY"
         elif "pilot" in prod_src:

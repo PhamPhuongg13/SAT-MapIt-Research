@@ -1,19 +1,25 @@
 {
-  "status": "PARTIAL_COMPLETION_V2_113_OF_270_VM_TERMINATED",
+  "status": "COMPLETED_270_OF_270_V2_AND_51_V3_VM_TERMINATED",
   "vm": {
     "name": "cgra",
     "instance_id": "3830561019432142323",
     "project": "project-91efc1a9-daf9-4db1-89e",
     "zone": "us-central1-b",
     "status": "TERMINATED",
-    "last_stop_timestamp": "2026-12-15T02:55:29.578-08:00"
+    "last_stop_timestamp": "2026-12-15T05:19:46.063-08:00"
   },
   "completed_batches": [
     {
       "name": "screen-r1",
       "release_sha256": "ed26e5f99b93a11efe53ca5b55777f7ca05fd02b2eccdce4bd04561e5c6f4929",
       "trials_count": 60,
-      "summary": {"MAPPED": 41, "TIMEOUT": 3, "OOM": 16, "VALID_PRE_RA_WITNESS": 9, "VALID_M_ABSTRACT_RA_WITNESS": 32},
+      "summary": {
+        "MAPPED": 41,
+        "TIMEOUT": 3,
+        "OOM": 16,
+        "VALID_PRE_RA_WITNESS": 9,
+        "VALID_M_ABSTRACT_RA_WITNESS": 32
+      },
       "local_dir": "docs/stage6/20261214t180608z/raw/screen-r1/"
     },
     {
@@ -22,14 +28,21 @@
       "adapter_revision": "4a8664225904653e0a6f7829337540929a3ff264",
       "queue_design": "Round 1: 126, Round 2: 72, Round 3: 72 (total 270)",
       "trials_count": 270,
-      "summary": {"MAPPED": 100, "OOM": 12, "WATCHDOG_LOST": 1, "NOT_RUN": 157, "VALID_PRE_RA_WITNESS": 33, "VALID_M_ABSTRACT_RA_WITNESS": 67},
+      "summary": {
+        "MAPPED": 100,
+        "OOM": 12,
+        "WATCHDOG_LOST": 1,
+        "NOT_RUN": 157,
+        "VALID_PRE_RA_WITNESS": 33,
+        "VALID_M_ABSTRACT_RA_WITNESS": 67
+      },
       "early_stop_root_cause": "VM_EARLY_SHUTDOWN_ROOT_CAUSE_VI.md (external GCE stop at 07:12:58Z)",
       "local_dir": "docs/stage6/20261214t180608z/raw/v2-confirm/"
     }
   ],
   "pending_continuation": {
-    "remaining_not_run": 157,
-    "retry_watchdog_lost": 1,
-    "total_needed": 158
+    "remaining_not_run": 0,
+    "retry_watchdog_lost": 0,
+    "total_needed": 0
   }
 }

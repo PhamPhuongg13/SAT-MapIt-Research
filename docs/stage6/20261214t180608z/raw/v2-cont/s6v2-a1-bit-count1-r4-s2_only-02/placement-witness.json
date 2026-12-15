@@ -1,0 +1,202 @@
+{
+  "allocation": {
+    "allocation": {
+      "0": {
+        "2": 0
+      },
+      "1": {
+        "0": 0
+      }
+    },
+    "assignments": [
+      {
+        "edge": [
+          0,
+          4,
+          0
+        ],
+        "pe": 1,
+        "register": 0,
+        "type": "IR"
+      },
+      {
+        "edge": [
+          0,
+          3,
+          0
+        ],
+        "pe": 1,
+        "type": "OR"
+      },
+      {
+        "edge": [
+          1,
+          2,
+          0
+        ],
+        "pe": 0,
+        "type": "OR"
+      },
+      {
+        "edge": [
+          2,
+          1,
+          1
+        ],
+        "pe": 0,
+        "register": 0,
+        "type": "IR"
+      },
+      {
+        "edge": [
+          3,
+          4,
+          0
+        ],
+        "pe": 1,
+        "type": "OR"
+      },
+      {
+        "edge": [
+          4,
+          5,
+          0
+        ],
+        "pe": 1,
+        "type": "OR"
+      },
+      {
+        "edge": [
+          4,
+          0,
+          1
+        ],
+        "pe": 1,
+        "type": "OR"
+      }
+    ],
+    "failure_reason": null,
+    "graphs": {
+      "0": {
+        "2": []
+      },
+      "1": {
+        "0": []
+      }
+    },
+    "kernel": {
+      "0": {
+        "0": 1,
+        "1": 3
+      },
+      "1": {
+        "0": 2,
+        "1": 4
+      },
+      "2": {
+        "0": 5,
+        "1": 0
+      }
+    },
+    "live_ranges": {
+      "0": {
+        "2": [
+          1,
+          3
+        ]
+      },
+      "1": {
+        "0": [
+          2,
+          4
+        ]
+      }
+    },
+    "model": "M_abstract",
+    "outregs": {
+      "0": 0,
+      "1": -1,
+      "2": 0,
+      "3": -1,
+      "4": -1,
+      "5": -1
+    },
+    "proven_feasible": true,
+    "proven_infeasible": false,
+    "status": "PROVEN_FEASIBLE",
+    "success": true
+  },
+  "folded_mapping": {
+    "0": [
+      1,
+      2,
+      2
+    ],
+    "1": [
+      0,
+      0,
+      2
+    ],
+    "2": [
+      0,
+      1,
+      2
+    ],
+    "3": [
+      1,
+      0,
+      1
+    ],
+    "4": [
+      1,
+      1,
+      1
+    ],
+    "5": [
+      0,
+      2,
+      1
+    ]
+  },
+  "horizon": 9,
+  "ii": 3,
+  "placements": [
+    {
+      "cycle": 2,
+      "node": 0,
+      "pe": 1,
+      "time": 2
+    },
+    {
+      "cycle": 0,
+      "node": 1,
+      "pe": 0,
+      "time": 0
+    },
+    {
+      "cycle": 1,
+      "node": 2,
+      "pe": 0,
+      "time": 1
+    },
+    {
+      "cycle": 0,
+      "node": 3,
+      "pe": 1,
+      "time": 3
+    },
+    {
+      "cycle": 1,
+      "node": 4,
+      "pe": 1,
+      "time": 4
+    },
+    {
+      "cycle": 2,
+      "node": 5,
+      "pe": 0,
+      "time": 5
+    }
+  ],
+  "register_count": 4
+}

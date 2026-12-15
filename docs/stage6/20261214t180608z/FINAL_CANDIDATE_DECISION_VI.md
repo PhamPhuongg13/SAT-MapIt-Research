@@ -1,6 +1,6 @@
 # Quyết định lựa chọn Candidate cuối cùng (`FINAL_CANDIDATE_DECISION_VI`)
 
-> **Trạng thái hiện tại:** `PROVISIONAL (chờ hoàn tất 158 lượt V2 continuation và V3 production trên cgra)`. Quyết định chính thức cuối cùng sẽ được chốt sau khi thu hoạch đủ 270/270 lượt V2 + V3 trên Linux cgroup v2 và kiểm toán độc lập §8.4.
+> **Trạng thái hiện tại:** `CONFIRMED` — đã hoàn tất **270/270 lượt V2** (`raw/v2-confirm/` + `raw/v2-cont/`) và **51/51 lượt Research V3** (`raw/v3-suite/`) trên VM `cgra` (Linux cgroup v2 `8192 MiB`, `swap=0`, `CPU 0`).
 
 ## 1. Các Candidate được đánh giá đối chứng
 

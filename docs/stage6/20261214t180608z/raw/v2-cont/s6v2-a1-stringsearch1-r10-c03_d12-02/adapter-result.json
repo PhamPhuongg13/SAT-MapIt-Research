@@ -1,0 +1,40 @@
+{
+  "examined_ii": [
+    2
+  ],
+  "failure_reason": null,
+  "ii": 2,
+  "inner_elapsed_s": 0.9561583350000546,
+  "lb": 2,
+  "mII": 2,
+  "mappings_blocked": 0,
+  "mappings_tested": 1,
+  "measurement_scope": "input_load_to_adapter_output",
+  "mii": 2,
+  "model": "a1",
+  "per_ii": [
+    {
+      "II": 2,
+      "domain": "offset",
+      "failure_reason": null,
+      "horizon": 16,
+      "ii": 2,
+      "mappings_blocked": 0,
+      "mappings_tested": 1,
+      "ra_s": 9.319199989477056e-05,
+      "ra_time_seconds": 9.319199989477056e-05,
+      "sat": true,
+      "sat_time_seconds": 0.006631577999996807,
+      "solve_s": 0.006631577999996807,
+      "status": "PROVEN_FEASIBLE",
+      "total_time_seconds": 0.89933470699998
+    }
+  ],
+  "proof_claim": "EXACT_MINIMUM_II_BY_REVIEWED_SEARCH",
+  "ra_time_seconds": 9.319199989477056e-05,
+  "sat_time_seconds": 0.006631577999996807,
+  "status": "MAPPED",
+  "trial_id": "s6v2-a1-stringsearch1-r10-c03_d12-02",
+  "ub": 2,
+  "variant": "c03_d12"
+}

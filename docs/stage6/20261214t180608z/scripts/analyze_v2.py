@@ -10,6 +10,7 @@ import statistics
 
 ROOT = Path(__file__).resolve().parents[1]
 RAW_DIR = ROOT / "raw" / "v2-confirm"
+CONT_DIR = ROOT / "raw" / "v2-cont"
 TABLES_DIR = ROOT / "tables"
 REPORT_PATH = ROOT / "V2_RESULTS_VI.md"
 
@@ -31,6 +32,11 @@ def main():
     cp = json.loads(cp_path.read_text())
     trials = cp["trials"]
     release_sha = cp["release_sha256"]
+    cont_cp_path = CONT_DIR / "checkpoint.json"
+    cont_cp = json.loads(cont_cp_path.read_text()) if cont_cp_path.exists() else {"trials": {}, "release_sha256": None}
+    cont_trials = cont_cp.get("trials", {})
+    cont_release_sha = cont_cp.get("release_sha256")
+    valid_shas = {s for s in (release_sha, cont_release_sha) if s}
 
     TABLES_DIR.mkdir(parents=True, exist_ok=True)
     rows = []
@@ -38,18 +44,21 @@ def main():
     validator_counts = Counter()
     mismatch_count = 0
 
-    for tid, tmeta in sorted(trials.items()):
+    for tid, orig_meta in sorted(trials.items()):
         model, bench, reg_r, variant, round_idx = _parse_trial_id(tid)
+        use_cont = tid in cont_trials and orig_meta.get("status") in ("NOT_RUN", "WATCHDOG_LOST")
+        tmeta = cont_trials[tid] if use_cont else orig_meta
+        trial_dir = CONT_DIR if use_cont else RAW_DIR
         status = tmeta.get("status", "UNKNOWN")
         status_counts[status] += 1
 
-        res_file = RAW_DIR / tid / "result.json"
-        adp_file = RAW_DIR / tid / "adapter-result.json"
+        res_file = trial_dir / tid / "result.json"
+        adp_file = trial_dir / tid / "adapter-result.json"
         res = json.loads(res_file.read_text()) if res_file.exists() else {}
         adp = json.loads(adp_file.read_text()) if adp_file.exists() else {}
 
         if res:
-            if res.get("release_sha256") != release_sha:
+            if res.get("release_sha256") not in valid_shas:
                 mismatch_count += 1
             val = res.get("validation")
             if val:
@@ -186,14 +195,15 @@ def main():
     valid_pass = validator_counts.get("VALID_PRE_RA_WITNESS", 0) + validator_counts.get("VALID_M_ABSTRACT_RA_WITNESS", 0)
     not_eval = validator_counts.get("NOT_EVALUATED", 0)
     lines = [
-        "# Kết quả thu hoạch Stage 6 V2 (`s6-v2-confirm-20261215` — Round-1 Single-Repeat Screening)",
+        "# Kết quả thu hoạch Stage 6 V2 (`270/270` lượt hoàn tất — Release gốc + Continuation)",
         "",
-        f"- **Release SHA-256**: `{release_sha}`",
+        f"- **Release gốc SHA-256 (`112` lượt hợp lệ + `1 WATCHDOG_LOST`):** `{release_sha}`",
+        f"- **Release nối tiếp SHA-256 (`158` lượt còn lại):** `{cont_release_sha}`",
         f"- **Mismatched result SHAs**: `{mismatch_count}`",
-        f"- **Tổng số lượt trong queue**: `{len(trials)}` (thiết kế chuẩn: Round 1 = `126` lượt [`18` cấu hình x `7` biến thể], Round 2 = `72` lượt [`18` x `4` core], Round 3 = `72` lượt [`18` x `4` core]); **phạm vi đã thực thi thực tế:** `{len(trials) - status_counts['NOT_RUN']}/270` lượt trong Round 1 (`16/18` khối hoàn chỉnh cả 7 variant + `a0-sha11` mới chạy `v1 WATCHDOG_LOST`), còn `{status_counts['NOT_RUN']} NOT_RUN` (gồm Round 2–3 và `a1-bit-count1-r10`). Do mới hoàn tất 1 vòng lặp, đây là kết quả **Round-1 screening**, chưa phải trung vị 3 vòng lặp.",
-        f"- **Phân tích trạng thái 113 lượt đã chạy:** `{status_counts['MAPPED']} MAPPED`, `{status_counts['OOM']} OOM` (ở mức 8192 MiB), `{status_counts['WATCHDOG_LOST']} WATCHDOG_LOST` (`s6v2-a0-sha11-r0-v1-01`).",
-        f"- **Đối chiếu Validator trên toàn bộ 113 lượt đã chạy:** `{valid_pass}/{status_counts['MAPPED']}` lượt `MAPPED` pass validator (`VALID_PRE_RA_WITNESS: {validator_counts.get('VALID_PRE_RA_WITNESS', 0)}`, `VALID_M_ABSTRACT_RA_WITNESS: {validator_counts.get('VALID_M_ABSTRACT_RA_WITNESS', 0)}`); riêng `{not_eval}/113` lượt không `MAPPED` (`12 OOM + 1 WATCHDOG_LOST`) có trạng thái `NOT_EVALUATED`.",
-        f"- **Điểm nhấn `sha11` (chỉ mới chạy ở `A1 R=4` và `A1 R=10`, Round 1):** `8/8` lượt thuộc `s2_only, v2_all, v2_cd19, v2_cegar` đều `MAPPED` tại `II=8` (`VALID_M_ABSTRACT_RA_WITNESS`), trong khi `6/6` lượt `sha11 A1` thuộc `v1, c03_d12, s1_only` đều `OOM` (`8192 MiB`). Còn `a0-sha11` mới chạy 1 lượt `v1` (`WATCHDOG_LOST`), 6 lượt còn lại của `a0-sha11` đang `NOT_RUN`.",
+        f"- **Tổng số lượt trong queue**: `{len(trials)}` (Round 1 = `126` [`18` × `7`], Round 2 = `72` [`18` × `4` core], Round 3 = `72` [`18` × `4` core]); **phạm vi đã hoàn tất:** `{len(trials) - status_counts['NOT_RUN']}/270` lượt (`NOT_RUN = {status_counts['NOT_RUN']}`). Lịch sử `WATCHDOG_LOST` của `s6v2-a0-sha11-r0-v1-01` được giữ nguyên trong `raw/v2-confirm/` và đã chạy lại hợp lệ trong `raw/v2-cont/` (`OOM` ở 8192 MiB).",
+        f"- **Phân tích trạng thái 270 lượt cuối cùng:** `{status_counts['MAPPED']} MAPPED`, `{status_counts['OOM']} OOM` (ở mức 8192 MiB).",
+        f"- **Đối chiếu Validator trên toàn bộ 270 lượt:** `{valid_pass}/{status_counts['MAPPED']}` lượt `MAPPED` pass validator (`VALID_PRE_RA_WITNESS: {validator_counts.get('VALID_PRE_RA_WITNESS', 0)}`, `VALID_M_ABSTRACT_RA_WITNESS: {validator_counts.get('VALID_M_ABSTRACT_RA_WITNESS', 0)}`); `{not_eval}/270` lượt `OOM` có trạng thái `NOT_EVALUATED`.",
+        f"- **Điểm nhấn `sha11` (trọn vẹn cả `A0`, `A1 R=4`, `A1 R=10` qua 3 vòng):** `s2_only` và `v2_all` giải `100%` qua cả 3 vòng lặp (`II=8`, `v2_all` `~0.96s`, `56.2 MiB`), `v2_cd19` và `v2_cegar` giải đủ ở Round 1, trong khi `v1`, `c03_d12`, `s1_only` đều `OOM` ở `8192 MiB`.",
         "",
         "## Bảng đối chiếu cận dưới `ResMII`, `RecMII`, `mII` và `validated_ii` (nguồn `raw/b05-bound-local.csv` + `adapter-result.json`)",
         "",
