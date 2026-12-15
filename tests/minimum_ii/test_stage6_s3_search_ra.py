@@ -428,3 +428,44 @@ def test_local_diagnostic_summary(capsys):
     captured = capsys.readouterr()
     assert "DIAG_E01:" in captured.out
     assert "DIAG_G05_R0_II4:" in captured.out
+
+
+def test_m01_extract_ra_conflict_clause_rejects_empty_or_mismatched_and_ambiguous_horizon():
+    nodes = ["A0", "B0", "Z0", "X1", "Y1"]
+    edges = [("A0", "B0", 0), ("X1", "Y1", 0)]
+    conns = {0: set(), 1: set()}
+    II = 3
+    prob = s3._build_fixed_ii_cnf(nodes, edges, conns, II)
+    horizon = prob["horizon"]
+    var_info = prob["var_info"]
+
+    mapping = {"A0": (0, 0), "Z0": (0, 1), "B0": (0, 2), "X1": (1, 0), "Y1": (1, 1)}
+    alloc = register_allocation(
+        mapping, edges, II, 0, nodes=nodes, connections=conns, iteration_convention="absolute",
+    )
+    assert alloc["status"] == STATUS_PROVEN_INFEASIBLE
+    selected = [
+        lit for n, (pe, t) in mapping.items()
+        for lit, info in var_info.items()
+        if info == (n, pe, (t - horizon) % II, (horizon - 1 - t) // II)
+    ]
+
+    with pytest.raises(ValueError):
+        s3.extract_ra_conflict_clause({}, var_info, edges, II, alloc, selected_literals=selected, horizon=horizon)
+    with pytest.raises(ValueError):
+        s3.extract_ra_conflict_clause({"A0": (0, 0)}, var_info, edges, II, alloc, selected_literals=selected, horizon=horizon)
+    with pytest.raises(ValueError):
+        s3.extract_ra_conflict_clause({}, var_info, edges, II, alloc)
+
+    # Ambiguous horizon=None when var_info has both iteration=0 and iteration=1 at II=2, H=4
+    ambig_var_info = {
+        1: ("A", 0, 0, 1),
+        2: ("B", 0, 1, 1),
+        4: ("A", 0, 0, 0),
+        5: ("B", 0, 1, 0),
+    }
+    ambig_mapping = {"A": (0, 0), "B": (0, 1)}
+    with pytest.raises(ValueError, match="ambiguous"):
+        s3._resolve_mapping_literals(ambig_mapping, ambig_var_info, 2, horizon=None)
+    assert s3._resolve_mapping_literals(ambig_mapping, ambig_var_info, 2, horizon=4) == {"A": 1, "B": 2}
+    assert s3._resolve_mapping_literals(ambig_mapping, ambig_var_info, 2, horizon=2) == {"A": 4, "B": 5}

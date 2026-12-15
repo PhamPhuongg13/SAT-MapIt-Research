@@ -333,6 +333,7 @@ def parse_assembly_sections(assembly_text: str, pe_count: int = 16) -> dict[str,
 
     if "Init" in sections:
         i_start, i_end = sections["Init"]
+        _require(i_end >= i_start, f"invalid Init range {i_start} - {i_end}")
         init_cycles = list(range(i_start, i_end + 1))
     else:
         p_start = sections["Prolog"][0] if "Prolog" in sections else k_start
@@ -437,17 +438,16 @@ def encode_branch_cycle_constraint(
 ) -> list[list[int]]:
     """Return CNF unit clauses forcing every branch node to modulo cycle ``II - 1``."""
     _require(_is_strict_int(II) and II >= 1, f"II must be integer >= 1, got {II!r}")
+    _require(
+        _is_strict_int(horizon) and horizon >= 0,
+        f"explicit non-negative integer horizon required, got {horizon!r}",
+    )
     clauses: list[list[int]] = []
     for bn in branch_nodes:
         _require(bn in placements, f"branch node {bn} missing from placements")
         for var in placements[bn]:
             _, _, cycle, iteration = var_info[var]
-            mod_cycle = (
-                inverse_fold(cycle, iteration, II, horizon) % II
-                if horizon is not None
-                else cycle
-            )
-            if mod_cycle != II - 1:
+            if inverse_fold(cycle, iteration, II, horizon) % II != II - 1:
                 clauses.append([-var])
     return clauses
 
@@ -787,8 +787,8 @@ def validate_physical_register_file(
                             f"same-PE edge {u}->{v}: consumer missing R{out_val}/ROUT read",
                         )
 
-        if out_kind == "REG" and max_delay > 0:
-            active = {(tu + step) % ii for step in range(0, max_delay)}
+        if out_kind == "REG":
+            active = {(tu + step) % ii for step in range(0, max(1, max_delay))}
             reg_live_cycles.setdefault((pu, out_val), []).append((f"node:{u}", active))
 
     # Periodic read-before-write overlap check across modulo wrap.
@@ -815,12 +815,18 @@ def validate_physical_register_file(
                 (pe_s, exp_tok) in fini_stores,
                 f"live-out mismatch for node {lo_src}: expected Fini store ({pe_s}, {exp_tok}), got {sorted(fini_stores)}",
             )
-            if out_kind == "ROUT" and kernel_last_cycle is not None:
+            if kernel_last_cycle is not None:
                 for tail_cyc in range(cyc_s + 1, kernel_last_cycle + 1):
                     writer = pe_writers.get(pe_s, {}).get(tail_cyc)
-                    if writer is not None and (not active_contract.ir_preserves_or or writer[0] == "ROUT"):
+                    if writer is None:
+                        continue
+                    if out_kind == "ROUT" and (not active_contract.ir_preserves_or or writer[0] == "ROUT"):
                         raise PhysicalValidationError(
                             f"live-out ROUT from node {lo_src} on PE {pe_s} clobbered at kernel cycle {tail_cyc}"
+                        )
+                    if out_kind == "REG" and writer == ("REG", out_val):
+                        raise PhysicalValidationError(
+                            f"live-out R{out_val} from node {lo_src} on PE {pe_s} clobbered at kernel cycle {tail_cyc}"
                         )
 
     return {
@@ -974,10 +980,17 @@ def validate_physical_assembly(
                 len(reg_slots) == len(node_operands),
                 f"node {node_id} operand/register arity mismatch",
             )
-            ordered_expected = [
-                str(dfg_spec.constants[src]) if src in dfg_spec.constants else str(tok)
-                for src, tok in zip(node_operands, reg_slots)
-            ]
+            ordered_expected = []
+            for src, tok in zip(node_operands, reg_slots):
+                if src in dfg_spec.constants:
+                    const_str = str(dfg_spec.constants[src])
+                    _require(
+                        tok == "CONST" or (not isinstance(tok, bool) and str(tok) == const_str),
+                        f"node {node_id} constant operand {src} witness slot mismatch: expected 'CONST' or {const_str!r}, got {tok!r}",
+                    )
+                    ordered_expected.append(const_str)
+                else:
+                    ordered_expected.append(str(tok))
 
             if node_id in branch_nodes:
                 _require(

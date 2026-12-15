@@ -314,6 +314,20 @@ def symmetry_anchor_candidates(placements, var_info, nodes, edges, connections):
     if not nodes or not is_vertex_transitive_torus(connections):
         return var_info, None
 
+    all_pes = set(connections)
+    for node in nodes:
+        literals = placements.get(node, ())
+        if not literals:
+            return var_info, None
+        node_by_pe = defaultdict(set)
+        for lit in literals:
+            _, pe, cycle, iteration = var_info[lit]
+            node_by_pe[pe].add((cycle, iteration))
+        if set(node_by_pe) != all_pes or any(
+            coords != node_by_pe[0] for coords in node_by_pe.values()
+        ):
+            return var_info, None
+
     components = _weak_components(nodes, edges)
     degree = dict.fromkeys(nodes, 0)
     for src, dst, _ in edges:
@@ -322,25 +336,10 @@ def symmetry_anchor_candidates(placements, var_info, nodes, edges, connections):
 
     largest = components[0]
     order = {node: idx for idx, node in enumerate(nodes)}
-    candidates = sorted(
+    anchor_node = min(
         largest,
         key=lambda node: (-degree[node], len(placements.get(node, ())), order[node]),
     )
-    anchor_node = None
-    for node in candidates:
-        literals = placements.get(node, ())
-        if not literals:
-            continue
-        by_pe = defaultdict(set)
-        for lit in literals:
-            _, pe, cycle, iteration = var_info[lit]
-            by_pe[pe].add((cycle, iteration))
-        if 0 in by_pe and all(coords == by_pe[0] for coords in by_pe.values()):
-            anchor_node = node
-            break
-
-    if anchor_node is None:
-        return var_info, None
 
     filtered = {
         lit: info

@@ -17,6 +17,7 @@ from src.cgra_verified import (
     neighborhood_function,
 )
 from src.cgra_encoding_stage6 import (
+    extract_structural_features,
     indexed_compatible_supports,
     iter_amo_clauses,
     iter_factorized_c3_clauses,
@@ -326,3 +327,14 @@ def test_k10_policy_selector():
     var_info, placements = _make_domain_problem((0, 1), ((0, 1, 0),), {0: {1}, 1: set()}, 2, 4)
     policy = select_encoder_policy(placements, var_info, ((0, 1, 0),), {0: {1}, 1: set()}, 2)
     assert len(policy) == 4
+
+
+def test_m03_extract_structural_features_and_stream_solve_accept_sequence_connections():
+    for connections in ({0: [1], 1: [0]}, {0: (1,), 1: (0,)}):
+        var_info, placements = _make_domain_problem((0, 1), ((0, 1, 0),), connections, 2, 4)
+        feats = extract_structural_features(placements, var_info, ((0, 1, 0),), connections, 2)
+        assert feats["total_placements"] == len(var_info)
+
+        res = stream_solve_fixed_ii((0, 1), ((0, 1, 0),), connections, 2)
+        assert res["sat"] is True
+        assert validate_mapping((0, 1), ((0, 1, 0),), {0: {1}, 1: {0}}, 2, res["mapping"])[0]

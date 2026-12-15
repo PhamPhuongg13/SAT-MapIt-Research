@@ -10,7 +10,9 @@ from pathlib import Path
 from pysat.solvers import Solver
 import pytest
 
+from src.cgra_domain_stage6 import tight_offset_time_domains
 from src.cgra_fixed_ii_verified import build_fixed_ii_problem, decode_mapping
+from src.minimum_ii_domain import build_offset_problem
 from src.cgra_physical_stage6 import (
     PHYSICAL_PARTIAL,
     PhysicalDFGSpec,
@@ -19,6 +21,7 @@ from src.cgra_physical_stage6 import (
     check_branch_placement,
     compare_abstract_vs_branch_contract,
     encode_branch_cycle_constraint,
+    parse_assembly_sections,
     simulate_physical_assembly,
     torus_connections,
     validate_physical_assembly,
@@ -691,3 +694,169 @@ def test_l03_livein_clobber_and_liveout_consistency_rejected():
         validate_physical_register_file(
             spec_rev, tail_clobber_w, 2, init_loads={(0, "R0")}, fini_stores={(0, "ROUT")}, kernel_last_cycle=1,
         )
+
+
+def test_h01_max_delay_zero_reg_live_range_and_liveout_reg_tail_clobber_rejected():
+    # Reproducer A (max_delay == 0 live-in + live-out R0 clobber):
+    # 1-PE II=2, Init LWD R0, node 0@cyc0 reads R0 & writes R0 (max_delay=0),
+    # node 1@cyc1 writes R0=999, Fini SWD R0.
+    spec_a = PhysicalDFGSpec(
+        nodes=(0, 1),
+        opcodes={0: "add", 1: "add"},
+        operands={0: (10, 20), 1: (21, 22)},
+        edges=(),
+        constants={20: 1, 21: 0, 22: 999},
+        livein_edges=((10, 0),),
+        liveout_edges=((0, 99),),
+        rows=1,
+        cols=1,
+        connections={0: set()},
+    )
+    witness_a = {
+        "ii": 2,
+        "register_count": 1,
+        "placements": [
+            {"node": 0, "pe": 0, "cycle": 0, "time": 0},
+            {"node": 1, "pe": 0, "cycle": 1, "time": 1},
+        ],
+        "instructions": [
+            {"node": 0, "pe": 0, "cycle": 0, "registers": [0, "R0", "1", -1]},
+            {"node": 1, "pe": 0, "cycle": 1, "registers": [0, "0", "999", -1]},
+        ],
+    }
+    asm_a = "\n".join([
+        "Init: 0 - 0",
+        "Kernel: 1 - 2",
+        "Fini: 3 - 3",
+        "T = 0",
+        "LWD R0",
+        "T = 1",
+        "SADD R0, R0, 1",
+        "T = 2",
+        "SADD R0, 0, 999",
+        "T = 3",
+        "SWD R0",
+    ])
+    assert simulate_physical_assembly(asm_a, {(0, "R0"): 5}, register_count=1, rows=1, cols=1) == {(0, "R0"): 999}
+    with pytest.raises(PhysicalValidationError, match="livein:0:R0"):
+        validate_physical_assembly(spec_a, witness_a, asm_a, PhysicalISAContract(register_count=1, rows=1, cols=1))
+
+    # Even without Init LWD, node 0 (max_delay=0, liveout R0) cannot be tail-clobbered by node 1 writing R0!
+    spec_a_noli = PhysicalDFGSpec(
+        nodes=(0, 1),
+        opcodes={0: "add", 1: "add"},
+        operands={0: (20, 21), 1: (20, 22)},
+        edges=(),
+        constants={20: 0, 21: 7, 22: 999},
+        liveout_edges=((0, 99),),
+        rows=1,
+        cols=1,
+        connections={0: set()},
+    )
+    witness_a_noli = copy.deepcopy(witness_a)
+    witness_a_noli["instructions"][0]["registers"] = [0, "0", "7", -1]
+    asm_a_noli = "\n".join([
+        "Kernel: 0 - 1",
+        "Fini: 2 - 2",
+        "T = 0",
+        "SADD R0, 0, 7",
+        "T = 1",
+        "SADD R0, 0, 999",
+        "T = 2",
+        "SWD R0",
+    ])
+    with pytest.raises(PhysicalValidationError, match="live-out R0.*clobbered"):
+        validate_physical_assembly(
+            spec_a_noli, witness_a_noli, asm_a_noli, PhysicalISAContract(register_count=1, rows=1, cols=1),
+        )
+
+    # Reproducer A2 (max_delay > 0 live-out R1 tail clobber):
+    # 1-PE II=4, 0@cyc0 writes R1 (1@cyc1 reads R1), 2@cyc2 writes R1=999 (3@cyc3 reads R1), Fini SWD R1.
+    spec_a2 = PhysicalDFGSpec(
+        nodes=(0, 1, 2, 3),
+        opcodes={0: "add", 1: "add", 2: "add", 3: "add"},
+        operands={0: (20, 21), 1: (0, 20), 2: (20, 22), 3: (2, 20)},
+        edges=((0, 1, 0), (2, 3, 0)),
+        constants={20: 0, 21: 42, 22: 999},
+        liveout_edges=((0, 99),),
+        rows=1,
+        cols=1,
+        connections={0: set()},
+    )
+    witness_a2 = {
+        "ii": 4,
+        "register_count": 2,
+        "placements": [
+            {"node": 0, "pe": 0, "cycle": 0, "time": 0},
+            {"node": 1, "pe": 0, "cycle": 1, "time": 1},
+            {"node": 2, "pe": 0, "cycle": 2, "time": 2},
+            {"node": 3, "pe": 0, "cycle": 3, "time": 3},
+        ],
+        "instructions": [
+            {"node": 0, "pe": 0, "cycle": 0, "registers": [1, "0", "42", -1]},
+            {"node": 1, "pe": 0, "cycle": 1, "registers": [-1, "R1", "0", -1]},
+            {"node": 2, "pe": 0, "cycle": 2, "registers": [1, "0", "999", -1]},
+            {"node": 3, "pe": 0, "cycle": 3, "registers": [-1, "R1", "0", -1]},
+        ],
+    }
+    asm_a2 = "\n".join([
+        "Kernel: 0 - 3",
+        "Fini: 4 - 4",
+        "T = 0",
+        "SADD R1, 0, 42",
+        "T = 1",
+        "SADD ROUT, R1, 0",
+        "T = 2",
+        "SADD R1, 0, 999",
+        "T = 3",
+        "SADD ROUT, R1, 0",
+        "T = 4",
+        "SWD R1",
+    ])
+    assert simulate_physical_assembly(asm_a2, {}, register_count=2, rows=1, cols=1) == {(0, "R1"): 999}
+    with pytest.raises(PhysicalValidationError, match="live-out R1.*clobbered"):
+        validate_physical_assembly(spec_a2, witness_a2, asm_a2, PhysicalISAContract(register_count=2, rows=1, cols=1))
+    with pytest.raises(PhysicalValidationError, match="live-out R1.*clobbered"):
+        validate_physical_register_file(spec_a2, witness_a2, 2, fini_stores={(0, "R1")}, kernel_last_cycle=3)
+
+
+def test_l01_l02_l03_review_regressions():
+    # L01: encode_branch_cycle_constraint requires explicit horizon when horizon % II != 0 could misalign
+    nodes = (0, 1)
+    edges = ((0, 1, 0),)
+    connections = {0: {1}, 1: {0}}
+    domains, horizon, cert = tight_offset_time_domains(nodes, edges, 3)
+    assert cert is None and horizon == 4
+    problem = build_offset_problem(
+        nodes, edges, connections, 3, {n: (r.start, r.stop) for n, r in domains.items()}, horizon,
+    )
+    assert problem["horizon"] == 4
+    with pytest.raises(ValueError, match="horizon"):
+        encode_branch_cycle_constraint(problem["L"], problem["var_info"], (1,), 3, horizon=None)
+    with Solver(
+        name="g3",
+        bootstrap_with=problem["clauses"] + encode_branch_cycle_constraint(
+            problem["L"], problem["var_info"], (1,), 3, horizon=problem["horizon"],
+        ),
+    ) as solver:
+        assert solver.solve() is True
+        mapping = decode_mapping(solver.get_model(), problem["var_info"], 3, problem["horizon"])
+        assert mapping[1][1] % 3 == 2
+
+    # L02: reversed Init cycle range must be rejected
+    with pytest.raises(PhysicalValidationError, match="invalid Init range"):
+        parse_assembly_sections("Init: 2 - 1\nKernel: 2 - 2\nT = 2\nNOP\n", pe_count=1)
+
+    # L03: witness registers slot for constant operand must match "CONST" or constant literal
+    spec, witness, asm = _ssub_loop_fixture()
+    asm = asm.replace("BNE ROUT, ZERO, 2", "BNE ROUT, 0, 2")
+    contract = PhysicalISAContract(register_count=2, rows=1, cols=2)
+
+    const_ok_w = copy.deepcopy(witness)
+    const_ok_w["instructions"][1]["registers"][2] = "CONST"
+    assert validate_physical_assembly(spec, const_ok_w, asm, contract)["valid"] is True
+
+    bad_const_w = copy.deepcopy(witness)
+    bad_const_w["instructions"][1]["registers"][2] = "R0"
+    with pytest.raises(PhysicalValidationError, match="constant operand 20 witness slot mismatch"):
+        validate_physical_assembly(spec, bad_const_w, asm, contract)

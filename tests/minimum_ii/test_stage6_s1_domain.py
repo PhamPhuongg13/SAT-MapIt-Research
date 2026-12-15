@@ -375,3 +375,34 @@ def test_a1_m_abstract_equivalence():
                 expected = v1["status"] == STATUS_PROVEN_FEASIBLE
                 actual = _solve_stage6_a1(nodes, edges, connections, ii, regs)
                 assert actual == expected, (nodes, edges, ii, regs)
+
+
+def test_m02_symmetry_anchor_requires_uniform_pe_availability():
+    # Reproducer M02: 2x2 torus with node-specific allowed_pes where node 0 allows {0, 1}
+    # and node 1 allows only {3}. Anchoring node 0 to PE 0 destroys the sole valid placement
+    # (0@PE1 -> 1@PE3), flipping SAT to UNSAT.
+    nodes = (0, 1)
+    edges = ((0, 1, 0),)
+    torus = _torus(2, 2)
+    II = 2
+    domains, horizon, cert = tight_offset_time_domains(nodes, edges, II)
+    assert cert is None
+
+    for allowed_pes in ({0: [0, 1], 1: [3]}, {0: [0, 1, 2, 3], 1: [3]}):
+        sparse = build_sparse_placements(nodes, domains, torus, II, horizon, allowed_pes=allowed_pes)
+        kept, anchor = symmetry_anchor_candidates(
+            sparse["placements"], sparse["var_info"], nodes, edges, torus,
+        )
+        assert anchor is None
+        assert kept is sparse["var_info"]
+
+        placements = build_L(kept, nodes)
+        clauses, next_var = encode_C1(placements, sparse["next_var"])
+        clauses += encode_C2(placements, kept, II, nodes)
+        c3_clauses, _ = encode_c3_relation(placements, kept, edges, torus, II, next_var, mode="support")
+        with Solver(name="g3", bootstrap_with=clauses + c3_clauses) as solver:
+            assert solver.solve() is True
+            mapping = decode_mapping(solver.get_model(), kept, II, horizon)
+        assert validate_mapping(nodes, edges, torus, II, mapping)[0]
+        assert mapping[0][0] in set(allowed_pes[0])
+        assert mapping[1][0] in set(allowed_pes[1])

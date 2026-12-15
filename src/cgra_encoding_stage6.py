@@ -513,7 +513,7 @@ def extract_structural_features(placements, var_info, edges, connections, II):
         num_pes = max(1, len(connections))
         avg_writers = total_placements / max(1, num_pes * II)
         # Approximate cross-PE compatible density: 1/II timing match * avg_deg/num_pes * (II-1)/2 avg steps
-        avg_deg = sum(len(nbrs - {pe}) for pe, nbrs in connections.items()) / num_pes
+        avg_deg = sum(len(set(nbrs) - {pe}) for pe, nbrs in connections.items()) / num_pes
         cross_fraction = avg_deg / num_pes
         estimated_preservation = int(
             estimated_pairs * (cross_fraction / II) * ((II - 1) / 2.0) * avg_writers

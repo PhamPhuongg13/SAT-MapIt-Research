@@ -282,11 +282,22 @@ def _resolve_mapping_literals(mapping, var_info, II, horizon=None):
     max_time = max(t for _, t in mapping.values())
     cand_horizons = [anchor_time - rel for rel, _ in by_node_pe.get((anchor_node, anchor_pe), ())]
     cand_horizons.sort(key=lambda h: (h < max_time + 1, h))
+    matches = []
+    seen_horizons = set()
     for cand_h in cand_horizons:
+        if cand_h in seen_horizons:
+            continue
+        seen_horizons.add(cand_h)
         matched = match_horizon(cand_h)
         if matched is not None:
-            return matched
-    raise ValueError("could not resolve mapping literals from var_info")
+            matches.append((cand_h, matched))
+    if not matches:
+        raise ValueError("could not resolve mapping literals from var_info")
+    if len(matches) > 1:
+        raise ValueError(
+            f"ambiguous mapping literals across candidate horizons {[h for h, _ in matches]}; pass explicit horizon"
+        )
+    return matches[0][1]
 
 
 def extract_ra_conflict_clause(
@@ -314,11 +325,20 @@ def extract_ra_conflict_clause(
         return None
 
     if selected_literals is not None:
-        node_to_lit = {var_info[lit][0]: lit for lit in selected_literals}
+        node_to_lit = {}
+        for lit in selected_literals:
+            node = var_info[lit][0]
+            if node in node_to_lit:
+                raise ValueError(f"duplicate literal for node {node} in selected_literals")
+            node_to_lit[node] = lit
+        if set(mapping) != set(node_to_lit):
+            raise ValueError("mapping keys must match selected_literals nodes")
         full_clause = build_blocking_clause(selected_literals)
     else:
         node_to_lit = _resolve_mapping_literals(mapping, var_info, II, horizon=horizon)
-        full_clause = build_blocking_clause([node_to_lit[n] for n in mapping])
+        full_clause = build_blocking_clause([node_to_lit[n] for n in node_to_lit])
+    if not node_to_lit:
+        raise ValueError("cannot extract RA conflict clause from empty mapping")
 
     if allocation_result.get("model") != "M_abstract":
         return full_clause
@@ -361,7 +381,7 @@ def extract_ra_conflict_clause(
     if not conflict_nodes or len(conflict_nodes) >= len(node_to_lit):
         return full_clause
 
-    ordered_nodes = [n for n in mapping if n in conflict_nodes]
+    ordered_nodes = [n for n in node_to_lit if n in conflict_nodes]
     return [-node_to_lit[n] for n in ordered_nodes]
 
 
