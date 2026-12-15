@@ -1,0 +1,398 @@
+{
+  "status": "PROVEN_FEASIBLE",
+  "minimum_ii": 2,
+  "mII": 2,
+  "max_II": 4,
+  "examined_ii": [
+    2
+  ],
+  "mappings_tested": 1,
+  "mappings_blocked": 0,
+  "sat_time_seconds": 0.00703633699998818,
+  "ra_time_seconds": 0.00010126299997637034,
+  "failure_reason": null,
+  "total_time_seconds": 0.8648943620000296,
+  "per_ii_results": {
+    "2": {
+      "status": "PROVEN_FEASIBLE",
+      "II": 2,
+      "horizon": 16,
+      "mappings_tested": 1,
+      "mappings_blocked": 0,
+      "sat_time_seconds": 0.00703633699998818,
+      "ra_time_seconds": 0.00010126299997637034,
+      "failure_reason": null,
+      "domain": "offset",
+      "total_time_seconds": 0.847368758000016
+    }
+  },
+  "witness": {
+    "ii": 2,
+    "register_count": 4,
+    "placements": {
+      "12": [
+        10,
+        2
+      ],
+      "4": [
+        0,
+        6
+      ],
+      "1": [
+        5,
+        9
+      ],
+      "13": [
+        6,
+        10
+      ],
+      "10": [
+        8,
+        12
+      ],
+      "8": [
+        9,
+        11
+      ],
+      "2": [
+        4,
+        12
+      ],
+      "7": [
+        13,
+        9
+      ],
+      "58": [
+        15,
+        3
+      ],
+      "3": [
+        12,
+        5
+      ],
+      "9": [
+        4,
+        11
+      ],
+      "14": [
+        6,
+        3
+      ],
+      "6": [
+        12,
+        8
+      ],
+      "0": [
+        14,
+        1
+      ],
+      "11": [
+        8,
+        13
+      ]
+    },
+    "folded_placements": {
+      "0": [
+        14,
+        1,
+        7
+      ],
+      "1": [
+        5,
+        1,
+        3
+      ],
+      "2": [
+        4,
+        0,
+        1
+      ],
+      "3": [
+        12,
+        1,
+        5
+      ],
+      "4": [
+        0,
+        0,
+        4
+      ],
+      "6": [
+        12,
+        0,
+        3
+      ],
+      "7": [
+        13,
+        1,
+        3
+      ],
+      "8": [
+        9,
+        1,
+        2
+      ],
+      "9": [
+        4,
+        1,
+        2
+      ],
+      "10": [
+        8,
+        0,
+        1
+      ],
+      "11": [
+        8,
+        1,
+        1
+      ],
+      "12": [
+        10,
+        0,
+        6
+      ],
+      "13": [
+        6,
+        0,
+        2
+      ],
+      "14": [
+        6,
+        1,
+        6
+      ],
+      "58": [
+        15,
+        1,
+        6
+      ]
+    },
+    "allocation": {
+      "success": true,
+      "proven_feasible": true,
+      "proven_infeasible": false,
+      "status": "PROVEN_FEASIBLE",
+      "failure_reason": null,
+      "model": "M_abstract",
+      "kernel": {
+        "0": {
+          "4": 2,
+          "0": 4,
+          "12": 6,
+          "8": 10,
+          "10": 12,
+          "6": 13
+        },
+        "1": {
+          "14": 0,
+          "5": 1,
+          "12": 3,
+          "13": 7,
+          "9": 8,
+          "4": 9,
+          "8": 11,
+          "6": 14,
+          "15": 58
+        }
+      },
+      "live_ranges": {},
+      "allocation": {},
+      "outregs": {
+        "0": -1,
+        "1": -1,
+        "2": -1,
+        "3": -1,
+        "4": -1,
+        "6": -1,
+        "7": -1,
+        "8": -1,
+        "9": -1,
+        "10": -1,
+        "11": -1,
+        "12": -1,
+        "13": -1,
+        "14": -1,
+        "58": -1
+      },
+      "graphs": {},
+      "assignments": [
+        {
+          "edge": [
+            0,
+            12,
+            0
+          ],
+          "type": "OR",
+          "pe": 14
+        },
+        {
+          "edge": [
+            0,
+            58,
+            0
+          ],
+          "type": "OR",
+          "pe": 14
+        },
+        {
+          "edge": [
+            1,
+            13,
+            0
+          ],
+          "type": "OR",
+          "pe": 5
+        },
+        {
+          "edge": [
+            1,
+            9,
+            0
+          ],
+          "type": "OR",
+          "pe": 5
+        },
+        {
+          "edge": [
+            2,
+            11,
+            0
+          ],
+          "type": "OR",
+          "pe": 4
+        },
+        {
+          "edge": [
+            3,
+            4,
+            0
+          ],
+          "type": "OR",
+          "pe": 12
+        },
+        {
+          "edge": [
+            4,
+            6,
+            0
+          ],
+          "type": "OR",
+          "pe": 0
+        },
+        {
+          "edge": [
+            6,
+            7,
+            0
+          ],
+          "type": "OR",
+          "pe": 12
+        },
+        {
+          "edge": [
+            7,
+            8,
+            0
+          ],
+          "type": "OR",
+          "pe": 13
+        },
+        {
+          "edge": [
+            8,
+            11,
+            0
+          ],
+          "type": "OR",
+          "pe": 9
+        },
+        {
+          "edge": [
+            9,
+            10,
+            0
+          ],
+          "type": "OR",
+          "pe": 4
+        },
+        {
+          "edge": [
+            10,
+            11,
+            0
+          ],
+          "type": "OR",
+          "pe": 8
+        },
+        {
+          "edge": [
+            11,
+            2,
+            1
+          ],
+          "type": "OR",
+          "pe": 8
+        },
+        {
+          "edge": [
+            12,
+            14,
+            0
+          ],
+          "type": "OR",
+          "pe": 10
+        },
+        {
+          "edge": [
+            12,
+            0,
+            1
+          ],
+          "type": "OR",
+          "pe": 10
+        },
+        {
+          "edge": [
+            13,
+            1,
+            1
+          ],
+          "type": "OR",
+          "pe": 6
+        },
+        {
+          "edge": [
+            58,
+            3,
+            0
+          ],
+          "type": "OR",
+          "pe": 15
+        }
+      ]
+    }
+  },
+  "graph": "stringsearch1",
+  "raw_input_sha256": {
+    "nodes": "0614b04d37eb620891cf5771c951209e236fa689228518352aa4eacc6439b8e2",
+    "edges": "7dd8383685e2ae3e44bc841128e2bd10d9c740d66aaa8aae49d3ff43ee11b801"
+  },
+  "original_revision": "4c2b09452f6cfccd708449da9a2630a39fd32833",
+  "candidate_revision": "3cd2fd0710eb856562c7811b02fea1064f1953d8",
+  "variant": "combined",
+  "domain_policy": "offset",
+  "c3_encoding": "support",
+  "solver": "g3",
+  "architecture": "4x4_torus",
+  "contract": "A1_M_abstract",
+  "measurement_scope": "diagnostic_end_to_end_solve_minimum_ii",
+  "start_utc": "2026-12-14T18:34:31.750724+00:00",
+  "end_utc": "2026-12-14T18:34:32.615747+00:00",
+  "observed_wall_s": 0.8648998040000038,
+  "peak_rss_bytes": 131346432,
+  "platform": "Linux",
+  "cpu_affinity": [
+    0
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "permissions": [
+    "compute.instances.get",
+    "compute.instances.start",
+    "compute.instances.stop"
+  ]
+}

@@ -1,0 +1,6 @@
+Running as unit: stage6-a1-sha11-combined.service
+memory.max=8589934592 memory.swap.max=0 pids.max=64
+Finished with result: timeout
+Main processes terminated with: code=killed/status=TERM
+Service runtime: 45.264s
+CPU time consumed: 45.261s

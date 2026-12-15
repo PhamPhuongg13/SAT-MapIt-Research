@@ -9,3 +9,7 @@ Controller kiểm quyền get/start/stop rồi khởi động cgra lúc 01:27:39
 Sau deadline, đã đọc lại đúng instance và thấy TERMINATED. Không khởi động lại. [Trạng thái API](resume/raw/vm-final.json) · [Giờ xác minh UTC](resume/raw/vm-final-checked-utc.txt) · [Thao tác stop](resume/raw/vm-stop-operation.json) · [Log watchdog](resume/raw/integration-lease.log)
 
 Dữ liệu và log Linux giữ trên đĩa persistent theo [ghi nhận batch](resume/RESULTS_VI.md). Evidence đã thu cục bộ nằm trong resume/raw và được ghim bằng [SHA256SUMS](SHA256SUMS).
+
+## Các lần bật ngắn sau khi mở lại Stage 6
+
+Lần thu hồi dữ liệu và replay 19cfad1 được dừng qua API. Lần replay dc61351 kết thúc bằng thử nghiệm timer one-shot gọi poweroff trong guest. Compute Engine trả TERMINATED lúc 11:41:46 ICT, trước mốc controller 11:43:12 ICT. Không có unit Stage 6 hoạt động khi dừng. [Lần dừng qua API](reopen/raw/vm-status.json) · [Lần dừng từ guest](reopen/raw/vm-guest-timer-status.json) · [Giờ xác minh UTC](reopen/raw/vm-guest-timer-status.checked-utc)

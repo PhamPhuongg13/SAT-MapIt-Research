@@ -1,0 +1,238 @@
+{
+  "status": "PROVEN_FEASIBLE",
+  "minimum_ii": 3,
+  "mII": 3,
+  "max_II": 4,
+  "examined_ii": [
+    3
+  ],
+  "mappings_tested": 1,
+  "mappings_blocked": 0,
+  "sat_time_seconds": 0.0026613690000090173,
+  "ra_time_seconds": 8.38010000165923e-05,
+  "failure_reason": null,
+  "total_time_seconds": 0.1244424459999891,
+  "per_ii_results": {
+    "3": {
+      "status": "PROVEN_FEASIBLE",
+      "II": 3,
+      "horizon": 9,
+      "mappings_tested": 1,
+      "mappings_blocked": 0,
+      "sat_time_seconds": 0.0026613690000090173,
+      "ra_time_seconds": 8.38010000165923e-05,
+      "failure_reason": null,
+      "domain": "offset",
+      "total_time_seconds": 0.12242912699997532
+    }
+  },
+  "witness": {
+    "ii": 3,
+    "register_count": 4,
+    "placements": {
+      "0": [
+        12,
+        1
+      ],
+      "5": [
+        12,
+        5
+      ],
+      "2": [
+        15,
+        4
+      ],
+      "3": [
+        0,
+        2
+      ],
+      "1": [
+        11,
+        2
+      ],
+      "4": [
+        12,
+        3
+      ]
+    },
+    "folded_placements": {
+      "0": [
+        12,
+        1,
+        2
+      ],
+      "1": [
+        11,
+        2,
+        2
+      ],
+      "2": [
+        15,
+        1,
+        1
+      ],
+      "3": [
+        0,
+        2,
+        2
+      ],
+      "4": [
+        12,
+        0,
+        1
+      ],
+      "5": [
+        12,
+        2,
+        1
+      ]
+    },
+    "allocation": {
+      "success": true,
+      "proven_feasible": true,
+      "proven_infeasible": false,
+      "status": "PROVEN_FEASIBLE",
+      "failure_reason": null,
+      "model": "M_abstract",
+      "kernel": {
+        "0": {
+          "12": 4
+        },
+        "1": {
+          "12": 0,
+          "15": 2
+        },
+        "2": {
+          "11": 1,
+          "0": 3,
+          "12": 5
+        }
+      },
+      "live_ranges": {
+        "12": {
+          "0": [
+            1,
+            3
+          ],
+          "4": [
+            0,
+            2
+          ]
+        }
+      },
+      "allocation": {
+        "12": {
+          "0": 0,
+          "4": 1
+        }
+      },
+      "outregs": {
+        "0": 0,
+        "1": -1,
+        "2": -1,
+        "3": -1,
+        "4": 1,
+        "5": -1
+      },
+      "graphs": {
+        "12": {
+          "0": [
+            4
+          ],
+          "4": [
+            0
+          ]
+        }
+      },
+      "assignments": [
+        {
+          "edge": [
+            0,
+            4,
+            0
+          ],
+          "type": "IR",
+          "pe": 12,
+          "register": 0
+        },
+        {
+          "edge": [
+            0,
+            3,
+            0
+          ],
+          "type": "OR",
+          "pe": 12
+        },
+        {
+          "edge": [
+            1,
+            2,
+            0
+          ],
+          "type": "OR",
+          "pe": 11
+        },
+        {
+          "edge": [
+            2,
+            1,
+            1
+          ],
+          "type": "OR",
+          "pe": 15
+        },
+        {
+          "edge": [
+            3,
+            4,
+            0
+          ],
+          "type": "OR",
+          "pe": 0
+        },
+        {
+          "edge": [
+            4,
+            5,
+            0
+          ],
+          "type": "IR",
+          "pe": 12,
+          "register": 1
+        },
+        {
+          "edge": [
+            4,
+            0,
+            1
+          ],
+          "type": "OR",
+          "pe": 12
+        }
+      ]
+    }
+  },
+  "graph": "bit-count1",
+  "raw_input_sha256": {
+    "nodes": "49517485a09f76314dcaf04f3cc1f9e610b577d51a8f91d08a1fc66c70e81052",
+    "edges": "932b77df6737c578af8065837a2fa251fdae5bae75ed4aa44cc6db36a20a5389"
+  },
+  "original_revision": "4c2b09452f6cfccd708449da9a2630a39fd32833",
+  "candidate_revision": "3cd2fd0710eb856562c7811b02fea1064f1953d8",
+  "variant": "c03",
+  "domain_policy": "offset",
+  "c3_encoding": "v1",
+  "solver": "g3",
+  "architecture": "4x4_torus",
+  "contract": "A1_M_abstract",
+  "measurement_scope": "diagnostic_end_to_end_solve_minimum_ii",
+  "start_utc": "2026-12-14T18:33:15.810152+00:00",
+  "end_utc": "2026-12-14T18:33:15.934662+00:00",
+  "observed_wall_s": 0.12444661799997903,
+  "peak_rss_bytes": 40333312,
+  "platform": "Linux",
+  "cpu_affinity": [
+    0
+  ]
+}

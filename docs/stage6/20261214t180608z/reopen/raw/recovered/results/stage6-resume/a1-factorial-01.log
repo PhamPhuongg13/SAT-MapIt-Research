@@ -1,0 +1,12 @@
+bit-count1 v1 RESULT
+bit-count1 c03 RESULT
+bit-count1 d12 RESULT
+bit-count1 combined RESULT
+reverse-bits1 combined RESULT
+reverse-bits1 d12 RESULT
+reverse-bits1 c03 RESULT
+reverse-bits1 v1 RESULT
+stringsearch1 v1 TIMEOUT
+stringsearch1 combined RESULT
+sha11 combined TIMEOUT
+sha11 v1 TIMEOUT

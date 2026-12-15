@@ -9,7 +9,7 @@ import time
 NAME = "cgra"
 INSTANCE_ID = "3830561019432142323"
 SCOPE = ["--project=project-91efc1a9-daf9-4db1-89e", "--zone=us-central1-b", "--quiet"]
-CUTOFF = datetime.fromisoformat("2026-12-15T00:30:00+00:00")
+MAX_INTEGRATION_LEASE = timedelta(minutes=30)
 
 
 def now():
@@ -31,6 +31,11 @@ def atomic_record(path, **record):
         import os
         os.fsync(stream.fileno())
     temp.replace(path)
+
+
+def log_event(record, state):
+    with record.with_suffix(".events.jsonl").open("a") as stream:
+        stream.write(json.dumps({"at": now().isoformat(), "state": state}) + "\n")
 
 
 def inspect(gcloud):
@@ -61,18 +66,24 @@ def run(gcloud, record, deadline):
         raise RuntimeError("integration lease must begin with a terminated instance")
     prior_boot = initial.get("lastStartTimestamp")
     atomic_record(record, state="ARMED", deadline=deadline.isoformat(), prior_boot=prior_boot)
-    while now() < deadline:
-        time.sleep(min(10, max(0, (deadline - now()).total_seconds())))
+    remaining = (deadline - now()).total_seconds()
+    monotonic_deadline = time.monotonic() + remaining
+    while (remaining := min((deadline - now()).total_seconds(), monotonic_deadline - time.monotonic())) > 0:
+        time.sleep(min(5, remaining))
+    log_event(record, "CUTOFF_REACHED")
 
     def stop():
+        log_event(record, "STOP_CALL_STARTED")
         subprocess.run([gcloud, "compute", "instances", "stop", NAME, *SCOPE, "--async"],
                        check=True, timeout=35)
 
-    retry_until = min(CUTOFF, deadline + timedelta(minutes=10))
+    retry_until = deadline + timedelta(minutes=10)
     while now() < retry_until:
         try:
+            log_event(record, "DESCRIBE_STARTED")
             state = shutdown_step(lambda: inspect(gcloud), stop, prior_boot)
             atomic_record(record, state=state, deadline=deadline.isoformat())
+            log_event(record, state)
             if state == "TERMINATED":
                 return
         except (ValueError, subprocess.SubprocessError, OSError) as error:
@@ -91,8 +102,8 @@ def main():
     parser.add_argument("--deadline", required=True)
     args = parser.parse_args()
     deadline = datetime.fromisoformat(args.deadline)
-    if deadline.tzinfo is None or not now() < deadline < CUTOFF:
-        parser.error("lease requires a future absolute cutoff with shutdown reserve")
+    if deadline.tzinfo is None or not timedelta(0) < deadline - now() <= MAX_INTEGRATION_LEASE:
+        parser.error("lease requires a future absolute cutoff within 30 minutes")
     run(args.gcloud, args.record, deadline)
 
 

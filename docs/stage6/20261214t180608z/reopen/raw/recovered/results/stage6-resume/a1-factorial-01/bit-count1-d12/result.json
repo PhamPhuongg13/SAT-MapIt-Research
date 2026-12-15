@@ -1,0 +1,227 @@
+{
+  "status": "PROVEN_FEASIBLE",
+  "minimum_ii": 3,
+  "mII": 3,
+  "max_II": 4,
+  "examined_ii": [
+    3
+  ],
+  "mappings_tested": 1,
+  "mappings_blocked": 0,
+  "sat_time_seconds": 0.019071278000012626,
+  "ra_time_seconds": 0.00010538300000462186,
+  "failure_reason": null,
+  "total_time_seconds": 2.494852263000041,
+  "per_ii_results": {
+    "3": {
+      "status": "PROVEN_FEASIBLE",
+      "II": 3,
+      "horizon": 21,
+      "mappings_tested": 1,
+      "mappings_blocked": 0,
+      "sat_time_seconds": 0.019071278000012626,
+      "ra_time_seconds": 0.00010538300000462186,
+      "failure_reason": null,
+      "domain": "legacy",
+      "total_time_seconds": 2.4493959060000066
+    }
+  },
+  "witness": {
+    "ii": 3,
+    "register_count": 4,
+    "placements": {
+      "5": [
+        15,
+        20
+      ],
+      "2": [
+        0,
+        1
+      ],
+      "1": [
+        12,
+        0
+      ],
+      "0": [
+        12,
+        17
+      ],
+      "4": [
+        12,
+        19
+      ],
+      "3": [
+        13,
+        18
+      ]
+    },
+    "folded_placements": {
+      "0": [
+        12,
+        2,
+        1
+      ],
+      "1": [
+        12,
+        0,
+        6
+      ],
+      "2": [
+        0,
+        1,
+        6
+      ],
+      "3": [
+        13,
+        0,
+        0
+      ],
+      "4": [
+        12,
+        1,
+        0
+      ],
+      "5": [
+        15,
+        2,
+        0
+      ]
+    },
+    "allocation": {
+      "success": true,
+      "proven_feasible": true,
+      "proven_infeasible": false,
+      "status": "PROVEN_FEASIBLE",
+      "failure_reason": null,
+      "model": "M_abstract",
+      "kernel": {
+        "0": {
+          "12": 1,
+          "13": 3
+        },
+        "1": {
+          "0": 2,
+          "12": 4
+        },
+        "2": {
+          "12": 0,
+          "15": 5
+        }
+      },
+      "live_ranges": {
+        "12": {
+          "0": [
+            2,
+            4
+          ]
+        }
+      },
+      "allocation": {
+        "12": {
+          "0": 0
+        }
+      },
+      "outregs": {
+        "0": 0,
+        "1": -1,
+        "2": -1,
+        "3": -1,
+        "4": -1,
+        "5": -1
+      },
+      "graphs": {
+        "12": {
+          "0": []
+        }
+      },
+      "assignments": [
+        {
+          "edge": [
+            0,
+            4,
+            0
+          ],
+          "type": "IR",
+          "pe": 12,
+          "register": 0
+        },
+        {
+          "edge": [
+            0,
+            3,
+            0
+          ],
+          "type": "OR",
+          "pe": 12
+        },
+        {
+          "edge": [
+            1,
+            2,
+            0
+          ],
+          "type": "OR",
+          "pe": 12
+        },
+        {
+          "edge": [
+            2,
+            1,
+            1
+          ],
+          "type": "OR",
+          "pe": 0
+        },
+        {
+          "edge": [
+            3,
+            4,
+            0
+          ],
+          "type": "OR",
+          "pe": 13
+        },
+        {
+          "edge": [
+            4,
+            5,
+            0
+          ],
+          "type": "OR",
+          "pe": 12
+        },
+        {
+          "edge": [
+            4,
+            0,
+            1
+          ],
+          "type": "OR",
+          "pe": 12
+        }
+      ]
+    }
+  },
+  "graph": "bit-count1",
+  "raw_input_sha256": {
+    "nodes": "49517485a09f76314dcaf04f3cc1f9e610b577d51a8f91d08a1fc66c70e81052",
+    "edges": "932b77df6737c578af8065837a2fa251fdae5bae75ed4aa44cc6db36a20a5389"
+  },
+  "original_revision": "4c2b09452f6cfccd708449da9a2630a39fd32833",
+  "candidate_revision": "3cd2fd0710eb856562c7811b02fea1064f1953d8",
+  "variant": "d12",
+  "domain_policy": "v1",
+  "c3_encoding": "support",
+  "solver": "g3",
+  "architecture": "4x4_torus",
+  "contract": "A1_M_abstract",
+  "measurement_scope": "diagnostic_end_to_end_solve_minimum_ii",
+  "start_utc": "2026-12-14T18:33:16.032103+00:00",
+  "end_utc": "2026-12-14T18:33:18.527076+00:00",
+  "observed_wall_s": 2.4948580920000154,
+  "peak_rss_bytes": 302821376,
+  "platform": "Linux",
+  "cpu_affinity": [
+    0
+  ]
+}

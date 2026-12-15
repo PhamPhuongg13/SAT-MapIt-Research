@@ -9,3 +9,5 @@
 ## Kết quả sau khi tiếp tục
 
 [Đợt kiểm thử Linux, thuật toán và bằng chứng mới](resume/RESULTS_VI.md) cập nhật kết quả sau mốc 517c788. [VM shutdown](VM_SHUTDOWN_REPORT.md) ghi xác minh cuối.
+
+[Thu hồi đủ 12 lượt A1 và đối chiếu witness](reopen/RECOVERY_VI.md) cập nhật dữ liệu sau khi mở lại.
