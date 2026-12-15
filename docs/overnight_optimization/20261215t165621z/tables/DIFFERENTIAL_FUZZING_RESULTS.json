@@ -1,0 +1,4532 @@
+{
+  "baseline_sha": "e81d8662f03bc1ab0f94d137467afcd675d70474",
+  "configurations": [
+    {
+      "model": "A0",
+      "registers": null
+    },
+    {
+      "model": "A1",
+      "registers": 0
+    },
+    {
+      "model": "A1",
+      "registers": 1
+    },
+    {
+      "model": "A1",
+      "registers": 2
+    },
+    {
+      "model": "A1",
+      "registers": 4
+    }
+  ],
+  "differential_oracle": "O0 (v3_eager)",
+  "graph_cases": 27,
+  "input_cases": 135,
+  "invariants_checked": [
+    "differential_minimum_ii",
+    "node_relabeling",
+    "torus_automorphism_domain",
+    "time_translation",
+    "sparse_node_ids",
+    "parallel_edges",
+    "self_edges",
+    "zero_distance_and_recurrence_edges",
+    "stage6_placement_validation",
+    "stage6_register_allocation_validation"
+  ],
+  "metamorphic_checks": [
+    {
+      "family": "f0",
+      "model": "A0",
+      "passed": true,
+      "transform": "sparse_node_relabeling"
+    },
+    {
+      "family": "f0",
+      "model": "A0",
+      "passed": true,
+      "transform": "parallel_edge_duplication"
+    },
+    {
+      "family": "f0",
+      "model": "A1",
+      "passed": true,
+      "transform": "sparse_node_relabeling"
+    },
+    {
+      "family": "f0",
+      "model": "A1",
+      "passed": true,
+      "transform": "parallel_edge_duplication"
+    },
+    {
+      "family": "f0",
+      "model": "A1",
+      "passed": true,
+      "transform": "sparse_node_relabeling"
+    },
+    {
+      "family": "f0",
+      "model": "A1",
+      "passed": true,
+      "transform": "parallel_edge_duplication"
+    },
+    {
+      "family": "f0",
+      "model": "A1",
+      "passed": true,
+      "transform": "sparse_node_relabeling"
+    },
+    {
+      "family": "f0",
+      "model": "A1",
+      "passed": true,
+      "transform": "parallel_edge_duplication"
+    },
+    {
+      "family": "f0",
+      "model": "A1",
+      "passed": true,
+      "transform": "sparse_node_relabeling"
+    },
+    {
+      "family": "f0",
+      "model": "A1",
+      "passed": true,
+      "transform": "parallel_edge_duplication"
+    },
+    {
+      "family": "f1",
+      "model": "A0",
+      "passed": true,
+      "transform": "sparse_node_relabeling"
+    },
+    {
+      "family": "f1",
+      "model": "A0",
+      "passed": true,
+      "transform": "parallel_edge_duplication"
+    },
+    {
+      "family": "f1",
+      "model": "A1",
+      "passed": true,
+      "transform": "sparse_node_relabeling"
+    },
+    {
+      "family": "f1",
+      "model": "A1",
+      "passed": true,
+      "transform": "parallel_edge_duplication"
+    },
+    {
+      "family": "f1",
+      "model": "A1",
+      "passed": true,
+      "transform": "sparse_node_relabeling"
+    },
+    {
+      "family": "f1",
+      "model": "A1",
+      "passed": true,
+      "transform": "parallel_edge_duplication"
+    },
+    {
+      "family": "f1",
+      "model": "A1",
+      "passed": true,
+      "transform": "sparse_node_relabeling"
+    },
+    {
+      "family": "f1",
+      "model": "A1",
+      "passed": true,
+      "transform": "parallel_edge_duplication"
+    },
+    {
+      "family": "f1",
+      "model": "A1",
+      "passed": true,
+      "transform": "sparse_node_relabeling"
+    },
+    {
+      "family": "f1",
+      "model": "A1",
+      "passed": true,
+      "transform": "parallel_edge_duplication"
+    },
+    {
+      "family": "f2",
+      "model": "A0",
+      "passed": true,
+      "transform": "sparse_node_relabeling"
+    },
+    {
+      "family": "f2",
+      "model": "A0",
+      "passed": true,
+      "transform": "parallel_edge_duplication"
+    },
+    {
+      "family": "f2",
+      "model": "A1",
+      "passed": true,
+      "transform": "sparse_node_relabeling"
+    },
+    {
+      "family": "f2",
+      "model": "A1",
+      "passed": true,
+      "transform": "parallel_edge_duplication"
+    },
+    {
+      "family": "f2",
+      "model": "A1",
+      "passed": true,
+      "transform": "sparse_node_relabeling"
+    },
+    {
+      "family": "f2",
+      "model": "A1",
+      "passed": true,
+      "transform": "parallel_edge_duplication"
+    },
+    {
+      "family": "f2",
+      "model": "A1",
+      "passed": true,
+      "transform": "sparse_node_relabeling"
+    },
+    {
+      "family": "f2",
+      "model": "A1",
+      "passed": true,
+      "transform": "parallel_edge_duplication"
+    },
+    {
+      "family": "f2",
+      "model": "A1",
+      "passed": true,
+      "transform": "sparse_node_relabeling"
+    },
+    {
+      "family": "f2",
+      "model": "A1",
+      "passed": true,
+      "transform": "parallel_edge_duplication"
+    },
+    {
+      "family": "f3",
+      "model": "A0",
+      "passed": true,
+      "transform": "sparse_node_relabeling"
+    },
+    {
+      "family": "f3",
+      "model": "A0",
+      "passed": true,
+      "transform": "parallel_edge_duplication"
+    },
+    {
+      "family": "f3",
+      "model": "A1",
+      "passed": true,
+      "transform": "sparse_node_relabeling"
+    },
+    {
+      "family": "f3",
+      "model": "A1",
+      "passed": true,
+      "transform": "parallel_edge_duplication"
+    },
+    {
+      "family": "f3",
+      "model": "A1",
+      "passed": true,
+      "transform": "sparse_node_relabeling"
+    },
+    {
+      "family": "f3",
+      "model": "A1",
+      "passed": true,
+      "transform": "parallel_edge_duplication"
+    },
+    {
+      "family": "f3",
+      "model": "A1",
+      "passed": true,
+      "transform": "sparse_node_relabeling"
+    },
+    {
+      "family": "f3",
+      "model": "A1",
+      "passed": true,
+      "transform": "parallel_edge_duplication"
+    },
+    {
+      "family": "f3",
+      "model": "A1",
+      "passed": true,
+      "transform": "sparse_node_relabeling"
+    },
+    {
+      "family": "f3",
+      "model": "A1",
+      "passed": true,
+      "transform": "parallel_edge_duplication"
+    },
+    {
+      "family": "f2",
+      "model": "A0",
+      "passed": true,
+      "transform": "positive_self_recurrence_add_remove"
+    },
+    {
+      "family": "distance-equivalence",
+      "model": "A0",
+      "passed": true,
+      "transform": "single_edge_distance_0_to_1"
+    },
+    {
+      "family": "f2",
+      "model": "A1",
+      "passed": true,
+      "transform": "positive_self_recurrence_add_remove"
+    },
+    {
+      "family": "distance-equivalence",
+      "model": "A1",
+      "passed": true,
+      "transform": "single_edge_distance_0_to_1"
+    },
+    {
+      "family": "f2",
+      "model": "A1",
+      "passed": true,
+      "transform": "positive_self_recurrence_add_remove"
+    },
+    {
+      "family": "distance-equivalence",
+      "model": "A1",
+      "passed": true,
+      "transform": "single_edge_distance_0_to_1"
+    },
+    {
+      "family": "f2",
+      "model": "A1",
+      "passed": true,
+      "transform": "positive_self_recurrence_add_remove"
+    },
+    {
+      "family": "distance-equivalence",
+      "model": "A1",
+      "passed": true,
+      "transform": "single_edge_distance_0_to_1"
+    },
+    {
+      "family": "f2",
+      "model": "A1",
+      "passed": true,
+      "transform": "positive_self_recurrence_add_remove"
+    },
+    {
+      "family": "distance-equivalence",
+      "model": "A1",
+      "passed": true,
+      "transform": "single_edge_distance_0_to_1"
+    }
+  ],
+  "results": [
+    {
+      "case": "f0-base",
+      "family": "f0",
+      "minimum_ii": 1,
+      "model": "A0",
+      "placement_valid": true,
+      "registers": null,
+      "solver": "O0",
+      "status": "PROVEN_FEASIBLE"
+    },
+    {
+      "case": "f0-base",
+      "family": "f0",
+      "minimum_ii": 1,
+      "model": "A0",
+      "placement_valid": true,
+      "registers": null,
+      "solver": "O6",
+      "status": "PROVEN_FEASIBLE"
+    },
+    {
+      "case": "f0-base",
+      "family": "f0",
+      "minimum_ii": 1,
+      "model": "A0",
+      "placement_valid": true,
+      "registers": null,
+      "solver": "O9",
+      "status": "PROVEN_FEASIBLE"
+    },
+    {
+      "case": "f0-base",
+      "family": "f0",
+      "minimum_ii": 1,
+      "model": "A1",
+      "placement_valid": true,
+      "register_allocation_valid": true,
+      "registers": 0,
+      "solver": "O0",
+      "status": "PROVEN_FEASIBLE"
+    },
+    {
+      "case": "f0-base",
+      "family": "f0",
+      "minimum_ii": 1,
+      "model": "A1",
+      "placement_valid": true,
+      "register_allocation_valid": true,
+      "registers": 0,
+      "solver": "O6",
+      "status": "PROVEN_FEASIBLE"
+    },
+    {
+      "case": "f0-base",
+      "family": "f0",
+      "minimum_ii": 1,
+      "model": "A1",
+      "placement_valid": true,
+      "register_allocation_valid": true,
+      "registers": 0,
+      "solver": "O9",
+      "status": "PROVEN_FEASIBLE"
+    },
+    {
+      "case": "f0-base",
+      "family": "f0",
+      "minimum_ii": 1,
+      "model": "A1",
+      "placement_valid": true,
+      "register_allocation_valid": true,
+      "registers": 1,
+      "solver": "O0",
+      "status": "PROVEN_FEASIBLE"
+    },
+    {
+      "case": "f0-base",
+      "family": "f0",
+      "minimum_ii": 1,
+      "model": "A1",
+      "placement_valid": true,
+      "register_allocation_valid": true,
+      "registers": 1,
+      "solver": "O6",
+      "status": "PROVEN_FEASIBLE"
+    },
+    {
+      "case": "f0-base",
+      "family": "f0",
+      "minimum_ii": 1,
+      "model": "A1",
+      "placement_valid": true,
+      "register_allocation_valid": true,
+      "registers": 1,
+      "solver": "O9",
+      "status": "PROVEN_FEASIBLE"
+    },
+    {
+      "case": "f0-base",
+      "family": "f0",
+      "minimum_ii": 1,
+      "model": "A1",
+      "placement_valid": true,
+      "register_allocation_valid": true,
+      "registers": 2,
+      "solver": "O0",
+      "status": "PROVEN_FEASIBLE"
+    },
+    {
+      "case": "f0-base",
+      "family": "f0",
+      "minimum_ii": 1,
+      "model": "A1",
+      "placement_valid": true,
+      "register_allocation_valid": true,
+      "registers": 2,
+      "solver": "O6",
+      "status": "PROVEN_FEASIBLE"
+    },
+    {
+      "case": "f0-base",
+      "family": "f0",
+      "minimum_ii": 1,
+      "model": "A1",
+      "placement_valid": true,
+      "register_allocation_valid": true,
+      "registers": 2,
+      "solver": "O9",
+      "status": "PROVEN_FEASIBLE"
+    },
+    {
+      "case": "f0-base",
+      "family": "f0",
+      "minimum_ii": 1,
+      "model": "A1",
+      "placement_valid": true,
+      "register_allocation_valid": true,
+      "registers": 4,
+      "solver": "O0",
+      "status": "PROVEN_FEASIBLE"
+    },
+    {
+      "case": "f0-base",
+      "family": "f0",
+      "minimum_ii": 1,
+      "model": "A1",
+      "placement_valid": true,
+      "register_allocation_valid": true,
+      "registers": 4,
+      "solver": "O6",
+      "status": "PROVEN_FEASIBLE"
+    },
+    {
+      "case": "f0-base",
+      "family": "f0",
+      "minimum_ii": 1,
+      "model": "A1",
+      "placement_valid": true,
+      "register_allocation_valid": true,
+      "registers": 4,
+      "solver": "O9",
+      "status": "PROVEN_FEASIBLE"
+    },
+    {
+      "case": "f0-sparse",
+      "family": "f0",
+      "minimum_ii": 1,
+      "model": "A0",
+      "placement_valid": true,
+      "registers": null,
+      "solver": "O0",
+      "status": "PROVEN_FEASIBLE"
+    },
+    {
+      "case": "f0-sparse",
+      "family": "f0",
+      "minimum_ii": 1,
+      "model": "A0",
+      "placement_valid": true,
+      "registers": null,
+      "solver": "O6",
+      "status": "PROVEN_FEASIBLE"
+    },
+    {
+      "case": "f0-sparse",
+      "family": "f0",
+      "minimum_ii": 1,
+      "model": "A0",
+      "placement_valid": true,
+      "registers": null,
+      "solver": "O9",
+      "status": "PROVEN_FEASIBLE"
+    },
+    {
+      "case": "f0-sparse",
+      "family": "f0",
+      "minimum_ii": 1,
+      "model": "A1",
+      "placement_valid": true,
+      "register_allocation_valid": true,
+      "registers": 0,
+      "solver": "O0",
+      "status": "PROVEN_FEASIBLE"
+    },
+    {
+      "case": "f0-sparse",
+      "family": "f0",
+      "minimum_ii": 1,
+      "model": "A1",
+      "placement_valid": true,
+      "register_allocation_valid": true,
+      "registers": 0,
+      "solver": "O6",
+      "status": "PROVEN_FEASIBLE"
+    },
+    {
+      "case": "f0-sparse",
+      "family": "f0",
+      "minimum_ii": 1,
+      "model": "A1",
+      "placement_valid": true,
+      "register_allocation_valid": true,
+      "registers": 0,
+      "solver": "O9",
+      "status": "PROVEN_FEASIBLE"
+    },
+    {
+      "case": "f0-sparse",
+      "family": "f0",
+      "minimum_ii": 1,
+      "model": "A1",
+      "placement_valid": true,
+      "register_allocation_valid": true,
+      "registers": 1,
+      "solver": "O0",
+      "status": "PROVEN_FEASIBLE"
+    },
+    {
+      "case": "f0-sparse",
+      "family": "f0",
+      "minimum_ii": 1,
+      "model": "A1",
+      "placement_valid": true,
+      "register_allocation_valid": true,
+      "registers": 1,
+      "solver": "O6",
+      "status": "PROVEN_FEASIBLE"
+    },
+    {
+      "case": "f0-sparse",
+      "family": "f0",
+      "minimum_ii": 1,
+      "model": "A1",
+      "placement_valid": true,
+      "register_allocation_valid": true,
+      "registers": 1,
+      "solver": "O9",
+      "status": "PROVEN_FEASIBLE"
+    },
+    {
+      "case": "f0-sparse",
+      "family": "f0",
+      "minimum_ii": 1,
+      "model": "A1",
+      "placement_valid": true,
+      "register_allocation_valid": true,
+      "registers": 2,
+      "solver": "O0",
+      "status": "PROVEN_FEASIBLE"
+    },
+    {
+      "case": "f0-sparse",
+      "family": "f0",
+      "minimum_ii": 1,
+      "model": "A1",
+      "placement_valid": true,
+      "register_allocation_valid": true,
+      "registers": 2,
+      "solver": "O6",
+      "status": "PROVEN_FEASIBLE"
+    },
+    {
+      "case": "f0-sparse",
+      "family": "f0",
+      "minimum_ii": 1,
+      "model": "A1",
+      "placement_valid": true,
+      "register_allocation_valid": true,
+      "registers": 2,
+      "solver": "O9",
+      "status": "PROVEN_FEASIBLE"
+    },
+    {
+      "case": "f0-sparse",
+      "family": "f0",
+      "minimum_ii": 1,
+      "model": "A1",
+      "placement_valid": true,
+      "register_allocation_valid": true,
+      "registers": 4,
+      "solver": "O0",
+      "status": "PROVEN_FEASIBLE"
+    },
+    {
+      "case": "f0-sparse",
+      "family": "f0",
+      "minimum_ii": 1,
+      "model": "A1",
+      "placement_valid": true,
+      "register_allocation_valid": true,
+      "registers": 4,
+      "solver": "O6",
+      "status": "PROVEN_FEASIBLE"
+    },
+    {
+      "case": "f0-sparse",
+      "family": "f0",
+      "minimum_ii": 1,
+      "model": "A1",
+      "placement_valid": true,
+      "register_allocation_valid": true,
+      "registers": 4,
+      "solver": "O9",
+      "status": "PROVEN_FEASIBLE"
+    },
+    {
+      "case": "f0-parallel",
+      "family": "f0",
+      "minimum_ii": 1,
+      "model": "A0",
+      "placement_valid": true,
+      "registers": null,
+      "solver": "O0",
+      "status": "PROVEN_FEASIBLE"
+    },
+    {
+      "case": "f0-parallel",
+      "family": "f0",
+      "minimum_ii": 1,
+      "model": "A0",
+      "placement_valid": true,
+      "registers": null,
+      "solver": "O6",
+      "status": "PROVEN_FEASIBLE"
+    },
+    {
+      "case": "f0-parallel",
+      "family": "f0",
+      "minimum_ii": 1,
+      "model": "A0",
+      "placement_valid": true,
+      "registers": null,
+      "solver": "O9",
+      "status": "PROVEN_FEASIBLE"
+    },
+    {
+      "case": "f0-parallel",
+      "family": "f0",
+      "minimum_ii": 1,
+      "model": "A1",
+      "placement_valid": true,
+      "register_allocation_valid": true,
+      "registers": 0,
+      "solver": "O0",
+      "status": "PROVEN_FEASIBLE"
+    },
+    {
+      "case": "f0-parallel",
+      "family": "f0",
+      "minimum_ii": 1,
+      "model": "A1",
+      "placement_valid": true,
+      "register_allocation_valid": true,
+      "registers": 0,
+      "solver": "O6",
+      "status": "PROVEN_FEASIBLE"
+    },
+    {
+      "case": "f0-parallel",
+      "family": "f0",
+      "minimum_ii": 1,
+      "model": "A1",
+      "placement_valid": true,
+      "register_allocation_valid": true,
+      "registers": 0,
+      "solver": "O9",
+      "status": "PROVEN_FEASIBLE"
+    },
+    {
+      "case": "f0-parallel",
+      "family": "f0",
+      "minimum_ii": 1,
+      "model": "A1",
+      "placement_valid": true,
+      "register_allocation_valid": true,
+      "registers": 1,
+      "solver": "O0",
+      "status": "PROVEN_FEASIBLE"
+    },
+    {
+      "case": "f0-parallel",
+      "family": "f0",
+      "minimum_ii": 1,
+      "model": "A1",
+      "placement_valid": true,
+      "register_allocation_valid": true,
+      "registers": 1,
+      "solver": "O6",
+      "status": "PROVEN_FEASIBLE"
+    },
+    {
+      "case": "f0-parallel",
+      "family": "f0",
+      "minimum_ii": 1,
+      "model": "A1",
+      "placement_valid": true,
+      "register_allocation_valid": true,
+      "registers": 1,
+      "solver": "O9",
+      "status": "PROVEN_FEASIBLE"
+    },
+    {
+      "case": "f0-parallel",
+      "family": "f0",
+      "minimum_ii": 1,
+      "model": "A1",
+      "placement_valid": true,
+      "register_allocation_valid": true,
+      "registers": 2,
+      "solver": "O0",
+      "status": "PROVEN_FEASIBLE"
+    },
+    {
+      "case": "f0-parallel",
+      "family": "f0",
+      "minimum_ii": 1,
+      "model": "A1",
+      "placement_valid": true,
+      "register_allocation_valid": true,
+      "registers": 2,
+      "solver": "O6",
+      "status": "PROVEN_FEASIBLE"
+    },
+    {
+      "case": "f0-parallel",
+      "family": "f0",
+      "minimum_ii": 1,
+      "model": "A1",
+      "placement_valid": true,
+      "register_allocation_valid": true,
+      "registers": 2,
+      "solver": "O9",
+      "status": "PROVEN_FEASIBLE"
+    },
+    {
+      "case": "f0-parallel",
+      "family": "f0",
+      "minimum_ii": 1,
+      "model": "A1",
+      "placement_valid": true,
+      "register_allocation_valid": true,
+      "registers": 4,
+      "solver": "O0",
+      "status": "PROVEN_FEASIBLE"
+    },
+    {
+      "case": "f0-parallel",
+      "family": "f0",
+      "minimum_ii": 1,
+      "model": "A1",
+      "placement_valid": true,
+      "register_allocation_valid": true,
+      "registers": 4,
+      "solver": "O6",
+      "status": "PROVEN_FEASIBLE"
+    },
+    {
+      "case": "f0-parallel",
+      "family": "f0",
+      "minimum_ii": 1,
+      "model": "A1",
+      "placement_valid": true,
+      "register_allocation_valid": true,
+      "registers": 4,
+      "solver": "O9",
+      "status": "PROVEN_FEASIBLE"
+    },
+    {
+      "case": "f0-torus",
+      "family": "f0",
+      "minimum_ii": 1,
+      "model": "A0",
+      "placement_valid": true,
+      "registers": null,
+      "solver": "O0",
+      "status": "PROVEN_FEASIBLE"
+    },
+    {
+      "case": "f0-torus",
+      "family": "f0",
+      "minimum_ii": 1,
+      "model": "A0",
+      "placement_valid": true,
+      "registers": null,
+      "solver": "O6",
+      "status": "PROVEN_FEASIBLE"
+    },
+    {
+      "case": "f0-torus",
+      "family": "f0",
+      "minimum_ii": 1,
+      "model": "A0",
+      "placement_valid": true,
+      "registers": null,
+      "solver": "O9",
+      "status": "PROVEN_FEASIBLE"
+    },
+    {
+      "case": "f0-torus",
+      "family": "f0",
+      "minimum_ii": 1,
+      "model": "A1",
+      "placement_valid": true,
+      "register_allocation_valid": true,
+      "registers": 0,
+      "solver": "O0",
+      "status": "PROVEN_FEASIBLE"
+    },
+    {
+      "case": "f0-torus",
+      "family": "f0",
+      "minimum_ii": 1,
+      "model": "A1",
+      "placement_valid": true,
+      "register_allocation_valid": true,
+      "registers": 0,
+      "solver": "O6",
+      "status": "PROVEN_FEASIBLE"
+    },
+    {
+      "case": "f0-torus",
+      "family": "f0",
+      "minimum_ii": 1,
+      "model": "A1",
+      "placement_valid": true,
+      "register_allocation_valid": true,
+      "registers": 0,
+      "solver": "O9",
+      "status": "PROVEN_FEASIBLE"
+    },
+    {
+      "case": "f0-torus",
+      "family": "f0",
+      "minimum_ii": 1,
+      "model": "A1",
+      "placement_valid": true,
+      "register_allocation_valid": true,
+      "registers": 1,
+      "solver": "O0",
+      "status": "PROVEN_FEASIBLE"
+    },
+    {
+      "case": "f0-torus",
+      "family": "f0",
+      "minimum_ii": 1,
+      "model": "A1",
+      "placement_valid": true,
+      "register_allocation_valid": true,
+      "registers": 1,
+      "solver": "O6",
+      "status": "PROVEN_FEASIBLE"
+    },
+    {
+      "case": "f0-torus",
+      "family": "f0",
+      "minimum_ii": 1,
+      "model": "A1",
+      "placement_valid": true,
+      "register_allocation_valid": true,
+      "registers": 1,
+      "solver": "O9",
+      "status": "PROVEN_FEASIBLE"
+    },
+    {
+      "case": "f0-torus",
+      "family": "f0",
+      "minimum_ii": 1,
+      "model": "A1",
+      "placement_valid": true,
+      "register_allocation_valid": true,
+      "registers": 2,
+      "solver": "O0",
+      "status": "PROVEN_FEASIBLE"
+    },
+    {
+      "case": "f0-torus",
+      "family": "f0",
+      "minimum_ii": 1,
+      "model": "A1",
+      "placement_valid": true,
+      "register_allocation_valid": true,
+      "registers": 2,
+      "solver": "O6",
+      "status": "PROVEN_FEASIBLE"
+    },
+    {
+      "case": "f0-torus",
+      "family": "f0",
+      "minimum_ii": 1,
+      "model": "A1",
+      "placement_valid": true,
+      "register_allocation_valid": true,
+      "registers": 2,
+      "solver": "O9",
+      "status": "PROVEN_FEASIBLE"
+    },
+    {
+      "case": "f0-torus",
+      "family": "f0",
+      "minimum_ii": 1,
+      "model": "A1",
+      "placement_valid": true,
+      "register_allocation_valid": true,
+      "registers": 4,
+      "solver": "O0",
+      "status": "PROVEN_FEASIBLE"
+    },
+    {
+      "case": "f0-torus",
+      "family": "f0",
+      "minimum_ii": 1,
+      "model": "A1",
+      "placement_valid": true,
+      "register_allocation_valid": true,
+      "registers": 4,
+      "solver": "O6",
+      "status": "PROVEN_FEASIBLE"
+    },
+    {
+      "case": "f0-torus",
+      "family": "f0",
+      "minimum_ii": 1,
+      "model": "A1",
+      "placement_valid": true,
+      "register_allocation_valid": true,
+      "registers": 4,
+      "solver": "O9",
+      "status": "PROVEN_FEASIBLE"
+    },
+    {
+      "case": "f1-base",
+      "family": "f1",
+      "minimum_ii": null,
+      "model": "A0",
+      "registers": null,
+      "solver": "O0",
+      "status": "SEARCH_LIMIT_REACHED"
+    },
+    {
+      "case": "f1-base",
+      "family": "f1",
+      "minimum_ii": null,
+      "model": "A0",
+      "registers": null,
+      "solver": "O6",
+      "status": "SEARCH_LIMIT_REACHED"
+    },
+    {
+      "case": "f1-base",
+      "family": "f1",
+      "minimum_ii": null,
+      "model": "A0",
+      "registers": null,
+      "solver": "O9",
+      "status": "SEARCH_LIMIT_REACHED"
+    },
+    {
+      "case": "f1-base",
+      "family": "f1",
+      "minimum_ii": null,
+      "model": "A1",
+      "registers": 0,
+      "solver": "O0",
+      "status": "SEARCH_LIMIT_REACHED"
+    },
+    {
+      "case": "f1-base",
+      "family": "f1",
+      "minimum_ii": null,
+      "model": "A1",
+      "registers": 0,
+      "solver": "O6",
+      "status": "SEARCH_LIMIT_REACHED"
+    },
+    {
+      "case": "f1-base",
+      "family": "f1",
+      "minimum_ii": null,
+      "model": "A1",
+      "registers": 0,
+      "solver": "O9",
+      "status": "SEARCH_LIMIT_REACHED"
+    },
+    {
+      "case": "f1-base",
+      "family": "f1",
+      "minimum_ii": null,
+      "model": "A1",
+      "registers": 1,
+      "solver": "O0",
+      "status": "SEARCH_LIMIT_REACHED"
+    },
+    {
+      "case": "f1-base",
+      "family": "f1",
+      "minimum_ii": null,
+      "model": "A1",
+      "registers": 1,
+      "solver": "O6",
+      "status": "SEARCH_LIMIT_REACHED"
+    },
+    {
+      "case": "f1-base",
+      "family": "f1",
+      "minimum_ii": null,
+      "model": "A1",
+      "registers": 1,
+      "solver": "O9",
+      "status": "SEARCH_LIMIT_REACHED"
+    },
+    {
+      "case": "f1-base",
+      "family": "f1",
+      "minimum_ii": null,
+      "model": "A1",
+      "registers": 2,
+      "solver": "O0",
+      "status": "SEARCH_LIMIT_REACHED"
+    },
+    {
+      "case": "f1-base",
+      "family": "f1",
+      "minimum_ii": null,
+      "model": "A1",
+      "registers": 2,
+      "solver": "O6",
+      "status": "SEARCH_LIMIT_REACHED"
+    },
+    {
+      "case": "f1-base",
+      "family": "f1",
+      "minimum_ii": null,
+      "model": "A1",
+      "registers": 2,
+      "solver": "O9",
+      "status": "SEARCH_LIMIT_REACHED"
+    },
+    {
+      "case": "f1-base",
+      "family": "f1",
+      "minimum_ii": null,
+      "model": "A1",
+      "registers": 4,
+      "solver": "O0",
+      "status": "SEARCH_LIMIT_REACHED"
+    },
+    {
+      "case": "f1-base",
+      "family": "f1",
+      "minimum_ii": null,
+      "model": "A1",
+      "registers": 4,
+      "solver": "O6",
+      "status": "SEARCH_LIMIT_REACHED"
+    },
+    {
+      "case": "f1-base",
+      "family": "f1",
+      "minimum_ii": null,
+      "model": "A1",
+      "registers": 4,
+      "solver": "O9",
+      "status": "SEARCH_LIMIT_REACHED"
+    },
+    {
+      "case": "f1-sparse",
+      "family": "f1",
+      "minimum_ii": null,
+      "model": "A0",
+      "registers": null,
+      "solver": "O0",
+      "status": "SEARCH_LIMIT_REACHED"
+    },
+    {
+      "case": "f1-sparse",
+      "family": "f1",
+      "minimum_ii": null,
+      "model": "A0",
+      "registers": null,
+      "solver": "O6",
+      "status": "SEARCH_LIMIT_REACHED"
+    },
+    {
+      "case": "f1-sparse",
+      "family": "f1",
+      "minimum_ii": null,
+      "model": "A0",
+      "registers": null,
+      "solver": "O9",
+      "status": "SEARCH_LIMIT_REACHED"
+    },
+    {
+      "case": "f1-sparse",
+      "family": "f1",
+      "minimum_ii": null,
+      "model": "A1",
+      "registers": 0,
+      "solver": "O0",
+      "status": "SEARCH_LIMIT_REACHED"
+    },
+    {
+      "case": "f1-sparse",
+      "family": "f1",
+      "minimum_ii": null,
+      "model": "A1",
+      "registers": 0,
+      "solver": "O6",
+      "status": "SEARCH_LIMIT_REACHED"
+    },
+    {
+      "case": "f1-sparse",
+      "family": "f1",
+      "minimum_ii": null,
+      "model": "A1",
+      "registers": 0,
+      "solver": "O9",
+      "status": "SEARCH_LIMIT_REACHED"
+    },
+    {
+      "case": "f1-sparse",
+      "family": "f1",
+      "minimum_ii": null,
+      "model": "A1",
+      "registers": 1,
+      "solver": "O0",
+      "status": "SEARCH_LIMIT_REACHED"
+    },
+    {
+      "case": "f1-sparse",
+      "family": "f1",
+      "minimum_ii": null,
+      "model": "A1",
+      "registers": 1,
+      "solver": "O6",
+      "status": "SEARCH_LIMIT_REACHED"
+    },
+    {
+      "case": "f1-sparse",
+      "family": "f1",
+      "minimum_ii": null,
+      "model": "A1",
+      "registers": 1,
+      "solver": "O9",
+      "status": "SEARCH_LIMIT_REACHED"
+    },
+    {
+      "case": "f1-sparse",
+      "family": "f1",
+      "minimum_ii": null,
+      "model": "A1",
+      "registers": 2,
+      "solver": "O0",
+      "status": "SEARCH_LIMIT_REACHED"
+    },
+    {
+      "case": "f1-sparse",
+      "family": "f1",
+      "minimum_ii": null,
+      "model": "A1",
+      "registers": 2,
+      "solver": "O6",
+      "status": "SEARCH_LIMIT_REACHED"
+    },
+    {
+      "case": "f1-sparse",
+      "family": "f1",
+      "minimum_ii": null,
+      "model": "A1",
+      "registers": 2,
+      "solver": "O9",
+      "status": "SEARCH_LIMIT_REACHED"
+    },
+    {
+      "case": "f1-sparse",
+      "family": "f1",
+      "minimum_ii": null,
+      "model": "A1",
+      "registers": 4,
+      "solver": "O0",
+      "status": "SEARCH_LIMIT_REACHED"
+    },
+    {
+      "case": "f1-sparse",
+      "family": "f1",
+      "minimum_ii": null,
+      "model": "A1",
+      "registers": 4,
+      "solver": "O6",
+      "status": "SEARCH_LIMIT_REACHED"
+    },
+    {
+      "case": "f1-sparse",
+      "family": "f1",
+      "minimum_ii": null,
+      "model": "A1",
+      "registers": 4,
+      "solver": "O9",
+      "status": "SEARCH_LIMIT_REACHED"
+    },
+    {
+      "case": "f1-parallel",
+      "family": "f1",
+      "minimum_ii": null,
+      "model": "A0",
+      "registers": null,
+      "solver": "O0",
+      "status": "SEARCH_LIMIT_REACHED"
+    },
+    {
+      "case": "f1-parallel",
+      "family": "f1",
+      "minimum_ii": null,
+      "model": "A0",
+      "registers": null,
+      "solver": "O6",
+      "status": "SEARCH_LIMIT_REACHED"
+    },
+    {
+      "case": "f1-parallel",
+      "family": "f1",
+      "minimum_ii": null,
+      "model": "A0",
+      "registers": null,
+      "solver": "O9",
+      "status": "SEARCH_LIMIT_REACHED"
+    },
+    {
+      "case": "f1-parallel",
+      "family": "f1",
+      "minimum_ii": null,
+      "model": "A1",
+      "registers": 0,
+      "solver": "O0",
+      "status": "SEARCH_LIMIT_REACHED"
+    },
+    {
+      "case": "f1-parallel",
+      "family": "f1",
+      "minimum_ii": null,
+      "model": "A1",
+      "registers": 0,
+      "solver": "O6",
+      "status": "SEARCH_LIMIT_REACHED"
+    },
+    {
+      "case": "f1-parallel",
+      "family": "f1",
+      "minimum_ii": null,
+      "model": "A1",
+      "registers": 0,
+      "solver": "O9",
+      "status": "SEARCH_LIMIT_REACHED"
+    },
+    {
+      "case": "f1-parallel",
+      "family": "f1",
+      "minimum_ii": null,
+      "model": "A1",
+      "registers": 1,
+      "solver": "O0",
+      "status": "SEARCH_LIMIT_REACHED"
+    },
+    {
+      "case": "f1-parallel",
+      "family": "f1",
+      "minimum_ii": null,
+      "model": "A1",
+      "registers": 1,
+      "solver": "O6",
+      "status": "SEARCH_LIMIT_REACHED"
+    },
+    {
+      "case": "f1-parallel",
+      "family": "f1",
+      "minimum_ii": null,
+      "model": "A1",
+      "registers": 1,
+      "solver": "O9",
+      "status": "SEARCH_LIMIT_REACHED"
+    },
+    {
+      "case": "f1-parallel",
+      "family": "f1",
+      "minimum_ii": null,
+      "model": "A1",
+      "registers": 2,
+      "solver": "O0",
+      "status": "SEARCH_LIMIT_REACHED"
+    },
+    {
+      "case": "f1-parallel",
+      "family": "f1",
+      "minimum_ii": null,
+      "model": "A1",
+      "registers": 2,
+      "solver": "O6",
+      "status": "SEARCH_LIMIT_REACHED"
+    },
+    {
+      "case": "f1-parallel",
+      "family": "f1",
+      "minimum_ii": null,
+      "model": "A1",
+      "registers": 2,
+      "solver": "O9",
+      "status": "SEARCH_LIMIT_REACHED"
+    },
+    {
+      "case": "f1-parallel",
+      "family": "f1",
+      "minimum_ii": null,
+      "model": "A1",
+      "registers": 4,
+      "solver": "O0",
+      "status": "SEARCH_LIMIT_REACHED"
+    },
+    {
+      "case": "f1-parallel",
+      "family": "f1",
+      "minimum_ii": null,
+      "model": "A1",
+      "registers": 4,
+      "solver": "O6",
+      "status": "SEARCH_LIMIT_REACHED"
+    },
+    {
+      "case": "f1-parallel",
+      "family": "f1",
+      "minimum_ii": null,
+      "model": "A1",
+      "registers": 4,
+      "solver": "O9",
+      "status": "SEARCH_LIMIT_REACHED"
+    },
+    {
+      "case": "f1-torus",
+      "family": "f1",
+      "minimum_ii": null,
+      "model": "A0",
+      "registers": null,
+      "solver": "O0",
+      "status": "SEARCH_LIMIT_REACHED"
+    },
+    {
+      "case": "f1-torus",
+      "family": "f1",
+      "minimum_ii": null,
+      "model": "A0",
+      "registers": null,
+      "solver": "O6",
+      "status": "SEARCH_LIMIT_REACHED"
+    },
+    {
+      "case": "f1-torus",
+      "family": "f1",
+      "minimum_ii": null,
+      "model": "A0",
+      "registers": null,
+      "solver": "O9",
+      "status": "SEARCH_LIMIT_REACHED"
+    },
+    {
+      "case": "f1-torus",
+      "family": "f1",
+      "minimum_ii": null,
+      "model": "A1",
+      "registers": 0,
+      "solver": "O0",
+      "status": "SEARCH_LIMIT_REACHED"
+    },
+    {
+      "case": "f1-torus",
+      "family": "f1",
+      "minimum_ii": null,
+      "model": "A1",
+      "registers": 0,
+      "solver": "O6",
+      "status": "SEARCH_LIMIT_REACHED"
+    },
+    {
+      "case": "f1-torus",
+      "family": "f1",
+      "minimum_ii": null,
+      "model": "A1",
+      "registers": 0,
+      "solver": "O9",
+      "status": "SEARCH_LIMIT_REACHED"
+    },
+    {
+      "case": "f1-torus",
+      "family": "f1",
+      "minimum_ii": null,
+      "model": "A1",
+      "registers": 1,
+      "solver": "O0",
+      "status": "SEARCH_LIMIT_REACHED"
+    },
+    {
+      "case": "f1-torus",
+      "family": "f1",
+      "minimum_ii": null,
+      "model": "A1",
+      "registers": 1,
+      "solver": "O6",
+      "status": "SEARCH_LIMIT_REACHED"
+    },
+    {
+      "case": "f1-torus",
+      "family": "f1",
+      "minimum_ii": null,
+      "model": "A1",
+      "registers": 1,
+      "solver": "O9",
+      "status": "SEARCH_LIMIT_REACHED"
+    },
+    {
+      "case": "f1-torus",
+      "family": "f1",
+      "minimum_ii": null,
+      "model": "A1",
+      "registers": 2,
+      "solver": "O0",
+      "status": "SEARCH_LIMIT_REACHED"
+    },
+    {
+      "case": "f1-torus",
+      "family": "f1",
+      "minimum_ii": null,
+      "model": "A1",
+      "registers": 2,
+      "solver": "O6",
+      "status": "SEARCH_LIMIT_REACHED"
+    },
+    {
+      "case": "f1-torus",
+      "family": "f1",
+      "minimum_ii": null,
+      "model": "A1",
+      "registers": 2,
+      "solver": "O9",
+      "status": "SEARCH_LIMIT_REACHED"
+    },
+    {
+      "case": "f1-torus",
+      "family": "f1",
+      "minimum_ii": null,
+      "model": "A1",
+      "registers": 4,
+      "solver": "O0",
+      "status": "SEARCH_LIMIT_REACHED"
+    },
+    {
+      "case": "f1-torus",
+      "family": "f1",
+      "minimum_ii": null,
+      "model": "A1",
+      "registers": 4,
+      "solver": "O6",
+      "status": "SEARCH_LIMIT_REACHED"
+    },
+    {
+      "case": "f1-torus",
+      "family": "f1",
+      "minimum_ii": null,
+      "model": "A1",
+      "registers": 4,
+      "solver": "O9",
+      "status": "SEARCH_LIMIT_REACHED"
+    },
+    {
+      "case": "f2-base",
+      "family": "f2",
+      "minimum_ii": 1,
+      "model": "A0",
+      "placement_valid": true,
+      "registers": null,
+      "solver": "O0",
+      "status": "PROVEN_FEASIBLE"
+    },
+    {
+      "case": "f2-base",
+      "family": "f2",
+      "minimum_ii": 1,
+      "model": "A0",
+      "placement_valid": true,
+      "registers": null,
+      "solver": "O6",
+      "status": "PROVEN_FEASIBLE"
+    },
+    {
+      "case": "f2-base",
+      "family": "f2",
+      "minimum_ii": 1,
+      "model": "A0",
+      "placement_valid": true,
+      "registers": null,
+      "solver": "O9",
+      "status": "PROVEN_FEASIBLE"
+    },
+    {
+      "case": "f2-base",
+      "family": "f2",
+      "minimum_ii": 1,
+      "model": "A1",
+      "placement_valid": true,
+      "register_allocation_valid": true,
+      "registers": 0,
+      "solver": "O0",
+      "status": "PROVEN_FEASIBLE"
+    },
+    {
+      "case": "f2-base",
+      "family": "f2",
+      "minimum_ii": 1,
+      "model": "A1",
+      "placement_valid": true,
+      "register_allocation_valid": true,
+      "registers": 0,
+      "solver": "O6",
+      "status": "PROVEN_FEASIBLE"
+    },
+    {
+      "case": "f2-base",
+      "family": "f2",
+      "minimum_ii": 1,
+      "model": "A1",
+      "placement_valid": true,
+      "register_allocation_valid": true,
+      "registers": 0,
+      "solver": "O9",
+      "status": "PROVEN_FEASIBLE"
+    },
+    {
+      "case": "f2-base",
+      "family": "f2",
+      "minimum_ii": 1,
+      "model": "A1",
+      "placement_valid": true,
+      "register_allocation_valid": true,
+      "registers": 1,
+      "solver": "O0",
+      "status": "PROVEN_FEASIBLE"
+    },
+    {
+      "case": "f2-base",
+      "family": "f2",
+      "minimum_ii": 1,
+      "model": "A1",
+      "placement_valid": true,
+      "register_allocation_valid": true,
+      "registers": 1,
+      "solver": "O6",
+      "status": "PROVEN_FEASIBLE"
+    },
+    {
+      "case": "f2-base",
+      "family": "f2",
+      "minimum_ii": 1,
+      "model": "A1",
+      "placement_valid": true,
+      "register_allocation_valid": true,
+      "registers": 1,
+      "solver": "O9",
+      "status": "PROVEN_FEASIBLE"
+    },
+    {
+      "case": "f2-base",
+      "family": "f2",
+      "minimum_ii": 1,
+      "model": "A1",
+      "placement_valid": true,
+      "register_allocation_valid": true,
+      "registers": 2,
+      "solver": "O0",
+      "status": "PROVEN_FEASIBLE"
+    },
+    {
+      "case": "f2-base",
+      "family": "f2",
+      "minimum_ii": 1,
+      "model": "A1",
+      "placement_valid": true,
+      "register_allocation_valid": true,
+      "registers": 2,
+      "solver": "O6",
+      "status": "PROVEN_FEASIBLE"
+    },
+    {
+      "case": "f2-base",
+      "family": "f2",
+      "minimum_ii": 1,
+      "model": "A1",
+      "placement_valid": true,
+      "register_allocation_valid": true,
+      "registers": 2,
+      "solver": "O9",
+      "status": "PROVEN_FEASIBLE"
+    },
+    {
+      "case": "f2-base",
+      "family": "f2",
+      "minimum_ii": 1,
+      "model": "A1",
+      "placement_valid": true,
+      "register_allocation_valid": true,
+      "registers": 4,
+      "solver": "O0",
+      "status": "PROVEN_FEASIBLE"
+    },
+    {
+      "case": "f2-base",
+      "family": "f2",
+      "minimum_ii": 1,
+      "model": "A1",
+      "placement_valid": true,
+      "register_allocation_valid": true,
+      "registers": 4,
+      "solver": "O6",
+      "status": "PROVEN_FEASIBLE"
+    },
+    {
+      "case": "f2-base",
+      "family": "f2",
+      "minimum_ii": 1,
+      "model": "A1",
+      "placement_valid": true,
+      "register_allocation_valid": true,
+      "registers": 4,
+      "solver": "O9",
+      "status": "PROVEN_FEASIBLE"
+    },
+    {
+      "case": "f2-sparse",
+      "family": "f2",
+      "minimum_ii": 1,
+      "model": "A0",
+      "placement_valid": true,
+      "registers": null,
+      "solver": "O0",
+      "status": "PROVEN_FEASIBLE"
+    },
+    {
+      "case": "f2-sparse",
+      "family": "f2",
+      "minimum_ii": 1,
+      "model": "A0",
+      "placement_valid": true,
+      "registers": null,
+      "solver": "O6",
+      "status": "PROVEN_FEASIBLE"
+    },
+    {
+      "case": "f2-sparse",
+      "family": "f2",
+      "minimum_ii": 1,
+      "model": "A0",
+      "placement_valid": true,
+      "registers": null,
+      "solver": "O9",
+      "status": "PROVEN_FEASIBLE"
+    },
+    {
+      "case": "f2-sparse",
+      "family": "f2",
+      "minimum_ii": 1,
+      "model": "A1",
+      "placement_valid": true,
+      "register_allocation_valid": true,
+      "registers": 0,
+      "solver": "O0",
+      "status": "PROVEN_FEASIBLE"
+    },
+    {
+      "case": "f2-sparse",
+      "family": "f2",
+      "minimum_ii": 1,
+      "model": "A1",
+      "placement_valid": true,
+      "register_allocation_valid": true,
+      "registers": 0,
+      "solver": "O6",
+      "status": "PROVEN_FEASIBLE"
+    },
+    {
+      "case": "f2-sparse",
+      "family": "f2",
+      "minimum_ii": 1,
+      "model": "A1",
+      "placement_valid": true,
+      "register_allocation_valid": true,
+      "registers": 0,
+      "solver": "O9",
+      "status": "PROVEN_FEASIBLE"
+    },
+    {
+      "case": "f2-sparse",
+      "family": "f2",
+      "minimum_ii": 1,
+      "model": "A1",
+      "placement_valid": true,
+      "register_allocation_valid": true,
+      "registers": 1,
+      "solver": "O0",
+      "status": "PROVEN_FEASIBLE"
+    },
+    {
+      "case": "f2-sparse",
+      "family": "f2",
+      "minimum_ii": 1,
+      "model": "A1",
+      "placement_valid": true,
+      "register_allocation_valid": true,
+      "registers": 1,
+      "solver": "O6",
+      "status": "PROVEN_FEASIBLE"
+    },
+    {
+      "case": "f2-sparse",
+      "family": "f2",
+      "minimum_ii": 1,
+      "model": "A1",
+      "placement_valid": true,
+      "register_allocation_valid": true,
+      "registers": 1,
+      "solver": "O9",
+      "status": "PROVEN_FEASIBLE"
+    },
+    {
+      "case": "f2-sparse",
+      "family": "f2",
+      "minimum_ii": 1,
+      "model": "A1",
+      "placement_valid": true,
+      "register_allocation_valid": true,
+      "registers": 2,
+      "solver": "O0",
+      "status": "PROVEN_FEASIBLE"
+    },
+    {
+      "case": "f2-sparse",
+      "family": "f2",
+      "minimum_ii": 1,
+      "model": "A1",
+      "placement_valid": true,
+      "register_allocation_valid": true,
+      "registers": 2,
+      "solver": "O6",
+      "status": "PROVEN_FEASIBLE"
+    },
+    {
+      "case": "f2-sparse",
+      "family": "f2",
+      "minimum_ii": 1,
+      "model": "A1",
+      "placement_valid": true,
+      "register_allocation_valid": true,
+      "registers": 2,
+      "solver": "O9",
+      "status": "PROVEN_FEASIBLE"
+    },
+    {
+      "case": "f2-sparse",
+      "family": "f2",
+      "minimum_ii": 1,
+      "model": "A1",
+      "placement_valid": true,
+      "register_allocation_valid": true,
+      "registers": 4,
+      "solver": "O0",
+      "status": "PROVEN_FEASIBLE"
+    },
+    {
+      "case": "f2-sparse",
+      "family": "f2",
+      "minimum_ii": 1,
+      "model": "A1",
+      "placement_valid": true,
+      "register_allocation_valid": true,
+      "registers": 4,
+      "solver": "O6",
+      "status": "PROVEN_FEASIBLE"
+    },
+    {
+      "case": "f2-sparse",
+      "family": "f2",
+      "minimum_ii": 1,
+      "model": "A1",
+      "placement_valid": true,
+      "register_allocation_valid": true,
+      "registers": 4,
+      "solver": "O9",
+      "status": "PROVEN_FEASIBLE"
+    },
+    {
+      "case": "f2-parallel",
+      "family": "f2",
+      "minimum_ii": 1,
+      "model": "A0",
+      "placement_valid": true,
+      "registers": null,
+      "solver": "O0",
+      "status": "PROVEN_FEASIBLE"
+    },
+    {
+      "case": "f2-parallel",
+      "family": "f2",
+      "minimum_ii": 1,
+      "model": "A0",
+      "placement_valid": true,
+      "registers": null,
+      "solver": "O6",
+      "status": "PROVEN_FEASIBLE"
+    },
+    {
+      "case": "f2-parallel",
+      "family": "f2",
+      "minimum_ii": 1,
+      "model": "A0",
+      "placement_valid": true,
+      "registers": null,
+      "solver": "O9",
+      "status": "PROVEN_FEASIBLE"
+    },
+    {
+      "case": "f2-parallel",
+      "family": "f2",
+      "minimum_ii": 1,
+      "model": "A1",
+      "placement_valid": true,
+      "register_allocation_valid": true,
+      "registers": 0,
+      "solver": "O0",
+      "status": "PROVEN_FEASIBLE"
+    },
+    {
+      "case": "f2-parallel",
+      "family": "f2",
+      "minimum_ii": 1,
+      "model": "A1",
+      "placement_valid": true,
+      "register_allocation_valid": true,
+      "registers": 0,
+      "solver": "O6",
+      "status": "PROVEN_FEASIBLE"
+    },
+    {
+      "case": "f2-parallel",
+      "family": "f2",
+      "minimum_ii": 1,
+      "model": "A1",
+      "placement_valid": true,
+      "register_allocation_valid": true,
+      "registers": 0,
+      "solver": "O9",
+      "status": "PROVEN_FEASIBLE"
+    },
+    {
+      "case": "f2-parallel",
+      "family": "f2",
+      "minimum_ii": 1,
+      "model": "A1",
+      "placement_valid": true,
+      "register_allocation_valid": true,
+      "registers": 1,
+      "solver": "O0",
+      "status": "PROVEN_FEASIBLE"
+    },
+    {
+      "case": "f2-parallel",
+      "family": "f2",
+      "minimum_ii": 1,
+      "model": "A1",
+      "placement_valid": true,
+      "register_allocation_valid": true,
+      "registers": 1,
+      "solver": "O6",
+      "status": "PROVEN_FEASIBLE"
+    },
+    {
+      "case": "f2-parallel",
+      "family": "f2",
+      "minimum_ii": 1,
+      "model": "A1",
+      "placement_valid": true,
+      "register_allocation_valid": true,
+      "registers": 1,
+      "solver": "O9",
+      "status": "PROVEN_FEASIBLE"
+    },
+    {
+      "case": "f2-parallel",
+      "family": "f2",
+      "minimum_ii": 1,
+      "model": "A1",
+      "placement_valid": true,
+      "register_allocation_valid": true,
+      "registers": 2,
+      "solver": "O0",
+      "status": "PROVEN_FEASIBLE"
+    },
+    {
+      "case": "f2-parallel",
+      "family": "f2",
+      "minimum_ii": 1,
+      "model": "A1",
+      "placement_valid": true,
+      "register_allocation_valid": true,
+      "registers": 2,
+      "solver": "O6",
+      "status": "PROVEN_FEASIBLE"
+    },
+    {
+      "case": "f2-parallel",
+      "family": "f2",
+      "minimum_ii": 1,
+      "model": "A1",
+      "placement_valid": true,
+      "register_allocation_valid": true,
+      "registers": 2,
+      "solver": "O9",
+      "status": "PROVEN_FEASIBLE"
+    },
+    {
+      "case": "f2-parallel",
+      "family": "f2",
+      "minimum_ii": 1,
+      "model": "A1",
+      "placement_valid": true,
+      "register_allocation_valid": true,
+      "registers": 4,
+      "solver": "O0",
+      "status": "PROVEN_FEASIBLE"
+    },
+    {
+      "case": "f2-parallel",
+      "family": "f2",
+      "minimum_ii": 1,
+      "model": "A1",
+      "placement_valid": true,
+      "register_allocation_valid": true,
+      "registers": 4,
+      "solver": "O6",
+      "status": "PROVEN_FEASIBLE"
+    },
+    {
+      "case": "f2-parallel",
+      "family": "f2",
+      "minimum_ii": 1,
+      "model": "A1",
+      "placement_valid": true,
+      "register_allocation_valid": true,
+      "registers": 4,
+      "solver": "O9",
+      "status": "PROVEN_FEASIBLE"
+    },
+    {
+      "case": "f2-torus",
+      "family": "f2",
+      "minimum_ii": 1,
+      "model": "A0",
+      "placement_valid": true,
+      "registers": null,
+      "solver": "O0",
+      "status": "PROVEN_FEASIBLE"
+    },
+    {
+      "case": "f2-torus",
+      "family": "f2",
+      "minimum_ii": 1,
+      "model": "A0",
+      "placement_valid": true,
+      "registers": null,
+      "solver": "O6",
+      "status": "PROVEN_FEASIBLE"
+    },
+    {
+      "case": "f2-torus",
+      "family": "f2",
+      "minimum_ii": 1,
+      "model": "A0",
+      "placement_valid": true,
+      "registers": null,
+      "solver": "O9",
+      "status": "PROVEN_FEASIBLE"
+    },
+    {
+      "case": "f2-torus",
+      "family": "f2",
+      "minimum_ii": 1,
+      "model": "A1",
+      "placement_valid": true,
+      "register_allocation_valid": true,
+      "registers": 0,
+      "solver": "O0",
+      "status": "PROVEN_FEASIBLE"
+    },
+    {
+      "case": "f2-torus",
+      "family": "f2",
+      "minimum_ii": 1,
+      "model": "A1",
+      "placement_valid": true,
+      "register_allocation_valid": true,
+      "registers": 0,
+      "solver": "O6",
+      "status": "PROVEN_FEASIBLE"
+    },
+    {
+      "case": "f2-torus",
+      "family": "f2",
+      "minimum_ii": 1,
+      "model": "A1",
+      "placement_valid": true,
+      "register_allocation_valid": true,
+      "registers": 0,
+      "solver": "O9",
+      "status": "PROVEN_FEASIBLE"
+    },
+    {
+      "case": "f2-torus",
+      "family": "f2",
+      "minimum_ii": 1,
+      "model": "A1",
+      "placement_valid": true,
+      "register_allocation_valid": true,
+      "registers": 1,
+      "solver": "O0",
+      "status": "PROVEN_FEASIBLE"
+    },
+    {
+      "case": "f2-torus",
+      "family": "f2",
+      "minimum_ii": 1,
+      "model": "A1",
+      "placement_valid": true,
+      "register_allocation_valid": true,
+      "registers": 1,
+      "solver": "O6",
+      "status": "PROVEN_FEASIBLE"
+    },
+    {
+      "case": "f2-torus",
+      "family": "f2",
+      "minimum_ii": 1,
+      "model": "A1",
+      "placement_valid": true,
+      "register_allocation_valid": true,
+      "registers": 1,
+      "solver": "O9",
+      "status": "PROVEN_FEASIBLE"
+    },
+    {
+      "case": "f2-torus",
+      "family": "f2",
+      "minimum_ii": 1,
+      "model": "A1",
+      "placement_valid": true,
+      "register_allocation_valid": true,
+      "registers": 2,
+      "solver": "O0",
+      "status": "PROVEN_FEASIBLE"
+    },
+    {
+      "case": "f2-torus",
+      "family": "f2",
+      "minimum_ii": 1,
+      "model": "A1",
+      "placement_valid": true,
+      "register_allocation_valid": true,
+      "registers": 2,
+      "solver": "O6",
+      "status": "PROVEN_FEASIBLE"
+    },
+    {
+      "case": "f2-torus",
+      "family": "f2",
+      "minimum_ii": 1,
+      "model": "A1",
+      "placement_valid": true,
+      "register_allocation_valid": true,
+      "registers": 2,
+      "solver": "O9",
+      "status": "PROVEN_FEASIBLE"
+    },
+    {
+      "case": "f2-torus",
+      "family": "f2",
+      "minimum_ii": 1,
+      "model": "A1",
+      "placement_valid": true,
+      "register_allocation_valid": true,
+      "registers": 4,
+      "solver": "O0",
+      "status": "PROVEN_FEASIBLE"
+    },
+    {
+      "case": "f2-torus",
+      "family": "f2",
+      "minimum_ii": 1,
+      "model": "A1",
+      "placement_valid": true,
+      "register_allocation_valid": true,
+      "registers": 4,
+      "solver": "O6",
+      "status": "PROVEN_FEASIBLE"
+    },
+    {
+      "case": "f2-torus",
+      "family": "f2",
+      "minimum_ii": 1,
+      "model": "A1",
+      "placement_valid": true,
+      "register_allocation_valid": true,
+      "registers": 4,
+      "solver": "O9",
+      "status": "PROVEN_FEASIBLE"
+    },
+    {
+      "case": "f2-no-self-recurrence",
+      "family": "f2",
+      "minimum_ii": 1,
+      "model": "A0",
+      "placement_valid": true,
+      "registers": null,
+      "solver": "O0",
+      "status": "PROVEN_FEASIBLE"
+    },
+    {
+      "case": "f2-no-self-recurrence",
+      "family": "f2",
+      "minimum_ii": 1,
+      "model": "A0",
+      "placement_valid": true,
+      "registers": null,
+      "solver": "O6",
+      "status": "PROVEN_FEASIBLE"
+    },
+    {
+      "case": "f2-no-self-recurrence",
+      "family": "f2",
+      "minimum_ii": 1,
+      "model": "A0",
+      "placement_valid": true,
+      "registers": null,
+      "solver": "O9",
+      "status": "PROVEN_FEASIBLE"
+    },
+    {
+      "case": "f2-no-self-recurrence",
+      "family": "f2",
+      "minimum_ii": 1,
+      "model": "A1",
+      "placement_valid": true,
+      "register_allocation_valid": true,
+      "registers": 0,
+      "solver": "O0",
+      "status": "PROVEN_FEASIBLE"
+    },
+    {
+      "case": "f2-no-self-recurrence",
+      "family": "f2",
+      "minimum_ii": 1,
+      "model": "A1",
+      "placement_valid": true,
+      "register_allocation_valid": true,
+      "registers": 0,
+      "solver": "O6",
+      "status": "PROVEN_FEASIBLE"
+    },
+    {
+      "case": "f2-no-self-recurrence",
+      "family": "f2",
+      "minimum_ii": 1,
+      "model": "A1",
+      "placement_valid": true,
+      "register_allocation_valid": true,
+      "registers": 0,
+      "solver": "O9",
+      "status": "PROVEN_FEASIBLE"
+    },
+    {
+      "case": "f2-no-self-recurrence",
+      "family": "f2",
+      "minimum_ii": 1,
+      "model": "A1",
+      "placement_valid": true,
+      "register_allocation_valid": true,
+      "registers": 1,
+      "solver": "O0",
+      "status": "PROVEN_FEASIBLE"
+    },
+    {
+      "case": "f2-no-self-recurrence",
+      "family": "f2",
+      "minimum_ii": 1,
+      "model": "A1",
+      "placement_valid": true,
+      "register_allocation_valid": true,
+      "registers": 1,
+      "solver": "O6",
+      "status": "PROVEN_FEASIBLE"
+    },
+    {
+      "case": "f2-no-self-recurrence",
+      "family": "f2",
+      "minimum_ii": 1,
+      "model": "A1",
+      "placement_valid": true,
+      "register_allocation_valid": true,
+      "registers": 1,
+      "solver": "O9",
+      "status": "PROVEN_FEASIBLE"
+    },
+    {
+      "case": "f2-no-self-recurrence",
+      "family": "f2",
+      "minimum_ii": 1,
+      "model": "A1",
+      "placement_valid": true,
+      "register_allocation_valid": true,
+      "registers": 2,
+      "solver": "O0",
+      "status": "PROVEN_FEASIBLE"
+    },
+    {
+      "case": "f2-no-self-recurrence",
+      "family": "f2",
+      "minimum_ii": 1,
+      "model": "A1",
+      "placement_valid": true,
+      "register_allocation_valid": true,
+      "registers": 2,
+      "solver": "O6",
+      "status": "PROVEN_FEASIBLE"
+    },
+    {
+      "case": "f2-no-self-recurrence",
+      "family": "f2",
+      "minimum_ii": 1,
+      "model": "A1",
+      "placement_valid": true,
+      "register_allocation_valid": true,
+      "registers": 2,
+      "solver": "O9",
+      "status": "PROVEN_FEASIBLE"
+    },
+    {
+      "case": "f2-no-self-recurrence",
+      "family": "f2",
+      "minimum_ii": 1,
+      "model": "A1",
+      "placement_valid": true,
+      "register_allocation_valid": true,
+      "registers": 4,
+      "solver": "O0",
+      "status": "PROVEN_FEASIBLE"
+    },
+    {
+      "case": "f2-no-self-recurrence",
+      "family": "f2",
+      "minimum_ii": 1,
+      "model": "A1",
+      "placement_valid": true,
+      "register_allocation_valid": true,
+      "registers": 4,
+      "solver": "O6",
+      "status": "PROVEN_FEASIBLE"
+    },
+    {
+      "case": "f2-no-self-recurrence",
+      "family": "f2",
+      "minimum_ii": 1,
+      "model": "A1",
+      "placement_valid": true,
+      "register_allocation_valid": true,
+      "registers": 4,
+      "solver": "O9",
+      "status": "PROVEN_FEASIBLE"
+    },
+    {
+      "case": "f3-base",
+      "family": "f3",
+      "minimum_ii": 3,
+      "model": "A0",
+      "placement_valid": true,
+      "registers": null,
+      "solver": "O0",
+      "status": "PROVEN_FEASIBLE"
+    },
+    {
+      "case": "f3-base",
+      "family": "f3",
+      "minimum_ii": 3,
+      "model": "A0",
+      "placement_valid": true,
+      "registers": null,
+      "solver": "O6",
+      "status": "PROVEN_FEASIBLE"
+    },
+    {
+      "case": "f3-base",
+      "family": "f3",
+      "minimum_ii": 3,
+      "model": "A0",
+      "placement_valid": true,
+      "registers": null,
+      "solver": "O9",
+      "status": "PROVEN_FEASIBLE"
+    },
+    {
+      "case": "f3-base",
+      "family": "f3",
+      "minimum_ii": 3,
+      "model": "A1",
+      "placement_valid": true,
+      "register_allocation_valid": true,
+      "registers": 0,
+      "solver": "O0",
+      "status": "PROVEN_FEASIBLE"
+    },
+    {
+      "case": "f3-base",
+      "family": "f3",
+      "minimum_ii": 3,
+      "model": "A1",
+      "placement_valid": true,
+      "register_allocation_valid": true,
+      "registers": 0,
+      "solver": "O6",
+      "status": "PROVEN_FEASIBLE"
+    },
+    {
+      "case": "f3-base",
+      "family": "f3",
+      "minimum_ii": 3,
+      "model": "A1",
+      "placement_valid": true,
+      "register_allocation_valid": true,
+      "registers": 0,
+      "solver": "O9",
+      "status": "PROVEN_FEASIBLE"
+    },
+    {
+      "case": "f3-base",
+      "family": "f3",
+      "minimum_ii": 3,
+      "model": "A1",
+      "placement_valid": true,
+      "register_allocation_valid": true,
+      "registers": 1,
+      "solver": "O0",
+      "status": "PROVEN_FEASIBLE"
+    },
+    {
+      "case": "f3-base",
+      "family": "f3",
+      "minimum_ii": 3,
+      "model": "A1",
+      "placement_valid": true,
+      "register_allocation_valid": true,
+      "registers": 1,
+      "solver": "O6",
+      "status": "PROVEN_FEASIBLE"
+    },
+    {
+      "case": "f3-base",
+      "family": "f3",
+      "minimum_ii": 3,
+      "model": "A1",
+      "placement_valid": true,
+      "register_allocation_valid": true,
+      "registers": 1,
+      "solver": "O9",
+      "status": "PROVEN_FEASIBLE"
+    },
+    {
+      "case": "f3-base",
+      "family": "f3",
+      "minimum_ii": 3,
+      "model": "A1",
+      "placement_valid": true,
+      "register_allocation_valid": true,
+      "registers": 2,
+      "solver": "O0",
+      "status": "PROVEN_FEASIBLE"
+    },
+    {
+      "case": "f3-base",
+      "family": "f3",
+      "minimum_ii": 3,
+      "model": "A1",
+      "placement_valid": true,
+      "register_allocation_valid": true,
+      "registers": 2,
+      "solver": "O6",
+      "status": "PROVEN_FEASIBLE"
+    },
+    {
+      "case": "f3-base",
+      "family": "f3",
+      "minimum_ii": 3,
+      "model": "A1",
+      "placement_valid": true,
+      "register_allocation_valid": true,
+      "registers": 2,
+      "solver": "O9",
+      "status": "PROVEN_FEASIBLE"
+    },
+    {
+      "case": "f3-base",
+      "family": "f3",
+      "minimum_ii": 3,
+      "model": "A1",
+      "placement_valid": true,
+      "register_allocation_valid": true,
+      "registers": 4,
+      "solver": "O0",
+      "status": "PROVEN_FEASIBLE"
+    },
+    {
+      "case": "f3-base",
+      "family": "f3",
+      "minimum_ii": 3,
+      "model": "A1",
+      "placement_valid": true,
+      "register_allocation_valid": true,
+      "registers": 4,
+      "solver": "O6",
+      "status": "PROVEN_FEASIBLE"
+    },
+    {
+      "case": "f3-base",
+      "family": "f3",
+      "minimum_ii": 3,
+      "model": "A1",
+      "placement_valid": true,
+      "register_allocation_valid": true,
+      "registers": 4,
+      "solver": "O9",
+      "status": "PROVEN_FEASIBLE"
+    },
+    {
+      "case": "f3-sparse",
+      "family": "f3",
+      "minimum_ii": 3,
+      "model": "A0",
+      "placement_valid": true,
+      "registers": null,
+      "solver": "O0",
+      "status": "PROVEN_FEASIBLE"
+    },
+    {
+      "case": "f3-sparse",
+      "family": "f3",
+      "minimum_ii": 3,
+      "model": "A0",
+      "placement_valid": true,
+      "registers": null,
+      "solver": "O6",
+      "status": "PROVEN_FEASIBLE"
+    },
+    {
+      "case": "f3-sparse",
+      "family": "f3",
+      "minimum_ii": 3,
+      "model": "A0",
+      "placement_valid": true,
+      "registers": null,
+      "solver": "O9",
+      "status": "PROVEN_FEASIBLE"
+    },
+    {
+      "case": "f3-sparse",
+      "family": "f3",
+      "minimum_ii": 3,
+      "model": "A1",
+      "placement_valid": true,
+      "register_allocation_valid": true,
+      "registers": 0,
+      "solver": "O0",
+      "status": "PROVEN_FEASIBLE"
+    },
+    {
+      "case": "f3-sparse",
+      "family": "f3",
+      "minimum_ii": 3,
+      "model": "A1",
+      "placement_valid": true,
+      "register_allocation_valid": true,
+      "registers": 0,
+      "solver": "O6",
+      "status": "PROVEN_FEASIBLE"
+    },
+    {
+      "case": "f3-sparse",
+      "family": "f3",
+      "minimum_ii": 3,
+      "model": "A1",
+      "placement_valid": true,
+      "register_allocation_valid": true,
+      "registers": 0,
+      "solver": "O9",
+      "status": "PROVEN_FEASIBLE"
+    },
+    {
+      "case": "f3-sparse",
+      "family": "f3",
+      "minimum_ii": 3,
+      "model": "A1",
+      "placement_valid": true,
+      "register_allocation_valid": true,
+      "registers": 1,
+      "solver": "O0",
+      "status": "PROVEN_FEASIBLE"
+    },
+    {
+      "case": "f3-sparse",
+      "family": "f3",
+      "minimum_ii": 3,
+      "model": "A1",
+      "placement_valid": true,
+      "register_allocation_valid": true,
+      "registers": 1,
+      "solver": "O6",
+      "status": "PROVEN_FEASIBLE"
+    },
+    {
+      "case": "f3-sparse",
+      "family": "f3",
+      "minimum_ii": 3,
+      "model": "A1",
+      "placement_valid": true,
+      "register_allocation_valid": true,
+      "registers": 1,
+      "solver": "O9",
+      "status": "PROVEN_FEASIBLE"
+    },
+    {
+      "case": "f3-sparse",
+      "family": "f3",
+      "minimum_ii": 3,
+      "model": "A1",
+      "placement_valid": true,
+      "register_allocation_valid": true,
+      "registers": 2,
+      "solver": "O0",
+      "status": "PROVEN_FEASIBLE"
+    },
+    {
+      "case": "f3-sparse",
+      "family": "f3",
+      "minimum_ii": 3,
+      "model": "A1",
+      "placement_valid": true,
+      "register_allocation_valid": true,
+      "registers": 2,
+      "solver": "O6",
+      "status": "PROVEN_FEASIBLE"
+    },
+    {
+      "case": "f3-sparse",
+      "family": "f3",
+      "minimum_ii": 3,
+      "model": "A1",
+      "placement_valid": true,
+      "register_allocation_valid": true,
+      "registers": 2,
+      "solver": "O9",
+      "status": "PROVEN_FEASIBLE"
+    },
+    {
+      "case": "f3-sparse",
+      "family": "f3",
+      "minimum_ii": 3,
+      "model": "A1",
+      "placement_valid": true,
+      "register_allocation_valid": true,
+      "registers": 4,
+      "solver": "O0",
+      "status": "PROVEN_FEASIBLE"
+    },
+    {
+      "case": "f3-sparse",
+      "family": "f3",
+      "minimum_ii": 3,
+      "model": "A1",
+      "placement_valid": true,
+      "register_allocation_valid": true,
+      "registers": 4,
+      "solver": "O6",
+      "status": "PROVEN_FEASIBLE"
+    },
+    {
+      "case": "f3-sparse",
+      "family": "f3",
+      "minimum_ii": 3,
+      "model": "A1",
+      "placement_valid": true,
+      "register_allocation_valid": true,
+      "registers": 4,
+      "solver": "O9",
+      "status": "PROVEN_FEASIBLE"
+    },
+    {
+      "case": "f3-parallel",
+      "family": "f3",
+      "minimum_ii": 3,
+      "model": "A0",
+      "placement_valid": true,
+      "registers": null,
+      "solver": "O0",
+      "status": "PROVEN_FEASIBLE"
+    },
+    {
+      "case": "f3-parallel",
+      "family": "f3",
+      "minimum_ii": 3,
+      "model": "A0",
+      "placement_valid": true,
+      "registers": null,
+      "solver": "O6",
+      "status": "PROVEN_FEASIBLE"
+    },
+    {
+      "case": "f3-parallel",
+      "family": "f3",
+      "minimum_ii": 3,
+      "model": "A0",
+      "placement_valid": true,
+      "registers": null,
+      "solver": "O9",
+      "status": "PROVEN_FEASIBLE"
+    },
+    {
+      "case": "f3-parallel",
+      "family": "f3",
+      "minimum_ii": 3,
+      "model": "A1",
+      "placement_valid": true,
+      "register_allocation_valid": true,
+      "registers": 0,
+      "solver": "O0",
+      "status": "PROVEN_FEASIBLE"
+    },
+    {
+      "case": "f3-parallel",
+      "family": "f3",
+      "minimum_ii": 3,
+      "model": "A1",
+      "placement_valid": true,
+      "register_allocation_valid": true,
+      "registers": 0,
+      "solver": "O6",
+      "status": "PROVEN_FEASIBLE"
+    },
+    {
+      "case": "f3-parallel",
+      "family": "f3",
+      "minimum_ii": 3,
+      "model": "A1",
+      "placement_valid": true,
+      "register_allocation_valid": true,
+      "registers": 0,
+      "solver": "O9",
+      "status": "PROVEN_FEASIBLE"
+    },
+    {
+      "case": "f3-parallel",
+      "family": "f3",
+      "minimum_ii": 3,
+      "model": "A1",
+      "placement_valid": true,
+      "register_allocation_valid": true,
+      "registers": 1,
+      "solver": "O0",
+      "status": "PROVEN_FEASIBLE"
+    },
+    {
+      "case": "f3-parallel",
+      "family": "f3",
+      "minimum_ii": 3,
+      "model": "A1",
+      "placement_valid": true,
+      "register_allocation_valid": true,
+      "registers": 1,
+      "solver": "O6",
+      "status": "PROVEN_FEASIBLE"
+    },
+    {
+      "case": "f3-parallel",
+      "family": "f3",
+      "minimum_ii": 3,
+      "model": "A1",
+      "placement_valid": true,
+      "register_allocation_valid": true,
+      "registers": 1,
+      "solver": "O9",
+      "status": "PROVEN_FEASIBLE"
+    },
+    {
+      "case": "f3-parallel",
+      "family": "f3",
+      "minimum_ii": 3,
+      "model": "A1",
+      "placement_valid": true,
+      "register_allocation_valid": true,
+      "registers": 2,
+      "solver": "O0",
+      "status": "PROVEN_FEASIBLE"
+    },
+    {
+      "case": "f3-parallel",
+      "family": "f3",
+      "minimum_ii": 3,
+      "model": "A1",
+      "placement_valid": true,
+      "register_allocation_valid": true,
+      "registers": 2,
+      "solver": "O6",
+      "status": "PROVEN_FEASIBLE"
+    },
+    {
+      "case": "f3-parallel",
+      "family": "f3",
+      "minimum_ii": 3,
+      "model": "A1",
+      "placement_valid": true,
+      "register_allocation_valid": true,
+      "registers": 2,
+      "solver": "O9",
+      "status": "PROVEN_FEASIBLE"
+    },
+    {
+      "case": "f3-parallel",
+      "family": "f3",
+      "minimum_ii": 3,
+      "model": "A1",
+      "placement_valid": true,
+      "register_allocation_valid": true,
+      "registers": 4,
+      "solver": "O0",
+      "status": "PROVEN_FEASIBLE"
+    },
+    {
+      "case": "f3-parallel",
+      "family": "f3",
+      "minimum_ii": 3,
+      "model": "A1",
+      "placement_valid": true,
+      "register_allocation_valid": true,
+      "registers": 4,
+      "solver": "O6",
+      "status": "PROVEN_FEASIBLE"
+    },
+    {
+      "case": "f3-parallel",
+      "family": "f3",
+      "minimum_ii": 3,
+      "model": "A1",
+      "placement_valid": true,
+      "register_allocation_valid": true,
+      "registers": 4,
+      "solver": "O9",
+      "status": "PROVEN_FEASIBLE"
+    },
+    {
+      "case": "f3-torus",
+      "family": "f3",
+      "minimum_ii": 3,
+      "model": "A0",
+      "placement_valid": true,
+      "registers": null,
+      "solver": "O0",
+      "status": "PROVEN_FEASIBLE"
+    },
+    {
+      "case": "f3-torus",
+      "family": "f3",
+      "minimum_ii": 3,
+      "model": "A0",
+      "placement_valid": true,
+      "registers": null,
+      "solver": "O6",
+      "status": "PROVEN_FEASIBLE"
+    },
+    {
+      "case": "f3-torus",
+      "family": "f3",
+      "minimum_ii": 3,
+      "model": "A0",
+      "placement_valid": true,
+      "registers": null,
+      "solver": "O9",
+      "status": "PROVEN_FEASIBLE"
+    },
+    {
+      "case": "f3-torus",
+      "family": "f3",
+      "minimum_ii": 3,
+      "model": "A1",
+      "placement_valid": true,
+      "register_allocation_valid": true,
+      "registers": 0,
+      "solver": "O0",
+      "status": "PROVEN_FEASIBLE"
+    },
+    {
+      "case": "f3-torus",
+      "family": "f3",
+      "minimum_ii": 3,
+      "model": "A1",
+      "placement_valid": true,
+      "register_allocation_valid": true,
+      "registers": 0,
+      "solver": "O6",
+      "status": "PROVEN_FEASIBLE"
+    },
+    {
+      "case": "f3-torus",
+      "family": "f3",
+      "minimum_ii": 3,
+      "model": "A1",
+      "placement_valid": true,
+      "register_allocation_valid": true,
+      "registers": 0,
+      "solver": "O9",
+      "status": "PROVEN_FEASIBLE"
+    },
+    {
+      "case": "f3-torus",
+      "family": "f3",
+      "minimum_ii": 3,
+      "model": "A1",
+      "placement_valid": true,
+      "register_allocation_valid": true,
+      "registers": 1,
+      "solver": "O0",
+      "status": "PROVEN_FEASIBLE"
+    },
+    {
+      "case": "f3-torus",
+      "family": "f3",
+      "minimum_ii": 3,
+      "model": "A1",
+      "placement_valid": true,
+      "register_allocation_valid": true,
+      "registers": 1,
+      "solver": "O6",
+      "status": "PROVEN_FEASIBLE"
+    },
+    {
+      "case": "f3-torus",
+      "family": "f3",
+      "minimum_ii": 3,
+      "model": "A1",
+      "placement_valid": true,
+      "register_allocation_valid": true,
+      "registers": 1,
+      "solver": "O9",
+      "status": "PROVEN_FEASIBLE"
+    },
+    {
+      "case": "f3-torus",
+      "family": "f3",
+      "minimum_ii": 3,
+      "model": "A1",
+      "placement_valid": true,
+      "register_allocation_valid": true,
+      "registers": 2,
+      "solver": "O0",
+      "status": "PROVEN_FEASIBLE"
+    },
+    {
+      "case": "f3-torus",
+      "family": "f3",
+      "minimum_ii": 3,
+      "model": "A1",
+      "placement_valid": true,
+      "register_allocation_valid": true,
+      "registers": 2,
+      "solver": "O6",
+      "status": "PROVEN_FEASIBLE"
+    },
+    {
+      "case": "f3-torus",
+      "family": "f3",
+      "minimum_ii": 3,
+      "model": "A1",
+      "placement_valid": true,
+      "register_allocation_valid": true,
+      "registers": 2,
+      "solver": "O9",
+      "status": "PROVEN_FEASIBLE"
+    },
+    {
+      "case": "f3-torus",
+      "family": "f3",
+      "minimum_ii": 3,
+      "model": "A1",
+      "placement_valid": true,
+      "register_allocation_valid": true,
+      "registers": 4,
+      "solver": "O0",
+      "status": "PROVEN_FEASIBLE"
+    },
+    {
+      "case": "f3-torus",
+      "family": "f3",
+      "minimum_ii": 3,
+      "model": "A1",
+      "placement_valid": true,
+      "register_allocation_valid": true,
+      "registers": 4,
+      "solver": "O6",
+      "status": "PROVEN_FEASIBLE"
+    },
+    {
+      "case": "f3-torus",
+      "family": "f3",
+      "minimum_ii": 3,
+      "model": "A1",
+      "placement_valid": true,
+      "register_allocation_valid": true,
+      "registers": 4,
+      "solver": "O9",
+      "status": "PROVEN_FEASIBLE"
+    },
+    {
+      "case": "random-00",
+      "family": "random-0",
+      "minimum_ii": 1,
+      "model": "A0",
+      "placement_valid": true,
+      "registers": null,
+      "solver": "O0",
+      "status": "PROVEN_FEASIBLE"
+    },
+    {
+      "case": "random-00",
+      "family": "random-0",
+      "minimum_ii": 1,
+      "model": "A0",
+      "placement_valid": true,
+      "registers": null,
+      "solver": "O6",
+      "status": "PROVEN_FEASIBLE"
+    },
+    {
+      "case": "random-00",
+      "family": "random-0",
+      "minimum_ii": 1,
+      "model": "A0",
+      "placement_valid": true,
+      "registers": null,
+      "solver": "O9",
+      "status": "PROVEN_FEASIBLE"
+    },
+    {
+      "case": "random-00",
+      "family": "random-0",
+      "minimum_ii": 1,
+      "model": "A1",
+      "placement_valid": true,
+      "register_allocation_valid": true,
+      "registers": 0,
+      "solver": "O0",
+      "status": "PROVEN_FEASIBLE"
+    },
+    {
+      "case": "random-00",
+      "family": "random-0",
+      "minimum_ii": 1,
+      "model": "A1",
+      "placement_valid": true,
+      "register_allocation_valid": true,
+      "registers": 0,
+      "solver": "O6",
+      "status": "PROVEN_FEASIBLE"
+    },
+    {
+      "case": "random-00",
+      "family": "random-0",
+      "minimum_ii": 1,
+      "model": "A1",
+      "placement_valid": true,
+      "register_allocation_valid": true,
+      "registers": 0,
+      "solver": "O9",
+      "status": "PROVEN_FEASIBLE"
+    },
+    {
+      "case": "random-00",
+      "family": "random-0",
+      "minimum_ii": 1,
+      "model": "A1",
+      "placement_valid": true,
+      "register_allocation_valid": true,
+      "registers": 1,
+      "solver": "O0",
+      "status": "PROVEN_FEASIBLE"
+    },
+    {
+      "case": "random-00",
+      "family": "random-0",
+      "minimum_ii": 1,
+      "model": "A1",
+      "placement_valid": true,
+      "register_allocation_valid": true,
+      "registers": 1,
+      "solver": "O6",
+      "status": "PROVEN_FEASIBLE"
+    },
+    {
+      "case": "random-00",
+      "family": "random-0",
+      "minimum_ii": 1,
+      "model": "A1",
+      "placement_valid": true,
+      "register_allocation_valid": true,
+      "registers": 1,
+      "solver": "O9",
+      "status": "PROVEN_FEASIBLE"
+    },
+    {
+      "case": "random-00",
+      "family": "random-0",
+      "minimum_ii": 1,
+      "model": "A1",
+      "placement_valid": true,
+      "register_allocation_valid": true,
+      "registers": 2,
+      "solver": "O0",
+      "status": "PROVEN_FEASIBLE"
+    },
+    {
+      "case": "random-00",
+      "family": "random-0",
+      "minimum_ii": 1,
+      "model": "A1",
+      "placement_valid": true,
+      "register_allocation_valid": true,
+      "registers": 2,
+      "solver": "O6",
+      "status": "PROVEN_FEASIBLE"
+    },
+    {
+      "case": "random-00",
+      "family": "random-0",
+      "minimum_ii": 1,
+      "model": "A1",
+      "placement_valid": true,
+      "register_allocation_valid": true,
+      "registers": 2,
+      "solver": "O9",
+      "status": "PROVEN_FEASIBLE"
+    },
+    {
+      "case": "random-00",
+      "family": "random-0",
+      "minimum_ii": 1,
+      "model": "A1",
+      "placement_valid": true,
+      "register_allocation_valid": true,
+      "registers": 4,
+      "solver": "O0",
+      "status": "PROVEN_FEASIBLE"
+    },
+    {
+      "case": "random-00",
+      "family": "random-0",
+      "minimum_ii": 1,
+      "model": "A1",
+      "placement_valid": true,
+      "register_allocation_valid": true,
+      "registers": 4,
+      "solver": "O6",
+      "status": "PROVEN_FEASIBLE"
+    },
+    {
+      "case": "random-00",
+      "family": "random-0",
+      "minimum_ii": 1,
+      "model": "A1",
+      "placement_valid": true,
+      "register_allocation_valid": true,
+      "registers": 4,
+      "solver": "O9",
+      "status": "PROVEN_FEASIBLE"
+    },
+    {
+      "case": "random-01",
+      "family": "random-1",
+      "minimum_ii": 2,
+      "model": "A0",
+      "placement_valid": true,
+      "registers": null,
+      "solver": "O0",
+      "status": "PROVEN_FEASIBLE"
+    },
+    {
+      "case": "random-01",
+      "family": "random-1",
+      "minimum_ii": 2,
+      "model": "A0",
+      "placement_valid": true,
+      "registers": null,
+      "solver": "O6",
+      "status": "PROVEN_FEASIBLE"
+    },
+    {
+      "case": "random-01",
+      "family": "random-1",
+      "minimum_ii": 2,
+      "model": "A0",
+      "placement_valid": true,
+      "registers": null,
+      "solver": "O9",
+      "status": "PROVEN_FEASIBLE"
+    },
+    {
+      "case": "random-01",
+      "family": "random-1",
+      "minimum_ii": null,
+      "model": "A1",
+      "registers": 0,
+      "solver": "O0",
+      "status": "SEARCH_LIMIT_REACHED"
+    },
+    {
+      "case": "random-01",
+      "family": "random-1",
+      "minimum_ii": null,
+      "model": "A1",
+      "registers": 0,
+      "solver": "O6",
+      "status": "SEARCH_LIMIT_REACHED"
+    },
+    {
+      "case": "random-01",
+      "family": "random-1",
+      "minimum_ii": null,
+      "model": "A1",
+      "registers": 0,
+      "solver": "O9",
+      "status": "SEARCH_LIMIT_REACHED"
+    },
+    {
+      "case": "random-01",
+      "family": "random-1",
+      "minimum_ii": 2,
+      "model": "A1",
+      "placement_valid": true,
+      "register_allocation_valid": true,
+      "registers": 1,
+      "solver": "O0",
+      "status": "PROVEN_FEASIBLE"
+    },
+    {
+      "case": "random-01",
+      "family": "random-1",
+      "minimum_ii": 2,
+      "model": "A1",
+      "placement_valid": true,
+      "register_allocation_valid": true,
+      "registers": 1,
+      "solver": "O6",
+      "status": "PROVEN_FEASIBLE"
+    },
+    {
+      "case": "random-01",
+      "family": "random-1",
+      "minimum_ii": 2,
+      "model": "A1",
+      "placement_valid": true,
+      "register_allocation_valid": true,
+      "registers": 1,
+      "solver": "O9",
+      "status": "PROVEN_FEASIBLE"
+    },
+    {
+      "case": "random-01",
+      "family": "random-1",
+      "minimum_ii": 2,
+      "model": "A1",
+      "placement_valid": true,
+      "register_allocation_valid": true,
+      "registers": 2,
+      "solver": "O0",
+      "status": "PROVEN_FEASIBLE"
+    },
+    {
+      "case": "random-01",
+      "family": "random-1",
+      "minimum_ii": 2,
+      "model": "A1",
+      "placement_valid": true,
+      "register_allocation_valid": true,
+      "registers": 2,
+      "solver": "O6",
+      "status": "PROVEN_FEASIBLE"
+    },
+    {
+      "case": "random-01",
+      "family": "random-1",
+      "minimum_ii": 2,
+      "model": "A1",
+      "placement_valid": true,
+      "register_allocation_valid": true,
+      "registers": 2,
+      "solver": "O9",
+      "status": "PROVEN_FEASIBLE"
+    },
+    {
+      "case": "random-01",
+      "family": "random-1",
+      "minimum_ii": 2,
+      "model": "A1",
+      "placement_valid": true,
+      "register_allocation_valid": true,
+      "registers": 4,
+      "solver": "O0",
+      "status": "PROVEN_FEASIBLE"
+    },
+    {
+      "case": "random-01",
+      "family": "random-1",
+      "minimum_ii": 2,
+      "model": "A1",
+      "placement_valid": true,
+      "register_allocation_valid": true,
+      "registers": 4,
+      "solver": "O6",
+      "status": "PROVEN_FEASIBLE"
+    },
+    {
+      "case": "random-01",
+      "family": "random-1",
+      "minimum_ii": 2,
+      "model": "A1",
+      "placement_valid": true,
+      "register_allocation_valid": true,
+      "registers": 4,
+      "solver": "O9",
+      "status": "PROVEN_FEASIBLE"
+    },
+    {
+      "case": "random-02",
+      "family": "random-2",
+      "minimum_ii": null,
+      "model": "A0",
+      "registers": null,
+      "solver": "O0",
+      "status": "SEARCH_LIMIT_REACHED"
+    },
+    {
+      "case": "random-02",
+      "family": "random-2",
+      "minimum_ii": null,
+      "model": "A0",
+      "registers": null,
+      "solver": "O6",
+      "status": "SEARCH_LIMIT_REACHED"
+    },
+    {
+      "case": "random-02",
+      "family": "random-2",
+      "minimum_ii": null,
+      "model": "A0",
+      "registers": null,
+      "solver": "O9",
+      "status": "SEARCH_LIMIT_REACHED"
+    },
+    {
+      "case": "random-02",
+      "family": "random-2",
+      "minimum_ii": null,
+      "model": "A1",
+      "registers": 0,
+      "solver": "O0",
+      "status": "SEARCH_LIMIT_REACHED"
+    },
+    {
+      "case": "random-02",
+      "family": "random-2",
+      "minimum_ii": null,
+      "model": "A1",
+      "registers": 0,
+      "solver": "O6",
+      "status": "SEARCH_LIMIT_REACHED"
+    },
+    {
+      "case": "random-02",
+      "family": "random-2",
+      "minimum_ii": null,
+      "model": "A1",
+      "registers": 0,
+      "solver": "O9",
+      "status": "SEARCH_LIMIT_REACHED"
+    },
+    {
+      "case": "random-02",
+      "family": "random-2",
+      "minimum_ii": null,
+      "model": "A1",
+      "registers": 1,
+      "solver": "O0",
+      "status": "SEARCH_LIMIT_REACHED"
+    },
+    {
+      "case": "random-02",
+      "family": "random-2",
+      "minimum_ii": null,
+      "model": "A1",
+      "registers": 1,
+      "solver": "O6",
+      "status": "SEARCH_LIMIT_REACHED"
+    },
+    {
+      "case": "random-02",
+      "family": "random-2",
+      "minimum_ii": null,
+      "model": "A1",
+      "registers": 1,
+      "solver": "O9",
+      "status": "SEARCH_LIMIT_REACHED"
+    },
+    {
+      "case": "random-02",
+      "family": "random-2",
+      "minimum_ii": null,
+      "model": "A1",
+      "registers": 2,
+      "solver": "O0",
+      "status": "SEARCH_LIMIT_REACHED"
+    },
+    {
+      "case": "random-02",
+      "family": "random-2",
+      "minimum_ii": null,
+      "model": "A1",
+      "registers": 2,
+      "solver": "O6",
+      "status": "SEARCH_LIMIT_REACHED"
+    },
+    {
+      "case": "random-02",
+      "family": "random-2",
+      "minimum_ii": null,
+      "model": "A1",
+      "registers": 2,
+      "solver": "O9",
+      "status": "SEARCH_LIMIT_REACHED"
+    },
+    {
+      "case": "random-02",
+      "family": "random-2",
+      "minimum_ii": null,
+      "model": "A1",
+      "registers": 4,
+      "solver": "O0",
+      "status": "SEARCH_LIMIT_REACHED"
+    },
+    {
+      "case": "random-02",
+      "family": "random-2",
+      "minimum_ii": null,
+      "model": "A1",
+      "registers": 4,
+      "solver": "O6",
+      "status": "SEARCH_LIMIT_REACHED"
+    },
+    {
+      "case": "random-02",
+      "family": "random-2",
+      "minimum_ii": null,
+      "model": "A1",
+      "registers": 4,
+      "solver": "O9",
+      "status": "SEARCH_LIMIT_REACHED"
+    },
+    {
+      "case": "random-03",
+      "family": "random-3",
+      "minimum_ii": 2,
+      "model": "A0",
+      "placement_valid": true,
+      "registers": null,
+      "solver": "O0",
+      "status": "PROVEN_FEASIBLE"
+    },
+    {
+      "case": "random-03",
+      "family": "random-3",
+      "minimum_ii": 2,
+      "model": "A0",
+      "placement_valid": true,
+      "registers": null,
+      "solver": "O6",
+      "status": "PROVEN_FEASIBLE"
+    },
+    {
+      "case": "random-03",
+      "family": "random-3",
+      "minimum_ii": 2,
+      "model": "A0",
+      "placement_valid": true,
+      "registers": null,
+      "solver": "O9",
+      "status": "PROVEN_FEASIBLE"
+    },
+    {
+      "case": "random-03",
+      "family": "random-3",
+      "minimum_ii": null,
+      "model": "A1",
+      "registers": 0,
+      "solver": "O0",
+      "status": "SEARCH_LIMIT_REACHED"
+    },
+    {
+      "case": "random-03",
+      "family": "random-3",
+      "minimum_ii": null,
+      "model": "A1",
+      "registers": 0,
+      "solver": "O6",
+      "status": "SEARCH_LIMIT_REACHED"
+    },
+    {
+      "case": "random-03",
+      "family": "random-3",
+      "minimum_ii": null,
+      "model": "A1",
+      "registers": 0,
+      "solver": "O9",
+      "status": "SEARCH_LIMIT_REACHED"
+    },
+    {
+      "case": "random-03",
+      "family": "random-3",
+      "minimum_ii": 2,
+      "model": "A1",
+      "placement_valid": true,
+      "register_allocation_valid": true,
+      "registers": 1,
+      "solver": "O0",
+      "status": "PROVEN_FEASIBLE"
+    },
+    {
+      "case": "random-03",
+      "family": "random-3",
+      "minimum_ii": 2,
+      "model": "A1",
+      "placement_valid": true,
+      "register_allocation_valid": true,
+      "registers": 1,
+      "solver": "O6",
+      "status": "PROVEN_FEASIBLE"
+    },
+    {
+      "case": "random-03",
+      "family": "random-3",
+      "minimum_ii": 2,
+      "model": "A1",
+      "placement_valid": true,
+      "register_allocation_valid": true,
+      "registers": 1,
+      "solver": "O9",
+      "status": "PROVEN_FEASIBLE"
+    },
+    {
+      "case": "random-03",
+      "family": "random-3",
+      "minimum_ii": 2,
+      "model": "A1",
+      "placement_valid": true,
+      "register_allocation_valid": true,
+      "registers": 2,
+      "solver": "O0",
+      "status": "PROVEN_FEASIBLE"
+    },
+    {
+      "case": "random-03",
+      "family": "random-3",
+      "minimum_ii": 2,
+      "model": "A1",
+      "placement_valid": true,
+      "register_allocation_valid": true,
+      "registers": 2,
+      "solver": "O6",
+      "status": "PROVEN_FEASIBLE"
+    },
+    {
+      "case": "random-03",
+      "family": "random-3",
+      "minimum_ii": 2,
+      "model": "A1",
+      "placement_valid": true,
+      "register_allocation_valid": true,
+      "registers": 2,
+      "solver": "O9",
+      "status": "PROVEN_FEASIBLE"
+    },
+    {
+      "case": "random-03",
+      "family": "random-3",
+      "minimum_ii": 2,
+      "model": "A1",
+      "placement_valid": true,
+      "register_allocation_valid": true,
+      "registers": 4,
+      "solver": "O0",
+      "status": "PROVEN_FEASIBLE"
+    },
+    {
+      "case": "random-03",
+      "family": "random-3",
+      "minimum_ii": 2,
+      "model": "A1",
+      "placement_valid": true,
+      "register_allocation_valid": true,
+      "registers": 4,
+      "solver": "O6",
+      "status": "PROVEN_FEASIBLE"
+    },
+    {
+      "case": "random-03",
+      "family": "random-3",
+      "minimum_ii": 2,
+      "model": "A1",
+      "placement_valid": true,
+      "register_allocation_valid": true,
+      "registers": 4,
+      "solver": "O9",
+      "status": "PROVEN_FEASIBLE"
+    },
+    {
+      "case": "random-04",
+      "family": "random-4",
+      "minimum_ii": 1,
+      "model": "A0",
+      "placement_valid": true,
+      "registers": null,
+      "solver": "O0",
+      "status": "PROVEN_FEASIBLE"
+    },
+    {
+      "case": "random-04",
+      "family": "random-4",
+      "minimum_ii": 1,
+      "model": "A0",
+      "placement_valid": true,
+      "registers": null,
+      "solver": "O6",
+      "status": "PROVEN_FEASIBLE"
+    },
+    {
+      "case": "random-04",
+      "family": "random-4",
+      "minimum_ii": 1,
+      "model": "A0",
+      "placement_valid": true,
+      "registers": null,
+      "solver": "O9",
+      "status": "PROVEN_FEASIBLE"
+    },
+    {
+      "case": "random-04",
+      "family": "random-4",
+      "minimum_ii": 1,
+      "model": "A1",
+      "placement_valid": true,
+      "register_allocation_valid": true,
+      "registers": 0,
+      "solver": "O0",
+      "status": "PROVEN_FEASIBLE"
+    },
+    {
+      "case": "random-04",
+      "family": "random-4",
+      "minimum_ii": 1,
+      "model": "A1",
+      "placement_valid": true,
+      "register_allocation_valid": true,
+      "registers": 0,
+      "solver": "O6",
+      "status": "PROVEN_FEASIBLE"
+    },
+    {
+      "case": "random-04",
+      "family": "random-4",
+      "minimum_ii": 1,
+      "model": "A1",
+      "placement_valid": true,
+      "register_allocation_valid": true,
+      "registers": 0,
+      "solver": "O9",
+      "status": "PROVEN_FEASIBLE"
+    },
+    {
+      "case": "random-04",
+      "family": "random-4",
+      "minimum_ii": 1,
+      "model": "A1",
+      "placement_valid": true,
+      "register_allocation_valid": true,
+      "registers": 1,
+      "solver": "O0",
+      "status": "PROVEN_FEASIBLE"
+    },
+    {
+      "case": "random-04",
+      "family": "random-4",
+      "minimum_ii": 1,
+      "model": "A1",
+      "placement_valid": true,
+      "register_allocation_valid": true,
+      "registers": 1,
+      "solver": "O6",
+      "status": "PROVEN_FEASIBLE"
+    },
+    {
+      "case": "random-04",
+      "family": "random-4",
+      "minimum_ii": 1,
+      "model": "A1",
+      "placement_valid": true,
+      "register_allocation_valid": true,
+      "registers": 1,
+      "solver": "O9",
+      "status": "PROVEN_FEASIBLE"
+    },
+    {
+      "case": "random-04",
+      "family": "random-4",
+      "minimum_ii": 1,
+      "model": "A1",
+      "placement_valid": true,
+      "register_allocation_valid": true,
+      "registers": 2,
+      "solver": "O0",
+      "status": "PROVEN_FEASIBLE"
+    },
+    {
+      "case": "random-04",
+      "family": "random-4",
+      "minimum_ii": 1,
+      "model": "A1",
+      "placement_valid": true,
+      "register_allocation_valid": true,
+      "registers": 2,
+      "solver": "O6",
+      "status": "PROVEN_FEASIBLE"
+    },
+    {
+      "case": "random-04",
+      "family": "random-4",
+      "minimum_ii": 1,
+      "model": "A1",
+      "placement_valid": true,
+      "register_allocation_valid": true,
+      "registers": 2,
+      "solver": "O9",
+      "status": "PROVEN_FEASIBLE"
+    },
+    {
+      "case": "random-04",
+      "family": "random-4",
+      "minimum_ii": 1,
+      "model": "A1",
+      "placement_valid": true,
+      "register_allocation_valid": true,
+      "registers": 4,
+      "solver": "O0",
+      "status": "PROVEN_FEASIBLE"
+    },
+    {
+      "case": "random-04",
+      "family": "random-4",
+      "minimum_ii": 1,
+      "model": "A1",
+      "placement_valid": true,
+      "register_allocation_valid": true,
+      "registers": 4,
+      "solver": "O6",
+      "status": "PROVEN_FEASIBLE"
+    },
+    {
+      "case": "random-04",
+      "family": "random-4",
+      "minimum_ii": 1,
+      "model": "A1",
+      "placement_valid": true,
+      "register_allocation_valid": true,
+      "registers": 4,
+      "solver": "O9",
+      "status": "PROVEN_FEASIBLE"
+    },
+    {
+      "case": "random-05",
+      "family": "random-5",
+      "minimum_ii": null,
+      "model": "A0",
+      "registers": null,
+      "solver": "O0",
+      "status": "SEARCH_LIMIT_REACHED"
+    },
+    {
+      "case": "random-05",
+      "family": "random-5",
+      "minimum_ii": null,
+      "model": "A0",
+      "registers": null,
+      "solver": "O6",
+      "status": "SEARCH_LIMIT_REACHED"
+    },
+    {
+      "case": "random-05",
+      "family": "random-5",
+      "minimum_ii": null,
+      "model": "A0",
+      "registers": null,
+      "solver": "O9",
+      "status": "SEARCH_LIMIT_REACHED"
+    },
+    {
+      "case": "random-05",
+      "family": "random-5",
+      "minimum_ii": null,
+      "model": "A1",
+      "registers": 0,
+      "solver": "O0",
+      "status": "SEARCH_LIMIT_REACHED"
+    },
+    {
+      "case": "random-05",
+      "family": "random-5",
+      "minimum_ii": null,
+      "model": "A1",
+      "registers": 0,
+      "solver": "O6",
+      "status": "SEARCH_LIMIT_REACHED"
+    },
+    {
+      "case": "random-05",
+      "family": "random-5",
+      "minimum_ii": null,
+      "model": "A1",
+      "registers": 0,
+      "solver": "O9",
+      "status": "SEARCH_LIMIT_REACHED"
+    },
+    {
+      "case": "random-05",
+      "family": "random-5",
+      "minimum_ii": null,
+      "model": "A1",
+      "registers": 1,
+      "solver": "O0",
+      "status": "SEARCH_LIMIT_REACHED"
+    },
+    {
+      "case": "random-05",
+      "family": "random-5",
+      "minimum_ii": null,
+      "model": "A1",
+      "registers": 1,
+      "solver": "O6",
+      "status": "SEARCH_LIMIT_REACHED"
+    },
+    {
+      "case": "random-05",
+      "family": "random-5",
+      "minimum_ii": null,
+      "model": "A1",
+      "registers": 1,
+      "solver": "O9",
+      "status": "SEARCH_LIMIT_REACHED"
+    },
+    {
+      "case": "random-05",
+      "family": "random-5",
+      "minimum_ii": null,
+      "model": "A1",
+      "registers": 2,
+      "solver": "O0",
+      "status": "SEARCH_LIMIT_REACHED"
+    },
+    {
+      "case": "random-05",
+      "family": "random-5",
+      "minimum_ii": null,
+      "model": "A1",
+      "registers": 2,
+      "solver": "O6",
+      "status": "SEARCH_LIMIT_REACHED"
+    },
+    {
+      "case": "random-05",
+      "family": "random-5",
+      "minimum_ii": null,
+      "model": "A1",
+      "registers": 2,
+      "solver": "O9",
+      "status": "SEARCH_LIMIT_REACHED"
+    },
+    {
+      "case": "random-05",
+      "family": "random-5",
+      "minimum_ii": null,
+      "model": "A1",
+      "registers": 4,
+      "solver": "O0",
+      "status": "SEARCH_LIMIT_REACHED"
+    },
+    {
+      "case": "random-05",
+      "family": "random-5",
+      "minimum_ii": null,
+      "model": "A1",
+      "registers": 4,
+      "solver": "O6",
+      "status": "SEARCH_LIMIT_REACHED"
+    },
+    {
+      "case": "random-05",
+      "family": "random-5",
+      "minimum_ii": null,
+      "model": "A1",
+      "registers": 4,
+      "solver": "O9",
+      "status": "SEARCH_LIMIT_REACHED"
+    },
+    {
+      "case": "random-06",
+      "family": "random-6",
+      "minimum_ii": 1,
+      "model": "A0",
+      "placement_valid": true,
+      "registers": null,
+      "solver": "O0",
+      "status": "PROVEN_FEASIBLE"
+    },
+    {
+      "case": "random-06",
+      "family": "random-6",
+      "minimum_ii": 1,
+      "model": "A0",
+      "placement_valid": true,
+      "registers": null,
+      "solver": "O6",
+      "status": "PROVEN_FEASIBLE"
+    },
+    {
+      "case": "random-06",
+      "family": "random-6",
+      "minimum_ii": 1,
+      "model": "A0",
+      "placement_valid": true,
+      "registers": null,
+      "solver": "O9",
+      "status": "PROVEN_FEASIBLE"
+    },
+    {
+      "case": "random-06",
+      "family": "random-6",
+      "minimum_ii": 1,
+      "model": "A1",
+      "placement_valid": true,
+      "register_allocation_valid": true,
+      "registers": 0,
+      "solver": "O0",
+      "status": "PROVEN_FEASIBLE"
+    },
+    {
+      "case": "random-06",
+      "family": "random-6",
+      "minimum_ii": 1,
+      "model": "A1",
+      "placement_valid": true,
+      "register_allocation_valid": true,
+      "registers": 0,
+      "solver": "O6",
+      "status": "PROVEN_FEASIBLE"
+    },
+    {
+      "case": "random-06",
+      "family": "random-6",
+      "minimum_ii": 1,
+      "model": "A1",
+      "placement_valid": true,
+      "register_allocation_valid": true,
+      "registers": 0,
+      "solver": "O9",
+      "status": "PROVEN_FEASIBLE"
+    },
+    {
+      "case": "random-06",
+      "family": "random-6",
+      "minimum_ii": 1,
+      "model": "A1",
+      "placement_valid": true,
+      "register_allocation_valid": true,
+      "registers": 1,
+      "solver": "O0",
+      "status": "PROVEN_FEASIBLE"
+    },
+    {
+      "case": "random-06",
+      "family": "random-6",
+      "minimum_ii": 1,
+      "model": "A1",
+      "placement_valid": true,
+      "register_allocation_valid": true,
+      "registers": 1,
+      "solver": "O6",
+      "status": "PROVEN_FEASIBLE"
+    },
+    {
+      "case": "random-06",
+      "family": "random-6",
+      "minimum_ii": 1,
+      "model": "A1",
+      "placement_valid": true,
+      "register_allocation_valid": true,
+      "registers": 1,
+      "solver": "O9",
+      "status": "PROVEN_FEASIBLE"
+    },
+    {
+      "case": "random-06",
+      "family": "random-6",
+      "minimum_ii": 1,
+      "model": "A1",
+      "placement_valid": true,
+      "register_allocation_valid": true,
+      "registers": 2,
+      "solver": "O0",
+      "status": "PROVEN_FEASIBLE"
+    },
+    {
+      "case": "random-06",
+      "family": "random-6",
+      "minimum_ii": 1,
+      "model": "A1",
+      "placement_valid": true,
+      "register_allocation_valid": true,
+      "registers": 2,
+      "solver": "O6",
+      "status": "PROVEN_FEASIBLE"
+    },
+    {
+      "case": "random-06",
+      "family": "random-6",
+      "minimum_ii": 1,
+      "model": "A1",
+      "placement_valid": true,
+      "register_allocation_valid": true,
+      "registers": 2,
+      "solver": "O9",
+      "status": "PROVEN_FEASIBLE"
+    },
+    {
+      "case": "random-06",
+      "family": "random-6",
+      "minimum_ii": 1,
+      "model": "A1",
+      "placement_valid": true,
+      "register_allocation_valid": true,
+      "registers": 4,
+      "solver": "O0",
+      "status": "PROVEN_FEASIBLE"
+    },
+    {
+      "case": "random-06",
+      "family": "random-6",
+      "minimum_ii": 1,
+      "model": "A1",
+      "placement_valid": true,
+      "register_allocation_valid": true,
+      "registers": 4,
+      "solver": "O6",
+      "status": "PROVEN_FEASIBLE"
+    },
+    {
+      "case": "random-06",
+      "family": "random-6",
+      "minimum_ii": 1,
+      "model": "A1",
+      "placement_valid": true,
+      "register_allocation_valid": true,
+      "registers": 4,
+      "solver": "O9",
+      "status": "PROVEN_FEASIBLE"
+    },
+    {
+      "case": "random-07",
+      "family": "random-7",
+      "minimum_ii": null,
+      "model": "A0",
+      "registers": null,
+      "solver": "O0",
+      "status": "SEARCH_LIMIT_REACHED"
+    },
+    {
+      "case": "random-07",
+      "family": "random-7",
+      "minimum_ii": null,
+      "model": "A0",
+      "registers": null,
+      "solver": "O6",
+      "status": "SEARCH_LIMIT_REACHED"
+    },
+    {
+      "case": "random-07",
+      "family": "random-7",
+      "minimum_ii": null,
+      "model": "A0",
+      "registers": null,
+      "solver": "O9",
+      "status": "SEARCH_LIMIT_REACHED"
+    },
+    {
+      "case": "random-07",
+      "family": "random-7",
+      "minimum_ii": null,
+      "model": "A1",
+      "registers": 0,
+      "solver": "O0",
+      "status": "SEARCH_LIMIT_REACHED"
+    },
+    {
+      "case": "random-07",
+      "family": "random-7",
+      "minimum_ii": null,
+      "model": "A1",
+      "registers": 0,
+      "solver": "O6",
+      "status": "SEARCH_LIMIT_REACHED"
+    },
+    {
+      "case": "random-07",
+      "family": "random-7",
+      "minimum_ii": null,
+      "model": "A1",
+      "registers": 0,
+      "solver": "O9",
+      "status": "SEARCH_LIMIT_REACHED"
+    },
+    {
+      "case": "random-07",
+      "family": "random-7",
+      "minimum_ii": null,
+      "model": "A1",
+      "registers": 1,
+      "solver": "O0",
+      "status": "SEARCH_LIMIT_REACHED"
+    },
+    {
+      "case": "random-07",
+      "family": "random-7",
+      "minimum_ii": null,
+      "model": "A1",
+      "registers": 1,
+      "solver": "O6",
+      "status": "SEARCH_LIMIT_REACHED"
+    },
+    {
+      "case": "random-07",
+      "family": "random-7",
+      "minimum_ii": null,
+      "model": "A1",
+      "registers": 1,
+      "solver": "O9",
+      "status": "SEARCH_LIMIT_REACHED"
+    },
+    {
+      "case": "random-07",
+      "family": "random-7",
+      "minimum_ii": null,
+      "model": "A1",
+      "registers": 2,
+      "solver": "O0",
+      "status": "SEARCH_LIMIT_REACHED"
+    },
+    {
+      "case": "random-07",
+      "family": "random-7",
+      "minimum_ii": null,
+      "model": "A1",
+      "registers": 2,
+      "solver": "O6",
+      "status": "SEARCH_LIMIT_REACHED"
+    },
+    {
+      "case": "random-07",
+      "family": "random-7",
+      "minimum_ii": null,
+      "model": "A1",
+      "registers": 2,
+      "solver": "O9",
+      "status": "SEARCH_LIMIT_REACHED"
+    },
+    {
+      "case": "random-07",
+      "family": "random-7",
+      "minimum_ii": null,
+      "model": "A1",
+      "registers": 4,
+      "solver": "O0",
+      "status": "SEARCH_LIMIT_REACHED"
+    },
+    {
+      "case": "random-07",
+      "family": "random-7",
+      "minimum_ii": null,
+      "model": "A1",
+      "registers": 4,
+      "solver": "O6",
+      "status": "SEARCH_LIMIT_REACHED"
+    },
+    {
+      "case": "random-07",
+      "family": "random-7",
+      "minimum_ii": null,
+      "model": "A1",
+      "registers": 4,
+      "solver": "O9",
+      "status": "SEARCH_LIMIT_REACHED"
+    },
+    {
+      "case": "distance-zero",
+      "family": "distance-equivalence",
+      "minimum_ii": 1,
+      "model": "A0",
+      "placement_valid": true,
+      "registers": null,
+      "solver": "O0",
+      "status": "PROVEN_FEASIBLE"
+    },
+    {
+      "case": "distance-zero",
+      "family": "distance-equivalence",
+      "minimum_ii": 1,
+      "model": "A0",
+      "placement_valid": true,
+      "registers": null,
+      "solver": "O6",
+      "status": "PROVEN_FEASIBLE"
+    },
+    {
+      "case": "distance-zero",
+      "family": "distance-equivalence",
+      "minimum_ii": 1,
+      "model": "A0",
+      "placement_valid": true,
+      "registers": null,
+      "solver": "O9",
+      "status": "PROVEN_FEASIBLE"
+    },
+    {
+      "case": "distance-zero",
+      "family": "distance-equivalence",
+      "minimum_ii": 1,
+      "model": "A1",
+      "placement_valid": true,
+      "register_allocation_valid": true,
+      "registers": 0,
+      "solver": "O0",
+      "status": "PROVEN_FEASIBLE"
+    },
+    {
+      "case": "distance-zero",
+      "family": "distance-equivalence",
+      "minimum_ii": 1,
+      "model": "A1",
+      "placement_valid": true,
+      "register_allocation_valid": true,
+      "registers": 0,
+      "solver": "O6",
+      "status": "PROVEN_FEASIBLE"
+    },
+    {
+      "case": "distance-zero",
+      "family": "distance-equivalence",
+      "minimum_ii": 1,
+      "model": "A1",
+      "placement_valid": true,
+      "register_allocation_valid": true,
+      "registers": 0,
+      "solver": "O9",
+      "status": "PROVEN_FEASIBLE"
+    },
+    {
+      "case": "distance-zero",
+      "family": "distance-equivalence",
+      "minimum_ii": 1,
+      "model": "A1",
+      "placement_valid": true,
+      "register_allocation_valid": true,
+      "registers": 1,
+      "solver": "O0",
+      "status": "PROVEN_FEASIBLE"
+    },
+    {
+      "case": "distance-zero",
+      "family": "distance-equivalence",
+      "minimum_ii": 1,
+      "model": "A1",
+      "placement_valid": true,
+      "register_allocation_valid": true,
+      "registers": 1,
+      "solver": "O6",
+      "status": "PROVEN_FEASIBLE"
+    },
+    {
+      "case": "distance-zero",
+      "family": "distance-equivalence",
+      "minimum_ii": 1,
+      "model": "A1",
+      "placement_valid": true,
+      "register_allocation_valid": true,
+      "registers": 1,
+      "solver": "O9",
+      "status": "PROVEN_FEASIBLE"
+    },
+    {
+      "case": "distance-zero",
+      "family": "distance-equivalence",
+      "minimum_ii": 1,
+      "model": "A1",
+      "placement_valid": true,
+      "register_allocation_valid": true,
+      "registers": 2,
+      "solver": "O0",
+      "status": "PROVEN_FEASIBLE"
+    },
+    {
+      "case": "distance-zero",
+      "family": "distance-equivalence",
+      "minimum_ii": 1,
+      "model": "A1",
+      "placement_valid": true,
+      "register_allocation_valid": true,
+      "registers": 2,
+      "solver": "O6",
+      "status": "PROVEN_FEASIBLE"
+    },
+    {
+      "case": "distance-zero",
+      "family": "distance-equivalence",
+      "minimum_ii": 1,
+      "model": "A1",
+      "placement_valid": true,
+      "register_allocation_valid": true,
+      "registers": 2,
+      "solver": "O9",
+      "status": "PROVEN_FEASIBLE"
+    },
+    {
+      "case": "distance-zero",
+      "family": "distance-equivalence",
+      "minimum_ii": 1,
+      "model": "A1",
+      "placement_valid": true,
+      "register_allocation_valid": true,
+      "registers": 4,
+      "solver": "O0",
+      "status": "PROVEN_FEASIBLE"
+    },
+    {
+      "case": "distance-zero",
+      "family": "distance-equivalence",
+      "minimum_ii": 1,
+      "model": "A1",
+      "placement_valid": true,
+      "register_allocation_valid": true,
+      "registers": 4,
+      "solver": "O6",
+      "status": "PROVEN_FEASIBLE"
+    },
+    {
+      "case": "distance-zero",
+      "family": "distance-equivalence",
+      "minimum_ii": 1,
+      "model": "A1",
+      "placement_valid": true,
+      "register_allocation_valid": true,
+      "registers": 4,
+      "solver": "O9",
+      "status": "PROVEN_FEASIBLE"
+    },
+    {
+      "case": "distance-recurrence",
+      "family": "distance-equivalence",
+      "minimum_ii": 1,
+      "model": "A0",
+      "placement_valid": true,
+      "registers": null,
+      "solver": "O0",
+      "status": "PROVEN_FEASIBLE"
+    },
+    {
+      "case": "distance-recurrence",
+      "family": "distance-equivalence",
+      "minimum_ii": 1,
+      "model": "A0",
+      "placement_valid": true,
+      "registers": null,
+      "solver": "O6",
+      "status": "PROVEN_FEASIBLE"
+    },
+    {
+      "case": "distance-recurrence",
+      "family": "distance-equivalence",
+      "minimum_ii": 1,
+      "model": "A0",
+      "placement_valid": true,
+      "registers": null,
+      "solver": "O9",
+      "status": "PROVEN_FEASIBLE"
+    },
+    {
+      "case": "distance-recurrence",
+      "family": "distance-equivalence",
+      "minimum_ii": 1,
+      "model": "A1",
+      "placement_valid": true,
+      "register_allocation_valid": true,
+      "registers": 0,
+      "solver": "O0",
+      "status": "PROVEN_FEASIBLE"
+    },
+    {
+      "case": "distance-recurrence",
+      "family": "distance-equivalence",
+      "minimum_ii": 1,
+      "model": "A1",
+      "placement_valid": true,
+      "register_allocation_valid": true,
+      "registers": 0,
+      "solver": "O6",
+      "status": "PROVEN_FEASIBLE"
+    },
+    {
+      "case": "distance-recurrence",
+      "family": "distance-equivalence",
+      "minimum_ii": 1,
+      "model": "A1",
+      "placement_valid": true,
+      "register_allocation_valid": true,
+      "registers": 0,
+      "solver": "O9",
+      "status": "PROVEN_FEASIBLE"
+    },
+    {
+      "case": "distance-recurrence",
+      "family": "distance-equivalence",
+      "minimum_ii": 1,
+      "model": "A1",
+      "placement_valid": true,
+      "register_allocation_valid": true,
+      "registers": 1,
+      "solver": "O0",
+      "status": "PROVEN_FEASIBLE"
+    },
+    {
+      "case": "distance-recurrence",
+      "family": "distance-equivalence",
+      "minimum_ii": 1,
+      "model": "A1",
+      "placement_valid": true,
+      "register_allocation_valid": true,
+      "registers": 1,
+      "solver": "O6",
+      "status": "PROVEN_FEASIBLE"
+    },
+    {
+      "case": "distance-recurrence",
+      "family": "distance-equivalence",
+      "minimum_ii": 1,
+      "model": "A1",
+      "placement_valid": true,
+      "register_allocation_valid": true,
+      "registers": 1,
+      "solver": "O9",
+      "status": "PROVEN_FEASIBLE"
+    },
+    {
+      "case": "distance-recurrence",
+      "family": "distance-equivalence",
+      "minimum_ii": 1,
+      "model": "A1",
+      "placement_valid": true,
+      "register_allocation_valid": true,
+      "registers": 2,
+      "solver": "O0",
+      "status": "PROVEN_FEASIBLE"
+    },
+    {
+      "case": "distance-recurrence",
+      "family": "distance-equivalence",
+      "minimum_ii": 1,
+      "model": "A1",
+      "placement_valid": true,
+      "register_allocation_valid": true,
+      "registers": 2,
+      "solver": "O6",
+      "status": "PROVEN_FEASIBLE"
+    },
+    {
+      "case": "distance-recurrence",
+      "family": "distance-equivalence",
+      "minimum_ii": 1,
+      "model": "A1",
+      "placement_valid": true,
+      "register_allocation_valid": true,
+      "registers": 2,
+      "solver": "O9",
+      "status": "PROVEN_FEASIBLE"
+    },
+    {
+      "case": "distance-recurrence",
+      "family": "distance-equivalence",
+      "minimum_ii": 1,
+      "model": "A1",
+      "placement_valid": true,
+      "register_allocation_valid": true,
+      "registers": 4,
+      "solver": "O0",
+      "status": "PROVEN_FEASIBLE"
+    },
+    {
+      "case": "distance-recurrence",
+      "family": "distance-equivalence",
+      "minimum_ii": 1,
+      "model": "A1",
+      "placement_valid": true,
+      "register_allocation_valid": true,
+      "registers": 4,
+      "solver": "O6",
+      "status": "PROVEN_FEASIBLE"
+    },
+    {
+      "case": "distance-recurrence",
+      "family": "distance-equivalence",
+      "minimum_ii": 1,
+      "model": "A1",
+      "placement_valid": true,
+      "register_allocation_valid": true,
+      "registers": 4,
+      "solver": "O9",
+      "status": "PROVEN_FEASIBLE"
+    }
+  ],
+  "seed": 1818662,
+  "solver_runs": 405,
+  "solver_variants": [
+    "O0",
+    "O6",
+    "O9"
+  ],
+  "summary": {
+    "a1_register_witnesses_validated": 234,
+    "all_solvers_agreed": true,
+    "sat_witnesses_validated": 294,
+    "time_translated_witnesses_validated": 294,
+    "torus_automorphic_witnesses_validated": 294
+  },
+  "validator": "docs/overnight/supervisor/stage6_validator.py"
+}
