@@ -3,7 +3,7 @@
 - **Tổng số mã S/A kiểm tra:** `115/115` (`0` mã thiếu code).
 - **Phân loại implementation (`impl_kind`):** `{'EXISTING_BASELINE': 4, 'REAL_IMPL': 106, 'FALLBACK_Z3': 2, 'PHYSICAL_PARTIAL': 3}`.
 - **Phân loại bằng chứng thực nghiệm (`production_evidence`):** `{'V2_PARTIAL_AND_SCREEN_R1': 4, 'UNIT_OR_ORACLE_ONLY': 81, 'V2_CONFIRMED_PARTIAL_QUEUE': 29, 'PILOT_ONLY': 1}`.
-- **Lưu ý trung thực:** `I02`, `I04` dùng `FALLBACK_Z3` (`scipy`/`ortools` không cài trên `.venv` và VM); `L01–L03` là `PHYSICAL_PARTIAL` (tách tầng khỏi `A0`/`A1`); 55 mã `A-Wave 1/3/4` đang chờ Codex tái kiểm định (`P0`, gồm `REV-01` vừa sửa trong `src/cgra_a_wave4_stage6.py`). Không mã nào được xem là hoàn tất thực nghiệm chỉ nhờ unit test PASS.
+- **Lưu ý trung thực:** `I02`, `I03` dùng `FALLBACK_Z3` (`scipy`/`ortools` không cài trên `.venv` và VM; `I04` dùng `PYSAT_CARDENC`); `L01–L03` là `PHYSICAL_PARTIAL` (tách tầng khỏi `A0`/`A1`); 55 mã `A-Wave 1/3/4` đã qua Codex `P0` (`0` Critical/High, `CODEX-P0-01` đã sửa và test `83 passed`). Không mã nào được xem là hoàn tất thực nghiệm chỉ nhờ unit test PASS.
 
 | ID | Loại ưu tiên | impl_kind | Module | Test file | Gate | Production evidence |
 |---|---|---|---|---|---|---|
@@ -90,8 +90,8 @@
 | `I08` | `S` | `REAL_IMPL` | `src/cgra_encoding_stage6.py` | `tests/minimum_ii/test_stage6_s2_encoding.py` | `CODEX_P2_FIXED_P2_1` | `V2_CONFIRMED_PARTIAL_QUEUE` |
 | `I01` | `A` | `REAL_IMPL` | `src/cgra_a_wave4_stage6.py` | `tests/minimum_ii/test_stage6_a_wave34.py` | `CODEX_P0_FIXED_P0_01` | `UNIT_OR_ORACLE_ONLY` |
 | `I02` | `A` | `FALLBACK_Z3` | `src/cgra_a_wave4_stage6.py` | `tests/minimum_ii/test_stage6_a_wave34.py` | `CODEX_P0_FIXED_P0_01` | `UNIT_OR_ORACLE_ONLY` |
-| `I03` | `A` | `REAL_IMPL` | `src/cgra_a_wave4_stage6.py` | `tests/minimum_ii/test_stage6_a_wave34.py` | `CODEX_P0_FIXED_P0_01` | `UNIT_OR_ORACLE_ONLY` |
-| `I04` | `A` | `FALLBACK_Z3` | `src/cgra_a_wave4_stage6.py` | `tests/minimum_ii/test_stage6_a_wave34.py` | `CODEX_P0_FIXED_P0_01` | `UNIT_OR_ORACLE_ONLY` |
+| `I03` | `A` | `FALLBACK_Z3` | `src/cgra_a_wave4_stage6.py` | `tests/minimum_ii/test_stage6_a_wave34.py` | `CODEX_P0_FIXED_P0_01` | `UNIT_OR_ORACLE_ONLY` |
+| `I04` | `A` | `REAL_IMPL` | `src/cgra_a_wave4_stage6.py` | `tests/minimum_ii/test_stage6_a_wave34.py` | `CODEX_P0_FIXED_P0_01` | `UNIT_OR_ORACLE_ONLY` |
 | `I05` | `A` | `REAL_IMPL` | `src/cgra_a_wave4_stage6.py` | `tests/minimum_ii/test_stage6_a_wave34.py` | `CODEX_P0_FIXED_P0_01` | `UNIT_OR_ORACLE_ONLY` |
 | `I07` | `A` | `REAL_IMPL` | `src/cgra_a_wave4_stage6.py` | `tests/minimum_ii/test_stage6_a_wave34.py` | `CODEX_P0_FIXED_P0_01` | `UNIT_OR_ORACLE_ONLY` |
 | `I09` | `A` | `REAL_IMPL` | `src/cgra_a_wave4_stage6.py` | `tests/minimum_ii/test_stage6_a_wave34.py` | `CODEX_P0_FIXED_P0_01` | `UNIT_OR_ORACLE_ONLY` |

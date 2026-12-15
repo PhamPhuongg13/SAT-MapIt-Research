@@ -63,7 +63,7 @@ S_A_SPEC_MAP = {
 }
 
 # Fallback overrides verified from source
-FALLBACK_CODES = {"I02": "FALLBACK_Z3", "I04": "FALLBACK_Z3"}
+FALLBACK_CODES = {"I02": "FALLBACK_Z3", "I03": "FALLBACK_Z3"}
 
 
 def _scan_wave_symbols():
@@ -178,7 +178,7 @@ def main():
         f"- **Tổng số mã S/A kiểm tra:** `{len(matrix_rows)}/115` (`0` mã thiếu code).",
         f"- **Phân loại implementation (`impl_kind`):** `{dict(kind_counts)}`.",
         f"- **Phân loại bằng chứng thực nghiệm (`production_evidence`):** `{dict(prod_counts)}`.",
-        f"- **Lưu ý trung thực:** `I02`, `I04` dùng `FALLBACK_Z3` (`scipy`/`ortools` không cài trên `.venv` và VM); `L01–L03` là `PHYSICAL_PARTIAL` (tách tầng khỏi `A0`/`A1`); 55 mã `A-Wave 1/3/4` đang chờ Codex tái kiểm định (`P0`, gồm `REV-01` vừa sửa trong `src/cgra_a_wave4_stage6.py`). Không mã nào được xem là hoàn tất thực nghiệm chỉ nhờ unit test PASS.",
+        f"- **Lưu ý trung thực:** `I02`, `I03` dùng `FALLBACK_Z3` (`scipy`/`ortools` không cài trên `.venv` và VM; `I04` dùng `PYSAT_CARDENC`); `L01–L03` là `PHYSICAL_PARTIAL` (tách tầng khỏi `A0`/`A1`); 55 mã `A-Wave 1/3/4` đã qua Codex `P0` (`0` Critical/High, `CODEX-P0-01` đã sửa và test `83 passed`). Không mã nào được xem là hoàn tất thực nghiệm chỉ nhờ unit test PASS.",
         "",
         "| ID | Loại ưu tiên | impl_kind | Module | Test file | Gate | Production evidence |",
         "|---|---|---|---|---|---|---|",

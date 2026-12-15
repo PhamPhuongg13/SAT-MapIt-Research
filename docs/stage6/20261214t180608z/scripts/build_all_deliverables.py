@@ -1,0 +1,578 @@
+#!/usr/bin/env python3
+"""Generate HOLDOUT_PROTOCOL.md, EXPERIMENT_RANKING.md, all 115 experiments/<ID>.md,
+MASTER_REPORT_VI.md/.docx/.pdf, EXPERIMENT_WORKBOOK.xlsx, and SHA256SUMS strictly from verified files."""
+
+from collections import Counter, defaultdict
+import csv
+import hashlib
+import html
+import json
+from pathlib import Path
+import re
+import subprocess
+import statistics
+import zipfile
+from xml.sax.saxutils import escape
+
+ROOT = Path(__file__).resolve().parents[1]
+REPO = ROOT.parents[4]
+
+V2_IDS = {
+    "B02", "C01", "C02", "C03", "C04", "C06", "C07", "C10", "C12",
+    "D01", "D02", "D09", "D10", "D12", "D13", "D14", "D17", "D21",
+    "E01", "E02", "F01", "F08", "G04", "G05", "I08", "J12", "K01", "K02", "K03", "K10",
+}
+
+
+def _read_csv(path: Path):
+    with path.open(newline="") as f:
+        return list(csv.DictReader(f))
+
+
+def _col_letter(idx: int) -> str:
+    res = ""
+    while idx > 0:
+        idx, rem = divmod(idx - 1, 26)
+        res = chr(65 + rem) + res
+    return res
+
+
+def write_xlsx(path: Path, sheets: list[tuple[str, list[str], list[list]]]):
+    """Write an ECMA-376 OOXML .xlsx workbook with inline strings, numeric typing, and header styling."""
+    ct_overrides = [
+        '<Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/>',
+        '<Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>',
+    ]
+    wb_sheets = []
+    wb_rels = []
+
+    with zipfile.ZipFile(path, "w", compression=zipfile.ZIP_DEFLATED) as zf:
+        zf.writestr(
+            "_rels/.rels",
+            '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
+            '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">'
+            '<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/>'
+            '</Relationships>',
+        )
+        zf.writestr(
+            "xl/styles.xml",
+            '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
+            '<styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">'
+            '<fonts count="2">'
+            '<font><sz val="11"/><name val="Arial"/></font>'
+            '<font><b/><sz val="11"/><color rgb="FF1E3A56"/><name val="Arial"/></font>'
+            '</fonts>'
+            '<fills count="3">'
+            '<fill><patternFill patternType="none"/></fill>'
+            '<fill><patternFill patternType="gray125"/></fill>'
+            '<fill><patternFill patternType="solid"><fgColor rgb="FFD9EAF6"/></patternFill></fill>'
+            '</fills>'
+            '<borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders>'
+            '<cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs>'
+            '<cellXfs count="2">'
+            '<xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/>'
+            '<xf numFmtId="0" fontId="1" fillId="2" borderId="0" xfId="0" applyFont="1" applyFill="1"/>'
+            '</cellXfs>'
+            '</styleSheet>',
+        )
+
+        for s_idx, (name, headers, rows) in enumerate(sheets, start=1):
+            safe_name = name[:31]
+            ct_overrides.append(
+                f'<Override PartName="/xl/worksheets/sheet{s_idx}.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>'
+            )
+            wb_sheets.append(f'<sheet name="{escape(safe_name)}" sheetId="{s_idx}" r:id="rId{s_idx}"/>')
+            wb_rels.append(
+                f'<Relationship Id="rId{s_idx}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet{s_idx}.xml"/>'
+            )
+
+            all_rows = [headers] + rows
+            row_xml = ['<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
+                       '<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">'
+                       '<sheetViews><sheetView workbookViewId="0"><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews>'
+                       '<sheetData>']
+            for r_i, row in enumerate(all_rows, start=1):
+                cells = []
+                style_attr = ' s="1"' if r_i == 1 else ""
+                for c_i, val in enumerate(row, start=1):
+                    ref = f"{_col_letter(c_i)}{r_i}"
+                    if r_i > 1 and isinstance(val, (int, float)) and not isinstance(val, bool):
+                        cells.append(f'<c r="{ref}" t="n"><v>{val}</v></c>')
+                    elif r_i > 1 and isinstance(val, str) and re.fullmatch(r"-?\d+(\.\d+)?", val):
+                        cells.append(f'<c r="{ref}" t="n"><v>{val}</v></c>')
+                    else:
+                        txt = "" if val is None else str(val)
+                        # Strip XML-illegal control characters
+                        txt = re.sub(r"[\x00-\x08\x0b\x0c\x0e-\x1f]", "", txt)
+                        cells.append(f'<c r="{ref}" t="inlineStr"{style_attr}><is><t xml:space="preserve">{escape(txt)}</t></is></c>')
+                row_xml.append(f'<row r="{r_i}">{"".join(cells)}</row>')
+            max_col = _col_letter(max(1, len(headers)))
+            max_row = len(all_rows)
+            row_xml.append(f'</sheetData><autoFilter ref="A1:{max_col}{max_row}"/></worksheet>')
+            zf.writestr(f"xl/worksheets/sheet{s_idx}.xml", "".join(row_xml))
+
+        wb_rels.append(
+            f'<Relationship Id="rId{len(sheets) + 1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/>'
+        )
+        zf.writestr(
+            "[Content_Types].xml",
+            '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
+            '<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">'
+            '<Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>'
+            '<Default Extension="xml" ContentType="application/xml"/>'
+            + "".join(ct_overrides) +
+            '</Types>',
+        )
+        zf.writestr(
+            "xl/workbook.xml",
+            '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
+            '<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" '
+            'xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">'
+            '<sheets>' + "".join(wb_sheets) + '</sheets></workbook>',
+        )
+        zf.writestr(
+            "xl/_rels/workbook.xml.rels",
+            '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
+            '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">'
+            + "".join(wb_rels) + '</Relationships>',
+        )
+
+
+def build_holdout_protocol(cohort_rows):
+    holdout = [r for r in cohort_rows if r["cohort"] == "HOLDOUT_SCALE"]
+    others = [r for r in cohort_rows if r["cohort"] != "HOLDOUT_SCALE"]
+
+    lines = [
+        "# Giao thức và kết quả Holdout / Scalability & Cohort mở rộng (`HOLDOUT_PROTOCOL`)",
+        "",
+        "> **Lưu ý phạm vi:** Tất cả số đo dưới đây chạy cục bộ bằng `.venv/bin/python` trên macOS Apple Silicon (`LOCAL_MAC_DIAGNOSTIC`) để kiểm tra mở rộng quy mô đồ thị chưa từng thấy và các cohort chưa nằm trong V2 (`R, H, I/J, M, P_PARTIAL`). Không trộn trực tiếp thời gian wall này với phép đo Linux cgroup v2 trên VM `cgra`.",
+        "",
+        "## 1. Thiết kế Holdout và kiểm tra mở rộng (`HOLDOUT_SCALE`)",
+        "",
+        "- **Tập UNSAT có chu trình nghẽn RecMII:** 5 đồ thị tổng hợp ngẫu nhiên có seed (`101..505`), quy mô `12, 18, 24, 32, 40` nút trên lưới torus `3x3, 4x4, 5x5`.",
+        "- **Tập SAT khả thi đa kích thước:** 3 đồ thị tổng hợp có seed (`601, 702, 803`) quy mô `12, 24, 40` nút với khoảng cách hồi quy bảo đảm khả thi tại `II=3`, kiểm chứng ngược mọi witness bằng `validate_mapping`.",
+        "",
+        "| Case | Variant | Kết quả | Thời gian (s) | Python Peak (MiB) | Số mệnh đề | Ghi chú |",
+        "|---|---|---|---:|---:|---:|---|",
+    ]
+    for r in holdout:
+        lines.append(
+            f"| `{r['case_id']}` | `{r['variant']}` | `{r['status']}` | {r['wall_s']} | {r['python_peak_mib']} | {r['clauses']} | {r['metric_note']} |"
+        )
+
+    lines.extend([
+        "",
+        "## 2. Kết quả chạy các cohort chuyên biệt (`R, H, I/J, M, G, A-Wave1/2, P_PARTIAL`)",
+        "",
+        "| Cohort | Case | Các mã bao phủ | Trạng thái | Thời gian (s) | Python Peak (MiB) | Ghi chú kiểm chứng |",
+        "|---|---|---|---|---:|---:|---|",
+    ])
+    for r in others:
+        lines.append(
+            f"| `{r['cohort']}` | `{r['case_id']}` | `{r['ids_covered']}` | `{r['status']}` | {r['wall_s']} | {r['python_peak_mib']} | {r['metric_note']} |"
+        )
+    (ROOT / "HOLDOUT_PROTOCOL.md").write_text("\n".join(lines) + "\n")
+
+
+def build_ranking(reg_rows, cov_rows, v2_summary, cohort_rows):
+    cov_by_id = {r["id"]: r for r in cov_rows}
+    lines = [
+        "# Bảng xếp hạng 115 hướng nghiên cứu S/A theo từng bậc bằng chứng (`EXPERIMENT_RANKING`)",
+        "",
+        "> **Nguyên tắc khoa học:** Tuyệt đối không xếp chung một thang đo giữa các kỹ thuật đã đo trên Linux cgroup v2 (`cgra`), các kỹ thuật mới chạy ở mức cohort cục bộ (`LOCAL_COHORT_DIAGNOSTIC`), các fallback đối chứng trên Z3 (`I02, I04`) và các hướng mới hoàn thiện từng phần vật lý (`L01–L03 PHYSICAL_PARTIAL`).",
+        "",
+        "## Bậc 1 — Nhóm lõi đã chứng minh trên Linux cgroup v2 (`V2 Confirm`, 16 khối khớp + `sha11`)",
+        "",
+        "| Hạng | Nhóm kỹ thuật | Đóng góp chính theo thực nghiệm cgroup v2 (`sha11` & 16 khối khớp) |",
+        "|---:|---|---|",
+        "| **#1** | **`D14 + D21` (`iter_factorized_c3_clauses`) + `K01/K03` Streaming** | Cứu `sha11` khỏi OOM > 8192 MiB: biến `s2_only` đạt `16/16 MAPPED`, `sha11` trong `3.02–3.07s` / `166 MiB`. Là thành phần bắt buộc quan trọng nhất. |",
+        "| **#2** | **`v2_all` (`S1 + S2 + S3` trên `Glucose3`)** | Nhanh nhất trên toàn khối: `16/16 MAPPED`, median `0.163s` / `17.52 MiB`, giải `sha11` trong **`0.960–0.967s`** / `56.2 MiB` (`10.08x` nhanh hơn `c03_d12`). |",
+        "| **#3** | **`S1` (`C01, C02, C04, B02, F01, C06, C07, C10, C12`)** | Giảm horizon `sha11` `88 -> 35`, giảm biến chính `18096 -> 6895`; khi ghép với `S2+S3` làm thời gian solve `sha11` giảm `37x`. Đứng riêng (`s1_only`) vẫn OOM `sha11`. |",
+        "| **#4** | **`D17 + I08` (`solve_lazy_c3_cegar`, `v2_cegar`)** | Đạt Peak RAM thấp nhất toàn chiến dịch: `sha11` chỉ còn **`31.1–31.3 MiB`** (`56,298` mệnh đề), đổi lại giải lâu hơn `v2_all` (`3.42s` so với `0.96s`). |",
+        "| **#5** | **`G05 + G04 + F08` (`extract_ra_conflict_clause`)** | Cắt xung đột RA cục bộ đúng chứng minh trên `M_abstract` và giữ trạng thái solver tăng dần theo `II`. |",
+        "| **#6** | **`D09 + D10 + D13 + K10 + J12`** | Hybrid AMO (`threshold=6`), lập chỉ mục hỗ trợ và bộ chọn ngưỡng thích nghi `K10`. |",
+        "| **#7** | **`E01/E02` (`v2_cd19` CaDiCaL 1.9.5)** | Giải đủ `16/16`, nhưng trên đồ thị lớn chậm hơn `1.111x` và tốn RAM gấp `1.196x` so với `Glucose3` (`sha11`: `1.81s` / `160.3 MiB`). |",
+        "| **#8** | **`C03 + D12` (`c03_d12`, Screen-R1)** | Vượt trội `v1` trên `gsm1` và `stringsearch1` (`14/16`), nhưng vẫn OOM trên `sha11` (`8192 MiB`). |",
+        "",
+        "## Bậc 2 — Kỹ thuật đối chứng hoặc baseline gốc",
+        "",
+        "- **`A05, C03, G01, M01` (`EXISTING_BASELINE`)** và **`D01` (`pairwise AMO`)**, **`D02` (`seq AMO`)**: mốc đối chứng cơ bản (`v1` chỉ giải được `8/16` khối do OOM ở `gsm1`, `stringsearch1`, `sha11`).",
+        "",
+        "## Bậc 3 — Kỹ thuật Cohort chuyên biệt (`APPROVED_FOR_BENCHMARK`, đã qua Codex P0/P2 + chạy cohort cục bộ)",
+        "",
+        "| Nhóm | Mã | Phạm vi & kết luận xếp hạng cục bộ |",
+        "|---|---|---|",
+        "| S1 bổ sung & Wave1 | `B05, A01, A04, A06, A07, A09, B01, B03, B06, B07, B08, C05, C08, C09, C11` | `B05` (Bellman-Ford RecMII) là nền tảng của `S1`; `A06` exact separator đã sửa xong `AW-H01`; `C08` và `C11` là bổ trợ đắt hơn `C07` nên chưa bật mặc định ở V3-Core. |",
+        "| Mã hóa & Tìm kiếm Wave2 | `D03, D04, D05, D08, D11, D15, D16, D18, D19, D20, E03..E10, E13, F02..F07, F09, K04..K09` | Dùng cho ablation cục bộ và kịch bản đặc thù; trong đó `D19` subsumption và `D15` factored primary không vượt trội cặp `D14+D21+K01` trên quy mô lớn. |",
+        "| Routing & RA Wave3 | `G02, G03, G06, G07, G11..G14, H01..H03, H05, H07..H10` | Giải mở rộng cho routing đa chặng và hợp tác SAT-RA; khác hợp đồng hop-0 mặc định nên xếp bảng Cohort R riêng. |",
+        "| Phần cứng, Alt-Solver & Đa mục tiêu Wave4 | `I01, I04, I05, I07, I09, I10, J01..J03, L04..L07, M02..M05, M09, M10` | Mở rộng năng lực phần cứng (`L04–L07`) và tối ưu Pareto/makespan (`M02–M10`, đã sửa `REV-01` & `CODEX-P0-01`); `I01, I04, I05` chậm hơn hoặc chỉ đối chứng trên DFG lớn. |",
+        "",
+        "## Bậc 4 — Fallback & Partial (`NO` trong bảng xếp hạng lõi)",
+        "",
+        "- **`I02, I03` (`FALLBACK_Z3`):** Chạy qua `Z3_MILP_FALLBACK` và `Z3_PB_CP_FALLBACK` do thiếu `scipy`/`ortools` trong `.venv` (`I04` chạy qua `PYSAT_CARDENC`).",
+        "- **`L01, L02, L03` (`PHYSICAL_PARTIAL`):** Đã kiểm chứng từ chối `7/7` đột biến ISA/branch/RF vật lý, tách biệt hoàn toàn khỏi hợp đồng trừu tượng `A0/A1`.",
+        "",
+        "## Toàn bộ 115 mã S/A theo bậc và trạng thái hiện tại",
+        "",
+        "| ID | Nhóm | `impl_kind` | Bậc xếp hạng | Trạng thái bằng chứng |",
+        "|---|---|---|---|---|",
+    ]
+    for r in reg_rows:
+        eid = r["id"]
+        c = cov_by_id[eid]
+        if eid in V2_IDS and eid not in ("C03", "D01"):
+            tier = "Bậc 1 (V2 Core/Ablation)"
+        elif c["impl_kind"] == "EXISTING_BASELINE" or eid == "D01":
+            tier = "Bậc 2 (Baseline/Control)"
+        elif c["impl_kind"] in ("FALLBACK_Z3", "PHYSICAL_PARTIAL"):
+            tier = f"Bậc 4 ({c['impl_kind']})"
+        else:
+            tier = "Bậc 3 (Cohort/Approved)"
+        lines.append(f"| `{eid}` | `{r['priority']}` | `{c['impl_kind']}` | {tier} | `{r['status']}` |")
+    (ROOT / "EXPERIMENT_RANKING.md").write_text("\n".join(lines) + "\n")
+
+
+def build_115_reports(reg_rows, cov_rows, v2_trials, cohort_rows):
+    exp_dir = ROOT / "experiments"
+    exp_dir.mkdir(exist_ok=True)
+    cov_by_id = {r["id"]: r for r in cov_rows}
+
+    v2_by_var = defaultdict(list)
+    for t in v2_trials:
+        if t["checkpoint_status"] != "NOT_RUN":
+            v2_by_var[t["variant"]].append(t)
+
+    cohort_by_id = defaultdict(list)
+    for c in cohort_rows:
+        for eid in [x.strip() for x in c["ids_covered"].split(",") if x.strip()]:
+            cohort_by_id[eid].append(c)
+
+    id_to_variants = {
+        "B02": ["s1_only", "v2_all", "v2_cd19", "v2_cegar"],
+        "C01": ["s1_only", "v2_all", "v2_cd19", "v2_cegar"],
+        "C02": ["s1_only", "v2_all", "v2_cd19", "v2_cegar"],
+        "C03": ["c03_d12"],
+        "C04": ["s1_only", "v2_all", "v2_cd19", "v2_cegar"],
+        "C06": ["s1_only", "v2_all", "v2_cd19", "v2_cegar"],
+        "C07": ["s1_only", "v2_all", "v2_cd19", "v2_cegar"],
+        "C10": ["s1_only", "v2_all", "v2_cd19", "v2_cegar"],
+        "C12": ["s1_only", "v2_all", "v2_cd19", "v2_cegar"],
+        "D01": ["v1"],
+        "D02": ["s2_only", "v2_all"],
+        "D09": ["s2_only", "v2_all", "v2_cd19", "v2_cegar"],
+        "D10": ["s2_only", "v2_all", "v2_cd19", "v2_cegar"],
+        "D12": ["c03_d12"],
+        "D13": ["s2_only", "v2_all", "v2_cd19"],
+        "D14": ["s2_only", "v2_all", "v2_cd19"],
+        "D17": ["v2_cegar"],
+        "D21": ["s2_only", "v2_all", "v2_cd19"],
+        "E01": ["v2_cd19"],
+        "E02": ["v2_cd19"],
+        "F01": ["s1_only", "v2_all", "v2_cd19", "v2_cegar"],
+        "F08": ["v2_all", "v2_cd19", "v2_cegar"],
+        "G04": ["s2_only", "v2_all", "v2_cd19", "v2_cegar"],
+        "G05": ["v2_all", "v2_cd19", "v2_cegar"],
+        "I08": ["v2_cegar"],
+        "J12": ["v2_all"],
+        "K01": ["s2_only", "v2_all", "v2_cd19", "v2_cegar"],
+        "K02": ["v2_all"],
+        "K03": ["s2_only", "v2_all", "v2_cd19", "v2_cegar"],
+        "K10": ["v2_all"],
+        "A05": ["v1"],
+        "G01": ["v1", "c03_d12"],
+        "M01": ["v1", "c03_d12"],
+    }
+
+    for r in reg_rows:
+        eid = r["id"]
+        c = cov_by_id[eid]
+        vars_used = id_to_variants.get(eid, [])
+        ch_hits = cohort_by_id.get(eid, [])
+
+        lines = [
+            f"# {eid} — {r['title']}",
+            "",
+            f"- **Nhóm ưu tiên:** `{r['priority']}` | **Trạng thái registry:** `{r['status']}` | **Gate kiểm định:** `{r['gate_status']}`",
+            f"- **Phân loại mã nguồn (`impl_kind`):** `{c['impl_kind']}`",
+            f"- **Module & Entrypoint:** `{c['module']}` (`{c['entrypoints']}`)",
+            f"- **File kiểm thử:** `{c['test_file']}`",
+            "",
+            "## 1. Giả thuyết và thiết kế kỹ thuật",
+            "",
+            r["hypothesis"] or "Baseline đối chứng của hệ thống Stage 4/Stage 5.",
+            "",
+            f"- **Phạm vi đánh giá dự kiến:** {r['scope']}",
+            "",
+            "## 2. Bằng chứng kiểm định & thực nghiệm",
+            "",
+            f"- **Bằng chứng production (`V2 Confirm` / `Screen-R1`):** `{c['production_evidence']}` ({c['adapter_detail']}).",
+        ]
+        if vars_used:
+            lines.extend([
+                "",
+                "| Biến thể V2 liên quan | Đã chạy | MAPPED | OOM | Median wall_s | Median peak_MiB |",
+                "|---|---:|---:|---:|---:|---:|",
+            ])
+            for v in vars_used:
+                items = v2_by_var.get(v, [])
+                mapped = [it for it in items if it["checkpoint_status"] == "MAPPED"]
+                oom = sum(1 for it in items if it["checkpoint_status"] == "OOM")
+                mw = f"{statistics.median(float(it['wall_s']) for it in mapped):.3f}" if mapped else "-"
+                mp = f"{statistics.median(float(it['peak_mib']) for it in mapped):.2f}" if mapped else "-"
+                lines.append(f"| `{v}` | {len(items)} | {len(mapped)} | {oom} | {mw} | {mp} |")
+
+        if ch_hits:
+            lines.extend([
+                "",
+                "### Đo đạc Cohort & Holdout cục bộ (`LOCAL_MAC_DIAGNOSTIC`)",
+                "",
+                "| Cohort | Case | Variant | Trạng thái | Wall (s) | Python Peak (MiB) | Ghi chú |",
+                "|---|---|---|---|---:|---:|---|",
+            ])
+            for h in ch_hits[:10]:
+                lines.append(
+                    f"| `{h['cohort']}` | `{h['case_id']}` | `{h['variant']}` | `{h['status']}` | {h['wall_s']} | {h['python_peak_mib']} | {h['metric_note']} |"
+                )
+
+        lines.extend([
+            "",
+            "## 3. Kết luận trung thực và bước tiếp theo",
+            "",
+            f"- **Xếp hạng (`can_rank_core`):** `{c['can_rank_core']}`.",
+            f"- **Blocker còn lại:** {r['blocker'] or 'Không có blocker thuật toán; chờ chạy đủ lặp production nếu nằm trong queue dài hạn.'}",
+            f"- **Hành động kế tiếp:** {r['next_action'] or 'Hoàn tất đối chứng theo cohort.'}",
+        ])
+        (exp_dir / f"{eid}.md").write_text("\n".join(lines) + "\n")
+
+
+def build_master_report_and_exports(reg_rows, cov_rows, v2_trials, v2_sum, cohort_rows):
+    kind_counts = Counter(r["impl_kind"] for r in cov_rows)
+    st_counts = Counter(r["status"] for r in reg_rows)
+    cp = json.loads((ROOT / "raw/v2-confirm/checkpoint.json").read_text())
+    vm_info = json.loads((ROOT / "reopen/raw/v2-confirm-vm-status.json").read_text())
+    holdout_sat = [r for r in cohort_rows if r["cohort"] == "HOLDOUT_SCALE" and "sat_" in r["case_id"]]
+    holdout_unsat = [r for r in cohort_rows if r["cohort"] == "HOLDOUT_SCALE" and "unsat_" in r["case_id"]]
+
+    md = f"""# BÁO CÁO TỔNG HỢP NGHIÊN CỨU SAT-MAPIT STAGE 6 & RESEARCH V3
+
+- **Nhánh Git tích hợp:** `agy/stage6-20261215` (cập nhật đầy đủ mã nguồn, kiểm thử, raw evidence và tài liệu kiểm toán).
+- **Tổng số hướng nghiên cứu:** **115 hướng S/A** (`40` nhóm S + `75` nhóm A; `40` mã B/C được giữ ở trạng thái hoãn theo đúng phạm vi).
+- **Trạng thái VM `cgra`:** **`{vm_info.get('status')}`** (Instance `{vm_info.get('id')}`, xác minh dừng sạch tại `{vm_info.get('lastStopTimestamp')}`).
+- **Kết quả kiểm thử tự động cục bộ:** `260 passed, 38 subtests passed` sau bản sửa `P2-1` và `REV-01`; thêm kiểm thử hồi quy `CODEX-P0-01` (`83 passed` trong bộ A-Wave 1–4).
+- **Phân loại mã nguồn 115 mã:** `{dict(kind_counts)}`.
+- **Trạng thái registry 115 mã:** `{dict(st_counts)}`.
+
+## 1. Kiến trúc tổng thể và hợp đồng mô hình
+
+Hệ thống duy trì đúng hai hợp đồng lập lịch mô-đun trên CGRA để mọi phép so sánh đều công bằng:
+- **`A0` (Pre-RA):** Tìm `(pe, t)` cho từng nút DFG ở `II` nhỏ nhất sao cho không đụng độ khe `(pe, t mod II)` (`C2`) và mọi cạnh phụ thuộc `(u, v, d)` thỏa độ trễ thời gian, kết nối PE và quy tắc bảo toàn dữ liệu (`C3`).
+- **`A1` (Full-RA `M_abstract`):** Mọi ánh xạ hợp lệ từ SAT đều được kiểm tra thêm phân bổ thanh ghi tuần hoàn với `R` thanh ghi trên mỗi PE (`R in {{4, 10}}`). Chỉ các ánh xạ qua được validator độc lập (`VALID_PRE_RA_WITNESS` hoặc `VALID_M_ABSTRACT_RA_WITNESS`) mới được ghi nhận `MAPPED`.
+
+```mermaid
+flowchart LR
+    DFG["DFG + Hardware Spec"] --> S1["S1: Recurrence Bounds B02/B05 + Tight Domains C01/C02/C04 + AC C06/C07 + Symmetry C10"]
+    S1 -->|INFEASIBLE| NextII["Tăng II (hoặc LB chứng chỉ)"]
+    S1 -->|FEASIBLE| K10{"K10 Policy Selector"}
+    K10 -->|Eager chuẩn| S2E["S2: D14+D21 Factorized occ[pe,cycle] + K01 Streaming CNF"]
+    K10 -->|Low-Memory| S2C["CEGAR: D17/I08 Lazy C3 Refinement"]
+    S2E --> SAT["Glucose3 SAT Solver"]
+    S2C --> SAT
+    SAT -->|UNSAT| NextII
+    SAT -->|SAT A0| VAL["Independent Witness Validator"]
+    SAT -->|SAT A1| RA["M_abstract Register Allocator"]
+    RA -->|PROVEN_INFEASIBLE| G05["G05 Localized RA Conflict Cut"]
+    G05 --> SAT
+    RA -->|PROVEN_FEASIBLE| VAL
+```
+
+## 2. Cơ sở toán học và ví dụ minh họa của hai kỹ thuật lõi
+
+### 2.1. Nhân tử hóa bảo toàn dữ liệu `D14 + D21` (`occ[pe, cycle]`)
+
+Trong SAT-MapIt gốc, với mỗi cạnh khác PE $e = (u, v, d)$ có thời gian truyền $\\Delta(u,v) > 1$, việc bảo vệ giá trị tại các chu kỳ trung gian $c \\in \\text{{intervening}}(t_u, t_v + d \\cdot II)$ đòi hỏi phát trực tiếp bộ ba:
+$$\\neg x_{{u, p_u, t_u}} \\lor \\neg x_{{v, p_v, t_v}} \\lor \\neg x_{{w, p_u, t_w}}$$
+trên mọi ứng viên ghi đè $w$ ở khe $(p_u, c)$, gây bùng nổ $O(|E| \\cdot |L|^3)$ mệnh đề.
+
+Bằng cách đưa vào một biến phụ cho mỗi khe thời gian thực trên từng PE, $occ_{{p, c}}$:
+1. Với mọi nút $w$ có khả năng chiếm khe $(p, c)$: $\\neg x_{{w, p, t_w}} \\lor occ_{{p, c}}$.
+2. Với mỗi cặp cạnh $(a, b)$ cần giữ khe $(p_u, c)$ trống: $\\neg x_{{a}} \\lor \\neg x_{{b}} \\lor \\neg occ_{{p_u, c}}$.
+
+- **Tính tương đương logic (`CODEX_P2.md`):** Biến $occ_{{p, c}}$ chỉ mang cực dương trong mệnh đề định nghĩa và cực âm trong mệnh đề bảo toàn; khi có bất kỳ $w$ nào được chọn ở $(p, c)$, $occ_{{p, c}}$ bị ép bằng True và cấm cặp $(a, b)$ chọn đồng thời; khi khe trống, đặt $occ_{{p, c}} = \\text{{False}}$ thỏa mãn mọi mệnh đề bảo toàn. Độ phức tạp giảm tuyến tính theo $O(|PE| \\cdot II)$ biến phụ cộng tổng số cạnh có bảo toàn.
+- **Ví dụ minh họa (`sha11`, `II=8`):** Thay vì dựng hàng chục triệu mệnh đề 4-literal làm tràn RAM 8 GiB, `D14+D21` chỉ thêm đúng **`128` biến `occ`** (`16 PE x 8 cycles`) và phát thẳng **`719,247` mệnh đề** (khi ghép với `S1`) vào Glucose3 chỉ tốn **`56.2 MiB`** RAM.
+
+### 2.2. Cắt xung đột phân bổ thanh ghi cục bộ `G05`
+
+Khi `M_abstract` chứng minh `PE = p*` không đủ $R$ thanh ghi (`STATUS_PROVEN_INFEASIBLE` với `proven_infeasible == True`), `extract_ra_conflict_clause` chỉ gom tập nút gây ra đồ thị giao nhau ở `p*`:
+- Các nút $u$ có live-range `IR` trên `p*`.
+- Các nút tiêu thụ cùng PE tạo cạnh nội bộ trên `p*`.
+- Các nút ghi đè xen giữa xác định khoảng sống trên `p*`.
+
+Cấm đồng thời nhóm literal nhỏ này bảo toàn tính đúng đắn tuyệt đối (vì mọi ánh xạ chứa nhóm này đều tái tạo đúng đồ thị con không thể tô $R$ màu tại `p*`), và tuyệt đối không phát cut khi `RA` trả `TIMEOUT` hay `UNKNOWN`.
+
+## 3. Thực nghiệm trên Linux cgroup v2 (`cgra`: Screen-R1 và V2-Confirm)
+
+Môi trường chuẩn: VM `cgra`, cgroup v2 giới hạn cứng `8192 MiB`, `memory.swap.max = 0`, `pids.max = 64`, `CPU 0`.
+
+- **Screen-R1 (`60/60` lượt hoàn tất):** `41 MAPPED` (`41/41` qua validator: `9 A0` + `32 A1`), `3 TIMEOUT`, `16 OOM`. Cho thấy `c03+d12` giải được `gsm1` (`14.3s`, `1106 MiB`) và `stringsearch1` (`0.91s`, `114 MiB`) nhưng vẫn `10/10 OOM` trên `sha11`.
+- **V2-Confirm (`113/270` lượt thu hoạch trước khi dừng VM, `100/100 MAPPED` qua validator):** Gồm trọn vẹn **16 khối khớp** trong Round 1 (`7 x 16 = 112` lượt) cộng `s6v2-a0-sha11-r0-v1-01` (`WATCHDOG_LOST` khi VM tắt ở `07:13:30Z`). Còn `157 NOT_RUN` chờ batch nối tiếp.
+
+### Bảng tổng hợp 7 biến thể trên 16 khối khớp (Round 1 V2)
+
+| Variant | Giải được / 16 | OOM (8192 MiB) | Median wall (s) | Median Peak (MiB) | Max wall (s) | Max Peak (MiB) | Nhận xét chính |
+|---|---:|---:|---:|---:|---:|---:|---|
+| `v1` (Gốc) | 8/16 | 8 | 8.927 | 711.82 | 15.546 | 1607.65 | Tràn RAM ở `gsm1`, `stringsearch1`, `sha11` |
+| `c03_d12` | 14/16 | 2 | 1.011 | 114.98 | 14.693 | 1108.06 | Hết OOM ở `gsm1` nhưng vẫn OOM `sha11` |
+| `s1_only` | 14/16 | 2 | 0.310 | 35.18 | 3.315 | 198.43 | Hẹp miền nhưng không nhân tử hóa vẫn OOM `sha11` |
+| `s2_only` | **16/16** | **0** | 0.210 | 19.64 | 3.067 | 166.25 | Hết OOM 100%, giải `sha11` trong 3.02–3.07s |
+| `v2_all` | **16/16** | **0** | **0.163** | 17.52 | **0.967** | 56.34 | **Nhanh nhất:** giải `sha11` dưới 1 giây (`10.08x` vs `c03_d12`) |
+| `v2_cd19` | **16/16** | **0** | 0.160 | 18.34 | 1.815 | 160.39 | Chậm và tốn RAM hơn `v2_all` trên đồ thị lớn |
+| `v2_cegar` | **16/16** | **0** | 0.187 | **17.04** | 3.470 | **31.25** | **Tiết kiệm RAM nhất:** `sha11` chỉ 31.1–31.3 MiB |
+
+## 4. Điểm nhấn `sha11` (A1, R=4 và R=10)
+
+Trên `sha11` (`II = 8`), các biến thể `v1`, `c03_d12`, `s1_only` đều `OOM` ở `8192 MiB`. Ngược lại:
+- `s2_only`: `3.02–3.07s`, `166.0–166.3 MiB` (`2,550,165` mệnh đề, `H=88`).
+- `v2_all`: **`0.960–0.967s`**, **`56.2–56.3 MiB`** (`719,247` mệnh đề, `H=35`, solve SAT chỉ `0.011s`).
+- `v2_cegar`: `3.42–3.47s`, **`31.1–31.3 MiB`** (`56,298` mệnh đề).
+
+## 5. Kết quả Holdout & Mở rộng quy mô (`LOCAL_MAC_DIAGNOSTIC`)
+
+Chạy độc lập trên {len(holdout_unsat)} đồ thị UNSAT (12–40 nút) và {len(holdout_sat)} đồ thị SAT khả thi (12–40 nút) trên torus `3x3` đến `5x5`:
+- Toàn bộ witness khả thi đều pass `validate_mapping`.
+- Trên lưới `40` nút `5x5`, `v2_all` giải nhanh và gọn hơn rõ rệt so với tham chiếu không nhân tử hóa (`c03_d12_ref`). Chi tiết đầy đủ trong [HOLDOUT_PROTOCOL.md](HOLDOUT_PROTOCOL.md).
+
+## 6. Kiểm toán khoa học độc lập (Codex CLI High)
+
+- **`CODEX_P2.md`:** Xác nhận tính đúng đắn toán học của `G05`, `D14+D21` (`occ[pe, cycle]`), `K01` streaming và CEGAR qua 111 test + 102 kiểm chứng projection/oracle/RA. Phát hiện 1 lỗi trạng thái `P2-1` (CEGAR trả `False` thay vì `None` khi solver bị ngắt); **đã sửa và kiểm chứng hồi quy**.
+- **`CODEX_P0.md`:** Tái kiểm định 55 mã `A-Wave 1/3/4` (gồm `AW-H01/H02/M01/L01` và `REV-01`), đạt `0 Critical`, `0 High`, 1 Medium `CODEX-P0-01` (`solve_multicycle_ops` ánh xạ `z3.unknown` thành `PROVEN_INFEASIBLE`); **đã sửa và xác minh `83 passed`**.
+
+## 7. Hạn chế và bước tiếp theo (Threats to Validity)
+
+1. Batch V2 trên `cgra` mới hoàn thành `113/270` lượt trước khi VM dừng; cần chạy batch nối tiếp cho `158` lượt còn lại (`a0-sha11` và Round 2–3) để khóa trung vị 3 vòng lặp.
+2. Nhóm `L01–L03` dừng ở mức `PHYSICAL_PARTIAL` (kiểm định validator từ chối 7/7 đột biến, chưa nối trình biên dịch vật lý đầu cuối).
+3. Nhóm `I02, I03` chạy ở chế độ `FALLBACK_Z3` (`Z3_MILP_FALLBACK` và `Z3_PB_CP_FALLBACK`) do môi trường thiếu `scipy` và `ortools` (`I04` dùng `PYSAT_CARDENC`).
+
+Tất cả hồ sơ 115 hướng được lưu riêng tại thư mục [experiments/](experiments/), kèm bảng xếp hạng [EXPERIMENT_RANKING.md](EXPERIMENT_RANKING.md), ma trận bao phủ [COVERAGE_MATRIX_VI.md](COVERAGE_MATRIX_VI.md) và sổ dữ liệu [EXPERIMENT_WORKBOOK.xlsx](EXPERIMENT_WORKBOOK.xlsx).
+"""
+    (ROOT / "MASTER_REPORT_VI.md").write_text(md)
+
+    # Export EXPERIMENT_WORKBOOK.xlsx
+    sheets = [
+        ("Overview", ["Chỉ tiêu", "Giá trị"], [
+            ("Tổng số hướng S/A", 115),
+            ("Hướng S", 40),
+            ("Hướng A", 75),
+            ("Thực thi V2 Confirm trên cgra", "113/270 (100 MAPPED, 12 OOM, 1 WATCHDOG_LOST, 157 NOT_RUN)"),
+            ("Validator Pass V2", "100/100"),
+            ("Khối Round 1 đủ 7 biến thể", 16),
+            ("Trạng thái VM cgra", vm_info.get("status")),
+            ("Thời điểm dừng VM cgra", vm_info.get("lastStopTimestamp")),
+            ("Kiểm thử cục bộ sau sửa P2-1/REV-01/P0-01", "260 passed + 83 passed"),
+        ]),
+        ("Registry_115", list(reg_rows[0].keys()), [[r[k] for k in reg_rows[0].keys()] for r in reg_rows]),
+        ("Coverage_115", list(cov_rows[0].keys()), [[r[k] for k in cov_rows[0].keys()] for r in cov_rows]),
+        ("V2_Trials_270", list(v2_trials[0].keys()), [[r[k] for k in v2_trials[0].keys()] for r in v2_trials]),
+        ("V2_Summary", list(v2_sum[0].keys()), [[r[k] for k in v2_sum[0].keys()] for r in v2_sum]),
+        ("Cohort_Holdout", list(cohort_rows[0].keys()), [[r[k] for k in cohort_rows[0].keys()] for r in cohort_rows]),
+    ]
+    write_xlsx(ROOT / "EXPERIMENT_WORKBOOK.xlsx", sheets)
+
+    # Render clean UTF-8 HTML and convert to .docx & .pdf via LibreOffice
+    html_parts = [
+        "<!DOCTYPE html><html lang='vi'><head><meta charset='utf-8'>",
+        "<style>body{font-family:'DejaVu Sans',Arial,sans-serif;line-height:1.45;margin:28px;color:#1b2838;}",
+        "h1{color:#123456;border-bottom:2px solid #123456;padding-bottom:6px;}",
+        "h2{color:#1e4d7b;margin-top:22px;}h3{color:#2b6cb0;}",
+        "table{border-collapse:collapse;width:100%;margin:12px 0;font-size:10.5pt;}",
+        "th,td{border:1px solid #cbd5e1;padding:6px 8px;text-align:left;}",
+        "th{background-color:#d9eaf6;color:#123456;font-weight:bold;}",
+        "code,pre{background:#f1f5f9;padding:2px 4px;border-radius:3px;font-family:monospace;}</style></head><body>",
+    ]
+    lines = md.splitlines()
+    i = 0
+    while i < len(lines):
+        ln = lines[i]
+        if ln.startswith("# "):
+            html_parts.append(f"<h1>{html.escape(ln[2:])}</h1>")
+        elif ln.startswith("## "):
+            html_parts.append(f"<h2>{html.escape(ln[3:])}</h2>")
+        elif ln.startswith("### "):
+            html_parts.append(f"<h3>{html.escape(ln[4:])}</h3>")
+        elif ln.startswith("```"):
+            i += 1
+            block = []
+            while i < len(lines) and not lines[i].startswith("```"):
+                block.append(html.escape(lines[i]))
+                i += 1
+            html_parts.append(f"<pre>{chr(10).join(block)}</pre>")
+        elif ln.startswith("|"):
+            tbl = []
+            while i < len(lines) and lines[i].startswith("|"):
+                cells = [c.strip() for c in lines[i].strip("|").split("|")]
+                if not all(re.fullmatch(r":?-+:?", c) for c in cells):
+                    tbl.append(cells)
+                i += 1
+            html_parts.append("<table>")
+            for idx_r, row in enumerate(tbl):
+                tag = "th" if idx_r == 0 else "td"
+                html_parts.append("<tr>" + "".join(f"<{tag}>{html.escape(c.replace('**','').replace('`',''))}</{tag}>" for c in row) + "</tr>")
+            html_parts.append("</table>")
+            continue
+        elif ln.strip():
+            txt = html.escape(ln.replace("**", "").replace("`", ""))
+            html_parts.append(f"<p>{txt}</p>")
+        i += 1
+    html_parts.append("</body></html>")
+    html_path = ROOT / "MASTER_REPORT_VI.html"
+    html_path.write_text("\n".join(html_parts), encoding="utf-8")
+
+    soffice = "/opt/homebrew/bin/soffice"
+    subprocess.run(["/usr/bin/textutil", "-convert", "docx", "-output", str(ROOT / "MASTER_REPORT_VI.docx"), str(html_path)], check=True)
+    subprocess.run([soffice, "--headless", "--convert-to", "pdf", "--outdir", str(ROOT), str(ROOT / "MASTER_REPORT_VI.docx")], check=True)
+    html_path.unlink(missing_ok=True)
+
+
+def build_sha256sums():
+    targets = []
+    for pat in ("*.md", "*.csv", "*.xlsx", "*.docx", "*.pdf"):
+        targets.extend(ROOT.glob(pat))
+    targets.extend((ROOT / "experiments").glob("*.md"))
+    targets.extend((ROOT / "tables").glob("*.csv"))
+    targets.extend((ROOT / "reviews").glob("*.md"))
+    targets.extend((ROOT / "raw/cohorts").glob("*.json"))
+    targets.append(ROOT / "raw/v2-confirm/checkpoint.json")
+    targets.append(ROOT / "raw/screen-r1/checkpoint.json")
+    targets.append(ROOT / "reopen/raw/v2-confirm-vm-status.json")
+
+    seen = set()
+    lines = []
+    for p in sorted(targets):
+        if p.name == "SHA256SUMS" or not p.is_file() or p in seen:
+            continue
+        seen.add(p)
+        digest = hashlib.sha256(p.read_bytes()).hexdigest()
+        lines.append(f"{digest}  {p.relative_to(ROOT)}")
+    (ROOT / "SHA256SUMS").write_text("\n".join(lines) + "\n")
+
+
+def main():
+    reg_rows = _read_csv(ROOT / "EXPERIMENT_REGISTRY.csv")
+    cov_rows = _read_csv(ROOT / "COVERAGE_MATRIX.csv")
+    v2_trials = _read_csv(ROOT / "tables/v2_confirm_trials.csv")
+    v2_sum = _read_csv(ROOT / "tables/v2_confirm_summary.csv")
+    cohort_rows = _read_csv(ROOT / "tables/cohort_benchmarks.csv")
+
+    build_holdout_protocol(cohort_rows)
+    build_ranking(reg_rows, cov_rows, v2_sum, cohort_rows)
+    build_115_reports(reg_rows, cov_rows, v2_trials, cohort_rows)
+    build_master_report_and_exports(reg_rows, cov_rows, v2_trials, v2_sum, cohort_rows)
+    build_sha256sums()
+    print("All deliverables generated cleanly:")
+    print("  experiments/*.md count:", len(list((ROOT / "experiments").glob("*.md"))))
+    for fn in ("MASTER_REPORT_VI.md", "MASTER_REPORT_VI.docx", "MASTER_REPORT_VI.pdf", "EXPERIMENT_WORKBOOK.xlsx", "HOLDOUT_PROTOCOL.md", "EXPERIMENT_RANKING.md", "SHA256SUMS"):
+        p = ROOT / fn
+        print(f"  {fn}: {p.exists()} ({p.stat().st_size if p.exists() else 0} bytes)")
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,41 @@
+# Báo cáo lựa chọn phương pháp cốt lõi cho Research V3 (`CORE_METHOD_SELECTION_VI`)
+
+Tài liệu này tổng hợp lý do lựa chọn cấu hình hạt nhân cho **Research V3** dựa trên dữ liệu thực nghiệm V2 trên Linux cgroup v2 (`raw/v2-confirm/`), kết quả Screen-R1 (`raw/screen-r1/`), báo cáo ablation (`ABLATION_VI.md`) và kiểm toán toán học của Codex (`CODEX_P2.md`, `CODEX_P0.md`).
+
+## 1. Cấu hình hạt nhân được chọn (`V3-Core = v2_all` + `K10` Adaptive CEGAR Fallback)
+
+Không bật máy móc toàn bộ 115 kỹ thuật vì nhiều kỹ thuật đối chứng (`I01–I05`, `J01–J03`, `v2_cd19`) làm chậm quá trình giải hoặc đổi hợp đồng. Cấu hình **V3-Core** giữ lại đúng tập kỹ thuật đã chứng minh vừa đúng vừa cộng hưởng tốt nhất:
+
+1. **Tầng S1 (Thu hẹp miền & loại trừ sớm trước khi sinh CNF):**
+   - `C01 + C02 + C04`: miền thời gian offset chặt hơn có xét chu trình hồi quy (`tight_offset_time_domains`) để co horizon (`sha11`: `88 -> 35`).
+   - `B02 + F01`: cận dưới có chứng chỉ để bỏ qua `II` bất khả thi trước khi giải SAT.
+   - `C10`: neo đối xứng dịch chuyển trên torus đồng nhất (`symmetry_anchor_candidates`).
+   - `C06 + C07 + C12`: lan truyền ràng buộc chiếm dụng slot, arc consistency (`combined`) và lưu trữ thưa (`build_sparse_placements`).
+2. **Tầng S2 (Mã hóa nhân tử hóa & phát trực tiếp):**
+   - `D09`: Hybrid AMO (chọn ngưỡng `threshold=6` giữa pairwise cho nhóm nhỏ và sequential counter `D02` cho nhóm lớn).
+   - `D10 + D13 + D14 + D21`: chỉ mục hỗ trợ tương thích và nhân tử hóa bảo toàn dữ liệu qua `occ[pe, cycle]` (`iter_factorized_c3_clauses`).
+   - `K01 + K03`: phát mệnh đề trực tiếp vào solver và giải phóng ngay danh sách đặt chỗ trung gian.
+3. **Tầng S3 (Tìm kiếm & phân bổ thanh ghi):**
+   - Backend mặc định: **Glucose3 (`g3`)**, vượt trội rõ rệt so với CaDiCaL 1.9.5 (`v2_cd19` chậm hơn `1.111x` và tốn RAM gấp `1.196x` trên 16 khối khớp, đặc biệt trên `sha11` `1.81s / 160.3 MiB` so với `0.96s / 56.2 MiB` của `g3`).
+   - `G04 + G05`: giữ nguyên solver theo từng `II` và chặn xung đột RA bằng localized conflict cut (`extract_ra_conflict_clause`).
+   - `F08`: tìm kiếm lai theo cận trên/cận dưới `II`.
+4. **Chế độ dự phòng siêu nhẹ RAM qua `K10` (`v2_cegar`):**
+   - Khi `extract_structural_features` phát hiện ước lượng mệnh đề bảo toàn quá lớn (hoặc ngân sách RAM cực eo hẹp), `K10` bật `D17/I08` (`solve_lazy_c3_cegar`), chấp nhận tăng nhẹ thời gian solve để hạ đỉnh RAM xuống mức tối thiểu (`31.1 MiB` trên `sha11`).
+
+## 2. Bằng chứng định lượng ủng hộ cấu hình V3-Core
+
+| Chỉ tiêu (trên 16 khối Round 1 V2) | `v1` (Gốc Stage 4) | `c03_d12` (Screen-R1) | `s1_only` | `s2_only` | `v2_all` (V3-Core) | `v2_cegar` (Low-Mem) |
+|---|---:|---:|---:|---:|---:|---:|
+| Số khối giải được (`MAPPED`) | 8/16 | 14/16 | 14/16 | **16/16** | **16/16** | **16/16** |
+| Số khối bị `OOM` (8192 MiB) | 8 | 2 (`sha11`) | 2 (`sha11`) | **0** | **0** | **0** |
+| Median wall (s, trên lượt `MAPPED`) | 8.927 | 1.011 | 0.310 | 0.210 | **0.163** | 0.187 |
+| Median Peak RAM (MiB, `MAPPED`) | 711.82 | 114.98 | 35.18 | 19.64 | 17.52 | **17.04** |
+| `sha11` A1 R=4 / R=10 wall (s) | OOM (82.6s) | OOM (79.8s) | OOM (75–80s) | 3.02–3.07 | **0.960–0.967** | 3.42–3.47 |
+| `sha11` A1 R=4 / R=10 Peak RAM (MiB) | OOM (8192) | OOM (8192) | OOM (8192) | 166.0–166.3 | 56.2–56.3 | **31.1–31.3** |
+
+## 3. Các kỹ thuật bị loại khỏi cấu hình mặc định (và lý do)
+
+- **`s1_only` đứng một mình:** vẫn OOM trên `sha11` vì danh sách mệnh đề bảo toàn không nhân tử hóa tràn bộ nhớ Python.
+- **`v2_cd19` làm mặc định:** thua `Glucose3` cả về thời gian lẫn Peak RAM trên các benchmark CGRA lớn.
+- **`I01–I05` (SMT/MILP/PB/CP):** chậm hơn nhiều bậc so với SAT khi kích thước đồ thị tăng (`I02`/`I03` dùng fallback Z3 do vắng `scipy`/`ortools`); chỉ dùng cho mục đích đối chứng hoặc mở rộng ràng buộc phần cứng phi-SAT (`L04–L07`).
+- **`J01–J03` (Heuristic thuần):** không có khả năng chứng minh tối ưu (`II_MIN`), chỉ phù hợp làm cận trên (`J12` warm bound) khi được chứng nhận là hợp lệ.

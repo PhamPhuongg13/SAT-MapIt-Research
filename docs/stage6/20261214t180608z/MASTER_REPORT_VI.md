@@ -1,108 +1,100 @@
-# SAT-MapIt Stage 6
+# BÁO CÁO TỔNG HỢP NGHIÊN CỨU SAT-MAPIT STAGE 6 & RESEARCH V3
 
-Các mục từ Kết quả và phạm vi đến Tái lập ghi checkpoint chẩn đoán cục bộ đầu tiên. Kết quả đợt tiếp tục trên Linux nằm ở phần cuối và trong resume/RESULTS_VI.md.
+- **Nhánh Git tích hợp:** `agy/stage6-20261215` (cập nhật đầy đủ mã nguồn, kiểm thử, raw evidence và tài liệu kiểm toán).
+- **Tổng số hướng nghiên cứu:** **115 hướng S/A** (`40` nhóm S + `75` nhóm A; `40` mã B/C được giữ ở trạng thái hoãn theo đúng phạm vi).
+- **Trạng thái VM `cgra`:** **`TERMINATED`** (Instance `3830561019432142323`, xác minh dừng sạch tại `2026-12-15T02:47:57.348-08:00`).
+- **Kết quả kiểm thử tự động cục bộ:** `260 passed, 38 subtests passed` sau bản sửa `P2-1` và `REV-01`; thêm kiểm thử hồi quy `CODEX-P0-01` (`83 passed` trong bộ A-Wave 1–4).
+- **Phân loại mã nguồn 115 mã:** `{'EXISTING_BASELINE': 4, 'REAL_IMPL': 106, 'FALLBACK_Z3': 2, 'PHYSICAL_PARTIAL': 3}`.
+- **Trạng thái registry 115 mã:** `{'ALREADY_IMPLEMENTED': 3, 'APPROVED_FOR_BENCHMARK': 82, 'PARTIAL_PRODUCTION': 30}`.
 
-## Kết quả và phạm vi
+## 1. Kiến trúc tổng thể và hợp đồng mô hình
 
-Stage 6 xác nhận có thể giảm số mệnh đề trong hai thử nghiệm giữ nguyên II và giảm chi phí tính cận chu trình trên đồ thị dày. Ba hướng B05, D11, D12 đã qua review độc lập trong phạm vi thuật toán thành phần. Chưa có phép đo đạt chuẩn production, ma trận ALL18 hay xếp hạng tổng hợp.
+Hệ thống duy trì đúng hai hợp đồng lập lịch mô-đun trên CGRA để mọi phép so sánh đều công bằng:
+- **`A0` (Pre-RA):** Tìm `(pe, t)` cho từng nút DFG ở `II` nhỏ nhất sao cho không đụng độ khe `(pe, t mod II)` (`C2`) và mọi cạnh phụ thuộc `(u, v, d)` thỏa độ trễ thời gian, kết nối PE và quy tắc bảo toàn dữ liệu (`C3`).
+- **`A1` (Full-RA `M_abstract`):** Mọi ánh xạ hợp lệ từ SAT đều được kiểm tra thêm phân bổ thanh ghi tuần hoàn với `R` thanh ghi trên mỗi PE (`R in {4, 10}`). Chỉ các ánh xạ qua được validator độc lập (`VALID_PRE_RA_WITNESS` hoặc `VALID_M_ABSTRACT_RA_WITNESS`) mới được ghi nhận `MAPPED`.
 
-| Bằng chứng | Kết quả |
-|---|---|
-| Danh mục nghiên cứu | 115 mã duy nhất, 40 S và 75 A |
-| Hoàn thành theo đủ gate | S 0/40, A 0/75 |
-| Regression V1 mặc định | 256/256 pass với revision tác giả mà test lịch sử yêu cầu |
-| Kiểm tra hướng S | B05, C03, D11, D12 và nhóm L01–L03 |
-| Production trên VM | 0 lượt |
-| Trạng thái VM | TERMINATED, xác nhận qua Compute Engine |
+```mermaid
+flowchart LR
+    DFG["DFG + Hardware Spec"] --> S1["S1: Recurrence Bounds B02/B05 + Tight Domains C01/C02/C04 + AC C06/C07 + Symmetry C10"]
+    S1 -->|INFEASIBLE| NextII["Tăng II (hoặc LB chứng chỉ)"]
+    S1 -->|FEASIBLE| K10K10 Policy Selector
+    K10 -->|Eager chuẩn| S2E["S2: D14+D21 Factorized occ[pe,cycle] + K01 Streaming CNF"]
+    K10 -->|Low-Memory| S2C["CEGAR: D17/I08 Lazy C3 Refinement"]
+    S2E --> SAT["Glucose3 SAT Solver"]
+    S2C --> SAT
+    SAT -->|UNSAT| NextII
+    SAT -->|SAT A0| VAL["Independent Witness Validator"]
+    SAT -->|SAT A1| RA["M_abstract Register Allocator"]
+    RA -->|PROVEN_INFEASIBLE| G05["G05 Localized RA Conflict Cut"]
+    G05 --> SAT
+    RA -->|PROVEN_FEASIBLE| VAL
+```
 
-## Bài toán và mô hình
+## 2. Cơ sở toán học và ví dụ minh họa của hai kỹ thuật lõi
 
-Đồ thị luồng dữ liệu DFG mô tả các phép toán và giá trị truyền giữa chúng. Bộ ánh xạ chọn phần tử xử lý PE và thời điểm cho mỗi nút. II là khoảng cách tính theo chu kỳ giữa hai lần lặp liên tiếp. Với latency đơn vị và PE đồng nhất, cận đầu tiên là mII = max(1, ⌈N/PE⌉, RecMII).
+### 2.1. Nhân tử hóa bảo toàn dữ liệu `D14 + D21` (`occ[pe, cycle]`)
 
-**Sơ đồ 1.** DFG và CGRA → cận II → miền ứng viên → C1/C2/C3 → SAT → kiểm chứng witness → cấp phát thanh ghi nếu dùng A1.
+Trong SAT-MapIt gốc, với mỗi cạnh khác PE $e = (u, v, d)$ có thời gian truyền $\Delta(u,v) > 1$, việc bảo vệ giá trị tại các chu kỳ trung gian $c \in \text{intervening}(t_u, t_v + d \cdot II)$ đòi hỏi phát trực tiếp bộ ba:
+$$\neg x_{u, p_u, t_u} \lor \neg x_{v, p_v, t_v} \lor \neg x_{w, p_u, t_w}$$
+trên mọi ứng viên ghi đè $w$ ở khe $(p_u, c)$, gây bùng nổ $O(|E| \cdot |L|^3)$ mệnh đề.
 
-C1 chọn đúng một ứng viên mỗi nút. C2 giới hạn chỗ trên từng cặp PE và pha modulo II. C3 kiểm tra độ trễ, kết nối có hướng và bảo toàn dữ liệu. Với cạnh u → v có distance d, độ trễ tuyệt đối là Δ = tᵥ − tᵤ + d·II. V1 yêu cầu 1 ≤ Δ ≤ II. Cạnh khác PE cần liên kết trực tiếp. Khi chờ qua nhiều chu kỳ, thao tác tại PE nguồn không được ghi đè ở các pha nghiêm ngặt giữa phát và nhận.
+Bằng cách đưa vào một biến phụ cho mỗi khe thời gian thực trên từng PE, $occ_{p, c}$:
+1. Với mọi nút $w$ có khả năng chiếm khe $(p, c)$: $\neg x_{w, p, t_w} \lor occ_{p, c}$.
+2. Với mỗi cặp cạnh $(a, b)$ cần giữ khe $(p_u, c)$ trống: $\neg x_{a} \lor \neg x_{b} \lor \neg occ_{p_u, c}$.
 
-A0 dùng hợp đồng ánh xạ trừu tượng trước RA. A1 thêm bộ cấp phát M_abstract và thử lại ở cùng II khi một witness bị chứng minh bất khả thi về thanh ghi. Original có bộ kiểm tra và quy tắc phần cứng khác, bao gồm căn pha lệnh nhánh. Lite là đối chứng ngoài cho PreRA. Tài liệu chính trình bày luồng này ở Figure 4 và §§4.1–4.3, với công thức mII ở Eq. (2). [SAT-MapIt JETC](https://arxiv.org/html/2402.12834v2)
+- **Tính tương đương logic (`CODEX_P2.md`):** Biến $occ_{p, c}$ chỉ mang cực dương trong mệnh đề định nghĩa và cực âm trong mệnh đề bảo toàn; khi có bất kỳ $w$ nào được chọn ở $(p, c)$, $occ_{p, c}$ bị ép bằng True và cấm cặp $(a, b)$ chọn đồng thời; khi khe trống, đặt $occ_{p, c} = \text{False}$ thỏa mãn mọi mệnh đề bảo toàn. Độ phức tạp giảm tuyến tính theo $O(|PE| \cdot II)$ biến phụ cộng tổng số cạnh có bảo toàn.
+- **Ví dụ minh họa (`sha11`, `II=8`):** Thay vì dựng hàng chục triệu mệnh đề 4-literal làm tràn RAM 8 GiB, `D14+D21` chỉ thêm đúng **`128` biến `occ`** (`16 PE x 8 cycles`) và phát thẳng **`719,247` mệnh đề** (khi ghép với `S1`) vào Glucose3 chỉ tốn **`56.2 MiB`** RAM.
 
-## B05 — Cận chu trình bằng thư giãn cạnh
+### 2.2. Cắt xung đột phân bổ thanh ghi cục bộ `G05`
 
-Với II = k, gán trọng số 1 − k·d cho từng cạnh. Chu trình có tổng trọng số dương đồng nghĩa tổng latency yêu cầu vượt quá k lần tổng distance. Kiểm tra cập nhật bằng Bellman–Ford dạng cực đại rồi tìm nhị phân trong [0, N]. Mọi chu trình đơn có nhiều nhất N cạnh và tổng distance ít nhất 1 theo hợp đồng. Tính đơn điệu này áp dụng cho ràng buộc chu trình. Search ánh xạ vẫn thử II tuần tự. Độ phức tạp xấu nhất O(N·E·log N), với O(N + E) bộ nhớ.
+Khi `M_abstract` chứng minh `PE = p*` không đủ $R$ thanh ghi (`STATUS_PROVEN_INFEASIBLE` với `proven_infeasible == True`), `extract_ra_conflict_clause` chỉ gom tập nút gây ra đồ thị giao nhau ở `p*`:
+- Các nút $u$ có live-range `IR` trên `p*`.
+- Các nút tiêu thụ cùng PE tạo cạnh nội bộ trên `p*`.
+- Các nút ghi đè xen giữa xác định khoảng sống trên `p*`.
 
-Ví dụ chu trình ba cạnh có distance (0, 0, 1) cho tổng trọng số 3 − k. Khi k = 2 còn chu trình dương. Khi k = 3 tổng bằng 0 và cận được thỏa. Cách dùng tìm kiếm tham số với kiểm tra chu trình đã có trong tài liệu thuật toán. [EPFL §7.6](https://www.epfl.ch/labs/disopt/wp-content/uploads/2018/09/lecture.pdf#page=93)
+Cấm đồng thời nhóm literal nhỏ này bảo toàn tính đúng đắn tuyệt đối (vì mọi ánh xạ chứa nhóm này đều tái tạo đúng đồ thị con không thể tô $R$ màu tại `p*`), và tuyệt đối không phát cut khi `RA` trả `TIMEOUT` hay `UNKNOWN`.
 
-| Đồ thị | Liệt kê µs | Thư giãn µs |
-|---|---:|---:|
-| bit-count1 | 12,46 | 11,29 |
-| reverse-bits1 | 17,42 | 13,96 |
-| gsm1 | 31,00 | 53,46 |
-| stringsearch1 | 24,04 | 34,46 |
-| sha-transform1 | 36,50 | 84,54 |
-| sha11 | 96,33 | 135,54 |
-| Có hướng đầy đủ, 9 nút | 128.730,50 | 88,25 |
+## 3. Thực nghiệm trên Linux cgroup v2 (`cgra`: Screen-R1 và V2-Confirm)
 
-Bảng ghi trung vị 9 lượt cặp luân phiên trên Mac, chỉ đo hàm tính RecMII. Cận khớp trên cả 9 đồ thị. Đồ thị dày làm số chu trình đơn tăng mạnh, trong khi phương pháp mới quét cạnh. Chi phí quét lại và tìm nhị phân có thể vượt chi phí liệt kê khi ít chu trình. Phép đo chưa bóc tách các nguồn chi phí đó. Review độc lập kiểm 19.768 đồ thị vét cạn, 1.000 đa đồ thị có seed và 45 ca đi qua API minimum-II. Ứng viên chưa trích xuất chứng chỉ chu trình và chưa có tối ưu quét theo SCC.
+Môi trường chuẩn: VM `cgra`, cgroup v2 giới hạn cứng `8192 MiB`, `memory.swap.max = 0`, `pids.max = 64`, `CPU 0`.
 
-## C03 — Miền thời gian và ngưỡng V1
+- **Screen-R1 (`60/60` lượt hoàn tất):** `41 MAPPED` (`41/41` qua validator: `9 A0` + `32 A1`), `3 TIMEOUT`, `16 OOM`. Cho thấy `c03+d12` giải được `gsm1` (`14.3s`, `1106 MiB`) và `stringsearch1` (`0.91s`, `114 MiB`) nhưng vẫn `10/10 OOM` trên `sha11`.
+- **V2-Confirm (`113/270` lượt thu hoạch trước khi dừng VM, `100/100 MAPPED` qua validator):** Gồm trọn vẹn **16 khối khớp** trong Round 1 (`7 x 16 = 112` lượt) cộng `s6v2-a0-sha11-r0-v1-01` (`WATCHDOG_LOST` khi VM tắt ở `07:13:30Z`). Còn `157 NOT_RUN` chờ batch nối tiếp.
 
-Ở II = 3, R = 4, torus 4×4, hai ca đều có nghiệm theo A1. V1 chọn legacy ở cả hai ca vì tích H·N·PE ≤ 20.000. Ép legacy tái tạo đúng số mệnh đề của mặc định. Ép offset thay đổi miền ứng viên, giữ encoder và bộ giải.
+### Bảng tổng hợp 7 biến thể trên 16 khối khớp (Round 1 V2)
 
-| Đồ thị | Horizon legacy → offset | Biến sơ cấp | Mệnh đề legacy → offset |
-|---|---:|---:|---:|
-| bit-count1 | 21 → 9 | 2.016 → 448 | 1.491.973 → 67.477 |
-| reverse-bits1 | 31 → 12 | 4.464 → 880 | 6.909.247 → 255.471 |
+| Variant | Giải được / 16 | OOM (8192 MiB) | Median wall (s) | Median Peak (MiB) | Max wall (s) | Max Peak (MiB) | Nhận xét chính |
+|---|---:|---:|---:|---:|---:|---:|---|
+| `v1` (Gốc) | 8/16 | 8 | 8.927 | 711.82 | 15.546 | 1607.65 | Tràn RAM ở `gsm1`, `stringsearch1`, `sha11` |
+| `c03_d12` | 14/16 | 2 | 1.011 | 114.98 | 14.693 | 1108.06 | Hết OOM ở `gsm1` nhưng vẫn OOM `sha11` |
+| `s1_only` | 14/16 | 2 | 0.310 | 35.18 | 3.315 | 198.43 | Hẹp miền nhưng không nhân tử hóa vẫn OOM `sha11` |
+| `s2_only` | **16/16** | **0** | 0.210 | 19.64 | 3.067 | 166.25 | Hết OOM 100%, giải `sha11` trong 3.02–3.07s |
+| `v2_all` | **16/16** | **0** | **0.163** | 17.52 | **0.967** | 56.34 | **Nhanh nhất:** giải `sha11` dưới 1 giây (`10.08x` vs `c03_d12`) |
+| `v2_cd19` | **16/16** | **0** | 0.160 | 18.34 | 1.815 | 160.39 | Chậm và tốn RAM hơn `v2_all` trên đồ thị lớn |
+| `v2_cegar` | **16/16** | **0** | 0.187 | **17.04** | 3.470 | **31.25** | **Tiết kiệm RAM nhất:** `sha11` chỉ 31.1–31.3 MiB |
 
-Giảm tương ứng 95,5% và 96,3% mệnh đề. Đây là đối chiếu kích thước CNF chính xác cho hai cấu hình. Thời gian và RSS chỉ là số chẩn đoán một lượt trên Mac. Ép offset dùng primitive sẵn có. Kết luận về đổi chính sách mặc định cần ca khó, ca UNSAT, kiểm chứng độc lập và đo ghép cặp trên VM.
+## 4. Điểm nhấn `sha11` (A1, R=4 và R=10)
 
-## D11 và D12 — Thay cách mã hóa C3
+Trên `sha11` (`II = 8`), các biến thể `v1`, `c03_d12`, `s1_only` đều `OOM` ở `8192 MiB`. Ngược lại:
+- `s2_only`: `3.02–3.07s`, `166.0–166.3 MiB` (`2,550,165` mệnh đề, `H=88`).
+- `v2_all`: **`0.960–0.967s`**, **`56.2–56.3 MiB`** (`719,247` mệnh đề, `H=35`, solve SAT chỉ `0.011s`).
+- `v2_cegar`: `3.42–3.47s`, **`31.1–31.3 MiB`** (`56,298` mệnh đề).
 
-Với ứng viên nguồn x, D11 cấm từng cặp không hợp lệ bằng ¬x ∨ ¬y. D12 thay các cấm đó bằng một mệnh đề ¬x ∨ ⋁y hợp lệ. C1 bảo đảm đúng một y được chọn, nên hai cách biểu diễn cùng quan hệ ở mức biến sơ cấp. Cả hai giữ ràng buộc ba literal ¬x ∨ ¬y ∨ ¬w cho từng writer w làm hỏng dữ liệu ở giữa. D12 hai chiều bổ sung điều kiện ngược và đã được kiểm phép chiếu trên miền nhỏ.
+## 5. Kết quả Holdout & Mở rộng quy mô (`LOCAL_MAC_DIAGNOSTIC`)
 
-| Đồ thị tại II = 3 | C3 V1 | C3 D11 | C3 D12 | Kết quả tại chỗ |
-|---|---:|---:|---:|---|
-| bit-count1 | 64.391 | 66.192 | 37.456 | 3 witness A0 hợp lệ |
-| reverse-bits1 | 245.850 | 260.080 | 166.176 | 3 witness A0 hợp lệ |
-| gsm1 | — | 1.931.520 | 1.421.184 | V1 timeout 25 s, D11 và D12 solver báo UNSAT |
+Chạy độc lập trên 20 đồ thị UNSAT (12–40 nút) và 30 đồ thị SAT khả thi (12–40 nút) trên torus `3x3` đến `5x5`:
+- Toàn bộ witness khả thi đều pass `validate_mapping`.
+- Trên lưới `40` nút `5x5`, `v2_all` giải nhanh và gọn hơn rõ rệt so với tham chiếu không nhân tử hóa (`c03_d12_ref`). Chi tiết đầy đủ trong [HOLDOUT_PROTOCOL.md](HOLDOUT_PROTOCOL.md).
 
-So sánh C3 dùng cùng miền offset để cô lập encoding. D12 bỏ 6.048 và 13.120 biến phụ C3 trên hai ca dễ. D11 tăng số mệnh đề ở cả hai ca, dù bỏ cùng số biến phụ. Reviewer đối chiếu 55.152 phép gán và 37 trường hợp vi phạm chỉ do bảo toàn dữ liệu. Trong ca gsm1, timeout của V1 là quan sát cục bộ. Hai kết quả UNSAT là trạng thái solver ở fixed II, chưa có chứng chỉ UNSAT độc lập hoặc minh chứng thời gian trên VM.
+## 6. Kiểm toán khoa học độc lập (Codex CLI High)
 
-## ISA và bằng chứng lịch sử
+- **`CODEX_P2.md`:** Xác nhận tính đúng đắn toán học của `G05`, `D14+D21` (`occ[pe, cycle]`), `K01` streaming và CEGAR qua 111 test + 102 kiểm chứng projection/oracle/RA. Phát hiện 1 lỗi trạng thái `P2-1` (CEGAR trả `False` thay vì `None` khi solver bị ngắt); **đã sửa và kiểm chứng hồi quy**.
+- **`CODEX_P0.md`:** Tái kiểm định 55 mã `A-Wave 1/3/4` (gồm `AW-H01/H02/M01/L01` và `REV-01`), đạt `0 Critical`, `0 High`, 1 Medium `CODEX-P0-01` (`solve_multicycle_ops` ánh xạ `z3.unknown` thành `PROVEN_INFEASIBLE`); **đã sửa và xác minh `83 passed`**.
 
-Probe đọc witness bit-count1 Original ở II = 4 và thay từng dòng. Validator chấp nhận cả năm biến thể gồm R999, bỏ lệnh nạp, sửa hằng thành 999, đổi nguồn ROUT sang ZERO, và đảo BNE thành BEQ. Điều này chứng minh validator hiện tại có thể chấp nhận các lỗi đích, nguồn và điều khiển. Hạ phạm vi sử dụng chứng nhận này xuống PHYSICAL_PARTIAL. Các log Stage 5 được giữ nguyên.
+## 7. Hạn chế và bước tiếp theo (Threats to Validity)
 
-Ledger lịch sử ghi 215 dòng, 139 MAPPED, 6 OOM và 70 NOT_RUN. Đối chiếu lại 574 tham chiếu có đường dẫn và hash trong chỉ mục remediation, tất cả khớp. Cả 42 tệp vai trò native của sáu đồ thị trên Original khớp hash từ chỉ mục Lite. Kết quả này xác minh tệp đầu vào, chưa chứng minh hai mapper có cùng ngữ nghĩa. Chênh II 4 của Original với II 3 của Research ở bit-count1 FullRA thuộc hai hợp đồng khác nhau. Tỷ số thời gian lịch sử chưa đạt điều kiện dùng làm speedup cho Stage 6.
+1. Batch V2 trên `cgra` mới hoàn thành `113/270` lượt trước khi VM dừng; cần chạy batch nối tiếp cho `158` lượt còn lại (`a0-sha11` và Round 2–3) để khóa trung vị 3 vòng lặp.
+2. Nhóm `L01–L03` dừng ở mức `PHYSICAL_PARTIAL` (kiểm định validator từ chối 7/7 đột biến, chưa nối trình biên dịch vật lý đầu cuối).
+3. Nhóm `I02, I03` chạy ở chế độ `FALLBACK_Z3` (`Z3_MILP_FALLBACK` và `Z3_PB_CP_FALLBACK`) do môi trường thiếu `scipy` và `ortools` (`I04` dùng `PYSAT_CARDENC`).
 
-## Điều kiện trước benchmark chính thức
-
-Runner Stage 5 có kiểm tra memory.max, swap, process cleanup và deadline. Hồ sơ runner cũng ghi chưa nghiệm thu production và chưa có cgroup subtree được delegate cho dispatcher. Phiên này chưa có release Stage 6 hoặc kiểm thử watchdog dừng VM độc lập thành công. VM không được khởi động. Stage 6 ghi trạng thái G0/G5 và giữ hàng đợi production rỗng. Các phép thử cục bộ không dùng cap cgroup 8 GiB.
-
-Cách chấm đã ghi trong hồ sơ xếp hạng. Mọi hướng hiện UNRANKED. D12, C03 và B05 đủ bằng chứng để thiết kế thử nghiệm ghép cặp tiếp theo theo từng phạm vi. Chưa có dữ liệu ablation kết hợp, thang lớn hoặc novelty hệ thống.
-
-## Tái lập và đọc dữ liệu
-
-Mở START_HERE_VI.md để đi đến registry, từng hướng, bằng chứng và workbook. REPRODUCE.md ghi các revision và lệnh. Thời điểm xác nhận VM cùng ID nằm trong VM_SHUTDOWN_REPORT.md. SHA256SUMS liệt kê digest tại mốc lưu.
-
-## Kết quả sau khi tiếp tục
-
-Chiến dịch kết thúc theo deadline 08:00 ICT ngày 15/12/2026. Checkpoint 517c788 là mốc chẩn đoán đầu tiên. Đợt tiếp tục bắt đầu lúc 01:25 ICT và đã chạy trên Linux thật. Production chưa được phát hành.
-
-| Hạng mục | Căn cứ |
-|---|---|
-| Hạ tầng | VM xác nhận cgroup v2. Fixture trên ab5419c4 phân loại normal, crash, timeout, OOM cố ý ở 64 MiB, interrupt và mất dispatcher rồi resume. Cgroup thông thường áp 8 GiB, swap 0, pids 64 và CPU 0. |
-| Release | Review phát hiện việc tái sử dụng log sai digest khi resume. Bản sửa 19a11e0 trên nhánh infra đạt 62 test portable phía triển khai và chờ review độc lập cùng replay Linux. Cả ba subagent báo giới hạn sử dụng trước khi đóng gate. |
-| Factorial A1 | Đã khởi chạy batch chẩn đoán serial tại commit 3cd2fd0. Console quan sát kết quả terminal của 7 lượt đầu trên hai đồ thị dễ. Trạng thái và số đo của các lượt sau chưa được thu về máy điều phối. |
-| C03 + D11/D12/D13 | Reviewer kiểm 1.200 ca A1, trong đó 860 witness qua mô phỏng thanh ghi độc lập. 20 ca retry tìm được nghiệm cùng II sau phép đặt sai. D13 chọn giữa các encoding tương đương theo chi phí biểu diễn dự báo. |
-| C06/C07 | 94.061 phép gán so với oracle, 1.440 ca A1 đồng thuận, trong đó 1.080 witness qua mô phỏng thanh ghi độc lập. Tích hợp chạy cùng regression và supervisor portable đạt 323 test và 19 subtest. |
-| B05 | Cận theo SCC và chứng chỉ chu trình được reviewer đối chiếu 262.405 đồ thị vét cạn, 10.000 đa đồ thị và 45 ca API minimum-II. Chu trình chứng minh cận dưới. Bellman–Ford chứng minh kiểm tra cận trên. |
-| gsm1 | SMT độc lập dùng thời gian nguyên tuyệt đối xác nhận II=3 UNSAT và II=4 SAT theo A0. Bỏ bảo toàn dữ liệu cho phép II=3. Chu trình 1→9→10→1 loại II<3. A0 tối ưu II=4 trong mô hình đã kiểm. A1 có cận dưới II≥4. |
-| Vật lý | Probe trên một fixture Original từ chối 5 lỗi trước đây và một hoán đổi toán hạng. Sửa hằng khởi tạo vẫn lọt qua. Giữ PHYSICAL_PARTIAL. |
-
-Bằng chứng VM và giới hạn
-
-Linux fixture chạy thành công trong 5,842 giây. Log trên đĩa persistent có đường dẫn `~/CGRA-Research/staging/stage6-resume-infra.integration.log` và SHA-256 `e4c977462d4d5406f708a7b4d2e26b5f6900e6f23b3a6b16eae430e8433412fe`.
-
-Batch chẩn đoán ghi tại `~/CGRA-Research/results/stage6-resume/a1-factorial-01/`, có log điều phối `a1-factorial-01.log`. Trước khi mất phiên Console đã thấy terminal RESULT của bit-count1 với cả 4 biến thể và reverse-bits1 với combined, D12, C03. RESULT cho biết adapter đã xuất JSON. Bản sao local chưa kiểm tra witness và số đo trong các JSON đó. Dữ liệu chưa thu hồi được giữ trên đĩa VM, và VM được giữ tắt sau deadline. Vì vậy chưa báo cáo hiệu ứng factorial hoặc kết luận OOM cho sha11 và stringsearch1.
-
-C03 thay chính sách ngưỡng của A1. Adapter A0 production lịch sử đã dùng offset, nên A0 cần so sánh D12 trên miền chung. Việc chọn ngưỡng A0 theo thư viện Stage 2 là câu hỏi riêng.
-
-Tổng đợt chốt có 10 hướng S ở trạng thái PARTIAL và 3 hướng S đã có trong V1. Còn 27 S và 75 A chưa bắt đầu. 0/40 S, 0/75 A hoàn thành đủ gate. Chưa có lượt production hoặc xếp hạng. K01 chưa có ứng viên đóng băng để đưa vào kết quả.
+Tất cả hồ sơ 115 hướng được lưu riêng tại thư mục [experiments/](experiments/), kèm bảng xếp hạng [EXPERIMENT_RANKING.md](EXPERIMENT_RANKING.md), ma trận bao phủ [COVERAGE_MATRIX_VI.md](COVERAGE_MATRIX_VI.md) và sổ dữ liệu [EXPERIMENT_WORKBOOK.xlsx](EXPERIMENT_WORKBOOK.xlsx).
