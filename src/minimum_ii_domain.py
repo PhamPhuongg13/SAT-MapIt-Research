@@ -179,7 +179,7 @@ def build_offset_problem(nodes, edges, connections, II, domains, horizon, *, c3_
                     node, pe, (time - horizon) % II, (horizon - 1 - time) // II,
                 )
 
-    next_var = len(var_info) + 1
+    next_var = max(var_info, default=0) + 1
     placements = build_L(var_info, nodes)
     if propagation != "none":
         var_info, pruning_counts = prune_placements(

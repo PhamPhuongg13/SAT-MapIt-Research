@@ -1,0 +1,901 @@
+{
+  "pinned_sha": "38722f39a20dd74bafa2b83a0bf6fc10f7164c17",
+  "branch": "ovn/c01-auxid",
+  "v2_production": {
+    "total": 270,
+    "affected": 0,
+    "status": {
+      "MAPPED": 231,
+      "OOM": 39
+    },
+    "validator_status": {
+      "VALID_PRE_RA_WITNESS": 77,
+      "NOT_EVALUATED": 39,
+      "VALID_M_ABSTRACT_RA_WITNESS": 154
+    },
+    "digest_mismatches": [],
+    "method": "Merged final outcomes from both checkpoints by trial ID, verified each manifest digest and pinned adapter and mapper entrypoint digests, and inspected allocation paths at those revisions.",
+    "coverage": [
+      {
+        "group": "v2-confirm",
+        "adapter": "4a8664225904653e0a6f7829337540929a3ff264",
+        "mapper": "4a8664225904653e0a6f7829337540929a3ff264",
+        "variant": "c03_d12",
+        "trials": 16
+      },
+      {
+        "group": "v2-confirm",
+        "adapter": "4a8664225904653e0a6f7829337540929a3ff264",
+        "mapper": "4a8664225904653e0a6f7829337540929a3ff264",
+        "variant": "s1_only",
+        "trials": 16
+      },
+      {
+        "group": "v2-confirm",
+        "adapter": "4a8664225904653e0a6f7829337540929a3ff264",
+        "mapper": "4a8664225904653e0a6f7829337540929a3ff264",
+        "variant": "s2_only",
+        "trials": 16
+      },
+      {
+        "group": "v2-confirm",
+        "adapter": "4a8664225904653e0a6f7829337540929a3ff264",
+        "mapper": "4a8664225904653e0a6f7829337540929a3ff264",
+        "variant": "v2_all",
+        "trials": 16
+      },
+      {
+        "group": "v2-confirm",
+        "adapter": "4a8664225904653e0a6f7829337540929a3ff264",
+        "mapper": "4a8664225904653e0a6f7829337540929a3ff264",
+        "variant": "v2_cd19",
+        "trials": 16
+      },
+      {
+        "group": "v2-confirm",
+        "adapter": "4a8664225904653e0a6f7829337540929a3ff264",
+        "mapper": "4a8664225904653e0a6f7829337540929a3ff264",
+        "variant": "v2_cegar",
+        "trials": 16
+      },
+      {
+        "group": "v2-confirm",
+        "adapter": "4a8664225904653e0a6f7829337540929a3ff264",
+        "mapper": "e35462f9ba4d458ac224666489dc3434b60a2dec",
+        "variant": "v1",
+        "trials": 16
+      },
+      {
+        "group": "v2-cont",
+        "adapter": "7cbf0408937e34d28619d6992c4e3cd0ddf5dede",
+        "mapper": "4a8664225904653e0a6f7829337540929a3ff264",
+        "variant": "c03_d12",
+        "trials": 38
+      },
+      {
+        "group": "v2-cont",
+        "adapter": "7cbf0408937e34d28619d6992c4e3cd0ddf5dede",
+        "mapper": "4a8664225904653e0a6f7829337540929a3ff264",
+        "variant": "s1_only",
+        "trials": 2
+      },
+      {
+        "group": "v2-cont",
+        "adapter": "7cbf0408937e34d28619d6992c4e3cd0ddf5dede",
+        "mapper": "4a8664225904653e0a6f7829337540929a3ff264",
+        "variant": "s2_only",
+        "trials": 38
+      },
+      {
+        "group": "v2-cont",
+        "adapter": "7cbf0408937e34d28619d6992c4e3cd0ddf5dede",
+        "mapper": "4a8664225904653e0a6f7829337540929a3ff264",
+        "variant": "v2_all",
+        "trials": 38
+      },
+      {
+        "group": "v2-cont",
+        "adapter": "7cbf0408937e34d28619d6992c4e3cd0ddf5dede",
+        "mapper": "4a8664225904653e0a6f7829337540929a3ff264",
+        "variant": "v2_cd19",
+        "trials": 2
+      },
+      {
+        "group": "v2-cont",
+        "adapter": "7cbf0408937e34d28619d6992c4e3cd0ddf5dede",
+        "mapper": "4a8664225904653e0a6f7829337540929a3ff264",
+        "variant": "v2_cegar",
+        "trials": 2
+      },
+      {
+        "group": "v2-cont",
+        "adapter": "7cbf0408937e34d28619d6992c4e3cd0ddf5dede",
+        "mapper": "e35462f9ba4d458ac224666489dc3434b60a2dec",
+        "variant": "v1",
+        "trials": 38
+      }
+    ],
+    "checkpoints": [
+      "docs/stage6/20261214t180608z/raw/v2-confirm/checkpoint.json",
+      "docs/stage6/20261214t180608z/raw/v2-cont/checkpoint.json"
+    ],
+    "paths": {
+      "v1/c03_d12": "Legacy or offset builders reserve auxiliary IDs using a next-ID cursor over the fresh dense primary construction before optional filtering.",
+      "s1_only": "Adapter explicit C1/C2/C3 path starts at max surviving primary ID + 1.",
+      "s2_only/v2_all/v2_cd19": "Adapter streamed S2 or direct fixed-II stream starts at max surviving primary ID + 1.",
+      "v2_cegar": "Adapter CEGAR base or direct lazy solver starts at max surviving primary ID + 1."
+    }
+  },
+  "section_5_2": {
+    "rows": [
+      {
+        "pinned": {
+          "section": "5.2_domain_reduction",
+          "case_id": "med12_ii4",
+          "variant": "v1_domain",
+          "ii": 4,
+          "primary_vars": 192,
+          "aux_vars": 244,
+          "clauses": 2012,
+          "literals": 6240,
+          "encode_s": 0.009148,
+          "solve_s": 0.000124,
+          "total_s": 0.009272,
+          "mac_tracemalloc_kib": 79.72,
+          "status": "SAT",
+          "extra": "horizon=12;cands_before=192;cands_after=192;pruning_ratio=0.0;preprocess_s=0.000063"
+        },
+        "allocator_only_status": "SAT",
+        "corrected": {
+          "section": "5.2_domain_reduction",
+          "case_id": "med12_ii4",
+          "variant": "v1_domain",
+          "ii": 4,
+          "primary_vars": 192,
+          "aux_vars": 244,
+          "clauses": 2012,
+          "literals": 6240,
+          "encode_s": 0.020349,
+          "solve_s": 0.000163,
+          "total_s": 0.020512,
+          "mac_tracemalloc_kib": 79.54,
+          "status": "SAT",
+          "extra": "horizon=12;cands_before=192;cands_after=192;pruning_ratio=0.0;preprocess_s=0.000186"
+        },
+        "primary_id_check": {
+          "primary_max": 192,
+          "old_c1_collision_count": 0,
+          "old_c1_collision_examples": [],
+          "dense_reference_status": "SAT"
+        }
+      },
+      {
+        "pinned": {
+          "section": "5.2_domain_reduction",
+          "case_id": "med12_ii4",
+          "variant": "offset_c03",
+          "ii": 4,
+          "primary_vars": 384,
+          "aux_vars": 724,
+          "clauses": 5372,
+          "literals": 14832,
+          "encode_s": 0.020062,
+          "solve_s": 1.3e-05,
+          "total_s": 0.020075,
+          "mac_tracemalloc_kib": 96.16,
+          "status": "UNSAT",
+          "extra": "horizon=23;cands_before=192;cands_after=384;pruning_ratio=-1.0;preprocess_s=0.000097"
+        },
+        "allocator_only_status": "UNSAT",
+        "corrected": {
+          "section": "5.2_domain_reduction",
+          "case_id": "med12_ii4",
+          "variant": "offset_c03",
+          "ii": 4,
+          "primary_vars": 2400,
+          "aux_vars": 4788,
+          "clauses": 98108,
+          "literals": 339280,
+          "encode_s": 0.839946,
+          "solve_s": 0.020744,
+          "total_s": 0.86069,
+          "mac_tracemalloc_kib": 390.99,
+          "status": "SAT",
+          "extra": "horizon=23;cands_before=192;cands_after=2400;pruning_ratio=-11.5;preprocess_s=0.001077"
+        },
+        "primary_id_check": {
+          "primary_max": 2400,
+          "old_c1_collision_count": 0,
+          "old_c1_collision_examples": [],
+          "dense_reference_status": "SAT"
+        }
+      },
+      {
+        "pinned": {
+          "section": "5.2_domain_reduction",
+          "case_id": "med12_ii4",
+          "variant": "tight_diff",
+          "ii": 4,
+          "primary_vars": 912,
+          "aux_vars": 1812,
+          "clauses": 32956,
+          "literals": 113872,
+          "encode_s": 0.132906,
+          "solve_s": 0.002629,
+          "total_s": 0.135535,
+          "mac_tracemalloc_kib": 156.33,
+          "status": "SAT",
+          "extra": "horizon=19;cands_before=192;cands_after=912;pruning_ratio=-3.75;preprocess_s=0.000322"
+        },
+        "allocator_only_status": "SAT",
+        "corrected": {
+          "section": "5.2_domain_reduction",
+          "case_id": "med12_ii4",
+          "variant": "tight_diff",
+          "ii": 4,
+          "primary_vars": 912,
+          "aux_vars": 1812,
+          "clauses": 32956,
+          "literals": 113872,
+          "encode_s": 0.199968,
+          "solve_s": 0.002697,
+          "total_s": 0.202666,
+          "mac_tracemalloc_kib": 149.8,
+          "status": "SAT",
+          "extra": "horizon=19;cands_before=192;cands_after=912;pruning_ratio=-3.75;preprocess_s=0.000729"
+        },
+        "primary_id_check": {
+          "primary_max": 912,
+          "old_c1_collision_count": 0,
+          "old_c1_collision_examples": [],
+          "dense_reference_status": "SAT"
+        }
+      },
+      {
+        "pinned": {
+          "section": "5.2_domain_reduction",
+          "case_id": "med12_ii4",
+          "variant": "tight_plus_ac",
+          "ii": 4,
+          "primary_vars": 912,
+          "aux_vars": 1812,
+          "clauses": 32956,
+          "literals": 113872,
+          "encode_s": 0.13211,
+          "solve_s": 0.002664,
+          "total_s": 0.134774,
+          "mac_tracemalloc_kib": 139.81,
+          "status": "SAT",
+          "extra": "horizon=19;cands_before=192;cands_after=912;pruning_ratio=-3.75;preprocess_s=0.003224"
+        },
+        "allocator_only_status": "SAT",
+        "corrected": {
+          "section": "5.2_domain_reduction",
+          "case_id": "med12_ii4",
+          "variant": "tight_plus_ac",
+          "ii": 4,
+          "primary_vars": 912,
+          "aux_vars": 1812,
+          "clauses": 32956,
+          "literals": 113872,
+          "encode_s": 0.205606,
+          "solve_s": 0.003259,
+          "total_s": 0.208865,
+          "mac_tracemalloc_kib": 139.81,
+          "status": "SAT",
+          "extra": "horizon=19;cands_before=192;cands_after=912;pruning_ratio=-3.75;preprocess_s=0.017750"
+        },
+        "primary_id_check": {
+          "primary_max": 912,
+          "old_c1_collision_count": 0,
+          "old_c1_collision_examples": [],
+          "dense_reference_status": "SAT"
+        }
+      },
+      {
+        "pinned": {
+          "section": "5.2_domain_reduction",
+          "case_id": "med12_ii4",
+          "variant": "tight_plus_symmetry",
+          "ii": 4,
+          "primary_vars": 807,
+          "aux_vars": 1602,
+          "clauses": 21811,
+          "literals": 72637,
+          "encode_s": 0.085415,
+          "solve_s": 0.00055,
+          "total_s": 0.085965,
+          "mac_tracemalloc_kib": 138.13,
+          "status": "UNSAT",
+          "extra": "horizon=19;cands_before=192;cands_after=807;pruning_ratio=-3.2031;preprocess_s=0.000767"
+        },
+        "allocator_only_status": "SAT",
+        "corrected": {
+          "section": "5.2_domain_reduction",
+          "case_id": "med12_ii4",
+          "variant": "tight_plus_symmetry",
+          "ii": 4,
+          "primary_vars": 807,
+          "aux_vars": 1602,
+          "clauses": 21811,
+          "literals": 72637,
+          "encode_s": 0.1372,
+          "solve_s": 0.005855,
+          "total_s": 0.143055,
+          "mac_tracemalloc_kib": 140.38,
+          "status": "SAT",
+          "extra": "horizon=19;cands_before=192;cands_after=807;pruning_ratio=-3.2031;preprocess_s=0.002249"
+        },
+        "primary_id_check": {
+          "primary_max": 912,
+          "old_c1_collision_count": 105,
+          "old_c1_collision_examples": [
+            808,
+            809,
+            810,
+            811,
+            812,
+            813,
+            814,
+            815
+          ],
+          "dense_reference_status": "SAT"
+        }
+      },
+      {
+        "pinned": {
+          "section": "5.2_domain_reduction",
+          "case_id": "med12_ii4",
+          "variant": "tight_plus_all_s1",
+          "ii": 4,
+          "primary_vars": 388,
+          "aux_vars": 673,
+          "clauses": 7582,
+          "literals": 24723,
+          "encode_s": 0.029067,
+          "solve_s": 0.000132,
+          "total_s": 0.029199,
+          "mac_tracemalloc_kib": 66.97,
+          "status": "UNSAT",
+          "extra": "horizon=19;cands_before=192;cands_after=388;pruning_ratio=-1.0208;preprocess_s=0.003950"
+        },
+        "allocator_only_status": "SAT",
+        "corrected": {
+          "section": "5.2_domain_reduction",
+          "case_id": "med12_ii4",
+          "variant": "tight_plus_all_s1",
+          "ii": 4,
+          "primary_vars": 388,
+          "aux_vars": 673,
+          "clauses": 7582,
+          "literals": 24723,
+          "encode_s": 0.076866,
+          "solve_s": 0.001856,
+          "total_s": 0.078723,
+          "mac_tracemalloc_kib": 67.69,
+          "status": "SAT",
+          "extra": "horizon=19;cands_before=192;cands_after=388;pruning_ratio=-1.0208;preprocess_s=0.010124"
+        },
+        "primary_id_check": {
+          "primary_max": 888,
+          "old_c1_collision_count": 89,
+          "old_c1_collision_examples": [
+            405,
+            406,
+            407,
+            408,
+            409,
+            410,
+            411,
+            433
+          ],
+          "dense_reference_status": "SAT"
+        }
+      },
+      {
+        "pinned": {
+          "section": "5.2_domain_reduction",
+          "case_id": "large20_ii6",
+          "variant": "v1_domain",
+          "ii": 6,
+          "primary_vars": 320,
+          "aux_vars": 396,
+          "clauses": 5172,
+          "literals": 16064,
+          "encode_s": 0.019017,
+          "solve_s": 0.004947,
+          "total_s": 0.023964,
+          "mac_tracemalloc_kib": 116.16,
+          "status": "UNSAT",
+          "extra": "horizon=20;cands_before=320;cands_after=320;pruning_ratio=0.0;preprocess_s=0.000096"
+        },
+        "allocator_only_status": "UNSAT",
+        "corrected": {
+          "section": "5.2_domain_reduction",
+          "case_id": "large20_ii6",
+          "variant": "v1_domain",
+          "ii": 6,
+          "primary_vars": 320,
+          "aux_vars": 396,
+          "clauses": 5172,
+          "literals": 16064,
+          "encode_s": 0.021427,
+          "solve_s": 0.010205,
+          "total_s": 0.031632,
+          "mac_tracemalloc_kib": 116.16,
+          "status": "UNSAT",
+          "extra": "horizon=20;cands_before=320;cands_after=320;pruning_ratio=0.0;preprocess_s=0.000312"
+        },
+        "primary_id_check": {
+          "primary_max": 320,
+          "old_c1_collision_count": 0,
+          "old_c1_collision_examples": [],
+          "dense_reference_status": "UNSAT"
+        }
+      },
+      {
+        "pinned": {
+          "section": "5.2_domain_reduction",
+          "case_id": "large20_ii6",
+          "variant": "offset_c03",
+          "ii": 6,
+          "primary_vars": 640,
+          "aux_vars": 1036,
+          "clauses": 12788,
+          "literals": 36304,
+          "encode_s": 0.049208,
+          "solve_s": 9e-06,
+          "total_s": 0.049218,
+          "mac_tracemalloc_kib": 142.88,
+          "status": "UNSAT",
+          "extra": "horizon=60;cands_before=320;cands_after=640;pruning_ratio=-1.0;preprocess_s=0.000200"
+        },
+        "allocator_only_status": "UNSAT",
+        "corrected": {
+          "section": "5.2_domain_reduction",
+          "case_id": "large20_ii6",
+          "variant": "offset_c03",
+          "ii": 6,
+          "primary_vars": 7600,
+          "aux_vars": 15180,
+          "clauses": 500000,
+          "literals": 1660836,
+          "encode_s": 3.871589,
+          "solve_s": 0.0,
+          "total_s": 3.871589,
+          "mac_tracemalloc_kib": 1261.27,
+          "status": "CAP_ABORTED_SAFE",
+          "extra": "horizon=60;cands_before=320;cands_after=7600;pruning_ratio=-22.75;preprocess_s=0.005620"
+        },
+        "primary_id_check": {
+          "primary_max": 7600,
+          "old_c1_collision_count": 0,
+          "old_c1_collision_examples": [],
+          "dense_reference_status": null
+        }
+      },
+      {
+        "pinned": {
+          "section": "5.2_domain_reduction",
+          "case_id": "large20_ii6",
+          "variant": "tight_diff",
+          "ii": 6,
+          "primary_vars": 2496,
+          "aux_vars": 4972,
+          "clauses": 192196,
+          "literals": 646544,
+          "encode_s": 0.940655,
+          "solve_s": 0.271976,
+          "total_s": 1.21263,
+          "mac_tracemalloc_kib": 412.08,
+          "status": "UNSAT",
+          "extra": "horizon=40;cands_before=320;cands_after=2496;pruning_ratio=-6.8;preprocess_s=0.000660"
+        },
+        "allocator_only_status": "UNSAT",
+        "corrected": {
+          "section": "5.2_domain_reduction",
+          "case_id": "large20_ii6",
+          "variant": "tight_diff",
+          "ii": 6,
+          "primary_vars": 2496,
+          "aux_vars": 4972,
+          "clauses": 192196,
+          "literals": 646544,
+          "encode_s": 1.327723,
+          "solve_s": 0.358178,
+          "total_s": 1.685902,
+          "mac_tracemalloc_kib": 412.02,
+          "status": "UNSAT",
+          "extra": "horizon=40;cands_before=320;cands_after=2496;pruning_ratio=-6.8;preprocess_s=0.001454"
+        },
+        "primary_id_check": {
+          "primary_max": 2496,
+          "old_c1_collision_count": 0,
+          "old_c1_collision_examples": [],
+          "dense_reference_status": "UNSAT"
+        }
+      },
+      {
+        "pinned": {
+          "section": "5.2_domain_reduction",
+          "case_id": "large20_ii6",
+          "variant": "tight_plus_ac",
+          "ii": 6,
+          "primary_vars": 2496,
+          "aux_vars": 4972,
+          "clauses": 192196,
+          "literals": 646544,
+          "encode_s": 0.908572,
+          "solve_s": 0.237619,
+          "total_s": 1.146191,
+          "mac_tracemalloc_kib": 412.03,
+          "status": "UNSAT",
+          "extra": "horizon=40;cands_before=320;cands_after=2496;pruning_ratio=-6.8;preprocess_s=0.008650"
+        },
+        "allocator_only_status": "UNSAT",
+        "corrected": {
+          "section": "5.2_domain_reduction",
+          "case_id": "large20_ii6",
+          "variant": "tight_plus_ac",
+          "ii": 6,
+          "primary_vars": 2496,
+          "aux_vars": 4972,
+          "clauses": 192196,
+          "literals": 646544,
+          "encode_s": 1.267416,
+          "solve_s": 0.347502,
+          "total_s": 1.614918,
+          "mac_tracemalloc_kib": 412.0,
+          "status": "UNSAT",
+          "extra": "horizon=40;cands_before=320;cands_after=2496;pruning_ratio=-6.8;preprocess_s=0.015330"
+        },
+        "primary_id_check": {
+          "primary_max": 2496,
+          "old_c1_collision_count": 0,
+          "old_c1_collision_examples": [],
+          "dense_reference_status": "UNSAT"
+        }
+      },
+      {
+        "pinned": {
+          "section": "5.2_domain_reduction",
+          "case_id": "large20_ii6",
+          "variant": "tight_plus_symmetry",
+          "ii": 6,
+          "primary_vars": 2421,
+          "aux_vars": 4818,
+          "clauses": 171345,
+          "literals": 574767,
+          "encode_s": 0.806915,
+          "solve_s": 0.00208,
+          "total_s": 0.808994,
+          "mac_tracemalloc_kib": 403.75,
+          "status": "UNSAT",
+          "extra": "horizon=40;cands_before=320;cands_after=2421;pruning_ratio=-6.5656;preprocess_s=0.001490"
+        },
+        "allocator_only_status": "UNSAT",
+        "corrected": {
+          "section": "5.2_domain_reduction",
+          "case_id": "large20_ii6",
+          "variant": "tight_plus_symmetry",
+          "ii": 6,
+          "primary_vars": 2421,
+          "aux_vars": 4818,
+          "clauses": 171345,
+          "literals": 574767,
+          "encode_s": 1.204608,
+          "solve_s": 0.011821,
+          "total_s": 1.216429,
+          "mac_tracemalloc_kib": 403.72,
+          "status": "UNSAT",
+          "extra": "horizon=40;cands_before=320;cands_after=2421;pruning_ratio=-6.5656;preprocess_s=0.001512"
+        },
+        "primary_id_check": {
+          "primary_max": 2496,
+          "old_c1_collision_count": 75,
+          "old_c1_collision_examples": [
+            2422,
+            2423,
+            2424,
+            2425,
+            2426,
+            2427,
+            2428,
+            2429
+          ],
+          "dense_reference_status": "UNSAT"
+        }
+      },
+      {
+        "pinned": {
+          "section": "5.2_domain_reduction",
+          "case_id": "large20_ii6",
+          "variant": "tight_plus_all_s1",
+          "ii": 6,
+          "primary_vars": 1816,
+          "aux_vars": 3608,
+          "clauses": 120382,
+          "literals": 401165,
+          "encode_s": 0.570843,
+          "solve_s": 0.000609,
+          "total_s": 0.571452,
+          "mac_tracemalloc_kib": 325.08,
+          "status": "UNSAT",
+          "extra": "horizon=40;cands_before=320;cands_after=1816;pruning_ratio=-4.675;preprocess_s=0.010641"
+        },
+        "allocator_only_status": "UNSAT",
+        "corrected": {
+          "section": "5.2_domain_reduction",
+          "case_id": "large20_ii6",
+          "variant": "tight_plus_all_s1",
+          "ii": 6,
+          "primary_vars": 1816,
+          "aux_vars": 3608,
+          "clauses": 120382,
+          "literals": 401165,
+          "encode_s": 0.805053,
+          "solve_s": 0.01102,
+          "total_s": 0.816073,
+          "mac_tracemalloc_kib": 325.01,
+          "status": "UNSAT",
+          "extra": "horizon=40;cands_before=320;cands_after=1816;pruning_ratio=-4.675;preprocess_s=0.016405"
+        },
+        "primary_id_check": {
+          "primary_max": 2496,
+          "old_c1_collision_count": 680,
+          "old_c1_collision_examples": [
+            1817,
+            1818,
+            1819,
+            1820,
+            1821,
+            1822,
+            1823,
+            1824
+          ],
+          "dense_reference_status": "UNSAT"
+        }
+      }
+    ],
+    "clause_cap": 500000,
+    "dense_reference": "Renumbered every surviving primary placement bijectively to 1..N before encoding and solving with Glucose3."
+  },
+  "o0_profile": {
+    "platform": "macOS-14.8.1-arm64-arm-64bit-Mach-O",
+    "python": "3.15.2",
+    "pysat": "1.9.dev25",
+    "cases": {
+      "sha11": {
+        "status": "PROVEN_FEASIBLE",
+        "ii": 8,
+        "max_ii": 12,
+        "wall_s": 1.570995333,
+        "phase_wall_s": {
+          "parsing": 0.013068124,
+          "resmii": 1e-06,
+          "recmii": 0.000122708,
+          "bounds": 0.062580375,
+          "tight_domains": 0.002630791,
+          "symmetry": 0.001864667,
+          "ac": 0.05639375,
+          "hall": 0.001107375,
+          "structural_features": 0.000993542,
+          "cnf_load": 0.388072333,
+          "c1": 0.004887984,
+          "c2": 0.005644938,
+          "compat_index": 0.001791209,
+          "sat_solve": 0.011128541,
+          "validator": 7.3958e-05,
+          "ra": 0.00016175,
+          "c3_timing_topo": 0.102192154,
+          "preservation": 0.332134632,
+          "other": 0.586145502
+        },
+        "phase_calls": {
+          "parsing": 3,
+          "resmii": 1,
+          "recmii": 1,
+          "bounds": 1,
+          "tight_domains": 2,
+          "symmetry": 1,
+          "ac": 1,
+          "hall": 1,
+          "structural_features": 1,
+          "cnf_load": 719248,
+          "c1": 1,
+          "c2": 1,
+          "compat_index": 1,
+          "sat_solve": 1,
+          "validator": 1,
+          "ra": 1,
+          "c3_timing_topo": 1,
+          "preservation": 1
+        },
+        "input_sha256": {
+          "nodes": "513f5680611b3e1f210b837e4bf7bf2e3a652d87c7bd605f75da0d11d04b4d3b",
+          "edges": "204d425bb4ad2cd6eb791d1da05d2e15da39c5b1c6bb625e966fc382b7f00239",
+          "liveinnodes": "a5e7f964ef04332a9219c59b975aa1cb0dea269d6078e8b55aa52dedcb39bcfb",
+          "liveoutnodes": "df3191503bbc1f0d9751011233d16da64e3011885a43d1847936993a3661dc02",
+          "livein_edges": "44468827d08489c93780f1c5da8e521f1e972322e8f8396d07fdf0c3f60eb061",
+          "liveout_edges": "a8f08a665d974cf2299c32cde210122a56277a312c658bef2ffec189e7c9c363",
+          "constants": "3dfdd33f866e6812a86f8557c4d9009068d3af2c98153f447528d9b6db676c2e"
+        },
+        "trace": {
+          "certified_lb_calls": 1,
+          "hall_checks": 1,
+          "hall_pruned_iis": [],
+          "policy_decisions": {
+            "8": "factorized_streaming"
+          },
+          "ra_calls": 1,
+          "ra_cuts_g05": 0,
+          "cegar_cuts": 0,
+          "policy_override": "always_eager",
+          "c3_generators": {
+            "8": "factorized"
+          }
+        }
+      },
+      "long_pres_16": {
+        "status": "PROVEN_FEASIBLE",
+        "ii": 6,
+        "max_ii": 10,
+        "wall_s": 0.150364167,
+        "phase_wall_s": {
+          "parsing": 0.00142675,
+          "resmii": 1.459e-06,
+          "recmii": 6.3291e-05,
+          "bounds": 0.0060255,
+          "tight_domains": 0.000578042,
+          "symmetry": 0.0007485,
+          "ac": 0.004310042,
+          "hall": 0.000246209,
+          "structural_features": 0.000177625,
+          "cnf_load": 0.033755572,
+          "c1": 0.00112282,
+          "c2": 0.001685418,
+          "compat_index": 0.0005805,
+          "sat_solve": 0.003786458,
+          "validator": 6.3458e-05,
+          "ra": 9.7584e-05,
+          "c3_timing_topo": 0.011150462,
+          "preservation": 0.029705919,
+          "other": 0.054838557
+        },
+        "phase_calls": {
+          "parsing": 3,
+          "resmii": 1,
+          "recmii": 1,
+          "bounds": 1,
+          "tight_domains": 2,
+          "symmetry": 1,
+          "ac": 1,
+          "hall": 1,
+          "structural_features": 1,
+          "cnf_load": 72989,
+          "c1": 1,
+          "c2": 1,
+          "compat_index": 1,
+          "sat_solve": 1,
+          "validator": 1,
+          "ra": 1,
+          "c3_timing_topo": 1,
+          "preservation": 1
+        },
+        "input_sha256": {
+          "nodes": "1a1ae5cc843b15145a818beb10a5c8682c49acb66b5efe3aac46ee5cb035275a",
+          "edges": "e10e1789bf14b2489742db5d6f0506624089a0f7e51175ca7ee353225f57233e",
+          "liveinnodes": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "liveoutnodes": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "livein_edges": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "liveout_edges": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "constants": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "trace": {
+          "certified_lb_calls": 1,
+          "hall_checks": 1,
+          "hall_pruned_iis": [],
+          "policy_decisions": {
+            "6": "factorized_streaming"
+          },
+          "ra_calls": 1,
+          "ra_cuts_g05": 0,
+          "cegar_cuts": 0,
+          "policy_override": "always_eager",
+          "c3_generators": {
+            "6": "factorized"
+          }
+        }
+      },
+      "scale_24": {
+        "status": "PROVEN_FEASIBLE",
+        "ii": 9,
+        "max_ii": 12,
+        "wall_s": 20.293195583,
+        "phase_wall_s": {
+          "parsing": 0.00214175,
+          "resmii": 3e-06,
+          "recmii": 0.000164292,
+          "bounds": 0.010661,
+          "tight_domains": 0.01024854,
+          "symmetry": 0.008292375,
+          "ac": 0.151712375,
+          "hall": 0.0054535,
+          "structural_features": 0.003954668,
+          "cnf_load": 2.311811049,
+          "c1": 0.019680275,
+          "c2": 0.023937979,
+          "compat_index": 0.011752958,
+          "sat_solve": 11.530188958,
+          "validator": 0.000115708,
+          "ra": 0.000418916,
+          "c3_timing_topo": 0.659918933,
+          "preservation": 2.089720098,
+          "other": 3.453019209
+        },
+        "phase_calls": {
+          "parsing": 3,
+          "resmii": 1,
+          "recmii": 1,
+          "bounds": 1,
+          "tight_domains": 12,
+          "symmetry": 6,
+          "ac": 6,
+          "hall": 6,
+          "structural_features": 6,
+          "cnf_load": 4782992,
+          "c1": 6,
+          "c2": 6,
+          "compat_index": 6,
+          "sat_solve": 6,
+          "validator": 1,
+          "ra": 1,
+          "c3_timing_topo": 6,
+          "preservation": 6
+        },
+        "input_sha256": {
+          "nodes": "02803a17f63c9ac08a16c2fa7155ca61a91b917d3fee1e5f6a2714430b6b589b",
+          "edges": "fc61a0778039d563b60f7236d2bf360321d2ce9aa90ab7463f6826927ebd01cf",
+          "liveinnodes": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "liveoutnodes": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "livein_edges": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "liveout_edges": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "constants": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "trace": {
+          "certified_lb_calls": 1,
+          "hall_checks": 6,
+          "hall_pruned_iis": [],
+          "policy_decisions": {
+            "4": "factorized_streaming",
+            "5": "factorized_streaming",
+            "6": "factorized_streaming",
+            "7": "factorized_streaming",
+            "8": "factorized_streaming",
+            "9": "factorized_streaming"
+          },
+          "ra_calls": 1,
+          "ra_cuts_g05": 0,
+          "cegar_cuts": 0,
+          "policy_override": "always_eager",
+          "c3_generators": {
+            "4": "factorized",
+            "5": "factorized",
+            "6": "factorized",
+            "7": "factorized",
+            "8": "factorized",
+            "9": "factorized"
+          }
+        }
+      }
+    },
+    "policy_override": "always_eager",
+    "model": "A1",
+    "register_count": 4,
+    "solver": "g3",
+    "frozen_reference": "8f6b67ea21f5126822092db3d26e23dd75e0a5ec",
+    "sha11_input_revision": "4c2b09452f6cfccd708449da9a2630a39fd32833",
+    "synthetic_fixture_source": "docs/stage6/20261214t180608z/scripts/run_v3_r8_cgra_compare.py",
+    "method": "Single instrumented perf_counter run per case through the native production input loader and solve_v3_adaptive_min_ii. Time generator advances separately from Solver.add_clause. Subtract pairwise-generator time from factorized C3 for preservation, and index time from pairwise C3 for timing/topology. Include solver init and clause additions in CNF load. Bounds include their internal work. Other includes instrumentation overhead, solver teardown, decode, policy and control flow."
+  }
+}

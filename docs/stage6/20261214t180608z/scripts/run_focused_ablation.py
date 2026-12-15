@@ -95,12 +95,13 @@ def make_synthetic_dfg(num_nodes: int, seed: int, back_edges: int = 2, fanout_ex
     return nodes, tuple(edges)
 
 
-def _measure_clause_stream(clause_iter, primary_vars: int, solver_name: str = "g3", solve: bool = True, max_clauses: int = 500_000):
+def _measure_clause_stream(clause_iter, var_info: dict, solver_name: str = "g3", solve: bool = True, max_clauses: int = 500_000):
     tracemalloc.start()
     t0 = perf_counter()
     clauses_count = 0
     lits_count = 0
-    max_var = primary_vars
+    primary_top = max(var_info, default=0)
+    max_var = primary_top
     solver = Solver(name=solver_name)
     aborted = False
     for cl in clause_iter:
@@ -126,8 +127,8 @@ def _measure_clause_stream(clause_iter, primary_vars: int, solver_name: str = "g
     solver.delete()
     status = "CAP_ABORTED_SAFE" if aborted else ("SAT" if sat else ("UNSAT" if sat is False else "ENC_ONLY"))
     return {
-        "primary_vars": primary_vars,
-        "aux_vars": max(0, max_var - primary_vars),
+        "primary_vars": len(var_info),
+        "aux_vars": max(0, max_var - primary_top),
         "clauses": clauses_count,
         "literals": lits_count,
         "encode_s": round(t_enc, 6),
@@ -138,12 +139,13 @@ def _measure_clause_stream(clause_iter, primary_vars: int, solver_name: str = "g
     }
 
 
-def _measure_materialized(clause_iter, primary_vars: int, solver_name: str = "g3", max_clauses: int = 500_000):
+def _measure_materialized(clause_iter, var_info: dict, solver_name: str = "g3", max_clauses: int = 500_000):
     tracemalloc.start()
     t0 = perf_counter()
     mat = []
     lits_count = 0
-    max_var = primary_vars
+    primary_top = max(var_info, default=0)
+    max_var = primary_top
     aborted = False
     for cl in clause_iter:
         cl_list = list(cl)
@@ -172,8 +174,8 @@ def _measure_materialized(clause_iter, primary_vars: int, solver_name: str = "g3
     tracemalloc.stop()
     status = "CAP_ABORTED_SAFE" if aborted else ("SAT" if sat else "UNSAT")
     return {
-        "primary_vars": primary_vars,
-        "aux_vars": max(0, max_var - primary_vars),
+        "primary_vars": len(var_info),
+        "aux_vars": max(0, max_var - primary_top),
         "clauses": clauses_count,
         "literals": lits_count,
         "encode_s": round(t_enc, 6),
@@ -215,25 +217,25 @@ def run_ablation_5_1(rows_out: list[dict]):
         domains, horizon, _ = tight_offset_time_domains(nodes, edges, ii)
         sparse = build_sparse_placements(nodes, domains, links, ii, horizon)
         pl, vi = sparse["placements"], sparse["var_info"]
-        pvars = len(vi)
+        primary_top = max(vi, default=0)
 
         def _gen_explicit():
             st = defaultdict(int)
-            yield from _iter_c1_stream(pl, pvars + 1, "hybrid", 6, st)
+            yield from _iter_c1_stream(pl, primary_top + 1, "hybrid", 6, st)
             yield from _iter_c2_stream(pl, vi, st["next_var"], "hybrid", 6, st)
             yield from _iter_explicit_c3_clauses(pl, vi, edges, links, ii)
 
         def _gen_factorized():
             st = defaultdict(int)
-            yield from _iter_c1_stream(pl, pvars + 1, "hybrid", 6, st)
+            yield from _iter_c1_stream(pl, primary_top + 1, "hybrid", 6, st)
             yield from _iter_c2_stream(pl, vi, st["next_var"], "hybrid", 6, st)
             yield from iter_factorized_c3_clauses(pl, vi, edges, links, ii, st["next_var"], stats=st)
 
         configs = [
-            ("A_explicit_materialized", lambda: _measure_materialized(_gen_explicit(), pvars)),
-            ("B_explicit_streaming", lambda: _measure_clause_stream(_gen_explicit(), pvars)),
-            ("C_factorized_materialized", lambda: _measure_materialized(_gen_factorized(), pvars)),
-            ("D_factorized_streaming", lambda: _measure_clause_stream(_gen_factorized(), pvars)),
+            ("A_explicit_materialized", lambda: _measure_materialized(_gen_explicit(), vi)),
+            ("B_explicit_streaming", lambda: _measure_clause_stream(_gen_explicit(), vi)),
+            ("C_factorized_materialized", lambda: _measure_materialized(_gen_factorized(), vi)),
+            ("D_factorized_streaming", lambda: _measure_clause_stream(_gen_factorized(), vi)),
         ]
         for variant, fn in configs:
             res = fn()
@@ -247,6 +249,13 @@ def run_ablation_5_1(rows_out: list[dict]):
                     "extra": "",
                 }
             )
+
+
+def _iter_domain_ablation_clauses(pl, vi, edges, links, ii, amo_mode="hybrid"):
+    st = defaultdict(int)
+    yield from _iter_c1_stream(pl, max(vi, default=0) + 1, amo_mode, 6, st)
+    yield from _iter_c2_stream(pl, vi, st["next_var"], amo_mode, 6, st)
+    yield from iter_factorized_c3_clauses(pl, vi, edges, links, ii, st["next_var"], stats=st)
 
 
 def run_ablation_5_2(rows_out: list[dict]):
@@ -268,7 +277,7 @@ def run_ablation_5_2(rows_out: list[dict]):
         # Step 1: Offset C03
         t0 = perf_counter()
         off_dom, off_h = offset_time_domains(nodes, edges, ii)
-        off_sp = build_sparse_placements(nodes, off_dom, links, ii, off_h)
+        off_sp = build_sparse_placements(nodes, {n: range(*off_dom[n]) for n in nodes}, links, ii, off_h)
         t_off = perf_counter() - t0
 
         # Step 2: Tight difference-constraint domain
@@ -314,13 +323,7 @@ def run_ablation_5_2(rows_out: list[dict]):
         for variant, h, pl, vi, prep_s in steps:
             cands = sum(len(pl[n]) for n in nodes)
 
-            def _gen(pl=pl, vi=vi):
-                st = defaultdict(int)
-                yield from _iter_c1_stream(pl, len(vi) + 1, "hybrid", 6, st)
-                yield from _iter_c2_stream(pl, vi, st["next_var"], "hybrid", 6, st)
-                yield from iter_factorized_c3_clauses(pl, vi, edges, links, ii, st["next_var"], stats=st)
-
-            res = _measure_clause_stream(_gen(), len(vi))
+            res = _measure_clause_stream(_iter_domain_ablation_clauses(pl, vi, edges, links, ii), vi)
             prune_ratio = round(1.0 - (cands / max(1, base_cands)), 4)
             rows_out.append(
                 {
@@ -341,10 +344,11 @@ def _run_ra_policy_at_ii(nodes, edges, links, ii, reg_count: int, policy: str):
     domains, horizon, _ = tight_offset_time_domains(nodes, edges, ii)
     sp = build_sparse_placements(nodes, domains, links, ii, horizon)
     pl, vi = sp["placements"], sp["var_info"]
+    primary_top = max(vi, default=0)
     st = defaultdict(int)
     solver = Solver(name="g3")
     clauses_count = 0
-    for cl in _iter_c1_stream(pl, len(vi) + 1, "hybrid", 6, st):
+    for cl in _iter_c1_stream(pl, primary_top + 1, "hybrid", 6, st):
         clauses_count += 1
         solver.add_clause(cl)
     for cl in _iter_c2_stream(pl, vi, st["next_var"], "hybrid", 6, st):
@@ -398,7 +402,7 @@ def _run_ra_policy_at_ii(nodes, edges, links, ii, reg_count: int, policy: str):
     avg_len = round(sum(cut_lens) / len(cut_lens), 2) if cut_lens else 0.0
     return {
         "primary_vars": len(vi),
-        "aux_vars": max(0, st.get("next_var", len(vi) + 1) - 1 - len(vi)),
+        "aux_vars": max(0, st["next_var"] - 1 - primary_top),
         "clauses": clauses_count + num_cuts,
         "literals": 0,
         "encode_s": 0.0,
@@ -450,26 +454,26 @@ def run_ablation_5_4(rows_out: list[dict]):
         domains, horizon, _ = tight_offset_time_domains(nodes, edges, ii)
         sp = build_sparse_placements(nodes, domains, links, ii, horizon)
         pl, vi = sp["placements"], sp["var_info"]
-        pvars = len(vi)
+        primary_top = max(vi, default=0)
 
         # 1. Eager explicit
         def _ex():
             st = defaultdict(int)
-            yield from _iter_c1_stream(pl, pvars + 1, "hybrid", 6, st)
+            yield from _iter_c1_stream(pl, primary_top + 1, "hybrid", 6, st)
             yield from _iter_c2_stream(pl, vi, st["next_var"], "hybrid", 6, st)
             yield from _iter_explicit_c3_clauses(pl, vi, edges, links, ii)
 
-        res_ex = _measure_clause_stream(_ex(), pvars)
+        res_ex = _measure_clause_stream(_ex(), vi)
         rows_out.append({"section": "5.4_eager_vs_lazy", "case_id": case_id, "variant": "eager_explicit", "ii": ii, **res_ex, "extra": "cegar_iters=0"})
 
         # 2. Eager factorized
         def _fac():
             st = defaultdict(int)
-            yield from _iter_c1_stream(pl, pvars + 1, "hybrid", 6, st)
+            yield from _iter_c1_stream(pl, primary_top + 1, "hybrid", 6, st)
             yield from _iter_c2_stream(pl, vi, st["next_var"], "hybrid", 6, st)
             yield from iter_factorized_c3_clauses(pl, vi, edges, links, ii, st["next_var"], stats=st)
 
-        res_fac = _measure_clause_stream(_fac(), pvars)
+        res_fac = _measure_clause_stream(_fac(), vi)
         rows_out.append({"section": "5.4_eager_vs_lazy", "case_id": case_id, "variant": "eager_factorized", "ii": ii, **res_fac, "extra": "cegar_iters=0"})
 
         # 3. Pure lazy CEGAR
@@ -485,8 +489,8 @@ def run_ablation_5_4(rows_out: list[dict]):
                 "case_id": case_id,
                 "variant": "pure_lazy_cegar",
                 "ii": ii,
-                "primary_vars": pvars,
-                "aux_vars": max(0, laz_stats.get("next_var", pvars + 1) - 1 - pvars),
+                "primary_vars": len(vi),
+                "aux_vars": max(0, laz_stats.get("next_var", primary_top + 1) - 1 - primary_top),
                 "clauses": laz_stats.get("clauses", 0),
                 "literals": laz_stats.get("literals", 0),
                 "encode_s": round(laz_stats.get("encode_s", t_laz), 6),
@@ -501,11 +505,11 @@ def run_ablation_5_4(rows_out: list[dict]):
         # 4. R8 Interval factorized
         def _intv():
             st = defaultdict(int)
-            yield from _iter_c1_stream(pl, pvars + 1, "hybrid", 6, st)
+            yield from _iter_c1_stream(pl, primary_top + 1, "hybrid", 6, st)
             yield from _iter_c2_stream(pl, vi, st["next_var"], "hybrid", 6, st)
             yield from iter_interval_factorized_c3_clauses(pl, vi, edges, links, ii, st["next_var"], stats=st)
 
-        res_intv = _measure_clause_stream(_intv(), pvars)
+        res_intv = _measure_clause_stream(_intv(), vi)
         rows_out.append({"section": "5.4_eager_vs_lazy", "case_id": case_id, "variant": "r8_interval_factorized", "ii": ii, **res_intv, "extra": "cegar_iters=0"})
 
         # 5. R10 Adaptive V3 (full min-II at fixed max_ii=ii+1)
@@ -521,7 +525,7 @@ def run_ablation_5_4(rows_out: list[dict]):
                 "case_id": case_id,
                 "variant": "r10_v3_adaptive",
                 "ii": v3.get("ii") or ii,
-                "primary_vars": pvars,
+                "primary_vars": len(vi),
                 "aux_vars": 0,
                 "clauses": 0,
                 "literals": 0,
@@ -552,7 +556,8 @@ def run_ablation_5_5(rows_out: list[dict]):
     for var in variants:
         t0 = perf_counter()
         if var == "wo_tight_domains":
-            domains, horizon = offset_time_domains(nodes, edges, ii)
+            intervals, horizon = offset_time_domains(nodes, edges, ii)
+            domains = {n: range(*intervals[n]) for n in nodes}
         else:
             domains, horizon, _ = tight_offset_time_domains(nodes, edges, ii)
         sp = build_sparse_placements(nodes, domains, links, ii, horizon)
@@ -567,16 +572,9 @@ def run_ablation_5_5(rows_out: list[dict]):
         prep_s = perf_counter() - t0
         amo_mode = "pairwise" if var == "wo_hybrid_amo" else "hybrid"
 
-        def _gen():
-            st = defaultdict(int)
-            yield from _iter_c1_stream(pl, len(vi) + 1, amo_mode, 6, st)
-            yield from _iter_c2_stream(pl, vi, st["next_var"], amo_mode, 6, st)
-            yield from iter_factorized_c3_clauses(pl, vi, edges, links, ii, st["next_var"], stats=st)
-
-        if var == "wo_streaming":
-            res = _measure_materialized(_gen(), len(vi))
-        else:
-            res = _measure_clause_stream(_gen(), len(vi))
+        clauses = _iter_domain_ablation_clauses(pl, vi, edges, links, ii, amo_mode)
+        measure = _measure_materialized if var == "wo_streaming" else _measure_clause_stream
+        res = measure(clauses, vi)
         res["total_s"] = round(res["total_s"] + prep_s, 6)
         rows_out.append(
             {
@@ -642,7 +640,7 @@ def run_sha11_scale_phase_profile():
     st = defaultdict(int)
     # 8. C1
     t0 = perf_counter()
-    c1 = list(_iter_c1_stream(pl, len(vi) + 1, "hybrid", 6, st))
+    c1 = list(_iter_c1_stream(pl, max(vi, default=0) + 1, "hybrid", 6, st))
     phases.append(("08_c1_encoding", perf_counter() - t0))
 
     # 9. C2
