@@ -317,10 +317,97 @@ def build_115_reports(reg_rows, cov_rows, v2_trials, cohort_rows, shared_81_rows
         for eid in [x.strip() for x in c["ids_covered"].split(",") if x.strip()]:
             cohort_by_id[eid].append(c)
 
-    # A common exact-model statement makes the optimization target explicit in
-    # every dossier; the registry hypothesis and entrypoint provide the
-    # experiment-specific transformation and implementation mechanism.
+    # Use execution-plan labels. V2 and baseline IDs outside that plan use their registry families.
+    cohort_by_prefix = {
+        "A": "DFG_TRANSFORMATION", "B": "LOWER_BOUNDS", "C": "DOMAIN_PRUNING",
+        "D": "SAT_ENCODING", "E": "SOLVER_AND_SEARCH", "F": "SOLVER_AND_SEARCH",
+        "G": "REGISTER_ALLOCATION", "H": "ROUTING", "I": "ALTERNATIVE_FORMULATIONS",
+        "J": "HEURISTICS_AND_LNS", "K": "MEMORY_AND_ENGINEERING",
+        "L": "HARDWARE_AND_PHYSICAL", "M": "MULTIOBJECTIVE_AND_SECONDARY",
+    }
+    cohort_methods = {
+        "DFG_TRANSFORMATION": (
+            "Represent timing as a weighted graph with arcs `i → j` imposing `t_j − t_i ≤ w_ij`. A path of weight W implies the corresponding bound between its endpoints. Transformations must preserve operand and topology obligations and admit reconstruction of a valid original witness. SCC decomposition costs O(|V|+|E|).",
+            "build weighted timing graph and preserve the original operand edges\napply the cohort graph transformation or ordering\nmap under the retained constraints; reconstruct and validate on the original DFG",
+        ),
+        "LOWER_BOUNDS": (
+            "Positive-distance cycles C imply `II ≥ ceil(Σ latency(C) / Σ distance(C))`. A pool of m interchangeable unit-capacity PEs implies `II ≥ ceil(|V|/m)`. A stronger relaxation may reject a fixed II if every exact mapping would satisfy the relaxation. A cycle certificate checks in O(|C|).",
+            "compute resource and recurrence bounds\nfor each candidate II under consideration, test the selected necessary condition\nrecord certified exclusions; pass unresolved candidates to exact search",
+        ),
+        "DOMAIN_PRUNING": (
+            "Let D(v) be the set of candidate (PE, time) pairs and R_uv the allowed dependence pairs. Arc filtering retains `D(u) ← {a ∈ D(u) : ∃ b ∈ D(v), (a,b) ∈ R_uv}`. A direct support sweep costs O(|D(u)||D(v)|) per edge. Symmetry pruning requires a representative of each feasible orbit.",
+            "initialize safe time windows and spatial domains\nfilter by the selected necessary support or certified symmetry rule\nrevisit affected domains if the rule propagates; encode survivors\nreport infeasibility on certified domain exhaustion",
+        ),
+        "SAT_ENCODING": (
+            "With one placement literal x_a per candidate, C1 requires one true literal per node and C2 allows at most one per modulo slot. A C3 support clause is `¬x_a ∨ ⋁_{b ∈ S(a)} x_b`. Retention clauses forbid conflicting triples. Pairwise AMO for k candidates emits k(k−1)/2 clauses; auxiliary encodings must preserve projected solutions.",
+            "bucket literals by node and modulo slot\nemit C1/C2 using the selected cardinality encoding\nindex edge supports and emit C3 including retention\nsolve and check the projected placement witness",
+        ),
+        "SOLVER_AND_SEARCH": (
+            "At fixed II let F be the exact formula and A a set of temporary assumptions. Each query decides `F ∧ ⋀A`. Search ordering, backend choice and safe same-II reuse preserve feasibility. Raising a certified lower bound requires excluding every smaller candidate II in scope. Runtime is exponential in the worst case.",
+            "choose candidate II and prepare its exact solver state\napply the selected ordering, backend or fixed-II assumptions\nvalidate SAT witnesses and record certified UNSAT at that II\nkeep timeout or search-limit status unresolved",
+        ),
+        "REGISTER_ALLOCATION": (
+            "For a fixed placement, assign each local live range a color r in `0 ≤ r < R`. Distinct values with overlapping live ranges on the same PE must have different colors, accounting for periodic copies across the II boundary. Building pairwise interference for k ranges takes O(k²) overlap tests.",
+            "unfold or represent live ranges across the modulo boundary\nbuild same-PE interference or the selected RA constraints\nallocate and validate reads; on failure retry using only certified conflicts",
+        ),
+        "ROUTING": (
+            "Model interconnect as a time-expanded graph of (PE, cycle) states. For routed dependence e, binary arc usage f_e satisfies source/sink flow balance; shared links satisfy `Σ_e f_e(a) ≤ capacity(a)` where the contract defines capacity. The graph has O(II·|links|) link arcs for one period.",
+            "build legal transitions from declared topology and timing\ncheck direct adjacency or find permitted paths under the selected contract\ncheck endpoint timing and shared-resource occupancy\nvalidate routes under the same architecture contract",
+        ),
+        "HARDWARE_AND_PHYSICAL": (
+            "Each operation's allowed PE/slot set is constrained by resources and opcode legality. A physical witness additionally binds each ordered operand and destination to a legal token and slot under the declared ISA. Legality checks scale with the number of instruction and operand tokens plus the RF and semantic checks.",
+            "load topology and the selected hardware or ISA contract\ncheck placement resources and any instruction-specific restrictions\nfor assembly witnesses, verify operand bindings and supported observable semantics",
+        ),
+        "ALTERNATIVE_FORMULATIONS": (
+            "For fixed II, choose `a_v ∈ D(v)` with distinct modulo slots and require `(a_u,a_v) ∈ R_uv` for every dependence plus retention constraints. An alternative model must decode to a valid mapping under its declared scope. Explicit compatibility tables can grow as Σ_(u,v) |D(u)||D(v)|.",
+            "generate finite placement domains and allowed pairs\ntranslate constraints to the selected representation\nsolve within the declared scope and decode a witness\ncompare with a matched exact oracle where contracts agree",
+        ),
+        "HEURISTICS_AND_LNS": (
+            "For incumbent placement x and movable nodes N, neighborhood search fixes `x_v = incumbent_v` for v outside N. An infeasible neighborhood excludes only that subproblem. An exhaustive restricted search can enumerate up to ∏_(v ∈ N) |D(v)| assignments.",
+            "construct a seed mapping or choose a branching order\nchoose a neighborhood and fix the other placements when using LNS\nrepair or solve within the budget; validate any proposed witness\nleave global infeasibility to unrestricted exact search",
+        ),
+        "MEMORY_AND_ENGINEERING": (
+            "Track L = Σ_c |c|, the total encoded literals. A packed clause stream with offsets uses O(L+|clauses|) entries. Deduplication uses `c ∧ c ≡ c`; streaming preserves the conjunction while reducing the need to retain a second copy on the producer side.",
+            "build clause groups or sparse indices for the chosen representation\nstream, pack or deduplicate using the selected implementation\ncheck projected satisfiability and record literal and memory counts",
+        ),
+        "MULTIOBJECTIVE_AND_SECONDARY": (
+            "Minimize the lexicographic tuple `(II, g_1(x), …, g_k(x))` over valid mappings, where secondary costs may count routing, registers or resource use. With II fixed, a SAT witness under `g_1(x) ≤ B` supplies an upper bound; a proof at B excludes that budget only.",
+            "establish the primary II or label the comparison fixed-II\ncompute the declared secondary cost on validated witnesses\napply tighter objective bounds where supported\nrecord feasible objectives and certified optima with their scope",
+        ),
+    }
     core_methods = {
+        "A01": (
+            "For e=(u,v,d), timing gives two arcs with weights `w(u,v)=(1−d)·II` and `w(v,u)=d·II−1`. Excluding the tested arc a, a shortest path of weight ≤ w(a) certifies its timing inequality. A negative cycle certifies inconsistent timing. Each Bellman–Ford check costs O(|V||E|); adjacency, operand and retention requirements stay attached to the original edge.",
+            "construct both indexed arcs per DFG edge\nrun Bellman–Ford to detect a negative cycle\nfor each indexed arc a, test shortest-path implication with a excluded\nreport redundant timing inequalities and retain original adjacency edges",
+        ),
+        "I02": (
+            "At fixed II, use integer `x_a ∈ {0,1}` for each candidate placement a. Emit linear rows `Σ_{a∈D(v)} x_a = 1`, `Σ_{a∈slot(p,c)} x_a ≤ 1`, `x_a ≤ Σ_{b∈S_e(a)} x_b`, and `x_a+x_b+x_w ≤ 2` for each conflicting intervening writer w. The shared-cohort run uses Z3 integer feasibility. A separate SciPy/HiGHS fixture uses binary bounds and a zero objective with its own support rows, and validates the returned witness.",
+            "enumerate sparse placements and index modulo slots\nassemble linear placement, capacity, support and retention rows\nrun Z3_MILP_FALLBACK; decode selected integer variables and validate\nfor the native fixture, assemble its linear rows and run SciPy milp with zero objective",
+        ),
+        "I03": (
+            "The Python CP engine chooses a tuple `a_v=(p_v,t_v) ∈ D(v)` per node. Dependence support requires legal connectivity and `1 ≤ t_v+d·II−t_u ≤ II`. Modulo slots must be distinct and active retention intervals exclude interfering writes. A support revision scans up to |D(u)||D(v)| pairs; backtracking may visit exponentially many assignments.",
+            "construct tuple domains and propagate edge supports with an AC-3-style queue\nchoose an unassigned node with the fewest available values\ntry each legal tuple and forward-check remaining domains\nbacktrack on failure; validate a complete assignment",
+        ),
+        "I04": (
+            "The shared-cohort CP-SAT entrypoint uses Z3 Boolean PB constraints `PbEq(D(v),1)` and `PbLe(slot(p,c),1)`, with reified support `b_a ⇒ ⋁_{b∈S_e(a)} b_b` and forbidden retention triples. The separate native OR-Tools fixture builds Boolean variables, ExactlyOne/AtMostOne and `Σ allowed ≥ x_a` under its fixture-specific support rule. Its result is a validated feasibility control on that fixture.",
+            "build and prune the fixed-II placement domain\npost Z3 PB cardinalities, support implications and retention exclusions\nrun Z3_PB_CP_FALLBACK; decode and validate any SAT witness\nfor the native control, build the fixture CP model; run CpSolver and validate FEASIBLE/OPTIMAL witnesses",
+        ),
+        "I05": (
+            "The PB variant expresses unit-weight placement and slot constraints as `Σ x_a = 1` per node and `Σ x_a ≤ 1` per slot. PySAT CardEnc lowers them into CNF with fresh auxiliary IDs. The factorized C3 stream adds support and retention clauses above those IDs.",
+            "generate sparse domains and apply the symmetry anchor and pruning\nemit CardEnc.equals for nontrivial node groups and CardEnc.atmost for shared slots\nadvance top_id after each encoding and append adaptive factorized C3\nsolve in PySAT, record clause count and validate the projection",
+        ),
+        "L01": (
+            "For each DFG node v at (p,t), its kernel instruction at `(p, kernel_start+t mod II)` must implement opcode(v) with the prescribed ordered operands and legal destination. Require `kernel_end−kernel_start+1 = II`, legal Init/Fini bindings, and equality of observed outputs with the DFG reference for the supported simulation inputs.",
+            "parse Init, Kernel and Fini and check the kernel length\nmatch instructions to DFG nodes and check opcode, ordered operands and register tokens\ncheck RF, branch placement and live-in/live-out bindings\nsimulate supported reference inputs and compare observable outputs",
+        ),
+        "L02": (
+            "Every branch b obeys `t_b mod II = II−1` under the branch-aware contract. For each candidate literal x_a for b, emit unit clause `¬x_a` if its inverse-folded time misses that cycle. This emits at most Σ_b |D(b)| units and restricts the abstract placement set.",
+            "reconstruct each branch candidate's absolute time from its folded slot\nemit a negative unit clause for each off-cycle candidate\ncompare abstract and branch-constrained feasibility; check polarity and target on assembly witnesses",
+        ),
+        "L03": (
+            "A local destination r must satisfy `0 ≤ r < R`; each writing instruction has a single destination. For values sharing (PE,r), their live-cycle sets modulo II must be disjoint, including wraparound. Init live-ins reserve their registers across the kernel and live-outs must survive to their declared Fini stores.",
+            "validate the abstract placement and parse physical read/write tokens\nreserve Init live-in registers and derive live cycles for produced values\ncheck ordered reads, wraparound conflicts and single destinations\nverify live-out register survival and Fini bindings when supplied",
+        ),
         "D14": ("For each dependence e=(u,v), preservation requires that an occupied slot (p, t mod II) remains represented when the produced value is live; introduce `occ[p,c]` and link placements to occupancy instead of emitting every placement-pair clause. Encoding size falls from pairwise combinations O(|P_e|²) to O(|P_e|+|PE|·II) per edge (plus links).", "for e=(u,v):\n  for p,c: create occ[p,c]\n  stream placement→occurrence links and preservation clauses to solver"),
         "D21": ("Use `occ[p,c] ↔ OR{x[v,p,t] : t mod II=c}` to factor repeated slot-preservation conditions. Construction is linear in placement literals plus occupancy links, rather than materializing all producer-consumer placement pairs.", "build sparse buckets by (PE, cycle)\nfor each bucket: emit occupancy equivalence\nstream factored edge clauses"),
         "G05": ("A failed RA witness certifies a local conflict among producer, consumer, and intervening writer on `failed_pe`; block only that certified conjunction. A cut has O(k) literals for the local conflict size k; each failed witness adds one cut and a re-solve.", "while SAT mapping exists:\n  result = validate_RA(mapping)\n  if valid: return mapping\n  core = certified_local_RA_core(result.failed_pe)\n  add_clause(not all(core placements))"),
@@ -388,18 +475,14 @@ def build_115_reports(reg_rows, cov_rows, v2_trials, cohort_rows, shared_81_rows
         sh = shared_by_id.get(eid)
         pl = plan_by_id.get(eid)
         st_hits = v3_studies_by_id.get(eid, [])
-        method = core_methods.get(eid)
+        cohort_group = pl["cohort_group"] if pl else cohort_by_prefix[eid[0]]
+        math_text, pseudocode = core_methods.get(eid, cohort_methods[cohort_group])
         # Select an actual observation for the item and a comparison row from
         # the common 16-cell campaign; these are contextual system deltas, not
         # causal per-feature effects unless an isolated ablation exists.
         item_rows = [t for v in vars_used for t in v2_by_var.get(v, [])]
         example_rows = [t for t in item_rows if t["checkpoint_status"] == "MAPPED"]
         example = benchmark_example(eid, c, [sh] if sh else ch_hits, example_rows)
-        if method:
-            math_text, pseudocode = method
-        else:
-            math_text = ("Let `x[v,p,t]∈{0,1}` denote placing DFG node v on PE p at time t for fixed II. The exact base model enforces one placement per node, slot capacity, dependence timing/topology, and (for A1) the declared RA contract; this experiment adds only the sound transformation described in the registry hypothesis. Exact mapping remains NP-complete in general; candidate generation is O(|V||PE|H), while SAT/constraint solving has exponential worst case.")
-            pseudocode = (f"read DFG and hardware; initialize exact model Φ_II\napply `{c['entrypoints']}` using registry hypothesis\nsolve Φ_II; independently validate any witness\nreturn witness/status without promoting unproved pruning")
         base_cells = [t for t in v2_by_var.get("c03_d12", []) if t["checkpoint_status"] == "MAPPED"]
         candidate_cells = [t for v in vars_used for t in v2_by_var.get(v, []) if t["checkpoint_status"] == "MAPPED"]
         baseline_delta = "No matched V2 variant comparison is available; no delta claimed."

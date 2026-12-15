@@ -7,7 +7,7 @@ Cập nhật: 2026-12-15 | Trạng thái chụp tại pinned SHA `27f5dfa` | V2/
 | Hệ thống | Trạng thái | Chi tiết xác minh | Chính sách sử dụng |
 |---|---|---|---|
 | **Antigravity Master + Executor** | `AVAILABLE` | Điều phối DAG, tích hợp SHA, VM `cgra`, phân tích khoa học và sửa `REV-01` | Tối đa 2 specialist bên ngoài đồng thời |
-| **Codex CLI** (`0.172.0`) | `AVAILABLE` | `/Users/vuphuongpham/.volta/bin/codex`; đang chạy `TASK-CODEX-03` (`P2`) trên detached worktree `<scratch>/codex-r2` | Dùng cho correctness audit, soundness proof (`P0..P3`), `model_reasoning_effort=high` |
+| **Codex CLI** (`0.172.0`) | `AVAILABLE` | `/Users/vuphuongpham/.volta/bin/codex` | Dùng cho correctness audit, soundness proof (`P0..P3`), `model_reasoning_effort=high` |
 | **Devin** | `BLOCKED_FREE_PLAN_OUT_OF_QUOTA` | MCP `devin_session_create` tạo được `b6296147c80f4886b49d468782aec1f8` nhưng chuyển ngay sang `status=suspended, status_detail=out_of_quota, acus_consumed=0.0` | Giữ `$0` extra budget; chuyển `TASK-DEVIN-01/02` sang Python scripts và Executor nội bộ |
 | **VM `cgra`** (`3830561019432142323`) | `TERMINATED` | V2 hoàn tất `270/270` (`231 MAPPED`, `39 OOM`, `0 NOT_RUN`); shared cohort `81/81` PASS; R8/V3 trên cgroup v2 `20/20` hoàn tất. VM đã xác nhận `TERMINATED`. | VM đã dừng; không còn continuation đang chờ. |
 
