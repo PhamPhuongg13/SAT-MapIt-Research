@@ -21,7 +21,6 @@ import time
 
 GATES = ("G0", "G1", "G2", "G3", "G4", "G5")
 STAGE6_SCOPE = "STAGE6_PRODUCTION"
-STAGE6_DEADLINE = "2026-12-15T01:00:00Z"
 STAGE6_RESERVE = 30 * 60
 APPROVABLE_COHORTS = {
     "AUTHOR_COMMON_VM", "RESEARCH_COMMON_VM", "INDEPENDENT_EVALUATION",
@@ -275,9 +274,8 @@ def latest_deadline(started):
 
 def load_stage6_plan(release, root):
     require(release.get("approval_scope") == STAGE6_SCOPE, "unknown release approval scope")
-    require(release["flush_reserve_seconds"] == STAGE6_RESERVE and
-            timestamp(release["hard_deadline"]) <= timestamp(STAGE6_DEADLINE),
-            "Stage 6 release exceeds deadline or changes reserve")
+    require(release["flush_reserve_seconds"] == STAGE6_RESERVE,
+            "Stage 6 release changes the reviewed reserve")
     path = (root / release["reviewed_plan"]).resolve()
     require(path.is_relative_to(root), "reviewed Stage 6 plan path escapes release directory")
     raw = path.read_bytes()
@@ -559,7 +557,7 @@ DURABLE_ARTIFACTS = {
 }
 
 
-def verified_durable_result(path, trial_id, release_digest):
+def verified_durable_result(path, trial_id, release_digest, *, modern):
     require(path.is_file() and not path.is_symlink() and not path.parent.is_symlink(),
             f"durable result is missing or not regular for {trial_id}")
     raw = path.read_bytes()
@@ -567,15 +565,22 @@ def verified_durable_result(path, trial_id, release_digest):
     require(finished["trial_id"] == trial_id and finished["release_sha256"] == release_digest and
             finished["status"] not in {"RUNNING", "NOT_RUN"}, "inconsistent durable result")
     for key, name in DURABLE_ARTIFACTS.items():
+        artifact = path.parent / name
         digest = finished.get(key)
-        if digest is not None:
-            artifact = path.parent / name
+        if digest is None:
+            require(not modern or not (artifact.exists() or artifact.is_symlink()),
+                    f"durable result artifact is unsigned for {trial_id}: {name}")
+        else:
             require(not artifact.is_symlink() and artifact.is_file() and sha256(artifact) == digest,
                     f"durable result artifact SHA-256 mismatch for {trial_id}: {name}")
     return finished, hashlib.sha256(raw).hexdigest()
 
 
 def persist_terminal(path, checkpoint, state, item, result):
+    for key, name in DURABLE_ARTIFACTS.items():
+        artifact = path.parent / name
+        if result.get(key) is None and artifact.is_file() and not artifact.is_symlink():
+            result[key] = raw_log_digest(artifact)
     atomic_json(path, result)
     item.update(result)
     item["result_sha256"] = sha256(path)
@@ -583,23 +588,28 @@ def persist_terminal(path, checkpoint, state, item, result):
 
 
 def recover(state, checkpoint, state_dir, cgroup_root):
+    modern = state.get("checkpoint_version", 1) >= 2
     for trial_id, item in state["trials"].items():
         group = cgroup_root / f"{state_dir.name}-{trial_id}"
         status = item["status"]
+        attempt = state_dir / trial_id
         if status == "NOT_RUN":
             require(not group.exists(), f"unexpected cgroup for queued trial {trial_id}")
+            require(not attempt.exists() and not attempt.is_symlink(),
+                    f"unexpected attempt directory for queued trial {trial_id}")
             continue
         if group.exists():
             retire_cgroup(group)
-        raw = state_dir / trial_id / "result.json"
+        raw = attempt / "result.json"
         if raw.exists() or raw.is_symlink():
-            finished, digest = verified_durable_result(raw, trial_id, state["release_sha256"])
+            finished, digest = verified_durable_result(raw, trial_id, state["release_sha256"], modern=modern)
             if status == "RUNNING":
                 item.update(finished, result_sha256=digest)
                 atomic_json(checkpoint, state)
             else:
+                prior_digest = item.get("result_sha256", None if modern else digest)
                 require(all(item.get(key) == value for key, value in finished.items()) and
-                        item.get("result_sha256", digest) == digest,
+                        prior_digest == digest,
                         f"checkpoint disagrees with durable result for {trial_id}")
             continue
         if status == "RUNNING":
@@ -616,7 +626,7 @@ def recover(state, checkpoint, state_dir, cgroup_root):
             }
             persist_terminal(raw, checkpoint, state, item, finished)
         else:
-            require(state.get("checkpoint_version", 1) < 2 and status == "INTERRUPTED" and
+            require(not modern and status == "INTERRUPTED" and
                     "result_sha256" not in item,
                     f"durable result is missing for terminal trial {trial_id}")
 

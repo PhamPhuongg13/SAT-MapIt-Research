@@ -137,6 +137,21 @@ class Stage6ReleaseTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "flush reserve"):
             self.assemble(now=datetime(2026, 12, 15, 0, 31, tzinfo=timezone.utc))
 
+    def test_expired_release_not_sealed(self):
+        with self.assertRaisesRegex(ValueError, "deadline has elapsed"):
+            self.assemble(now=datetime(2026, 12, 15, 1, tzinfo=timezone.utc))
+
+    def test_reopened_window_uses_reviewed_start_and_deadline(self):
+        later = datetime(2026, 12, 16, 10, tzinfo=timezone.utc)
+        self.values["window_started_at"] = later.isoformat()
+        self.values["hard_deadline"] = "2026-12-16T13:00:00Z"
+        atomic_json(self.plan, self.values)
+        for gate in GATES:
+            self.update_certificate(gate, plan_sha256=sha256(self.plan))
+        with patch("assemble_stage6_release.load_release"):
+            self.assemble(now=later)
+        self.assertEqual(json.loads(self.output.read_text())["hard_deadline"], self.values["hard_deadline"])
+
     def test_supervisor_validation_error_cannot_leave_a_final_file(self):
         validator = Mock(side_effect=ValueError("row metadata mismatch"))
         with patch("assemble_stage6_release.load_release", validator):

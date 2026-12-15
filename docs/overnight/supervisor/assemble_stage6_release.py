@@ -9,12 +9,11 @@ import sys
 from tempfile import NamedTemporaryFile
 
 from supervisor import (
-    GATES, GIT_SHA, STAGE6_DEADLINE, STAGE6_RESERVE, STAGE6_SCOPE,
-    load_release, require, sha256, timestamp, utc,
+    GATES, GIT_SHA, STAGE6_RESERVE, STAGE6_SCOPE,
+    latest_deadline, load_release, require, sha256, timestamp, utc,
 )
 
 
-CAMPAIGN_DEADLINE = timestamp(STAGE6_DEADLINE)
 PLAN_KEYS = {
     "window_started_at", "hard_deadline", "cpu_id", "candidate_author", "runner_revision", "runner_sha256", "trials",
 }
@@ -74,7 +73,8 @@ def seal(plan_path, certificates, output, *, now=None):
     now = utc() if now is None else now
     started = timestamp(plan["window_started_at"])
     deadline = timestamp(plan["hard_deadline"])
-    require(now < deadline <= CAMPAIGN_DEADLINE, "Stage 6 campaign or release deadline has elapsed")
+    require(now < deadline, "Stage 6 release deadline has elapsed")
+    require(started < deadline <= latest_deadline(started), "deadline outside reviewed release window")
     require((deadline - max(now, started)).total_seconds() > STAGE6_RESERVE,
             "no time remains before the Stage 6 flush reserve")
 

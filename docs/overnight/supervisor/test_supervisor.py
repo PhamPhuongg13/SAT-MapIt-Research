@@ -634,6 +634,31 @@ print(json.dumps({"status": "VALID_PRE_RA_WITNESS" if ii == 2 else "INVALID_WITN
         with self.assertRaisesRegex(ValueError, "missing for terminal trial"):
             recover(state, checkpoint, self.directory, self.directory)
 
+    def test_modern_checkpoints_fail_closed_on_missing_signatures_or_stale_attempt(self):
+        for mode in ("missing-result-digest", "unsigned-stdout", "stale-attempt"):
+            with self.subTest(mode=mode):
+                case = self.directory / mode
+                attempt = case / "fixture-1"
+                attempt.mkdir(parents=True)
+                checkpoint = case / "checkpoint.json"
+                state = initial_state(checkpoint, self.release, SHA, case, latest_deadline(START))
+                item = state["trials"]["fixture-1"]
+                result = {"status": "INTERRUPTED", "trial_id": "fixture-1", "release_sha256": SHA}
+                terminal = attempt / "result.json"
+                if mode == "missing-result-digest":
+                    item.update(result)
+                    atomic_json(terminal, result)
+                    expected = "checkpoint disagrees"
+                elif mode == "unsigned-stdout":
+                    item["status"] = "RUNNING"
+                    atomic_json(terminal, result)
+                    (attempt / "stdout.log").write_bytes(b"unsigned")
+                    expected = "artifact is unsigned"
+                else:
+                    expected = "unexpected attempt directory"
+                with self.assertRaisesRegex(ValueError, expected):
+                    recover(state, checkpoint, case, case)
+
     def test_atomic_json_preserves_existing_value_on_serialization_error(self):
         path = self.directory / "atomic.json"
         atomic_json(path, {"value": "stable"})
