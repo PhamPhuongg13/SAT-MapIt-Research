@@ -1,0 +1,251 @@
+{
+  "study": "WP24 Scalability Study",
+  "baseline_sha": "00a1ee4173662995111c9e59412c5785b64e7cf8",
+  "branch": "ovn/wp24",
+  "model": "A1",
+  "registers": 4,
+  "node_counts": [
+    16,
+    24,
+    32,
+    48,
+    64
+  ],
+  "grids": {
+    "16": "4x4",
+    "24": "6x6",
+    "32": "6x6",
+    "48": "8x8",
+    "64": "8x8"
+  },
+  "max_ii": 12,
+  "wall_cap_s_per_trial": 15,
+  "variants": [
+    "O0",
+    "O6",
+    "O6-Prog",
+    "O9"
+  ],
+  "results": [
+    {
+      "status": "WALL_TIMEOUT",
+      "minimum_ii": null,
+      "inner_s": null,
+      "peak_rss_mib": 230.469,
+      "validator_ok": null,
+      "node_count": 16,
+      "grid": "4x4",
+      "variant": "O0",
+      "wall_s": 15.008536
+    },
+    {
+      "node_count": 16,
+      "grid": "4x4",
+      "variant": "O6",
+      "status": "SEARCH_LIMIT_REACHED",
+      "minimum_ii": null,
+      "inner_s": 7.393513,
+      "peak_rss_mib": 119.156,
+      "validator_ok": null,
+      "wall_s": 7.46487
+    },
+    {
+      "node_count": 16,
+      "grid": "4x4",
+      "variant": "O6-Prog",
+      "status": "SEARCH_LIMIT_REACHED",
+      "minimum_ii": null,
+      "inner_s": 4.23363,
+      "peak_rss_mib": 108.844,
+      "validator_ok": null,
+      "wall_s": 4.299112
+    },
+    {
+      "node_count": 16,
+      "grid": "4x4",
+      "variant": "O9",
+      "status": "SEARCH_LIMIT_REACHED",
+      "minimum_ii": null,
+      "inner_s": 5.134768,
+      "peak_rss_mib": 84.188,
+      "validator_ok": null,
+      "wall_s": 5.196811
+    },
+    {
+      "status": "WALL_TIMEOUT",
+      "minimum_ii": null,
+      "inner_s": null,
+      "peak_rss_mib": 510.703,
+      "validator_ok": null,
+      "node_count": 24,
+      "grid": "6x6",
+      "variant": "O0",
+      "wall_s": 15.00877
+    },
+    {
+      "status": "WALL_TIMEOUT",
+      "minimum_ii": null,
+      "inner_s": null,
+      "peak_rss_mib": 180.391,
+      "validator_ok": null,
+      "node_count": 24,
+      "grid": "6x6",
+      "variant": "O6",
+      "wall_s": 15.005695
+    },
+    {
+      "status": "WALL_TIMEOUT",
+      "minimum_ii": null,
+      "inner_s": null,
+      "peak_rss_mib": 319.828,
+      "validator_ok": null,
+      "node_count": 24,
+      "grid": "6x6",
+      "variant": "O6-Prog",
+      "wall_s": 15.008808
+    },
+    {
+      "node_count": 24,
+      "grid": "6x6",
+      "variant": "O9",
+      "status": "SEARCH_LIMIT_REACHED",
+      "minimum_ii": null,
+      "inner_s": 12.434826,
+      "peak_rss_mib": 163.562,
+      "validator_ok": null,
+      "wall_s": 12.499419
+    },
+    {
+      "status": "WALL_TIMEOUT",
+      "minimum_ii": null,
+      "inner_s": null,
+      "peak_rss_mib": 518.703,
+      "validator_ok": null,
+      "node_count": 32,
+      "grid": "6x6",
+      "variant": "O0",
+      "wall_s": 15.008671
+    },
+    {
+      "status": "WALL_TIMEOUT",
+      "minimum_ii": null,
+      "inner_s": null,
+      "peak_rss_mib": 284.188,
+      "validator_ok": null,
+      "node_count": 32,
+      "grid": "6x6",
+      "variant": "O6",
+      "wall_s": 15.006638
+    },
+    {
+      "status": "WALL_TIMEOUT",
+      "minimum_ii": null,
+      "inner_s": null,
+      "peak_rss_mib": 642.469,
+      "validator_ok": null,
+      "node_count": 32,
+      "grid": "6x6",
+      "variant": "O6-Prog",
+      "wall_s": 15.014594
+    },
+    {
+      "status": "WALL_TIMEOUT",
+      "minimum_ii": null,
+      "inner_s": null,
+      "peak_rss_mib": 199.141,
+      "validator_ok": null,
+      "node_count": 32,
+      "grid": "6x6",
+      "variant": "O9",
+      "wall_s": 15.006387
+    },
+    {
+      "status": "WALL_TIMEOUT",
+      "minimum_ii": null,
+      "inner_s": null,
+      "peak_rss_mib": 791.984,
+      "validator_ok": null,
+      "node_count": 48,
+      "grid": "8x8",
+      "variant": "O0",
+      "wall_s": 15.012261
+    },
+    {
+      "status": "WALL_TIMEOUT",
+      "minimum_ii": null,
+      "inner_s": null,
+      "peak_rss_mib": 399.531,
+      "validator_ok": null,
+      "node_count": 48,
+      "grid": "8x8",
+      "variant": "O6",
+      "wall_s": 15.010328
+    },
+    {
+      "status": "WALL_TIMEOUT",
+      "minimum_ii": null,
+      "inner_s": null,
+      "peak_rss_mib": 701.125,
+      "validator_ok": null,
+      "node_count": 48,
+      "grid": "8x8",
+      "variant": "O6-Prog",
+      "wall_s": 15.012088
+    },
+    {
+      "status": "WALL_TIMEOUT",
+      "minimum_ii": null,
+      "inner_s": null,
+      "peak_rss_mib": 324.453,
+      "validator_ok": null,
+      "node_count": 48,
+      "grid": "8x8",
+      "variant": "O9",
+      "wall_s": 15.008391
+    },
+    {
+      "status": "WALL_TIMEOUT",
+      "minimum_ii": null,
+      "inner_s": null,
+      "peak_rss_mib": 726.969,
+      "validator_ok": null,
+      "node_count": 64,
+      "grid": "8x8",
+      "variant": "O0",
+      "wall_s": 15.01248
+    },
+    {
+      "status": "WALL_TIMEOUT",
+      "minimum_ii": null,
+      "inner_s": null,
+      "peak_rss_mib": 512.766,
+      "validator_ok": null,
+      "node_count": 64,
+      "grid": "8x8",
+      "variant": "O6",
+      "wall_s": 15.01068
+    },
+    {
+      "status": "WALL_TIMEOUT",
+      "minimum_ii": null,
+      "inner_s": null,
+      "peak_rss_mib": 971.031,
+      "validator_ok": null,
+      "node_count": 64,
+      "grid": "8x8",
+      "variant": "O6-Prog",
+      "wall_s": 15.014712
+    },
+    {
+      "status": "WALL_TIMEOUT",
+      "minimum_ii": null,
+      "inner_s": null,
+      "peak_rss_mib": 392.766,
+      "validator_ok": null,
+      "node_count": 64,
+      "grid": "8x8",
+      "variant": "O9",
+      "wall_s": 15.009094
+    }
+  ]
+}
