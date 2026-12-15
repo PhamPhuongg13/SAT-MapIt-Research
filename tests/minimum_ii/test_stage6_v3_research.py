@@ -127,3 +127,30 @@ def test_r10_v3_adaptive_min_ii_parity_and_trace():
     p_lazy = select_v3_policy({"estimated_preservation": 3_000_000, "estimated_pairs": 600_000})
     assert p_eager["use_lazy"] is False
     assert p_lazy["use_lazy"] is True
+
+
+def test_forced_policies_execute_exactly_and_agree_on_ii():
+    conns = torus_connections(2, 2)
+    nodes = ("A", "B", "C", "D", "E")
+    edges = (("A", "B", 0), ("B", "C", 0), ("A", "C", 0), ("C", "D", 0), ("D", "E", 0), ("E", "A", 1))
+    expect = {
+        "always_eager": ("factorized_streaming", "factorized"),
+        "always_lazy": ("lazy_cegar", "lazy_pairwise_plus_cegar"),
+        "eager_interval": ("interval_streaming", "interval_factorized"),
+    }
+    iis = set()
+    for pol, (mode, gen) in expect.items():
+        # huge threshold must NOT matter for forced policies; tiny one must not either
+        for thr in (0, 10**12):
+            r = solve_v3_adaptive_min_ii(nodes, edges, conns, register_count=None, min_ii=1, max_ii=8,
+                                         policy_override=pol, cegar_lit_threshold=thr)
+            assert r["status"] == STATUS_PROVEN_FEASIBLE
+            tr = r["runtime_feature_trace"]
+            assert tr["policy_override"] == pol
+            assert set(tr["policy_decisions"].values()) == {mode}
+            assert set(tr["c3_generators"].values()) == {gen}
+            iis.add(r["minimum_ii"])
+    assert len(iis) == 1
+    import pytest
+    with pytest.raises(ValueError):
+        solve_v3_adaptive_min_ii(nodes, edges, conns, policy_override="bogus")

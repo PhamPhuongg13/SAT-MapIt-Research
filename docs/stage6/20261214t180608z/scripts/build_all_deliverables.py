@@ -287,6 +287,10 @@ def build_ranking(reg_rows, cov_rows, v2_summary, v2_trials, cohort_rows):
             tier = "Bậc 3 (Cohort/Approved)"
         lines.append(f"| `{eid}` | `{r['priority']}` | `{c['impl_kind']}` | {tier} | `{r['status']}` |")
     (ROOT / "EXPERIMENT_RANKING.md").write_text("\n".join(lines) + "\n")
+    from build_official_ranking import main as _official_rank
+    from finalize_reports_and_workbook import restore_ranking_md as _restore_rank
+    _official_rank()
+    _restore_rank()
     return formula_rows
 
 

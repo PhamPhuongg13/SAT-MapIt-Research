@@ -1,0 +1,19 @@
+{
+  "weights": {
+    "ii": 20,
+    "time": 20,
+    "ram": 15,
+    "success": 15,
+    "correctness": 15,
+    "novelty": 10,
+    "combinability": 5
+  },
+  "k": {
+    "ii": 0.25,
+    "time": 2.0,
+    "ram": 2.0,
+    "success": 0.5
+  },
+  "base": "v1",
+  "note": "k_success is a proposed frozen value; handoff \u00a78.1 specifies none. Novelty/Combinability unscored (unknown)."
+}

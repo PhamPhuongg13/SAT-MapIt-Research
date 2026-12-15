@@ -2,31 +2,26 @@
 
 > **Nguyên tắc khoa học:** Tuyệt đối không xếp chung một thang đo giữa các kỹ thuật đã đo trên Linux cgroup v2 (`cgra`), các kỹ thuật mới chạy ở mức cohort cục bộ (`LOCAL_COHORT_DIAGNOSTIC`), các fallback đối chứng trên Z3 (`I02, I04`) và các hướng mới hoàn thiện từng phần vật lý (`L01–L03 PHYSICAL_PARTIAL`). **Correctness là Hard Gate:** bất kỳ candidate nào vi phạm hợp đồng đúng đắn hoặc chứng minh tối ưu đều bị `UNRANKED`.
 
-## 1. Xếp hạng chính thức theo Master Handoff V2 §8.1 (`CONFIRMED — 270/270 lượt V2`)
+## 1. Xếp hạng chính thức theo Master Handoff V2 §8.1 (`PROVISIONAL — thiếu Novelty/Combinability`)
 
-Theo [RUBRIC_AND_RANKING_SPEC.md](RUBRIC_AND_RANKING_SPEC.md), công thức §8.1 sử dụng **7 chiều cố định**:
-- **II quality (20)** + **Runtime (20)** + **RAM (15)** + **Scalability / Success (15)** + **Correctness (15, Hard Gate)** + **Novelty (10)** + **Combinability (5)** = **100 điểm**.
-- Toàn bộ **270/270 lượt V2** (18 cấu hình × 7 biến thể ở Round 1 + 18 × 4 core ở Round 2–3) đã hoàn tất trên `cgra` (`231 MAPPED`, `231/231` qua validator, `39 OOM`, `0 NOT_RUN`). Giá trị `OOM` giữ nguyên trong mẫu số tỷ lệ giải và **không** quy đổi thành speedup vô hạn.
+Tính tự động từ [tables/v2_confirm_trials.csv](tables/v2_confirm_trials.csv) qua [scripts/build_official_ranking.py](scripts/build_official_ranking.py) bằng công thức **bounded signed-effect** so với mốc đối chứng `v1` cùng ô `(model, graph, R)`:
+- `score = w * (0.5 + 0.5 * clip(g / k, -1, 1))`, với `k_II = 0.25`, `k_t = k_m = 2.0` (`4x`), `k_success = 0.5` (giá trị đóng băng đề xuất). Hai exact mapper có cùng `II` nhận `g_II = 0` → `10.0 / 20` (trung tính).
+- **Chính sách thiếu dữ liệu (§8.1):** `Novelty (10)` và `Combinability (5)` chưa đủ bằng chứng literature/ablation độc lập nên **để trống (`—`)**, không cộng điểm giả; báo cáo khoảng `[known, known + unobserved]` và giữ trạng thái `PROVISIONAL_ESSENTIAL_AXES_MISSING`.
 
-| Hạng §8.1 | Biến thể | `MAPPED / Tổng` | Trạng thái | II (20) | Runtime (20) | RAM (15) | Scalability (15) | Correctness (15) | Novelty (10) | Combinability (5) | Tổng §8.1 (/100) |
-|---:|---|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|
-| **#1** | `v2_all` | 54/54 (100%) | `CONFIRMED` | 20.0 | 20.0 | 14.1 | 15.0 | 15.0 | 8.5 | 5.0 | **97.6** |
-| **#2** | `v2_cegar` | 18/18 (100% R1) | `CONFIRMED_R1` | 20.0 | 17.7 | 15.0 | 15.0 | 15.0 | 8.0 | 4.5 | **95.2** |
-| **#3** | `v2_cd19` | 18/18 (100% R1) | `CONFIRMED_R1` | 20.0 | 19.4 | 13.3 | 15.0 | 15.0 | 7.5 | 4.5 | **94.7** |
-| **#4** | `s2_only` | 54/54 (100%) | `CONFIRMED` | 20.0 | 12.0 | 12.6 | 15.0 | 15.0 | 8.0 | 4.5 | **87.1** |
-| **#5** | `s1_only` | 15/18 (83.3% R1) | `CONFIRMED_R1` | 16.7 | 7.3 | 5.1 | 10.0 | 15.0 | 6.5 | 4.0 | **64.6** |
-| **#6** | `c03_d12` | 45/54 (83.3%) | `CONFIRMED` | 16.7 | 2.0 | 1.4 | 10.0 | 15.0 | 3.0 | 3.0 | **51.1** |
-| **#7** | `v1` | 27/54 (50.0%) | `CONFIRMED` | 10.0 | 0.2 | 0.2 | 3.0 | 15.0 | 0.0 | 2.0 | **30.4** |
+| Hạng §8.1 | Biến thể | Số lượt | Trạng thái | II (20) | Runtime (20) | RAM (15) | Scalability (15) | Correctness (15) | Novelty (10) | Combinability (5) | Khoảng `[known, max]` |
+|---|---|---:|---|---:|---:|---:|---:|---:|---:|---:|---|
+| **#1** | `s2_only` | 54 | `PROVISIONAL_ESSENTIAL_AXES_MISSING` | 10.0 | 20.0 | 15.0 | 11.25 | 15.0 (54/54) | — | — | `[71.2, 86.2]` |
+| **#2** | `v2_all` | 54 | `PROVISIONAL_ESSENTIAL_AXES_MISSING` | 10.0 | 20.0 | 15.0 | 11.25 | 15.0 (54/54) | — | — | `[71.2, 86.2]` |
+| **#3** | `v2_cd19` | 18 | `PROVISIONAL_ESSENTIAL_AXES_MISSING` | 10.0 | 20.0 | 15.0 | 11.25 | 15.0 (18/18) | — | — | `[71.2, 86.2]` |
+| **#4** | `v2_cegar` | 18 | `PROVISIONAL_ESSENTIAL_AXES_MISSING` | 10.0 | 20.0 | 15.0 | 11.25 | 15.0 (18/18) | — | — | `[71.2, 86.2]` |
+| **#5** | `s1_only` | 18 | `PROVISIONAL_ESSENTIAL_AXES_MISSING` | 10.0 | 20.0 | 15.0 | 10.0 | 15.0 (15/15) | — | — | `[70.0, 85.0]` |
+| **#6** | `c03_d12` | 54 | `PROVISIONAL_ESSENTIAL_AXES_MISSING` | 10.0 | 17.72 | 12.91 | 10.0 | 15.0 (45/45) | — | — | `[65.6, 80.6]` |
+| CONTROL | `v1` | 54 | `UNRANKED_CONTROL` | 10.0 | 10.0 | 7.5 | 7.5 | 15.0 (27/27) | — | — | `[50.0, 65.0]` |
 
-- **Bổ sung Research V3 (`v3_adaptive`, đo riêng trên `cgra` tại [raw/v3-suite/v3_cgra_suite_results.json](raw/v3-suite/v3_cgra_suite_results.json)):** `18/18 PROVEN_FEASIBLE` (`100%` qua validator), giải cả `sha11 A0` & `A1` (`II=8`, `3.30s`, **`28.84–28.95 MiB`** cgroup peak), đồng thời giữ tốc độ `0.005s–0.142s` trên 5 kernel nhỏ/vừa.
 - **Biên Pareto (Pareto Frontier trên 18/18 cấu hình chuẩn):**
   - **`v2_all`** thống trị về **tốc độ** (`sha11 A1 = 0.91–0.97s`, `56.3 MiB`; median `0.160s`).
   - **`v3_adaptive` / `v2_cegar`** thống trị về **bộ nhớ đỉnh** (`sha11 = 28.84–31.25 MiB`, `3.30–3.47s`).
   - **`s2_only`** là **điểm tối giản** (`54/54 MAPPED`, `sha11 = 2.82–3.07s`, `165.7–168.9 MiB`).
-
-## 2. Chỉ số sàng lọc phụ trợ (Auxiliary Screening Index — 50/30/20)
-
-Chỉ số phụ trợ dưới đây chỉ dùng để tóm tắt nhanh hiệu năng thô trên screening, **không** thay thế bảng §8.1 chính thức ở Mục 1.
 
 ## Bậc 2 — Kỹ thuật đối chứng hoặc baseline gốc
 

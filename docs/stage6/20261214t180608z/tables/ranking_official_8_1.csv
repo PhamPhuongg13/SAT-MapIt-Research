@@ -1,0 +1,8 @@
+variant,role,trials,ii_pts,ii_cells,time_pts,time_cells,ram_pts,ram_cells,success_pts,success_cells,validator_pass,correctness_gate,correctness_pts,novelty_pts,combinability_pts,known_points,unobserved_weight,interval,rank_status,median_gt,median_gm,sens_owner_weights_known_only,sens_equal,sens_runtime_heavy,sens_quality_heavy
+c03_d12,CANDIDATE,54,10.0,9,17.72,9,12.91,9,10.0,18,45/45,PASS,15.0,,,65.63,15.0,"[65.6, 80.6]",PROVISIONAL_ESSENTIAL_AXES_MISSING,3.915,3.961,77.2,78.3,81.0,70.8
+s1_only,CANDIDATE,18,10.0,9,20.0,9,15.0,9,10.0,18,15/15,PASS,15.0,,,70.0,15.0,"[70.0, 85.0]",PROVISIONAL_ESSENTIAL_AXES_MISSING,4.818,4.339,82.4,83.3,88.3,73.3
+s2_only,CANDIDATE,54,10.0,9,20.0,9,15.0,9,11.25,18,54/54,PASS,15.0,,,71.25,15.0,"[71.2, 86.2]",PROVISIONAL_ESSENTIAL_AXES_MISSING,5.079,5.114,83.8,85.0,90.0,75.0
+v1,CONTROL,54,10.0,9,10.0,9,7.5,9,7.5,18,27/27,PASS,15.0,,,50.0,15.0,"[50.0, 65.0]",UNRANKED_CONTROL,0.0,0.0,58.8,60.0,55.0,60.0
+v2_all,CANDIDATE,54,10.0,9,20.0,9,15.0,9,11.25,18,54/54,PASS,15.0,,,71.25,15.0,"[71.2, 86.2]",PROVISIONAL_ESSENTIAL_AXES_MISSING,5.79,5.361,83.8,85.0,90.0,75.0
+v2_cd19,CANDIDATE,18,10.0,9,20.0,9,15.0,9,11.25,18,18/18,PASS,15.0,,,71.25,15.0,"[71.2, 86.2]",PROVISIONAL_ESSENTIAL_AXES_MISSING,5.746,5.281,83.8,85.0,90.0,75.0
+v2_cegar,CANDIDATE,18,10.0,9,20.0,9,15.0,9,11.25,18,18/18,PASS,15.0,,,71.25,15.0,"[71.2, 86.2]",PROVISIONAL_ESSENTIAL_AXES_MISSING,5.334,5.389,83.8,85.0,90.0,75.0

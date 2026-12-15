@@ -299,13 +299,29 @@ def extract_certified_ra_core_cut(
 # R10: Unified Research V3 Adaptive Exact Mapper
 # ---------------------------------------------------------------------------
 
-def select_v3_policy(features, *, cegar_lit_threshold=2_500_000):
-    """Frozen, explainable rule-based policy selecting factorized streaming vs lazy CEGAR."""
-    est_pres = features.get("estimated_preservation", 0)
-    est_pairs = features.get("estimated_pairs", 0)
-    use_lazy = est_pres >= cegar_lit_threshold or (est_pairs >= 500_000 and est_pres >= 1_000_000)
+POLICY_OVERRIDES = ("adaptive", "always_eager", "always_lazy", "eager_interval")
+
+
+def select_v3_policy(features, *, cegar_lit_threshold=2_500_000, policy_override="adaptive"):
+    """Frozen rule-based policy. Explicit overrides never consult the threshold rule.
+
+    ``always_eager`` = factorized streaming, ``always_lazy`` = CEGAR, ``eager_interval`` =
+    R8 interval-factorized streaming, ``adaptive`` = threshold rule.
+    """
+    if policy_override not in POLICY_OVERRIDES:
+        raise ValueError(f"unknown policy_override: {policy_override}")
+    use_interval = policy_override == "eager_interval"
+    if policy_override == "adaptive":
+        est_pres = features.get("estimated_preservation", 0)
+        est_pairs = features.get("estimated_pairs", 0)
+        use_lazy = est_pres >= cegar_lit_threshold or (est_pairs >= 500_000 and est_pres >= 1_000_000)
+    else:
+        use_lazy = policy_override == "always_lazy"
+    mode = "lazy_cegar" if use_lazy else ("interval_streaming" if use_interval else "factorized_streaming")
     return {
-        "encoding_mode": "lazy_cegar" if use_lazy else "factorized_streaming",
+        "encoding_mode": mode,
+        "use_interval": use_interval,
+        "policy_override": policy_override,
         "use_lazy": use_lazy,
         "use_streaming": True,
         "amo_mode": "hybrid",
@@ -326,6 +342,7 @@ def solve_v3_adaptive_min_ii(
     use_certified_ra_core=True,
     ra_timeout_seconds=25.0,
     cegar_lit_threshold=2_500_000,
+    policy_override="adaptive",
 ):
     """Unified Research V3 exact minimum-II solver with verified runtime feature trace."""
     _check_int(min_ii, 1, "min_ii")
@@ -388,8 +405,15 @@ def solve_v3_adaptive_min_ii(
                 continue
 
         feats = extract_structural_features(placements, var_info, edges, connections, ii)
-        policy = select_v3_policy(feats, cegar_lit_threshold=cegar_lit_threshold)
+        policy = select_v3_policy(
+            feats, cegar_lit_threshold=cegar_lit_threshold, policy_override=policy_override
+        )
         trace["policy_decisions"][ii] = policy["encoding_mode"]
+        trace["policy_override"] = policy_override
+        trace.setdefault("c3_generators", {})[ii] = (
+            "lazy_pairwise_plus_cegar" if policy["use_lazy"]
+            else ("interval_factorized" if policy["use_interval"] else "factorized")
+        )
 
         with Solver(name=policy["solver_name"]) as solver:
             nxt = max(var_info, default=0) + 1
@@ -408,7 +432,8 @@ def solve_v3_adaptive_min_ii(
                 ):
                     solver.add_clause(item[1])
             else:
-                for cl in iter_factorized_c3_clauses(
+                gen = iter_interval_factorized_c3_clauses if policy["use_interval"] else iter_factorized_c3_clauses
+                for cl in gen(
                     placements, var_info, edges, connections, ii, nxt, mode=policy["c3_mode"], stats=c3_st
                 ):
                     solver.add_clause(cl)
@@ -444,20 +469,21 @@ def solve_v3_adaptive_min_ii(
                 if not ok:
                     raise AssertionError(f"V3 decoder invalid mapping: {reasons}")
 
+                folded = {
+                    var_info[lit][0]: (var_info[lit][1], var_info[lit][2], var_info[lit][3])
+                    for lit in selected
+                }
                 if register_count is None:
                     return {
                         "status": STATUS_PROVEN_FEASIBLE,
                         "minimum_ii": ii,
                         "certified_lb": ii,
                         "mapping": mapping,
+                        "horizon": horizon,
+                        "folded_mapping": folded,
                         "register_allocation": None,
                         "runtime_feature_trace": trace,
                     }
-
-                folded = {
-                    var_info[lit][0]: (var_info[lit][1], var_info[lit][2], var_info[lit][3])
-                    for lit in selected
-                }
                 trace["ra_calls"] += 1
                 alloc = register_allocation(
                     folded, edges, ii, register_count,
@@ -470,6 +496,8 @@ def solve_v3_adaptive_min_ii(
                         "minimum_ii": ii,
                         "certified_lb": ii,
                         "mapping": mapping,
+                        "horizon": horizon,
+                        "folded_mapping": folded,
                         "register_allocation": alloc,
                         "runtime_feature_trace": trace,
                     }

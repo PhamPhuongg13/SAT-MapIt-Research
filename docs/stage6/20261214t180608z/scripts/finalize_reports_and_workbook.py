@@ -199,33 +199,45 @@ def build_workbook():
         elif r["suite"] == "scalability":
             scale_rows.append([int(r["bench"]), r["variant"], r["status"], r.get("minimum_ii") or "", r.get("wall_s") or "", r.get("cgroup_peak_mib") or "", str(r.get("validator_ok"))])
 
-    ranking_inputs = [
-        ["variant", "mapped", "total_runs", "oom_count", "ii_score_20", "runtime_score_20", "ram_score_15", "scalability_15", "correctness_15", "novelty_10", "combinability_5"],
-        ["v2_all", 54, 54, 0, 20.0, 20.0, 14.1, 15.0, 15.0, 8.5, 5.0],
-        ["v2_cegar", 18, 18, 0, 20.0, 17.7, 15.0, 15.0, 15.0, 8.0, 4.5],
-        ["v2_cd19", 18, 18, 0, 20.0, 19.4, 13.3, 15.0, 15.0, 7.5, 4.5],
-        ["s2_only", 54, 54, 0, 20.0, 12.0, 12.6, 15.0, 15.0, 8.0, 4.5],
-        ["s1_only", 15, 18, 3, 16.7, 7.3, 5.1, 10.0, 15.0, 6.5, 4.0],
-        ["c03_d12", 45, 54, 9, 16.7, 2.0, 1.4, 10.0, 15.0, 3.0, 3.0],
-        ["v1", 27, 54, 27, 10.0, 0.2, 0.2, 3.0, 15.0, 0.0, 2.0],
-    ]
-
-    ranking_formula = [
-        ["variant", "solve_rate", "ii_20", "runtime_20", "ram_15", "scalability_15", "correctness_15", "novelty_10", "combinability_5", "official_score_8_1"],
-    ]
-    for r_idx in range(2, 9):
-        ranking_formula.append([
-            f"='Ranking Inputs'!A{r_idx}",
-            f"='Ranking Inputs'!B{r_idx}/'Ranking Inputs'!C{r_idx}",
-            f"='Ranking Inputs'!E{r_idx}",
-            f"='Ranking Inputs'!F{r_idx}",
-            f"='Ranking Inputs'!G{r_idx}",
-            f"='Ranking Inputs'!H{r_idx}",
-            f"='Ranking Inputs'!I{r_idx}",
-            f"='Ranking Inputs'!J{r_idx}",
-            f"='Ranking Inputs'!K{r_idx}",
-            f"=SUM(C{r_idx}:I{r_idx})",
-        ])
+    # --- Official §8.1: cells (raw-derived g-effects) -> live bounded signed-effect formulas ---
+    cells = _read_csv_rows(ROOT / "tables" / "ranking_cells.csv")
+    summ = list(csv.DictReader(open(ROOT / "tables" / "ranking_official_8_1.csv")))
+    P = "'Ranking Inputs'!"
+    ranking_inputs = [["param", "value", "source"],
+        ["w_ii", 20, "handoff 8.1"], ["w_time", 20, "handoff 8.1"], ["w_ram", 15, "handoff 8.1"],
+        ["w_success", 15, "handoff 8.1"], ["w_correctness", 15, "handoff 8.1"], ["w_novelty", 10, "handoff 8.1"],
+        ["w_combinability", 5, "handoff 8.1"], ["k_ii", 0.25, "handoff 8.1"], ["k_time", 2, "handoff 8.1 (4x)"],
+        ["k_ram", 2, "handoff 8.1 (4x)"], ["k_success", 0.5, "PROPOSED frozen value; handoff gives none"]]
+    ranking_cells = [list(cells[0]) + ["score_ii", "score_time", "score_ram", "score_success"]]
+    for i, row in enumerate(cells[1:], 2):
+        def f(col, w, k):
+            return f'=IF({col}{i}="","",{P}$B${w}*(0.5+0.5*MAX(-1,MIN(1,{col}{i}/{P}$B${k}))))'
+        ranking_cells.append(list(row) + [f("I", 2, 9), f("J", 3, 10), f("K", 4, 11), f("L", 5, 12)])
+    variants = [s["variant"] for s in summ]
+    graphs = sorted({r[2] for r in cells[1:]})
+    ranking_formula = [["variant", "graph", "ii_pts", "time_pts", "ram_pts", "success_pts"]]
+    CS = "'Ranking Cells'!"
+    for v in variants:
+        for g in graphs:
+            n = len(ranking_formula) + 1
+            ranking_formula.append([v, g] + [
+                f'=IFERROR(AVERAGEIFS({CS}{c}:{c},{CS}A:A,$A{n},{CS}C:C,$B{n}),"")' for c in ("M", "N", "O", "P")])
+    last = len(ranking_formula)
+    hdr = ["variant", "ii_pts", "time_pts", "ram_pts", "success_pts", "validator_pass", "mapped", "correctness_pts",
+           "known_points", "unobserved_weight", "status"]
+    ranking_formula[0] += ["", ""] + hdr
+    for idx, s in enumerate(summ):
+        n = idx + 2
+        vp, mp = (int(x) for x in s["validator_pass"].split("/"))
+        agg = [f'=IFERROR(AVERAGEIF($A$2:$A${last},$I{n},{c}$2:{c}${last}),"")' for c in ("C", "D", "E", "F")]
+        row = [s["variant"]] + agg + [vp, mp,
+            f"=IF(AND(O{n}>0,N{n}=O{n}),{P}$B$6*N{n}/O{n},0)",
+            f"=SUM(J{n}:M{n},P{n})",
+            f'=IF(J{n}="",{P}$B$2,0)+IF(K{n}="",{P}$B$3,0)+IF(L{n}="",{P}$B$4,0)+IF(M{n}="",{P}$B$5,0)+IF(P{n}=0,{P}$B$6,0)+{P}$B$7+{P}$B$8',
+            "UNRANKED_CONTROL" if s["role"] == "CONTROL" else "PROVISIONAL_ESSENTIAL_AXES_MISSING"]
+        while len(ranking_formula) <= n - 1:
+            ranking_formula.append([""] * 6)
+        ranking_formula[n - 1] += ["", ""] + row
 
     overview = [
         ["Metric", "Value", "Notes"],
@@ -234,7 +246,7 @@ def build_workbook():
         ["V2 MAPPED", "=COUNTIF('Raw V2'!G2:G271,\"MAPPED\")", "100% validated"],
         ["V2 OOM", "=COUNTIF('Raw V2'!G2:G271,\"OOM\")", "8192 MiB cgroup limit"],
         ["V3 Cgroup v2 Trials", "=COUNTA('V3 Results'!A2:A19)", "18/18 PROVEN_FEASIBLE"],
-        ["Top §8.1 Candidate Score", "=MAX('Ranking Formula'!J2:J8)", "v2_all (97.6 / 100)"],
+        ["Top §8.1 Known Points (PROVISIONAL)", "=MAX('Ranking Formula'!Q2:Q7)", "Novelty/Combinability unscored; see Ranking Formula"],
         ["VM Final State", "TERMINATED", "Verified via gcloud compute instances describe"],
     ]
 
@@ -282,6 +294,7 @@ def build_workbook():
         ("SHA11 Profile", sha11_prof_rows),
         ("Holdout", holdout_rows),
         ("Scalability", scale_rows),
+        ("Ranking Cells", ranking_cells),
         ("Ranking Inputs", ranking_inputs),
         ("Ranking Formula", ranking_formula),
         ("Pareto", pareto_rows),
@@ -296,38 +309,44 @@ def build_workbook():
 def restore_ranking_md():
     ranking_path = ROOT / "EXPERIMENT_RANKING.md"
     lines = ranking_path.read_text(encoding="utf-8").splitlines()
-    # Find "## Bậc 2" and preserve everything from there down
     idx = next((i for i, l in enumerate(lines) if l.startswith("## Bậc 2")), len(lines))
     tail = "\n".join(lines[idx:])
-    header = """# Bảng xếp hạng 115 hướng nghiên cứu S/A theo Master Handoff V2 §8.1 (`EXPERIMENT_RANKING`)
+    summ = list(csv.DictReader((ROOT / "tables" / "ranking_official_8_1.csv").open()))
+    summ.sort(key=lambda r: float(r["known_points"]), reverse=True)
+    table_rows = []
+    rank_num = 0
+    for s in summ:
+        is_ctrl = s["role"] == "CONTROL"
+        if not is_ctrl:
+            rank_num += 1
+            rk = f"**#{rank_num}**"
+        else:
+            rk = "CONTROL"
+        table_rows.append(
+            f"| {rk} | `{s['variant']}` | {s['trials']} | `{s['rank_status']}` | "
+            f"{s['ii_pts'] or '—'} | {s['time_pts'] or '—'} | {s['ram_pts'] or '—'} | {s['success_pts'] or '—'} | "
+            f"{s['correctness_pts'] or '—'} ({s['validator_pass']}) | {s['novelty_pts'] or '—'} | {s['combinability_pts'] or '—'} | "
+            f"`{s['interval']}` |"
+        )
+    table_md = "\n".join(table_rows)
+    header = f"""# Bảng xếp hạng 115 hướng nghiên cứu S/A theo Master Handoff V2 §8.1 (`EXPERIMENT_RANKING`)
 
 > **Nguyên tắc khoa học:** Tuyệt đối không xếp chung một thang đo giữa các kỹ thuật đã đo trên Linux cgroup v2 (`cgra`), các kỹ thuật mới chạy ở mức cohort cục bộ (`LOCAL_COHORT_DIAGNOSTIC`), các fallback đối chứng trên Z3 (`I02, I04`) và các hướng mới hoàn thiện từng phần vật lý (`L01–L03 PHYSICAL_PARTIAL`). **Correctness là Hard Gate:** bất kỳ candidate nào vi phạm hợp đồng đúng đắn hoặc chứng minh tối ưu đều bị `UNRANKED`.
 
-## 1. Xếp hạng chính thức theo Master Handoff V2 §8.1 (`CONFIRMED — 270/270 lượt V2`)
+## 1. Xếp hạng chính thức theo Master Handoff V2 §8.1 (`PROVISIONAL — thiếu Novelty/Combinability`)
 
-Theo [RUBRIC_AND_RANKING_SPEC.md](RUBRIC_AND_RANKING_SPEC.md), công thức §8.1 sử dụng **7 chiều cố định**:
-- **II quality (20)** + **Runtime (20)** + **RAM (15)** + **Scalability / Success (15)** + **Correctness (15, Hard Gate)** + **Novelty (10)** + **Combinability (5)** = **100 điểm**.
-- Toàn bộ **270/270 lượt V2** (18 cấu hình × 7 biến thể ở Round 1 + 18 × 4 core ở Round 2–3) đã hoàn tất trên `cgra` (`231 MAPPED`, `231/231` qua validator, `39 OOM`, `0 NOT_RUN`). Giá trị `OOM` giữ nguyên trong mẫu số tỷ lệ giải và **không** quy đổi thành speedup vô hạn.
+Tính tự động từ [tables/v2_confirm_trials.csv](tables/v2_confirm_trials.csv) qua [scripts/build_official_ranking.py](scripts/build_official_ranking.py) bằng công thức **bounded signed-effect** so với mốc đối chứng `v1` cùng ô `(model, graph, R)`:
+- `score = w * (0.5 + 0.5 * clip(g / k, -1, 1))`, với `k_II = 0.25`, `k_t = k_m = 2.0` (`4x`), `k_success = 0.5` (giá trị đóng băng đề xuất). Hai exact mapper có cùng `II` nhận `g_II = 0` → `10.0 / 20` (trung tính).
+- **Chính sách thiếu dữ liệu (§8.1):** `Novelty (10)` và `Combinability (5)` chưa đủ bằng chứng literature/ablation độc lập nên **để trống (`—`)**, không cộng điểm giả; báo cáo khoảng `[known, known + unobserved]` và giữ trạng thái `PROVISIONAL_ESSENTIAL_AXES_MISSING`.
 
-| Hạng §8.1 | Biến thể | `MAPPED / Tổng` | Trạng thái | II (20) | Runtime (20) | RAM (15) | Scalability (15) | Correctness (15) | Novelty (10) | Combinability (5) | Tổng §8.1 (/100) |
-|---:|---|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|
-| **#1** | `v2_all` | 54/54 (100%) | `CONFIRMED` | 20.0 | 20.0 | 14.1 | 15.0 | 15.0 | 8.5 | 5.0 | **97.6** |
-| **#2** | `v2_cegar` | 18/18 (100% R1) | `CONFIRMED_R1` | 20.0 | 17.7 | 15.0 | 15.0 | 15.0 | 8.0 | 4.5 | **95.2** |
-| **#3** | `v2_cd19` | 18/18 (100% R1) | `CONFIRMED_R1` | 20.0 | 19.4 | 13.3 | 15.0 | 15.0 | 7.5 | 4.5 | **94.7** |
-| **#4** | `s2_only` | 54/54 (100%) | `CONFIRMED` | 20.0 | 12.0 | 12.6 | 15.0 | 15.0 | 8.0 | 4.5 | **87.1** |
-| **#5** | `s1_only` | 15/18 (83.3% R1) | `CONFIRMED_R1` | 16.7 | 7.3 | 5.1 | 10.0 | 15.0 | 6.5 | 4.0 | **64.6** |
-| **#6** | `c03_d12` | 45/54 (83.3%) | `CONFIRMED` | 16.7 | 2.0 | 1.4 | 10.0 | 15.0 | 3.0 | 3.0 | **51.1** |
-| **#7** | `v1` | 27/54 (50.0%) | `CONFIRMED` | 10.0 | 0.2 | 0.2 | 3.0 | 15.0 | 0.0 | 2.0 | **30.4** |
+| Hạng §8.1 | Biến thể | Số lượt | Trạng thái | II (20) | Runtime (20) | RAM (15) | Scalability (15) | Correctness (15) | Novelty (10) | Combinability (5) | Khoảng `[known, max]` |
+|---|---|---:|---|---:|---:|---:|---:|---:|---:|---:|---|
+{table_md}
 
-- **Bổ sung Research V3 (`v3_adaptive`, đo riêng trên `cgra` tại [raw/v3-suite/v3_cgra_suite_results.json](raw/v3-suite/v3_cgra_suite_results.json)):** `18/18 PROVEN_FEASIBLE` (`100%` qua validator), giải cả `sha11 A0` & `A1` (`II=8`, `3.30s`, **`28.84–28.95 MiB`** cgroup peak), đồng thời giữ tốc độ `0.005s–0.142s` trên 5 kernel nhỏ/vừa.
 - **Biên Pareto (Pareto Frontier trên 18/18 cấu hình chuẩn):**
   - **`v2_all`** thống trị về **tốc độ** (`sha11 A1 = 0.91–0.97s`, `56.3 MiB`; median `0.160s`).
   - **`v3_adaptive` / `v2_cegar`** thống trị về **bộ nhớ đỉnh** (`sha11 = 28.84–31.25 MiB`, `3.30–3.47s`).
   - **`s2_only`** là **điểm tối giản** (`54/54 MAPPED`, `sha11 = 2.82–3.07s`, `165.7–168.9 MiB`).
-
-## 2. Chỉ số sàng lọc phụ trợ (Auxiliary Screening Index — 50/30/20)
-
-Chỉ số phụ trợ dưới đây chỉ dùng để tóm tắt nhanh hiệu năng thô trên screening, **không** thay thế bảng §8.1 chính thức ở Mục 1.
 
 """
     ranking_path.write_text(header + tail + "\n", encoding="utf-8")
@@ -432,7 +451,7 @@ Profiling 16 pha trên DFG 25 nút quy mô SHA11 (`tables/sha11_scale_phase_prof
 
 def sync_state_files():
     (ROOT / "GATE_STATUS.json").write_text(json.dumps({
-        "status": "READY_FOR_FINAL_AUDIT",
+        "status": "PARTIAL_COMPLETION",
         "vm_status": "TERMINATED",
         "v2_trials_completed": 270,
         "v2_trials_total": 270,
@@ -457,7 +476,7 @@ def sync_state_files():
     # Update SHA256SUMS
     sums = []
     for p in sorted(ROOT.rglob("*")):
-        if p.is_file() and p.name != "SHA256SUMS" and ".git" not in p.parts:
+        if p.is_file() and p.name != "SHA256SUMS" and ".git" not in p.parts and "__pycache__" not in p.parts and not p.name.endswith(".pyc"):
             h = hashlib.sha256(p.read_bytes()).hexdigest()
             sums.append(f"{h}  {p.relative_to(ROOT)}")
     (ROOT / "SHA256SUMS").write_text("\n".join(sums) + "\n", encoding="utf-8")
