@@ -1,0 +1,180 @@
+{
+  "baseline_sha": "8e8a005b9eb93600a111c5a691681629beb6fe95",
+  "model": "M_abstract A1",
+  "registers": 4,
+  "solver": "g3",
+  "cap_s": 60,
+  "cases": [
+    "sha11",
+    "long_pres_16",
+    "scale_24",
+    "high_fanout"
+  ],
+  "variants": [
+    "O0",
+    "O6",
+    "O15",
+    "O16",
+    "O15+O16"
+  ],
+  "sha11_input_dir": "/private/tmp/stage6-sat-mapit-original/benchmarks/SHA2",
+  "results": [
+    {
+      "case": "sha11",
+      "variant": "O0",
+      "status": "PROVEN_FEASIBLE",
+      "minimum_ii": 8,
+      "total_s": 0.45276491600088775
+    },
+    {
+      "case": "sha11",
+      "variant": "O6",
+      "status": "PROVEN_FEASIBLE",
+      "minimum_ii": 8,
+      "total_s": 0.2527232500142418
+    },
+    {
+      "case": "sha11",
+      "variant": "O15",
+      "status": "PROVEN_FEASIBLE",
+      "minimum_ii": 8,
+      "total_s": 0.5391614999971353
+    },
+    {
+      "case": "sha11",
+      "variant": "O15+O16",
+      "status": "PROVEN_FEASIBLE",
+      "minimum_ii": 8,
+      "total_s": 0.8432411249959841
+    },
+    {
+      "case": "long_pres_16",
+      "variant": "O0",
+      "status": "PROVEN_FEASIBLE",
+      "minimum_ii": 6,
+      "total_s": 0.05114133300958201
+    },
+    {
+      "case": "long_pres_16",
+      "variant": "O6",
+      "status": "PROVEN_FEASIBLE",
+      "minimum_ii": 6,
+      "total_s": 0.02317324999603443
+    },
+    {
+      "case": "long_pres_16",
+      "variant": "O15",
+      "status": "PROVEN_FEASIBLE",
+      "minimum_ii": 6,
+      "total_s": 0.06521837500622496
+    },
+    {
+      "case": "long_pres_16",
+      "variant": "O15+O16",
+      "status": "PROVEN_FEASIBLE",
+      "minimum_ii": 6,
+      "total_s": 0.0904930830001831
+    },
+    {
+      "case": "scale_24",
+      "variant": "O0",
+      "status": "PROVEN_FEASIBLE",
+      "minimum_ii": 9,
+      "total_s": 12.577236041979631
+    },
+    {
+      "case": "scale_24",
+      "variant": "O6",
+      "status": "PROVEN_FEASIBLE",
+      "minimum_ii": 9,
+      "total_s": 1.1882194579811767
+    },
+    {
+      "case": "scale_24",
+      "variant": "O15",
+      "status": "PROVEN_FEASIBLE",
+      "minimum_ii": 9,
+      "total_s": 4.190175708004972
+    },
+    {
+      "case": "scale_24",
+      "variant": "O15+O16",
+      "status": "PROVEN_FEASIBLE",
+      "minimum_ii": 9,
+      "total_s": 5.944614458014257
+    },
+    {
+      "case": "high_fanout",
+      "variant": "O0",
+      "status": "PROVEN_FEASIBLE",
+      "minimum_ii": 3,
+      "total_s": 0.045926541002700105
+    },
+    {
+      "case": "high_fanout",
+      "variant": "O6",
+      "status": "PROVEN_FEASIBLE",
+      "minimum_ii": 3,
+      "total_s": 0.004867499985266477
+    },
+    {
+      "case": "high_fanout",
+      "variant": "O15",
+      "status": "PROVEN_FEASIBLE",
+      "minimum_ii": 3,
+      "total_s": 0.006248374993447214
+    },
+    {
+      "case": "high_fanout",
+      "variant": "O15+O16",
+      "status": "PROVEN_FEASIBLE",
+      "minimum_ii": 3,
+      "total_s": 0.006176833005156368
+    },
+    {
+      "case": "sha11",
+      "variant": "O16",
+      "status": "PROVEN_FEASIBLE",
+      "minimum_ii": 8,
+      "total_s": 12.721811625000555
+    },
+    {
+      "case": "long_pres_16",
+      "variant": "O16",
+      "status": "PROVEN_FEASIBLE",
+      "minimum_ii": 6,
+      "total_s": 0.3431734170007985
+    },
+    {
+      "case": "scale_24",
+      "variant": "O16",
+      "status": "WALL_TIMEOUT",
+      "total_s": 60
+    },
+    {
+      "case": "high_fanout",
+      "variant": "O16",
+      "status": "PROVEN_FEASIBLE",
+      "minimum_ii": 3,
+      "total_s": 0.006932791991857812
+    },
+    {
+      "case": "scale_24",
+      "variant": "O16",
+      "status": "WALL_TIMEOUT",
+      "total_s": 60
+    }
+  ],
+  "platform": "macOS-14.8.1-arm64-arm-64bit-Mach-O",
+  "python": "3.15.2",
+  "pysat": "1.9.dev25",
+  "sha11_input_sha256": {
+    "sha11_constants": "3dfdd33f866e6812a86f8557c4d9009068d3af2c98153f447528d9b6db676c2e",
+    "sha11_edges": "204d425bb4ad2cd6eb791d1da05d2e15da39c5b1c6bb625e966fc382b7f00239",
+    "sha11_livein_edges": "44468827d08489c93780f1c5da8e521f1e972322e8f8396d07fdf0c3f60eb061",
+    "sha11_liveinnodes": "a5e7f964ef04332a9219c59b975aa1cb0dea269d6078e8b55aa52dedcb39bcfb",
+    "sha11_liveout_edges": "a8f08a665d974cf2299c32cde210122a56277a312c658bef2ffec189e7c9c363",
+    "sha11_liveoutnodes": "df3191503bbc1f0d9751011233d16da64e3011885a43d1847936993a3661dc02",
+    "sha11_nodes": "513f5680611b3e1f210b837e4bf7bf2e3a652d87c7bd605f75da0d11d04b4d3b"
+  }
+}
