@@ -530,8 +530,12 @@ def retire_cgroup(path):
 
 
 def initial_state(path, release, digest, cgroup_root, deadline):
+    scope = release.get("approval_scope")
     if path.exists():
         state = json.loads(path.read_text())
+        if scope == STAGE6_SCOPE:
+            require(state.get("checkpoint_version") == 2 and state.get("approval_scope") == scope,
+                    "Stage 6 checkpoint schema or approval scope is missing or changed")
         require(state["release_sha256"] == digest and state["cgroup_root"] == str(cgroup_root)
                 and state["hard_deadline"] == deadline.isoformat(), "checkpoint disagrees with immutable release")
         require(set(state["trials"]) == {trial["trial_id"] for trial in release["trials"]},
@@ -542,6 +546,7 @@ def initial_state(path, release, digest, cgroup_root, deadline):
         "cgroup_root": str(cgroup_root),
         "hard_deadline": deadline.isoformat(),
         "checkpoint_version": 2,
+        "approval_scope": scope,
         "trials": {trial["trial_id"]: {"status": "NOT_RUN"} for trial in release["trials"]},
     }
 
@@ -564,12 +569,15 @@ def verified_durable_result(path, trial_id, release_digest, *, modern):
     finished = json.loads(raw)
     require(finished["trial_id"] == trial_id and finished["release_sha256"] == release_digest and
             finished["status"] not in {"RUNNING", "NOT_RUN"}, "inconsistent durable result")
+    requires_evidence = modern and (finished["status"] in MAPPING_CLAIMS or
+                                    finished.get("comparison_eligible") is True)
     for key, name in DURABLE_ARTIFACTS.items():
         artifact = path.parent / name
         digest = finished.get(key)
         if digest is None:
             require(not modern or not (artifact.exists() or artifact.is_symlink()),
                     f"durable result artifact is unsigned for {trial_id}: {name}")
+            require(not requires_evidence, f"comparable result is missing required evidence for {trial_id}: {name}")
         else:
             require(not artifact.is_symlink() and artifact.is_file() and sha256(artifact) == digest,
                     f"durable result artifact SHA-256 mismatch for {trial_id}: {name}")
@@ -588,7 +596,7 @@ def persist_terminal(path, checkpoint, state, item, result):
 
 
 def recover(state, checkpoint, state_dir, cgroup_root):
-    modern = state.get("checkpoint_version", 1) >= 2
+    modern = state.get("approval_scope") == STAGE6_SCOPE or state.get("checkpoint_version", 1) >= 2
     for trial_id, item in state["trials"].items():
         group = cgroup_root / f"{state_dir.name}-{trial_id}"
         status = item["status"]
