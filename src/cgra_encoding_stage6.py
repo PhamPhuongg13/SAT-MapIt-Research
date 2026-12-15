@@ -341,16 +341,20 @@ def _extract_chosen_literals(model, placements):
 
 
 def _find_preservation_conflicts(chosen, var_info, edges, II):
-    """Return exact violated ``[-source, -dest, -writer]`` clauses for ``chosen``."""
+    """Return unique exact violated clauses for the selected placement."""
+    return [list(cut) for cut in dict.fromkeys(
+        cut for _, _, cut in _iter_preservation_violations(chosen, var_info, edges, II)
+    )]
+
+
+def _iter_preservation_violations(chosen, var_info, edges, II):
     if II <= 1:
-        return []
+        return
     by_pe = defaultdict(list)
     for node, lit in chosen.items():
         _, pe, cycle, _ = var_info[lit]
         by_pe[pe].append((node, cycle, lit))
 
-    conflicts = []
-    seen = set()
     for src_node, dst_node, distance in edges:
         src = chosen[src_node]
         dst = chosen[dst_node]
@@ -364,11 +368,7 @@ def _find_preservation_conflicts(chosen, var_info, edges, II):
         protected = {(c_u + step) % II for step in range(1, delay)}
         for w_node, c_w, w_lit in by_pe[pe_u]:
             if w_node not in (src_node, dst_node) and c_w in protected:
-                key = (src, dst, w_lit)
-                if key not in seen:
-                    seen.add(key)
-                    conflicts.append([-src, -dst, -w_lit])
-    return conflicts
+                yield (src_node, dst_node, distance), src, (-src, -dst, -w_lit)
 
 
 def solve_lazy_c3_cegar(

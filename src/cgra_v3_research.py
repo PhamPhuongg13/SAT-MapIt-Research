@@ -344,6 +344,7 @@ def solve_v3_adaptive_min_ii(
     cegar_lit_threshold=2_500_000,
     policy_override="adaptive",
     eager_c3_generator=iter_factorized_c3_clauses,
+    progressive_c3=None,
 ):
     """Unified Research V3 exact minimum-II solver with verified runtime feature trace."""
     _check_int(min_ii, 1, "min_ii")
@@ -417,6 +418,10 @@ def solve_v3_adaptive_min_ii(
                   ("factorized" if eager_c3_generator is iter_factorized_c3_clauses else "custom_eager"))
         )
 
+        if progressive_c3 is not None:
+            trace["policy_decisions"][ii] = "progressive_cegar"
+            trace["c3_generators"][ii] = "compact_progressive"
+
         with Solver(name=policy["solver_name"]) as solver:
             nxt = max(var_info, default=0) + 1
             c1_st, c2_st, c3_st = {}, {}, {}
@@ -427,7 +432,9 @@ def solve_v3_adaptive_min_ii(
                 solver.add_clause(cl)
             nxt = c2_st["next_var"]
 
-            if policy["use_lazy"]:
+            if progressive_c3 is not None:
+                refine = progressive_c3(solver, placements, var_info, edges, connections, ii, nxt, trace)
+            elif policy["use_lazy"]:
                 for item in _iter_c3_pairwise_and_collect_preservation(
                     placements, var_info, edges, connections, ii, policy["c3_mode"],
                     emit_preservation=False, stats=c3_st,
@@ -454,7 +461,22 @@ def solve_v3_adaptive_min_ii(
                         "runtime_feature_trace": trace,
                     }
                 model = solver.get_model()
-                if policy["use_lazy"]:
+                if progressive_c3 is not None:
+                    chosen = _extract_chosen_literals(model, placements)
+                    refinement = refine(chosen)
+                    if refinement == STATUS_TIMEOUT:
+                        return {
+                            "status": STATUS_TIMEOUT,
+                            "minimum_ii": None,
+                            "certified_lb": ii,
+                            "unresolved_ii": ii,
+                            "mapping": None,
+                            "runtime_feature_trace": trace,
+                        }
+                    if refinement:
+                        continue
+                    selected = [chosen[n] for n in nodes]
+                elif policy["use_lazy"]:
                     chosen = _extract_chosen_literals(model, placements)
                     conflicts = _find_preservation_conflicts(chosen, var_info, edges, ii)
                     if conflicts:
