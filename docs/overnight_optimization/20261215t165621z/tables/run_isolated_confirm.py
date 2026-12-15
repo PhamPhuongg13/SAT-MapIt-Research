@@ -100,7 +100,8 @@ def _run_worker(input_dir, variant, model, registers, output_dir):
 
             horizon = result.get("horizon") or (max(time for _, time in mapping.values()) + 1)
             folded = result.get("folded_mapping") or {
-                node: (pe, time % ii) for node, (pe, time) in mapping.items()
+                node: [pe, (time - horizon) % ii, (horizon - 1 - time) // ii]
+                for node, (pe, time) in mapping.items()
             }
             witness = _format_a1_witness(
                 ii, reg_count, horizon, mapping, folded, result["register_allocation"]
