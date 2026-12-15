@@ -575,6 +575,8 @@ def solve_fixed_ii_lazy_ra_cuts(
     amo_mode="auto",
     use_localized_cuts=True,
     preprocess=False,
+    conflict_cut=None,
+    extra_clauses=None,
 ):
     """Decide one ``II`` via incremental SAT and localized RA conflict cuts (G04+G05)."""
     start = perf_counter()
@@ -592,6 +594,9 @@ def solve_fixed_ii_lazy_ra_cuts(
         "mapping": None,
         "folded_mapping": None,
         "register_allocation": None,
+        "sat_calls": 0,
+        "proven_ra_failures": 0,
+        "extra_clauses": 0,
         "mappings_tested": 0,
         "mappings_blocked": 0,
         "localized_cuts": 0,
@@ -627,6 +632,10 @@ def solve_fixed_ii_lazy_ra_cuts(
         var_info = problem["var_info"]
         horizon = problem["horizon"]
         clauses = problem["clauses"]
+        if extra_clauses is not None:
+            added = list(extra_clauses(var_info, edges, II))
+            clauses = clauses + added
+            result["extra_clauses"] = len(added)
         if preprocess and clauses:
             reduced, forced_units, prep_stats = preprocess_cnf_bounded(
                 clauses, var_info.keys(),
@@ -645,6 +654,7 @@ def solve_fixed_ii_lazy_ra_cuts(
         with Solver(name=solver_name, bootstrap_with=clauses) as solver:
             while True:
                 t0 = perf_counter()
+                result["sat_calls"] += 1
                 sat = solver.solve()
                 result["sat_time_seconds"] += perf_counter() - t0
                 if sat is False:
@@ -677,7 +687,10 @@ def solve_fixed_ii_lazy_ra_cuts(
                     )
                     break
                 if status == STATUS_PROVEN_INFEASIBLE and allocation.get("proven_infeasible") is True:
-                    if use_localized_cuts:
+                    result["proven_ra_failures"] += 1
+                    if conflict_cut is not None:
+                        cut = conflict_cut(mapping, var_info, edges, II, allocation, selected)
+                    elif use_localized_cuts:
                         cut = extract_ra_conflict_clause(
                             mapping, var_info, edges, II, allocation,
                             selected_literals=selected, horizon=horizon,

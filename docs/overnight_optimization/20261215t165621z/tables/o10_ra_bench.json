@@ -1,0 +1,918 @@
+{
+  "base_sha": "240a007b3b895de0c88496bc9cb834633feca4ff",
+  "solver": "g3",
+  "python": "3.15.2",
+  "pysat": "1.9.dev25",
+  "platform": "macOS-14.8.1-arm64-arm-64bit-Mach-O",
+  "ra_timeout_seconds_per_coloring": 1,
+  "connections": {
+    "0": [
+      1
+    ],
+    "1": [
+      0
+    ]
+  },
+  "cohort": [
+    {
+      "case": "dual_fanout_r0",
+      "nodes": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "edges": [
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          2,
+          0
+        ],
+        [
+          5,
+          1,
+          1
+        ],
+        [
+          5,
+          4,
+          1
+        ]
+      ],
+      "register_count": 0,
+      "max_ii": 4
+    },
+    {
+      "case": "fanout_recurrence_r1",
+      "nodes": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "edges": [
+        [
+          0,
+          2,
+          0
+        ],
+        [
+          0,
+          4,
+          0
+        ],
+        [
+          0,
+          5,
+          0
+        ],
+        [
+          2,
+          5,
+          0
+        ],
+        [
+          3,
+          1,
+          1
+        ],
+        [
+          5,
+          1,
+          1
+        ],
+        [
+          5,
+          3,
+          1
+        ]
+      ],
+      "register_count": 1,
+      "max_ii": 4
+    },
+    {
+      "case": "cyclic_pressure_r2",
+      "nodes": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "edges": [
+        [
+          0,
+          5,
+          0
+        ],
+        [
+          1,
+          2,
+          0
+        ],
+        [
+          2,
+          1,
+          1
+        ],
+        [
+          2,
+          4,
+          0
+        ],
+        [
+          4,
+          1,
+          1
+        ],
+        [
+          4,
+          2,
+          1
+        ],
+        [
+          5,
+          1,
+          1
+        ],
+        [
+          5,
+          4,
+          1
+        ],
+        [
+          6,
+          3,
+          1
+        ],
+        [
+          6,
+          5,
+          1
+        ]
+      ],
+      "register_count": 2,
+      "max_ii": 5
+    },
+    {
+      "case": "long_live_fanout_r2",
+      "nodes": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "edges": [
+        [
+          0,
+          4,
+          0
+        ],
+        [
+          0,
+          5,
+          0
+        ],
+        [
+          1,
+          0,
+          1
+        ],
+        [
+          1,
+          3,
+          0
+        ],
+        [
+          2,
+          3,
+          0
+        ],
+        [
+          3,
+          5,
+          0
+        ],
+        [
+          3,
+          6,
+          0
+        ],
+        [
+          4,
+          1,
+          1
+        ],
+        [
+          4,
+          3,
+          1
+        ],
+        [
+          5,
+          6,
+          0
+        ]
+      ],
+      "register_count": 2,
+      "max_ii": 6
+    }
+  ],
+  "rows": [
+    {
+      "case": "dual_fanout_r0",
+      "mode": "RA-0",
+      "zero_register_constraints": false,
+      "status": "PROVEN_FEASIBLE",
+      "minimum_ii": 4,
+      "min_ii_time_seconds": 0.004896999977063388,
+      "sat_calls": 43,
+      "ra_calls": 42,
+      "proven_ra_failures": 41,
+      "cuts": 41,
+      "avg_cut_length": 6,
+      "static_clauses": 0,
+      "attempts": [
+        {
+          "II": 3,
+          "status": "PROVEN_INFEASIBLE",
+          "failure_reason": "FIXED_II_EXHAUSTED",
+          "sat_calls": 25,
+          "mappings_tested": 24,
+          "proven_ra_failures": 24,
+          "cut_sizes": [
+            6,
+            6,
+            6,
+            6,
+            6,
+            6,
+            6,
+            6,
+            6,
+            6,
+            6,
+            6,
+            6,
+            6,
+            6,
+            6,
+            6,
+            6,
+            6,
+            6,
+            6,
+            6,
+            6,
+            6
+          ],
+          "extra_clauses": 0
+        },
+        {
+          "II": 4,
+          "status": "PROVEN_FEASIBLE",
+          "failure_reason": null,
+          "sat_calls": 18,
+          "mappings_tested": 18,
+          "proven_ra_failures": 17,
+          "cut_sizes": [
+            6,
+            6,
+            6,
+            6,
+            6,
+            6,
+            6,
+            6,
+            6,
+            6,
+            6,
+            6,
+            6,
+            6,
+            6,
+            6,
+            6
+          ],
+          "extra_clauses": 0
+        }
+      ]
+    },
+    {
+      "case": "dual_fanout_r0",
+      "mode": "RA-1",
+      "zero_register_constraints": false,
+      "status": "PROVEN_FEASIBLE",
+      "minimum_ii": 4,
+      "min_ii_time_seconds": 0.0036316670011729,
+      "sat_calls": 32,
+      "ra_calls": 31,
+      "proven_ra_failures": 30,
+      "cuts": 30,
+      "avg_cut_length": 3.2,
+      "static_clauses": 0,
+      "attempts": [
+        {
+          "II": 3,
+          "status": "PROVEN_INFEASIBLE",
+          "failure_reason": "FIXED_II_EXHAUSTED",
+          "sat_calls": 18,
+          "mappings_tested": 17,
+          "proven_ra_failures": 17,
+          "cut_sizes": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "extra_clauses": 0
+        },
+        {
+          "II": 4,
+          "status": "PROVEN_FEASIBLE",
+          "failure_reason": null,
+          "sat_calls": 14,
+          "mappings_tested": 14,
+          "proven_ra_failures": 13,
+          "cut_sizes": [
+            4,
+            3,
+            3,
+            4,
+            3,
+            3,
+            3,
+            3,
+            4,
+            4,
+            3,
+            4,
+            4
+          ],
+          "extra_clauses": 0
+        }
+      ]
+    },
+    {
+      "case": "dual_fanout_r0",
+      "mode": "RA-2",
+      "zero_register_constraints": false,
+      "status": "PROVEN_FEASIBLE",
+      "minimum_ii": 4,
+      "min_ii_time_seconds": 0.005105291027575731,
+      "sat_calls": 23,
+      "ra_calls": 22,
+      "proven_ra_failures": 21,
+      "cuts": 21,
+      "avg_cut_length": 3,
+      "static_clauses": 0,
+      "attempts": [
+        {
+          "II": 3,
+          "status": "PROVEN_INFEASIBLE",
+          "failure_reason": "FIXED_II_EXHAUSTED",
+          "sat_calls": 18,
+          "mappings_tested": 17,
+          "proven_ra_failures": 17,
+          "cut_sizes": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "extra_clauses": 0
+        },
+        {
+          "II": 4,
+          "status": "PROVEN_FEASIBLE",
+          "failure_reason": null,
+          "sat_calls": 5,
+          "mappings_tested": 5,
+          "proven_ra_failures": 4,
+          "cut_sizes": [
+            3,
+            3,
+            3,
+            3
+          ],
+          "extra_clauses": 0
+        }
+      ]
+    },
+    {
+      "case": "dual_fanout_r0",
+      "mode": "RA-2",
+      "zero_register_constraints": true,
+      "status": "PROVEN_FEASIBLE",
+      "minimum_ii": 4,
+      "min_ii_time_seconds": 0.0028882920159958303,
+      "sat_calls": 2,
+      "ra_calls": 1,
+      "proven_ra_failures": 0,
+      "cuts": 0,
+      "avg_cut_length": null,
+      "static_clauses": 971,
+      "attempts": [
+        {
+          "II": 3,
+          "status": "PROVEN_INFEASIBLE",
+          "failure_reason": "FIXED_II_EXHAUSTED",
+          "sat_calls": 1,
+          "mappings_tested": 0,
+          "proven_ra_failures": 0,
+          "cut_sizes": [],
+          "extra_clauses": 253
+        },
+        {
+          "II": 4,
+          "status": "PROVEN_FEASIBLE",
+          "failure_reason": null,
+          "sat_calls": 1,
+          "mappings_tested": 1,
+          "proven_ra_failures": 0,
+          "cut_sizes": [],
+          "extra_clauses": 718
+        }
+      ]
+    },
+    {
+      "case": "fanout_recurrence_r1",
+      "mode": "RA-0",
+      "zero_register_constraints": false,
+      "status": "PROVEN_FEASIBLE",
+      "minimum_ii": 4,
+      "min_ii_time_seconds": 0.0016456669836770743,
+      "sat_calls": 8,
+      "ra_calls": 7,
+      "proven_ra_failures": 6,
+      "cuts": 6,
+      "avg_cut_length": 6,
+      "static_clauses": 0,
+      "attempts": [
+        {
+          "II": 3,
+          "status": "PROVEN_INFEASIBLE",
+          "failure_reason": "FIXED_II_EXHAUSTED",
+          "sat_calls": 1,
+          "mappings_tested": 0,
+          "proven_ra_failures": 0,
+          "cut_sizes": [],
+          "extra_clauses": 0
+        },
+        {
+          "II": 4,
+          "status": "PROVEN_FEASIBLE",
+          "failure_reason": null,
+          "sat_calls": 7,
+          "mappings_tested": 7,
+          "proven_ra_failures": 6,
+          "cut_sizes": [
+            6,
+            6,
+            6,
+            6,
+            6,
+            6
+          ],
+          "extra_clauses": 0
+        }
+      ]
+    },
+    {
+      "case": "fanout_recurrence_r1",
+      "mode": "RA-1",
+      "zero_register_constraints": false,
+      "status": "PROVEN_FEASIBLE",
+      "minimum_ii": 4,
+      "min_ii_time_seconds": 0.001569083979120478,
+      "sat_calls": 6,
+      "ra_calls": 5,
+      "proven_ra_failures": 4,
+      "cuts": 4,
+      "avg_cut_length": 4,
+      "static_clauses": 0,
+      "attempts": [
+        {
+          "II": 3,
+          "status": "PROVEN_INFEASIBLE",
+          "failure_reason": "FIXED_II_EXHAUSTED",
+          "sat_calls": 1,
+          "mappings_tested": 0,
+          "proven_ra_failures": 0,
+          "cut_sizes": [],
+          "extra_clauses": 0
+        },
+        {
+          "II": 4,
+          "status": "PROVEN_FEASIBLE",
+          "failure_reason": null,
+          "sat_calls": 5,
+          "mappings_tested": 5,
+          "proven_ra_failures": 4,
+          "cut_sizes": [
+            4,
+            4,
+            4,
+            4
+          ],
+          "extra_clauses": 0
+        }
+      ]
+    },
+    {
+      "case": "fanout_recurrence_r1",
+      "mode": "RA-2",
+      "zero_register_constraints": false,
+      "status": "PROVEN_FEASIBLE",
+      "minimum_ii": 4,
+      "min_ii_time_seconds": 0.0015157079906202853,
+      "sat_calls": 6,
+      "ra_calls": 5,
+      "proven_ra_failures": 4,
+      "cuts": 4,
+      "avg_cut_length": 3.5,
+      "static_clauses": 0,
+      "attempts": [
+        {
+          "II": 3,
+          "status": "PROVEN_INFEASIBLE",
+          "failure_reason": "FIXED_II_EXHAUSTED",
+          "sat_calls": 1,
+          "mappings_tested": 0,
+          "proven_ra_failures": 0,
+          "cut_sizes": [],
+          "extra_clauses": 0
+        },
+        {
+          "II": 4,
+          "status": "PROVEN_FEASIBLE",
+          "failure_reason": null,
+          "sat_calls": 5,
+          "mappings_tested": 5,
+          "proven_ra_failures": 4,
+          "cut_sizes": [
+            4,
+            3,
+            3,
+            4
+          ],
+          "extra_clauses": 0
+        }
+      ]
+    },
+    {
+      "case": "cyclic_pressure_r2",
+      "mode": "RA-0",
+      "zero_register_constraints": false,
+      "status": "PROVEN_FEASIBLE",
+      "minimum_ii": 5,
+      "min_ii_time_seconds": 0.005829791014548391,
+      "sat_calls": 29,
+      "ra_calls": 28,
+      "proven_ra_failures": 27,
+      "cuts": 27,
+      "avg_cut_length": 7,
+      "static_clauses": 0,
+      "attempts": [
+        {
+          "II": 4,
+          "status": "PROVEN_INFEASIBLE",
+          "failure_reason": "FIXED_II_EXHAUSTED",
+          "sat_calls": 1,
+          "mappings_tested": 0,
+          "proven_ra_failures": 0,
+          "cut_sizes": [],
+          "extra_clauses": 0
+        },
+        {
+          "II": 5,
+          "status": "PROVEN_FEASIBLE",
+          "failure_reason": null,
+          "sat_calls": 28,
+          "mappings_tested": 28,
+          "proven_ra_failures": 27,
+          "cut_sizes": [
+            7,
+            7,
+            7,
+            7,
+            7,
+            7,
+            7,
+            7,
+            7,
+            7,
+            7,
+            7,
+            7,
+            7,
+            7,
+            7,
+            7,
+            7,
+            7,
+            7,
+            7,
+            7,
+            7,
+            7,
+            7,
+            7,
+            7
+          ],
+          "extra_clauses": 0
+        }
+      ]
+    },
+    {
+      "case": "cyclic_pressure_r2",
+      "mode": "RA-1",
+      "zero_register_constraints": false,
+      "status": "PROVEN_FEASIBLE",
+      "minimum_ii": 5,
+      "min_ii_time_seconds": 0.004092832998139784,
+      "sat_calls": 7,
+      "ra_calls": 6,
+      "proven_ra_failures": 5,
+      "cuts": 5,
+      "avg_cut_length": 5,
+      "static_clauses": 0,
+      "attempts": [
+        {
+          "II": 4,
+          "status": "PROVEN_INFEASIBLE",
+          "failure_reason": "FIXED_II_EXHAUSTED",
+          "sat_calls": 1,
+          "mappings_tested": 0,
+          "proven_ra_failures": 0,
+          "cut_sizes": [],
+          "extra_clauses": 0
+        },
+        {
+          "II": 5,
+          "status": "PROVEN_FEASIBLE",
+          "failure_reason": null,
+          "sat_calls": 6,
+          "mappings_tested": 6,
+          "proven_ra_failures": 5,
+          "cut_sizes": [
+            5,
+            5,
+            5,
+            5,
+            5
+          ],
+          "extra_clauses": 0
+        }
+      ]
+    },
+    {
+      "case": "cyclic_pressure_r2",
+      "mode": "RA-2",
+      "zero_register_constraints": false,
+      "status": "PROVEN_FEASIBLE",
+      "minimum_ii": 5,
+      "min_ii_time_seconds": 0.003827708016615361,
+      "sat_calls": 9,
+      "ra_calls": 8,
+      "proven_ra_failures": 7,
+      "cuts": 7,
+      "avg_cut_length": 4.857142857142857,
+      "static_clauses": 0,
+      "attempts": [
+        {
+          "II": 4,
+          "status": "PROVEN_INFEASIBLE",
+          "failure_reason": "FIXED_II_EXHAUSTED",
+          "sat_calls": 1,
+          "mappings_tested": 0,
+          "proven_ra_failures": 0,
+          "cut_sizes": [],
+          "extra_clauses": 0
+        },
+        {
+          "II": 5,
+          "status": "PROVEN_FEASIBLE",
+          "failure_reason": null,
+          "sat_calls": 8,
+          "mappings_tested": 8,
+          "proven_ra_failures": 7,
+          "cut_sizes": [
+            5,
+            5,
+            5,
+            4,
+            5,
+            5,
+            5
+          ],
+          "extra_clauses": 0
+        }
+      ]
+    },
+    {
+      "case": "long_live_fanout_r2",
+      "mode": "RA-0",
+      "zero_register_constraints": false,
+      "status": "PROVEN_FEASIBLE",
+      "minimum_ii": 6,
+      "min_ii_time_seconds": 0.018413374986266717,
+      "sat_calls": 15,
+      "ra_calls": 13,
+      "proven_ra_failures": 12,
+      "cuts": 12,
+      "avg_cut_length": 7,
+      "static_clauses": 0,
+      "attempts": [
+        {
+          "II": 4,
+          "status": "PROVEN_INFEASIBLE",
+          "failure_reason": "FIXED_II_EXHAUSTED",
+          "sat_calls": 1,
+          "mappings_tested": 0,
+          "proven_ra_failures": 0,
+          "cut_sizes": [],
+          "extra_clauses": 0
+        },
+        {
+          "II": 5,
+          "status": "PROVEN_INFEASIBLE",
+          "failure_reason": "FIXED_II_EXHAUSTED",
+          "sat_calls": 1,
+          "mappings_tested": 0,
+          "proven_ra_failures": 0,
+          "cut_sizes": [],
+          "extra_clauses": 0
+        },
+        {
+          "II": 6,
+          "status": "PROVEN_FEASIBLE",
+          "failure_reason": null,
+          "sat_calls": 13,
+          "mappings_tested": 13,
+          "proven_ra_failures": 12,
+          "cut_sizes": [
+            7,
+            7,
+            7,
+            7,
+            7,
+            7,
+            7,
+            7,
+            7,
+            7,
+            7,
+            7
+          ],
+          "extra_clauses": 0
+        }
+      ]
+    },
+    {
+      "case": "long_live_fanout_r2",
+      "mode": "RA-1",
+      "zero_register_constraints": false,
+      "status": "PROVEN_FEASIBLE",
+      "minimum_ii": 6,
+      "min_ii_time_seconds": 0.011649166990537196,
+      "sat_calls": 10,
+      "ra_calls": 8,
+      "proven_ra_failures": 7,
+      "cuts": 7,
+      "avg_cut_length": 6,
+      "static_clauses": 0,
+      "attempts": [
+        {
+          "II": 4,
+          "status": "PROVEN_INFEASIBLE",
+          "failure_reason": "FIXED_II_EXHAUSTED",
+          "sat_calls": 1,
+          "mappings_tested": 0,
+          "proven_ra_failures": 0,
+          "cut_sizes": [],
+          "extra_clauses": 0
+        },
+        {
+          "II": 5,
+          "status": "PROVEN_INFEASIBLE",
+          "failure_reason": "FIXED_II_EXHAUSTED",
+          "sat_calls": 1,
+          "mappings_tested": 0,
+          "proven_ra_failures": 0,
+          "cut_sizes": [],
+          "extra_clauses": 0
+        },
+        {
+          "II": 6,
+          "status": "PROVEN_FEASIBLE",
+          "failure_reason": null,
+          "sat_calls": 8,
+          "mappings_tested": 8,
+          "proven_ra_failures": 7,
+          "cut_sizes": [
+            6,
+            6,
+            6,
+            6,
+            6,
+            6,
+            6
+          ],
+          "extra_clauses": 0
+        }
+      ]
+    },
+    {
+      "case": "long_live_fanout_r2",
+      "mode": "RA-2",
+      "zero_register_constraints": false,
+      "status": "PROVEN_FEASIBLE",
+      "minimum_ii": 6,
+      "min_ii_time_seconds": 0.013510791002772748,
+      "sat_calls": 7,
+      "ra_calls": 5,
+      "proven_ra_failures": 4,
+      "cuts": 4,
+      "avg_cut_length": 5,
+      "static_clauses": 0,
+      "attempts": [
+        {
+          "II": 4,
+          "status": "PROVEN_INFEASIBLE",
+          "failure_reason": "FIXED_II_EXHAUSTED",
+          "sat_calls": 1,
+          "mappings_tested": 0,
+          "proven_ra_failures": 0,
+          "cut_sizes": [],
+          "extra_clauses": 0
+        },
+        {
+          "II": 5,
+          "status": "PROVEN_INFEASIBLE",
+          "failure_reason": "FIXED_II_EXHAUSTED",
+          "sat_calls": 1,
+          "mappings_tested": 0,
+          "proven_ra_failures": 0,
+          "cut_sizes": [],
+          "extra_clauses": 0
+        },
+        {
+          "II": 6,
+          "status": "PROVEN_FEASIBLE",
+          "failure_reason": null,
+          "sat_calls": 5,
+          "mappings_tested": 5,
+          "proven_ra_failures": 4,
+          "cut_sizes": [
+            5,
+            5,
+            5,
+            5
+          ],
+          "extra_clauses": 0
+        }
+      ]
+    }
+  ]
+}
