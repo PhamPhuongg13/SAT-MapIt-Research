@@ -1,0 +1,27 @@
+{
+  "deterministic_case_count": 17,
+  "differential_cases": [
+    "sparse_disconnected",
+    "boundary_ii",
+    "high_distance"
+  ],
+  "differential_targets": [
+    "O0",
+    "O6",
+    "O9",
+    "O10"
+  ],
+  "execution": {
+    "checks_completed": [
+      "python3 -m py_compile src/cgra_diff_oracle_o28_o29.py tests/minimum_ii/test_overnight_o28_o29.py"
+    ],
+    "counterexamples": [],
+    "pytest_command": "python3 -m pytest -q tests/minimum_ii/test_overnight_o28_o29.py",
+    "reason": "pytest, python-sat, and z3-solver are absent; uv dependency fetch failed because DNS/network access to PyPI is unavailable.",
+    "status": "BLOCKED_ENVIRONMENT"
+  },
+  "oracle": "src.cgra_diff_oracle_o28_o29",
+  "pinned_sha": "8e8a005b9eb93600a111c5a691681629beb6fe95",
+  "seed": 28029,
+  "work_package": "E1-O28-O29"
+}
