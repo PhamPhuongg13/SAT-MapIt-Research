@@ -4,7 +4,7 @@
   "parent_checkpoint_sha": "8f6b67ea21f5126822092db3d26e23dd75e0a5ec",
   "started_utc": "2026-12-15T16:56:21Z",
   "budget_hours": 8,
-  "status": "WAVE_0_INITIALIZED",
+  "status": "COMPLETED_READY_FOR_MORNING_REVIEW",
   "vm_status": "TERMINATED",
   "routing": {
     "codex_model": "gpt-6.2-sol",
