@@ -1,0 +1,67 @@
+{
+  "baseline_sha": "90045c9b5270158c9afa891e82bba0974b3e9d61",
+  "model": "M_abstract A1",
+  "registers": 4,
+  "solver": "g3",
+  "max_ii": {
+    "sha11": 12,
+    "long_pres_16": 10,
+    "scale_24": 12
+  },
+  "worker_cap_s": 60,
+  "python": "3.15.2",
+  "platform": "macOS-14.8.1-arm64-arm-64bit-Mach-O",
+  "sha11_input_sha256": {
+    "sha11_constants": "3dfdd33f866e6812a86f8557c4d9009068d3af2c98153f447528d9b6db676c2e",
+    "sha11_edges": "204d425bb4ad2cd6eb791d1da05d2e15da39c5b1c6bb625e966fc382b7f00239",
+    "sha11_livein_edges": "44468827d08489c93780f1c5da8e521f1e972322e8f8396d07fdf0c3f60eb061",
+    "sha11_liveinnodes": "a5e7f964ef04332a9219c59b975aa1cb0dea269d6078e8b55aa52dedcb39bcfb",
+    "sha11_liveout_edges": "a8f08a665d974cf2299c32cde210122a56277a312c658bef2ffec189e7c9c363",
+    "sha11_liveoutnodes": "df3191503bbc1f0d9751011233d16da64e3011885a43d1847936993a3661dc02",
+    "sha11_nodes": "513f5680611b3e1f210b837e4bf7bf2e3a652d87c7bd605f75da0d11d04b4d3b"
+  },
+  "results": [
+    {
+      "case": "sha11",
+      "variant": "O6",
+      "status": "PROVEN_FEASIBLE",
+      "minimum_ii": 8,
+      "total_s": 0.2604224999959115
+    },
+    {
+      "case": "sha11",
+      "variant": "WP08+WP10+WP11",
+      "status": "PROVEN_FEASIBLE",
+      "minimum_ii": 8,
+      "total_s": 0.022820417012553662
+    },
+    {
+      "case": "long_pres_16",
+      "variant": "O6",
+      "status": "PROVEN_FEASIBLE",
+      "minimum_ii": 6,
+      "total_s": 0.024119833018630743
+    },
+    {
+      "case": "long_pres_16",
+      "variant": "WP08+WP10+WP11",
+      "status": "PROVEN_FEASIBLE",
+      "minimum_ii": 6,
+      "total_s": 0.0061280000081751496
+    },
+    {
+      "case": "scale_24",
+      "variant": "O6",
+      "status": "PROVEN_FEASIBLE",
+      "minimum_ii": 9,
+      "total_s": 1.220820166025078
+    },
+    {
+      "case": "scale_24",
+      "variant": "WP08+WP10+WP11",
+      "status": "WALL_TIMEOUT",
+      "minimum_ii": null,
+      "total_s": 60
+    }
+  ]
+}
