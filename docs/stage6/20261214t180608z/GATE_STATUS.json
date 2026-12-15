@@ -1,8 +1,15 @@
 {
-  "status": "READY_FOR_FINAL_AUDIT",
+  "status": "PARTIAL_COMPLETION",
   "vm_status": "TERMINATED",
   "v2_trials_completed": 270,
   "v2_trials_total": 270,
   "v3_suite_completed": 51,
-  "codex_v3_core_audit": "PASS"
+  "codex_v3_core_audit": "PASS",
+  "open_items": [
+    "HIGH-01: 81/115 directions UNIT_OR_ORACLE_ONLY",
+    "MEDIUM-02: experiments/*.md ~1.4KB, not 25-section depth",
+    "MEDIUM-03: literature not verified against sources",
+    "Adaptive RecMII not evaluated",
+    "L01-L03 PHYSICAL_PARTIAL; I02/I04 Z3 fallback"
+  ]
 }
