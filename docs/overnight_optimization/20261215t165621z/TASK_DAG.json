@@ -1,0 +1,24 @@
+{
+  "wave_0": [
+    "PREFLIGHT",
+    "SCAFFOLD"
+  ],
+  "wave_1": [
+    "C01_AUX_ID_AND_PROFILE",
+    "C02_O4_O5_O6_COMPACT",
+    "C03_O3_RANGE_SUPPORT",
+    "C04_O1_O2_BITSET_INDEX"
+  ],
+  "wave_2_3": [
+    "C05_O7_O11",
+    "C06_O8_HALL_FILTER",
+    "C07_O10_RA_CORE",
+    "H01_O9_PROGRESSIVE_CEGAR"
+  ],
+  "wave_4_5": [
+    "COMBINATION_SCREEN",
+    "CGRA_CGROUP_CONFIRM",
+    "C11_INDEPENDENT_AUDIT",
+    "MORNING_REPORT"
+  ]
+}

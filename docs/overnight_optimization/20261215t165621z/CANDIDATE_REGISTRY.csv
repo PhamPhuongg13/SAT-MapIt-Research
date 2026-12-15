@@ -1,0 +1,15 @@
+id,candidate,parent_sha,impl_path,proof_status,test_status,benchmark_status,final_verdict
+O0,Frozen V3 Eager (+ V2 All ref),8f6b67ea21f5126822092db3d26e23dd75e0a5ec,src/cgra_v3_research.py:policy_override=always_eager,VERIFIED,PASS,BASELINE,FROZEN_REFERENCE
+O1,Bitset Arc Consistency,8f6b67ea21f5126822092db3d26e23dd75e0a5ec,src/cgra_bitset_ac_o12.py,PENDING,PENDING,PENDING,QUEUED_WAVE1
+O2,Shared Compatibility Index,8f6b67ea21f5126822092db3d26e23dd75e0a5ec,src/cgra_bitset_ac_o12.py,PENDING,PENDING,PENDING,QUEUED_WAVE1
+O3,Range Support Encoding,8f6b67ea21f5126822092db3d26e23dd75e0a5ec,src/cgra_range_support_o3.py,PENDING,PENDING,PENDING,QUEUED_WAVE1
+O4,PE/Time Channeling,8f6b67ea21f5126822092db3d26e23dd75e0a5ec,src/cgra_compact_o456.py,PENDING,PENDING,PENDING,QUEUED_WAVE1
+O5,Order-based Timing,8f6b67ea21f5126822092db3d26e23dd75e0a5ec,src/cgra_compact_o456.py,PENDING,PENDING,PENDING,QUEUED_WAVE1
+O6,Threshold Preservation,8f6b67ea21f5126822092db3d26e23dd75e0a5ec,src/cgra_compact_o456.py,PENDING,PENDING,PENDING,QUEUED_WAVE1
+O7,Shared C2/Occupancy,8f6b67ea21f5126822092db3d26e23dd75e0a5ec,src/cgra_shared_occ_o7.py,PENDING,PENDING,PENDING,QUEUED_WAVE2
+O8,Hall Domain Filtering,8f6b67ea21f5126822092db3d26e23dd75e0a5ec,src/cgra_hall_filter_o8.py,PENDING,PENDING,PENDING,QUEUED_WAVE2
+O9,Progressive Hybrid CEGAR,8f6b67ea21f5126822092db3d26e23dd75e0a5ec,src/cgra_progressive_cegar_o9.py,PENDING,PENDING,PENDING,QUEUED_WAVE2
+O10,Certified RA Optimization,8f6b67ea21f5126822092db3d26e23dd75e0a5ec,src/cgra_ra_core_o10.py,PENDING,PENDING,PENDING,QUEUED_WAVE2
+O11,Factored Placement,8f6b67ea21f5126822092db3d26e23dd75e0a5ec,src/cgra_factored_o11.py,PENDING,PENDING,PENDING,QUEUED_WAVE2
+O12,Native Encoding / Solver Opt,8f6b67ea21f5126822092db3d26e23dd75e0a5ec,src/cgra_native_o12.py,PENDING,PENDING,PENDING,QUEUED_WAVE3
+O13,Temporal-assisted Joint SAT,8f6b67ea21f5126822092db3d26e23dd75e0a5ec,src/cgra_temporal_o13.py,PENDING,PENDING,PENDING,QUEUED_WAVE3

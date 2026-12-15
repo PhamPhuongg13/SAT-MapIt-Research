@@ -1,0 +1,2 @@
+issue_id,severity,component,description,affects_v2_270,status,evidence_path
+CORR-01,P0_HIGH,run_focused_ablation.py / aux_id,Tight+Symmetry and Tight+S1 turned SAT into UNSAT in §5.2 ablation; suspected len(vi)+1 sparse primary ID collision,TO_VERIFY,OPEN_WAVE1_C01,

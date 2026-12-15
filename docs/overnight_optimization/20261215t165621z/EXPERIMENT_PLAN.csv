@@ -1,0 +1,6 @@
+tier,benchmark_set,contract,metrics,status
+Tier0,tiny_2_6_nodes_exhaustive,A0+A1,"projection_equiv,sat_unsat,ra_feasibility",PLANNED
+Tier1,6_std_kernels_18_cfg,"A0,A1_R4,A1_R10","ii,wall_s,peak_mib,validator",PLANNED
+Tier2,sha11_long_pres_encoding_stress,"A0,A1_R4,A1_R10","vars,clauses,literals,encode_s,solve_s,peak_mib",PLANNED
+Tier3,scale_24_hard_sat_unsat,A1_R4,"ii,wall_s,timeout,conflicts",PLANNED
+Tier4,ra_stress_r0_r1_fanout,"A1_R0,R1","ra_calls,cuts,cut_len,min_ii_s",PLANNED

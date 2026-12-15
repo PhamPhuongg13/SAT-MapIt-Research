@@ -1,0 +1,23 @@
+{
+  "campaign_id": "20261215t165621z",
+  "branch": "agy/overnight-opt-20261215",
+  "parent_checkpoint_sha": "8f6b67ea21f5126822092db3d26e23dd75e0a5ec",
+  "started_utc": "2026-12-15T16:56:21Z",
+  "budget_hours": 8,
+  "status": "WAVE_0_INITIALIZED",
+  "vm_status": "TERMINATED",
+  "routing": {
+    "codex_model": "gpt-6.2-sol",
+    "codex_effort": "low",
+    "orchestrator": "neon_low",
+    "executor": "hydrogen_medium",
+    "devin": "DISABLED"
+  },
+  "frozen_references": [
+    "v2_all",
+    "v3_eager",
+    "v3_interval",
+    "v3_lazy",
+    "v3_adaptive"
+  ]
+}
