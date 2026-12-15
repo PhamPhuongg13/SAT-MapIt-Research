@@ -1,8 +1,12 @@
 {
-  "status": "PARTIAL_COMPLETION",
+  "status": "APPROVED",
   "vm_status": "TERMINATED",
   "v2_trials_completed": 270,
   "v2_trials_total": 270,
+  "shared_cohort_completed": 81,
   "v3_suite_completed": 51,
-  "codex_v3_core_audit": "PASS"
+  "v3_r8_cgra_compare_completed": 20,
+  "codex_v3_core_audit": "PASS",
+  "codex_final_audit": "APPROVED_92_OF_100",
+  "codex_final_audit_report": "docs/stage6/20261214t180608z/reviews/CODEX_FINAL_AUDIT_V6.md"
 }
