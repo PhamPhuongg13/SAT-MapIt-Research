@@ -170,6 +170,24 @@ def test_A06_decompose_dfg_exact_oracle():
             assert ok, reasons
 
 
+def test_A06_aw_h01_two_component_separator_horizon_mod_ii():
+    """Regression for AW-H01: folded sep_cyc != abs_t % II when horizon % II != 0."""
+    nodes = (0, 1, 2, 3, 4, 5, 10, 11, 6, 7, 8, 9)
+    edges = (
+        (0, 1, 0), (1, 2, 0), (2, 0, 1), (3, 4, 0), (4, 5, 0), (5, 3, 1),
+        (10, 11, 0), (11, 5, 0), (5, 10, 1), (0, 4, 0), (4, 2, 0), (10, 4, 0),
+        (8, 7, 0), (7, 6, 0), (6, 8, 1), (8, 9, 0), (9, 8, 1),
+    )
+    conns = {0: {1}, 1: {0, 2, 3}, 2: {0}, 3: {1, 2}}
+    ref = solve_fixed_ii(nodes, edges, conns, 3)
+    dec_no_sep = decompose_dfg_exact(nodes, edges, conns, 3, use_separators=False)
+    dec_sep = decompose_dfg_exact(nodes, edges, conns, 3, use_separators=True)
+    assert ref["sat"] is True
+    assert dec_no_sep["sat"] is True
+    assert dec_sep["sat"] is True
+    assert validate_mapping(nodes, edges, conns, 3, dec_sep["mapping"])[0]
+
+
 def test_A07_cluster_dfg_heuristic():
     nodes = ["A", "B", "C", "D"]
     edges = [("A", "B", 0), ("B", "C", 0), ("C", "D", 0)]

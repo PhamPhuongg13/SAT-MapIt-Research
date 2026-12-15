@@ -11,9 +11,11 @@ from pysat.solvers import Solver
 import z3
 
 from src.cgra_a_wave3_stage6 import (
+    _bounded_hop_time_domains,
     _build_joint_sat_ra_cnf,
     _build_no_sym_cnf,
     _decode_and_verify_ra,
+    _shortest_hop_distances,
     find_multihop_spacetime_routes,
     solve_sat_routing_bounded,
 )
@@ -189,6 +191,7 @@ def solve_milp_fixed_ii(nodes, edges, connections, II):
     nodes, edges = _checked_graph(nodes, edges)
     connections = _checked_connections(connections)
     has_scipy = _has_package("scipy")
+    backend = "Z3_MILP_FALLBACK"
 
     if not nodes:
         return {
@@ -196,7 +199,7 @@ def solve_milp_fixed_ii(nodes, edges, connections, II):
             "II": II,
             "mapping": {},
             "scipy_installed": has_scipy,
-            "backend": "SCIPY_MILP" if has_scipy else "Z3_MILP_FALLBACK",
+            "backend": backend,
             "elapsed_s": perf_counter() - started,
         }
 
@@ -207,7 +210,7 @@ def solve_milp_fixed_ii(nodes, edges, connections, II):
             "II": II,
             "mapping": None,
             "scipy_installed": has_scipy,
-            "backend": "SCIPY_MILP" if has_scipy else "Z3_MILP_FALLBACK",
+            "backend": backend,
             "elapsed_s": perf_counter() - started,
         }
 
@@ -222,14 +225,9 @@ def solve_milp_fixed_ii(nodes, edges, connections, II):
             "II": II,
             "mapping": None,
             "scipy_installed": has_scipy,
-            "backend": "SCIPY_MILP" if has_scipy else "Z3_MILP_FALLBACK",
+            "backend": backend,
             "elapsed_s": perf_counter() - started,
         }
-
-    if has_scipy:  # pragma: no cover - scipy not installed in this venv
-        backend = "SCIPY_MILP"
-    else:
-        backend = "Z3_MILP_FALLBACK"
 
     solver = z3.Solver()
     x = {lit: z3.Int(f"x_{lit}") for lit in var_info}
@@ -493,7 +491,7 @@ def solve_cpsat_fixed_ii(nodes, edges, connections, II):
     nodes, edges = _checked_graph(nodes, edges)
     connections = _checked_connections(connections)
     has_ortools = _has_package("ortools")
-    backend = "ORTOOLS_CPSAT" if has_ortools else "Z3_PB_CP_FALLBACK"
+    backend = "Z3_PB_CP_FALLBACK"
 
     if not nodes:
         return {
@@ -1307,7 +1305,7 @@ def solve_multicycle_ops(nodes, edges, connections, node_durations, pipelined, I
             if w == u or w == v:
                 continue
             dw = node_durations[w]
-            for step in range(du, II + du - 1):
+            for step in range(du - 1, II + du - 1):
                 solver.add(
                     z3.Implies(
                         z3.And(pe_v[u] != pe_v[v], delta > step, pe_v[w] == pe_v[u]),
@@ -1607,55 +1605,38 @@ def minimize_routing_hops(nodes, edges, connections, II, max_hops=2, *, solver_n
     if not nodes:
         return {"status": STATUS_PROVEN_FEASIBLE, "II": II, "min_hops": 0, "mapping": {}, "routes": {}}
 
-    # Bellman-Ford cycle check for relaxed max_hops * II
-    diff_edges = []
-    for u, v, d in edges:
-        diff_edges.append((u, v, (max_hops - d) * II))
-        diff_edges.append((v, u, d * II - 1))
-    pot = {u: 0 for u in nodes}
-    for step in range(len(nodes)):
-        changed = False
-        for src, dst, w in diff_edges:
-            if pot[src] + w < pot[dst]:
-                pot[dst] = pot[src] + w
-                changed = True
-        if not changed:
-            break
-        if step == len(nodes) - 1:
-            return {"status": STATUS_PROVEN_INFEASIBLE, "II": II, "min_hops": None, "mapping": None, "routes": None}
+    domains, _ = _bounded_hop_time_domains(nodes, edges, II, max_hops)
+    if domains is None:
+        return {"status": STATUS_PROVEN_INFEASIBLE, "II": II, "min_hops": None, "mapping": None, "routes": None}
 
+    all_dists = _shortest_hop_distances(connections)
     dists = {
-        src: {
-            dst: d for dst, d in _bfs_dists(connections, src).items() if d <= max_hops
-        }
-        for src in connections
+        src: {dst: d for dst, d in dmap.items() if d <= max_hops}
+        for src, dmap in all_dists.items()
     }
 
     best = None
-    # Iterative search via Z3/PySAT: encode exact placement + hop cost <= B
     pes = sorted(connections)
-    max_step = max((max(abs(1 - d * II), abs((max_hops - d) * II)) for _, _, d in edges), default=0)
-    horizon = max(II, min(2 * max(0, len(nodes) - 1) * max_step + II, len(nodes) * max_hops * II + 2 * II))
 
     nxt = 1
     x = {}
     info_map = {}
     for u in nodes:
         for pe in pes:
-            for t in range(horizon):
+            for t in domains[u]:
                 x[(u, pe, t)] = nxt
                 info_map[nxt] = (u, pe, t)
                 nxt += 1
 
     clauses = []
     for u in nodes:
-        u_lits = [x[(u, pe, t)] for pe in pes for t in range(horizon)]
+        u_lits = [x[(u, pe, t)] for pe in pes for t in domains[u]]
         clauses.append(u_lits)
         amo_gen, nxt = iter_amo_clauses(u_lits, nxt, mode="hybrid", threshold=6)
         clauses.extend(amo_gen)
     for pe in pes:
         for cyc in range(II):
-            slot_lits = [x[(u, pe, t)] for u in nodes for t in range(cyc, horizon, II)]
+            slot_lits = [x[(u, pe, t)] for u in nodes for t in domains[u] if t % II == cyc]
             if len(slot_lits) >= 2:
                 amo_gen, nxt = iter_amo_clauses(slot_lits, nxt, mode="hybrid", threshold=6)
                 clauses.extend(amo_gen)
@@ -1665,13 +1646,13 @@ def minimize_routing_hops(nodes, edges, connections, II, max_hops=2, *, solver_n
     edge_hop_weights = []
     for u, v, d in edges:
         for pe_u in pes:
-            for t_u in range(horizon):
+            for t_u in domains[u]:
                 lu = x[(u, pe_u, t_u)]
                 allowed = []
                 for pe_v, hd in dists[pe_u].items():
                     min_delta = max(1, hd)
                     max_delta = max_hops * II
-                    for t_v in range(horizon):
+                    for t_v in domains[v]:
                         delta = t_v + d * II - t_u
                         if min_delta <= delta <= max_delta:
                             lv = x[(v, pe_v, t_v)]
@@ -1702,8 +1683,18 @@ def minimize_routing_hops(nodes, edges, connections, II, max_hops=2, *, solver_n
             model = set(solver.get_model())
             selected = [v for v in info_map if v in model]
             mapping = {info_map[v][0]: (info_map[v][1], info_map[v][2]) for v in selected}
-            routed = find_multihop_spacetime_routes(mapping, edges, connections, II, max_hops=max_hops)
+            routed = find_multihop_spacetime_routes(
+                mapping, edges, connections, II, max_hops=max_hops, optimize_hops=True
+            )
             if not routed["feasible"]:
+                if not routed.get("complete", True):
+                    return {
+                        "status": STATUS_UNKNOWN,
+                        "II": II,
+                        "min_hops": best["min_hops"] if best else None,
+                        "mapping": best["mapping"] if best else None,
+                        "routes": best["routes"] if best else None,
+                    }
                 solver.add_clause([-v for v in selected])
                 continue
             hops = routed["total_hops"]
@@ -1711,6 +1702,14 @@ def minimize_routing_hops(nodes, edges, connections, II, max_hops=2, *, solver_n
                 best = {"min_hops": hops, "mapping": mapping, "routes": routed["routes"]}
             if hops == 0:
                 break
+            if not routed.get("complete", True):
+                return {
+                    "status": STATUS_UNKNOWN,
+                    "II": II,
+                    "min_hops": best["min_hops"],
+                    "mapping": best["mapping"],
+                    "routes": best["routes"],
+                }
             # Block current mapping and tighten lower-bound sum of edge shortest-path hops <= hops - 1
             solver.add_clause([-v for v in selected])
             if len(hop_proxies) > hops - 1:
@@ -1728,18 +1727,6 @@ def minimize_routing_hops(nodes, edges, connections, II, max_hops=2, *, solver_n
         "mapping": best["mapping"],
         "routes": best["routes"],
     }
-
-
-def _bfs_dists(connections, start):
-    dist = {start: 0}
-    q = deque([start])
-    while q:
-        u = q.popleft()
-        for v in connections[u]:
-            if v not in dist:
-                dist[v] = dist[u] + 1
-                q.append(v)
-    return dist
 
 
 def solve_lexicographic_multi_obj(nodes, edges, connections, min_ii, max_ii, max_r=10):

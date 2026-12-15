@@ -8,6 +8,8 @@ from pysat.card import CardEnc
 from pysat.solvers import Solver
 
 from src.cgra_domain_stage6 import (
+    _dijkstra,
+    _weak_components,
     build_sparse_placements,
     symmetry_anchor_candidates,
     tight_offset_time_domains,
@@ -1267,7 +1269,251 @@ def _find_edge_spacetime_path(
     return None
 
 
-def find_multihop_spacetime_routes(mapping, edges, connections, II, max_hops=3):
+def _bounded_hop_time_domains(nodes, edges, II, max_hops):
+    """Compute exact component-relative time domains for bounded-hop delay ``1..max_hops*II``."""
+    if max_hops == 1:
+        domains, horizon, _ = tight_offset_time_domains(nodes, edges, II)
+        return domains, horizon
+    if not nodes:
+        return {}, 0
+
+    components = _weak_components(nodes, edges)
+    node_to_comp = {node: idx for idx, comp in enumerate(components) for node in comp}
+    comp_edges = [[] for _ in components]
+    for edge in edges:
+        comp_edges[node_to_comp[edge[0]]].append(edge)
+
+    domains = {}
+    for idx, comp in enumerate(components):
+        diff_edges = []
+        has_zero_incoming = set()
+        for src, dst, d in comp_edges[idx]:
+            diff_edges.append((src, dst, (max_hops - d) * II))
+            diff_edges.append((dst, src, d * II - 1))
+            if d == 0 and src != dst:
+                has_zero_incoming.add(dst)
+
+        potentials = {node: 0 for node in comp}
+        size = len(comp)
+        for step in range(size):
+            changed = False
+            for src, dst, w in diff_edges:
+                if potentials[src] + w < potentials[dst]:
+                    potentials[dst] = potentials[src] + w
+                    changed = True
+            if not changed:
+                break
+            if step == size - 1:
+                return None, 0
+
+        fwd_adj = {node: [] for node in comp}
+        rev_adj = {node: [] for node in comp}
+        for src, dst, w in diff_edges:
+            red_w = w + potentials[src] - potentials[dst]
+            fwd_adj[src].append((dst, red_w))
+            rev_adj[dst].append((src, red_w))
+
+        lb, ub = {}, {}
+        for cand in comp:
+            if cand in has_zero_incoming:
+                continue
+            d_from = _dijkstra(comp, fwd_adj, cand, potentials, reverse_sign=1)
+            if any(d_from[u] < 0 for u in comp):
+                continue
+            d_to = _dijkstra(comp, rev_adj, cand, potentials, reverse_sign=-1)
+            for node in comp:
+                cand_lb = max(0, -d_to[node])
+                cand_ub = d_from[node]
+                if node not in lb or cand_lb < lb[node]:
+                    lb[node] = cand_lb
+                if node not in ub or cand_ub > ub[node]:
+                    ub[node] = cand_ub
+
+        phase_slack = 0 if idx == 0 else II - 1
+        for node in comp:
+            domains[node] = range(lb[node], ub[node] + phase_slack + 1)
+
+    horizon = max((dom.stop for dom in domains.values()), default=0)
+    return domains, horizon
+
+
+def _enumerate_single_edge_paths(
+    u, pe_s, t_s, pe_d, t_target, connections, dists, II, max_hops, compute_slots, *, max_paths=512
+):
+    """Enumerate resource-distinct valid space-time paths for one edge ordered by hop count."""
+    delta = t_target - t_s
+    if delta < 1:
+        return [], True
+    min_dist = dists[pe_s].get(pe_d)
+    if min_dist is None or min_dist > max_hops or min_dist > delta:
+        return [], True
+
+    seen_sigs = {}
+    complete = True
+
+    for hop_cap in range(min_dist, min(max_hops, delta) + 1):
+        visited = set()
+        stack = [(pe_s, t_s, 0, [(pe_s, t_s)], frozenset(), frozenset())]
+        while stack:
+            pe, t, hops, path, links, rslots = stack.pop()
+            if t == t_target:
+                if pe == pe_d and hops == hop_cap:
+                    sig = (links, rslots)
+                    if sig not in seen_sigs:
+                        seen_sigs[sig] = (hops, links, rslots, path)
+                        if len(seen_sigs) >= max_paths:
+                            complete = False
+                            break
+                continue
+
+            rem = t_target - t
+            t_next = t + 1
+            rem_after = rem - 1
+            rem_hops = hop_cap - hops
+
+            # Branch 1: wait on current PE (if enough cycles remain for min hops to dest)
+            d_cur = dists[pe].get(pe_d)
+            if d_cur is not None and d_cur <= rem_hops and d_cur <= rem_after:
+                is_final = (t_next == t_target and pe == pe_d)
+                rslot = (pe, t_next % II)
+                if is_final or compute_slots.get(rslot) in (None, u):
+                    nxt_rslots = rslots if is_final else (rslots | {rslot})
+                    state = (pe, t_next, hops, links, nxt_rslots)
+                    if state not in visited:
+                        visited.add(state)
+                        stack.append((pe, t_next, hops, path + [(pe, t_next)], links, nxt_rslots))
+
+            # Branch 2: traverse outgoing link
+            if hops + 1 <= hop_cap:
+                for pe_next in reversed(sorted(connections.get(pe, ()))):
+                    if pe_next == pe:
+                        continue
+                    d_nxt = dists[pe_next].get(pe_d)
+                    if d_nxt is None or d_nxt > rem_hops - 1 or d_nxt > rem_after:
+                        continue
+                    is_final = (t_next == t_target and pe_next == pe_d)
+                    rslot = (pe_next, t_next % II)
+                    if not is_final and compute_slots.get(rslot) not in (None, u):
+                        continue
+                    nxt_rslots = rslots if is_final else (rslots | {rslot})
+                    nxt_links = links | {(pe, pe_next, t % II)}
+                    state = (pe_next, t_next, hops + 1, nxt_links, nxt_rslots)
+                    if state not in visited:
+                        visited.add(state)
+                        stack.append((pe_next, t_next, hops + 1, path + [(pe_next, t_next)], nxt_links, nxt_rslots))
+        if not complete:
+            break
+
+    cands = sorted(seen_sigs.values(), key=lambda c: (c[0], len(c[2]), len(c[1]), c[3]))
+    return cands, complete
+
+
+def _backtrack_route_edges(edges, edge_cands, *, optimize_hops=False, max_steps=50000):
+    """MRV + forward-checking bounded backtracking over multi-edge space-time routes."""
+    num_edges = len(edges)
+    producers = [e[0] for e in edges]
+    router_owner = {}
+    link_owner = {}
+    chosen = [None] * num_edges
+    unassigned = set(range(num_edges))
+    steps = [0]
+    budget_hit = [False]
+    best = [None]  # (total_hops, list_of_paths, route_slot_occupancy)
+
+    def compatible(e_idx, cand):
+        u = producers[e_idx]
+        _, links, rslots, _ = cand
+        for ls in links:
+            entry = link_owner.get(ls)
+            if entry is not None and entry[0] != u:
+                return False
+        for rs in rslots:
+            entry = router_owner.get(rs)
+            if entry is not None and entry[0] != u:
+                return False
+        return True
+
+    def place(e_idx, cand):
+        u = producers[e_idx]
+        _, links, rslots, _ = cand
+        for ls in links:
+            entry = link_owner.get(ls)
+            if entry is None:
+                link_owner[ls] = [u, 1]
+            else:
+                entry[1] += 1
+        for rs in rslots:
+            entry = router_owner.get(rs)
+            if entry is None:
+                router_owner[rs] = [u, 1]
+            else:
+                entry[1] += 1
+
+    def unplace(cand):
+        _, links, rslots, _ = cand
+        for ls in links:
+            entry = link_owner[ls]
+            entry[1] -= 1
+            if entry[1] == 0:
+                del link_owner[ls]
+        for rs in rslots:
+            entry = router_owner[rs]
+            entry[1] -= 1
+            if entry[1] == 0:
+                del router_owner[rs]
+
+    def dfs(cur_hops):
+        if steps[0] >= max_steps:
+            budget_hit[0] = True
+            return False
+        steps[0] += 1
+
+        if not unassigned:
+            paths = [chosen[i][3] for i in range(num_edges)]
+            if best[0] is None or cur_hops < best[0][0]:
+                best[0] = (cur_hops, paths, len(router_owner))
+            return (not optimize_hops) or (cur_hops == 0)
+
+        best_e = None
+        best_cands = None
+        lb_rem = 0
+        for e_idx in unassigned:
+            cands = [c for c in edge_cands[e_idx] if compatible(e_idx, c)]
+            if not cands:
+                return False
+            lb_rem += cands[0][0]
+            if best_cands is None or len(cands) < len(best_cands):
+                best_e = e_idx
+                best_cands = cands
+
+        if optimize_hops and best[0] is not None and cur_hops + lb_rem >= best[0][0]:
+            return False
+
+        unassigned.remove(best_e)
+        min_e_hops = best_cands[0][0]
+        for cand in best_cands:
+            if optimize_hops and best[0] is not None and cur_hops + cand[0] + (lb_rem - min_e_hops) >= best[0][0]:
+                break
+            chosen[best_e] = cand
+            place(best_e, cand)
+            done = dfs(cur_hops + cand[0])
+            unplace(cand)
+            chosen[best_e] = None
+            if done:
+                unassigned.add(best_e)
+                return True
+            if budget_hit[0]:
+                break
+        unassigned.add(best_e)
+        return False
+
+    dfs(0)
+    return best[0], not budget_hit[0]
+
+
+def find_multihop_spacetime_routes(
+    mapping, edges, connections, II, max_hops=3, *, optimize_hops=False, max_search_steps=50000
+):
     """Find collision-free multi-hop space-time routes for a given ``mapping`` (H02, R scope)."""
     _check_int(II, 1, "II")
     _check_int(max_hops, 1, "max_hops")
@@ -1276,45 +1522,100 @@ def find_multihop_spacetime_routes(mapping, edges, connections, II, max_hops=3):
     compute_slots = {}
     for node, (pe, t) in mapping.items():
         if pe not in connections:
-            return {"feasible": False, "routes": None, "reason": f"unknown PE {pe}"}
+            return {"feasible": False, "complete": True, "routes": None, "reason": f"unknown PE {pe}"}
         slot = (pe, t % II)
         if slot in compute_slots:
-            return {"feasible": False, "routes": None, "reason": f"compute collision at {slot}"}
+            return {"feasible": False, "complete": True, "routes": None, "reason": f"compute collision at {slot}"}
         compute_slots[slot] = node
 
-    router_slot_owner = {}
-    link_slot_owner = {}
-    routes = {}
-    total_hops = 0
+    if not edges:
+        return {
+            "feasible": True,
+            "complete": True,
+            "routes": {},
+            "total_hops": 0,
+            "route_slot_occupancy": 0,
+        }
 
+    # Fast greedy pass when any valid routing suffices
+    if not optimize_hops:
+        router_slot_owner = {}
+        link_slot_owner = {}
+        routes = {}
+        total_hops = 0
+        greedy_ok = True
+        for edge in edges:
+            u, v, d = edge
+            pe_s, t_s = mapping[u]
+            pe_d, t_d = mapping[v]
+            path = _find_edge_spacetime_path(
+                u, pe_s, t_s, pe_d, t_d + d * II, connections, II, max_hops,
+                compute_slots, router_slot_owner, link_slot_owner,
+            )
+            if path is None:
+                greedy_ok = False
+                break
+            routes[edge] = path
+            for idx in range(len(path) - 1):
+                pe_a, t_a = path[idx]
+                pe_b, t_b = path[idx + 1]
+                if pe_a != pe_b:
+                    total_hops += 1
+                    link_slot_owner[(pe_a, pe_b, t_a % II)] = u
+                if idx + 1 < len(path) - 1:
+                    router_slot_owner[(pe_b, t_b % II)] = u
+        if greedy_ok:
+            ok, reasons = validate_spacetime_routes(mapping, routes, edges, connections, II, max_hops=max_hops)
+            if not ok:
+                raise AssertionError(f"internal spacetime router produced invalid route: {reasons}")
+            return {
+                "feasible": True,
+                "complete": True,
+                "routes": routes,
+                "total_hops": total_hops,
+                "route_slot_occupancy": len(router_slot_owner),
+            }
+
+    # Exact bounded backtracking multi-edge router
+    dists = _shortest_hop_distances(connections)
+    edge_cands = []
+    enum_complete = True
     for edge in edges:
         u, v, d = edge
         pe_s, t_s = mapping[u]
         pe_d, t_d = mapping[v]
-        path = _find_edge_spacetime_path(
-            u, pe_s, t_s, pe_d, t_d + d * II, connections, II, max_hops,
-            compute_slots, router_slot_owner, link_slot_owner,
+        cands, ec_complete = _enumerate_single_edge_paths(
+            u, pe_s, t_s, pe_d, t_d + d * II, connections, dists, II, max_hops, compute_slots
         )
-        if path is None:
-            return {"feasible": False, "routes": None, "failed_edge": edge}
-        routes[edge] = path
-        for idx in range(len(path) - 1):
-            pe_a, t_a = path[idx]
-            pe_b, t_b = path[idx + 1]
-            if pe_a != pe_b:
-                total_hops += 1
-                link_slot_owner[(pe_a, pe_b, t_a % II)] = u
-            if idx + 1 < len(path) - 1:
-                router_slot_owner[(pe_b, t_b % II)] = u
+        if not cands:
+            if ec_complete:
+                return {"feasible": False, "complete": True, "routes": None, "failed_edge": edge}
+            return {"feasible": False, "complete": False, "routes": None, "failed_edge": edge}
+        enum_complete = enum_complete and ec_complete
+        edge_cands.append(cands)
 
+    best, search_complete = _backtrack_route_edges(
+        edges, edge_cands, optimize_hops=optimize_hops, max_steps=max_search_steps
+    )
+    if best is None:
+        return {
+            "feasible": False,
+            "complete": enum_complete and search_complete,
+            "routes": None,
+        }
+
+    total_hops, paths, occ = best
+    routes = {edges[i]: paths[i] for i in range(len(edges))}
     ok, reasons = validate_spacetime_routes(mapping, routes, edges, connections, II, max_hops=max_hops)
     if not ok:
         raise AssertionError(f"internal spacetime router produced invalid route: {reasons}")
+    is_complete = (not optimize_hops) or (total_hops == 0) or (enum_complete and search_complete)
     return {
         "feasible": True,
+        "complete": is_complete,
         "routes": routes,
         "total_hops": total_hops,
-        "route_slot_occupancy": len(router_slot_owner),
+        "route_slot_occupancy": occ,
     }
 
 
@@ -1342,10 +1643,6 @@ def solve_sat_routing_bounded(nodes, edges, connections, II, max_hops=2, *, solv
             "elapsed_s": perf_counter() - started,
         }
 
-    # Build relaxed-connectivity CNF (allowing 1 <= delta <= max_hops * II)
-    # Use a complete graph for C3 connectivity check if max_hops >= 2, then filter with SAT route-flow.
-    # For small max_hops, tight bounds with relaxed upper limit (1 - d)*II + (max_hops - 1)*II?
-    # Better: use tight_offset_time_domains for d-constraints if max_hops == 1, else sufficient horizon.
     if max_hops == 1:
         prob = _build_no_sym_cnf(nodes, edges, connections, II)
         if prob["unsat"]:
@@ -1372,6 +1669,14 @@ def solve_sat_routing_bounded(nodes, edges, connections, II, max_hops=2, *, solv
                         "route_slot_occupancy": routed["route_slot_occupancy"],
                         "elapsed_s": perf_counter() - started,
                     }
+                if not routed.get("complete", True):
+                    return {
+                        "status": STATUS_UNKNOWN,
+                        "II": II,
+                        "mapping": None,
+                        "routes": None,
+                        "elapsed_s": perf_counter() - started,
+                    }
                 solver.add_clause(build_blocking_clause(selected))
         return {
             "status": STATUS_PROVEN_INFEASIBLE,
@@ -1381,77 +1686,46 @@ def solve_sat_routing_bounded(nodes, edges, connections, II, max_hops=2, *, solv
             "elapsed_s": perf_counter() - started,
         }
 
-    # Check cycle feasibility under relaxed max delay max_hops * II using Bellman-Ford.
-    # Edge (u, v, d): 1 <= t_v + d*II - t_u <= max_hops * II
-    #   <=> t_u - t_v <= d*II - 1  and  t_v - t_u <= (max_hops - d)*II
-    diff_edges = []
-    for u, v, d in edges:
-        diff_edges.append((u, v, (max_hops - d) * II))
-        diff_edges.append((v, u, d * II - 1))
-    pot = {u: 0 for u in nodes}
-    for step in range(len(nodes)):
-        changed = False
-        for src, dst, w in diff_edges:
-            if pot[src] + w < pot[dst]:
-                pot[dst] = pot[src] + w
-                changed = True
-        if not changed:
-            break
-        if step == len(nodes) - 1:
-            return {
-                "status": STATUS_PROVEN_INFEASIBLE,
-                "II": II,
-                "mapping": None,
-                "routes": None,
-                "elapsed_s": perf_counter() - started,
-            }
+    domains, _ = _bounded_hop_time_domains(nodes, edges, II, max_hops)
+    if domains is None:
+        return {
+            "status": STATUS_PROVEN_INFEASIBLE,
+            "II": II,
+            "mapping": None,
+            "routes": None,
+            "elapsed_s": perf_counter() - started,
+        }
 
     dists = _shortest_hop_distances(connections)
     pes = sorted(connections)
-    max_step = max((max(abs(1 - d * II), abs((max_hops - d) * II)) for _, _, d in edges), default=0)
-    horizon = max(II, min(2 * max(0, len(nodes) - 1) * max_step + II, len(nodes) * max_hops * II + 2 * II))
 
-    # Placement vars x[u, pe, t] for t in 0..horizon-1
     nxt = 1
     x = {}
     var_to_info = {}
     for u in nodes:
         for pe in pes:
-            for t in range(horizon):
+            for t in domains[u]:
                 x[(u, pe, t)] = nxt
                 var_to_info[nxt] = (u, pe, t)
                 nxt += 1
 
     clauses = []
     for u in nodes:
-        u_lits = [x[(u, pe, t)] for pe in pes for t in range(horizon)]
+        u_lits = [x[(u, pe, t)] for pe in pes for t in domains[u]]
         clauses.append(u_lits)
         amo_gen, nxt = iter_amo_clauses(u_lits, nxt, mode="hybrid", threshold=6)
         clauses.extend(amo_gen)
 
-    # Compute slot occupancy & C2
-    occ_comp = {}
     for pe in pes:
         for cyc in range(II):
-            slot_lits = [x[(u, pe, t)] for u in nodes for t in range(cyc, horizon, II)]
+            slot_lits = [x[(u, pe, t)] for u in nodes for t in domains[u] if t % II == cyc]
             if len(slot_lits) >= 2:
                 amo_gen, nxt = iter_amo_clauses(slot_lits, nxt, mode="hybrid", threshold=6)
                 clauses.extend(amo_gen)
-            v = nxt
-            nxt += 1
-            occ_comp[(pe, cyc)] = v
-            for l in slot_lits:
-                clauses.append([-l, v])
-            clauses.append([-v, *slot_lits])
 
-    # Explicit space-time hop variables per edge:
-    # For edge e, step s in 0..max_hops: node arrives at (pe, t) after s hops?
-    # Simpler & exact: edge_path[e, step, pe, t_mod] for step in 0..max_step_e?
-    # Even cleaner: enumerate compatible (pe_u, t_u) -> (pe_v, t_v) pairs with dist(pe_u, pe_v) <= max_hops
-    # and 1 <= delta <= max_hops * II, then check exact spacetime routes via SAT CEGAR loop!
     for u, v, d in edges:
         for pe_u in pes:
-            for t_u in range(horizon):
+            for t_u in domains[u]:
                 lu = x[(u, pe_u, t_u)]
                 allowed = []
                 for pe_v in pes:
@@ -1460,7 +1734,7 @@ def solve_sat_routing_bounded(nodes, edges, connections, II, max_hops=2, *, solv
                         continue
                     min_delta = max(1, hd)
                     max_delta = max_hops * II
-                    for t_v in range(horizon):
+                    for t_v in domains[v]:
                         delta = t_v + d * II - t_u
                         if min_delta <= delta <= max_delta:
                             allowed.append(x[(v, pe_v, t_v)])
@@ -1480,6 +1754,14 @@ def solve_sat_routing_bounded(nodes, edges, connections, II, max_hops=2, *, solv
                     "routes": routed["routes"],
                     "total_hops": routed["total_hops"],
                     "route_slot_occupancy": routed["route_slot_occupancy"],
+                    "elapsed_s": perf_counter() - started,
+                }
+            if not routed.get("complete", True):
+                return {
+                    "status": STATUS_UNKNOWN,
+                    "II": II,
+                    "mapping": None,
+                    "routes": None,
                     "elapsed_s": perf_counter() - started,
                 }
             solver.add_clause([-v for v in selected])
@@ -1585,6 +1867,8 @@ def solve_joint_place_and_route(nodes, edges, connections, II, max_hops=2, *, so
                 if routed["feasible"]:
                     seq_res = {"mapping": mapping, "routes": routed["routes"], "hops": routed["total_hops"]}
                     break
+                if not routed.get("complete", True):
+                    break
                 solver.add_clause(build_blocking_clause(selected))
 
     # 2. Joint bounded-hop solver
@@ -1616,6 +1900,7 @@ def solve_adaptive_routing(nodes, edges, connections, min_ii, max_ii, max_hops=2
     connections = _checked_connections(connections)
 
     direct_unsat_iis = []
+    saw_unknown = False
     for ii in range(min_ii, max_ii + 1):
         # Try direct 1-hop first
         direct = solve_sat_routing_bounded(nodes, edges, connections, ii, max_hops=1, solver_name=solver_name)
@@ -1629,7 +1914,10 @@ def solve_adaptive_routing(nodes, edges, connections, min_ii, max_ii, max_hops=2
                 "total_hops": direct["total_hops"],
                 "direct_unsat_iis": direct_unsat_iis,
             }
-        direct_unsat_iis.append(ii)
+        if direct["status"] == STATUS_PROVEN_INFEASIBLE:
+            direct_unsat_iis.append(ii)
+        else:
+            saw_unknown = True
         # Direct UNSAT does NOT prove route-enabled UNSAT -> widen to max_hops!
         if max_hops > 1:
             routed = solve_sat_routing_bounded(nodes, edges, connections, ii, max_hops=max_hops, solver_name=solver_name)
@@ -1643,9 +1931,11 @@ def solve_adaptive_routing(nodes, edges, connections, min_ii, max_ii, max_hops=2
                     "total_hops": routed["total_hops"],
                     "direct_unsat_iis": direct_unsat_iis,
                 }
+            if routed["status"] != STATUS_PROVEN_INFEASIBLE:
+                saw_unknown = True
 
     return {
-        "status": STATUS_PROVEN_INFEASIBLE,
+        "status": STATUS_UNKNOWN if saw_unknown else STATUS_PROVEN_INFEASIBLE,
         "II": None,
         "mode": None,
         "mapping": None,

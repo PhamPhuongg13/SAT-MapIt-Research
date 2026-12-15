@@ -409,7 +409,8 @@ def _iter_component_with_separator(
         for sep_lit_a in sep_lits_a:
             sep_info = prob_a["var_info"][sep_lit_a]
             sep_pe, sep_cyc, sep_it = sep_info[1:]
-            sep_slot = (sep_pe, sep_cyc)
+            sep_abs_cyc = inverse_fold(sep_cyc, sep_it, II, horizon) % II
+            sep_slot = (sep_pe, sep_abs_cyc)
             if sep_slot in used_slots or sep_slot in used_protected:
                 continue
             sep_lit_b = sep_map_b.get((sep_pe, sep_cyc, sep_it))

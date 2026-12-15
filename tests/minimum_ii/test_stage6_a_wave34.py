@@ -336,6 +336,69 @@ def test_H07_H08_joint_place_route_and_adaptive_routing():
     assert 1 in a_res["direct_unsat_iis"]
 
 
+def test_AW_H02_greedy_backtracking_reproducer1(monkeypatch):
+    """Regression for AW-H02 Reproducer 1: backtracking router + budget-honest STATUS_UNKNOWN."""
+    conns = {0: {1, 2}, 1: {0, 3}, 2: {0, 3}, 3: {1, 2}, 4: {1}, 5: {0}}
+    nodes = tuple(f"n{i}" for i in range(10))
+    edges = (
+        ("n3", "n0", 0), ("n0", "n3", 1), ("n3", "n2", 0), ("n2", "n3", 1),
+        ("n3", "n4", 0), ("n4", "n3", 1), ("n5", "n1", 0), ("n1", "n5", 1),
+        ("n5", "n2", 0), ("n2", "n5", 1), ("n5", "n4", 0), ("n4", "n5", 1),
+        ("n7", "n6", 0), ("n6", "n7", 1), ("n6", "n2", 0), ("n9", "n8", 0),
+        ("n8", "n9", 1), ("n8", "n0", 0), ("n0", "n1", 1), ("n2", "n1", 1),
+    )
+    witness_map = {
+        "n0": (0, 2), "n1": (3, 2), "n2": (1, 2), "n4": (2, 2),
+        "n7": (4, 0), "n6": (4, 1), "n9": (5, 0), "n8": (5, 1),
+        "n3": (0, 1), "n5": (3, 1),
+    }
+    routed = find_multihop_spacetime_routes(witness_map, edges, conns, II=2, max_hops=2)
+    assert routed["feasible"] is True
+    assert routed["complete"] is True
+    assert validate_spacetime_routes(witness_map, routed["routes"], edges, conns, II=2, max_hops=2)[0]
+
+    for res in (
+        solve_sat_routing_bounded(nodes, edges, conns, II=2, max_hops=2),
+        solve_joint_place_and_route(nodes, edges, conns, II=2, max_hops=2),
+        solve_adaptive_routing(nodes, edges, conns, min_ii=2, max_ii=2, max_hops=2),
+    ):
+        assert res["status"] == STATUS_PROVEN_FEASIBLE
+        assert validate_spacetime_routes(res["mapping"], res["routes"], edges, conns, II=2, max_hops=2)[0]
+
+    m05 = minimize_routing_hops(nodes, edges, conns, II=2, max_hops=2)
+    assert m05["status"] == STATUS_PROVEN_FEASIBLE
+    assert validate_spacetime_routes(m05["mapping"], m05["routes"], edges, conns, II=2, max_hops=2)[0]
+
+    # Budget exhaustion must yield STATUS_UNKNOWN, never false PROVEN_INFEASIBLE
+    monkeypatch.setattr(
+        "src.cgra_a_wave3_stage6.find_multihop_spacetime_routes",
+        lambda *a, **kw: {"feasible": False, "complete": False, "routes": None},
+    )
+    monkeypatch.setattr(
+        "src.cgra_a_wave4_stage6.find_multihop_spacetime_routes",
+        lambda *a, **kw: {"feasible": False, "complete": False, "routes": None},
+    )
+    assert solve_sat_routing_bounded(["A", "B"], [("A", "B", 0)], _mesh(1, 2), II=1, max_hops=2)["status"] == STATUS_UNKNOWN
+    assert solve_adaptive_routing(["A", "B"], [("A", "B", 0)], _mesh(1, 2), 1, 1, max_hops=2)["status"] == STATUS_UNKNOWN
+    assert minimize_routing_hops(["A", "B"], [("A", "B", 0)], _mesh(1, 2), II=1, max_hops=2)["status"] == STATUS_UNKNOWN
+
+
+def test_AW_H02_horizon_large_distance_reproducer2():
+    """Regression for AW-H02 Reproducer 2: exact difference-constraint horizon for d > max_hops."""
+    nodes = (0, 1, 2, 3)
+    edges = ((0, 1, 6), (1, 2, 6), (2, 3, 6))
+    conns = {0: {1}, 1: {0, 2}, 2: {1, 3}, 3: {2}}
+
+    h03 = solve_sat_routing_bounded(nodes, edges, conns, II=2, max_hops=2)
+    assert h03["status"] == STATUS_PROVEN_FEASIBLE
+    assert validate_spacetime_routes(h03["mapping"], h03["routes"], edges, conns, II=2, max_hops=2)[0]
+
+    m05 = minimize_routing_hops(nodes, edges, conns, II=2, max_hops=2)
+    assert m05["status"] == STATUS_PROVEN_FEASIBLE
+    assert m05["min_hops"] == 1
+    assert validate_spacetime_routes(m05["mapping"], m05["routes"], edges, conns, II=2, max_hops=2)[0]
+
+
 def test_H09_validate_buffered_routing():
     # PE 1 executes compute node C at cycle 1, while route A(0,0)->B(2,3) waits on PE 1 across [1, 2)
     mapping = {"A": (0, 0), "C": (1, 1), "B": (2, 3)}
@@ -393,7 +456,7 @@ def test_I01_I02_I03_I04_I05_I07_I10_match_oracle(nodes, edges, conns, ii):
             assert ok, f"{fn.__name__} invalid mapping: {reasons}"
 
 
-def test_I02_I04_honest_backend_reporting():
+def test_I02_I04_honest_backend_reporting(monkeypatch):
     milp = solve_milp_fixed_ii(["A"], [], {0: set()}, 1)
     assert milp["scipy_installed"] is False
     assert milp["backend"] == "Z3_MILP_FALLBACK"
@@ -401,6 +464,19 @@ def test_I02_I04_honest_backend_reporting():
     cpsat = solve_cpsat_fixed_ii(["A"], [], {0: set()}, 1)
     assert cpsat["ortools_installed"] is False
     assert cpsat["backend"] == "Z3_PB_CP_FALLBACK"
+
+    # Regression for AW-M01: even if _has_package returns True, Z3 fallback must be labeled honestly
+    monkeypatch.setattr("src.cgra_a_wave4_stage6._has_package", lambda _name: True)
+    for nodes, edges, conns in (
+        ([], [], {0: set()}),
+        (["A"], [], {0: set()}),
+        (["A", "B"], [("A", "B", 0)], _mesh(1, 2)),
+        (["A", "B"], [("A", "B", 0), ("B", "A", 1)], {0: set()}),
+    ):
+        m_res = solve_milp_fixed_ii(nodes, edges, conns, 1)
+        c_res = solve_cpsat_fixed_ii(nodes, edges, conns, 1)
+        assert m_res["backend"] == "Z3_MILP_FALLBACK"
+        assert c_res["backend"] == "Z3_PB_CP_FALLBACK"
 
 
 def test_I07_logic_benders_with_ra():
@@ -482,6 +558,20 @@ def test_L05_multicycle_ops():
     p2 = solve_multicycle_ops(nodes, edges, conns, durations, pipelined=True, II=2)
     assert p2["adjusted_res_ii"] == 2
     assert p2["status"] == STATUS_PROVEN_FEASIBLE
+
+
+def test_L05_aw_l01_simultaneous_completion_rout_conflict():
+    """Regression for AW-L01: cross-PE ROUT preservation forbids simultaneous completion cycle."""
+    nodes = ["U", "V1", "V2", "W"]
+    edges = [("U", "V1", 0), ("U", "V2", 0), ("W", "V1", 0)]
+    conns = {0: {1}, 1: {0}}
+    durations = {"U": 2, "V1": 1, "V2": 1, "W": 1}
+    # At II=2 with 4 nodes on 2 PEs, U's PE holds another duration-1 node completing on U's write cycle
+    r2 = solve_multicycle_ops(nodes, edges, conns, durations, pipelined=True, II=2)
+    assert r2["status"] == STATUS_PROVEN_INFEASIBLE
+    # At II=3, the co-located node can finish on a distinct cycle mod 3
+    r3 = solve_multicycle_ops(nodes, edges, conns, durations, pipelined=True, II=3)
+    assert r3["status"] == STATUS_PROVEN_FEASIBLE
 
 
 def test_L06_memory_port_constrained():
