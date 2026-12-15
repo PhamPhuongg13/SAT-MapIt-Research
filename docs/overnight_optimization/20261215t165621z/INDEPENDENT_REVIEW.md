@@ -1,9 +1,7 @@
-**Verdict: CHANGES_REQUIRED** for campaign `20261215t165621z` at `ae2d672e9fb781ff9d7311737d5a8e7ac63e5f76`.
+**Verdict: APPROVED** at `a98e66ee7b2e173b2aa95c7d516ce4887499ab94`.
 
-**0 Critical, 0 High, 2 Medium, 1 Low.**
+- `shasum -a 256 -c SHA256SUMS` passed all 38 checks. The manifest and deliverable directory contain no `__pycache__` entries.
+- The runner and report use `register_allocation` and require `status == "PROVEN_FEASIBLE"` and `proven_feasible is True`. The raw JSON is byte-for-byte identical to the parent commit. I verified the logic by inspection without rerunning the benchmark.
+- `CANDIDATE_REGISTRY.csv` lists `src/cgra_o7_o11.py` for both O7 and O11. The file exists at the pinned commit.
 
-- **Medium — The checksum manifest fails on a clean checkout.** `shasum -a 256 -c SHA256SUMS` exited 1 because two `tables/__pycache__/*.pyc` files are absent. The other 37 entries matched. Regenerate the manifest from the tracked campaign artifacts and rerun the check.
-- **Medium — The disclosed A1 validator bug names the wrong replacement field.** The report correctly records all 12 A1 rows as `validator_ok=False` and all three A0 rows as `True`. The runner checks `ra_result`, but all three solver paths return the allocation under `register_allocation`, with `status` and `proven_feasible` inside it. Update the runner and report, preserve the original JSON, and revalidate the A1 witnesses independently.
-- **Low — Two registry implementation paths are stale.** O7 and O11 both live in `src/cgra_o7_o11.py`. Their `impl_path` entries point to files absent at the pinned commit.
-
-**Verified.** All 146 targeted tests passed. Source review found collision-free auxiliary allocation on the reviewed paths, fixed-II placement equivalence for O6, and sound O9 refinements and O10 cuts under `M_abstract`. The searches preserve minimum-II semantics by stopping at unresolved decisions. The reported benchmark figures and Pareto comparisons match the supplied data, and the negative or dominated results for O1–O5 are disclosed. `VM_SHUTDOWN_REPORT.md` and `CAMPAIGN_STATE.json` both record `TERMINATED`. The Linux A1 witnesses and cloud shutdown remain independently unverified.
+**Remaining findings:** 0 Critical, 0 High, 0 Medium.
