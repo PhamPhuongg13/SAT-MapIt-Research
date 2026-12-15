@@ -151,6 +151,15 @@ def exercise_lost_dispatcher(work, cgroup):
                 worker.kill()
             assert worker.wait(timeout=5) == -signal.SIGKILL
     wait_for(lambda: not group.exists())
+
+    def lease_free():
+        try:
+            with sup.lease(work / ".fixture.lock"):
+                return True
+        except ValueError:
+            return False
+
+    wait_for(lease_free, timeout=2)
     with sup.lease(work / ".fixture.lock"):
         sup.check_active_dispatch(work)
         resumed = sup.initial_state(checkpoint, release, AA, cgroup,
