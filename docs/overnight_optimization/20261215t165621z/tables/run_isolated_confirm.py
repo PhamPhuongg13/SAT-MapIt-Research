@@ -17,14 +17,25 @@ ROOT = Path(__file__).resolve().parents[4]
 SUPERVISOR = ROOT / "docs/overnight/supervisor"
 REMEDIATION = ROOT / "docs/overnight/independent_review/remediation"
 TABLES = Path(__file__).resolve().parent
-PINNED_SHA = "90045c9b5270158c9afa891e82bba0974b3e9d61"
 sys.path[:0] = [str(ROOT), str(REMEDIATION)]
 
 
+def _current_git_sha():
+    return subprocess.check_output(
+        ["git", "-C", str(ROOT), "rev-parse", "HEAD"], text=True
+    ).strip()
+
+
 def _cgroup_peak_bytes():
+    # Only report memory.peak if the current process is in a dedicated per-trial cgroup.
     try:
-        rel = next(line.split(":", 2)[2] for line in Path("/proc/self/cgroup").read_text().splitlines()
-                   if line.startswith("0::"))
+        rel = next(
+            line.split(":", 2)[2]
+            for line in Path("/proc/self/cgroup").read_text().splitlines()
+            if line.startswith("0::")
+        )
+        if "isolated_trial_" not in rel:
+            return None
         peak = Path("/sys/fs/cgroup", rel.lstrip("/"), "memory.peak")
         return int(peak.read_text()) if peak.is_file() else None
     except (OSError, StopIteration, ValueError):
@@ -35,6 +46,7 @@ def _run_worker(input_dir, variant, model, registers, output_dir):
     import pysat
     from src import cgra_v3_research as v3
     from src.cgra_compact_o456 import solve_compact_min_ii
+    from src.cgra_o6_progressive import solve_o6_progressive_min_ii
     from src.cgra_progressive_cegar_o9 import solve_progressive_min_ii
     from run_o456_bench import load
 
@@ -47,6 +59,9 @@ def _run_worker(input_dir, variant, model, registers, output_dir):
             nodes, edges, links, reg_count, max_ii=12, policy_override="always_eager")
     elif variant == "o6":
         solve = lambda: solve_compact_min_ii(nodes, edges, links, reg_count, max_ii=12, variant="O6")
+    elif variant == "o6_prog":
+        solve = lambda: solve_o6_progressive_min_ii(
+            nodes, edges, links, reg_count, max_ii=12, promotion="conflict_budget")
     else:
         solve = lambda: solve_progressive_min_ii(nodes, edges, links, reg_count, max_ii=12,
                                                   promotion="threshold")
@@ -110,8 +125,7 @@ def _run_worker(input_dir, variant, model, registers, output_dir):
         "tracemalloc_peak_mib": round(trace_peak / 2**20, 3),
         "cgroup_memory_peak_bytes": _cgroup_peak_bytes(),
         "validator": validation, "witness": str(witness_path) if validation else None,
-        "input_sha256": inputs, "pinned_sha": PINNED_SHA, "git_sha": subprocess.check_output(
-            ["git", "-C", str(ROOT), "rev-parse", "HEAD"], text=True).strip(),
+        "input_sha256": inputs, "pinned_sha": _current_git_sha(), "git_sha": _current_git_sha(),
         "python": platform.python_version(), "platform": platform.platform(),
         "pysat": pysat.__version__, "solver_backend": "Glucose3",
     }
