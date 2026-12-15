@@ -1,0 +1,21 @@
+{
+  "baseline_sha": "8e8a005b9eb93600a111c5a691681629beb6fe95",
+  "model": "M_abstract A1",
+  "registers": 4,
+  "solver": "g3",
+  "cases": {
+    "sha11": 12,
+    "long_pres_16": 10,
+    "scale_24": 12
+  },
+  "variants": ["O0", "O6", "O14-A", "O14-B", "O14-C", "O14-D"],
+  "results": [],
+  "large_horizon_scaling": [],
+  "status": "NOT_RUN",
+  "blockers": [
+    "python-sat and pytest are absent in the active interpreter",
+    "uv could not resolve PyPI because network access is unavailable",
+    "native sha11 role files are not present in the workspace"
+  ],
+  "runner": "run_o14_bench.py"
+}
