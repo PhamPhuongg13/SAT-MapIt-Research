@@ -82,13 +82,19 @@ def deterministic_cases(seed=28029, count=12):
     return fixed
 
 
-def challenge_set(seed=29028):
+def challenge_set(seed=29028, sizes=None):
     """Generate the requested larger structural challenge cohort."""
     rng = random.Random(seed)
+    sizes = sizes or {}
     cases = []
-    for kind, size in (("hard_unsat", 32), ("large_encoding", 48),
-                       ("high_fanout", 40), ("ra_stress", 36),
-                       ("hall_bottleneck", 32), ("directed_sparse", 48)):
+    for kind, default_size in (("hard_unsat", 32), ("large_encoding", 48),
+                               ("high_fanout", 40), ("ra_stress", 36),
+                               ("hall_bottleneck", 32), ("directed_sparse", 48)):
+        size = sizes.get(kind, default_size)
+        if not isinstance(size, int) or isinstance(size, bool) or size < 2:
+            raise ValueError(f"{kind} size must be an integer >= 2")
+        if kind == "hard_unsat" and size < 3:
+            raise ValueError("hard_unsat size must exceed the two available II=1 slots")
         nodes = list(range(size))
         edges = []
         if kind == "high_fanout":
@@ -112,6 +118,8 @@ def challenge_set(seed=29028):
             "register_count": 1 if kind in ("ra_stress", "hall_bottleneck") else 8,
             "max_ii": 8,
             "expected_pressure": kind,
+            "expected_outcome": "UNSAT" if kind == "hard_unsat" else "DISCOVERY",
+            "rationale": f"{size} operations exceed two PE-cycle slots at II=1" if kind == "hard_unsat" else None,
         })
     cases[0]["connections"] = {"0": [], "1": []}
     cases[0]["max_ii"] = 1

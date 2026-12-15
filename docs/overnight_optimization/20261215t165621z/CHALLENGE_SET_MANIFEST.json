@@ -163,6 +163,7 @@
           0
         ]
       ],
+      "expected_outcome": "UNSAT",
       "expected_pressure": "hard_unsat",
       "id": "hard_unsat",
       "max_ii": 1,
@@ -200,6 +201,7 @@
         30,
         31
       ],
+      "rationale": "32 operations exceed two PE-cycle slots at II=1",
       "register_count": 8
     },
     {
@@ -646,6 +648,7 @@
           2
         ]
       ],
+      "expected_outcome": "DISCOVERY",
       "expected_pressure": "large_encoding",
       "id": "large_encoding",
       "max_ii": 8,
@@ -699,6 +702,7 @@
         46,
         47
       ],
+      "rationale": null,
       "register_count": 8
     },
     {
@@ -905,6 +909,7 @@
           0
         ]
       ],
+      "expected_outcome": "DISCOVERY",
       "expected_pressure": "high_fanout",
       "id": "high_fanout",
       "max_ii": 8,
@@ -950,6 +955,7 @@
         38,
         39
       ],
+      "rationale": null,
       "register_count": 8
     },
     {
@@ -1306,6 +1312,7 @@
           1
         ]
       ],
+      "expected_outcome": "DISCOVERY",
       "expected_pressure": "ra_stress",
       "id": "ra_stress",
       "max_ii": 8,
@@ -1347,6 +1354,7 @@
         34,
         35
       ],
+      "rationale": null,
       "register_count": 1
     },
     {
@@ -1513,6 +1521,7 @@
           0
         ]
       ],
+      "expected_outcome": "DISCOVERY",
       "expected_pressure": "hall_bottleneck",
       "id": "hall_bottleneck",
       "max_ii": 8,
@@ -1550,6 +1559,7 @@
         30,
         31
       ],
+      "rationale": null,
       "register_count": 1
     },
     {
@@ -1796,6 +1806,7 @@
           3
         ]
       ],
+      "expected_outcome": "DISCOVERY",
       "expected_pressure": "directed_sparse",
       "id": "directed_sparse",
       "max_ii": 8,
@@ -1849,11 +1860,15 @@
         46,
         47
       ],
+      "rationale": null,
       "register_count": 8
     }
   ],
   "generator": "src.cgra_diff_oracle_o28_o29.challenge_set",
   "limitations": "Generated structural cases only; large cases are not exhaustively solved by the bounded small-graph oracle.",
+  "parameterization": {
+    "sizes": "Optional per-family node-count overrides; each challenge accepts sizes >= 2, hard_unsat requires >= 3."
+  },
   "pinned_sha": "8e8a005b9eb93600a111c5a691681629beb6fe95",
   "seed": 29028,
   "work_package": "E1-O28-O29"

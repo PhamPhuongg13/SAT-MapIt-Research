@@ -52,3 +52,5 @@ def test_challenge_generator_has_requested_scale_and_families():
         "hard_unsat", "large_encoding", "high_fanout", "ra_stress", "hall_bottleneck"
     }
     assert all(32 <= len(case["nodes"]) <= 48 for case in cases)
+    resized = challenge_set(sizes={"high_fanout": 34})
+    assert len(resized[2]["nodes"]) == 34
