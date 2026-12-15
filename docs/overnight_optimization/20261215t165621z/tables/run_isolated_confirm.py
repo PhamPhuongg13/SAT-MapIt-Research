@@ -62,7 +62,7 @@ def _run_worker(input_dir, variant, model, registers, output_dir):
         solve = lambda: solve_compact_min_ii(nodes, edges, links, reg_count, max_ii=12, variant="O6")
     elif variant == "o6_prog":
         solve = lambda: solve_o6_progressive_min_ii(
-            nodes, edges, links, reg_count, max_ii=12, promotion="conflict_budget")
+            nodes, edges, links, reg_count, max_ii=12, policy="conflict_budget")
     elif variant == "o19_o6prog":
         solve = lambda: solve_portfolio_min_ii(
             nodes, edges, links, reg_count, max_ii=12, max_temporal_checks=4, fallback="o6_prog")
@@ -95,10 +95,15 @@ def _run_worker(input_dir, variant, model, registers, output_dir):
                            for node, (pe, time) in mapping.items()],
         }
         if model == "a1":
-            witness.update(
-                register_count=reg_count, horizon=result["horizon"],
-                folded_mapping={str(node): list(values) for node, values in result["folded_mapping"].items()},
-                allocation=result["register_allocation"],
+            sys.path.insert(0, str(SUPERVISOR))
+            from stage6_v2_adapter import _format_a1_witness
+
+            horizon = result.get("horizon") or (max(time for _, time in mapping.values()) + 1)
+            folded = result.get("folded_mapping") or {
+                node: (pe, time % ii) for node, (pe, time) in mapping.items()
+            }
+            witness = _format_a1_witness(
+                ii, reg_count, horizon, mapping, folded, result["register_allocation"]
             )
         witness_path.write_text(json.dumps(witness, indent=2) + "\n")
         roles = ("nodes", "edges", "liveinnodes", "liveoutnodes", "livein_edges", "liveout_edges", "constants")
