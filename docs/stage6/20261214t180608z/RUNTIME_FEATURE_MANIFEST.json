@@ -1,0 +1,387 @@
+{
+  "schema_version": 1,
+  "release_sha256": "68f335d244e792ca2e88f51d92f87f8be24821ab6fa7ebe2b0b8f68387876d7d",
+  "adapter_path": "docs/overnight/supervisor/stage6_v2_adapter.py",
+  "adapter_sha256": "d5982d5f2b4317faf45c2e761a3805df573fc2a130cc41635eb71dc4e8db54bf",
+  "candidate_sha_in_v2_release": "a2bdf30aafe14c2f522b1c9b6b69e47d59241429",
+  "variants": {
+    "v1": {
+      "enabled_feature_ids": [
+        "A05",
+        "C03",
+        "D01",
+        "G01",
+        "M01"
+      ],
+      "actual_entrypoints": [
+        "_solve_v1_or_c03_d12_a0",
+        "_solve_v1_or_c03_d12_a1",
+        "solve_minimum_ii"
+      ],
+      "actual_solver_backend": "Glucose3 (g3)",
+      "configuration": {
+        "domain_policy": "auto (legacy if <=20k else offset)",
+        "c3_encoding": "forbidden",
+        "ra_cuts": "full_blocking_clause"
+      },
+      "disabled_or_not_invoked_features": [
+        "B02",
+        "C01",
+        "C02",
+        "C04",
+        "C06",
+        "C07",
+        "C10",
+        "C12",
+        "D09",
+        "D10",
+        "D12",
+        "D13",
+        "D14",
+        "D17",
+        "D21",
+        "E02",
+        "F01",
+        "F08",
+        "G04",
+        "G05",
+        "I08",
+        "J12",
+        "K01",
+        "K02",
+        "K03",
+        "K10"
+      ],
+      "runtime_counters": {
+        "executed_trials_with_adapter_result": 8,
+        "mapped_trials": 8,
+        "ra_mappings_tested": 8,
+        "ra_mappings_blocked": 0,
+        "occ_vars_observed": false
+      }
+    },
+    "c03_d12": {
+      "enabled_feature_ids": [
+        "A05",
+        "C03",
+        "D12",
+        "G01",
+        "M01"
+      ],
+      "actual_entrypoints": [
+        "_solve_v1_or_c03_d12_a0",
+        "_solve_v1_or_c03_d12_a1",
+        "offset_time_domains",
+        "solve_minimum_ii"
+      ],
+      "actual_solver_backend": "Glucose3 (g3)",
+      "configuration": {
+        "domain_policy": "offset",
+        "c3_encoding": "support",
+        "ra_cuts": "full_blocking_clause"
+      },
+      "disabled_or_not_invoked_features": [
+        "C01",
+        "C02",
+        "C04",
+        "C06",
+        "C07",
+        "C10",
+        "C12",
+        "D14",
+        "D17",
+        "D21",
+        "G05",
+        "K01",
+        "K10",
+        "F08",
+        "J12"
+      ],
+      "runtime_counters": {
+        "executed_trials_with_adapter_result": 14,
+        "mapped_trials": 14,
+        "ra_mappings_tested": 14,
+        "ra_mappings_blocked": 0,
+        "occ_vars_observed": false
+      }
+    },
+    "s1_only": {
+      "enabled_feature_ids": [
+        "B02",
+        "C01",
+        "C02",
+        "C04",
+        "C06",
+        "C07",
+        "C10",
+        "C12",
+        "F01",
+        "G04"
+      ],
+      "actual_entrypoints": [
+        "_solve_v2_family",
+        "certified_lower_bound",
+        "_build_s1",
+        "tight_offset_time_domains",
+        "build_sparse_placements",
+        "symmetry_anchor_candidates",
+        "prune_placements",
+        "encode_C1",
+        "encode_C2",
+        "encode_C3"
+      ],
+      "actual_solver_backend": "Glucose3 (g3)",
+      "configuration": {
+        "use_s1": true,
+        "c3_encoding": "legacy_materialized_C3",
+        "use_streaming": false,
+        "use_localized_cuts": false,
+        "ii_loop": "linear_range(lb, max_ii+1)"
+      },
+      "disabled_or_not_invoked_features": [
+        "D09",
+        "D10",
+        "D13",
+        "D14",
+        "D17",
+        "D21",
+        "E02",
+        "F08",
+        "G05",
+        "I08",
+        "J12",
+        "K01",
+        "K02",
+        "K03",
+        "K10"
+      ],
+      "runtime_counters": {
+        "executed_trials_with_adapter_result": 14,
+        "mapped_trials": 14,
+        "ra_mappings_tested": 14,
+        "ra_mappings_blocked": 0,
+        "occ_vars_observed": false
+      }
+    },
+    "s2_only": {
+      "enabled_feature_ids": [
+        "C03",
+        "D02",
+        "D09",
+        "D10",
+        "D13",
+        "D14",
+        "D21",
+        "G04",
+        "K01",
+        "K03"
+      ],
+      "actual_entrypoints": [
+        "_solve_v2_family",
+        "stream_solve_fixed_ii (a0)",
+        "_build_offset_placements",
+        "_stream_s2_into_solver",
+        "_iter_c1_stream",
+        "_iter_c2_stream",
+        "iter_factorized_c3_clauses"
+      ],
+      "actual_solver_backend": "Glucose3 (g3)",
+      "configuration": {
+        "use_s1": false,
+        "amo_mode": "hybrid(threshold=6)",
+        "c3_mode": "adaptive",
+        "use_streaming": true,
+        "use_localized_cuts": false,
+        "ii_loop": "linear_range(mii, max_ii+1)"
+      },
+      "disabled_or_not_invoked_features": [
+        "B02",
+        "C01",
+        "C02",
+        "C04",
+        "C06",
+        "C07",
+        "C10",
+        "C12",
+        "D17",
+        "E02",
+        "F01",
+        "F08",
+        "G05",
+        "I08",
+        "J12",
+        "K02",
+        "K10"
+      ],
+      "runtime_counters": {
+        "executed_trials_with_adapter_result": 16,
+        "mapped_trials": 16,
+        "ra_mappings_tested": 16,
+        "ra_mappings_blocked": 0,
+        "occ_vars_observed": true
+      }
+    },
+    "v2_all": {
+      "enabled_feature_ids": [
+        "B02",
+        "C01",
+        "C02",
+        "C04",
+        "C06",
+        "C07",
+        "C10",
+        "C12",
+        "D02",
+        "D09",
+        "D10",
+        "D13",
+        "D14",
+        "D21",
+        "F01",
+        "G04",
+        "G05",
+        "K01"
+      ],
+      "actual_entrypoints": [
+        "_solve_v2_family",
+        "certified_lower_bound",
+        "_build_s1",
+        "_stream_s2_into_solver",
+        "iter_factorized_c3_clauses",
+        "_solve_incremental_at_ii",
+        "extract_ra_conflict_clause"
+      ],
+      "actual_solver_backend": "Glucose3 (g3)",
+      "configuration": {
+        "use_s1": true,
+        "amo_mode": "hybrid(threshold=6)",
+        "c3_mode": "adaptive",
+        "use_streaming": true,
+        "use_localized_cuts": true,
+        "use_cegar": false,
+        "ii_loop": "linear_range(lb, max_ii+1)"
+      },
+      "disabled_or_not_invoked_features": [
+        "K10 (adapter fixes use_cegar=(variant=='v2_cegar'), does NOT call select_encoder_policy)",
+        "F08 (adapter uses linear for ii in range(lb, max_ii+1), does NOT call solve_hybrid_min_ii)",
+        "J12 (adapter does NOT call greedy_incumbent_mapper)",
+        "E02 (uses default g3 without extra CDCL tuning)",
+        "K02 (no compact clause storage object; uses streaming add_clause)",
+        "D17/I08 (CEGAR disabled in v2_all)"
+      ],
+      "runtime_counters": {
+        "executed_trials_with_adapter_result": 16,
+        "mapped_trials": 16,
+        "ra_mappings_tested": 16,
+        "ra_mappings_blocked": 0,
+        "occ_vars_observed": true
+      }
+    },
+    "v2_cd19": {
+      "enabled_feature_ids": [
+        "B02",
+        "C01",
+        "C02",
+        "C04",
+        "C06",
+        "C07",
+        "C10",
+        "C12",
+        "D02",
+        "D09",
+        "D10",
+        "D13",
+        "D14",
+        "D21",
+        "E01",
+        "F01",
+        "G04",
+        "G05",
+        "K01"
+      ],
+      "actual_entrypoints": [
+        "_solve_v2_family",
+        "certified_lower_bound",
+        "_build_s1",
+        "_stream_s2_into_solver",
+        "_solve_incremental_at_ii",
+        "extract_ra_conflict_clause"
+      ],
+      "actual_solver_backend": "CaDiCaL 1.9.5 (cd19)",
+      "configuration": {
+        "use_s1": true,
+        "solver_name": "cd19",
+        "use_streaming": true,
+        "use_localized_cuts": true,
+        "use_cegar": false
+      },
+      "disabled_or_not_invoked_features": [
+        "K10",
+        "F08",
+        "J12",
+        "E02",
+        "D17",
+        "I08"
+      ],
+      "runtime_counters": {
+        "executed_trials_with_adapter_result": 16,
+        "mapped_trials": 16,
+        "ra_mappings_tested": 16,
+        "ra_mappings_blocked": 0,
+        "occ_vars_observed": true
+      }
+    },
+    "v2_cegar": {
+      "enabled_feature_ids": [
+        "B02",
+        "C01",
+        "C02",
+        "C04",
+        "C06",
+        "C07",
+        "C10",
+        "C12",
+        "D02",
+        "D09",
+        "D10",
+        "D17",
+        "F01",
+        "G04",
+        "G05",
+        "I08",
+        "K01"
+      ],
+      "actual_entrypoints": [
+        "_solve_v2_family",
+        "certified_lower_bound",
+        "_build_s1",
+        "solve_lazy_c3_cegar (a0)",
+        "_stream_cegar_base_into_solver (a1)",
+        "_find_preservation_conflicts",
+        "extract_ra_conflict_clause"
+      ],
+      "actual_solver_backend": "Glucose3 (g3)",
+      "configuration": {
+        "use_s1": true,
+        "use_cegar": true,
+        "use_streaming": true,
+        "use_localized_cuts": true
+      },
+      "disabled_or_not_invoked_features": [
+        "D14 (factorized occ not used in CEGAR path)",
+        "D21 (replaced by lazy preservation cuts)",
+        "K10",
+        "F08",
+        "J12",
+        "E02"
+      ],
+      "runtime_counters": {
+        "executed_trials_with_adapter_result": 16,
+        "mapped_trials": 16,
+        "ra_mappings_tested": 16,
+        "ra_mappings_blocked": 0,
+        "occ_vars_observed": false
+      }
+    }
+  }
+}

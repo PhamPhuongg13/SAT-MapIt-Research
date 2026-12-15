@@ -1,5 +1,6 @@
 {
-  "stage": "REOPENED_INFRASTRUCTURE",
+  "stage": "FINALIZATION_WAVE_1_REMEDIATION",
   "vm": "TERMINATED",
-  "verified_utc": "2026-12-15T04:42:14Z"
+  "verified_utc": "2026-12-15T11:25:00Z",
+  "overall_verdict": "CHANGES_REQUIRED_PARTIAL_COMPLETION"
 }

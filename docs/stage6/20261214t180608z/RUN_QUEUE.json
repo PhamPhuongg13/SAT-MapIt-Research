@@ -1,14 +1,12 @@
 {
-  "status": "V2_CONFIRM_270_RUNNING_ON_CGRA",
+  "status": "PARTIAL_COMPLETION_V2_113_OF_270_VM_TERMINATED",
   "vm": {
     "name": "cgra",
     "instance_id": "3830561019432142323",
     "project": "project-91efc1a9-daf9-4db1-89e",
     "zone": "us-central1-b",
-    "status": "RUNNING",
-    "session_external_ip": "35.253.150.155",
-    "systemd_unit": "stage6-production-v2-confirm.service",
-    "guest_cutoff_timer": "stage6-production-v2-confirm-cutoff.timer"
+    "status": "TERMINATED",
+    "last_stop_timestamp": "2026-12-15T02:55:29.578-08:00"
   },
   "completed_batches": [
     {
@@ -17,17 +15,21 @@
       "trials_count": 60,
       "summary": {"MAPPED": 41, "TIMEOUT": 3, "OOM": 16, "VALID_PRE_RA_WITNESS": 9, "VALID_M_ABSTRACT_RA_WITNESS": 32},
       "local_dir": "docs/stage6/20261214t180608z/raw/screen-r1/"
+    },
+    {
+      "name": "v2-confirm-270-partial-r1",
+      "release_sha256": "68f335d244e792ca2e88f51d92f87f8be24821ab6fa7ebe2b0b8f68387876d7d",
+      "adapter_revision": "4a8664225904653e0a6f7829337540929a3ff264",
+      "queue_design": "Round 1: 126, Round 2: 72, Round 3: 72 (total 270)",
+      "trials_count": 270,
+      "summary": {"MAPPED": 100, "OOM": 12, "WATCHDOG_LOST": 1, "NOT_RUN": 157, "VALID_PRE_RA_WITNESS": 33, "VALID_M_ABSTRACT_RA_WITNESS": 67},
+      "early_stop_root_cause": "VM_EARLY_SHUTDOWN_ROOT_CAUSE_VI.md (external GCE stop at 07:12:58Z)",
+      "local_dir": "docs/stage6/20261214t180608z/raw/v2-confirm/"
     }
   ],
-  "active_release": {
-    "name": "v2-confirm-270",
-    "bundle_dir": "/home/phamvuphuong2008/CGRA-Research/results/stage6-releases/s6-v2-confirm-20261215",
-    "release_sha256": "68f335d244e792ca2e88f51d92f87f8be24821ab6fa7ebe2b0b8f68387876d7d",
-    "adapter_revision": "4a8664225904653e0a6f7829337540929a3ff264",
-    "window_started_at": "2026-12-15T06:52:59.543066+00:00",
-    "hard_deadline": "2026-12-15T10:52:59.543066+00:00",
-    "flush_reserve_seconds": 1800,
-    "trials_count": 270,
-    "review_id": "agy-v2-review-20261215"
+  "pending_continuation": {
+    "remaining_not_run": 157,
+    "retry_watchdog_lost": 1,
+    "total_needed": 158
   }
 }

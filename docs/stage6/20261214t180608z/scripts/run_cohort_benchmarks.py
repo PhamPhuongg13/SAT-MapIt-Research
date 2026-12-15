@@ -228,15 +228,15 @@ def _bench_cohorts():
     for cid, variant, fn in [
         ("I01_smt", "I01", lambda: solve_smt_fixed_ii(nodes3, edges3, conns_1x2, II=2)),
         ("I02_milp", "I02", lambda: solve_milp_fixed_ii(nodes3, edges3, conns_1x2, II=2)),
-        ("I03_cpsat", "I03", lambda: solve_cpsat_fixed_ii(nodes3, edges3, conns_1x2, II=2)),
-        ("I04_pb", "I04", lambda: solve_pb_fixed_ii(nodes3, edges3, conns_1x2, II=2)),
-        ("I05_cp_bt", "I05", lambda: solve_cp_backtracking(nodes3, edges3, conns_1x2, II=2)),
+        ("I03_cp_bt", "I03", lambda: solve_cp_backtracking(nodes3, edges3, conns_1x2, II=2)),
+        ("I04_cpsat", "I04", lambda: solve_cpsat_fixed_ii(nodes3, edges3, conns_1x2, II=2)),
+        ("I05_pb", "I05", lambda: solve_pb_fixed_ii(nodes3, edges3, conns_1x2, II=2)),
         ("I07_benders", "I07", lambda: solve_logic_benders(nodes3, edges3, conns_1x2, II=3, register_count=1)),
-        ("I09_decoupled", "I09", lambda: solve_spacetime_decoupled(nodes3, edges3, conns_1x2, II=2)),
-        ("I10_matching", "I10", lambda: solve_graph_matching_spatial({"A": 0, "B": 1, "C": 2}, nodes3, edges3, conns_1x2, II=2)),
-        ("J01_local", "J01", lambda: local_search_refine(nodes3, edges3, conns_1x2, II=2)),
-        ("J02_lns", "J02", lambda: large_neighborhood_search(nodes3, edges3, conns_1x2, II=2)),
-        ("J03_greedy", "J03", lambda: solve_greedy_q(nodes3, edges3, conns_1x2, max_ii=4)),
+        ("I09_matching", "I09", lambda: solve_graph_matching_spatial({"A": 0, "B": 1, "C": 2}, nodes3, edges3, conns_1x2, II=2)),
+        ("I10_decoupled", "I10", lambda: solve_spacetime_decoupled(nodes3, edges3, conns_1x2, II=2)),
+        ("J01_greedy", "J01", lambda: solve_greedy_q(nodes3, edges3, conns_1x2, max_ii=4)),
+        ("J02_local", "J02", lambda: local_search_refine(nodes3, edges3, conns_1x2, II=2)),
+        ("J03_lns", "J03", lambda: large_neighborhood_search(nodes3, edges3, conns_1x2, II=2)),
     ]:
         rows.append(_timed("COHORT_IJ", cid, variant, cid, fn,
                            lambda r: f"backend={r.get('backend', r.get('scope', 'SAT'))}"))

@@ -9,7 +9,7 @@
       "variant": "c03_d12_ref",
       "ii": 3,
       "status": "UNSAT",
-      "wall_s": 0.1583,
+      "wall_s": 0.1726,
       "python_peak_mib": 2.826,
       "clauses": 45651,
       "metric_note": "H=15 occ=27 valid=True"
@@ -21,7 +21,7 @@
       "variant": "s2_only",
       "ii": 3,
       "status": "UNSAT",
-      "wall_s": 0.0483,
+      "wall_s": 0.0516,
       "python_peak_mib": 0.15,
       "clauses": 15327,
       "metric_note": "H=15 occ=27 valid=True"
@@ -33,7 +33,7 @@
       "variant": "v2_all",
       "ii": 3,
       "status": "UNSAT",
-      "wall_s": 0.0188,
+      "wall_s": 0.0201,
       "python_peak_mib": 0.212,
       "clauses": 12,
       "metric_note": "H=15 occ=0 valid=True"
@@ -45,7 +45,7 @@
       "variant": "v2_cegar",
       "ii": 3,
       "status": "UNSAT",
-      "wall_s": 0.0174,
+      "wall_s": 0.019,
       "python_peak_mib": 0.209,
       "clauses": 12,
       "metric_note": "H=15 occ=0 valid=True"
@@ -57,7 +57,7 @@
       "variant": "c03_d12_ref",
       "ii": 3,
       "status": "UNSAT",
-      "wall_s": 0.3915,
+      "wall_s": 0.4226,
       "python_peak_mib": 6.969,
       "clauses": 121113,
       "metric_note": "H=21 occ=27 valid=True"
@@ -69,7 +69,7 @@
       "variant": "s2_only",
       "ii": 3,
       "status": "UNSAT",
-      "wall_s": 0.1113,
+      "wall_s": 0.1198,
       "python_peak_mib": 0.299,
       "clauses": 30618,
       "metric_note": "H=21 occ=27 valid=True"
@@ -81,7 +81,7 @@
       "variant": "v2_all",
       "ii": 3,
       "status": "UNSAT",
-      "wall_s": 0.0301,
+      "wall_s": 0.0326,
       "python_peak_mib": 0.418,
       "clauses": 18,
       "metric_note": "H=21 occ=0 valid=True"
@@ -93,7 +93,7 @@
       "variant": "v2_cegar",
       "ii": 3,
       "status": "UNSAT",
-      "wall_s": 0.0284,
+      "wall_s": 0.0301,
       "python_peak_mib": 0.414,
       "clauses": 18,
       "metric_note": "H=21 occ=0 valid=True"
@@ -105,7 +105,7 @@
       "variant": "c03_d12_ref",
       "ii": 3,
       "status": "UNSAT",
-      "wall_s": 1.0732,
+      "wall_s": 1.1689,
       "python_peak_mib": 22.36,
       "clauses": 337032,
       "metric_note": "H=24 occ=48 valid=True"
@@ -117,7 +117,7 @@
       "variant": "s2_only",
       "ii": 3,
       "status": "UNSAT",
-      "wall_s": 0.2589,
+      "wall_s": 0.2792,
       "python_peak_mib": 0.932,
       "clauses": 61064,
       "metric_note": "H=24 occ=48 valid=True"
@@ -129,7 +129,7 @@
       "variant": "v2_all",
       "ii": 3,
       "status": "UNSAT",
-      "wall_s": 0.0699,
+      "wall_s": 0.0771,
       "python_peak_mib": 1.072,
       "clauses": 24,
       "metric_note": "H=24 occ=0 valid=True"
@@ -141,7 +141,7 @@
       "variant": "v2_cegar",
       "ii": 3,
       "status": "UNSAT",
-      "wall_s": 0.0694,
+      "wall_s": 0.0745,
       "python_peak_mib": 1.072,
       "clauses": 24,
       "metric_note": "H=24 occ=0 valid=True"
@@ -153,7 +153,7 @@
       "variant": "c03_d12_ref",
       "ii": 3,
       "status": "UNSAT",
-      "wall_s": 2.671,
+      "wall_s": 4.3387,
       "python_peak_mib": 52.213,
       "clauses": 843168,
       "metric_note": "H=27 occ=48 valid=True"
@@ -165,7 +165,7 @@
       "variant": "s2_only",
       "ii": 3,
       "status": "UNSAT",
-      "wall_s": 0.4964,
+      "wall_s": 0.6316,
       "python_peak_mib": 1.516,
       "clauses": 114944,
       "metric_note": "H=27 occ=48 valid=True"
@@ -177,7 +177,7 @@
       "variant": "v2_all",
       "ii": 3,
       "status": "UNSAT",
-      "wall_s": 0.111,
+      "wall_s": 0.1206,
       "python_peak_mib": 1.745,
       "clauses": 32,
       "metric_note": "H=27 occ=0 valid=True"
@@ -189,7 +189,7 @@
       "variant": "v2_cegar",
       "ii": 3,
       "status": "UNSAT",
-      "wall_s": 0.1121,
+      "wall_s": 0.1208,
       "python_peak_mib": 1.745,
       "clauses": 32,
       "metric_note": "H=27 occ=0 valid=True"
@@ -201,7 +201,7 @@
       "variant": "c03_d12_ref",
       "ii": 3,
       "status": "UNSAT",
-      "wall_s": 7.2458,
+      "wall_s": 13.3628,
       "python_peak_mib": 158.447,
       "clauses": 2344890,
       "metric_note": "H=29 occ=75 valid=True"
@@ -213,7 +213,7 @@
       "variant": "s2_only",
       "ii": 3,
       "status": "UNSAT",
-      "wall_s": 1.2321,
+      "wall_s": 2.4909,
       "python_peak_mib": 3.266,
       "clauses": 238280,
       "metric_note": "H=29 occ=75 valid=True"
@@ -225,7 +225,7 @@
       "variant": "v2_all",
       "ii": 3,
       "status": "UNSAT",
-      "wall_s": 0.2477,
+      "wall_s": 0.4137,
       "python_peak_mib": 3.872,
       "clauses": 40,
       "metric_note": "H=29 occ=0 valid=True"
@@ -237,7 +237,7 @@
       "variant": "v2_cegar",
       "ii": 3,
       "status": "UNSAT",
-      "wall_s": 0.2538,
+      "wall_s": 0.2637,
       "python_peak_mib": 3.869,
       "clauses": 40,
       "metric_note": "H=29 occ=0 valid=True"
@@ -249,7 +249,7 @@
       "variant": "c03_d12_ref",
       "ii": 5,
       "status": "SAT",
-      "wall_s": 1.0393,
+      "wall_s": 1.1333,
       "python_peak_mib": 20.711,
       "clauses": 307155,
       "metric_note": "H=40 occ=45 valid=True"
@@ -261,7 +261,7 @@
       "variant": "s2_only",
       "ii": 5,
       "status": "SAT",
-      "wall_s": 0.3741,
+      "wall_s": 0.4064,
       "python_peak_mib": 0.962,
       "clauses": 88110,
       "metric_note": "H=40 occ=45 valid=True"
@@ -273,7 +273,7 @@
       "variant": "v2_all",
       "ii": 5,
       "status": "SAT",
-      "wall_s": 0.3083,
+      "wall_s": 0.3318,
       "python_peak_mib": 0.916,
       "clauses": 65709,
       "metric_note": "H=40 occ=45 valid=True"
@@ -285,7 +285,7 @@
       "variant": "v2_cegar",
       "ii": 5,
       "status": "SAT",
-      "wall_s": 0.2842,
+      "wall_s": 0.3065,
       "python_peak_mib": 0.565,
       "clauses": 10270,
       "metric_note": "H=40 occ=0 valid=True"
@@ -297,7 +297,7 @@
       "variant": "s2_only",
       "ii": 5,
       "status": "SAT",
-      "wall_s": 2.5432,
+      "wall_s": 2.7722,
       "python_peak_mib": 5.539,
       "clauses": 591332,
       "metric_note": "H=85 occ=80 valid=True"
@@ -309,7 +309,7 @@
       "variant": "v2_all",
       "ii": 5,
       "status": "SAT",
-      "wall_s": 2.6037,
+      "wall_s": 2.8351,
       "python_peak_mib": 5.509,
       "clauses": 568676,
       "metric_note": "H=85 occ=80 valid=True"
@@ -321,7 +321,7 @@
       "variant": "v2_cegar",
       "ii": 5,
       "status": "SAT",
-      "wall_s": 3.0551,
+      "wall_s": 3.5007,
       "python_peak_mib": 5.192,
       "clauses": 80627,
       "metric_note": "H=85 occ=0 valid=True"
@@ -333,7 +333,7 @@
       "variant": "s2_only",
       "ii": 5,
       "status": "SAT",
-      "wall_s": 2.8107,
+      "wall_s": 3.385,
       "python_peak_mib": 5.624,
       "clauses": 641900,
       "metric_note": "H=70 occ=80 valid=True"
@@ -345,8 +345,8 @@
       "variant": "v2_all",
       "ii": 5,
       "status": "SAT",
-      "wall_s": 2.1882,
-      "python_peak_mib": 5.132,
+      "wall_s": 4.5332,
+      "python_peak_mib": 5.131,
       "clauses": 364844,
       "metric_note": "H=70 occ=80 valid=True"
     },
@@ -357,8 +357,8 @@
       "variant": "v2_cegar",
       "ii": 5,
       "status": "SAT",
-      "wall_s": 2.3621,
-      "python_peak_mib": 5.132,
+      "wall_s": 3.959,
+      "python_peak_mib": 5.131,
       "clauses": 52291,
       "metric_note": "H=70 occ=0 valid=True"
     },
@@ -369,7 +369,7 @@
       "variant": "sat_routing_bounded",
       "ii": 2,
       "status": "PROVEN_FEASIBLE",
-      "wall_s": 0.001,
+      "wall_s": 0.0071,
       "python_peak_mib": 0.021,
       "clauses": "",
       "metric_note": "valid=True"
@@ -381,7 +381,7 @@
       "variant": "adaptive_routing",
       "ii": 2,
       "status": "PROVEN_FEASIBLE",
-      "wall_s": 0.001,
+      "wall_s": 0.0041,
       "python_peak_mib": 0.022,
       "clauses": "",
       "metric_note": "II=2"
@@ -393,7 +393,7 @@
       "variant": "joint_place_route",
       "ii": 2,
       "status": "PROVEN_FEASIBLE",
-      "wall_s": 0.0008,
+      "wall_s": 0.0018,
       "python_peak_mib": 0.022,
       "clauses": "",
       "metric_note": ""
@@ -405,7 +405,7 @@
       "variant": "minimize_routing_hops",
       "ii": 1,
       "status": "PROVEN_FEASIBLE",
-      "wall_s": 0.002,
+      "wall_s": 0.0069,
       "python_peak_mib": 0.009,
       "clauses": "",
       "metric_note": "min_hops=1"
@@ -417,7 +417,7 @@
       "variant": "congestion_aware",
       "ii": "",
       "status": "FEASIBLE",
-      "wall_s": 0.0001,
+      "wall_s": 0.0154,
       "python_peak_mib": 0.003,
       "clauses": "",
       "metric_note": ""
@@ -429,7 +429,7 @@
       "variant": "solve_heterogeneous_pe",
       "ii": 1,
       "status": "PROVEN_FEASIBLE",
-      "wall_s": 0.0003,
+      "wall_s": 0.0054,
       "python_peak_mib": 0.009,
       "clauses": "",
       "metric_note": ""
@@ -441,7 +441,7 @@
       "variant": "solve_multicycle_ops",
       "ii": 2,
       "status": "PROVEN_FEASIBLE",
-      "wall_s": 0.027,
+      "wall_s": 0.0988,
       "python_peak_mib": 0.021,
       "clauses": "",
       "metric_note": ""
@@ -477,7 +477,7 @@
       "variant": "I01_smt",
       "ii": 2,
       "status": "PROVEN_FEASIBLE",
-      "wall_s": 0.0069,
+      "wall_s": 0.0101,
       "python_peak_mib": 0.009,
       "clauses": "",
       "metric_note": "backend=SAT"
@@ -489,46 +489,46 @@
       "variant": "I02_milp",
       "ii": 2,
       "status": "PROVEN_FEASIBLE",
-      "wall_s": 0.0113,
+      "wall_s": 0.0174,
       "python_peak_mib": 0.01,
       "clauses": "",
       "metric_note": "backend=Z3_MILP_FALLBACK"
     },
     {
       "cohort": "COHORT_IJ",
-      "case_id": "I03_cpsat",
+      "case_id": "I03_cp_bt",
       "ids_covered": "I03",
-      "variant": "I03_cpsat",
+      "variant": "I03_cp_bt",
       "ii": 2,
       "status": "PROVEN_FEASIBLE",
-      "wall_s": 0.004,
+      "wall_s": 0.0007,
+      "python_peak_mib": 0.004,
+      "clauses": "",
+      "metric_note": "backend=SAT"
+    },
+    {
+      "cohort": "COHORT_IJ",
+      "case_id": "I04_cpsat",
+      "ids_covered": "I04",
+      "variant": "I04_cpsat",
+      "ii": 2,
+      "status": "PROVEN_FEASIBLE",
+      "wall_s": 0.0031,
       "python_peak_mib": 0.012,
       "clauses": "",
       "metric_note": "backend=Z3_PB_CP_FALLBACK"
     },
     {
       "cohort": "COHORT_IJ",
-      "case_id": "I04_pb",
-      "ids_covered": "I04",
-      "variant": "I04_pb",
+      "case_id": "I05_pb",
+      "ids_covered": "I05",
+      "variant": "I05_pb",
       "ii": 2,
       "status": "PROVEN_FEASIBLE",
       "wall_s": 0.0007,
       "python_peak_mib": 0.009,
       "clauses": 5,
       "metric_note": "backend=PYSAT_CARDENC"
-    },
-    {
-      "cohort": "COHORT_IJ",
-      "case_id": "I05_cp_bt",
-      "ids_covered": "I05",
-      "variant": "I05_cp_bt",
-      "ii": 2,
-      "status": "PROVEN_FEASIBLE",
-      "wall_s": 0.0002,
-      "python_peak_mib": 0.004,
-      "clauses": "",
-      "metric_note": "backend=SAT"
     },
     {
       "cohort": "COHORT_IJ",
@@ -544,21 +544,9 @@
     },
     {
       "cohort": "COHORT_IJ",
-      "case_id": "I09_decoupled",
+      "case_id": "I09_matching",
       "ids_covered": "I09",
-      "variant": "I09_decoupled",
-      "ii": 2,
-      "status": "PROVEN_FEASIBLE",
-      "wall_s": 0.0002,
-      "python_peak_mib": 0.005,
-      "clauses": "",
-      "metric_note": "backend=SAT"
-    },
-    {
-      "cohort": "COHORT_IJ",
-      "case_id": "I10_matching",
-      "ids_covered": "I10",
-      "variant": "I10_matching",
+      "variant": "I09_matching",
       "ii": "",
       "status": "PROVEN_FEASIBLE",
       "wall_s": 0.0001,
@@ -568,21 +556,21 @@
     },
     {
       "cohort": "COHORT_IJ",
-      "case_id": "J01_local",
-      "ids_covered": "J01",
-      "variant": "J01_local",
+      "case_id": "I10_decoupled",
+      "ids_covered": "I10",
+      "variant": "I10_decoupled",
       "ii": 2,
       "status": "PROVEN_FEASIBLE",
       "wall_s": 0.0002,
       "python_peak_mib": 0.006,
       "clauses": "",
-      "metric_note": "backend=Q_HEURISTIC"
+      "metric_note": "backend=SAT"
     },
     {
       "cohort": "COHORT_IJ",
-      "case_id": "J02_lns",
-      "ids_covered": "J02",
-      "variant": "J02_lns",
+      "case_id": "J01_greedy",
+      "ids_covered": "J01",
+      "variant": "J01_greedy",
       "ii": 2,
       "status": "PROVEN_FEASIBLE",
       "wall_s": 0.0009,
@@ -592,12 +580,24 @@
     },
     {
       "cohort": "COHORT_IJ",
-      "case_id": "J03_greedy",
-      "ids_covered": "J03",
-      "variant": "J03_greedy",
+      "case_id": "J02_local",
+      "ids_covered": "J02",
+      "variant": "J02_local",
       "ii": 2,
       "status": "PROVEN_FEASIBLE",
-      "wall_s": 0.0006,
+      "wall_s": 0.0002,
+      "python_peak_mib": 0.005,
+      "clauses": "",
+      "metric_note": "backend=Q_HEURISTIC"
+    },
+    {
+      "cohort": "COHORT_IJ",
+      "case_id": "J03_lns",
+      "ids_covered": "J03",
+      "variant": "J03_lns",
+      "ii": 2,
+      "status": "PROVEN_FEASIBLE",
+      "wall_s": 0.0008,
       "python_peak_mib": 0.011,
       "clauses": "",
       "metric_note": "backend=Q_HEURISTIC"
@@ -633,7 +633,7 @@
       "variant": "minimize_registers_fixed_ii",
       "ii": 3,
       "status": "PROVEN_FEASIBLE",
-      "wall_s": 0.0012,
+      "wall_s": 0.0011,
       "python_peak_mib": 0.01,
       "clauses": "",
       "metric_note": "min_R=1"
@@ -657,7 +657,7 @@
       "variant": "enumerate_pareto_frontier",
       "ii": "",
       "status": "PROVEN_FEASIBLE",
-      "wall_s": 0.0032,
+      "wall_s": 0.0034,
       "python_peak_mib": 0.023,
       "clauses": "",
       "metric_note": "frontier_pts=1"
@@ -669,7 +669,7 @@
       "variant": "solve_with_ra_priority",
       "ii": 3,
       "status": "PROVEN_FEASIBLE",
-      "wall_s": 0.0006,
+      "wall_s": 0.0007,
       "python_peak_mib": 0.009,
       "clauses": "",
       "metric_note": ""
@@ -681,7 +681,7 @@
       "variant": "solve_joint_sat_ra_tiny",
       "ii": 3,
       "status": "PROVEN_FEASIBLE",
-      "wall_s": 0.0007,
+      "wall_s": 0.0008,
       "python_peak_mib": 0.008,
       "clauses": 24,
       "metric_note": ""
@@ -693,7 +693,7 @@
       "variant": "decompose_dfg_exact",
       "ii": "",
       "status": "SAT",
-      "wall_s": 0.001,
+      "wall_s": 0.0012,
       "python_peak_mib": 0.035,
       "clauses": "",
       "metric_note": ""
@@ -705,7 +705,7 @@
       "variant": "relaxation_matching_lb",
       "ii": 3,
       "status": "LB_COMPUTED",
-      "wall_s": 0.0007,
+      "wall_s": 0.0008,
       "python_peak_mib": 0.02,
       "clauses": "",
       "metric_note": ""
@@ -717,7 +717,7 @@
       "variant": "adaptive_horizon_solve",
       "ii": "",
       "status": "SAT",
-      "wall_s": 0.001,
+      "wall_s": 0.0012,
       "python_peak_mib": 0.016,
       "clauses": "",
       "metric_note": ""
@@ -729,7 +729,7 @@
       "variant": "solve_factored_primary_vars",
       "ii": "",
       "status": "SAT",
-      "wall_s": 0.0015,
+      "wall_s": 0.0017,
       "python_peak_mib": 0.03,
       "clauses": 209,
       "metric_note": ""
@@ -741,7 +741,7 @@
       "variant": "bidirectional_ii_search",
       "ii": "",
       "status": "PROVEN_FEASIBLE",
-      "wall_s": 0.0239,
+      "wall_s": 0.0329,
       "python_peak_mib": 0.529,
       "clauses": "",
       "metric_note": ""

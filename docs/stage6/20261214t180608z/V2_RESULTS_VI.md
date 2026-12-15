@@ -2,7 +2,7 @@
 
 - **Release SHA-256**: `68f335d244e792ca2e88f51d92f87f8be24821ab6fa7ebe2b0b8f68387876d7d`
 - **Mismatched result SHAs**: `0`
-- **Tổng số lượt trong queue**: `270` (`3` rounds dự kiến x `90` cấu hình); **phạm vi đã thực thi thực tế:** `113/270` lượt trong Round 1 (`16/18` khối hoàn chỉnh cả 7 variant + `a0-sha11` mới chạy `v1 WATCHDOG_LOST`), còn `157 NOT_RUN` (gồm Round 2–3 và `a1-bit-count1-r10`). Do mới hoàn tất 1 vòng lặp, đây là kết quả **Round-1 screening**, chưa phải trung vị 3 vòng lặp.
+- **Tổng số lượt trong queue**: `270` (thiết kế chuẩn: Round 1 = `126` lượt [`18` cấu hình x `7` biến thể], Round 2 = `72` lượt [`18` x `4` core], Round 3 = `72` lượt [`18` x `4` core]); **phạm vi đã thực thi thực tế:** `113/270` lượt trong Round 1 (`16/18` khối hoàn chỉnh cả 7 variant + `a0-sha11` mới chạy `v1 WATCHDOG_LOST`), còn `157 NOT_RUN` (gồm Round 2–3 và `a1-bit-count1-r10`). Do mới hoàn tất 1 vòng lặp, đây là kết quả **Round-1 screening**, chưa phải trung vị 3 vòng lặp.
 - **Phân tích trạng thái 113 lượt đã chạy:** `100 MAPPED`, `12 OOM` (ở mức 8192 MiB), `1 WATCHDOG_LOST` (`s6v2-a0-sha11-r0-v1-01`).
 - **Đối chiếu Validator trên toàn bộ 113 lượt đã chạy:** `100/100` lượt `MAPPED` pass validator (`VALID_PRE_RA_WITNESS: 33`, `VALID_M_ABSTRACT_RA_WITNESS: 67`); riêng `13/113` lượt không `MAPPED` (`12 OOM + 1 WATCHDOG_LOST`) có trạng thái `NOT_EVALUATED`.
 - **Điểm nhấn `sha11` (chỉ mới chạy ở `A1 R=4` và `A1 R=10`, Round 1):** `8/8` lượt thuộc `s2_only, v2_all, v2_cd19, v2_cegar` đều `MAPPED` tại `II=8` (`VALID_M_ABSTRACT_RA_WITNESS`), trong khi `6/6` lượt `sha11 A1` thuộc `v1, c03_d12, s1_only` đều `OOM` (`8192 MiB`). Còn `a0-sha11` mới chạy 1 lượt `v1` (`WATCHDOG_LOST`), 6 lượt còn lại của `a0-sha11` đang `NOT_RUN`.
