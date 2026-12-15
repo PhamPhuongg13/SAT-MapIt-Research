@@ -1,5 +1,23 @@
 {
-  "status": "REOPENED_NO_SEALED_RELEASE",
-  "production_trials": [],
-  "release": null
+  "status": "DISPATCHED_SCREEN_R1",
+  "vm": {
+    "name": "cgra",
+    "instance_id": "3830561019432142323",
+    "project": "project-91efc1a9-daf9-4db1-89e",
+    "zone": "us-central1-b",
+    "session_external_ip": "34.136.184.169",
+    "systemd_unit": "stage6-production-screen-r1.service",
+    "guest_cutoff_timer": "stage6-production-screen-r1-cutoff.timer"
+  },
+  "release": {
+    "bundle_dir": "/home/phamvuphuong2008/CGRA-Research/results/stage6-releases/s6-screen-r1-20261215",
+    "release_sha256": "ed26e5f99b93a11efe53ca5b55777f7ca05fd02b2eccdce4bd04561e5c6f4929",
+    "adapter_revision": "3abdfe7dd73cfae8ab46b971286784019e8020da",
+    "window_started_at": "2026-12-15T05:42:31.381422+00:00",
+    "hard_deadline": "2026-12-15T08:12:31.381422+00:00",
+    "flush_reserve_seconds": 1800,
+    "trials_count": 60,
+    "review_id": "agy-p2-review-20261215"
+  },
+  "production_trials": []
 }
