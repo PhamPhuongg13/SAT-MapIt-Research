@@ -14,7 +14,7 @@ import unittest
 from unittest.mock import Mock, patch
 
 from supervisor import (
-    GATES, atomic_json, initial_state, latest_deadline, latest_launch, load_release,
+    GATES, STAGE6_SCOPE, atomic_json, initial_state, latest_deadline, latest_launch, load_release,
     recover, queue_action, adapter_outcome, cgroup_populated, lease, checked_file,
     checked_tree, tree_sha256, check_active_dispatch,
     run_trial, sha256, utc,
@@ -658,6 +658,32 @@ print(json.dumps({"status": "VALID_PRE_RA_WITNESS" if ii == 2 else "INVALID_WITN
                     expected = "unexpected attempt directory"
                 with self.assertRaisesRegex(ValueError, expected):
                     recover(state, checkpoint, case, case)
+
+    def test_comparable_recovery_requires_required_evidence_roles(self):
+        checkpoint = self.directory / "checkpoint.json"
+        state = initial_state(checkpoint, self.release, SHA, self.directory, latest_deadline(START))
+        item = state["trials"]["fixture-1"]
+        item["status"] = "RUNNING"
+        attempt = self.directory / "fixture-1"
+        attempt.mkdir()
+        result = {"status": "PROVEN_OPTIMAL", "trial_id": "fixture-1", "release_sha256": SHA}
+        atomic_json(attempt / "result.json", result)
+        with self.assertRaisesRegex(ValueError, "comparable result is missing required evidence"):
+            recover(state, checkpoint, self.directory, self.directory)
+        self.assertEqual(item["status"], "RUNNING")
+
+    def test_reviewed_stage6_release_rejects_checkpoint_schema_downgrade(self):
+        self.release["approval_scope"] = STAGE6_SCOPE
+        checkpoint = self.directory / "checkpoint.json"
+        deadline = latest_deadline(START)
+        initial = initial_state(checkpoint, self.release, SHA, self.directory, deadline)
+        self.assertEqual(initial["checkpoint_version"], 2)
+        self.assertEqual(initial["approval_scope"], STAGE6_SCOPE)
+        initial.pop("checkpoint_version")
+        initial.pop("approval_scope")
+        atomic_json(checkpoint, initial)
+        with self.assertRaisesRegex(ValueError, "Stage 6 checkpoint schema"):
+            initial_state(checkpoint, self.release, SHA, self.directory, deadline)
 
     def test_atomic_json_preserves_existing_value_on_serialization_error(self):
         path = self.directory / "atomic.json"
