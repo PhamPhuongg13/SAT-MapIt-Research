@@ -1,0 +1,37 @@
+id,track,tier,parent_sha,impl_path,status,verdict
+O0,Frozen V3 Eager (+ V2 All ref),CORE,a675c5c6d3f3d8ac3a4a13b6d9aaf3f67176078e,src/cgra_v3_research.py:policy_override=always_eager,COMPLETED,FROZEN_REFERENCE
+O1,Bitset Arc Consistency,PHASE1,a675c5c6d3f3d8ac3a4a13b6d9aaf3f67176078e,src/cgra_bitset_ac_o12.py,COMPLETED,NEGATIVE_RESULT
+O2,Shared Compatibility Index,PHASE1,a675c5c6d3f3d8ac3a4a13b6d9aaf3f67176078e,src/cgra_bitset_ac_o12.py,COMPLETED,NEGATIVE_RESULT
+O3,Range Support Encoding,PHASE1,a675c5c6d3f3d8ac3a4a13b6d9aaf3f67176078e,src/cgra_range_support_o3.py,COMPLETED,NEGATIVE_RESULT
+O4,PE/Time Channeling,PHASE1,a675c5c6d3f3d8ac3a4a13b6d9aaf3f67176078e,src/cgra_compact_o456.py,COMPLETED,DOMINATED
+O5,Order-based Timing,PHASE1,a675c5c6d3f3d8ac3a4a13b6d9aaf3f67176078e,src/cgra_compact_o456.py,COMPLETED,DOMINATED
+O6,Threshold Preservation,CORE,a675c5c6d3f3d8ac3a4a13b6d9aaf3f67176078e,src/cgra_compact_o456.py,COMPLETED,VERIFIED_IMPROVEMENT
+O7,Shared C2/Occupancy,PHASE1,a675c5c6d3f3d8ac3a4a13b6d9aaf3f67176078e,src/cgra_o7_o11.py,COMPLETED,PROMISING
+O8,Hall Domain Filtering,PHASE1,a675c5c6d3f3d8ac3a4a13b6d9aaf3f67176078e,src/cgra_hall_filter_o8.py,COMPLETED,OPTIONAL_MODE
+O9,Progressive Hybrid CEGAR,PHASE1,a675c5c6d3f3d8ac3a4a13b6d9aaf3f67176078e,src/cgra_progressive_cegar_o9.py,COMPLETED,OPTIONAL_MODE
+O10,Certified RA Optimization,PHASE1,a675c5c6d3f3d8ac3a4a13b6d9aaf3f67176078e,src/cgra_ra_core_o10.py,COMPLETED,PROMISING
+O11,Factored Placement,PHASE1,a675c5c6d3f3d8ac3a4a13b6d9aaf3f67176078e,src/cgra_o7_o11.py,COMPLETED,PROMISING
+O12,Native Encoding / Solver Opt,PHASE1,a675c5c6d3f3d8ac3a4a13b6d9aaf3f67176078e,src/cgra_native_o12.py,DEFERRED_BY_BUDGET,DEFERRED_BY_BUDGET
+O13,Temporal-assisted Joint SAT,PHASE1,a675c5c6d3f3d8ac3a4a13b6d9aaf3f67176078e,src/cgra_temporal_o13.py,DEFERRED_BY_BUDGET,DEFERRED_BY_BUDGET
+O14,Modulo Phase Preservation,S++,a675c5c6d3f3d8ac3a4a13b6d9aaf3f67176078e,src/cgra_phase_o14.py,IN_PROGRESS_WAVE_E1,PENDING
+O15,Shared Next-Write Distance,S++,a675c5c6d3f3d8ac3a4a13b6d9aaf3f67176078e,src/cgra_nextwrite_producer_o15_o16.py,IN_PROGRESS_WAVE_E1,PENDING
+O16,Producer-Centric Preservation Aggregation,S++,a675c5c6d3f3d8ac3a4a13b6d9aaf3f67176078e,src/cgra_nextwrite_producer_o15_o16.py,IN_PROGRESS_WAVE_E1,PENDING
+O17,Compact Order & Hybrid Integer Encodings,S,a675c5c6d3f3d8ac3a4a13b6d9aaf3f67176078e,src/cgra_order_ra_cert_o17_o24_o27.py,IN_PROGRESS_WAVE_E1,PENDING
+O18,Decision Diagram / Table-Based Encoding,A+,a675c5c6d3f3d8ac3a4a13b6d9aaf3f67176078e,,QUEUED,PENDING
+O19,Exact Conflict-Driven Temporal Decomposition,S+,a675c5c6d3f3d8ac3a4a13b6d9aaf3f67176078e,,QUEUED,PENDING
+O20,Spatial Graph Constraint Propagation,S,a675c5c6d3f3d8ac3a4a13b6d9aaf3f67176078e,,QUEUED,PENDING
+O21,Structural Decomposition & Separator Search,A+,a675c5c6d3f3d8ac3a4a13b6d9aaf3f67176078e,,QUEUED,PENDING
+O22,Difference-Logic Propagation Inside Search,S+,a675c5c6d3f3d8ac3a4a13b6d9aaf3f67176078e,,QUEUED,PENDING
+O23,Certified Redundant Constraint Elimination,S,a675c5c6d3f3d8ac3a4a13b6d9aaf3f67176078e,,QUEUED,PENDING
+O24,Integrated Register-Pressure Constraints,S+,a675c5c6d3f3d8ac3a4a13b6d9aaf3f67176078e,src/cgra_order_ra_cert_o17_o24_o27.py,IN_PROGRESS_WAVE_E1,PENDING
+O25,Register-Allocation Solver Specialization,A+,a675c5c6d3f3d8ac3a4a13b6d9aaf3f67176078e,,QUEUED,PENDING
+O26,Search Across II With Certified Reuse,S,a675c5c6d3f3d8ac3a4a13b6d9aaf3f67176078e,,QUEUED,PENDING
+O27,Certified UNSAT & Optimality Proof Pipeline,S+,a675c5c6d3f3d8ac3a4a13b6d9aaf3f67176078e,src/cgra_order_ra_cert_o17_o24_o27.py,IN_PROGRESS_WAVE_E1,PENDING
+O28,Exact Oracle & Differential Fuzzing,S+,a675c5c6d3f3d8ac3a4a13b6d9aaf3f67176078e,src/cgra_diff_oracle_o28_o29.py,IN_PROGRESS_WAVE_E1,PENDING
+O29,Benchmark Hardness Discovery,S,a675c5c6d3f3d8ac3a4a13b6d9aaf3f67176078e,src/cgra_diff_oracle_o28_o29.py,IN_PROGRESS_WAVE_E1,PENDING
+O30,Low-Overhead Fast Paths,A+,a675c5c6d3f3d8ac3a4a13b6d9aaf3f67176078e,,QUEUED,PENDING
+O31,Adaptive Algorithm Portfolio,S+,a675c5c6d3f3d8ac3a4a13b6d9aaf3f67176078e,,QUEUED,PENDING
+O32,Multi-Core Portfolio & Parallel Search,A,a675c5c6d3f3d8ac3a4a13b6d9aaf3f67176078e,,QUEUED,PENDING
+O33,Engineering & Native Hot-Path Specialization,A+,a675c5c6d3f3d8ac3a4a13b6d9aaf3f67176078e,,QUEUED,PENDING
+O34,Multiobjective Optimization After Min-II,A,a675c5c6d3f3d8ac3a4a13b6d9aaf3f67176078e,,QUEUED,PENDING
+O35,Automatic Algorithm Configuration,S+,a675c5c6d3f3d8ac3a4a13b6d9aaf3f67176078e,,QUEUED,PENDING
