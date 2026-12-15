@@ -294,7 +294,7 @@ def _iter_c1_stream(placements, next_var, amo_mode, amo_threshold, stats):
     stats["c1_clauses"] = count
 
 
-def _iter_c2_stream(placements, var_info, next_var, amo_mode, amo_threshold, stats):
+def _iter_c2_stream(placements, var_info, next_var, amo_mode, amo_threshold, stats, *, skip_slots=()):
     """Stream C2 (at-most-one per ``(pe, cycle)`` across distinct nodes) clauses."""
     slots = defaultdict(list)
     for _, node_lits in placements.items():
@@ -304,6 +304,8 @@ def _iter_c2_stream(placements, var_info, next_var, amo_mode, amo_threshold, sta
 
     count = 0
     for slot_lits in slots.values():
+        if (var_info[slot_lits[0]][1], var_info[slot_lits[0]][2]) in skip_slots:
+            continue
         # Nodes are iterated in order; first != last node guarantees >= 2 distinct nodes.
         if len(slot_lits) < 2 or var_info[slot_lits[0]][0] == var_info[slot_lits[-1]][0]:
             continue
