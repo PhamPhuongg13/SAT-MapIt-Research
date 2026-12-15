@@ -1,0 +1,16 @@
+architecture,variant,ii,projected_models,projection_equivalent,elapsed_seconds,python,platform,solver,pinned_sha,scope
+mesh_non_torus,O0,3,15,True,0.000924,3.15.2,macOS-14.8.1-arm64-arm-64bit-Mach-O,Glucose3,165e9ebfb4fa68ddd67f140829e30af724b9dfe1,bounded synthetic M_abstract fixture
+mesh_non_torus,O6,3,15,True,0.001075,3.15.2,macOS-14.8.1-arm64-arm-64bit-Mach-O,Glucose3,165e9ebfb4fa68ddd67f140829e30af724b9dfe1,bounded synthetic M_abstract fixture
+mesh_non_torus,O6-Prog,3,15,True,0.000823,3.15.2,macOS-14.8.1-arm64-arm-64bit-Mach-O,Glucose3,165e9ebfb4fa68ddd67f140829e30af724b9dfe1,bounded synthetic M_abstract fixture
+king_8_neighbor,O0,3,9,True,0.000530,3.15.2,macOS-14.8.1-arm64-arm-64bit-Mach-O,Glucose3,165e9ebfb4fa68ddd67f140829e30af724b9dfe1,bounded synthetic M_abstract fixture
+king_8_neighbor,O6,3,9,True,0.000553,3.15.2,macOS-14.8.1-arm64-arm-64bit-Mach-O,Glucose3,165e9ebfb4fa68ddd67f140829e30af724b9dfe1,bounded synthetic M_abstract fixture
+king_8_neighbor,O6-Prog,3,9,True,0.000709,3.15.2,macOS-14.8.1-arm64-arm-64bit-Mach-O,Glucose3,165e9ebfb4fa68ddd67f140829e30af724b9dfe1,bounded synthetic M_abstract fixture
+irregular_directed,O0,3,3,True,0.000385,3.15.2,macOS-14.8.1-arm64-arm-64bit-Mach-O,Glucose3,165e9ebfb4fa68ddd67f140829e30af724b9dfe1,bounded synthetic M_abstract fixture
+irregular_directed,O6,3,3,True,0.000404,3.15.2,macOS-14.8.1-arm64-arm-64bit-Mach-O,Glucose3,165e9ebfb4fa68ddd67f140829e30af724b9dfe1,bounded synthetic M_abstract fixture
+irregular_directed,O6-Prog,3,3,True,0.000339,3.15.2,macOS-14.8.1-arm64-arm-64bit-Mach-O,Glucose3,165e9ebfb4fa68ddd67f140829e30af724b9dfe1,bounded synthetic M_abstract fixture
+heterogeneous_pe,O0,3,4,True,0.000322,3.15.2,macOS-14.8.1-arm64-arm-64bit-Mach-O,Glucose3,165e9ebfb4fa68ddd67f140829e30af724b9dfe1,bounded synthetic M_abstract fixture
+heterogeneous_pe,O6,3,4,True,0.000329,3.15.2,macOS-14.8.1-arm64-arm-64bit-Mach-O,Glucose3,165e9ebfb4fa68ddd67f140829e30af724b9dfe1,bounded synthetic M_abstract fixture
+heterogeneous_pe,O6-Prog,3,4,True,0.000433,3.15.2,macOS-14.8.1-arm64-arm-64bit-Mach-O,Glucose3,165e9ebfb4fa68ddd67f140829e30af724b9dfe1,bounded synthetic M_abstract fixture
+asymmetric_shared_rf,O0,3,15,True,0.000733,3.15.2,macOS-14.8.1-arm64-arm-64bit-Mach-O,Glucose3,165e9ebfb4fa68ddd67f140829e30af724b9dfe1,bounded synthetic M_abstract fixture
+asymmetric_shared_rf,O6,3,15,True,0.000782,3.15.2,macOS-14.8.1-arm64-arm-64bit-Mach-O,Glucose3,165e9ebfb4fa68ddd67f140829e30af724b9dfe1,bounded synthetic M_abstract fixture
+asymmetric_shared_rf,O6-Prog,3,15,True,0.000875,3.15.2,macOS-14.8.1-arm64-arm-64bit-Mach-O,Glucose3,165e9ebfb4fa68ddd67f140829e30af724b9dfe1,bounded synthetic M_abstract fixture
