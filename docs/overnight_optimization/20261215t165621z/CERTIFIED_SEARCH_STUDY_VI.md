@@ -8,6 +8,8 @@ Bộ sinh O24 mã hóa điều kiện cần: với R thanh ghi tường minh và
 
 Ledger có một ví dụ Tier-0: CNF SHA-256 `48b3ce…eb8fa81`, giả thiết `[-2]`, solver `python-dpll`, kết quả UNSAT và `replay_verified=true`. Quy trình dựng lại công thức, kiểm digest rồi phát lại truy vấn theo giả thiết. Đây là replay có kiểm tra digest dựa trên solver; **không phải DRAT/LRAT proof độc lập**. Do đó O27 được lưu như chế độ tùy chọn/ledger kiểm toán, chưa phải chứng minh UNSAT dạng proof-carrying tổng quát.
 
+WP17 bổ sung kiểm tra RUP độc lập cho trace CaDiCaL153/195 và ghi hai CNF áp lực tài nguyên tổng hợp trong [ledger chứng nhận](tables/CERTIFICATE_LEDGER.csv). Các mục này là proof UNSAT RUP đã được kiểm; trường hợp solver khác vẫn chỉ được gọi là solver replay. Chưa có ở đây chứng nhận tổng quát cho toàn bộ mô hình CGRA hay các mục O29.
+
 ## O28 · Oracle vi sai
 
 Manifest ghi 17 ca xác định, ba nhóm vi sai (`sparse_disconnected`, `boundary_ii`, `high_distance`) và bốn mục tiêu O0/O6/O9/O10. Không có counterexample nào được ghi nhận. Tuy nhiên, chính kết quả thực thi ghi `BLOCKED_ENVIRONMENT`: `py_compile` đã chạy, còn pytest không chạy được vì thiếu pytest/python-sat/z3-solver và không thể tải phụ thuộc do DNS/PyPI. Vì vậy “0 discrepancy” ở đây nghĩa là **0 phản-example ghi nhận trong artifact**, không phải kết quả xác nhận đầy đủ của suite runtime. Cần chạy lại suite trong môi trường có dependencies để khép vòng kiểm chứng.
