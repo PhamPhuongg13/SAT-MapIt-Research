@@ -441,7 +441,7 @@ def solve_lazy_c3_cegar(
             t0 = perf_counter()
             sat = solver.solve()
             solve_s += perf_counter() - t0
-            if not sat:
+            if sat is not True:
                 stats = {
                     "iterations": iterations,
                     "cuts_added": cuts_added,
@@ -454,7 +454,7 @@ def solve_lazy_c3_cegar(
                     "encode_s": encode_s,
                     "solve_s": solve_s,
                 }
-                return False, None, stats
+                return (False if sat is False else None), None, stats
 
             chosen = _extract_chosen_literals(solver.get_model(), placements)
             conflicts = _find_preservation_conflicts(chosen, var_info, edges, II)

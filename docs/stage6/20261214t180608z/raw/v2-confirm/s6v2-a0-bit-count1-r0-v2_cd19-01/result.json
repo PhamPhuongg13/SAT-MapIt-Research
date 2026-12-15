@@ -1,0 +1,45 @@
+{
+  "adapter_claim": "MAPPED",
+  "adapter_result_sha256": "bb9690b5576a558b8fbd0e71fc7840834629d147479b8c50e1e9a85b7a71fb69",
+  "cleanup_seconds": 0.06702128999995693,
+  "comparison_eligible": true,
+  "completed_at": "2026-12-15T07:11:03.680634+00:00",
+  "execution_wall_seconds": 0.15890325400005167,
+  "exit_code": 0,
+  "failure": null,
+  "manifest_sha256": "3be177b202bd8cfb75d28e44b4afd7680055bcaec229e51f8f9c4081a9ea9c54",
+  "release_sha256": "68f335d244e792ca2e88f51d92f87f8be24821ab6fa7ebe2b0b8f68387876d7d",
+  "started_at": "2026-12-15T07:11:03.389140+00:00",
+  "status": "MAPPED",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "trial_id": "s6v2-a0-bit-count1-r0-v2_cd19-01",
+  "usage": {
+    "cgroup.events": {
+      "frozen": 0,
+      "populated": 0
+    },
+    "cpu.stat": {
+      "core_sched.force_idle_usec": 0,
+      "system_usec": 14110,
+      "usage_usec": 98770,
+      "user_usec": 84660
+    },
+    "memory.events": {
+      "high": 0,
+      "low": 0,
+      "max": 0,
+      "oom": 0,
+      "oom_group_kill": 0,
+      "oom_kill": 0
+    },
+    "memory.peak": 17260544
+  },
+  "validated_ii": 3,
+  "validation": "VALID_PRE_RA_WITNESS",
+  "validator_exit_code": 0,
+  "validator_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "validator_stdout_sha256": "7a9839928ecfb17a8e0d86183de69680fe1657b80b3aa550943623ab072230d7",
+  "validator_wall_seconds": 0.06374867199997425,
+  "witness_sha256": "5ab6f3d7de8cf58fe5073960cc23424bf9af0d51f96427e77d9f5f26fe57c0fa"
+}

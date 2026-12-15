@@ -1,0 +1,57 @@
+{
+  "examined_ii": [
+    3,
+    4
+  ],
+  "failure_reason": null,
+  "ii": 4,
+  "inner_elapsed_s": 14.56656583400013,
+  "lb": 4,
+  "mII": 3,
+  "mappings_blocked": 0,
+  "mappings_tested": 1,
+  "measurement_scope": "input_load_to_adapter_output",
+  "mii": 3,
+  "model": "a1",
+  "per_ii": [
+    {
+      "II": 3,
+      "domain": "offset",
+      "failure_reason": "FIXED_II_EXHAUSTED",
+      "horizon": 18,
+      "ii": 3,
+      "mappings_blocked": 0,
+      "mappings_tested": 0,
+      "ra_s": 0.0,
+      "ra_time_seconds": 0.0,
+      "sat": false,
+      "sat_time_seconds": 1.6686823980001009,
+      "solve_s": 1.6686823980001009,
+      "status": "PROVEN_INFEASIBLE",
+      "total_time_seconds": 4.728384027000175
+    },
+    {
+      "II": 4,
+      "domain": "offset",
+      "failure_reason": null,
+      "horizon": 24,
+      "ii": 4,
+      "mappings_blocked": 0,
+      "mappings_tested": 1,
+      "ra_s": 0.00013938700021753903,
+      "ra_time_seconds": 0.00013938700021753903,
+      "sat": true,
+      "sat_time_seconds": 0.08018380399994385,
+      "solve_s": 0.08018380399994385,
+      "status": "PROVEN_FEASIBLE",
+      "total_time_seconds": 9.521933661000048
+    }
+  ],
+  "proof_claim": "EXACT_MINIMUM_II_BY_REVIEWED_SEARCH",
+  "ra_time_seconds": 0.00013938700021753903,
+  "sat_time_seconds": 1.7488662020000447,
+  "status": "MAPPED",
+  "trial_id": "s6v2-a1-gsm1-r10-c03_d12-01",
+  "ub": 4,
+  "variant": "c03_d12"
+}

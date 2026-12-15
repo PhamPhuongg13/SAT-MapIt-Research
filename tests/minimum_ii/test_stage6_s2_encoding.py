@@ -338,3 +338,27 @@ def test_m03_extract_structural_features_and_stream_solve_accept_sequence_connec
         res = stream_solve_fixed_ii((0, 1), ((0, 1, 0),), connections, 2)
         assert res["sat"] is True
         assert validate_mapping((0, 1), ((0, 1, 0),), {0: {1}, 1: {0}}, 2, res["mapping"])[0]
+
+
+def test_p2_1_cegar_interrupted_solve_returns_none_not_false(monkeypatch):
+    import src.cgra_encoding_stage6 as enc
+
+    class InterruptedSolver:
+        def __init__(self, *args, **kwargs):
+            pass
+        def __enter__(self):
+            return self
+        def __exit__(self, *args):
+            pass
+        def add_clause(self, clause):
+            pass
+        def solve(self):
+            return None
+
+    monkeypatch.setattr(enc, "Solver", InterruptedSolver)
+    sat, mapping, stats = solve_lazy_c3_cegar(
+        {0: [1]}, {1: (0, 0, 0, 0)}, (), {0: set()}, 1, horizon=1
+    )
+    assert sat is None
+    assert mapping is None
+    assert stats["iterations"] == 1

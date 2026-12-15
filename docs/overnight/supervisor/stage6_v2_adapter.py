@@ -483,10 +483,13 @@ def _solve_v2_family(nodes, edges, links, model_kind, registers, max_ii, ra_time
                 })
                 if sat is True:
                     report.update(status="MAPPED", proof_claim="EXACT_MINIMUM_II_BY_REVIEWED_SEARCH",
-                                  ii=ii, lb=ii, ub=ii)
+                                  ii=ii, lb=ii, ub=ii, failure_reason=None)
                     return report, {"ii": ii, "placements": slots(mapping, ii)}
-                report["lb"] = ii + 1
-                continue
+                if sat is False:
+                    report["lb"] = ii + 1
+                    continue
+                report.update(status="UNKNOWN", failure_reason="SAT_UNRESOLVED")
+                return report, None
 
             occ_vars = None
             with Solver(name=solver_name) as solver:

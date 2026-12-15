@@ -1,0 +1,45 @@
+{
+  "adapter_claim": "MAPPED",
+  "adapter_result_sha256": "dd36907bda47d31aad3df71d670a7d057bcbee137387123d0410b6a1d307f058",
+  "cleanup_seconds": 0.21709290900002998,
+  "comparison_eligible": true,
+  "completed_at": "2026-12-15T07:11:16.698935+00:00",
+  "execution_wall_seconds": 0.40940147900005286,
+  "exit_code": 0,
+  "failure": null,
+  "manifest_sha256": "8c1afc3638b2f98da91199447a8dc73cecd32fb7fe78bf5d1f7cfc33d3ab28e0",
+  "release_sha256": "68f335d244e792ca2e88f51d92f87f8be24821ab6fa7ebe2b0b8f68387876d7d",
+  "started_at": "2026-12-15T07:11:16.007313+00:00",
+  "status": "MAPPED",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "trial_id": "s6v2-a1-gsm1-r10-v2_cegar-01",
+  "usage": {
+    "cgroup.events": {
+      "frozen": 0,
+      "populated": 0
+    },
+    "cpu.stat": {
+      "core_sched.force_idle_usec": 0,
+      "system_usec": 8017,
+      "usage_usec": 355777,
+      "user_usec": 347760
+    },
+    "memory.events": {
+      "high": 0,
+      "low": 0,
+      "max": 0,
+      "oom": 0,
+      "oom_group_kill": 0,
+      "oom_kill": 0
+    },
+    "memory.peak": 18198528
+  },
+  "validated_ii": 4,
+  "validation": "VALID_M_ABSTRACT_RA_WITNESS",
+  "validator_exit_code": 0,
+  "validator_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "validator_stdout_sha256": "164bcadec62164d8be14719ef7f66dd1a02c7ea350aa5a11f5b9c7d8d34cdbdf",
+  "validator_wall_seconds": 0.06376406499998666,
+  "witness_sha256": "523a7d3f7847a2618822f7e4f6844d73c4f2b6288a5fb3d11e2aabddb36a3394"
+}

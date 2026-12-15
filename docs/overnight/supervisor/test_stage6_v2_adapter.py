@@ -349,6 +349,25 @@ class DraftV2RowsAndReleaseTests(unittest.TestCase):
             self.assertEqual(verdict["status"], "CHECK_ONLY")
             self.assertEqual(verdict["trials"], 126)
 
+    def test_p2_1_v2_cegar_a0_unresolved_does_not_advance_lb(self):
+        import stage6_v2_adapter as adapter
+
+        nodes = ("n0",)
+        edges = ()
+        links = {0: set()}
+        with patch(
+            "src.cgra_encoding_stage6.solve_lazy_c3_cegar",
+            return_value=(None, None, {"next_var": 2, "clauses": 1, "literals": 1, "solve_s": 0.01}),
+        ):
+            report, witness = adapter._solve_v2_family(
+                nodes, edges, links, "a0", 0, max_ii=3, ra_timeout=5.0, variant="v2_cegar",
+            )
+        self.assertIsNone(witness)
+        self.assertEqual(report["status"], "UNKNOWN")
+        self.assertEqual(report["failure_reason"], "SAT_UNRESOLVED")
+        self.assertEqual(report["examined_ii"], [1])
+        self.assertEqual(report["lb"], 1)
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -19,6 +19,8 @@ Independently re-audit all **55 `REVIEW_REQUIRED` `[A]` IDs** (`A01,A04,A06,A07,
    - Previously mislabeled `backend` as `"SCIPY_MILP"` / `"ORTOOLS_CPSAT"` if `_has_package` returned `True` while running `z3.Solver()`. Verify unconditional `"Z3_MILP_FALLBACK"` / `"Z3_PB_CP_FALLBACK"` labeling.
 4. **`[AW-L01]` (`src/cgra_a_wave4_stage6.py`, `L05` `solve_multicycle_ops`):**
    - Previously skipped `step = du - 1` on cross-PE `ROUT` check when `pipelined=True`, allowing simultaneous completion `ROUT` conflicts.
+5. **`[REV-01]` (`src/cgra_a_wave4_stage6.py` lines 1451–1835, `M02/M03/M04/M09/M10`):**
+   - Previously `_solve_min_makespan_core` blocked mappings whenever `register_allocation` failed to return `PROVEN_FEASIBLE` (including `STATUS_UNKNOWN`/`STATUS_TIMEOUT`), `minimize_registers_fixed_ii` skipped non-feasible `R`, and `M09`/`M10` skipped unresolved `(II, R)` before claiming exact optimality / Pareto frontier. Verify the `REV-01` fix (`test_REV01_unknown_ra_never_claimed_optimal_or_infeasible` in `tests/minimum_ii/test_stage6_a_wave34.py`) propagates `STATUS_UNKNOWN` properly.
 
 ## Acceptance Criteria & Required Tests
 - Run `.venv/bin/python -m pytest tests/minimum_ii/test_stage6_a_wave12.py tests/minimum_ii/test_stage6_a_wave34.py -q`.

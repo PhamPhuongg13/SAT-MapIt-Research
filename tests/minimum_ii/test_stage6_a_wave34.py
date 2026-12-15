@@ -675,3 +675,82 @@ def test_M09_M10_lexicographic_and_pareto_frontier_vs_oracle():
         assert ok
         ra = register_allocation(p["mapping"], edges, p["II"], p["R"], nodes=nodes, connections={0: set()}, iteration_convention="absolute")
         assert ra["status"] == STATUS_PROVEN_FEASIBLE
+
+
+def test_REV01_unknown_ra_never_claimed_optimal_or_infeasible(monkeypatch):
+    import src.cgra_a_wave4_stage6 as w4
+    from src.register_allocator_verified import STATUS_TIMEOUT
+
+    nodes = ["A", "B", "C"]
+    edges = [("A", "B", 0), ("B", "C", 0), ("A", "C", 0)]
+    conns = {0: set()}
+
+    # 1. _solve_min_makespan_core must return STATUS_UNKNOWN on non-proven-infeasible RA
+    monkeypatch.setattr(
+        w4,
+        "register_allocation",
+        lambda *args, **kwargs: {
+            "status": STATUS_TIMEOUT,
+            "proven_feasible": False,
+            "proven_infeasible": False,
+        },
+    )
+    ms_res = w4._solve_min_makespan_core(nodes, edges, conns, II=3, register_count=1)
+    assert ms_res["status"] == STATUS_UNKNOWN
+    assert ms_res["makespan"] is None
+
+    # 2. minimize_registers_fixed_ii must not claim min_registers if smaller R returned UNKNOWN
+    monkeypatch.setattr(
+        w4,
+        "solve_fixed_ii_lazy_ra_cuts",
+        lambda n, e, c, ii, r, **kw: (
+            {"status": STATUS_UNKNOWN, "mapping": None, "register_allocation": None}
+            if r == 0
+            else {"status": STATUS_PROVEN_FEASIBLE, "mapping": {"A": (0, 0)}, "register_allocation": {"status": STATUS_PROVEN_FEASIBLE}}
+        ),
+    )
+    r_res = minimize_registers_fixed_ii(nodes, edges, conns, II=3, max_r=2)
+    assert r_res["status"] == STATUS_UNKNOWN
+    assert r_res["min_registers"] is None
+    assert r_res["upper_bound_registers"] == 1
+
+    # 3. solve_lexicographic_multi_obj must return STATUS_UNKNOWN if an earlier II is unresolved
+    monkeypatch.setattr(
+        w4,
+        "minimize_registers_fixed_ii",
+        lambda n, e, c, ii, **kw: (
+            {"status": STATUS_UNKNOWN, "min_registers": None, "mapping": None, "register_allocation": None}
+            if ii == 2
+            else {"status": STATUS_PROVEN_FEASIBLE, "min_registers": 1, "mapping": {}, "register_allocation": None}
+        ),
+    )
+    lex_res = solve_lexicographic_multi_obj(nodes, edges, conns, min_ii=2, max_ii=4, max_r=2)
+    assert lex_res["status"] == STATUS_UNKNOWN
+
+    # 4. solve_lexicographic_multi_obj must return STATUS_UNKNOWN if _solve_min_makespan_core is UNKNOWN
+    monkeypatch.setattr(
+        w4,
+        "minimize_registers_fixed_ii",
+        lambda n, e, c, ii, **kw: {"status": STATUS_PROVEN_FEASIBLE, "min_registers": 1, "mapping": {}, "register_allocation": None},
+    )
+    monkeypatch.setattr(
+        w4,
+        "_solve_min_makespan_core",
+        lambda *args, **kwargs: {"status": STATUS_UNKNOWN, "II": 2, "mapping": None, "makespan": None, "register_allocation": None},
+    )
+    lex_ms_unknown = solve_lexicographic_multi_obj(nodes, edges, conns, min_ii=2, max_ii=3, max_r=2)
+    assert lex_ms_unknown["status"] == STATUS_UNKNOWN
+
+    # 5. enumerate_pareto_frontier must return STATUS_UNKNOWN if any (II, R) is unresolved
+    monkeypatch.setattr(
+        w4,
+        "_solve_min_makespan_core",
+        lambda n, e, c, ii, register_count=None, **kw: (
+            {"status": STATUS_UNKNOWN, "II": ii, "mapping": None, "makespan": None, "register_allocation": None}
+            if (ii == 3 and register_count == 0)
+            else {"status": STATUS_PROVEN_FEASIBLE, "II": ii, "mapping": {"A": (0, 0), "B": (0, 1), "C": (0, 2)}, "makespan": 3, "register_allocation": None}
+        ),
+    )
+    pareto_res = enumerate_pareto_frontier(nodes, edges, conns, min_ii=2, max_ii=4, max_r=1)
+    assert pareto_res["status"] == STATUS_UNKNOWN
+    assert {"II": 3, "R": 0, "status": STATUS_UNKNOWN} in pareto_res["unresolved_points"]

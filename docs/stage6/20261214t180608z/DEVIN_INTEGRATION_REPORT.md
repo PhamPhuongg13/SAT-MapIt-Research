@@ -1,7 +1,7 @@
 # Devin Integration Report (`TASK-DEVIN-SETUP`)
 
-- **Thời điểm xác minh:** 2026-12-15T10:34Z (17:34 ICT)
-- **Trạng thái tổng thể:** `AUTH_VERIFIED_PENDING_ACU_BUDGET` (chưa đánh dấu `DEVIN_READY` hoàn toàn vì chưa chạy smoke-test session xác minh `devin_session_create` và clone/push repo `PhamPhuongg13/SAT-MapIt-Research` do chờ owner chốt ngân sách ACU)
+- **Thời điểm xác minh gần nhất:** 2026-12-15T10:48Z (17:48 ICT)
+- **Trạng thái tổng thể:** `BLOCKED_FREE_PLAN_OUT_OF_QUOTA` (MCP auth + 30 tools PASS, nhưng `devin_session_create` trên Free Plan với ngân sách `$0` bị đình chỉ ngay với `status=suspended`, `status_detail=out_of_quota`, `acus_consumed=0.0`)
 
 ## 1. Môi trường, xác thực và kết nối MCP
 
@@ -44,5 +44,12 @@ Neon Medium (Master) -> Task Packet -> Devin Session -> Git Branch -> Tests -> C
 | Authentication | `PASS` (Service User `Member`, org `org-398a27a64cc9448fa631db6bb708e70c`) |
 | Read-only Session Search/Insights | `PASS` (3 sessions) |
 | GitHub Integration | `INSTALLED` (`SAT-MapIt-Research` chưa có DeepWiki; cần kiểm tra chọn repo trong GitHub App nếu là repo private) |
-| Session Create / Gather Smoke Test | `PENDING_ACU_BUDGET` (chờ owner xác nhận mức ACU cho phép) |
-| Tổng kết trạng thái | `AUTH_VERIFIED_PENDING_ACU_BUDGET` |
+| Session Create / Gather Smoke Test | `BLOCKED_OUT_OF_QUOTA` (`b6296147c80f4886b49d468782aec1f8`: `status=suspended`, `status_detail=out_of_quota`, `acus_consumed=0.0`) |
+| Tổng kết trạng thái | `BLOCKED_FREE_PLAN_OUT_OF_QUOTA` (`TASK-DEVIN-01` chuyển về Python/Executor cục bộ theo chính sách `$0` extra budget) |
+
+## 6. Bằng chứng smoke-test thực tế (Free Plan, `$0` extra budget)
+
+- **Session ID:** `b6296147c80f4886b49d468782aec1f8` ([Devin UI](https://app.devin.ai/sessions/b6296147c80f4886b49d468782aec1f8))
+- **Thời điểm tạo:** `2026-12-15 10:46:46 UTC` (`devin_session_create` thành công, `status=claimed`)
+- **Trạng thái kiểm tra:** `2026-12-15 10:48:13 UTC` (`devin_session_interact(action="get")` trả `status=suspended`, `status_detail=out_of_quota`, `acus_consumed=0.0`)
+- **Kết luận vận hành:** Giữ nguyên cam kết `$0` không mua thêm credit/bật overage; chuyển các tác vụ implementation/coverage matrix/adapters có đặc tả rõ (`TASK-DEVIN-01`, `TASK-DEVIN-02`) sang Python scripts và Executor nội bộ để không làm gián đoạn chiến dịch.

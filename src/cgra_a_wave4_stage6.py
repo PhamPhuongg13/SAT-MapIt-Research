@@ -1519,9 +1519,17 @@ def _solve_min_makespan_core(nodes, edges, connections, II, *, register_count=No
                     nodes=nodes, connections=connections, iteration_convention="absolute",
                 )
                 if ra.get("status") != STATUS_PROVEN_FEASIBLE or ra.get("proven_feasible") is not True:
-                    # Sound blocking clause (cannot use localized SAT var_info easily if horizon changed, use full/selected)
-                    solver.add_clause(build_blocking_clause(selected))
-                    continue
+                    if ra.get("status") == STATUS_PROVEN_INFEASIBLE and ra.get("proven_infeasible") is True:
+                        solver.add_clause(build_blocking_clause(selected))
+                        continue
+                    return {
+                        "status": STATUS_UNKNOWN,
+                        "II": II,
+                        "mapping": best["mapping"] if best is not None else None,
+                        "makespan": best["makespan"] if best is not None else None,
+                        "register_allocation": best["register_allocation"] if best is not None else None,
+                        "failure_reason": f"RA_{ra.get('status', STATUS_UNKNOWN)}",
+                    }
 
             ms = _makespan_of(mapping)
             if best is None or ms < best["makespan"]:
@@ -1576,9 +1584,19 @@ def minimize_registers_fixed_ii(nodes, edges, connections, II, max_r=10, *, solv
     nodes, edges = _checked_graph(nodes, edges)
     connections = _checked_connections(connections)
 
+    unknown_seen = False
     for r in range(0, max_r + 1):
         res = solve_fixed_ii_lazy_ra_cuts(nodes, edges, connections, II, r, solver_name=solver_name)
         if res["status"] == STATUS_PROVEN_FEASIBLE:
+            if unknown_seen:
+                return {
+                    "status": STATUS_UNKNOWN,
+                    "II": II,
+                    "min_registers": None,
+                    "upper_bound_registers": r,
+                    "mapping": res["mapping"],
+                    "register_allocation": res["register_allocation"],
+                }
             return {
                 "status": STATUS_PROVEN_FEASIBLE,
                 "II": II,
@@ -1586,8 +1604,10 @@ def minimize_registers_fixed_ii(nodes, edges, connections, II, max_r=10, *, solv
                 "mapping": res["mapping"],
                 "register_allocation": res["register_allocation"],
             }
+        if res["status"] != STATUS_PROVEN_INFEASIBLE:
+            unknown_seen = True
     return {
-        "status": STATUS_PROVEN_INFEASIBLE,
+        "status": STATUS_UNKNOWN if unknown_seen else STATUS_PROVEN_INFEASIBLE,
         "II": II,
         "min_registers": None,
         "mapping": None,
@@ -1742,12 +1762,30 @@ def solve_lexicographic_multi_obj(nodes, edges, connections, min_ii, max_ii, max
 
     for ii in range(start_ii, max_ii + 1):
         r_res = minimize_registers_fixed_ii(nodes, edges, connections, ii, max_r=max_r)
-        if r_res["status"] != STATUS_PROVEN_FEASIBLE:
+        if r_res["status"] == STATUS_PROVEN_INFEASIBLE:
             continue
+        if r_res["status"] != STATUS_PROVEN_FEASIBLE:
+            return {
+                "status": STATUS_UNKNOWN,
+                "II": None,
+                "R": None,
+                "makespan": None,
+                "mapping": None,
+                "register_allocation": None,
+            }
         r_star = r_res["min_registers"]
         ms_res = _solve_min_makespan_core(nodes, edges, connections, ii, register_count=r_star)
         if ms_res["status"] != STATUS_PROVEN_FEASIBLE:
-            raise AssertionError("feasible (II, R*) must admit a minimum makespan")
+            if ms_res["status"] == STATUS_PROVEN_INFEASIBLE:
+                raise AssertionError("feasible (II, R*) must admit a minimum makespan")
+            return {
+                "status": STATUS_UNKNOWN,
+                "II": None,
+                "R": None,
+                "makespan": None,
+                "mapping": None,
+                "register_allocation": None,
+            }
         return {
             "status": STATUS_PROVEN_FEASIBLE,
             "II": ii,
@@ -1778,6 +1816,7 @@ def enumerate_pareto_frontier(nodes, edges, connections, min_ii, max_ii, max_r=6
     mii = compute_mii(nodes, edges, len(connections)) if nodes else 1
     start_ii = max(min_ii, mii)
     candidates = []
+    unresolved_points = []
 
     for ii in range(start_ii, max_ii + 1):
         for r in range(0, max_r + 1):
@@ -1790,6 +1829,8 @@ def enumerate_pareto_frontier(nodes, edges, connections, min_ii, max_ii, max_r=6
                     "mapping": ms_res["mapping"],
                     "register_allocation": ms_res["register_allocation"],
                 })
+            elif ms_res["status"] != STATUS_PROVEN_INFEASIBLE:
+                unresolved_points.append({"II": ii, "R": r, "status": ms_res["status"]})
 
     frontier = []
     for p in candidates:
@@ -1806,8 +1847,9 @@ def enumerate_pareto_frontier(nodes, edges, connections, min_ii, max_ii, max_r=6
 
     frontier.sort(key=lambda pt: (pt["II"], pt["R"], pt["makespan"]))
     return {
-        "status": STATUS_PROVEN_FEASIBLE if frontier else STATUS_PROVEN_INFEASIBLE,
+        "status": STATUS_UNKNOWN if unresolved_points else (STATUS_PROVEN_FEASIBLE if frontier else STATUS_PROVEN_INFEASIBLE),
         "frontier": frontier,
         "all_feasible_minima": candidates,
+        "unresolved_points": unresolved_points,
         "bounds": {"min_ii": min_ii, "max_ii": max_ii, "max_r": max_r},
     }
