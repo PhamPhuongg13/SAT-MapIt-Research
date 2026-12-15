@@ -1,0 +1,1870 @@
+{
+  "base_sha": "38722f39a20dd74bafa2b83a0bf6fc10f7164c17",
+  "platform": "macOS-14.8.1-arm64-arm-64bit-Mach-O",
+  "python": "3.15.2",
+  "pysat": "1.9.dev25",
+  "registers": 4,
+  "policy": "always_eager",
+  "architecture": "4x4 four-neighbor torus",
+  "sha11_input_sha256": {
+    "sha11_edges": "204d425bb4ad2cd6eb791d1da05d2e15da39c5b1c6bb625e966fc382b7f00239",
+    "sha11_liveoutnodes": "df3191503bbc1f0d9751011233d16da64e3011885a43d1847936993a3661dc02",
+    "sha11_livein_edges": "44468827d08489c93780f1c5da8e521f1e972322e8f8396d07fdf0c3f60eb061",
+    "sha11_liveout_edges": "a8f08a665d974cf2299c32cde210122a56277a312c658bef2ffec189e7c9c363",
+    "sha11_constants": "3dfdd33f866e6812a86f8557c4d9009068d3af2c98153f447528d9b6db676c2e",
+    "sha11_nodes": "513f5680611b3e1f210b837e4bf7bf2e3a652d87c7bd605f75da0d11d04b4d3b",
+    "sha11_liveinnodes": "a5e7f964ef04332a9219c59b975aa1cb0dea269d6078e8b55aa52dedcb39bcfb"
+  },
+  "runs": [
+    {
+      "case": "sha11",
+      "backend": "o0",
+      "max_ii": 12,
+      "timeout_s": 60,
+      "preprocess": [
+        [
+          {
+            "ii": 8,
+            "input_placements": 10218,
+            "surviving_placements": 6895,
+            "empty_domains": 0,
+            "counts": {
+              "occupancy": 0,
+              "arc": 3323,
+              "support_checks": 35950
+            },
+            "survivor_ids_sha256": "33992d4b3fdae06d996ea4ad74164bb47f1329dfb5d0948953e2dd1621da3bf6",
+            "wall_s": 0.05789191700750962
+          }
+        ],
+        [
+          {
+            "ii": 8,
+            "input_placements": 10218,
+            "surviving_placements": 6895,
+            "empty_domains": 0,
+            "counts": {
+              "occupancy": 0,
+              "arc": 3323,
+              "support_checks": 35950
+            },
+            "survivor_ids_sha256": "33992d4b3fdae06d996ea4ad74164bb47f1329dfb5d0948953e2dd1621da3bf6",
+            "wall_s": 0.06036808300996199
+          }
+        ],
+        [
+          {
+            "ii": 8,
+            "input_placements": 10218,
+            "surviving_placements": 6895,
+            "empty_domains": 0,
+            "counts": {
+              "occupancy": 0,
+              "arc": 3323,
+              "support_checks": 35950
+            },
+            "survivor_ids_sha256": "33992d4b3fdae06d996ea4ad74164bb47f1329dfb5d0948953e2dd1621da3bf6",
+            "wall_s": 0.05508970801020041
+          }
+        ]
+      ],
+      "preprocess_memory": [
+        [
+          {
+            "ii": 8,
+            "input_placements": 10218,
+            "surviving_placements": 6895,
+            "empty_domains": 0,
+            "counts": {
+              "occupancy": 0,
+              "arc": 3323,
+              "support_checks": 35950
+            },
+            "survivor_ids_sha256": "33992d4b3fdae06d996ea4ad74164bb47f1329dfb5d0948953e2dd1621da3bf6",
+            "peak_python_bytes": 2934448
+          }
+        ]
+      ],
+      "end_to_end": [
+        {
+          "wall_s": 0.700447457988048,
+          "peak_rss_bytes": 59949056,
+          "status": "PROVEN_FEASIBLE",
+          "minimum_ii": 8,
+          "trace": {
+            "certified_lb_calls": 1,
+            "hall_checks": 1,
+            "hall_pruned_iis": [],
+            "policy_decisions": {
+              "8": "factorized_streaming"
+            },
+            "ra_calls": 1,
+            "ra_cuts_g05": 0,
+            "cegar_cuts": 0,
+            "policy_override": "always_eager",
+            "c3_generators": {
+              "8": "factorized"
+            }
+          },
+          "validator_status": "VALID_ABSTRACT_M_ABSTRACT_RA"
+        }
+      ]
+    },
+    {
+      "case": "sha11",
+      "backend": "o1",
+      "max_ii": 12,
+      "timeout_s": 60,
+      "preprocess": [
+        [
+          {
+            "ii": 8,
+            "input_placements": 10218,
+            "surviving_placements": 6895,
+            "empty_domains": 0,
+            "counts": {
+              "arc": 3323,
+              "occupancy": 0,
+              "support_checks": 23909
+            },
+            "survivor_ids_sha256": "33992d4b3fdae06d996ea4ad74164bb47f1329dfb5d0948953e2dd1621da3bf6",
+            "wall_s": 0.12184579099994153
+          }
+        ],
+        [
+          {
+            "ii": 8,
+            "input_placements": 10218,
+            "surviving_placements": 6895,
+            "empty_domains": 0,
+            "counts": {
+              "arc": 3323,
+              "occupancy": 0,
+              "support_checks": 23909
+            },
+            "survivor_ids_sha256": "33992d4b3fdae06d996ea4ad74164bb47f1329dfb5d0948953e2dd1621da3bf6",
+            "wall_s": 0.13493491598637775
+          }
+        ],
+        [
+          {
+            "ii": 8,
+            "input_placements": 10218,
+            "surviving_placements": 6895,
+            "empty_domains": 0,
+            "counts": {
+              "arc": 3323,
+              "occupancy": 0,
+              "support_checks": 23909
+            },
+            "survivor_ids_sha256": "33992d4b3fdae06d996ea4ad74164bb47f1329dfb5d0948953e2dd1621da3bf6",
+            "wall_s": 0.11044858398963697
+          }
+        ]
+      ],
+      "preprocess_memory": [
+        [
+          {
+            "ii": 8,
+            "input_placements": 10218,
+            "surviving_placements": 6895,
+            "empty_domains": 0,
+            "counts": {
+              "arc": 3323,
+              "occupancy": 0,
+              "support_checks": 23909
+            },
+            "survivor_ids_sha256": "33992d4b3fdae06d996ea4ad74164bb47f1329dfb5d0948953e2dd1621da3bf6",
+            "peak_python_bytes": 5120864
+          }
+        ]
+      ],
+      "end_to_end": [
+        {
+          "wall_s": 0.7359942500188481,
+          "peak_rss_bytes": 64323584,
+          "status": "PROVEN_FEASIBLE",
+          "minimum_ii": 8,
+          "trace": {
+            "certified_lb_calls": 1,
+            "hall_checks": 1,
+            "hall_pruned_iis": [],
+            "policy_decisions": {
+              "8": "factorized_streaming"
+            },
+            "ra_calls": 1,
+            "ra_cuts_g05": 0,
+            "cegar_cuts": 0,
+            "policy_override": "always_eager",
+            "c3_generators": {
+              "8": "factorized"
+            }
+          },
+          "validator_status": "VALID_ABSTRACT_M_ABSTRACT_RA"
+        }
+      ]
+    },
+    {
+      "case": "sha11",
+      "backend": "o2",
+      "max_ii": 12,
+      "timeout_s": 60,
+      "preprocess": [
+        [
+          {
+            "ii": 8,
+            "input_placements": 10218,
+            "surviving_placements": 6895,
+            "empty_domains": 0,
+            "counts": {
+              "arc": 3323,
+              "occupancy": 0,
+              "support_checks": 23909
+            },
+            "survivor_ids_sha256": "33992d4b3fdae06d996ea4ad74164bb47f1329dfb5d0948953e2dd1621da3bf6",
+            "wall_s": 0.08322983398102224,
+            "cache": {
+              "hits": 104671,
+              "misses": 14874,
+              "maxsize": 8192,
+              "currsize": 8192
+            }
+          }
+        ],
+        [
+          {
+            "ii": 8,
+            "input_placements": 10218,
+            "surviving_placements": 6895,
+            "empty_domains": 0,
+            "counts": {
+              "arc": 3323,
+              "occupancy": 0,
+              "support_checks": 23909
+            },
+            "survivor_ids_sha256": "33992d4b3fdae06d996ea4ad74164bb47f1329dfb5d0948953e2dd1621da3bf6",
+            "wall_s": 0.06977979198563844,
+            "cache": {
+              "hits": 104671,
+              "misses": 14874,
+              "maxsize": 8192,
+              "currsize": 8192
+            }
+          }
+        ],
+        [
+          {
+            "ii": 8,
+            "input_placements": 10218,
+            "surviving_placements": 6895,
+            "empty_domains": 0,
+            "counts": {
+              "arc": 3323,
+              "occupancy": 0,
+              "support_checks": 23909
+            },
+            "survivor_ids_sha256": "33992d4b3fdae06d996ea4ad74164bb47f1329dfb5d0948953e2dd1621da3bf6",
+            "wall_s": 0.06892262498149648,
+            "cache": {
+              "hits": 104671,
+              "misses": 14874,
+              "maxsize": 8192,
+              "currsize": 8192
+            }
+          }
+        ]
+      ],
+      "preprocess_memory": [
+        [
+          {
+            "ii": 8,
+            "input_placements": 10218,
+            "surviving_placements": 6895,
+            "empty_domains": 0,
+            "counts": {
+              "arc": 3323,
+              "occupancy": 0,
+              "support_checks": 23909
+            },
+            "survivor_ids_sha256": "33992d4b3fdae06d996ea4ad74164bb47f1329dfb5d0948953e2dd1621da3bf6",
+            "peak_python_bytes": 7775744,
+            "cache": {
+              "hits": 104671,
+              "misses": 14874,
+              "maxsize": 8192,
+              "currsize": 8192
+            }
+          }
+        ]
+      ],
+      "end_to_end": [
+        {
+          "wall_s": 0.798939041007543,
+          "peak_rss_bytes": 66338816,
+          "status": "PROVEN_FEASIBLE",
+          "minimum_ii": 8,
+          "trace": {
+            "certified_lb_calls": 1,
+            "hall_checks": 1,
+            "hall_pruned_iis": [],
+            "policy_decisions": {
+              "8": "factorized_streaming"
+            },
+            "ra_calls": 1,
+            "ra_cuts_g05": 0,
+            "cegar_cuts": 0,
+            "policy_override": "always_eager",
+            "c3_generators": {
+              "8": "factorized"
+            }
+          },
+          "validator_status": "VALID_ABSTRACT_M_ABSTRACT_RA"
+        }
+      ]
+    },
+    {
+      "case": "long_pres_16",
+      "backend": "o0",
+      "max_ii": 10,
+      "timeout_s": 60,
+      "preprocess": [
+        [
+          {
+            "ii": 6,
+            "input_placements": 1729,
+            "surviving_placements": 1617,
+            "empty_domains": 0,
+            "counts": {
+              "occupancy": 18,
+              "arc": 94,
+              "support_checks": 3682
+            },
+            "survivor_ids_sha256": "23bac0861e800cad61599472504c57b78b326c71401b74062dad52d890156852",
+            "wall_s": 0.00396120801451616
+          }
+        ],
+        [
+          {
+            "ii": 6,
+            "input_placements": 1729,
+            "surviving_placements": 1617,
+            "empty_domains": 0,
+            "counts": {
+              "occupancy": 18,
+              "arc": 94,
+              "support_checks": 3682
+            },
+            "survivor_ids_sha256": "23bac0861e800cad61599472504c57b78b326c71401b74062dad52d890156852",
+            "wall_s": 0.004100083984667435
+          }
+        ],
+        [
+          {
+            "ii": 6,
+            "input_placements": 1729,
+            "surviving_placements": 1617,
+            "empty_domains": 0,
+            "counts": {
+              "occupancy": 18,
+              "arc": 94,
+              "support_checks": 3682
+            },
+            "survivor_ids_sha256": "23bac0861e800cad61599472504c57b78b326c71401b74062dad52d890156852",
+            "wall_s": 0.004725959006464109
+          }
+        ]
+      ],
+      "preprocess_memory": [
+        [
+          {
+            "ii": 6,
+            "input_placements": 1729,
+            "surviving_placements": 1617,
+            "empty_domains": 0,
+            "counts": {
+              "occupancy": 18,
+              "arc": 94,
+              "support_checks": 3682
+            },
+            "survivor_ids_sha256": "23bac0861e800cad61599472504c57b78b326c71401b74062dad52d890156852",
+            "peak_python_bytes": 619744
+          }
+        ]
+      ],
+      "end_to_end": [
+        {
+          "wall_s": 0.07678741699783131,
+          "peak_rss_bytes": 35192832,
+          "status": "PROVEN_FEASIBLE",
+          "minimum_ii": 6,
+          "trace": {
+            "certified_lb_calls": 1,
+            "hall_checks": 1,
+            "hall_pruned_iis": [],
+            "policy_decisions": {
+              "6": "factorized_streaming"
+            },
+            "ra_calls": 1,
+            "ra_cuts_g05": 0,
+            "cegar_cuts": 0,
+            "policy_override": "always_eager",
+            "c3_generators": {
+              "6": "factorized"
+            }
+          },
+          "validator_status": "VALID_ABSTRACT_M_ABSTRACT_RA"
+        }
+      ]
+    },
+    {
+      "case": "long_pres_16",
+      "backend": "o1",
+      "max_ii": 10,
+      "timeout_s": 60,
+      "preprocess": [
+        [
+          {
+            "ii": 6,
+            "input_placements": 1729,
+            "surviving_placements": 1617,
+            "empty_domains": 0,
+            "counts": {
+              "arc": 94,
+              "occupancy": 18,
+              "support_checks": 3088
+            },
+            "survivor_ids_sha256": "23bac0861e800cad61599472504c57b78b326c71401b74062dad52d890156852",
+            "wall_s": 0.012919250002596527
+          }
+        ],
+        [
+          {
+            "ii": 6,
+            "input_placements": 1729,
+            "surviving_placements": 1617,
+            "empty_domains": 0,
+            "counts": {
+              "arc": 94,
+              "occupancy": 18,
+              "support_checks": 3088
+            },
+            "survivor_ids_sha256": "23bac0861e800cad61599472504c57b78b326c71401b74062dad52d890156852",
+            "wall_s": 0.013925209001172334
+          }
+        ],
+        [
+          {
+            "ii": 6,
+            "input_placements": 1729,
+            "surviving_placements": 1617,
+            "empty_domains": 0,
+            "counts": {
+              "arc": 94,
+              "occupancy": 18,
+              "support_checks": 3088
+            },
+            "survivor_ids_sha256": "23bac0861e800cad61599472504c57b78b326c71401b74062dad52d890156852",
+            "wall_s": 0.019447834027232602
+          }
+        ]
+      ],
+      "preprocess_memory": [
+        [
+          {
+            "ii": 6,
+            "input_placements": 1729,
+            "surviving_placements": 1617,
+            "empty_domains": 0,
+            "counts": {
+              "arc": 94,
+              "occupancy": 18,
+              "support_checks": 3088
+            },
+            "survivor_ids_sha256": "23bac0861e800cad61599472504c57b78b326c71401b74062dad52d890156852",
+            "peak_python_bytes": 1009036
+          }
+        ]
+      ],
+      "end_to_end": [
+        {
+          "wall_s": 0.07690300000831485,
+          "peak_rss_bytes": 34619392,
+          "status": "PROVEN_FEASIBLE",
+          "minimum_ii": 6,
+          "trace": {
+            "certified_lb_calls": 1,
+            "hall_checks": 1,
+            "hall_pruned_iis": [],
+            "policy_decisions": {
+              "6": "factorized_streaming"
+            },
+            "ra_calls": 1,
+            "ra_cuts_g05": 0,
+            "cegar_cuts": 0,
+            "policy_override": "always_eager",
+            "c3_generators": {
+              "6": "factorized"
+            }
+          },
+          "validator_status": "VALID_ABSTRACT_M_ABSTRACT_RA"
+        }
+      ]
+    },
+    {
+      "case": "long_pres_16",
+      "backend": "o2",
+      "max_ii": 10,
+      "timeout_s": 60,
+      "preprocess": [
+        [
+          {
+            "ii": 6,
+            "input_placements": 1729,
+            "surviving_placements": 1617,
+            "empty_domains": 0,
+            "counts": {
+              "arc": 94,
+              "occupancy": 18,
+              "support_checks": 3088
+            },
+            "survivor_ids_sha256": "23bac0861e800cad61599472504c57b78b326c71401b74062dad52d890156852",
+            "wall_s": 0.011654875008389354,
+            "cache": {
+              "hits": 13091,
+              "misses": 2349,
+              "maxsize": 8192,
+              "currsize": 2349
+            }
+          }
+        ],
+        [
+          {
+            "ii": 6,
+            "input_placements": 1729,
+            "surviving_placements": 1617,
+            "empty_domains": 0,
+            "counts": {
+              "arc": 94,
+              "occupancy": 18,
+              "support_checks": 3088
+            },
+            "survivor_ids_sha256": "23bac0861e800cad61599472504c57b78b326c71401b74062dad52d890156852",
+            "wall_s": 0.012675584002863616,
+            "cache": {
+              "hits": 13091,
+              "misses": 2349,
+              "maxsize": 8192,
+              "currsize": 2349
+            }
+          }
+        ],
+        [
+          {
+            "ii": 6,
+            "input_placements": 1729,
+            "surviving_placements": 1617,
+            "empty_domains": 0,
+            "counts": {
+              "arc": 94,
+              "occupancy": 18,
+              "support_checks": 3088
+            },
+            "survivor_ids_sha256": "23bac0861e800cad61599472504c57b78b326c71401b74062dad52d890156852",
+            "wall_s": 0.006914124998729676,
+            "cache": {
+              "hits": 13091,
+              "misses": 2349,
+              "maxsize": 8192,
+              "currsize": 2349
+            }
+          }
+        ]
+      ],
+      "preprocess_memory": [
+        [
+          {
+            "ii": 6,
+            "input_placements": 1729,
+            "surviving_placements": 1617,
+            "empty_domains": 0,
+            "counts": {
+              "arc": 94,
+              "occupancy": 18,
+              "support_checks": 3088
+            },
+            "survivor_ids_sha256": "23bac0861e800cad61599472504c57b78b326c71401b74062dad52d890156852",
+            "peak_python_bytes": 1658584,
+            "cache": {
+              "hits": 13091,
+              "misses": 2349,
+              "maxsize": 8192,
+              "currsize": 2349
+            }
+          }
+        ]
+      ],
+      "end_to_end": [
+        {
+          "wall_s": 0.07568987502600066,
+          "peak_rss_bytes": 37486592,
+          "status": "PROVEN_FEASIBLE",
+          "minimum_ii": 6,
+          "trace": {
+            "certified_lb_calls": 1,
+            "hall_checks": 1,
+            "hall_pruned_iis": [],
+            "policy_decisions": {
+              "6": "factorized_streaming"
+            },
+            "ra_calls": 1,
+            "ra_cuts_g05": 0,
+            "cegar_cuts": 0,
+            "policy_override": "always_eager",
+            "c3_generators": {
+              "6": "factorized"
+            }
+          },
+          "validator_status": "VALID_ABSTRACT_M_ABSTRACT_RA"
+        }
+      ]
+    },
+    {
+      "case": "scale_24",
+      "backend": "o0",
+      "max_ii": 12,
+      "timeout_s": 90,
+      "preprocess": [
+        [
+          {
+            "ii": 4,
+            "input_placements": 1538,
+            "surviving_placements": 1400,
+            "empty_domains": 0,
+            "counts": {
+              "occupancy": 0,
+              "arc": 138,
+              "support_checks": 5931
+            },
+            "survivor_ids_sha256": "c6437e631fd96de49a353a5ddb67711a841b9a541c83240c460f0cba6b4ab663",
+            "wall_s": 0.006561082991538569
+          },
+          {
+            "ii": 5,
+            "input_placements": 3299,
+            "surviving_placements": 3043,
+            "empty_domains": 0,
+            "counts": {
+              "occupancy": 0,
+              "arc": 256,
+              "support_checks": 13083
+            },
+            "survivor_ids_sha256": "a3da5ddfccc0bdeb543210fc5421d7345c6ab2a56c51c3cff933b5ed399243e3",
+            "wall_s": 0.015897083008894697
+          },
+          {
+            "ii": 6,
+            "input_placements": 5060,
+            "surviving_placements": 4686,
+            "empty_domains": 0,
+            "counts": {
+              "occupancy": 0,
+              "arc": 374,
+              "support_checks": 20235
+            },
+            "survivor_ids_sha256": "185dadf42e37c40fb59fbcc3b24e21db10a747f4dbabc5570c8bf6e347325d9e",
+            "wall_s": 0.027678666985593736
+          },
+          {
+            "ii": 7,
+            "input_placements": 6821,
+            "surviving_placements": 6329,
+            "empty_domains": 0,
+            "counts": {
+              "occupancy": 0,
+              "arc": 492,
+              "support_checks": 27387
+            },
+            "survivor_ids_sha256": "73b290ef05d40e1b5e0858ba197ed5392a0835b6969fb7f744bcbfcefc4a071a",
+            "wall_s": 0.032320667000021785
+          },
+          {
+            "ii": 8,
+            "input_placements": 8582,
+            "surviving_placements": 7972,
+            "empty_domains": 0,
+            "counts": {
+              "occupancy": 0,
+              "arc": 610,
+              "support_checks": 34539
+            },
+            "survivor_ids_sha256": "dacd8818cd3a944800b6a9f177ba7dc050a9d2eb6c92d600ed164aedc14270dd",
+            "wall_s": 0.037363208015449345
+          },
+          {
+            "ii": 9,
+            "input_placements": 10343,
+            "surviving_placements": 9615,
+            "empty_domains": 0,
+            "counts": {
+              "occupancy": 0,
+              "arc": 728,
+              "support_checks": 41691
+            },
+            "survivor_ids_sha256": "ef08b3dcae28408593084021c7f950db1fbeb11574003fcf4c5601ddaf7a4a86",
+            "wall_s": 0.052354375016875565
+          }
+        ],
+        [
+          {
+            "ii": 4,
+            "input_placements": 1538,
+            "surviving_placements": 1400,
+            "empty_domains": 0,
+            "counts": {
+              "occupancy": 0,
+              "arc": 138,
+              "support_checks": 5931
+            },
+            "survivor_ids_sha256": "c6437e631fd96de49a353a5ddb67711a841b9a541c83240c460f0cba6b4ab663",
+            "wall_s": 0.005812957999296486
+          },
+          {
+            "ii": 5,
+            "input_placements": 3299,
+            "surviving_placements": 3043,
+            "empty_domains": 0,
+            "counts": {
+              "occupancy": 0,
+              "arc": 256,
+              "support_checks": 13083
+            },
+            "survivor_ids_sha256": "a3da5ddfccc0bdeb543210fc5421d7345c6ab2a56c51c3cff933b5ed399243e3",
+            "wall_s": 0.012939459003973752
+          },
+          {
+            "ii": 6,
+            "input_placements": 5060,
+            "surviving_placements": 4686,
+            "empty_domains": 0,
+            "counts": {
+              "occupancy": 0,
+              "arc": 374,
+              "support_checks": 20235
+            },
+            "survivor_ids_sha256": "185dadf42e37c40fb59fbcc3b24e21db10a747f4dbabc5570c8bf6e347325d9e",
+            "wall_s": 0.022508291993290186
+          },
+          {
+            "ii": 7,
+            "input_placements": 6821,
+            "surviving_placements": 6329,
+            "empty_domains": 0,
+            "counts": {
+              "occupancy": 0,
+              "arc": 492,
+              "support_checks": 27387
+            },
+            "survivor_ids_sha256": "73b290ef05d40e1b5e0858ba197ed5392a0835b6969fb7f744bcbfcefc4a071a",
+            "wall_s": 0.027439708006568253
+          },
+          {
+            "ii": 8,
+            "input_placements": 8582,
+            "surviving_placements": 7972,
+            "empty_domains": 0,
+            "counts": {
+              "occupancy": 0,
+              "arc": 610,
+              "support_checks": 34539
+            },
+            "survivor_ids_sha256": "dacd8818cd3a944800b6a9f177ba7dc050a9d2eb6c92d600ed164aedc14270dd",
+            "wall_s": 0.0347557500062976
+          },
+          {
+            "ii": 9,
+            "input_placements": 10343,
+            "surviving_placements": 9615,
+            "empty_domains": 0,
+            "counts": {
+              "occupancy": 0,
+              "arc": 728,
+              "support_checks": 41691
+            },
+            "survivor_ids_sha256": "ef08b3dcae28408593084021c7f950db1fbeb11574003fcf4c5601ddaf7a4a86",
+            "wall_s": 0.050069374992745
+          }
+        ],
+        [
+          {
+            "ii": 4,
+            "input_placements": 1538,
+            "surviving_placements": 1400,
+            "empty_domains": 0,
+            "counts": {
+              "occupancy": 0,
+              "arc": 138,
+              "support_checks": 5931
+            },
+            "survivor_ids_sha256": "c6437e631fd96de49a353a5ddb67711a841b9a541c83240c460f0cba6b4ab663",
+            "wall_s": 0.01087870798073709
+          },
+          {
+            "ii": 5,
+            "input_placements": 3299,
+            "surviving_placements": 3043,
+            "empty_domains": 0,
+            "counts": {
+              "occupancy": 0,
+              "arc": 256,
+              "support_checks": 13083
+            },
+            "survivor_ids_sha256": "a3da5ddfccc0bdeb543210fc5421d7345c6ab2a56c51c3cff933b5ed399243e3",
+            "wall_s": 0.014042416994925588
+          },
+          {
+            "ii": 6,
+            "input_placements": 5060,
+            "surviving_placements": 4686,
+            "empty_domains": 0,
+            "counts": {
+              "occupancy": 0,
+              "arc": 374,
+              "support_checks": 20235
+            },
+            "survivor_ids_sha256": "185dadf42e37c40fb59fbcc3b24e21db10a747f4dbabc5570c8bf6e347325d9e",
+            "wall_s": 0.0208247079863213
+          },
+          {
+            "ii": 7,
+            "input_placements": 6821,
+            "surviving_placements": 6329,
+            "empty_domains": 0,
+            "counts": {
+              "occupancy": 0,
+              "arc": 492,
+              "support_checks": 27387
+            },
+            "survivor_ids_sha256": "73b290ef05d40e1b5e0858ba197ed5392a0835b6969fb7f744bcbfcefc4a071a",
+            "wall_s": 0.03330520901363343
+          },
+          {
+            "ii": 8,
+            "input_placements": 8582,
+            "surviving_placements": 7972,
+            "empty_domains": 0,
+            "counts": {
+              "occupancy": 0,
+              "arc": 610,
+              "support_checks": 34539
+            },
+            "survivor_ids_sha256": "dacd8818cd3a944800b6a9f177ba7dc050a9d2eb6c92d600ed164aedc14270dd",
+            "wall_s": 0.0348531249910593
+          },
+          {
+            "ii": 9,
+            "input_placements": 10343,
+            "surviving_placements": 9615,
+            "empty_domains": 0,
+            "counts": {
+              "occupancy": 0,
+              "arc": 728,
+              "support_checks": 41691
+            },
+            "survivor_ids_sha256": "ef08b3dcae28408593084021c7f950db1fbeb11574003fcf4c5601ddaf7a4a86",
+            "wall_s": 0.04388195800129324
+          }
+        ]
+      ],
+      "preprocess_memory": [
+        [
+          {
+            "ii": 4,
+            "input_placements": 1538,
+            "surviving_placements": 1400,
+            "empty_domains": 0,
+            "counts": {
+              "occupancy": 0,
+              "arc": 138,
+              "support_checks": 5931
+            },
+            "survivor_ids_sha256": "c6437e631fd96de49a353a5ddb67711a841b9a541c83240c460f0cba6b4ab663",
+            "peak_python_bytes": 620920
+          },
+          {
+            "ii": 5,
+            "input_placements": 3299,
+            "surviving_placements": 3043,
+            "empty_domains": 0,
+            "counts": {
+              "occupancy": 0,
+              "arc": 256,
+              "support_checks": 13083
+            },
+            "survivor_ids_sha256": "a3da5ddfccc0bdeb543210fc5421d7345c6ab2a56c51c3cff933b5ed399243e3",
+            "peak_python_bytes": 1005672
+          },
+          {
+            "ii": 6,
+            "input_placements": 5060,
+            "surviving_placements": 4686,
+            "empty_domains": 0,
+            "counts": {
+              "occupancy": 0,
+              "arc": 374,
+              "support_checks": 20235
+            },
+            "survivor_ids_sha256": "185dadf42e37c40fb59fbcc3b24e21db10a747f4dbabc5570c8bf6e347325d9e",
+            "peak_python_bytes": 1434528
+          },
+          {
+            "ii": 7,
+            "input_placements": 6821,
+            "surviving_placements": 6329,
+            "empty_domains": 0,
+            "counts": {
+              "occupancy": 0,
+              "arc": 492,
+              "support_checks": 27387
+            },
+            "survivor_ids_sha256": "73b290ef05d40e1b5e0858ba197ed5392a0835b6969fb7f744bcbfcefc4a071a",
+            "peak_python_bytes": 2088824
+          },
+          {
+            "ii": 8,
+            "input_placements": 8582,
+            "surviving_placements": 7972,
+            "empty_domains": 0,
+            "counts": {
+              "occupancy": 0,
+              "arc": 610,
+              "support_checks": 34539
+            },
+            "survivor_ids_sha256": "dacd8818cd3a944800b6a9f177ba7dc050a9d2eb6c92d600ed164aedc14270dd",
+            "peak_python_bytes": 2403160
+          },
+          {
+            "ii": 9,
+            "input_placements": 10343,
+            "surviving_placements": 9615,
+            "empty_domains": 0,
+            "counts": {
+              "occupancy": 0,
+              "arc": 728,
+              "support_checks": 41691
+            },
+            "survivor_ids_sha256": "ef08b3dcae28408593084021c7f950db1fbeb11574003fcf4c5601ddaf7a4a86",
+            "peak_python_bytes": 2711352
+          }
+        ]
+      ],
+      "end_to_end": [
+        {
+          "wall_s": 16.069560333009576,
+          "peak_rss_bytes": 202260480,
+          "status": "PROVEN_FEASIBLE",
+          "minimum_ii": 9,
+          "trace": {
+            "certified_lb_calls": 1,
+            "hall_checks": 6,
+            "hall_pruned_iis": [],
+            "policy_decisions": {
+              "4": "factorized_streaming",
+              "5": "factorized_streaming",
+              "6": "factorized_streaming",
+              "7": "factorized_streaming",
+              "8": "factorized_streaming",
+              "9": "factorized_streaming"
+            },
+            "ra_calls": 1,
+            "ra_cuts_g05": 0,
+            "cegar_cuts": 0,
+            "policy_override": "always_eager",
+            "c3_generators": {
+              "4": "factorized",
+              "5": "factorized",
+              "6": "factorized",
+              "7": "factorized",
+              "8": "factorized",
+              "9": "factorized"
+            }
+          },
+          "validator_status": "VALID_ABSTRACT_M_ABSTRACT_RA"
+        }
+      ]
+    },
+    {
+      "case": "scale_24",
+      "backend": "o1",
+      "max_ii": 12,
+      "timeout_s": 90,
+      "preprocess": [
+        [
+          {
+            "ii": 4,
+            "input_placements": 1538,
+            "surviving_placements": 1400,
+            "empty_domains": 0,
+            "counts": {
+              "arc": 138,
+              "occupancy": 0,
+              "support_checks": 5054
+            },
+            "survivor_ids_sha256": "c6437e631fd96de49a353a5ddb67711a841b9a541c83240c460f0cba6b4ab663",
+            "wall_s": 0.013592292001703754
+          },
+          {
+            "ii": 5,
+            "input_placements": 3299,
+            "surviving_placements": 3043,
+            "empty_domains": 0,
+            "counts": {
+              "arc": 256,
+              "occupancy": 0,
+              "support_checks": 11017
+            },
+            "survivor_ids_sha256": "a3da5ddfccc0bdeb543210fc5421d7345c6ab2a56c51c3cff933b5ed399243e3",
+            "wall_s": 0.03126195800723508
+          },
+          {
+            "ii": 6,
+            "input_placements": 5060,
+            "surviving_placements": 4686,
+            "empty_domains": 0,
+            "counts": {
+              "arc": 374,
+              "occupancy": 0,
+              "support_checks": 16980
+            },
+            "survivor_ids_sha256": "185dadf42e37c40fb59fbcc3b24e21db10a747f4dbabc5570c8bf6e347325d9e",
+            "wall_s": 0.05174570801318623
+          },
+          {
+            "ii": 7,
+            "input_placements": 6821,
+            "surviving_placements": 6329,
+            "empty_domains": 0,
+            "counts": {
+              "arc": 492,
+              "occupancy": 0,
+              "support_checks": 22943
+            },
+            "survivor_ids_sha256": "73b290ef05d40e1b5e0858ba197ed5392a0835b6969fb7f744bcbfcefc4a071a",
+            "wall_s": 0.07429579200106673
+          },
+          {
+            "ii": 8,
+            "input_placements": 8582,
+            "surviving_placements": 7972,
+            "empty_domains": 0,
+            "counts": {
+              "arc": 610,
+              "occupancy": 0,
+              "support_checks": 28906
+            },
+            "survivor_ids_sha256": "dacd8818cd3a944800b6a9f177ba7dc050a9d2eb6c92d600ed164aedc14270dd",
+            "wall_s": 0.10769941698526964
+          },
+          {
+            "ii": 9,
+            "input_placements": 10343,
+            "surviving_placements": 9615,
+            "empty_domains": 0,
+            "counts": {
+              "arc": 728,
+              "occupancy": 0,
+              "support_checks": 34869
+            },
+            "survivor_ids_sha256": "ef08b3dcae28408593084021c7f950db1fbeb11574003fcf4c5601ddaf7a4a86",
+            "wall_s": 0.1371637499833014
+          }
+        ],
+        [
+          {
+            "ii": 4,
+            "input_placements": 1538,
+            "surviving_placements": 1400,
+            "empty_domains": 0,
+            "counts": {
+              "arc": 138,
+              "occupancy": 0,
+              "support_checks": 5054
+            },
+            "survivor_ids_sha256": "c6437e631fd96de49a353a5ddb67711a841b9a541c83240c460f0cba6b4ab663",
+            "wall_s": 0.014197500015143305
+          },
+          {
+            "ii": 5,
+            "input_placements": 3299,
+            "surviving_placements": 3043,
+            "empty_domains": 0,
+            "counts": {
+              "arc": 256,
+              "occupancy": 0,
+              "support_checks": 11017
+            },
+            "survivor_ids_sha256": "a3da5ddfccc0bdeb543210fc5421d7345c6ab2a56c51c3cff933b5ed399243e3",
+            "wall_s": 0.03939908297616057
+          },
+          {
+            "ii": 6,
+            "input_placements": 5060,
+            "surviving_placements": 4686,
+            "empty_domains": 0,
+            "counts": {
+              "arc": 374,
+              "occupancy": 0,
+              "support_checks": 16980
+            },
+            "survivor_ids_sha256": "185dadf42e37c40fb59fbcc3b24e21db10a747f4dbabc5570c8bf6e347325d9e",
+            "wall_s": 0.055954791023395956
+          },
+          {
+            "ii": 7,
+            "input_placements": 6821,
+            "surviving_placements": 6329,
+            "empty_domains": 0,
+            "counts": {
+              "arc": 492,
+              "occupancy": 0,
+              "support_checks": 22943
+            },
+            "survivor_ids_sha256": "73b290ef05d40e1b5e0858ba197ed5392a0835b6969fb7f744bcbfcefc4a071a",
+            "wall_s": 0.08074695899267681
+          },
+          {
+            "ii": 8,
+            "input_placements": 8582,
+            "surviving_placements": 7972,
+            "empty_domains": 0,
+            "counts": {
+              "arc": 610,
+              "occupancy": 0,
+              "support_checks": 28906
+            },
+            "survivor_ids_sha256": "dacd8818cd3a944800b6a9f177ba7dc050a9d2eb6c92d600ed164aedc14270dd",
+            "wall_s": 0.10980191701673903
+          },
+          {
+            "ii": 9,
+            "input_placements": 10343,
+            "surviving_placements": 9615,
+            "empty_domains": 0,
+            "counts": {
+              "arc": 728,
+              "occupancy": 0,
+              "support_checks": 34869
+            },
+            "survivor_ids_sha256": "ef08b3dcae28408593084021c7f950db1fbeb11574003fcf4c5601ddaf7a4a86",
+            "wall_s": 0.1549608749919571
+          }
+        ],
+        [
+          {
+            "ii": 4,
+            "input_placements": 1538,
+            "surviving_placements": 1400,
+            "empty_domains": 0,
+            "counts": {
+              "arc": 138,
+              "occupancy": 0,
+              "support_checks": 5054
+            },
+            "survivor_ids_sha256": "c6437e631fd96de49a353a5ddb67711a841b9a541c83240c460f0cba6b4ab663",
+            "wall_s": 0.016915582993533462
+          },
+          {
+            "ii": 5,
+            "input_placements": 3299,
+            "surviving_placements": 3043,
+            "empty_domains": 0,
+            "counts": {
+              "arc": 256,
+              "occupancy": 0,
+              "support_checks": 11017
+            },
+            "survivor_ids_sha256": "a3da5ddfccc0bdeb543210fc5421d7345c6ab2a56c51c3cff933b5ed399243e3",
+            "wall_s": 0.036724125006003305
+          },
+          {
+            "ii": 6,
+            "input_placements": 5060,
+            "surviving_placements": 4686,
+            "empty_domains": 0,
+            "counts": {
+              "arc": 374,
+              "occupancy": 0,
+              "support_checks": 16980
+            },
+            "survivor_ids_sha256": "185dadf42e37c40fb59fbcc3b24e21db10a747f4dbabc5570c8bf6e347325d9e",
+            "wall_s": 0.06799087498802692
+          },
+          {
+            "ii": 7,
+            "input_placements": 6821,
+            "surviving_placements": 6329,
+            "empty_domains": 0,
+            "counts": {
+              "arc": 492,
+              "occupancy": 0,
+              "support_checks": 22943
+            },
+            "survivor_ids_sha256": "73b290ef05d40e1b5e0858ba197ed5392a0835b6969fb7f744bcbfcefc4a071a",
+            "wall_s": 0.07873029098846018
+          },
+          {
+            "ii": 8,
+            "input_placements": 8582,
+            "surviving_placements": 7972,
+            "empty_domains": 0,
+            "counts": {
+              "arc": 610,
+              "occupancy": 0,
+              "support_checks": 28906
+            },
+            "survivor_ids_sha256": "dacd8818cd3a944800b6a9f177ba7dc050a9d2eb6c92d600ed164aedc14270dd",
+            "wall_s": 0.10625183299998753
+          },
+          {
+            "ii": 9,
+            "input_placements": 10343,
+            "surviving_placements": 9615,
+            "empty_domains": 0,
+            "counts": {
+              "arc": 728,
+              "occupancy": 0,
+              "support_checks": 34869
+            },
+            "survivor_ids_sha256": "ef08b3dcae28408593084021c7f950db1fbeb11574003fcf4c5601ddaf7a4a86",
+            "wall_s": 0.12597675001597963
+          }
+        ]
+      ],
+      "preprocess_memory": [
+        [
+          {
+            "ii": 4,
+            "input_placements": 1538,
+            "surviving_placements": 1400,
+            "empty_domains": 0,
+            "counts": {
+              "arc": 138,
+              "occupancy": 0,
+              "support_checks": 5054
+            },
+            "survivor_ids_sha256": "c6437e631fd96de49a353a5ddb67711a841b9a541c83240c460f0cba6b4ab663",
+            "peak_python_bytes": 1105540
+          },
+          {
+            "ii": 5,
+            "input_placements": 3299,
+            "surviving_placements": 3043,
+            "empty_domains": 0,
+            "counts": {
+              "arc": 256,
+              "occupancy": 0,
+              "support_checks": 11017
+            },
+            "survivor_ids_sha256": "a3da5ddfccc0bdeb543210fc5421d7345c6ab2a56c51c3cff933b5ed399243e3",
+            "peak_python_bytes": 2181720
+          },
+          {
+            "ii": 6,
+            "input_placements": 5060,
+            "surviving_placements": 4686,
+            "empty_domains": 0,
+            "counts": {
+              "arc": 374,
+              "occupancy": 0,
+              "support_checks": 16980
+            },
+            "survivor_ids_sha256": "185dadf42e37c40fb59fbcc3b24e21db10a747f4dbabc5570c8bf6e347325d9e",
+            "peak_python_bytes": 3045684
+          },
+          {
+            "ii": 7,
+            "input_placements": 6821,
+            "surviving_placements": 6329,
+            "empty_domains": 0,
+            "counts": {
+              "arc": 492,
+              "occupancy": 0,
+              "support_checks": 22943
+            },
+            "survivor_ids_sha256": "73b290ef05d40e1b5e0858ba197ed5392a0835b6969fb7f744bcbfcefc4a071a",
+            "peak_python_bytes": 4491200
+          },
+          {
+            "ii": 8,
+            "input_placements": 8582,
+            "surviving_placements": 7972,
+            "empty_domains": 0,
+            "counts": {
+              "arc": 610,
+              "occupancy": 0,
+              "support_checks": 28906
+            },
+            "survivor_ids_sha256": "dacd8818cd3a944800b6a9f177ba7dc050a9d2eb6c92d600ed164aedc14270dd",
+            "peak_python_bytes": 5360336
+          },
+          {
+            "ii": 9,
+            "input_placements": 10343,
+            "surviving_placements": 9615,
+            "empty_domains": 0,
+            "counts": {
+              "arc": 728,
+              "occupancy": 0,
+              "support_checks": 34869
+            },
+            "survivor_ids_sha256": "ef08b3dcae28408593084021c7f950db1fbeb11574003fcf4c5601ddaf7a4a86",
+            "peak_python_bytes": 6221352
+          }
+        ]
+      ],
+      "end_to_end": [
+        {
+          "wall_s": 25.499357749999035,
+          "peak_rss_bytes": 202801152,
+          "status": "PROVEN_FEASIBLE",
+          "minimum_ii": 9,
+          "trace": {
+            "certified_lb_calls": 1,
+            "hall_checks": 6,
+            "hall_pruned_iis": [],
+            "policy_decisions": {
+              "4": "factorized_streaming",
+              "5": "factorized_streaming",
+              "6": "factorized_streaming",
+              "7": "factorized_streaming",
+              "8": "factorized_streaming",
+              "9": "factorized_streaming"
+            },
+            "ra_calls": 1,
+            "ra_cuts_g05": 0,
+            "cegar_cuts": 0,
+            "policy_override": "always_eager",
+            "c3_generators": {
+              "4": "factorized",
+              "5": "factorized",
+              "6": "factorized",
+              "7": "factorized",
+              "8": "factorized",
+              "9": "factorized"
+            }
+          },
+          "validator_status": "VALID_ABSTRACT_M_ABSTRACT_RA"
+        }
+      ]
+    },
+    {
+      "case": "scale_24",
+      "backend": "o2",
+      "max_ii": 12,
+      "timeout_s": 90,
+      "preprocess": [
+        [
+          {
+            "ii": 4,
+            "input_placements": 1538,
+            "surviving_placements": 1400,
+            "empty_domains": 0,
+            "counts": {
+              "arc": 138,
+              "occupancy": 0,
+              "support_checks": 5054
+            },
+            "survivor_ids_sha256": "c6437e631fd96de49a353a5ddb67711a841b9a541c83240c460f0cba6b4ab663",
+            "wall_s": 0.018681124987779185,
+            "cache": {
+              "hits": 22711,
+              "misses": 2559,
+              "maxsize": 8192,
+              "currsize": 2559
+            }
+          },
+          {
+            "ii": 5,
+            "input_placements": 3299,
+            "surviving_placements": 3043,
+            "empty_domains": 0,
+            "counts": {
+              "arc": 256,
+              "occupancy": 0,
+              "support_checks": 11017
+            },
+            "survivor_ids_sha256": "a3da5ddfccc0bdeb543210fc5421d7345c6ab2a56c51c3cff933b5ed399243e3",
+            "wall_s": 0.04747862499789335,
+            "cache": {
+              "hits": 50447,
+              "misses": 4638,
+              "maxsize": 8192,
+              "currsize": 4638
+            }
+          },
+          {
+            "ii": 6,
+            "input_placements": 5060,
+            "surviving_placements": 4686,
+            "empty_domains": 0,
+            "counts": {
+              "arc": 374,
+              "occupancy": 0,
+              "support_checks": 16980
+            },
+            "survivor_ids_sha256": "185dadf42e37c40fb59fbcc3b24e21db10a747f4dbabc5570c8bf6e347325d9e",
+            "wall_s": 0.05905279199942015,
+            "cache": {
+              "hits": 78168,
+              "misses": 6732,
+              "maxsize": 8192,
+              "currsize": 6732
+            }
+          },
+          {
+            "ii": 7,
+            "input_placements": 6821,
+            "surviving_placements": 6329,
+            "empty_domains": 0,
+            "counts": {
+              "arc": 492,
+              "occupancy": 0,
+              "support_checks": 22943
+            },
+            "survivor_ids_sha256": "73b290ef05d40e1b5e0858ba197ed5392a0835b6969fb7f744bcbfcefc4a071a",
+            "wall_s": 0.08849191598710604,
+            "cache": {
+              "hits": 105222,
+              "misses": 9493,
+              "maxsize": 8192,
+              "currsize": 8192
+            }
+          },
+          {
+            "ii": 8,
+            "input_placements": 8582,
+            "surviving_placements": 7972,
+            "empty_domains": 0,
+            "counts": {
+              "arc": 610,
+              "occupancy": 0,
+              "support_checks": 28906
+            },
+            "survivor_ids_sha256": "dacd8818cd3a944800b6a9f177ba7dc050a9d2eb6c92d600ed164aedc14270dd",
+            "wall_s": 0.11391920800087973,
+            "cache": {
+              "hits": 128996,
+              "misses": 15534,
+              "maxsize": 8192,
+              "currsize": 8192
+            }
+          },
+          {
+            "ii": 9,
+            "input_placements": 10343,
+            "surviving_placements": 9615,
+            "empty_domains": 0,
+            "counts": {
+              "arc": 728,
+              "occupancy": 0,
+              "support_checks": 34869
+            },
+            "survivor_ids_sha256": "ef08b3dcae28408593084021c7f950db1fbeb11574003fcf4c5601ddaf7a4a86",
+            "wall_s": 0.1513857500103768,
+            "cache": {
+              "hits": 154828,
+              "misses": 19517,
+              "maxsize": 8192,
+              "currsize": 8192
+            }
+          }
+        ],
+        [
+          {
+            "ii": 4,
+            "input_placements": 1538,
+            "surviving_placements": 1400,
+            "empty_domains": 0,
+            "counts": {
+              "arc": 138,
+              "occupancy": 0,
+              "support_checks": 5054
+            },
+            "survivor_ids_sha256": "c6437e631fd96de49a353a5ddb67711a841b9a541c83240c460f0cba6b4ab663",
+            "wall_s": 0.02908187499269843,
+            "cache": {
+              "hits": 22711,
+              "misses": 2559,
+              "maxsize": 8192,
+              "currsize": 2559
+            }
+          },
+          {
+            "ii": 5,
+            "input_placements": 3299,
+            "surviving_placements": 3043,
+            "empty_domains": 0,
+            "counts": {
+              "arc": 256,
+              "occupancy": 0,
+              "support_checks": 11017
+            },
+            "survivor_ids_sha256": "a3da5ddfccc0bdeb543210fc5421d7345c6ab2a56c51c3cff933b5ed399243e3",
+            "wall_s": 0.04130233300384134,
+            "cache": {
+              "hits": 50447,
+              "misses": 4638,
+              "maxsize": 8192,
+              "currsize": 4638
+            }
+          },
+          {
+            "ii": 6,
+            "input_placements": 5060,
+            "surviving_placements": 4686,
+            "empty_domains": 0,
+            "counts": {
+              "arc": 374,
+              "occupancy": 0,
+              "support_checks": 16980
+            },
+            "survivor_ids_sha256": "185dadf42e37c40fb59fbcc3b24e21db10a747f4dbabc5570c8bf6e347325d9e",
+            "wall_s": 0.08623645899933763,
+            "cache": {
+              "hits": 78168,
+              "misses": 6732,
+              "maxsize": 8192,
+              "currsize": 6732
+            }
+          },
+          {
+            "ii": 7,
+            "input_placements": 6821,
+            "surviving_placements": 6329,
+            "empty_domains": 0,
+            "counts": {
+              "arc": 492,
+              "occupancy": 0,
+              "support_checks": 22943
+            },
+            "survivor_ids_sha256": "73b290ef05d40e1b5e0858ba197ed5392a0835b6969fb7f744bcbfcefc4a071a",
+            "wall_s": 0.09732166700996459,
+            "cache": {
+              "hits": 105222,
+              "misses": 9493,
+              "maxsize": 8192,
+              "currsize": 8192
+            }
+          },
+          {
+            "ii": 8,
+            "input_placements": 8582,
+            "surviving_placements": 7972,
+            "empty_domains": 0,
+            "counts": {
+              "arc": 610,
+              "occupancy": 0,
+              "support_checks": 28906
+            },
+            "survivor_ids_sha256": "dacd8818cd3a944800b6a9f177ba7dc050a9d2eb6c92d600ed164aedc14270dd",
+            "wall_s": 0.1584026249765884,
+            "cache": {
+              "hits": 128996,
+              "misses": 15534,
+              "maxsize": 8192,
+              "currsize": 8192
+            }
+          },
+          {
+            "ii": 9,
+            "input_placements": 10343,
+            "surviving_placements": 9615,
+            "empty_domains": 0,
+            "counts": {
+              "arc": 728,
+              "occupancy": 0,
+              "support_checks": 34869
+            },
+            "survivor_ids_sha256": "ef08b3dcae28408593084021c7f950db1fbeb11574003fcf4c5601ddaf7a4a86",
+            "wall_s": 0.16506629099603742,
+            "cache": {
+              "hits": 154828,
+              "misses": 19517,
+              "maxsize": 8192,
+              "currsize": 8192
+            }
+          }
+        ],
+        [
+          {
+            "ii": 4,
+            "input_placements": 1538,
+            "surviving_placements": 1400,
+            "empty_domains": 0,
+            "counts": {
+              "arc": 138,
+              "occupancy": 0,
+              "support_checks": 5054
+            },
+            "survivor_ids_sha256": "c6437e631fd96de49a353a5ddb67711a841b9a541c83240c460f0cba6b4ab663",
+            "wall_s": 0.028143125004135072,
+            "cache": {
+              "hits": 22711,
+              "misses": 2559,
+              "maxsize": 8192,
+              "currsize": 2559
+            }
+          },
+          {
+            "ii": 5,
+            "input_placements": 3299,
+            "surviving_placements": 3043,
+            "empty_domains": 0,
+            "counts": {
+              "arc": 256,
+              "occupancy": 0,
+              "support_checks": 11017
+            },
+            "survivor_ids_sha256": "a3da5ddfccc0bdeb543210fc5421d7345c6ab2a56c51c3cff933b5ed399243e3",
+            "wall_s": 0.048342584021156654,
+            "cache": {
+              "hits": 50447,
+              "misses": 4638,
+              "maxsize": 8192,
+              "currsize": 4638
+            }
+          },
+          {
+            "ii": 6,
+            "input_placements": 5060,
+            "surviving_placements": 4686,
+            "empty_domains": 0,
+            "counts": {
+              "arc": 374,
+              "occupancy": 0,
+              "support_checks": 16980
+            },
+            "survivor_ids_sha256": "185dadf42e37c40fb59fbcc3b24e21db10a747f4dbabc5570c8bf6e347325d9e",
+            "wall_s": 0.0726085000205785,
+            "cache": {
+              "hits": 78168,
+              "misses": 6732,
+              "maxsize": 8192,
+              "currsize": 6732
+            }
+          },
+          {
+            "ii": 7,
+            "input_placements": 6821,
+            "surviving_placements": 6329,
+            "empty_domains": 0,
+            "counts": {
+              "arc": 492,
+              "occupancy": 0,
+              "support_checks": 22943
+            },
+            "survivor_ids_sha256": "73b290ef05d40e1b5e0858ba197ed5392a0835b6969fb7f744bcbfcefc4a071a",
+            "wall_s": 0.10136779199820012,
+            "cache": {
+              "hits": 105222,
+              "misses": 9493,
+              "maxsize": 8192,
+              "currsize": 8192
+            }
+          },
+          {
+            "ii": 8,
+            "input_placements": 8582,
+            "surviving_placements": 7972,
+            "empty_domains": 0,
+            "counts": {
+              "arc": 610,
+              "occupancy": 0,
+              "support_checks": 28906
+            },
+            "survivor_ids_sha256": "dacd8818cd3a944800b6a9f177ba7dc050a9d2eb6c92d600ed164aedc14270dd",
+            "wall_s": 0.18109154200647026,
+            "cache": {
+              "hits": 128996,
+              "misses": 15534,
+              "maxsize": 8192,
+              "currsize": 8192
+            }
+          },
+          {
+            "ii": 9,
+            "input_placements": 10343,
+            "surviving_placements": 9615,
+            "empty_domains": 0,
+            "counts": {
+              "arc": 728,
+              "occupancy": 0,
+              "support_checks": 34869
+            },
+            "survivor_ids_sha256": "ef08b3dcae28408593084021c7f950db1fbeb11574003fcf4c5601ddaf7a4a86",
+            "wall_s": 0.2351685419853311,
+            "cache": {
+              "hits": 154828,
+              "misses": 19517,
+              "maxsize": 8192,
+              "currsize": 8192
+            }
+          }
+        ]
+      ],
+      "preprocess_memory": [
+        [
+          {
+            "ii": 4,
+            "input_placements": 1538,
+            "surviving_placements": 1400,
+            "empty_domains": 0,
+            "counts": {
+              "arc": 138,
+              "occupancy": 0,
+              "support_checks": 5054
+            },
+            "survivor_ids_sha256": "c6437e631fd96de49a353a5ddb67711a841b9a541c83240c460f0cba6b4ab663",
+            "peak_python_bytes": 1770560,
+            "cache": {
+              "hits": 22711,
+              "misses": 2559,
+              "maxsize": 8192,
+              "currsize": 2559
+            }
+          },
+          {
+            "ii": 5,
+            "input_placements": 3299,
+            "surviving_placements": 3043,
+            "empty_domains": 0,
+            "counts": {
+              "arc": 256,
+              "occupancy": 0,
+              "support_checks": 11017
+            },
+            "survivor_ids_sha256": "a3da5ddfccc0bdeb543210fc5421d7345c6ab2a56c51c3cff933b5ed399243e3",
+            "peak_python_bytes": 3300356,
+            "cache": {
+              "hits": 50447,
+              "misses": 4638,
+              "maxsize": 8192,
+              "currsize": 4638
+            }
+          },
+          {
+            "ii": 6,
+            "input_placements": 5060,
+            "surviving_placements": 4686,
+            "empty_domains": 0,
+            "counts": {
+              "arc": 374,
+              "occupancy": 0,
+              "support_checks": 16980
+            },
+            "survivor_ids_sha256": "185dadf42e37c40fb59fbcc3b24e21db10a747f4dbabc5570c8bf6e347325d9e",
+            "peak_python_bytes": 4866916,
+            "cache": {
+              "hits": 78168,
+              "misses": 6732,
+              "maxsize": 8192,
+              "currsize": 6732
+            }
+          },
+          {
+            "ii": 7,
+            "input_placements": 6821,
+            "surviving_placements": 6329,
+            "empty_domains": 0,
+            "counts": {
+              "arc": 492,
+              "occupancy": 0,
+              "support_checks": 22943
+            },
+            "survivor_ids_sha256": "73b290ef05d40e1b5e0858ba197ed5392a0835b6969fb7f744bcbfcefc4a071a",
+            "peak_python_bytes": 6718744,
+            "cache": {
+              "hits": 105222,
+              "misses": 9493,
+              "maxsize": 8192,
+              "currsize": 8192
+            }
+          },
+          {
+            "ii": 8,
+            "input_placements": 8582,
+            "surviving_placements": 7972,
+            "empty_domains": 0,
+            "counts": {
+              "arc": 610,
+              "occupancy": 0,
+              "support_checks": 28906
+            },
+            "survivor_ids_sha256": "dacd8818cd3a944800b6a9f177ba7dc050a9d2eb6c92d600ed164aedc14270dd",
+            "peak_python_bytes": 7928328,
+            "cache": {
+              "hits": 128996,
+              "misses": 15534,
+              "maxsize": 8192,
+              "currsize": 8192
+            }
+          },
+          {
+            "ii": 9,
+            "input_placements": 10343,
+            "surviving_placements": 9615,
+            "empty_domains": 0,
+            "counts": {
+              "arc": 728,
+              "occupancy": 0,
+              "support_checks": 34869
+            },
+            "survivor_ids_sha256": "ef08b3dcae28408593084021c7f950db1fbeb11574003fcf4c5601ddaf7a4a86",
+            "peak_python_bytes": 8820748,
+            "cache": {
+              "hits": 154828,
+              "misses": 19517,
+              "maxsize": 8192,
+              "currsize": 8192
+            }
+          }
+        ]
+      ],
+      "end_to_end": [
+        {
+          "wall_s": 19.787628666003002,
+          "peak_rss_bytes": 202948608,
+          "status": "PROVEN_FEASIBLE",
+          "minimum_ii": 9,
+          "trace": {
+            "certified_lb_calls": 1,
+            "hall_checks": 6,
+            "hall_pruned_iis": [],
+            "policy_decisions": {
+              "4": "factorized_streaming",
+              "5": "factorized_streaming",
+              "6": "factorized_streaming",
+              "7": "factorized_streaming",
+              "8": "factorized_streaming",
+              "9": "factorized_streaming"
+            },
+            "ra_calls": 1,
+            "ra_cuts_g05": 0,
+            "cegar_cuts": 0,
+            "policy_override": "always_eager",
+            "c3_generators": {
+              "4": "factorized",
+              "5": "factorized",
+              "6": "factorized",
+              "7": "factorized",
+              "8": "factorized",
+              "9": "factorized"
+            }
+          },
+          "validator_status": "VALID_ABSTRACT_M_ABSTRACT_RA"
+        }
+      ]
+    }
+  ],
+  "baseline_source": "Unmodified src from 38722f39, V3 always_eager",
+  "pythonhashseed": 0
+}
