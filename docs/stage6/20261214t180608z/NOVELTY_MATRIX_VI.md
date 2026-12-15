@@ -1,8 +1,8 @@
 # Ma trận đánh giá tính mới khoa học (`NOVELTY_MATRIX_VI`)
 
 Tài liệu này đối chiếu các kỹ thuật trong SAT-MapIt Stage 6 và Research V3 (nhánh `agy/stage6-20261215`) với các công trình nền tảng đã kiểm chứng trong `LITERATURE_LEDGER.csv`:
-- **SAT-MapIt (DATE 2023; ACM JETC 2024 — Tirelli et al.):** công thức hóa SAT C1/C2/C3 theo KMS/offset trên lưới CGRA và pha phân bổ thanh ghi tách rời (`M_abstract` / graph coloring).
-- **MonoMap và các hệ thống lập lịch CGRA/modulo:** các tiếp cận phân tách không gian–thời gian hoặc hợp nhất đơn khối (space-time decomposition / monolithic formulation) cùng các kỹ thuật chuẩn từ cộng đồng SAT/SMT/CP (cardinality encoding, AC-3, Hopcroft–Karp matching, CEGAR/lazy clause generation, Benders/nogood cuts).
+- **SAT-MapIt (DATE 2023, DOI `10.23919/DATE56975.2023.10137123`; ACM JETC Vol. 20 No. 3 Art. 8, 2024, DOI `10.1145/3663675` — Tirelli et al.):** công thức hóa SAT C1/C2/C3 theo KMS/offset trên lưới CGRA và pha phân bổ thanh ghi tách rời (`M_abstract` / graph coloring).
+- **MonoMap (DATE 2025 — Tirelli, Otoni, Pozzi):** phân tách không gian–thời gian (**space-time decoupling**) bằng SMT cho lập lịch modulo theo thời gian kết hợp *subgraph monomorphism* cho ánh xạ không gian — không phải hệ giải SAT đơn khối. Ngoài ra đối chiếu các kỹ thuật chuẩn từ cộng đồng SAT/SMT/CP (cardinality encoding, AC-3, Hopcroft–Karp matching, CEGAR/lazy clause generation, Benders/nogood cuts).
 
 > **Nguyên tắc phân loại (§11.2):** Tuyệt đối không gắn nhãn `HIGH_NOVELTY` chỉ vì mã nguồn SAT-MapIt gốc chưa cài đặt kỹ thuật đó. Mọi hạng mục được phân loại theo đúng 6 mức chuẩn:
 > `Existing technique` | `Engineering optimization` | `Known technique adapted to CGRA` | `Incremental scientific contribution` | `Potential novel contribution` | `Novelty unverified`.

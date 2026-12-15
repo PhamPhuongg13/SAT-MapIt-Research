@@ -1,0 +1,7 @@
+**CHANGES_REQUIRED — test verification is incomplete.** I found no mismatch in the three code checks:
+
+- `build_all_deliverables.main()` calls `finalize_reports_and_workbook.main()` for the final exports: [build_all_deliverables.py](/Users/vuphuongpham/.gemini/antigravity/brain/5a196b19-505d-4b09-a5f1-5322b14cd93e/scratch/codex-wave1-audit/docs/stage6/20261214t180608z/scripts/build_all_deliverables.py:652). The legacy workbook/master export function containing `Score_8_1` is no longer called from `main()`.
+- `STATUS_TIMEOUT`’s underlying `TIMEOUT` result maps through as `TIMEOUT`: [stage6_v3_adapter.py](/Users/vuphuongpham/.gemini/antigravity/brain/5a196b19-505d-4b09-a5f1-5322b14cd93e/scratch/codex-wave1-audit/docs/overnight/supervisor/stage6_v3_adapter.py:52).
+- A mapped result that fails the correctness gate receives `UNRANKED` and `DISQUALIFIED_CORRECTNESS_GATE`: [build_official_ranking.py](/Users/vuphuongpham/.gemini/antigravity/brain/5a196b19-505d-4b09-a5f1-5322b14cd93e/scratch/codex-wave1-audit/docs/stage6/20261214t180608z/scripts/build_official_ranking.py:110).
+
+The exact pytest command could not start because the sandbox cannot create temporary files in `/tmp`. A fallback run got **6 passed, 1 failed**; the failure was the test’s attempt to create a temporary directory, also blocked by the sandbox. No repository files were changed.

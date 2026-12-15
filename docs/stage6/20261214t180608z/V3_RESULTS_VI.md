@@ -34,5 +34,22 @@
 
 ## 2. Nhận xét khoa học
 
-- **Tỷ lệ giải & tính đúng đắn:** **18/18 `PROVEN_FEASIBLE`** (`100%` qua validator), bao gồm cả **`sha11 A0`** (`II=8`, `3.302s`, `28.88 MiB`).
+- **Tỷ lệ giải & tính đúng đắn (18 cấu hình `v3_adaptive` ban đầu):** **18/18 `PROVEN_FEASIBLE`** (`100%` qua validator), bao gồm cả **`sha11 A0`** (`II=8`, `3.302s`, `28.88 MiB`).
 - **Hành vi điều phối thích nghi (`K10/R10`):** Trên 5 kernel nhỏ/vừa (`bit-count1`, `reverse-bits1`, `gsm1`, `stringsearch1`, `sha-transform1`), `select_v3_policy` chọn nhánh `eager_factorized` nên đạt tốc độ cực nhanh (`0.005s–0.142s`). Trên `sha11`, ước lượng literal vượt ngưỡng `2,500,000` nên `select_v3_policy` tự động chuyển sang `lazy_cegar`, giữ đỉnh RAM cgroup v2 chỉ ở **`28.84–28.95 MiB`** (thấp hơn cả `v2_all` `56.34 MiB` và `v2_cegar` `31.25 MiB` của V2).
+
+## 3. Đối chứng có kiểm soát trên `cgra`: `v3_eager` vs `v3_interval` (R8) vs `v3_lazy` vs `v3_adaptive` (R10)
+
+- **Nguồn dữ liệu:** [raw/v3-r8-compare/v3_r8_cgra_results.json](raw/v3-r8-compare/v3_r8_cgra_results.json) (20 lượt trên VM `cgra`, timeout 90.0s, kiểm định độc lập bằng `stage6_validator.py` qua `stage6_v3_adapter.py`).
+
+| Benchmark | Mô hình | `v3_eager` (`D14+D21`) | `v3_interval` (`R8`) | `v3_lazy` (`CEGAR`) | `v3_adaptive` (`R10`) | Validator |
+|---|---|---:|---:|---:|---:|---|
+| `sha11` | `a0` | **0.936s** (`II=8`) | 1.294s (`II=8`) | 3.334s (`II=8`) | 3.731s (`II=8`) | `VALID_PRE_RA_WITNESS` (4/4) |
+| `sha11` | `a1 R=4` | **0.861s** (`II=8`) | 1.285s (`II=8`) | 3.349s (`II=8`) | 3.324s (`II=8`) | `VALID_M_ABSTRACT_RA_WITNESS` (4/4) |
+| `sha11` | `a1 R=10` | **0.862s** (`II=8`) | 1.292s (`II=8`) | 3.337s (`II=8`) | 3.330s (`II=8`) | `VALID_M_ABSTRACT_RA_WITNESS` (4/4) |
+| `long_pres_16` | `a1 R=4` | 0.184s (`II=6`) | 0.171s (`II=6`) | **0.123s** (`II=6`) | 0.183s (`II=6`) | `VALID_M_ABSTRACT_RA_WITNESS` (4/4) |
+| `scale_24` | `a1 R=4` | **16.369s** (`II=9`) | 16.663s (`II=9`) | `TIMEOUT` (90.0s) | `TIMEOUT` (90.0s) | `VALID_M_ABSTRACT_RA_WITNESS` (2/2 MAPPED) |
+
+- **Kết luận trung thực về `R8` và `R10`:**
+  1. **`v3_eager` (`D14+D21`)** đạt tốc độ nhanh nhất trên toàn bộ `sha11` (`0.861s–0.936s`) và `scale_24` (`16.369s`), giải `5/5` benchmark.
+  2. **`v3_interval` (`R8`)** giải `5/5` benchmark và qua validator `100%`, nhanh hơn nhẹ `v3_eager` trên `long_pres_16` (`0.171s` vs `0.184s`), nhưng tốn thêm ~`1.38x–1.50x` thời gian trên `sha11` (`1.285s–1.294s`) do biến phụ khoảng ở `II=8`; giữ ở trạng thái tùy chọn cho DFG có khoảng giữ dài.
+  3. **`v3_adaptive` (`R10`) có regret dương thực tế:** trên `sha11` và `scale_24`, chính sách chọn `lazy_pairwise_plus_cegar`, khiến `sha11` chậm gấp ~`3.9x` so với `v3_eager` và `scale_24` bị **`TIMEOUT` (90.0s)** (tương tự `v3_lazy`). Do đó **không** chọn `v3_adaptive` làm default thay cho `v2_all`/`v3_eager`.

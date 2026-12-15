@@ -1,0 +1,544 @@
+[
+  {
+    "case": "sha11",
+    "model": "a0",
+    "registers": null,
+    "variant": "v3_eager",
+    "status": "MAPPED",
+    "ii": 8,
+    "validated_ii": 8,
+    "validator_status": "VALID_PRE_RA_WITNESS",
+    "wall_s": 0.935551,
+    "inner_elapsed_s": 0.8702167829999894,
+    "measurement_scope": "input_load_to_adapter_output",
+    "runtime_feature_trace": {
+      "c3_generators": {
+        "8": "factorized"
+      },
+      "cegar_cuts": 0,
+      "certified_lb_calls": 1,
+      "hall_checks": 1,
+      "hall_pruned_iis": [],
+      "policy_decisions": {
+        "8": "factorized_streaming"
+      },
+      "policy_override": "always_eager",
+      "ra_calls": 0,
+      "ra_cuts_g05": 0
+    }
+  },
+  {
+    "case": "sha11",
+    "model": "a0",
+    "registers": null,
+    "variant": "v3_interval",
+    "status": "MAPPED",
+    "ii": 8,
+    "validated_ii": 8,
+    "validator_status": "VALID_PRE_RA_WITNESS",
+    "wall_s": 1.293957,
+    "inner_elapsed_s": 1.235590203000001,
+    "measurement_scope": "input_load_to_adapter_output",
+    "runtime_feature_trace": {
+      "c3_generators": {
+        "8": "interval_factorized"
+      },
+      "cegar_cuts": 0,
+      "certified_lb_calls": 1,
+      "hall_checks": 1,
+      "hall_pruned_iis": [],
+      "policy_decisions": {
+        "8": "interval_streaming"
+      },
+      "policy_override": "eager_interval",
+      "ra_calls": 0,
+      "ra_cuts_g05": 0
+    }
+  },
+  {
+    "case": "sha11",
+    "model": "a0",
+    "registers": null,
+    "variant": "v3_lazy",
+    "status": "MAPPED",
+    "ii": 8,
+    "validated_ii": 8,
+    "validator_status": "VALID_PRE_RA_WITNESS",
+    "wall_s": 3.333822,
+    "inner_elapsed_s": 3.2734715899999998,
+    "measurement_scope": "input_load_to_adapter_output",
+    "runtime_feature_trace": {
+      "c3_generators": {
+        "8": "lazy_pairwise_plus_cegar"
+      },
+      "cegar_cuts": 7490,
+      "certified_lb_calls": 1,
+      "hall_checks": 1,
+      "hall_pruned_iis": [],
+      "policy_decisions": {
+        "8": "lazy_cegar"
+      },
+      "policy_override": "always_lazy",
+      "ra_calls": 0,
+      "ra_cuts_g05": 0
+    }
+  },
+  {
+    "case": "sha11",
+    "model": "a0",
+    "registers": null,
+    "variant": "v3_adaptive",
+    "status": "MAPPED",
+    "ii": 8,
+    "validated_ii": 8,
+    "validator_status": "VALID_PRE_RA_WITNESS",
+    "wall_s": 3.730604,
+    "inner_elapsed_s": 3.6727360379999965,
+    "measurement_scope": "input_load_to_adapter_output",
+    "runtime_feature_trace": {
+      "c3_generators": {
+        "8": "lazy_pairwise_plus_cegar"
+      },
+      "cegar_cuts": 7490,
+      "certified_lb_calls": 1,
+      "hall_checks": 1,
+      "hall_pruned_iis": [],
+      "policy_decisions": {
+        "8": "lazy_cegar"
+      },
+      "policy_override": "adaptive",
+      "ra_calls": 0,
+      "ra_cuts_g05": 0
+    }
+  },
+  {
+    "case": "sha11",
+    "model": "a1",
+    "registers": 4,
+    "variant": "v3_eager",
+    "status": "MAPPED",
+    "ii": 8,
+    "validated_ii": 8,
+    "validator_status": "VALID_M_ABSTRACT_RA_WITNESS",
+    "wall_s": 0.860706,
+    "inner_elapsed_s": 0.7940605790000035,
+    "measurement_scope": "input_load_to_adapter_output",
+    "runtime_feature_trace": {
+      "c3_generators": {
+        "8": "factorized"
+      },
+      "cegar_cuts": 0,
+      "certified_lb_calls": 1,
+      "hall_checks": 1,
+      "hall_pruned_iis": [],
+      "policy_decisions": {
+        "8": "factorized_streaming"
+      },
+      "policy_override": "always_eager",
+      "ra_calls": 1,
+      "ra_cuts_g05": 0
+    }
+  },
+  {
+    "case": "sha11",
+    "model": "a1",
+    "registers": 4,
+    "variant": "v3_interval",
+    "status": "MAPPED",
+    "ii": 8,
+    "validated_ii": 8,
+    "validator_status": "VALID_M_ABSTRACT_RA_WITNESS",
+    "wall_s": 1.284625,
+    "inner_elapsed_s": 1.2240592400000025,
+    "measurement_scope": "input_load_to_adapter_output",
+    "runtime_feature_trace": {
+      "c3_generators": {
+        "8": "interval_factorized"
+      },
+      "cegar_cuts": 0,
+      "certified_lb_calls": 1,
+      "hall_checks": 1,
+      "hall_pruned_iis": [],
+      "policy_decisions": {
+        "8": "interval_streaming"
+      },
+      "policy_override": "eager_interval",
+      "ra_calls": 1,
+      "ra_cuts_g05": 0
+    }
+  },
+  {
+    "case": "sha11",
+    "model": "a1",
+    "registers": 4,
+    "variant": "v3_lazy",
+    "status": "MAPPED",
+    "ii": 8,
+    "validated_ii": 8,
+    "validator_status": "VALID_M_ABSTRACT_RA_WITNESS",
+    "wall_s": 3.348624,
+    "inner_elapsed_s": 3.2898620969999968,
+    "measurement_scope": "input_load_to_adapter_output",
+    "runtime_feature_trace": {
+      "c3_generators": {
+        "8": "lazy_pairwise_plus_cegar"
+      },
+      "cegar_cuts": 7490,
+      "certified_lb_calls": 1,
+      "hall_checks": 1,
+      "hall_pruned_iis": [],
+      "policy_decisions": {
+        "8": "lazy_cegar"
+      },
+      "policy_override": "always_lazy",
+      "ra_calls": 1,
+      "ra_cuts_g05": 0
+    }
+  },
+  {
+    "case": "sha11",
+    "model": "a1",
+    "registers": 4,
+    "variant": "v3_adaptive",
+    "status": "MAPPED",
+    "ii": 8,
+    "validated_ii": 8,
+    "validator_status": "VALID_M_ABSTRACT_RA_WITNESS",
+    "wall_s": 3.323675,
+    "inner_elapsed_s": 3.265218132000001,
+    "measurement_scope": "input_load_to_adapter_output",
+    "runtime_feature_trace": {
+      "c3_generators": {
+        "8": "lazy_pairwise_plus_cegar"
+      },
+      "cegar_cuts": 7490,
+      "certified_lb_calls": 1,
+      "hall_checks": 1,
+      "hall_pruned_iis": [],
+      "policy_decisions": {
+        "8": "lazy_cegar"
+      },
+      "policy_override": "adaptive",
+      "ra_calls": 1,
+      "ra_cuts_g05": 0
+    }
+  },
+  {
+    "case": "sha11",
+    "model": "a1",
+    "registers": 10,
+    "variant": "v3_eager",
+    "status": "MAPPED",
+    "ii": 8,
+    "validated_ii": 8,
+    "validator_status": "VALID_M_ABSTRACT_RA_WITNESS",
+    "wall_s": 0.862305,
+    "inner_elapsed_s": 0.8002065189999996,
+    "measurement_scope": "input_load_to_adapter_output",
+    "runtime_feature_trace": {
+      "c3_generators": {
+        "8": "factorized"
+      },
+      "cegar_cuts": 0,
+      "certified_lb_calls": 1,
+      "hall_checks": 1,
+      "hall_pruned_iis": [],
+      "policy_decisions": {
+        "8": "factorized_streaming"
+      },
+      "policy_override": "always_eager",
+      "ra_calls": 1,
+      "ra_cuts_g05": 0
+    }
+  },
+  {
+    "case": "sha11",
+    "model": "a1",
+    "registers": 10,
+    "variant": "v3_interval",
+    "status": "MAPPED",
+    "ii": 8,
+    "validated_ii": 8,
+    "validator_status": "VALID_M_ABSTRACT_RA_WITNESS",
+    "wall_s": 1.292266,
+    "inner_elapsed_s": 1.2311018030000014,
+    "measurement_scope": "input_load_to_adapter_output",
+    "runtime_feature_trace": {
+      "c3_generators": {
+        "8": "interval_factorized"
+      },
+      "cegar_cuts": 0,
+      "certified_lb_calls": 1,
+      "hall_checks": 1,
+      "hall_pruned_iis": [],
+      "policy_decisions": {
+        "8": "interval_streaming"
+      },
+      "policy_override": "eager_interval",
+      "ra_calls": 1,
+      "ra_cuts_g05": 0
+    }
+  },
+  {
+    "case": "sha11",
+    "model": "a1",
+    "registers": 10,
+    "variant": "v3_lazy",
+    "status": "MAPPED",
+    "ii": 8,
+    "validated_ii": 8,
+    "validator_status": "VALID_M_ABSTRACT_RA_WITNESS",
+    "wall_s": 3.337072,
+    "inner_elapsed_s": 3.2791035009999945,
+    "measurement_scope": "input_load_to_adapter_output",
+    "runtime_feature_trace": {
+      "c3_generators": {
+        "8": "lazy_pairwise_plus_cegar"
+      },
+      "cegar_cuts": 7490,
+      "certified_lb_calls": 1,
+      "hall_checks": 1,
+      "hall_pruned_iis": [],
+      "policy_decisions": {
+        "8": "lazy_cegar"
+      },
+      "policy_override": "always_lazy",
+      "ra_calls": 1,
+      "ra_cuts_g05": 0
+    }
+  },
+  {
+    "case": "sha11",
+    "model": "a1",
+    "registers": 10,
+    "variant": "v3_adaptive",
+    "status": "MAPPED",
+    "ii": 8,
+    "validated_ii": 8,
+    "validator_status": "VALID_M_ABSTRACT_RA_WITNESS",
+    "wall_s": 3.329582,
+    "inner_elapsed_s": 3.2697385270000012,
+    "measurement_scope": "input_load_to_adapter_output",
+    "runtime_feature_trace": {
+      "c3_generators": {
+        "8": "lazy_pairwise_plus_cegar"
+      },
+      "cegar_cuts": 7490,
+      "certified_lb_calls": 1,
+      "hall_checks": 1,
+      "hall_pruned_iis": [],
+      "policy_decisions": {
+        "8": "lazy_cegar"
+      },
+      "policy_override": "adaptive",
+      "ra_calls": 1,
+      "ra_cuts_g05": 0
+    }
+  },
+  {
+    "case": "long_pres_16",
+    "model": "a1",
+    "registers": 4,
+    "variant": "v3_eager",
+    "status": "MAPPED",
+    "ii": 6,
+    "validated_ii": 6,
+    "validator_status": "VALID_M_ABSTRACT_RA_WITNESS",
+    "wall_s": 0.184295,
+    "inner_elapsed_s": 0.11880841600000736,
+    "measurement_scope": "input_load_to_adapter_output",
+    "runtime_feature_trace": {
+      "c3_generators": {
+        "6": "factorized"
+      },
+      "cegar_cuts": 0,
+      "certified_lb_calls": 1,
+      "hall_checks": 1,
+      "hall_pruned_iis": [],
+      "policy_decisions": {
+        "6": "factorized_streaming"
+      },
+      "policy_override": "always_eager",
+      "ra_calls": 1,
+      "ra_cuts_g05": 0
+    }
+  },
+  {
+    "case": "long_pres_16",
+    "model": "a1",
+    "registers": 4,
+    "variant": "v3_interval",
+    "status": "MAPPED",
+    "ii": 6,
+    "validated_ii": 6,
+    "validator_status": "VALID_M_ABSTRACT_RA_WITNESS",
+    "wall_s": 0.170758,
+    "inner_elapsed_s": 0.10970657800000083,
+    "measurement_scope": "input_load_to_adapter_output",
+    "runtime_feature_trace": {
+      "c3_generators": {
+        "6": "interval_factorized"
+      },
+      "cegar_cuts": 0,
+      "certified_lb_calls": 1,
+      "hall_checks": 1,
+      "hall_pruned_iis": [],
+      "policy_decisions": {
+        "6": "interval_streaming"
+      },
+      "policy_override": "eager_interval",
+      "ra_calls": 1,
+      "ra_cuts_g05": 0
+    }
+  },
+  {
+    "case": "long_pres_16",
+    "model": "a1",
+    "registers": 4,
+    "variant": "v3_lazy",
+    "status": "MAPPED",
+    "ii": 6,
+    "validated_ii": 6,
+    "validator_status": "VALID_M_ABSTRACT_RA_WITNESS",
+    "wall_s": 0.122889,
+    "inner_elapsed_s": 0.06790298099998893,
+    "measurement_scope": "input_load_to_adapter_output",
+    "runtime_feature_trace": {
+      "c3_generators": {
+        "6": "lazy_pairwise_plus_cegar"
+      },
+      "cegar_cuts": 84,
+      "certified_lb_calls": 1,
+      "hall_checks": 1,
+      "hall_pruned_iis": [],
+      "policy_decisions": {
+        "6": "lazy_cegar"
+      },
+      "policy_override": "always_lazy",
+      "ra_calls": 1,
+      "ra_cuts_g05": 0
+    }
+  },
+  {
+    "case": "long_pres_16",
+    "model": "a1",
+    "registers": 4,
+    "variant": "v3_adaptive",
+    "status": "MAPPED",
+    "ii": 6,
+    "validated_ii": 6,
+    "validator_status": "VALID_M_ABSTRACT_RA_WITNESS",
+    "wall_s": 0.183199,
+    "inner_elapsed_s": 0.11776088399999196,
+    "measurement_scope": "input_load_to_adapter_output",
+    "runtime_feature_trace": {
+      "c3_generators": {
+        "6": "factorized"
+      },
+      "cegar_cuts": 0,
+      "certified_lb_calls": 1,
+      "hall_checks": 1,
+      "hall_pruned_iis": [],
+      "policy_decisions": {
+        "6": "factorized_streaming"
+      },
+      "policy_override": "adaptive",
+      "ra_calls": 1,
+      "ra_cuts_g05": 0
+    }
+  },
+  {
+    "case": "scale_24",
+    "model": "a1",
+    "registers": 4,
+    "variant": "v3_eager",
+    "status": "MAPPED",
+    "ii": 9,
+    "validated_ii": 9,
+    "validator_status": "VALID_M_ABSTRACT_RA_WITNESS",
+    "wall_s": 16.368566,
+    "inner_elapsed_s": 16.293084552999986,
+    "measurement_scope": "input_load_to_adapter_output",
+    "runtime_feature_trace": {
+      "c3_generators": {
+        "4": "factorized",
+        "5": "factorized",
+        "6": "factorized",
+        "7": "factorized",
+        "8": "factorized",
+        "9": "factorized"
+      },
+      "cegar_cuts": 0,
+      "certified_lb_calls": 1,
+      "hall_checks": 6,
+      "hall_pruned_iis": [],
+      "policy_decisions": {
+        "4": "factorized_streaming",
+        "5": "factorized_streaming",
+        "6": "factorized_streaming",
+        "7": "factorized_streaming",
+        "8": "factorized_streaming",
+        "9": "factorized_streaming"
+      },
+      "policy_override": "always_eager",
+      "ra_calls": 1,
+      "ra_cuts_g05": 0
+    }
+  },
+  {
+    "case": "scale_24",
+    "model": "a1",
+    "registers": 4,
+    "variant": "v3_interval",
+    "status": "MAPPED",
+    "ii": 9,
+    "validated_ii": 9,
+    "validator_status": "VALID_M_ABSTRACT_RA_WITNESS",
+    "wall_s": 16.66341,
+    "inner_elapsed_s": 16.602687744999997,
+    "measurement_scope": "input_load_to_adapter_output",
+    "runtime_feature_trace": {
+      "c3_generators": {
+        "4": "interval_factorized",
+        "5": "interval_factorized",
+        "6": "interval_factorized",
+        "7": "interval_factorized",
+        "8": "interval_factorized",
+        "9": "interval_factorized"
+      },
+      "cegar_cuts": 0,
+      "certified_lb_calls": 1,
+      "hall_checks": 6,
+      "hall_pruned_iis": [],
+      "policy_decisions": {
+        "4": "interval_streaming",
+        "5": "interval_streaming",
+        "6": "interval_streaming",
+        "7": "interval_streaming",
+        "8": "interval_streaming",
+        "9": "interval_streaming"
+      },
+      "policy_override": "eager_interval",
+      "ra_calls": 1,
+      "ra_cuts_g05": 0
+    }
+  },
+  {
+    "case": "scale_24",
+    "model": "a1",
+    "registers": 4,
+    "variant": "v3_lazy",
+    "status": "TIMEOUT",
+    "wall_s": 90.0,
+    "validator_status": "NOT_EVALUATED"
+  },
+  {
+    "case": "scale_24",
+    "model": "a1",
+    "registers": 4,
+    "variant": "v3_adaptive",
+    "status": "TIMEOUT",
+    "wall_s": 90.0,
+    "validator_status": "NOT_EVALUATED"
+  }
+]

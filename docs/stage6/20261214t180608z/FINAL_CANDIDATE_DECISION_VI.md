@@ -28,8 +28,9 @@
 
 | Chế độ vận hành | Candidate chọn | Khi nào dùng | Lý do khoa học |
 |---|---|---|---|
-| **Default Exact Engine** | `v2_all` (hoặc `v3_adaptive` nếu holdout/cgra xác nhận regret $\approx 0$) | Mọi benchmark chuẩn dưới ngân sách 8 GiB RAM | Nhanh nhất trên 16/16 khối (`0.960s` trên `sha11 A1`), toàn bộ witness hợp lệ. |
-| **Low-Memory Mode** | `v2_cegar` | Khi ngân sách RAM cực hạn (< 64 MiB) hoặc ước lượng literal vượt ngưỡng `K10` | Giảm đỉnh RAM xuống `31.25 MiB` trên `sha11 A1` mà vẫn bảo toàn nghiệm chính xác. |
+| **Default Exact Engine** | `v2_all` / `v3_eager` | Mọi benchmark chuẩn dưới ngân sách 8 GiB RAM | Nhanh nhất trên 16/16 khối V2 (`0.960s` trên `sha11 A1`) và `5/5` đối chứng V3 (`0.861s` trên `sha11 A1`, `16.369s` trên `scale_24`), toàn bộ witness hợp lệ. Không dùng `v3_adaptive` làm default vì `R10` chuyển sang lazy gây `TIMEOUT` (90.0s) trên `scale_24`. |
+| **Low-Memory Mode** | `v2_cegar` / `v3_lazy` | Khi ngân sách RAM cực hạn (< 64 MiB) | Giảm đỉnh RAM xuống `28.84–31.25 MiB` trên `sha11` nhưng chậm hơn `~3.8x` và có nguy cơ timeout trên đồ thị 24 node có nhiều vòng lặp CEGAR (`scale_24`). |
+| **Interval Preservation Mode (Optional)** | `v3_interval` (`R8`) | Khi `II` lớn và khoảng giữ dữ liệu dài (`long_pres_16`) | Đạt `5/5` (`0.171s` trên `long_pres_16`, `16.663s` trên `scale_24`), nhưng chậm hơn `v3_eager` ~`1.49x` trên `sha11`. |
 | **Minimal Baseline Engine** | `s2_only` | Khi cần kiến trúc mã hóa tối giản không phụ thuộc `S1` | Chứng minh `D14+D21+K01` đủ giải `16/16` khối kể cả `sha11 A1`. |
 
 - **Khẳng định phạm vi:** Không tuyên bố bất kỳ candidate nào là "tối ưu toàn cục (globally optimal)" ngoài tập hợp DFG và kiến trúc đã kiểm chứng.

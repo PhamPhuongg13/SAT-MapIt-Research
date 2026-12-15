@@ -294,10 +294,16 @@ def build_ranking(reg_rows, cov_rows, v2_summary, v2_trials, cohort_rows):
     return formula_rows
 
 
-def build_115_reports(reg_rows, cov_rows, v2_trials, cohort_rows):
+def build_115_reports(reg_rows, cov_rows, v2_trials, cohort_rows, shared_81_rows=None, v3_study_rows=None, plan_rows=None):
     exp_dir = ROOT / "experiments"
     exp_dir.mkdir(exist_ok=True)
     cov_by_id = {r["id"]: r for r in cov_rows}
+    shared_by_id = {r["experiment_id"]: r for r in (shared_81_rows or [])}
+    plan_by_id = {r["experiment_id"]: r for r in (plan_rows or [])}
+    v3_studies_by_id = defaultdict(list)
+    for sr in (v3_study_rows or []):
+        for tok in re.findall(r"[A-Z]\d{2}|R\d+", sr.get("study", "") + " " + sr.get("case", "") + " " + sr.get("metric", "")):
+            v3_studies_by_id[tok].append(sr)
 
     v2_by_var = defaultdict(list)
     for t in v2_trials:
@@ -309,6 +315,8 @@ def build_115_reports(reg_rows, cov_rows, v2_trials, cohort_rows):
         for eid in [x.strip() for x in c["ids_covered"].split(",") if x.strip()]:
             cohort_by_id[eid].append(c)
 
+    # Strict runtime feature attribution per RUNTIME_FEATURE_MANIFEST.json (HIGH-03):
+    # v2_all does NOT execute K10, F08, J12, E02, K02.
     id_to_variants = {
         "B02": ["s1_only", "v2_all", "v2_cd19", "v2_cegar"],
         "C01": ["s1_only", "v2_all", "v2_cd19", "v2_cegar"],
@@ -329,18 +337,13 @@ def build_115_reports(reg_rows, cov_rows, v2_trials, cohort_rows):
         "D17": ["v2_cegar"],
         "D21": ["s2_only", "v2_all", "v2_cd19"],
         "E01": ["v2_cd19"],
-        "E02": ["v2_cd19"],
         "F01": ["s1_only", "v2_all", "v2_cd19", "v2_cegar"],
-        "F08": ["v2_all", "v2_cd19", "v2_cegar"],
         "G04": ["s2_only", "v2_all", "v2_cd19", "v2_cegar"],
         "G05": ["v2_all", "v2_cd19", "v2_cegar"],
         "I08": ["v2_cegar"],
-        "J12": ["v2_all"],
         "K01": ["s2_only", "v2_all", "v2_cd19", "v2_cegar"],
-        "K02": ["v2_all"],
         "K03": ["s2_only", "v2_all", "v2_cd19", "v2_cegar"],
-        "K10": ["v2_all"],
-        "A05": ["v1"],
+        "A05": ["v1", "c03_d12"],
         "G01": ["v1", "c03_d12"],
         "M01": ["v1", "c03_d12"],
     }
@@ -350,6 +353,9 @@ def build_115_reports(reg_rows, cov_rows, v2_trials, cohort_rows):
         c = cov_by_id[eid]
         vars_used = id_to_variants.get(eid, [])
         ch_hits = cohort_by_id.get(eid, [])
+        sh = shared_by_id.get(eid)
+        pl = plan_by_id.get(eid)
+        st_hits = v3_studies_by_id.get(eid, [])
 
         lines = [
             f"# {eid} — {r['title']}",
@@ -358,21 +364,26 @@ def build_115_reports(reg_rows, cov_rows, v2_trials, cohort_rows):
             f"- **Phân loại mã nguồn (`impl_kind`):** `{c['impl_kind']}`",
             f"- **Module & Entrypoint:** `{c['module']}` (`{c['entrypoints']}`)",
             f"- **File kiểm thử:** `{c['test_file']}`",
+        ]
+        if pl:
+            lines.append(f"- **Nhóm cohort & hợp đồng:** `{pl['cohort_group']}` | **Contract:** `{pl['model_contract']}` | **Backend:** `{pl['backend']}`")
+        lines.extend([
             "",
-            "## 1. Giả thuyết và thiết kế kỹ thuật",
+            "## 1. Giả thuyết khoa học, phạm vi và thiết kế kỹ thuật",
             "",
             r["hypothesis"] or "Baseline đối chứng của hệ thống Stage 4/Stage 5.",
             "",
-            f"- **Phạm vi đánh giá dự kiến:** {r['scope']}",
+            f"- **Phạm vi đánh giá:** {r['scope']}",
+            f"- **Cơ chế tích hợp thực tế:** {'Tham gia trực tiếp trong biến thể V2 (`' + ', '.join(vars_used) + '`)' if vars_used else 'Đánh giá qua framework cohort dùng chung (`COVERAGE_EXECUTION_PLAN.csv`) và kiểm định oracle/unit.'}",
             "",
             "## 2. Bằng chứng kiểm định & thực nghiệm",
             "",
             f"- **Bằng chứng production (`V2 Confirm` / `Screen-R1`):** `{c['production_evidence']}` ({c['adapter_detail']}).",
-        ]
+        ])
         if vars_used:
             lines.extend([
                 "",
-                "| Biến thể V2 liên quan | Đã chạy | MAPPED | OOM | Median wall_s | Median peak_MiB |",
+                "| Biến thể V2 thực sự gọi | Đã chạy | MAPPED | OOM | Median wall_s | Median peak_MiB |",
                 "|---|---:|---:|---:|---:|---:|",
             ])
             for v in vars_used:
@@ -382,6 +393,27 @@ def build_115_reports(reg_rows, cov_rows, v2_trials, cohort_rows):
                 mw = f"{statistics.median(float(it['wall_s']) for it in mapped):.3f}" if mapped else "-"
                 mp = f"{statistics.median(float(it['peak_mib']) for it in mapped):.2f}" if mapped else "-"
                 lines.append(f"| `{v}` | {len(items)} | {len(mapped)} | {oom} | {mw} | {mp} |")
+
+        if sh:
+            lines.extend([
+                "",
+                "### Thực nghiệm Shared Cohort Campaign (`tables/shared_cohort_81_results.csv`)",
+                "",
+                "| Cohort | Entrypoint | Backend | Trạng thái | Oracle | Wall (s) | Mac tracemalloc (KiB) | Chi tiết |",
+                "|---|---|---|---|---|---:|---:|---|",
+                f"| `{sh['cohort']}` | `{sh['entrypoint']}` | `{sh['backend']}` | `{sh['status']}` | `{sh['oracle_pass']}` | {sh['wall_s']} | {sh['mac_tracemalloc_kib']} | `{sh['detail']}` |",
+            ])
+
+        if st_hits:
+            lines.extend([
+                "",
+                "### Nghiên cứu chuyên sâu & Native Solver Control (`tables/v3_targeted_studies.csv`)",
+                "",
+                "| Study | Case | Variant | Status | Wall (s) | Metric |",
+                "|---|---|---|---|---:|---|",
+            ])
+            for sr in st_hits:
+                lines.append(f"| `{sr['study']}` | `{sr['case']}` | `{sr['variant']}` | `{sr['status']}` | {sr['wall_s']} | `{sr['metric']}` |")
 
         if ch_hits:
             lines.extend([
@@ -396,13 +428,18 @@ def build_115_reports(reg_rows, cov_rows, v2_trials, cohort_rows):
                     f"| `{h['cohort']}` | `{h['case_id']}` | `{h['variant']}` | `{h['status']}` | {h['wall_s']} | {h['python_peak_mib']} | {h['metric_note']} |"
                 )
 
+        if eid in ("I02", "I04"):
+            lines.append("\n> **Lưu ý trung thực (`MEDIUM-01`):** Trong `src/cgra_a_wave4_stage6.py`, mã này chạy chế độ `FALLBACK_Z3`; ngoài ra `tables/v3_targeted_studies.csv` đã đo đối chứng native `scipy.optimize.milp` (`1.18.1`) và `ortools.sat.python.cp_model` (`10.0.0rc1`) độc lập trên fixture nhỏ.")
+        if eid in ("L01", "L02", "L03"):
+            lines.append("\n> **Lưu ý trung thực (`PHYSICAL_PARTIAL`):** Đã kiểm chứng 7/7 targeted mutation checks trên tầng vật lý, nhưng chưa phải bộ biên dịch đầu cuối (end-to-end physical compiler) gắn trực tiếp với V2/V3.")
+
         lines.extend([
             "",
             "## 3. Kết luận trung thực và bước tiếp theo",
             "",
             f"- **Xếp hạng (`can_rank_core`):** `{c['can_rank_core']}`.",
-            f"- **Blocker còn lại:** {r['blocker'] or 'Không có blocker thuật toán; chờ chạy đủ lặp production nếu nằm trong queue dài hạn.'}",
-            f"- **Hành động kế tiếp:** {r['next_action'] or 'Hoàn tất đối chứng theo cohort.'}",
+            f"- **Blocker còn lại:** {r['blocker'] or 'Không có blocker thuật toán.'}",
+            f"- **Hành động kế tiếp:** {r['next_action'] or 'Đã hoàn tất đối chứng theo cohort/production.'}",
         ])
         (exp_dir / f"{eid}.md").write_text("\n".join(lines) + "\n")
 
@@ -646,9 +683,13 @@ def main():
     v2_sum = _read_csv(ROOT / "tables/v2_confirm_summary.csv")
     cohort_rows = _read_csv(ROOT / "tables/cohort_benchmarks.csv")
 
+    shared_81_rows = _read_csv(ROOT / "tables/shared_cohort_81_results.csv") if (ROOT / "tables/shared_cohort_81_results.csv").exists() else []
+    v3_study_rows = _read_csv(ROOT / "tables/v3_targeted_studies.csv") if (ROOT / "tables/v3_targeted_studies.csv").exists() else []
+    plan_rows = _read_csv(ROOT / "COVERAGE_EXECUTION_PLAN.csv") if (ROOT / "COVERAGE_EXECUTION_PLAN.csv").exists() else []
+
     build_holdout_protocol(cohort_rows)
     formula_rows = build_ranking(reg_rows, cov_rows, v2_sum, v2_trials, cohort_rows)
-    build_115_reports(reg_rows, cov_rows, v2_trials, cohort_rows)
+    build_115_reports(reg_rows, cov_rows, v2_trials, cohort_rows, shared_81_rows, v3_study_rows, plan_rows)
     from finalize_reports_and_workbook import main as _finalize_main
     _finalize_main()
     print("All deliverables generated cleanly:")

@@ -1,5 +1,6 @@
 source,version,locator,claim,limitation
-https://arxiv.org/html/2402.12834v2,arXiv v2,"§4 Fig. 4 Eq. (2)","Pipeline, MII, C1 C2 C3 và RA","V1 dùng mô hình trừu tượng riêng"
+https://doi.org/10.23919/DATE56975.2023.10137123,"DATE 2023 (Tirelli, Ferretti, Pozzi)","SAT-MapIt: A SAT-based Modulo Scheduling Mapper for Coarse Grain Reconfigurable Architectures","Mô hình hóa ánh xạ CGRA bằng công thức SAT C1/C2/C3 theo KMS/offset với đồ thị xung đột thanh ghi M_abstract tách rời","Phiên bản gốc gom mệnh đề bảo toàn C3 tường minh O(|E|.|L|^3) và chặn toàn bộ ánh xạ khi RA thất bại"
+https://doi.org/10.1145/3663675,"ACM JETC Vol. 20 No. 3 Art. 8 (2024) — Tirelli et al.","SAT-Based Exact Modulo Scheduling Mapping for Resource-Constrained CGRAs","Mở rộng và hoàn thiện hợp đồng exact modulo scheduling trên lưới CGRA có ràng buộc tài nguyên và thanh ghi","Vẫn dùng bộ ba/bốn bảo toàn tường minh, dễ bùng nổ bộ nhớ khi horizon và số cạnh lớn (ví dụ sha11)"
+https://arxiv.org/abs/2512.02859,"DATE 2025 (Tirelli, Otoni, Pozzi) — MonoMap","Monomorphism-based CGRA Mapping via Space and Time Decoupling","Phân tách không gian-thời gian: dùng SMT cho lập lịch modulo theo thời gian và subgraph monomorphism cho ánh xạ không gian","Khác hợp đồng và bài toán đơn khối SAT; không dùng SAT đơn khối như giả định nhầm trước đây"
 https://www.epfl.ch/labs/disopt/wp-content/uploads/2018/09/lecture.pdf,lecture notes,"§7.6","Chu trình tỉ số và tìm tham số với Bellman–Ford","Không đo trên CGRA"
 https://www.cs.princeton.edu/courses/archive/fall99/cs597d/restricted/papers/rau_micro27.pdf,MICRO 1994,"§3","Khái niệm RecMII và ResMII","Không so runtime với V1"
-https://arxiv.org/abs/2512.02859,v1,Abstract,"Tách time và space cho ánh xạ CGRA","Chưa kiểm chứng novelty I10"
