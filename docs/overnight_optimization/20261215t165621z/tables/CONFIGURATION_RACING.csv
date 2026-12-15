@@ -1,0 +1,56 @@
+case,variant,status,minimum_ii,validator_ok,total_s,selection_status
+sha11,O0,INPUT_UNAVAILABLE,,,0,sha11_nodes/sha11_edges benchmark inputs are unavailable
+sha11,O6,INPUT_UNAVAILABLE,,,0,sha11_nodes/sha11_edges benchmark inputs are unavailable
+sha11,O6-B,INPUT_UNAVAILABLE,,,0,sha11_nodes/sha11_edges benchmark inputs are unavailable
+sha11,O6-C,INPUT_UNAVAILABLE,,,0,sha11_nodes/sha11_edges benchmark inputs are unavailable
+sha11,O6-E,INPUT_UNAVAILABLE,,,0,sha11_nodes/sha11_edges benchmark inputs are unavailable
+sha11,O6-F,INPUT_UNAVAILABLE,,,0,sha11_nodes/sha11_edges benchmark inputs are unavailable
+sha11,O6-G,INPUT_UNAVAILABLE,,,0,sha11_nodes/sha11_edges benchmark inputs are unavailable
+sha11,O6-H,INPUT_UNAVAILABLE,,,0,sha11_nodes/sha11_edges benchmark inputs are unavailable
+sha11,O6-Prog conflict_budget,INPUT_UNAVAILABLE,,,0,sha11_nodes/sha11_edges benchmark inputs are unavailable
+sha11,O6-Prog edge,INPUT_UNAVAILABLE,,,0,sha11_nodes/sha11_edges benchmark inputs are unavailable
+sha11,O9 threshold,INPUT_UNAVAILABLE,,,0,sha11_nodes/sha11_edges benchmark inputs are unavailable
+long_pres_16,O0,PROVEN_FEASIBLE,6,True,0.050746,PROVED by existing encoder
+long_pres_16,O6,PROVEN_FEASIBLE,6,True,0.023575,PROVED by existing encoder
+long_pres_16,O6-B,PROVEN_FEASIBLE,6,True,0.035373,PROVED by existing encoder
+long_pres_16,O6-C,PROVEN_FEASIBLE,6,True,0.042328,PROVED by existing encoder
+long_pres_16,O6-E,PROVEN_FEASIBLE,6,True,0.062264,PROVED: exact phase-pair preservation is selected for dense iteration-offset producers; otherwise exact O6 threshold preservation.
+long_pres_16,O6-F,PROVEN_FEASIBLE,6,True,0.06677,PROVED: exact shared no-write prefixes are selected for long preservation spans; otherwise exact O6 threshold preservation.
+long_pres_16,O6-G,PROVEN_FEASIBLE,6,True,0.059238,PROVED: exact producer Required aggregation is selected for high-fanout producers; otherwise exact O6 threshold preservation.
+long_pres_16,O6-H,PROVEN_FEASIBLE,6,True,0.062652,"PROVED correctness, CONJECTURED performance: per-edge structural cost chooses between exact O6 thresholds and exact phase-pair/earliest-overwrite clauses."
+long_pres_16,O6-Prog conflict_budget,PROVEN_FEASIBLE,6,True,0.016696,PROVED by existing encoder
+long_pres_16,O6-Prog edge,PROVEN_FEASIBLE,6,True,0.01822,PROVED by existing encoder
+long_pres_16,O9 threshold,PROVEN_FEASIBLE,6,True,0.016903,PROVED by existing encoder
+high_fanout,O0,PROVEN_FEASIBLE,3,True,0.003945,PROVED by existing encoder
+high_fanout,O6,PROVEN_FEASIBLE,3,True,0.003786,PROVED by existing encoder
+high_fanout,O6-B,PROVEN_FEASIBLE,3,True,0.00555,PROVED by existing encoder
+high_fanout,O6-C,PROVEN_FEASIBLE,3,True,0.005504,PROVED by existing encoder
+high_fanout,O6-E,PROVEN_FEASIBLE,3,True,0.003888,PROVED: exact phase-pair preservation is selected for dense iteration-offset producers; otherwise exact O6 threshold preservation.
+high_fanout,O6-F,PROVEN_FEASIBLE,3,True,0.005653,PROVED: exact shared no-write prefixes are selected for long preservation spans; otherwise exact O6 threshold preservation.
+high_fanout,O6-G,PROVEN_FEASIBLE,3,True,0.006062,PROVED: exact producer Required aggregation is selected for high-fanout producers; otherwise exact O6 threshold preservation.
+high_fanout,O6-H,PROVEN_FEASIBLE,3,True,0.003872,"PROVED correctness, CONJECTURED performance: per-edge structural cost chooses between exact O6 thresholds and exact phase-pair/earliest-overwrite clauses."
+high_fanout,O6-Prog conflict_budget,PROVEN_FEASIBLE,3,True,0.004789,PROVED by existing encoder
+high_fanout,O6-Prog edge,PROVEN_FEASIBLE,3,True,0.004724,PROVED by existing encoder
+high_fanout,O9 threshold,PROVEN_FEASIBLE,3,True,0.004716,PROVED by existing encoder
+scale_24,O0,PROVEN_FEASIBLE,9,True,12.624218,PROVED by existing encoder
+scale_24,O6,PROVEN_FEASIBLE,9,True,1.196238,PROVED by existing encoder
+scale_24,O6-B,PROVEN_FEASIBLE,9,True,2.846135,PROVED by existing encoder
+scale_24,O6-C,PROVEN_FEASIBLE,9,True,3.656569,PROVED by existing encoder
+scale_24,O6-E,PROVEN_FEASIBLE,9,True,5.326134,PROVED: exact phase-pair preservation is selected for dense iteration-offset producers; otherwise exact O6 threshold preservation.
+scale_24,O6-F,PROVEN_FEASIBLE,9,True,4.383151,PROVED: exact shared no-write prefixes are selected for long preservation spans; otherwise exact O6 threshold preservation.
+scale_24,O6-G,WALL_TIMEOUT,,,15,No conclusion; wall cap reached
+scale_24,O6-H,PROVEN_FEASIBLE,9,True,4.121909,"PROVED correctness, CONJECTURED performance: per-edge structural cost chooses between exact O6 thresholds and exact phase-pair/earliest-overwrite clauses."
+scale_24,O6-Prog conflict_budget,PROVEN_FEASIBLE,9,True,1.434683,PROVED by existing encoder
+scale_24,O6-Prog edge,PROVEN_FEASIBLE,9,True,2.231979,PROVED by existing encoder
+scale_24,O9 threshold,PROVEN_FEASIBLE,9,True,7.665882,PROVED by existing encoder
+hard_unsat,O0,INPUT_REJECTED,,,0,ValueError: zero-distance dependencies must form a DAG
+hard_unsat,O6,INPUT_REJECTED,,,0,ValueError: zero-distance dependencies must form a DAG
+hard_unsat,O6-B,INPUT_REJECTED,,,0,ValueError: zero-distance dependencies must form a DAG
+hard_unsat,O6-C,INPUT_REJECTED,,,0,ValueError: zero-distance dependencies must form a DAG
+hard_unsat,O6-E,INPUT_REJECTED,,,0,ValueError: zero-distance dependencies must form a DAG
+hard_unsat,O6-F,INPUT_REJECTED,,,0,ValueError: zero-distance dependencies must form a DAG
+hard_unsat,O6-G,INPUT_REJECTED,,,0,ValueError: zero-distance dependencies must form a DAG
+hard_unsat,O6-H,INPUT_REJECTED,,,0,ValueError: zero-distance dependencies must form a DAG
+hard_unsat,O6-Prog conflict_budget,INPUT_REJECTED,,,0,ValueError: zero-distance dependencies must form a DAG
+hard_unsat,O6-Prog edge,INPUT_REJECTED,,,0,ValueError: zero-distance dependencies must form a DAG
+hard_unsat,O9 threshold,INPUT_REJECTED,,,0,ValueError: zero-distance dependencies must form a DAG
