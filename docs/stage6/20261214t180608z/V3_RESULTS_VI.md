@@ -43,6 +43,22 @@
 - Cả `g05_on` và `g05_off` đều kết thúc ở `SEARCH_LIMIT_REACHED`, mỗi nhánh ghi nhận **244 RA calls / 244 cuts**. Vì cả hai lượt đều chạm giới hạn tìm kiếm, phép so sánh này **INCONCLUSIVE** và không chứng minh R9 speedup hay lợi ích runtime.
 - Giữ `SAFE_FALLBACK_TO_G05`; không suy rộng lợi ích R9 từ phép đo này.
 
+## 2.2. Adaptive RecMII — so sánh 7 lớp đồ thị
+
+So sánh bộ liệt kê chu trình đơn (`cycles`) với relaxation (`relaxation`) trên đúng các fixture trong `tables/v3_targeted_studies.csv`. Hai biến thể trả cùng `rec_mii` trên cả 7 lớp; thời gian là benchmark nhỏ tính bằng giây.
+
+| Lớp đồ thị | V | E | RecMII `cycles` = `relaxation` | `cycles` (s) | `relaxation` (s) | Tốc độ tương đối (`cycles` / `relaxation`) |
+|---|---:|---:|---:|---:|---:|---:|
+| `sparse_20` | 20 | 21 | 4 | 0.000053 | 0.000076 | 0.70× (relaxation chậm hơn) |
+| `dense_8` | 8 | 56 | 1 | 0.012852 | 0.000059 | **217.8×** |
+| `large_scc_12` | 12 | 14 | 12 | 0.000056 | 0.000038 | 1.47× |
+| `multi_scc_15` | 15 | 17 | 4 | 0.000032 | 0.000032 | 1.00× |
+| `parallel_edges_4` | 4 | 6 | 3 | 0.000014 | 0.000007 | 2.00× |
+| `self_loops_4` | 4 | 5 | 4 | 0.000010 | 0.000006 | 1.67× |
+| `zero_dist_cycle_guard` | 3 | 3 | 3 | 0.000007 | 0.000004 | 1.75× |
+
+**Kết luận:** relaxation bảo toàn chính xác RecMII trên cả 7 fixture và giảm mạnh thời gian ở đồ thị dày `dense_8` (0.000059s so với 0.012852s, khoảng 218×). Sáu fixture còn lại cho thấy lợi ích nhỏ hoặc âm do kích thước rất nhỏ; đây là microbenchmark tổng hợp, không chứng minh end-to-end speedup trên kernel sản xuất. Kết quả hỗ trợ dùng relaxation làm đường tính cận RecMII, đồng thời giữ đối chứng kiểm tra chu trình trong kiểm thử.
+
 ## 3. Đối chứng có kiểm soát trên `cgra`: `v3_eager` vs `v3_interval` (R8) vs `v3_lazy` vs `v3_adaptive` (R10)
 
 - **Nguồn dữ liệu:** [raw/v3-r8-compare/v3_r8_cgra_results.json](raw/v3-r8-compare/v3_r8_cgra_results.json) (20 lượt trên VM `cgra`, timeout 90.0s, kiểm định độc lập bằng `stage6_validator.py` qua `stage6_v3_adapter.py`).

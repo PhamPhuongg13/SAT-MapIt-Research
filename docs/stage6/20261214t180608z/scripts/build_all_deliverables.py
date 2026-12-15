@@ -304,6 +304,8 @@ def build_115_reports(reg_rows, cov_rows, v2_trials, cohort_rows, shared_81_rows
     for sr in (v3_study_rows or []):
         for tok in re.findall(r"[A-Z]\d{2}|R\d+", sr.get("study", "") + " " + sr.get("case", "") + " " + sr.get("metric", "")):
             v3_studies_by_id[tok].append(sr)
+        if sr.get("study", "").startswith("R9_"):
+            v3_studies_by_id["G05"].append(sr)
 
     v2_by_var = defaultdict(list)
     for t in v2_trials:
@@ -314,6 +316,36 @@ def build_115_reports(reg_rows, cov_rows, v2_trials, cohort_rows, shared_81_rows
     for c in cohort_rows:
         for eid in [x.strip() for x in c["ids_covered"].split(",") if x.strip()]:
             cohort_by_id[eid].append(c)
+
+    # A common exact-model statement makes the optimization target explicit in
+    # every dossier; the registry hypothesis and entrypoint provide the
+    # experiment-specific transformation and implementation mechanism.
+    core_methods = {
+        "D14": ("For each dependence e=(u,v), preservation requires that an occupied slot (p, t mod II) remains represented when the produced value is live; introduce `occ[p,c]` and link placements to occupancy instead of emitting every placement-pair clause. Encoding size falls from pairwise combinations O(|P_e|²) to O(|P_e|+|PE|·II) per edge (plus links).", "for e=(u,v):\n  for p,c: create occ[p,c]\n  stream placement→occurrence links and preservation clauses to solver"),
+        "D21": ("Use `occ[p,c] ↔ OR{x[v,p,t] : t mod II=c}` to factor repeated slot-preservation conditions. Construction is linear in placement literals plus occupancy links, rather than materializing all producer-consumer placement pairs.", "build sparse buckets by (PE, cycle)\nfor each bucket: emit occupancy equivalence\nstream factored edge clauses"),
+        "G05": ("A failed RA witness certifies a local conflict among producer, consumer, and intervening writer on `failed_pe`; block only that certified conjunction. A cut has O(k) literals for the local conflict size k; each failed witness adds one cut and a re-solve.", "while SAT mapping exists:\n  result = validate_RA(mapping)\n  if valid: return mapping\n  core = certified_local_RA_core(result.failed_pe)\n  add_clause(not all(core placements))"),
+        "D17": ("Lazy C3/CEGAR starts with a relaxed model and adds only violated preservation constraints. Each iteration performs one solve and validation; with q discovered conflicts, the model grows by O(q·k) literals for average cut size k.", "solve relaxed placement model\nwhile witness violates C3:\n  derive sound violated constraint\n  add constraint; solve again\nreturn validated witness or proof"),
+        "C01": ("For fixed II, each dependence yields a difference bound on offsets, `t_v - t_u ≥ latency(u) - II·distance(u,v)`. Propagating lower/upper windows to a fixpoint is O(V+E) per queue pass in the sparse implementation; worst-case repeated relaxations can be O(VE).", "initialize safe ASAP/ALAP windows\nqueue changed nodes\npropagate each incident difference bound\nstop at fixpoint; encode remaining placements"),
+        "B02": ("At a candidate II, construct necessary placement/resource constraints and reject II only when a sound relaxation is infeasible. For a bipartite matching relaxation, Hopcroft–Karp costs O(E√V); the certificate applies to that II, and supports a global lower bound only when all smaller IIs are covered.", "for II from certified lower bound:\n  build necessary placement-slot graph\n  if matching/relaxation proves infeasible: record certificate\n  else continue to exact solver"),
+        "K01": ("Preserve the same CNF formula while emitting clauses directly to the SAT backend. Time remains O(L) in total literal count L; auxiliary Python memory is O(1) beyond generator state and solver-owned storage.", "for clause in clause_generator(model):\n  solver.add_clause(clause)\nsolve and decode"),
+    }
+    def benchmark_example(eid, cov, shared, v2var_rows):
+        if eid == "G05":
+            return "Targeted R9/G05 fixture `5nodes_fanout_1x2_r0`: `g05_on` and `g05_off` both reached `SEARCH_LIMIT_REACHED`; each recorded 244 RA calls/cuts (see targeted-study table)."
+        if eid == "D14":
+            return "On `holdout_unsat_12n_3x3`, the measured S2 candidate `s2_only` returned UNSAT in 0.0516s (0.15 MiB Python peak) versus baseline `c03_d12_ref` at 0.1726s (2.826 MiB); both report `H=15`, `occ=27`, `valid=True`. This is a bundled S2 comparison, not a D14-only ablation."
+        if shared and "entrypoint" in shared[0]:
+            s = shared[0]
+            return (f"Shared cohort `{s['cohort']}` / `{s['entrypoint']}`: {s['status']}, {s['wall_s']} s, {s['mac_tracemalloc_kib']} KiB traced Python memory, oracle={s['oracle_pass']}; detail `{s['detail']}`.")
+        if shared:
+            h = shared[0]
+            return (f"Local cohort `{h['cohort']}` / `{h['case_id']}` / `{h['variant']}`: {h['status']}, {h['wall_s']} s, peak {h['python_peak_mib']} MiB; `{h['metric_note']}`.")
+        if v2var_rows:
+            t = v2var_rows[0]
+            return (f"V2 measured example: `{t['model']}/{t['benchmark']}/R={t['R']}` with `{t['variant']}` = `{t['checkpoint_status']}`, wall {t['wall_s']} s, peak {t['peak_mib']} MiB (one observed cell; see per-variant table below).")
+        if cov.get("production_evidence"):
+            return f"Coverage record: `{cov['production_evidence']}` via `{cov['adapter_detail']}`; no per-ID isolated timing is claimed here."
+        return "No standalone timed result is recorded for this ID; its report is limited to registry, oracle, or shared-framework evidence below."
 
     # Strict runtime feature attribution per RUNTIME_FEATURE_MANIFEST.json (HIGH-03):
     # v2_all does NOT execute K10, F08, J12, E02, K02.
@@ -356,6 +388,31 @@ def build_115_reports(reg_rows, cov_rows, v2_trials, cohort_rows, shared_81_rows
         sh = shared_by_id.get(eid)
         pl = plan_by_id.get(eid)
         st_hits = v3_studies_by_id.get(eid, [])
+        method = core_methods.get(eid)
+        # Select an actual observation for the item and a comparison row from
+        # the common 16-cell campaign; these are contextual system deltas, not
+        # causal per-feature effects unless an isolated ablation exists.
+        item_rows = [t for v in vars_used for t in v2_by_var.get(v, [])]
+        example_rows = [t for t in item_rows if t["checkpoint_status"] == "MAPPED"]
+        example = benchmark_example(eid, c, [sh] if sh else ch_hits, example_rows)
+        if method:
+            math_text, pseudocode = method
+        else:
+            math_text = ("Let `x[v,p,t]∈{0,1}` denote placing DFG node v on PE p at time t for fixed II. The exact base model enforces one placement per node, slot capacity, dependence timing/topology, and (for A1) the declared RA contract; this experiment adds only the sound transformation described in the registry hypothesis. Exact mapping remains NP-complete in general; candidate generation is O(|V||PE|H), while SAT/constraint solving has exponential worst case.")
+            pseudocode = (f"read DFG and hardware; initialize exact model Φ_II\napply `{c['entrypoints']}` using registry hypothesis\nsolve Φ_II; independently validate any witness\nreturn witness/status without promoting unproved pruning")
+        base_cells = [t for t in v2_by_var.get("c03_d12", []) if t["checkpoint_status"] == "MAPPED"]
+        candidate_cells = [t for v in vars_used for t in v2_by_var.get(v, []) if t["checkpoint_status"] == "MAPPED"]
+        baseline_delta = "No matched V2 variant comparison is available; no delta claimed."
+        if base_cells and candidate_cells:
+            bm = statistics.median(float(t["wall_s"]) for t in base_cells)
+            cm = statistics.median(float(t["wall_s"]) for t in candidate_cells)
+            bp = statistics.median(float(t["peak_mib"]) for t in base_cells)
+            cp = statistics.median(float(t["peak_mib"]) for t in candidate_cells)
+            baseline_delta = (f"On completed mapped cells, median wall is {bm:.3f}s for `c03_d12` vs {cm:.3f}s for this ID's calling variant(s) (Δ {cm-bm:+.3f}s); median peak is {bp:.2f} vs {cp:.2f} MiB (Δ {cp-bp:+.2f} MiB). This is a system-level context comparison, not a causal per-ID estimate because variants bundle features.")
+        if eid == "G05":
+            baseline_delta = "The targeted pair is inconclusive: `g05_on` = 0.010491s and `g05_off` = 0.010934s, but both hit `SEARCH_LIMIT_REACHED` after 244 RA calls / 244 cuts. No runtime benefit is established."
+        elif eid == "D14":
+            baseline_delta = "For `holdout_unsat_12n_3x3`, bundled `s2_only` versus `c03_d12_ref` is 0.0516s vs 0.1726s (3.35× faster) and 0.15 vs 2.826 MiB Python peak. Since S2 bundles D14+D21+K01 and related encoding changes, this does not isolate D14's causal effect."
 
         lines = [
             f"# {eid} — {r['title']}",
@@ -375,6 +432,19 @@ def build_115_reports(reg_rows, cov_rows, v2_trials, cohort_rows, shared_81_rows
             "",
             f"- **Phạm vi đánh giá:** {r['scope']}",
             f"- **Cơ chế tích hợp thực tế:** {'Tham gia trực tiếp trong biến thể V2 (`' + ', '.join(vars_used) + '`)' if vars_used else 'Đánh giá qua framework cohort dùng chung (`COVERAGE_EXECUTION_PLAN.csv`) và kiểm định oracle/unit.'}",
+            "",
+            "## 1.1. Mô hình toán học, độ phức tạp và cơ chế thuật toán",
+            "",
+            math_text,
+            "",
+            "```text",
+            pseudocode,
+            "```",
+            "",
+            "## 1.2. Ví dụ đo được và đối chiếu baseline–candidate",
+            "",
+            f"- **Ví dụ cụ thể:** {example}",
+            f"- **Delta quan sát:** {baseline_delta}",
             "",
             "## 2. Bằng chứng kiểm định & thực nghiệm",
             "",
@@ -437,6 +507,7 @@ def build_115_reports(reg_rows, cov_rows, v2_trials, cohort_rows, shared_81_rows
             "",
             "## 3. Kết luận trung thực và bước tiếp theo",
             "",
+            f"- **Phán quyết phạm vi:** {('G05/R9 comparison INCONCLUSIVE: both targeted branches reached the search limit; the evidence does not establish a speedup. V2 confirms integrated operation, not isolated G05 benefit.') if eid == 'G05' else (('Có bằng chứng tích hợp V2 nhưng benchmark tổng hợp không tách riêng đóng góp của ' + eid + '; kết luận hiệu quả riêng vẫn giới hạn.') if vars_used else ('Có bằng chứng cohort/oracle hoặc registry, nhưng chưa có benchmark production riêng đủ để kết luận lợi ích hiệu năng.'))}",
             f"- **Xếp hạng (`can_rank_core`):** `{c['can_rank_core']}`.",
             f"- **Blocker còn lại:** {r['blocker'] or 'Không có blocker thuật toán.'}",
             f"- **Hành động kế tiếp:** {r['next_action'] or 'Đã hoàn tất đối chứng theo cohort/production.'}",

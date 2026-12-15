@@ -41,3 +41,19 @@ Không bật máy móc toàn bộ 115 kỹ thuật vì nhiều kỹ thuật đ�
 - **Backend I02–I05:** `I02` chạy `Z3_MILP_FALLBACK` trong `cgra_a_wave4_stage6.py`, với đối chứng native riêng `scipy.optimize.milp` 1.18.1 trong `v3_targeted_studies.csv`; `I03` chạy Python `solve_cp_backtracking` và không có Z3 fallback; `I04` chạy `Z3_PB_CP_FALLBACK` trong `cgra_a_wave4_stage6.py`, với đối chứng native riêng `ortools.sat.python.cp_model` 10.0.0rc1; `I05` dùng `PYSAT_CARDENC`.
 - **R9/G05 targeted comparison — INCONCLUSIVE:** trên `5nodes_fanout_1x2_r0`, cả `g05_on` lẫn `g05_off` đều `SEARCH_LIMIT_REACHED` với **244 RA calls / 244 cuts**. Kết quả này không chứng minh speedup hay lợi ích runtime cho R9; giữ `SAFE_FALLBACK_TO_G05`.
 - **`J01–J03` (Heuristic thuần):** không có khả năng chứng minh tối ưu (`II_MIN`), chỉ phù hợp làm cận trên (`J12` warm bound) khi được chứng nhận là hợp lệ.
+
+## 4. Adaptive RecMII — bằng chứng trên 7 lớp đồ thị
+
+`tables/v3_targeted_studies.csv` so sánh bộ liệt kê chu trình (`cycles`) với relaxation (`relaxation`). RecMII trùng khớp ở cả 7 fixture; bảng nêu đầy đủ cấu trúc và thời gian để tránh suy rộng từ riêng đồ thị dày.
+
+| Lớp đồ thị | V | E | RecMII (cả hai) | `cycles` (s) | `relaxation` (s) | `cycles` / `relaxation` |
+|---|---:|---:|---:|---:|---:|---:|
+| `sparse_20` | 20 | 21 | 4 | 0.000053 | 0.000076 | 0.70× |
+| `dense_8` | 8 | 56 | 1 | 0.012852 | 0.000059 | **217.8×** |
+| `large_scc_12` | 12 | 14 | 12 | 0.000056 | 0.000038 | 1.47× |
+| `multi_scc_15` | 15 | 17 | 4 | 0.000032 | 0.000032 | 1.00× |
+| `parallel_edges_4` | 4 | 6 | 3 | 0.000014 | 0.000007 | 2.00× |
+| `self_loops_4` | 4 | 5 | 4 | 0.000010 | 0.000006 | 1.67× |
+| `zero_dist_cycle_guard` | 3 | 3 | 3 | 0.000007 | 0.000004 | 1.75× |
+
+**Kết luận:** RecMII tương đương trên 7 fixture mục tiêu, với lợi thế rõ nhất ở `dense_8` (0.000059s so với 0.012852s, khoảng 218×). Fixture nhỏ cho kết quả hỗn hợp và đây là microbenchmark, chưa phải bằng chứng tăng tốc end-to-end. Relaxation phù hợp làm bộ tính RecMII nhanh, còn đối chứng chu trình vẫn hữu ích để kiểm tra tính đúng.
