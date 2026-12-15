@@ -345,6 +345,7 @@ def solve_v3_adaptive_min_ii(
     policy_override="adaptive",
     eager_c3_generator=iter_factorized_c3_clauses,
     progressive_c3=None,
+    ra_cut_callback=None,
 ):
     """Unified Research V3 exact minimum-II solver with verified runtime feature trace."""
     _check_int(min_ii, 1, "min_ii")
@@ -526,7 +527,12 @@ def solve_v3_adaptive_min_ii(
                         "runtime_feature_trace": trace,
                     }
                 if alloc.get("status") == STATUS_PROVEN_INFEASIBLE and alloc.get("proven_infeasible") is True:
-                    if use_certified_ra_core:
+                    if ra_cut_callback is not None:
+                        cut = ra_cut_callback(
+                            mapping, var_info, edges, ii, register_count, alloc,
+                            selected, horizon=horizon,
+                        )
+                    elif use_certified_ra_core:
                         cut = extract_certified_ra_core_cut(
                             mapping, var_info, edges, ii, register_count, alloc,
                             selected_literals=selected, horizon=horizon,
