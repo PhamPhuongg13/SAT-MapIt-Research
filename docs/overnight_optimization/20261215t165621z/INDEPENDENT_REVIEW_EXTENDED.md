@@ -1,0 +1,6 @@
+## Verdict: CHANGES_REQUIRED
+
+- **0 Critical / 0 High findings.**
+- **Medium:** [MODULO_PHASE_PRESERVATION_PROOF_VI.md](/Users/vuphuongpham/.gemini/antigravity/brain/5a196b19-505d-4b09-a5f1-5322b14cd93e/scratch/wt-c11-extended-final/docs/overnight_optimization/20261215t165621z/MODULO_PHASE_PRESERVATION_PROOF_VI.md:33) says the O14 benchmark has not been measured and must be rerun, but `tables/o14_phase_bench.json` contains completed measurements that are reported in `FORMULATION_COMPARISON_VI.md`. Update this stale section to match the evidence.
+
+The requested source modules’ min-II clauses appear sound by inspection. The raw extended JSON has **20/20 `PROVEN_FEASIBLE`** and **20/20 `validator_ok=true`**; it has no field literally named `valid`. The requested summaries align with that evidence and the cited benchmark tables. All 14 specified registry entries are marked `DEFERRED_BY_BUDGET`. `shasum -a 256 -c SHA256SUMS` passes **56/56**. O28’s report discloses that runtime checks were blocked by missing dependencies.
