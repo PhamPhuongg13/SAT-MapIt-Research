@@ -17,7 +17,7 @@ VARIANTS = ("O4", "O5", "O6")
 
 def iter_compact_c3_clauses(
     placements, var_info, edges, connections, II, next_var, mode="adaptive", *,
-    stats=None, variant="O6",
+    stats=None, variant="O6", deferred=None,
 ):
     """Stream topology, timing and preservation clauses under the existing C1/C2."""
     if variant not in VARIANTS:
@@ -85,6 +85,32 @@ def iter_compact_c3_clauses(
                     yield [-writer, occ[slot]]
         return occ[slot]
 
+    def preserve(v, distance, source, threshold_promotion):
+        offset = distance * II
+        _, pe, cycle, _ = var_info[source]
+        if threshold_promotion:
+            cross = any(q != pe and q in connections.get(pe, ()) for q in by_pe[v])
+            if cross:
+                for step in range(1, II):
+                    slot = pe, (cycle + step) % II
+                    test = threshold(v, times[source] + step + 1 - offset)
+                    if slot in writers and test is not False:
+                        same_pe = [by_pe[v][pe]] if pe in by_pe[v] else []
+                        guard = yield from occupancy(slot)
+                        yield from emit([-source, *same_pe, -guard], test, positive=False)
+        elif II > 1:
+            for dest, delay, link in _iter_source_compatible_dests(
+                source, v, distance, pe, times[source], index, connections, II
+            ):
+                if link == 2:
+                    for step in range(1, delay):
+                        slot = pe, (cycle + step) % II
+                        if slot not in writers:
+                            continue
+                        guard = yield from occupancy(slot)
+                        yield [-source, -dest, -guard]
+
+
     for u, v, distance in dict.fromkeys(edges):
         offset = distance * II
         for pe, channel in by_pe[u].items():
@@ -107,29 +133,11 @@ def iter_compact_c3_clauses(
                 premise = [] if lower is True else [-lower]
                 yield from emit(premise, threshold(u, t + offset - II))
 
-        for source in placements[u]:
-            _, pe, cycle, _ = var_info[source]
-            if variant == "O6":
-                cross = any(q != pe and q in connections.get(pe, ()) for q in by_pe[v])
-                if cross:
-                    for step in range(1, II):
-                        slot = pe, (cycle + step) % II
-                        test = threshold(v, times[source] + step + 1 - offset)
-                        if slot in writers and test is not False:
-                            same_pe = [by_pe[v][pe]] if pe in by_pe[v] else []
-                            guard = yield from occupancy(slot)
-                            yield from emit([-source, *same_pe, -guard], test, positive=False)
-            elif II > 1:
-                for dest, delay, link in _iter_source_compatible_dests(
-                    source, v, distance, pe, times[source], index, connections, II
-                ):
-                    if link == 2:
-                        for step in range(1, delay):
-                            slot = pe, (cycle + step) % II
-                            if slot not in writers:
-                                continue
-                            guard = yield from occupancy(slot)
-                            yield [-source, -dest, -guard]
+        if deferred is None:
+            for source in placements[u]:
+                yield from preserve(v, distance, source, variant == "O6")
+    if deferred is not None:
+        deferred["promote"] = preserve
 
     if stats is not None:
         stats["next_var"] = next(fresh)
