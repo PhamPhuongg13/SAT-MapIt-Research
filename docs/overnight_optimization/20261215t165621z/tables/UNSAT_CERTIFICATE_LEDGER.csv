@@ -1,0 +1,2 @@
+query_id,status,certificate,solver,assumptions,formula_sha256,replay_verified
+tier0_assumption_demo,UNSAT,assumption-replay,python-dpll,[-2],48b3ce577f643ad8f7cc0fc875c84f278ce7d5d7d5a1d6f09bc98c211eb8fa81,true

@@ -1,0 +1,352 @@
+{
+  "base_sha": "8e8a005b9eb93600a111c5a691681629beb6fe95",
+  "benchmark_note": "Encoding construction microbench; timings are local single runs.",
+  "o17_sparse_domain": [
+    {
+      "horizon": 128,
+      "domain_size": 8,
+      "encoding": "O6-compressed",
+      "order_clauses": 62,
+      "threshold_variables": 7,
+      "total_aux_variables": 7,
+      "encode_seconds": 1.5915982658043504e-05
+    },
+    {
+      "horizon": 128,
+      "domain_size": 8,
+      "encoding": "unary",
+      "order_clauses": 1142,
+      "threshold_variables": 127,
+      "total_aux_variables": 127,
+      "encode_seconds": 9.295801282860339e-05
+    },
+    {
+      "horizon": 128,
+      "domain_size": 8,
+      "encoding": "binary",
+      "order_clauses": 87,
+      "threshold_variables": 7,
+      "total_aux_variables": 10,
+      "encode_seconds": 4.1458988562226295e-05
+    },
+    {
+      "horizon": 512,
+      "domain_size": 16,
+      "encoding": "O6-compressed",
+      "order_clauses": 254,
+      "threshold_variables": 15,
+      "total_aux_variables": 15,
+      "encode_seconds": 2.5166984414681792e-05
+    },
+    {
+      "horizon": 512,
+      "domain_size": 16,
+      "encoding": "unary",
+      "order_clauses": 8686,
+      "threshold_variables": 511,
+      "total_aux_variables": 511,
+      "encode_seconds": 0.0008055419893935323
+    },
+    {
+      "horizon": 512,
+      "domain_size": 16,
+      "encoding": "binary",
+      "order_clauses": 319,
+      "threshold_variables": 15,
+      "total_aux_variables": 19,
+      "encode_seconds": 0.0002126669860444963
+    }
+  ],
+  "o24_circular_pressure": [
+    {
+      "case": "circular_overlap_ii8",
+      "II": 8,
+      "register_count": 0,
+      "candidate_ranges": 12,
+      "necessary_pressure_clauses": 58,
+      "clause_width": 2
+    },
+    {
+      "case": "circular_overlap_ii8",
+      "II": 8,
+      "register_count": 1,
+      "candidate_ranges": 12,
+      "necessary_pressure_clauses": 120,
+      "clause_width": 3
+    },
+    {
+      "case": "circular_overlap_ii8",
+      "II": 8,
+      "register_count": 2,
+      "candidate_ranges": 12,
+      "necessary_pressure_clauses": 139,
+      "clause_width": 4
+    },
+    {
+      "case": "circular_overlap_ii16",
+      "II": 16,
+      "register_count": 0,
+      "candidate_ranges": 12,
+      "necessary_pressure_clauses": 62,
+      "clause_width": 2
+    },
+    {
+      "case": "circular_overlap_ii16",
+      "II": 16,
+      "register_count": 1,
+      "candidate_ranges": 12,
+      "necessary_pressure_clauses": 148,
+      "clause_width": 3
+    },
+    {
+      "case": "circular_overlap_ii16",
+      "II": 16,
+      "register_count": 2,
+      "candidate_ranges": 12,
+      "necessary_pressure_clauses": 213,
+      "clause_width": 4
+    }
+  ],
+  "o24_ra0_ra1_reference": [
+    {
+      "case": "dual_fanout_r0",
+      "mode": "RA-0",
+      "zero_register_constraints": false,
+      "status": "PROVEN_FEASIBLE",
+      "minimum_ii": 4,
+      "min_ii_time_seconds": 0.004896999977063388,
+      "sat_calls": 43,
+      "ra_calls": 42,
+      "proven_ra_failures": 41,
+      "cuts": 41,
+      "avg_cut_length": 6,
+      "static_clauses": 0,
+      "attempts": [
+        {
+          "II": 3,
+          "status": "PROVEN_INFEASIBLE",
+          "failure_reason": "FIXED_II_EXHAUSTED",
+          "sat_calls": 25,
+          "mappings_tested": 24,
+          "proven_ra_failures": 24,
+          "cut_sizes": [
+            6,
+            6,
+            6,
+            6,
+            6,
+            6,
+            6,
+            6,
+            6,
+            6,
+            6,
+            6,
+            6,
+            6,
+            6,
+            6,
+            6,
+            6,
+            6,
+            6,
+            6,
+            6,
+            6,
+            6
+          ],
+          "extra_clauses": 0
+        },
+        {
+          "II": 4,
+          "status": "PROVEN_FEASIBLE",
+          "failure_reason": null,
+          "sat_calls": 18,
+          "mappings_tested": 18,
+          "proven_ra_failures": 17,
+          "cut_sizes": [
+            6,
+            6,
+            6,
+            6,
+            6,
+            6,
+            6,
+            6,
+            6,
+            6,
+            6,
+            6,
+            6,
+            6,
+            6,
+            6,
+            6
+          ],
+          "extra_clauses": 0
+        }
+      ]
+    },
+    {
+      "case": "dual_fanout_r0",
+      "mode": "RA-1",
+      "zero_register_constraints": false,
+      "status": "PROVEN_FEASIBLE",
+      "minimum_ii": 4,
+      "min_ii_time_seconds": 0.0036316670011729,
+      "sat_calls": 32,
+      "ra_calls": 31,
+      "proven_ra_failures": 30,
+      "cuts": 30,
+      "avg_cut_length": 3.2,
+      "static_clauses": 0,
+      "attempts": [
+        {
+          "II": 3,
+          "status": "PROVEN_INFEASIBLE",
+          "failure_reason": "FIXED_II_EXHAUSTED",
+          "sat_calls": 18,
+          "mappings_tested": 17,
+          "proven_ra_failures": 17,
+          "cut_sizes": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "extra_clauses": 0
+        },
+        {
+          "II": 4,
+          "status": "PROVEN_FEASIBLE",
+          "failure_reason": null,
+          "sat_calls": 14,
+          "mappings_tested": 14,
+          "proven_ra_failures": 13,
+          "cut_sizes": [
+            4,
+            3,
+            3,
+            4,
+            3,
+            3,
+            3,
+            3,
+            4,
+            4,
+            3,
+            4,
+            4
+          ],
+          "extra_clauses": 0
+        }
+      ]
+    },
+    {
+      "case": "fanout_recurrence_r1",
+      "mode": "RA-0",
+      "zero_register_constraints": false,
+      "status": "PROVEN_FEASIBLE",
+      "minimum_ii": 4,
+      "min_ii_time_seconds": 0.0016456669836770743,
+      "sat_calls": 8,
+      "ra_calls": 7,
+      "proven_ra_failures": 6,
+      "cuts": 6,
+      "avg_cut_length": 6,
+      "static_clauses": 0,
+      "attempts": [
+        {
+          "II": 3,
+          "status": "PROVEN_INFEASIBLE",
+          "failure_reason": "FIXED_II_EXHAUSTED",
+          "sat_calls": 1,
+          "mappings_tested": 0,
+          "proven_ra_failures": 0,
+          "cut_sizes": [],
+          "extra_clauses": 0
+        },
+        {
+          "II": 4,
+          "status": "PROVEN_FEASIBLE",
+          "failure_reason": null,
+          "sat_calls": 7,
+          "mappings_tested": 7,
+          "proven_ra_failures": 6,
+          "cut_sizes": [
+            6,
+            6,
+            6,
+            6,
+            6,
+            6
+          ],
+          "extra_clauses": 0
+        }
+      ]
+    },
+    {
+      "case": "fanout_recurrence_r1",
+      "mode": "RA-1",
+      "zero_register_constraints": false,
+      "status": "PROVEN_FEASIBLE",
+      "minimum_ii": 4,
+      "min_ii_time_seconds": 0.001569083979120478,
+      "sat_calls": 6,
+      "ra_calls": 5,
+      "proven_ra_failures": 4,
+      "cuts": 4,
+      "avg_cut_length": 4,
+      "static_clauses": 0,
+      "attempts": [
+        {
+          "II": 3,
+          "status": "PROVEN_INFEASIBLE",
+          "failure_reason": "FIXED_II_EXHAUSTED",
+          "sat_calls": 1,
+          "mappings_tested": 0,
+          "proven_ra_failures": 0,
+          "cut_sizes": [],
+          "extra_clauses": 0
+        },
+        {
+          "II": 4,
+          "status": "PROVEN_FEASIBLE",
+          "failure_reason": null,
+          "sat_calls": 5,
+          "mappings_tested": 5,
+          "proven_ra_failures": 4,
+          "cut_sizes": [
+            4,
+            4,
+            4,
+            4
+          ],
+          "extra_clauses": 0
+        }
+      ]
+    }
+  ],
+  "o27_certificate": {
+    "status": "UNSAT",
+    "solver": "python-dpll",
+    "assumptions": [
+      -2
+    ],
+    "formula_sha256": "48b3ce577f643ad8f7cc0fc875c84f278ce7d5d7d5a1d6f09bc98c211eb8fa81",
+    "certificate": "assumption-replay"
+  }
+}
