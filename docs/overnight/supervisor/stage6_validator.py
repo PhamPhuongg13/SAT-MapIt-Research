@@ -8,7 +8,6 @@ import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from stage6_inputs import add_input_arguments, load_problem
-from strict_ra_validator import validate_abstract_placement
 
 
 def require(condition, reason):
