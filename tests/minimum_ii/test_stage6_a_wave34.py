@@ -754,3 +754,19 @@ def test_REV01_unknown_ra_never_claimed_optimal_or_infeasible(monkeypatch):
     pareto_res = enumerate_pareto_frontier(nodes, edges, conns, min_ii=2, max_ii=4, max_r=1)
     assert pareto_res["status"] == STATUS_UNKNOWN
     assert {"II": 3, "R": 0, "status": STATUS_UNKNOWN} in pareto_res["unresolved_points"]
+
+
+def test_CODEX_P0_01_multicycle_z3_unknown_not_infeasible(monkeypatch):
+    import z3
+    import src.cgra_a_wave4_stage6 as w4
+
+    class UnknownSolver:
+        def add(self, *args):
+            pass
+        def check(self):
+            return z3.unknown
+
+    monkeypatch.setattr(w4.z3, "Solver", lambda *args, **kwargs: UnknownSolver())
+    res = solve_multicycle_ops(["A"], [], {0: set()}, {"A": 1}, pipelined=True, II=1)
+    assert res["status"] == STATUS_UNKNOWN
+    assert res["mapping"] is None

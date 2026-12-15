@@ -4,7 +4,7 @@
 - **Mismatched result SHAs**: `0`
 - **Tổng số lượt trong queue**: `270` (`3` rounds x `90` cấu hình)
 - **Đã thực thi**: `113` lượt (`113/270`, gồm `100 MAPPED`, `12 OOM`, `1 WATCHDOG_LOST`), còn `157 NOT_RUN` do VM `cgra` dừng lúc `07:13:49Z` (~22 phút sau khi khởi chạy).
-- **Validator pass trên lượt MAPPED**: `113/100` (`{'VALID_PRE_RA_WITNESS': 33, 'NOT_EVALUATED': 13, 'VALID_M_ABSTRACT_RA_WITNESS': 67}`)
+- **Validator pass trên lượt MAPPED**: `100/100` (`{'VALID_PRE_RA_WITNESS': 33, 'NOT_EVALUATED': 13, 'VALID_M_ABSTRACT_RA_WITNESS': 67}`)
 
 ## Tổng hợp theo variant (giữ nguyên OOM/WATCHDOG_LOST/NOT_RUN trong mẫu số)
 

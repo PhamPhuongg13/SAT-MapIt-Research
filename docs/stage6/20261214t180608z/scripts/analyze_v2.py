@@ -127,6 +127,7 @@ def main():
         w.writerows(summary_rows)
 
     # Print digest to stdout and generate V2_RESULTS_VI.md
+    valid_pass = validator_counts.get("VALID_PRE_RA_WITNESS", 0) + validator_counts.get("VALID_M_ABSTRACT_RA_WITNESS", 0)
     lines = [
         "# Kết quả thu hoạch Stage 6 V2 (`s6-v2-confirm-20261215` — phần đã chạy trước khi VM dừng)",
         "",
@@ -134,7 +135,7 @@ def main():
         f"- **Mismatched result SHAs**: `{mismatch_count}`",
         f"- **Tổng số lượt trong queue**: `{len(trials)}` (`3` rounds x `90` cấu hình)",
         f"- **Đã thực thi**: `{len(trials) - status_counts['NOT_RUN']}` lượt (`113/270`, gồm `100 MAPPED`, `12 OOM`, `1 WATCHDOG_LOST`), còn `{status_counts['NOT_RUN']} NOT_RUN` do VM `cgra` dừng lúc `07:13:49Z` (~22 phút sau khi khởi chạy).",
-        f"- **Validator pass trên lượt MAPPED**: `{sum(validator_counts.values())}/100` (`{dict(validator_counts)}`)",
+        f"- **Validator pass trên lượt MAPPED**: `{valid_pass}/{status_counts['MAPPED']}` (`{dict(validator_counts)}`)",
         "",
         "## Tổng hợp theo variant (giữ nguyên OOM/WATCHDOG_LOST/NOT_RUN trong mẫu số)",
         "",

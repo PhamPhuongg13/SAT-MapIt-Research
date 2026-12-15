@@ -18,10 +18,10 @@ Cập nhật: 2026-12-15T10:50Z (17:50 ICT) | Nhánh tích hợp: `agy/stage6-20
 | `TASK-LEDGER-01` | Master (AGY) | Claude Opus Low | `c377e00` | `agy/stage6-20261215` | `CROSS_AGENT_LEDGER.md`, `codex_packets/*` | `DONE` |
 | `TASK-DEVIN-01` | Devin -> Python script (AGY) | `build_coverage_matrix.py` | `c377e00` | `agy/stage6-20261215` | `COVERAGE_MATRIX.csv`, `COVERAGE_MATRIX_VI.md`, `scripts/build_coverage_matrix.py` | `DONE_LOCAL_AFTER_DEVIN_OUT_OF_QUOTA` |
 | `TASK-DEVIN-02` | AGY Executor | Sonnet / Python | post-P2/V2 SHA | `agy/stage6-20261215` | `docs/overnight/supervisor/{stage6_cohort_adapter.py,draft_stage6_cohort_rows.py,test_stage6_cohort_adapter.py}` | `QUEUED` |
-| `TASK-CODEX-01` (`P0`) | Codex CLI | `gpt-6-luna` / `high` | post-P2+REV01 SHA | detached `<scratch>/codex-r3` | `docs/stage6/20261214t180608z/reviews/CODEX_P0.md` | `READY_TO_LAUNCH` |
-| `TASK-CODEX-02` (`P1`) | Codex CLI | `gpt-6-luna` / `medium` | post-P2+REV01 SHA | detached `<scratch>/codex-p1` | `docs/stage6/20261214t180608z/reviews/CODEX_P1.md` | `QUEUED` |
+| `TASK-CODEX-01` (`P0`) | Codex CLI | `gpt-6-luna` / `high` | `29cc41f` | detached `<scratch>/codex-r3` | `docs/stage6/20261214t180608z/reviews/CODEX_P0.md` | `DONE_FIXED_P0_01` (0 Crit, 0 High, 1 Med fixed `83/83`) |
+| `TASK-CODEX-02` (`P1`) | Codex CLI | `gpt-6-luna` / `medium` | post-Wave3 SHA | detached `<scratch>/codex-p1` | `docs/stage6/20261214t180608z/reviews/CODEX_P1.md` | `QUEUED` |
 | `TASK-CODEX-03` (`P2`) | Codex CLI | `gpt-6-luna` / `high` | `c377e00` | detached `<scratch>/codex-r2` | `docs/stage6/20261214t180608z/reviews/CODEX_P2.md` | `DONE_FIXED_P2_1` |
-| `TASK-AGY-01` | Master + Python | scripts + V2 harvest | `68f335d2` (VM) | `agy/stage6-20261215` | `raw/v2-confirm/`, `scripts/analyze_v2.py`, `V2_RESULTS_VI.md`, `VM_SHUTDOWN_REPORT.md` | `PARTIAL_113_OF_270_RESUMING` |
+| `TASK-AGY-01` | Master + Python | scripts + V2 harvest | `68f335d2` (VM) | `agy/stage6-20261215` | `raw/v2-confirm/`, `scripts/analyze_v2.py`, `V2_RESULTS_VI.md`, `SHA11_PROFILE_VI.md`, `ABLATION_VI.md`, `VM_SHUTDOWN_REPORT.md` | `DONE_PARTIAL_113_OF_270_VM_TERMINATED` |
 | `TASK-CODEX-04` (`P3`) | Codex CLI | `gpt-6-luna` / `high` | post-V2+V3 SHA | detached `<scratch>/codex-p3` | `docs/stage6/20261214t180608z/reviews/CODEX_P3.md` | `PENDING_FINAL_VALIDATION` |
 | `TASK-AGY-02` | Master (AGY) | Claude Opus Low | post-P0/V2 | `agy/stage6-20261215` | `RUN_QUEUE.json`, next cohort batch plans | `PENDING_GATES` |
 

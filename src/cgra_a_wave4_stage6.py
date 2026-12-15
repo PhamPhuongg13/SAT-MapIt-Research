@@ -1313,9 +1313,10 @@ def solve_multicycle_ops(nodes, edges, connections, node_durations, pipelined, I
                     )
                 )
 
-    if solver.check() != z3.sat:
+    chk = solver.check()
+    if chk != z3.sat:
         return {
-            "status": STATUS_PROVEN_INFEASIBLE,
+            "status": STATUS_PROVEN_INFEASIBLE if chk == z3.unsat else STATUS_UNKNOWN,
             "scope": "H_HARDWARE",
             "II": II,
             "adjusted_res_ii": adjusted_res_ii,
