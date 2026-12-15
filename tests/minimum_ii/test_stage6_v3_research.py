@@ -88,14 +88,22 @@ def test_r9_certified_ra_core_cut_soundness_and_no_cut_on_timeout():
     alloc = register_allocation(folded, edges, ii, 0, nodes=nodes, connections=conns)
     assert alloc["status"] == STATUS_PROVEN_INFEASIBLE
     cut = extract_certified_ra_core_cut(mapping, vi, edges, ii, 0, alloc, horizon=horizon)
-    assert cut is not None and len(cut) >= 2
+    from src.cgra_search_stage6 import extract_ra_conflict_clause
+    g05_cut = extract_ra_conflict_clause(mapping, vi, edges, ii, alloc, horizon=horizon)
+    assert cut is not None and len(cut) >= 2 and cut == g05_cut
 
-    # Timeout/unknown must NEVER emit a cut
+    # Timeout/unknown/feasible/unproven must NEVER emit a cut
     assert extract_certified_ra_core_cut(
         mapping, vi, edges, ii, 0, {"status": STATUS_TIMEOUT, "proven_infeasible": False}, horizon=horizon
     ) is None
     assert extract_certified_ra_core_cut(
         mapping, vi, edges, ii, 0, {"status": "UNKNOWN", "proven_infeasible": False}, horizon=horizon
+    ) is None
+    assert extract_certified_ra_core_cut(
+        mapping, vi, edges, ii, 0, {"status": "PROVEN_FEASIBLE", "proven_infeasible": False}, horizon=horizon
+    ) is None
+    assert extract_certified_ra_core_cut(
+        mapping, vi, edges, ii, 0, {"status": STATUS_PROVEN_INFEASIBLE, "proven_infeasible": False}, horizon=horizon
     ) is None
 
 

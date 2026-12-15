@@ -340,7 +340,6 @@ def solve_v3_adaptive_min_ii(
         "policy_decisions": {},
         "ra_calls": 0,
         "ra_cuts_g05": 0,
-        "ra_cuts_r9_shrunk": 0,
         "cegar_cuts": 0,
     }
 
@@ -480,20 +479,12 @@ def solve_v3_adaptive_min_ii(
                             mapping, var_info, edges, ii, register_count, alloc,
                             selected_literals=selected, horizon=horizon,
                         )
-                        g05_cut = extract_ra_conflict_clause(
-                            mapping, var_info, edges, ii, alloc,
-                            selected_literals=selected, horizon=horizon,
-                        )
-                        if cut is not None and g05_cut is not None and len(cut) < len(g05_cut):
-                            trace["ra_cuts_r9_shrunk"] += 1
-                        else:
-                            trace["ra_cuts_g05"] += 1
                     else:
                         cut = extract_ra_conflict_clause(
                             mapping, var_info, edges, ii, alloc,
                             selected_literals=selected, horizon=horizon,
                         )
-                        trace["ra_cuts_g05"] += 1
+                    trace["ra_cuts_g05"] += 1
                     if cut is None:
                         return {
                             "status": STATUS_UNKNOWN,
