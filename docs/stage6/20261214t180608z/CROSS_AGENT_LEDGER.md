@@ -9,7 +9,7 @@ Cập nhật: 2026-12-15T07:05Z (14:05 ICT) | Nhánh tích hợp: `agy/stage6-20
 | **Antigravity Master** (Claude Opus Low) | `AVAILABLE` | Điều phối hiện tại | Quản lý DAG, ledger, tích hợp SHA, VM `cgra`, phân tích khoa học |
 | **Antigravity Subagents** (Sonnet-class `inherit`) | `AVAILABLE` | `define_subagent` / `invoke_subagent` hoạt động | Thay thế tạm thời các tác vụ implementation/adapter của Devin; tối đa 2 specialist song song |
 | **Codex CLI** (`0.172.0`) | `LIMITED_QUOTA` | `/Users/vuphuongpham/.volta/bin/codex`, `Logged in using ChatGPT`; quota còn ~11%, hồi ~14:26 ICT | Giữ 11% hiện tại, chỉ giao `P0..P3` sau khi hồi quota (~14:30 ICT); reviewer dùng worktree detached read-only trên candidate |
-| **Devin** | `BLOCKED_NOT_CONFIGURED` | `devin` CLI không có; không có MCP Devin trong `~/.gemini/antigravity/mcp` | Ghi blocker; chuyển `TASK-DEVIN-01` và `TASK-DEVIN-02` sang Antigravity subagents |
+| **Devin** | `CONFIGURED_PENDING_AUTH` | Đã khai báo Streamable HTTP `https://mcp.devin.ai/mcp` trong `~/.gemini/config/mcp_config.json`; thiếu API key `cog_...` của owner và chưa kiểm chứng repo/session | Xem [DEVIN_INTEGRATION_REPORT.md](DEVIN_INTEGRATION_REPORT.md); chưa dùng cho tới khi owner gắn key và xác thực `DEVIN_READY` |
 | **Gemini** | `LOW_QUOTA` | Gần hết quota | Không giao thêm tác vụ khi chưa hồi phục |
 | **VM `cgra`** (`35.253.150.155`) | `RUNNING_V2_QUEUE` | Đang chạy `stage6-production-v2-confirm.service` (270 lượt, `68f335d2…`), self-cutoff `10:52:59Z` (17:52:59 ICT) | Chỉ Master được đụng VM; các agent khác tuyệt đối không truy cập VM |
 
