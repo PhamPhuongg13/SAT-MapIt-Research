@@ -22,7 +22,7 @@ Cập nhật: 2026-12-15T10:50Z (17:50 ICT) | Nhánh tích hợp: `agy/stage6-20
 | `TASK-CODEX-02` (`P1`) | Codex CLI | `gpt-6-luna` / `medium` | post-Wave3 SHA | detached `<scratch>/codex-p1` | `docs/stage6/20261214t180608z/reviews/CODEX_P1.md` | `QUEUED` |
 | `TASK-CODEX-03` (`P2`) | Codex CLI | `gpt-6-luna` / `high` | `c377e00` | detached `<scratch>/codex-r2` | `docs/stage6/20261214t180608z/reviews/CODEX_P2.md` | `DONE_FIXED_P2_1` |
 | `TASK-AGY-01` | Master + Python | scripts + V2 harvest | `68f335d2` (VM) | `agy/stage6-20261215` | `raw/v2-confirm/`, `scripts/analyze_v2.py`, `V2_RESULTS_VI.md`, `SHA11_PROFILE_VI.md`, `ABLATION_VI.md`, `VM_SHUTDOWN_REPORT.md` | `DONE_PARTIAL_113_OF_270_VM_TERMINATED` |
-| `TASK-CODEX-04` (`P3`) | Codex CLI | `gpt-6-luna` / `high` | post-V2+V3 SHA | detached `<scratch>/codex-p3` | `docs/stage6/20261214t180608z/reviews/CODEX_P3.md` | `PENDING_FINAL_VALIDATION` |
+| `TASK-CODEX-04` (`P3`) | Codex CLI | `gpt-6-luna` / `high` | `a17c88e` | detached `<scratch>/codex-p3-v2` | `docs/stage6/20261214t180608z/reviews/CODEX_P3.md` | `APPROVED_96_OF_100` (0 Crit, 0 High, 0 Med, 1 Low) |
 | `TASK-AGY-02` | Master (AGY) | Claude Opus Low | post-P0/V2 | `agy/stage6-20261215` | `RUN_QUEUE.json`, next cohort batch plans | `PENDING_GATES` |
 
 ## 3. Quy tắc đồng thời Git và an toàn
