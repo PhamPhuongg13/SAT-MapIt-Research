@@ -30,7 +30,7 @@ Toàn bộ suite `tests/minimum_ii/test_overnight_o14.py` (cùng 7 suite overnig
 
 ## Benchmark
 
-Runner [run_o14_bench.py](tables/run_o14_bench.py) và đối chứng Linux `cgra` ([extended_cgra_confirm.json](raw/extended_cgra_confirm.json)) đã đo đầy đủ `O14-A/B/C/D` cùng `O0` và `O6` ([o14_phase_bench.json](tables/o14_phase_bench.json)):
-- `O14-A/B/C` chạm giới hạn 60s (`WALL_TIMEOUT`) trên `sha11` và `scale_24` (dù giải được `long_pres_16` với `488,817–3,761,120` clauses).
+Runner [run_o14_bench.py](tables/run_o14_bench.py) trên Mac ([o14_phase_bench.json](tables/o14_phase_bench.json)) đã đo `O14-A/B/C/D` cùng `O0` và `O6`; đối chứng Linux `cgra` ([extended_cgra_confirm.json](raw/extended_cgra_confirm.json)) đã đo `O14-D` cùng `O0`, `O6`, `O9`, `O15`:
+- Trên Mac (`o14_phase_bench.json`), `O14-A/B/C` chạm giới hạn 60s (`WALL_TIMEOUT`) trên `sha11` và `scale_24` (dù giải được `long_pres_16` với `488,817–3,761,120` clauses).
 - **`O14-D` (Modulo Phase + O5 Order Timing)** giải `PROVEN_FEASIBLE` cả 3 bài trên Mac (`sha11` `426,632` clauses / `5.231s`, `long_pres_16` `59,180` clauses / `0.608s`, `scale_24` `2,299,890` clauses / `29.409s`) và trên Linux `cgra` (`sha11` `0.780s`, `long_pres_16` `0.069s`, `scale_24` `7.043s` so với `O0` `16.393s`, `20/20 validator_ok=true`).
 - Tuy nhiên, **`O6 Threshold Preservation`** vẫn vượt trội `O14-D` trên mọi bài (`sha11` `0.365s` / `120,165` clauses; `scale_24` `1.713s` / `641,232` clauses) do không phải gánh chi phí biến channeling `S[u,p,c]` và `D[v,c,k]`.
