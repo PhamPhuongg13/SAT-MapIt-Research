@@ -1,0 +1,7 @@
+{"scope": "PHYSICAL_PARTIAL", "kernel_bindings": 4, "livein_load_bindings": 2}
+{"case": "register_bound", "rejected": true, "reason": "out-of-range R on PE 15, cycle 0: R999"}
+{"case": "livein_coverage", "rejected": true, "reason": "missing declared live-in load on target PE/register"}
+{"case": "immediate", "rejected": true, "reason": "wrong ordered operand or immediate for node 2"}
+{"case": "ordered_source", "rejected": true, "reason": "wrong ordered operand or immediate for node 2"}
+{"case": "branch_polarity", "rejected": true, "reason": "wrong lowered branch polarity for node 5"}
+{"case": "ordered_swap", "rejected": true, "reason": "wrong ordered operand or immediate for node 4"}

@@ -1,1 +1,5 @@
-{"release":null,"production_trials":[],"status":"NOT_RELEASED"}
+{
+  "status": "CLOSED_DEADLINE",
+  "production_trials": [],
+  "release": null
+}

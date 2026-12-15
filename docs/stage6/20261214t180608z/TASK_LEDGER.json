@@ -1,8 +1,8 @@
 {
   "counts": {
     "ALREADY_IMPLEMENTED": 3,
-    "NOT_STARTED": 105,
-    "PARTIAL": 7
+    "NOT_STARTED": 102,
+    "PARTIAL": 10
   },
   "priorities": {
     "S": 40,

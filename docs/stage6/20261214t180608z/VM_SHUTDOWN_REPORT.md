@@ -1,9 +1,11 @@
-# Xác minh trạng thái VM cgra
+# Trạng thái VM khi kết thúc Stage 6
 
-**VM đã tắt. Compute Engine trả TERMINATED.**
+**VM cgra đã tắt. Compute Engine trả TERMINATED.**
 
-- Instance ID 3830561019432142323, project project-91efc1a9-daf9-4db1-89e, zone us-central1-b.
-- Đợt Stage 6 này không gửi yêu cầu start hoặc stop. API ghi lần stop trước là 17:41:06 UTC ngày 14/12, tương ứng 00:41:06 ICT ngày 15/12.
-- Trạng thái được đọc lại ngay trước khi chốt. [Bản phản hồi API](raw/vm-status.json) và [giờ xác minh UTC](raw/vm-status-checked-utc.txt).
-- Lệnh kiểm chứng `gcloud compute instances describe cgra --project=project-91efc1a9-daf9-4db1-89e --zone=us-central1-b --format=json(id,name,status,lastStopTimestamp,lastStartTimestamp)`.
-- Dữ liệu Stage 6 nằm trong thư mục của báo cáo trên nhánh chiến dịch. [SHA256SUMS](SHA256SUMS).
+Instance ID 3830561019432142323, project project-91efc1a9-daf9-4db1-89e, zone us-central1-b.
+
+Controller kiểm quyền get/start/stop rồi khởi động cgra lúc 01:27:39 ICT ngày 15/12 cho kiểm tra hạ tầng. Watchdog chạy tách khỏi phiên Codex, có cutoff 01:52:25 ICT. Compute Engine ghi yêu cầu stop bắt đầu lúc 01:56:16 ICT, hoàn tất lúc 01:57:07 ICT. Watchdog ghi TERMINATED lúc 01:57:16 ICT. Stop thực tế bắt đầu trễ khoảng 3 phút 51 giây so với cutoff nội bộ và hoàn tất trước deadline 08:00 ICT. Chưa xác định nguyên nhân độ trễ và chưa đánh giá watchdog cho production.
+
+Sau deadline, đã đọc lại đúng instance và thấy TERMINATED. Không khởi động lại. [Trạng thái API](resume/raw/vm-final.json) · [Giờ xác minh UTC](resume/raw/vm-final-checked-utc.txt) · [Thao tác stop](resume/raw/vm-stop-operation.json) · [Log watchdog](resume/raw/integration-lease.log)
+
+Dữ liệu và log Linux giữ trên đĩa persistent theo [ghi nhận batch](resume/RESULTS_VI.md). Evidence đã thu cục bộ nằm trong resume/raw và được ghim bằng [SHA256SUMS](SHA256SUMS).

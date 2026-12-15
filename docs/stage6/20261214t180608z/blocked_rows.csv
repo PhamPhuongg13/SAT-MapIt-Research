@@ -16,8 +16,8 @@ C01,S,NOT_STARTED,Chưa đạt release production
 C02,S,NOT_STARTED,Chưa đạt release production
 C03,S,PARTIAL,Chưa đạt release production
 C04,S,NOT_STARTED,Chưa đạt release production
-C06,S,NOT_STARTED,Chưa đạt release production
-C07,S,NOT_STARTED,Chưa đạt release production
+C06,S,PARTIAL,Chưa đạt release production
+C07,S,PARTIAL,Chưa đạt release production
 C10,S,NOT_STARTED,Chưa đạt release production
 C12,S,NOT_STARTED,Chưa đạt release production
 C05,A,NOT_STARTED,Chưa đạt release production
@@ -30,7 +30,7 @@ D09,S,NOT_STARTED,Chưa đạt release production
 D10,S,NOT_STARTED,Chưa đạt release production
 D11,S,PARTIAL,Chưa đạt release production
 D12,S,PARTIAL,Chưa đạt release production
-D13,S,NOT_STARTED,Chưa đạt release production
+D13,S,PARTIAL,Chưa đạt release production
 D14,S,NOT_STARTED,Chưa đạt release production
 D17,S,NOT_STARTED,Chưa đạt release production
 D21,S,NOT_STARTED,Chưa đạt release production

@@ -5,3 +5,7 @@
 - [Danh mục 115 hướng](EXPERIMENT_REGISTRY.csv) dẫn tới hồ sơ của từng hướng.
 - [Xếp hạng](EXPERIMENT_RANKING.md) ghi các điều kiện để kết quả đủ tư cách xếp hạng.
 - [Preflight](PREFLIGHT_VI.md), [lệnh tái lập](REPRODUCE.md) và [bằng chứng VM](VM_SHUTDOWN_REPORT.md).
+
+## Kết quả sau khi tiếp tục
+
+[Đợt kiểm thử Linux, thuật toán và bằng chứng mới](resume/RESULTS_VI.md) cập nhật kết quả sau mốc 517c788. [VM shutdown](VM_SHUTDOWN_REPORT.md) ghi xác minh cuối.
