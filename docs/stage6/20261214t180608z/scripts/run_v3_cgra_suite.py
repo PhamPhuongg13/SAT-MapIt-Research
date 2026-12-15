@@ -203,12 +203,17 @@ def orchestrate(args):
             cmd += ["--registers", reg]
         env = dict(os.environ)
         env["PYTHONPATH"] = f"{REPO_ROOT}:{args.extra_python_root}"
-        proc = subprocess.run(cmd, capture_output=True, text=True, env=env, timeout=120)
-        if proc.returncode != 0:
-            results.append({"suite": suite, "bench": bench, "model": model, "variant": var, "status": "ERROR", "stderr": proc.stderr[-300:]})
-        else:
-            last_line = [ln for ln in proc.stdout.strip().splitlines() if ln.startswith("{")][-1]
-            results.append(json.loads(last_line))
+        t_lim = 120 if suite == "v3_prod" else 60
+        try:
+            proc = subprocess.run(cmd, capture_output=True, text=True, env=env, timeout=t_lim)
+            if proc.returncode != 0:
+                results.append({"suite": suite, "bench": bench, "model": model, "registers": reg, "variant": var, "status": "ERROR", "stderr": proc.stderr[-300:]})
+            else:
+                last_line = [ln for ln in proc.stdout.strip().splitlines() if ln.startswith("{")][-1]
+                results.append(json.loads(last_line))
+        except subprocess.TimeoutExpired:
+            results.append({"suite": suite, "bench": bench, "model": model, "registers": reg, "variant": var, "status": "TIMEOUT", "wall_s": float(t_lim)})
+        (out_dir / "v3_cgra_suite_results.json").write_text(json.dumps(results, indent=2) + "\n")
 
     out_json = out_dir / "v3_cgra_suite_results.json"
     out_json.write_text(json.dumps(results, indent=2) + "\n")
