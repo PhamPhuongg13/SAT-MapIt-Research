@@ -408,9 +408,30 @@ def build_115_reports(reg_rows, cov_rows, v2_trials, cohort_rows, shared_81_rows
             "A local destination r must satisfy `0 ≤ r < R`; each writing instruction has a single destination. For values sharing (PE,r), their live-cycle sets modulo II must be disjoint, including wraparound. Init live-ins reserve their registers across the kernel and live-outs must survive to their declared Fini stores.",
             "validate the abstract placement and parse physical read/write tokens\nreserve Init live-in registers and derive live cycles for produced values\ncheck ordered reads, wraparound conflicts and single destinations\nverify live-out register survival and Fini bindings when supplied",
         ),
-        "D14": ("For each dependence e=(u,v), preservation requires that an occupied slot (p, t mod II) remains represented when the produced value is live; introduce `occ[p,c]` and link placements to occupancy instead of emitting every placement-pair clause. Encoding size falls from pairwise combinations O(|P_e|²) to O(|P_e|+|PE|·II) per edge (plus links).", "for e=(u,v):\n  for p,c: create occ[p,c]\n  stream placement→occurrence links and preservation clauses to solver"),
+        "D14": (
+            "D14 shares occupancy variables across preservation checks. For a slot with W writers and Q live-interval checks, sharing replaces Q·W direct preservation clauses with W writer-to-occupancy links plus Q preservation clauses. Empty slots need no clause, and singleton writer sets retain the direct preservation clause for each placement pair. C3 timing/topology still emits support clauses or retained pairwise forbidden-placement clauses, which can be quadratic in the placement counts per edge.",
+            "stream C3 timing/topology clauses (support or pairwise forbidden placements)\n"
+            "for each compatible (source, dest) requiring preservation:\n"
+            "  for slot in intermediate modulo slots on the source PE:\n"
+            "    writers = writers_by_slot[slot]\n"
+            "    if writers is empty: continue\n"
+            "    if exactly one writer: emit (¬source ∨ ¬dest ∨ ¬writer)\n"
+            "    else:\n"
+            "      on first use of slot: create occ[slot] and emit (¬writer ∨ occ[slot]) for each writer\n"
+            "      emit (¬source ∨ ¬dest ∨ ¬occ[slot])",
+        ),
         "D21": ("Use `occ[p,c] ↔ OR{x[v,p,t] : t mod II=c}` to factor repeated slot-preservation conditions. Construction is linear in placement literals plus occupancy links, rather than materializing all producer-consumer placement pairs.", "build sparse buckets by (PE, cycle)\nfor each bucket: emit occupancy equivalence\nstream factored edge clauses"),
-        "G05": ("A failed RA witness certifies a local conflict among producer, consumer, and intervening writer on `failed_pe`; block only that certified conjunction. A cut has O(k) literals for the local conflict size k; each failed witness adds one cut and a re-solve.", "while SAT mapping exists:\n  result = validate_RA(mapping)\n  if valid: return mapping\n  core = certified_local_RA_core(result.failed_pe)\n  add_clause(not all(core placements))"),
+        "G05": (
+            "For proven RA infeasibility, G05 can block a localized conjunction of producers, consumers, and intervening writers on the failing PE. The localized cut has O(k) literals for k placements. The full-map fallback has one literal per selected placement.",
+            "while SAT mapping exists:\n"
+            "  alloc = validate_RA(mapping)\n"
+            "  if alloc.status == STATUS_PROVEN_FEASIBLE and alloc.proven_feasible is True: return mapping\n"
+            "  if alloc.status != STATUS_PROVEN_INFEASIBLE or alloc.proven_infeasible is not True:\n"
+            "    return STATUS_TIMEOUT if alloc.status == STATUS_TIMEOUT else STATUS_UNKNOWN (no cut)\n"
+            "  cut = localized_RA_conflict_clause(alloc)\n"
+            "  if a smaller sound cut cannot be isolated: cut = build_blocking_clause(selected_literals)\n"
+            "  add_clause(cut) and re-solve",
+        ),
         "D17": ("Lazy C3/CEGAR starts with a relaxed model and adds only violated preservation constraints. Each iteration performs one solve and validation; with q discovered conflicts, the model grows by O(q·k) literals for average cut size k.", "solve relaxed placement model\nwhile witness violates C3:\n  derive sound violated constraint\n  add constraint; solve again\nreturn validated witness or proof"),
         "C01": ("For fixed II, each dependence yields a difference bound on offsets, `t_v - t_u ≥ latency(u) - II·distance(u,v)`. Propagating lower/upper windows to a fixpoint is O(V+E) per queue pass in the sparse implementation; worst-case repeated relaxations can be O(VE).", "initialize safe ASAP/ALAP windows\nqueue changed nodes\npropagate each incident difference bound\nstop at fixpoint; encode remaining placements"),
         "B02": ("At a candidate II, construct necessary placement/resource constraints and reject II only when a sound relaxation is infeasible. For a bipartite matching relaxation, Hopcroft–Karp costs O(E√V); the certificate applies to that II, and supports a global lower bound only when all smaller IIs are covered.", "for II from certified lower bound:\n  build necessary placement-slot graph\n  if matching/relaxation proves infeasible: record certificate\n  else continue to exact solver"),
@@ -418,7 +439,7 @@ def build_115_reports(reg_rows, cov_rows, v2_trials, cohort_rows, shared_81_rows
     }
     def benchmark_example(eid, cov, shared, v2var_rows):
         if eid == "G05":
-            return "Targeted R9/G05 fixture `5nodes_fanout_1x2_r0`: `g05_on` and `g05_off` both reached `SEARCH_LIMIT_REACHED`; each recorded 244 RA calls/cuts (see targeted-study table)."
+            return "Study `R9_ra_pressure_1x2_r0` on `5nodes_fanout_1x2_r0`: R9 (`g05_on`, certified RA core) and the G05 control (`g05_off`, localized RA conflict extraction) both reached `SEARCH_LIMIT_REACHED`; each recorded 244 RA calls/cuts (see targeted-study table)."
         if eid == "D14":
             return "On `holdout_unsat_12n_3x3`, the measured S2 candidate `s2_only` returned UNSAT in 0.0516s (0.15 MiB Python peak) versus baseline `c03_d12_ref` at 0.1726s (2.826 MiB); both report `H=15`, `occ=27`, `valid=True`. This is a bundled S2 comparison, not a D14-only ablation."
         if shared and "entrypoint" in shared[0]:
@@ -493,7 +514,7 @@ def build_115_reports(reg_rows, cov_rows, v2_trials, cohort_rows, shared_81_rows
             cp = statistics.median(float(t["peak_mib"]) for t in candidate_cells)
             baseline_delta = (f"On completed mapped cells, median wall is {bm:.3f}s for `c03_d12` vs {cm:.3f}s for this ID's calling variant(s) (Δ {cm-bm:+.3f}s); median peak is {bp:.2f} vs {cp:.2f} MiB (Δ {cp-bp:+.2f} MiB). This is a system-level context comparison, not a causal per-ID estimate because variants bundle features.")
         if eid == "G05":
-            baseline_delta = "The targeted pair is inconclusive: `g05_on` = 0.010491s and `g05_off` = 0.010934s, but both hit `SEARCH_LIMIT_REACHED` after 244 RA calls / 244 cuts. No runtime benefit is established."
+            baseline_delta = "In `R9_ra_pressure_1x2_r0`, R9 (`g05_on`) took 0.010491s and the G05 control (`g05_off`) took 0.010934s, but both hit `SEARCH_LIMIT_REACHED` after 244 RA calls / 244 cuts. No runtime benefit is established."
         elif eid == "D14":
             baseline_delta = "For `holdout_unsat_12n_3x3`, bundled `s2_only` versus `c03_d12_ref` is 0.0516s vs 0.1726s (3.35× faster) and 0.15 vs 2.826 MiB Python peak. Since S2 bundles D14+D21+K01 and related encoding changes, this does not isolate D14's causal effect."
 
@@ -590,7 +611,7 @@ def build_115_reports(reg_rows, cov_rows, v2_trials, cohort_rows, shared_81_rows
             "",
             "## 3. Kết luận trung thực và bước tiếp theo",
             "",
-            f"- **Phán quyết phạm vi:** {('G05/R9 comparison INCONCLUSIVE: both targeted branches reached the search limit; the evidence does not establish a speedup. V2 confirms integrated operation, not isolated G05 benefit.') if eid == 'G05' else (('Có bằng chứng tích hợp V2 nhưng benchmark tổng hợp không tách riêng đóng góp của ' + eid + '; kết luận hiệu quả riêng vẫn giới hạn.') if vars_used else ('Có bằng chứng cohort/oracle hoặc registry, nhưng chưa có benchmark production riêng đủ để kết luận lợi ích hiệu năng.'))}",
+            f"- **Phán quyết phạm vi:** {('R9 versus G05 control is INCONCLUSIVE because both branches reached the search limit. V2 confirms integrated operation. The standalone G05 performance impact remains unmeasured.') if eid == 'G05' else (('Có bằng chứng tích hợp V2 nhưng benchmark tổng hợp không tách riêng đóng góp của ' + eid + '; kết luận hiệu quả riêng vẫn giới hạn.') if vars_used else ('Có bằng chứng cohort/oracle hoặc registry, nhưng chưa có benchmark production riêng đủ để kết luận lợi ích hiệu năng.'))}",
             f"- **Xếp hạng (`can_rank_core`):** `{c['can_rank_core']}`.",
             f"- **Blocker còn lại:** {r['blocker'] or 'Không có blocker thuật toán.'}",
             f"- **Hành động kế tiếp:** {r['next_action'] or 'Đã hoàn tất đối chứng theo cohort/production.'}",
