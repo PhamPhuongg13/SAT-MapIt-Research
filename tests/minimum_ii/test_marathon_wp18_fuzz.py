@@ -1,8 +1,10 @@
 """Deterministic differential and metamorphic stress sweep for WP18."""
 
 from dataclasses import dataclass
+import hashlib
 import json
 import random
+import subprocess
 import sys
 from pathlib import Path
 
@@ -94,8 +96,8 @@ def _problem(case):
     )
 
 
-def run_sweep():
-    cases = make_cases()
+def run_sweep(seed=1818662):
+    cases = make_cases(seed)
     rows = []
     references = {}
     metamorphic = []
@@ -108,7 +110,7 @@ def run_sweep():
             for solver_name, (solver, options) in SOLVERS.items():
                 result = solver(case.nodes, case.edges, LINKS, registers, max_ii=4, **options)
                 ii = result["minimum_ii"]
-                outcomes[solver_name] = ii
+                outcomes[solver_name] = (result["status"], ii)
                 row = {"case": case.case_id, "family": case.family, "model": model,
                        "registers": registers, "solver": solver_name,
                        "status": result["status"], "minimum_ii": ii}
@@ -143,28 +145,40 @@ def run_sweep():
                     torus_witnesses += 1
                 rows.append(row)
             assert len(set(outcomes.values())) == 1, (case.case_id, model, outcomes)
-            references[case.case_id, model] = outcomes["O0"]
+            references[case.case_id, model, registers] = outcomes["O0"]
 
     # Node relabeling and parallel edge duplication are metamorphic II invariants.
     for family in range(4):
-        for model, _ in CONFIGS:
-            base = references[f"f{family}-base", model]
-            assert references[f"f{family}-sparse", model] == base
-            assert references[f"f{family}-parallel", model] == base
+        for model, registers in CONFIGS:
+            base = references[f"f{family}-base", model, registers]
+            assert references[f"f{family}-sparse", model, registers] == base
+            assert references[f"f{family}-parallel", model, registers] == base
             metamorphic.extend([
-                {"family": f"f{family}", "model": model, "transform": "sparse_node_relabeling", "passed": True},
-                {"family": f"f{family}", "model": model, "transform": "parallel_edge_duplication", "passed": True},
+                {"family": f"f{family}", "model": model, "registers": registers,
+                 "transform": "sparse_node_relabeling", "passed": True},
+                {"family": f"f{family}", "model": model, "registers": registers,
+                 "transform": "parallel_edge_duplication", "passed": True},
             ])
-    for model, _ in CONFIGS:
-        assert references["f2-no-self-recurrence", model] == references["f2-base", model]
-        assert references["distance-zero", model] == references["distance-recurrence", model]
+    for model, registers in CONFIGS:
+        assert references["f2-no-self-recurrence", model, registers] == references["f2-base", model, registers]
+        assert references["distance-zero", model, registers] == references["distance-recurrence", model, registers]
         metamorphic.extend([
-            {"family": "f2", "model": model, "transform": "positive_self_recurrence_add_remove", "passed": True},
-            {"family": "distance-equivalence", "model": model,
+            {"family": "f2", "model": model, "registers": registers,
+             "transform": "positive_self_recurrence_add_remove", "passed": True},
+            {"family": "distance-equivalence", "model": model, "registers": registers,
              "transform": "single_edge_distance_0_to_1", "passed": True},
         ])
+    canonical_input = json.dumps({"seed": seed, "cases": [case.__dict__ for case in cases],
+                                  "configurations": CONFIGS}, sort_keys=True, separators=(",", ":"))
+    validator_path = Path(strict_ra_validator.__file__).resolve()
     return {
-        "seed": 1818662, "graph_cases": len(cases),
+        "provenance": {
+            "execution_sha": subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip(),
+            "validator_sha256": hashlib.sha256(validator_path.read_bytes()).hexdigest(),
+            "input_checksum_sha256": hashlib.sha256(canonical_input.encode()).hexdigest(),
+            "seed": seed,
+        },
+        "seed": seed, "graph_cases": len(cases),
         "input_cases": len(cases) * len(CONFIGS), "solver_runs": len(rows),
         "differential_oracle": "O0 (v3_eager)",
         "summary": {
@@ -186,6 +200,9 @@ def run_sweep():
 
 def test_wp18_differential_and_metamorphic_fuzz():
     report = run_sweep()
+    assert report["provenance"]["seed"] == report["seed"]
+    assert all(report["provenance"][field] for field in
+               ("execution_sha", "validator_sha256", "input_checksum_sha256"))
     assert report["input_cases"] >= 100
     assert report["solver_runs"] == report["input_cases"] * 3
     assert all(row["placement_valid"] for row in report["results"] if row["minimum_ii"] is not None)
