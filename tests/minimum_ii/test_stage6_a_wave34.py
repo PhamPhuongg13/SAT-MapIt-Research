@@ -457,6 +457,7 @@ def test_I01_I02_I03_I04_I05_I07_I10_match_oracle(nodes, edges, conns, ii):
 
 
 def test_I02_I04_honest_backend_reporting(monkeypatch):
+    monkeypatch.setattr("src.cgra_a_wave4_stage6._has_package", lambda _name: False)
     milp = solve_milp_fixed_ii(["A"], [], {0: set()}, 1)
     assert milp["scipy_installed"] is False
     assert milp["backend"] == "Z3_MILP_FALLBACK"

@@ -17,7 +17,7 @@ VARIANTS = ("O4", "O5", "O6")
 
 def iter_compact_c3_clauses(
     placements, var_info, edges, connections, II, next_var, mode="adaptive", *,
-    stats=None, variant="O6", deferred=None,
+    stats=None, variant="O6", deferred=None, occupancy_encoder=None,
 ):
     """Stream topology, timing and preservation clauses under the existing C1/C2."""
     if variant not in VARIANTS:
@@ -81,8 +81,11 @@ def iter_compact_c3_clauses(
             literals = writers[slot]
             occ[slot] = literals[0] if len(literals) == 1 else next(fresh)
             if len(literals) > 1:
-                for writer in literals:
-                    yield [-writer, occ[slot]]
+                if occupancy_encoder is None:
+                    for writer in literals:
+                        yield [-writer, occ[slot]]
+                else:
+                    yield from occupancy_encoder(slot, literals, occ[slot], fresh)
         return occ[slot]
 
     def preserve(v, distance, source, threshold_promotion):

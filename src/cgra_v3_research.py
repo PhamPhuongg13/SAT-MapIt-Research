@@ -49,7 +49,7 @@ from src.register_allocator_verified import (
 # R7: Hopcroft-Karp Hall-based bipartite resource pruning (nodes <-> (pe, cyc))
 # ---------------------------------------------------------------------------
 
-def hall_matching_resource_check(placements, var_info, nodes):
+def hall_matching_resource_check(placements, var_info, nodes, *, matching=None):
     """Exact Hopcroft-Karp capacity check between DFG nodes and ``(pe, cycle)`` slots.
 
     Returns ``dict(feasible, matching_size, required, hall_witness)``.
@@ -73,15 +73,16 @@ def hall_matching_resource_check(placements, var_info, nodes):
                 "hall_witness": {"deficient_nodes": [u], "neighbor_slots": []},
             }
 
-    pair_u = {u: None for u in node_list}
-    pair_v = {s: None for s in all_slots}
+    unmatched = object()
+    pair_u = {u: unmatched for u in node_list}
+    pair_v = {s: unmatched for s in all_slots}
     dist = {}
 
     def _bfs():
         q = deque()
         found_free = False
         for u in node_list:
-            if pair_u[u] is None:
+            if pair_u[u] is unmatched:
                 dist[u] = 0
                 q.append(u)
             else:
@@ -90,7 +91,7 @@ def hall_matching_resource_check(placements, var_info, nodes):
             u = q.popleft()
             for s in adj[u]:
                 nxt_u = pair_v[s]
-                if nxt_u is None:
+                if nxt_u is unmatched:
                     found_free = True
                 elif dist[nxt_u] is None:
                     dist[nxt_u] = dist[u] + 1
@@ -100,7 +101,7 @@ def hall_matching_resource_check(placements, var_info, nodes):
     def _dfs(u):
         for s in adj[u]:
             nxt_u = pair_v[s]
-            if nxt_u is None or (dist[nxt_u] == dist[u] + 1 and _dfs(nxt_u)):
+            if nxt_u is unmatched or (dist[nxt_u] == dist[u] + 1 and _dfs(nxt_u)):
                 pair_u[u] = s
                 pair_v[s] = u
                 return True
@@ -110,16 +111,18 @@ def hall_matching_resource_check(placements, var_info, nodes):
     matched = 0
     while _bfs():
         for u in node_list:
-            if pair_u[u] is None and _dfs(u):
+            if pair_u[u] is unmatched and _dfs(u):
                 matched += 1
 
     if matched == len(node_list):
+        if matching is not None:
+            matching.update({slot: node for node, slot in pair_u.items()})
         return {"feasible": True, "matching_size": matched, "required": len(node_list), "hall_witness": None}
 
     # Extract exact Hall witness via alternating BFS from unmatched nodes
     vis_u = set()
     vis_v = set()
-    q = deque(u for u in node_list if pair_u[u] is None)
+    q = deque(u for u in node_list if pair_u[u] is unmatched)
     vis_u.update(q)
     while q:
         u = q.popleft()
@@ -127,7 +130,7 @@ def hall_matching_resource_check(placements, var_info, nodes):
             if s not in vis_v:
                 vis_v.add(s)
                 nxt_u = pair_v[s]
-                if nxt_u is not None and nxt_u not in vis_u:
+                if nxt_u is not unmatched and nxt_u not in vis_u:
                     vis_u.add(nxt_u)
                     q.append(nxt_u)
 
@@ -345,6 +348,7 @@ def solve_v3_adaptive_min_ii(
     policy_override="adaptive",
     eager_c3_generator=iter_factorized_c3_clauses,
     eager_formula_generator=None,
+    hall_filter=None,
     progressive_c3=None,
     ra_cut_callback=None,
 ):
@@ -358,6 +362,7 @@ def solve_v3_adaptive_min_ii(
         "certified_lb_calls": 0,
         "hall_checks": 0,
         "hall_pruned_iis": [],
+        "hall_removed_literals": 0,
         "policy_decisions": {},
         "ra_calls": 0,
         "ra_cuts_g05": 0,
@@ -396,6 +401,17 @@ def solve_v3_adaptive_min_ii(
             sparse["placements"], sparse["var_info"], nodes, edges, connections
         )
         placements = build_L(var_info, nodes) if anchor is not None else sparse["placements"]
+        if hall_filter is not None:
+            before_hall = len(var_info)
+            var_info = hall_filter(placements, var_info)
+            if var_info is None:
+                trace["hall_removed_literals"] += before_hall
+                continue
+            trace["hall_removed_literals"] += before_hall - len(var_info)
+            placements = build_L(var_info, nodes)
+            if any(not placements[u] for u in nodes):
+                continue
+
         var_info, _ = prune_placements(placements, var_info, edges, connections, ii, "combined")
         placements = build_L(var_info, nodes)
         if any(not placements[u] for u in nodes):

@@ -134,12 +134,23 @@ def _build_writers_by_slot(placements, var_info):
 
 
 def _iter_c3_pairwise_and_collect_preservation(
-    placements, var_info, edges, connections, II, mode, *, emit_preservation, stats=None
+    placements, var_info, edges, connections, II, mode, *, emit_preservation, stats=None,
+    compatibility_index=None,
 ):
     """Stream pairwise timing/topology C3 clauses via D10, optionally yielding preservation checks."""
     if mode not in FACTORIZED_C3_MODES:
         raise ValueError(f"unknown c3_mode: {mode}")
     index, times = _build_pe_time_index(placements, var_info, II)
+    live_masks = compatibility_index.domain_masks(placements) if compatibility_index is not None else None
+
+    def compatible(source, dest_node, distance, pe_u):
+        if compatibility_index is None:
+            return _iter_source_compatible_dests(
+                source, dest_node, distance, pe_u, times[source], index, connections, II,
+            )
+        return compatibility_index.compatible_destinations(
+            source, dest_node, distance, live_masks[dest_node],
+        )
     support_edges = 0
     forbidden_edges = 0
 
@@ -155,10 +166,7 @@ def _iter_c3_pairwise_and_collect_preservation(
                 pe_u = var_info[source][1]
                 cycle_u = var_info[source][2]
                 allowed = []
-                for dest, delay, link in _iter_source_compatible_dests(
-                    source, dest_node, distance, pe_u, times[source],
-                    index, connections, II,
-                ):
+                for dest, delay, link in compatible(source, dest_node, distance, pe_u):
                     allowed.append(dest)
                     if reverse is not None:
                         reverse[dest].append(source)
@@ -176,10 +184,7 @@ def _iter_c3_pairwise_and_collect_preservation(
                 pe_u = var_info[source][1]
                 cycle_u = var_info[source][2]
                 allowed_set = set()
-                for dest, delay, link in _iter_source_compatible_dests(
-                    source, dest_node, distance, pe_u, times[source],
-                    index, connections, II,
-                ):
+                for dest, delay, link in compatible(source, dest_node, distance, pe_u):
                     allowed_set.add(dest)
                     if emit_preservation and link == 2 and delay > 1:
                         yield ("pres", source, dest, pe_u, cycle_u, delay)
@@ -195,10 +200,7 @@ def _iter_c3_pairwise_and_collect_preservation(
             pe_u = var_info[source][1]
             cycle_u = var_info[source][2]
             allowed = []
-            for dest, delay, link in _iter_source_compatible_dests(
-                source, dest_node, distance, pe_u, times[source],
-                index, connections, II,
-            ):
+            for dest, delay, link in compatible(source, dest_node, distance, pe_u):
                 allowed.append(dest)
                 if emit_preservation and link == 2 and delay > 1:
                     yield ("pres", source, dest, pe_u, cycle_u, delay)
@@ -227,7 +229,8 @@ def _iter_c3_pairwise_and_collect_preservation(
 
 
 def iter_factorized_c3_clauses(
-    placements, var_info, edges, connections, II, next_var, mode="adaptive", *, stats=None
+    placements, var_info, edges, connections, II, next_var, mode="adaptive", *, stats=None,
+    compatibility_index=None,
 ):
     """Stream D14 shared-occupancy + D10/D21 C3 clauses; return updated ``next_var``."""
     writers_by_slot = _build_writers_by_slot(placements, var_info) if II > 1 else {}
@@ -241,6 +244,7 @@ def iter_factorized_c3_clauses(
     for item in _iter_c3_pairwise_and_collect_preservation(
         placements, var_info, edges, connections, II, mode,
         emit_preservation=emit_preservation, stats=edge_stats,
+        compatibility_index=compatibility_index,
     ):
         if item[0] == "clause":
             pairwise_clauses += 1
