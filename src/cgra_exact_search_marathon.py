@@ -48,21 +48,23 @@ def _context(nodes, edges, connections):
 
 
 def _temporal_bounds(context, II):
-    """Drop only dataflow bounds implied by alternate weighted paths."""
+    """Drop bounds one at a time only when retained arcs imply them."""
     edges = tuple(dict.fromkeys(context.edges))
-    arcs = []
+    arcs = set()
     for source, destination, distance in edges:
-        arcs.extend(((source, destination, (1 - distance) * II),
+        arcs.update(((source, destination, (1 - distance) * II),
                      (destination, source, distance * II - 1)))
-    kept = set()
-    for arc in arcs:
+    kept = set(arcs)
+    node_order = {node: index for index, node in enumerate(context.nodes)}
+    arc_order = lambda arc: (node_order[arc[0]], node_order[arc[1]], arc[2])
+    for arc in sorted(arcs, key=arc_order):
         source, destination, weight = arc
         dist = {node: float("inf") for node in context.nodes}
         dist[source] = 0
         for _ in range(len(context.nodes) - 1):
             changed = False
-            for u, v, cost in arcs:
-                if (u, v, cost) == arc or dist[u] == float("inf"):
+            for u, v, cost in sorted(kept - {arc}, key=arc_order):
+                if dist[u] == float("inf"):
                     continue
                 if dist[u] + cost < dist[v]:
                     dist[v] = dist[u] + cost
@@ -71,15 +73,14 @@ def _temporal_bounds(context, II):
                 break
         negative_cycle = any(
             dist[u] != float("inf") and dist[u] + cost < dist[v]
-            for u, v, cost in arcs if (u, v, cost) != arc
+            for u, v, cost in kept - {arc}
         )
         if negative_cycle:
-            kept.add(arc)
             continue
         if dist[destination] <= weight and dist[destination] != float("inf"):
+            kept.remove(arc)
             continue
-        kept.add(arc)
-    return tuple(kept)
+    return tuple(sorted(kept, key=arc_order))
 
 
 def _master_assignments(context, domains, II):
@@ -128,7 +129,8 @@ def solve_exact_temporal_min_ii(
         raise ValueError("temporal_timeout_seconds must be >= 0")
     context = _context(nodes, edges, connections)
     if not context.nodes:
-        return {"status": STATUS_PROVEN_FEASIBLE, "minimum_ii": min_ii, "mapping": {}}
+        return {"status": STATUS_PROVEN_FEASIBLE, "minimum_ii": min_ii, "mapping": {},
+                "horizon": 1, "folded_mapping": {}, "register_allocation": None}
     start_ii = max(
         min_ii, compute_res_ii(len(context.nodes), len(context.connections)),
         context.recurrence_lb,
@@ -210,14 +212,16 @@ def solve_exact_temporal_min_ii(
                         }
                         if register_count is None:
                             return {"status": STATUS_PROVEN_FEASIBLE, "minimum_ii": II,
-                                    "mapping": mapping, "folded_mapping": folded}
+                                    "mapping": mapping, "horizon": horizon,
+                                    "folded_mapping": folded, "register_allocation": None}
                         alloc = register_allocation(
                             folded, context.edges, II, register_count, nodes=context.nodes,
                             connections=context.connections, timeout_seconds=ra_timeout_seconds,
                         )
                         if alloc.get("status") == STATUS_PROVEN_FEASIBLE and alloc.get("proven_feasible") is True:
                             return {"status": STATUS_PROVEN_FEASIBLE, "minimum_ii": II,
-                                    "mapping": mapping, "folded_mapping": folded,
+                                    "mapping": mapping, "horizon": horizon,
+                                    "folded_mapping": folded,
                                     "register_allocation": alloc}
                         if alloc.get("status") in (STATUS_TIMEOUT, STATUS_UNKNOWN):
                             return {"status": alloc["status"], "minimum_ii": None,
