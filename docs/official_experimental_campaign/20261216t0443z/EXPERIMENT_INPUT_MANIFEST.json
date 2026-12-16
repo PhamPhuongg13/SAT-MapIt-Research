@@ -1,0 +1,163 @@
+{
+  "schema_version": 1,
+  "campaign_id": "20261216t0443z",
+  "pinned_commit": "e5790e904c834f1fe1aaeaf8fdba0afbcc508d85",
+  "branch": "exp/wp03",
+  "inputs": [
+    {
+      "case_id": "sha11",
+      "path": "inputs/sha11.json",
+      "sha256": "d84b061827da105b3954871eb67a3a6bc28308a7f6327b97efe78f449459c627",
+      "serialized_payload_sha256": "4bbb13c24e26c93527d4842879a251b84ddca1611bbdb68011e7a5e37f63b13d",
+      "source_manifest": "docs/correctness_recovery/20261216t0254z/ABLATION_INPUTS.json",
+      "source_case_id": "sha11",
+      "split": "local_original",
+      "node_count": 25,
+      "edge_count": 33,
+      "architecture": "A1 4x4 torus",
+      "provenance": "Original SHA2 benchmark files sha11_nodes and sha11_edges from /private/tmp/stage6-sat-mapit-original/benchmarks/SHA2",
+      "ablation_payload_sha256": "4bbb13c24e26c93527d4842879a251b84ddca1611bbdb68011e7a5e37f63b13d",
+      "source_files": [
+        {
+          "path": "/private/tmp/stage6-sat-mapit-original/benchmarks/SHA2/sha11_nodes",
+          "sha256": "513f5680611b3e1f210b837e4bf7bf2e3a652d87c7bd605f75da0d11d04b4d3b"
+        },
+        {
+          "path": "/private/tmp/stage6-sat-mapit-original/benchmarks/SHA2/sha11_edges",
+          "sha256": "204d425bb4ad2cd6eb791d1da05d2e15da39c5b1c6bb625e966fc382b7f00239"
+        }
+      ]
+    },
+    {
+      "case_id": "long_pres_16",
+      "path": "inputs/long_pres_16.json",
+      "sha256": "4094b3e014d01f1ceab2252a59af46acb69f6912558df486f84083906b3de410",
+      "serialized_payload_sha256": "30008d93a5ab4a5d9587da9e2efb2c677af7a28a21dbe7e329083f74afa3a7ec",
+      "source_manifest": "docs/correctness_recovery/20261216t0254z/ABLATION_INPUTS.json",
+      "source_case_id": "long_pres_16",
+      "split": "local_synthetic",
+      "node_count": 16,
+      "edge_count": 20,
+      "architecture": "A1 4x4 torus",
+      "provenance": "Local synthetic fixture reconstructed using pinned run_o456_bench.load and recorded by ABLATION_INPUTS.json",
+      "ablation_payload_sha256": "30008d93a5ab4a5d9587da9e2efb2c677af7a28a21dbe7e329083f74afa3a7ec"
+    },
+    {
+      "case_id": "high_fanout",
+      "path": "inputs/high_fanout.json",
+      "sha256": "e03bb56748b5abf8a36d3916fb0d4bddb75d5b6bd6d31da60a796f86007f3cd3",
+      "serialized_payload_sha256": "a0af42ca254168328900e1cea9911d9adc6bf32a11b827ba0cc30d34b4ddfe07",
+      "source_manifest": "docs/correctness_recovery/20261216t0254z/ABLATION_INPUTS.json",
+      "source_case_id": "high_fanout",
+      "split": "local_synthetic",
+      "node_count": 12,
+      "edge_count": 11,
+      "architecture": "A1 4x4 torus",
+      "provenance": "Local synthetic fixture reconstructed using pinned run_o456_bench.load and recorded by ABLATION_INPUTS.json",
+      "ablation_payload_sha256": "a0af42ca254168328900e1cea9911d9adc6bf32a11b827ba0cc30d34b4ddfe07"
+    },
+    {
+      "case_id": "scale_24",
+      "path": "inputs/scale_24.json",
+      "sha256": "8508cf1d33d93be9095bfdeee8aa67d3c894fc42b9de78bec57c2df7331bf993",
+      "serialized_payload_sha256": "e6963393ebd44a5c8d90358edb0e7a35bfafa01cc87eee9686169b2df3d7c1c1",
+      "source_manifest": "docs/correctness_recovery/20261216t0254z/ABLATION_INPUTS.json",
+      "source_case_id": "scale_24",
+      "split": "local_synthetic",
+      "node_count": 24,
+      "edge_count": 45,
+      "architecture": "A1 4x4 torus",
+      "provenance": "Local synthetic fixture reconstructed using pinned run_o456_bench.load and recorded by ABLATION_INPUTS.json",
+      "ablation_payload_sha256": "e6963393ebd44a5c8d90358edb0e7a35bfafa01cc87eee9686169b2df3d7c1c1"
+    },
+    {
+      "case_id": "long_preservation-24",
+      "path": "inputs/long_preservation-24.json",
+      "sha256": "33999d13e51d3c42e383edbe715b856ea946fe42241994caa85c88b9c4c9e108",
+      "serialized_payload_sha256": "7ce05e5867ddf839aa14adcabfe818c318bb6cb8013ed27c8b89e65a3dc6dac5",
+      "source_manifest": "docs/correctness_recovery/20261216t0254z/ABLATION_INPUTS.json",
+      "source_case_id": "long_preservation-24",
+      "split": "dev",
+      "node_count": 24,
+      "edge_count": 36,
+      "architecture": {
+        "cols": 8,
+        "latency": 1,
+        "rows": 8,
+        "topology": "torus"
+      },
+      "provenance": "Challenge Suite V3 dev case with architecture connections derived by the documented topology rule",
+      "canonical_fingerprint": "cbfa009656ab8c317825b5c714ab9ddac636d25d9a6e88ab9537b6cc28b74311",
+      "suite_input_sha256": "7014e020dd27b16c6ed11f9d0f1e04d091a2915a119ce4ef1704ac8fc20812a4",
+      "ablation_payload_sha256": "7ce05e5867ddf839aa14adcabfe818c318bb6cb8013ed27c8b89e65a3dc6dac5"
+    },
+    {
+      "case_id": "high_fanout-24",
+      "path": "inputs/high_fanout-24.json",
+      "sha256": "1e0f28f2c121201cbd42c9c0dd6a56f57f6eee11b33d4634c55f738ee400a837",
+      "serialized_payload_sha256": "54144c61edbb20984d98ae1b017c2689995d4f23629da9aafcd2ae83449c4760",
+      "source_manifest": "docs/correctness_recovery/20261216t0254z/ABLATION_INPUTS.json",
+      "source_case_id": "high_fanout-24",
+      "split": "dev",
+      "node_count": 24,
+      "edge_count": 23,
+      "architecture": {
+        "cols": 6,
+        "latency": 1,
+        "rows": 6,
+        "topology": "mesh"
+      },
+      "provenance": "Challenge Suite V3 dev case with architecture connections derived by the documented topology rule",
+      "canonical_fingerprint": "d482c15683f3bcd2f5fa4a38c332ab870a7aa46f5fe0ba83ecf43db842c87f89",
+      "suite_input_sha256": "4fc7dd6c14b6ad97d553dcfede963152db7ac1179fd5728db205af4412b3987f",
+      "ablation_payload_sha256": "54144c61edbb20984d98ae1b017c2689995d4f23629da9aafcd2ae83449c4760"
+    },
+    {
+      "case_id": "sparse_recurrence-24",
+      "path": "inputs/sparse_recurrence-24.json",
+      "sha256": "2ec67c518807dffa949b69884f2376cf10245fcdcaeced11b462585d5c32642c",
+      "serialized_payload_sha256": "e5d4c89d771de30af49ca94b76a004b8b8f4fcb5e96ffc0f133b97848a63e640",
+      "source_manifest": "docs/correctness_recovery/20261216t0254z/ABLATION_INPUTS.json",
+      "source_case_id": "sparse_recurrence-24",
+      "split": "dev",
+      "node_count": 24,
+      "edge_count": 24,
+      "architecture": {
+        "cols": 3,
+        "latency": 1,
+        "rows": 3,
+        "topology": "torus"
+      },
+      "provenance": "Challenge Suite V3 dev case with architecture connections derived by the documented topology rule",
+      "canonical_fingerprint": "8bde695c3826ef86ebafe444f3d2fc7e0f5e318be805436adf0ce3d8fd157f99",
+      "suite_input_sha256": "e37e42b09c80297a8ff0c17f1c2b09008201f822fa7dcb0f5028e8ec759f3a54",
+      "ablation_payload_sha256": "e5d4c89d771de30af49ca94b76a004b8b8f4fcb5e96ffc0f133b97848a63e640"
+    }
+  ],
+  "challenge_suite_v3_check": {
+    "path": "docs/correctness_recovery/20261216t0254z/CHALLENGE_SET_MANIFEST_V3.json",
+    "sha256": "ee88e29b980e3245e9cc3c0198b932c3208f3f1b394c4d0248ba10262f4eca07",
+    "schema_version": 3,
+    "case_count": 70,
+    "split_counts": {
+      "dev": 24,
+      "val": 23,
+      "holdout": 23
+    },
+    "checked_dev_cases": [
+      "long_preservation-24",
+      "high_fanout-24",
+      "sparse_recurrence-24"
+    ],
+    "holdout_case_ids_match_freeze_manifest": true,
+    "holdout_entries_match_freeze_checksums_and_fingerprints": true
+  },
+  "holdout_freeze_check": {
+    "path": "docs/correctness_recovery/20261216t0254z/HOLDOUT_FREEZE_MANIFEST.json",
+    "sha256": "132ccb5edcd9356d8a2a7c8a44414c79eca0add8944962c76f4e5beb90af3d7d",
+    "case_count": 23,
+    "holdout_sha256": "ff8346e8b7edd6be483d6cb0ace5362d619fa5f8a22e51a97bde856ff12d0592",
+    "pinned_base_sha": "f4bf7152a76d8b443bbeff2317b5ced824acd751",
+    "freeze_policy": "Do not tune or select against holdout outcomes; changes require a new versioned freeze manifest."
+  }
+}
