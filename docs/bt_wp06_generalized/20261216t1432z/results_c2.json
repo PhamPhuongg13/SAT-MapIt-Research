@@ -1,0 +1,182 @@
+{
+  "schema_version": 1,
+  "pinned_sha": "c99427910eee14599a2017d4b3b3fd64274856b9",
+  "branch": "bt6/wp04",
+  "python": "/Users/vuphuongpham/Desktop/SAT-MapIt-Research/.venv/bin/python",
+  "comparison": "C2 certified lower bound minus O6 certified_lower_bound from src/cgra_domain_stage6.py",
+  "cases": [
+    {
+      "case": "author:BitCount/bit_count1_nodes",
+      "source": "/private/tmp/stage6-sat-mapit-original/benchmarks/BitCount/bit_count1_nodes",
+      "nodes": 6,
+      "edges": 7,
+      "pes": 16,
+      "o6_existing_lb": 3,
+      "c2_lb": 3,
+      "additional_iis_pruned": 0,
+      "c2_time_seconds": 0.000127,
+      "c2_certified_iis": 0
+    },
+    {
+      "case": "author:GSM/gsm1_nodes",
+      "source": "/private/tmp/stage6-sat-mapit-original/benchmarks/GSM/gsm1_nodes",
+      "nodes": 14,
+      "edges": 20,
+      "pes": 16,
+      "o6_existing_lb": 3,
+      "c2_lb": 3,
+      "additional_iis_pruned": 0,
+      "c2_time_seconds": 0.000405,
+      "c2_certified_iis": 0
+    },
+    {
+      "case": "author:ReverseBits/ReverseBits1_nodes",
+      "source": "/private/tmp/stage6-sat-mapit-original/benchmarks/ReverseBits/ReverseBits1_nodes",
+      "nodes": 9,
+      "edges": 10,
+      "pes": 16,
+      "o6_existing_lb": 3,
+      "c2_lb": 3,
+      "additional_iis_pruned": 0,
+      "c2_time_seconds": 0.000179,
+      "c2_certified_iis": 0
+    },
+    {
+      "case": "author:ReverseBits/ReverseBits_nodes",
+      "source": "/private/tmp/stage6-sat-mapit-original/benchmarks/ReverseBits/ReverseBits_nodes",
+      "nodes": 9,
+      "edges": 10,
+      "pes": 16,
+      "o6_existing_lb": 3,
+      "c2_lb": 3,
+      "additional_iis_pruned": 0,
+      "c2_time_seconds": 4.8e-05,
+      "c2_certified_iis": 0
+    },
+    {
+      "case": "author:SHA1/sha_transform1_nodes",
+      "source": "/private/tmp/stage6-sat-mapit-original/benchmarks/SHA1/sha_transform1_nodes",
+      "nodes": 25,
+      "edges": 29,
+      "pes": 16,
+      "o6_existing_lb": 3,
+      "c2_lb": 3,
+      "additional_iis_pruned": 0,
+      "c2_time_seconds": 0.001426,
+      "c2_certified_iis": 0
+    },
+    {
+      "case": "author:SHA2/sha11_nodes",
+      "source": "/private/tmp/stage6-sat-mapit-original/benchmarks/SHA2/sha11_nodes",
+      "nodes": 25,
+      "edges": 33,
+      "pes": 16,
+      "o6_existing_lb": 8,
+      "c2_lb": 8,
+      "additional_iis_pruned": 0,
+      "c2_time_seconds": 0.001655,
+      "c2_certified_iis": 0
+    },
+    {
+      "case": "author:StringSearch/stringsearch1_nodes",
+      "source": "/private/tmp/stage6-sat-mapit-original/benchmarks/StringSearch/stringsearch1_nodes",
+      "nodes": 15,
+      "edges": 17,
+      "pes": 16,
+      "o6_existing_lb": 2,
+      "c2_lb": 2,
+      "additional_iis_pruned": 0,
+      "c2_time_seconds": 0.000388,
+      "c2_certified_iis": 0
+    },
+    {
+      "case": "author:sqrt/isqrt321_nodes",
+      "source": "/private/tmp/stage6-sat-mapit-original/benchmarks/sqrt/isqrt321_nodes",
+      "nodes": 8,
+      "edges": 12,
+      "pes": 16,
+      "o6_existing_lb": 5,
+      "c2_lb": 5,
+      "additional_iis_pruned": 0,
+      "c2_time_seconds": 0.000179,
+      "c2_certified_iis": 0
+    },
+    {
+      "case": "synthetic:near_star",
+      "source": "synthetic 24-node hub plus path",
+      "nodes": 24,
+      "edges": 34,
+      "pes": 16,
+      "o6_existing_lb": 12,
+      "c2_lb": 12,
+      "additional_iis_pruned": 0,
+      "c2_time_seconds": 0.002579,
+      "c2_certified_iis": 0
+    },
+    {
+      "case": "synthetic:multi_hub_shared",
+      "source": "two overlapping hubs and shared consumers",
+      "nodes": 24,
+      "edges": 52,
+      "pes": 16,
+      "o6_existing_lb": 21,
+      "c2_lb": 21,
+      "additional_iis_pruned": 0,
+      "c2_time_seconds": 0.004609,
+      "c2_certified_iis": 0
+    },
+    {
+      "case": "synthetic:high_fanout_scc",
+      "source": "hub fanout with positive-distance SCC closure",
+      "nodes": 24,
+      "edges": 47,
+      "pes": 16,
+      "o6_existing_lb": 24,
+      "c2_lb": 24,
+      "additional_iis_pruned": 0,
+      "c2_time_seconds": 0.002512,
+      "c2_certified_iis": 0
+    },
+    {
+      "case": "challenge_v3_dev:sparse_recurrence-24",
+      "source": "docs/correctness_recovery/20261216t0254z/CHALLENGE_SET_MANIFEST_V3.json",
+      "nodes": 24,
+      "edges": 24,
+      "pes": 9,
+      "o6_existing_lb": 24,
+      "c2_lb": 24,
+      "additional_iis_pruned": 0,
+      "c2_time_seconds": 0.001623,
+      "c2_certified_iis": 0
+    },
+    {
+      "case": "challenge_v3_dev:high_fanout-24",
+      "source": "docs/correctness_recovery/20261216t0254z/CHALLENGE_SET_MANIFEST_V3.json",
+      "nodes": 24,
+      "edges": 23,
+      "pes": 36,
+      "o6_existing_lb": 5,
+      "c2_lb": 5,
+      "additional_iis_pruned": 0,
+      "c2_time_seconds": 0.066517,
+      "c2_certified_iis": 0
+    },
+    {
+      "case": "challenge_v3_dev:long_preservation-24",
+      "source": "docs/correctness_recovery/20261216t0254z/CHALLENGE_SET_MANIFEST_V3.json",
+      "nodes": 24,
+      "edges": 36,
+      "pes": 64,
+      "o6_existing_lb": 2,
+      "c2_lb": 2,
+      "additional_iis_pruned": 0,
+      "c2_time_seconds": 0.007661,
+      "c2_certified_iis": 0
+    }
+  ],
+  "summary": {
+    "case_count": 14,
+    "additional_ii_prunes_total": 0,
+    "additional_ii_prunes_nonzero": 0
+  }
+}
