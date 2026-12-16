@@ -22,7 +22,10 @@ def extract_structural_features(nodes, edges, connections, *, min_ii=1):
     recurrence_edges = sum(distance > 0 for _, _, distance in edges)
     start_ii = max(min_ii, compute_res_ii(n, len(connections)), recurrence_bound_scc(nodes, edges)[0])
     domains, horizon, _ = tight_offset_time_domains(nodes, edges, start_ii)
-    widths = {} if domains is None else {node: len(domains[node]) for node in nodes}
+    # Empty domains mean this lower-bound II is structurally infeasible. Keep
+    # feature extraction defined so the exact search can continue at higher II.
+    widths = ({node: 0 for node in nodes} if domains is None
+              else {node: len(domains[node]) for node in nodes})
     placements = sum(widths.values()) * len(connections)
     # A conservative order-of-growth proxy: placement variables, pairwise AMO,
     # and per-edge placement compatibility. It is a policy estimate, not a CNF count.
@@ -74,6 +77,7 @@ def solve_portfolio_min_ii(
     An unresolved temporal result restarts the complete [min_ii, max_ii] search.
     """
     nodes, edges = tuple(nodes), tuple(tuple(edge) for edge in edges)
+    requested = fallback
     if fallback == "adaptive":
         features = extract_structural_features(nodes, edges, connections, min_ii=min_ii)
         selected = select_structural_portfolio(features)
@@ -95,11 +99,21 @@ def solve_portfolio_min_ii(
         exact["portfolio_trace"] = {
             "phase": "exact_temporal", "fallback": False,
             "selected": selected, "structural_features": features,
+            "requested_algorithm": requested,
+            "selected_algorithm": selected,
+            "winning_algorithm": "exact_temporal_o6_spatial",
+            "fallback_path": None,
+            "solver_status": exact["status"],
+            "unresolved_ii": exact.get("unresolved_ii"),
+            "temporal_unresolved_ii": exact.get("unresolved_ii"),
+            "stop_reason": exact.get("reason") or exact["status"],
         }
         return exact
 
+    fallback_path = []
     if selected == "o19_o6prog":
         from src.cgra_progressive_cegar_o9 import solve_progressive_min_ii
+        fallback_path.append("o9_progressive_cegar")
         result = solve_progressive_min_ii(
             nodes, edges, connections, register_count, min_ii=min_ii, max_ii=max_ii,
             promotion="threshold", max_refinements=kwargs.pop("o19_max_refinements", 2),
@@ -110,20 +124,31 @@ def solve_portfolio_min_ii(
                 "phase": "o19", "selected": selected,
                 "structural_features": features,
                 "temporal_status": exact["status"],
+                "requested_algorithm": requested,
+                "selected_algorithm": selected,
+                "winning_algorithm": "o9_progressive_cegar",
+                "fallback_path": "exact_temporal->o9_progressive_cegar",
+                "solver_status": result.get("status"),
+                "unresolved_ii": exact.get("unresolved_ii"),
+                "temporal_unresolved_ii": exact.get("unresolved_ii"),
+                "stop_reason": result.get("reason") or result.get("failure_reason") or result.get("status"),
             }
             return result
+        fallback_path.append("o6_progressive")
         result = solve_o6_progressive_min_ii(
             nodes, edges, connections, register_count, min_ii=min_ii, max_ii=max_ii,
             solver_name=solver_name, policy=policy, base_variant=base_variant, **kwargs,
         )
         actual = "o6_prog"
     elif selected == "o6_prog":
+        fallback_path.append("o6_progressive")
         result = solve_o6_progressive_min_ii(
             nodes, edges, connections, register_count, min_ii=min_ii, max_ii=max_ii,
             solver_name=solver_name, policy=policy, base_variant=base_variant, **kwargs,
         )
         actual = selected
     else:
+        fallback_path.append("o6_eager")
         result = _o6(nodes, edges, connections, register_count,
                      min_ii=min_ii, max_ii=max_ii, **kwargs)
         actual = selected
@@ -133,5 +158,13 @@ def solve_portfolio_min_ii(
         "unresolved_ii": exact.get("unresolved_ii"),
         "temporal_checks": exact.get("temporal_checks"),
         "structural_features": features,
+        "requested_algorithm": requested,
+        "selected_algorithm": selected,
+        "winning_algorithm": fallback_path[-1],
+        "fallback_path": "exact_temporal->" + "->".join(fallback_path),
+        "solver_status": result.get("status"),
+        "temporal_unresolved_ii": exact.get("unresolved_ii"),
+        "unresolved_ii": result.get("unresolved_ii", exact.get("unresolved_ii")),
+        "stop_reason": result.get("reason") or result.get("failure_reason") or result.get("status"),
     }
     return result
