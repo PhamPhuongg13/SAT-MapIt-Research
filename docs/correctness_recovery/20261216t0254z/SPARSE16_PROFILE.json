@@ -1,0 +1,23 @@
+{
+  "architecture": "2x2 torus",
+  "breakdown": {
+    "clause_count": 192,
+    "clause_generation_s": 0.002267078962177038,
+    "master_solve_s": 0.00021833300706930459,
+    "placement_build_s": 0.0001452919968869537,
+    "ra_s": 0.0001385000068694353,
+    "solver_add_clause_count": 336,
+    "solver_add_clause_s": 0.0008804431708995253,
+    "solver_instances": 2,
+    "spatial_solve_s": 1.562500256113708e-05,
+    "temporal_domain_s": 0.00023066598805598915
+  },
+  "case": "sparse_recurrence-16-local",
+  "edges": 16,
+  "max_ii": 16,
+  "minimum_ii": 16,
+  "nodes": 16,
+  "python_peak_mib": 0.0899810791015625,
+  "status": "PROVEN_FEASIBLE",
+  "wall_s": 0.01166212500538677
+}
