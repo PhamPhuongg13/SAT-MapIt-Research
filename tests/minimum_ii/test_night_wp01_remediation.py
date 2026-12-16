@@ -210,7 +210,7 @@ def test_worker_process_forwards_wall_timeout(monkeypatch, tmp_path):
 def test_benchmark_smoke_keeps_trials_and_honors_variants_repetitions_timeout(tmp_path):
     output = tmp_path / "ledger"
     proc = subprocess.run([
-        "/Users/vuphuongpham/Desktop/SAT-MapIt-Research/.venv/bin/python",
+        sys.executable,
         "scripts/run_bt_wp06_benchmark.py", "--smoke", "--variants", "o6_b", "o6_a2",
         "--repetitions", "2", "--timeout", "20", "--max-ii", "4",
         "--output-prefix", str(output),
