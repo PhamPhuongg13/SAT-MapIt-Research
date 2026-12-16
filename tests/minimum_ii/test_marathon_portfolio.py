@@ -26,6 +26,8 @@ def test_expired_temporal_budget_falls_back_to_complete_minimum_ii(
     assert actual["minimum_ii"] == expected["minimum_ii"]
     assert actual["portfolio_trace"]["phase"] == "fallback"
     assert validate_mapping(nodes, edges, links, actual["minimum_ii"], actual["mapping"])[0]
+    assert isinstance(actual.get("horizon"), int) and actual["horizon"] > 0
+    assert set(actual["folded_mapping"]) == set(actual["mapping"])
     if registers is not None:
         allocation = actual.get("register_allocation") or {}
         assert allocation.get("status") == STATUS_PROVEN_FEASIBLE
