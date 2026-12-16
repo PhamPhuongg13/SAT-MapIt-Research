@@ -181,14 +181,38 @@ def _worker(args):
                          "solver_status": result.get("status"), "seed": args.seed},
         }
         witness_path.write_text(json.dumps(witness, sort_keys=True, indent=2) + "\n")
-        directory, prefix = _native_inputs(output_dir, nodes, edges, rows=rows, cols=cols)
-        command = [sys.executable, str(VALIDATOR), "--architecture", str(directory / "architecture.json"),
-                   "--oracle-root", str(ORACLE_ROOT), "--model", args.model.lower(),
-                   "--max-ii", str(args.max_ii), "--witness", str(witness_path)]
-        if args.model == "A1":
-            command.extend(("--registers", str(args.register_count)))
-        for role in ("nodes", "edges", "liveinnodes", "liveoutnodes", "livein_edges", "liveout_edges", "constants"):
-            command.extend(("--" + role.replace("_", "-"), str(directory / f"{prefix}_{role}")))
+        from src.cgra_physical_stage6 import torus_connections
+        if rows == 4 and cols == 4 and links == torus_connections(4, 4):
+            directory, prefix = _native_inputs(output_dir, nodes, edges, rows=rows, cols=cols)
+            command = [sys.executable, str(VALIDATOR), "--architecture", str(directory / "architecture.json"),
+                       "--oracle-root", str(ORACLE_ROOT), "--model", args.model.lower(),
+                       "--max-ii", str(args.max_ii), "--witness", str(witness_path)]
+            if args.model == "A1":
+                command.extend(("--registers", str(args.register_count)))
+            for role in ("nodes", "edges", "liveinnodes", "liveoutnodes", "livein_edges", "liveout_edges", "constants"):
+                command.extend(("--" + role.replace("_", "-"), str(directory / f"{prefix}_{role}")))
+        else:
+            # Non-4x4 or custom topology: invoke independent strict_ra_validator + stage6_validator functions directly.
+            val_script = (
+                "import json, sys; from pathlib import Path; "
+                "sys.path.insert(0, str(Path(sys.argv[1]))); sys.path.insert(0, str(Path(sys.argv[2]))); "
+                "import strict_ra_validator as srv, stage6_validator as s6v; "
+                "spec = json.loads(Path(sys.argv[3]).read_text()); "
+                "links = {int(k): set(v) for k, v in spec['links'].items()}; "
+                "prob = srv.ProblemSpec(nodes=tuple(spec['nodes']), edges=tuple(tuple(e) for e in spec['edges']), "
+                "livein_nodes=frozenset(), liveout_nodes=frozenset(), livein_edges=frozenset(), liveout_edges=frozenset(), "
+                "constants=frozenset(), links=links); "
+                "wit = json.loads(Path(sys.argv[4]).read_text()); "
+                "ii, mapping = srv.validate_abstract_placement(prob, wit, max_ii=int(sys.argv[5])); "
+                "res = {'status': 'VALID_PRE_RA_WITNESS', 'ii': ii}; "
+                "if sys.argv[6] == 'A1': res = {'status': 'VALID_M_ABSTRACT_RA_WITNESS', 'ii': ii, **s6v.validate_m_abstract_ra(prob, ii, mapping, wit, int(sys.argv[7]))}; "
+                "print(json.dumps(res, sort_keys=True))"
+            )
+            spec_path = output_dir / "stage6_problem.json"
+            spec_path.write_text(json.dumps({"nodes": nodes, "edges": [list(e) for e in edges],
+                                             "links": {str(k): sorted(v) for k, v in links.items()}}))
+            command = [sys.executable, "-c", val_script, str(ORACLE_ROOT), str(VALIDATOR.parent),
+                       str(spec_path), str(witness_path), str(args.max_ii), args.model, str(args.register_count)]
         checked = subprocess.run(command, capture_output=True, text=True)
         validator_code, validator_stdout, validator_stderr = checked.returncode, checked.stdout, checked.stderr
         try:
