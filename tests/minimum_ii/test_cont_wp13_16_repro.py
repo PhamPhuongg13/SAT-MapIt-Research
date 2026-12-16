@@ -71,3 +71,23 @@ def test_repro_runner_emits_provenance_and_measurement_schema(tmp_path):
     assert record["schema_version"] == 1 and record["input_sha256"]
     assert record["cgroup_peak_bytes"] is None
     assert record["exit_status"] == 0 and record["inner_time_seconds"] == 0.01
+
+
+def test_repro_runner_executes_real_o6_solver(tmp_path):
+    input_path = tmp_path / "small_dfg.json"
+    input_path.write_text('{"nodes": [0, 1], "edges": [[0, 1, 0]]}')
+    witness_path = tmp_path / "witness.json"
+    code = (
+        "import json, sys; sys.path.insert(0, '.'); "
+        "from src.cgra_compact_o456 import solve_compact_min_ii; "
+        "from src.cgra_physical_stage6 import torus_connections; "
+        "r = solve_compact_min_ii((0, 1), ((0, 1, 0),), torus_connections(2, 2), 2, max_ii=4, variant='O6'); "
+        f"open({str(witness_path)!r}, 'w').write(json.dumps({{'ii': r['minimum_ii']}})); "
+        "print(json.dumps({'inner_time_seconds': 0.001, 'independent_validation': r['status'] == 'PROVEN_FEASIBLE'}))"
+    )
+    record = run([sys.executable, "-c", code], input_path=input_path, architecture="2x2-torus",
+                 register_count=2, ii=1, seed=1, witness_artifact=witness_path)
+    assert record["exit_status"] == 0
+    assert record["timeout_class"] is None
+    assert record["independent_validation"] is True
+    assert witness_path.is_file()

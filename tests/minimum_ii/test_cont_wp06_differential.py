@@ -158,8 +158,13 @@ def test_extended_differential_and_metamorphic_sweep():
                     mismatches.append(_shrink((case_id, nodes, edges), model, registers, solver_name))
             rows.append(row)
 
+    import os
+    import subprocess
+    pinned_sha = subprocess.check_output(
+        ["git", "-C", str(ROOT), "rev-parse", "HEAD"], text=True
+    ).strip()
     payload = {
-        "pinned_sha": "3ed725e50ee6004586b3d5a70539e6e01a411377",
+        "pinned_sha": pinned_sha,
         "seed": SEED,
         "bounded_oracle": "src.cgra_bounded_oracle.minimum_ii_oracle",
         "topology": {"connections": {str(k): sorted(v) for k, v in LINKS.items()}, "max_ii": 4},
@@ -168,6 +173,7 @@ def test_extended_differential_and_metamorphic_sweep():
         "unavailable": {"O19": "No O19 solver implementation exists at the pinned SHA; no alias used."},
         "mismatches": mismatches, "results": rows,
     }
-    RESULTS.parent.mkdir(parents=True, exist_ok=True)
-    RESULTS.write_text(json.dumps(payload, indent=2, sort_keys=True) + "\n")
+    if os.environ.get("WRITE_WP06_RESULTS") == "1":
+        RESULTS.parent.mkdir(parents=True, exist_ok=True)
+        RESULTS.write_text(json.dumps(payload, indent=2, sort_keys=True) + "\n")
     assert not mismatches, f"WP06 found {len(mismatches)} mismatch(es); minimized cases saved in {RESULTS}"
