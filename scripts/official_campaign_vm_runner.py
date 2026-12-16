@@ -16,14 +16,25 @@ import time
 from datetime import datetime, timezone
 from pathlib import Path
 
-VARIANTS = ("o0", "o6", "o6_prog", "o9", "exact_temporal_o6", "adaptive")
+VARIANT_REGISTRY = {name: name for name in
+                   ("o0", "o6", "o6_b", "o6_prog", "o9", "exact_temporal_o6", "adaptive")}
+VARIANTS = tuple(VARIANT_REGISTRY)
 INPUTS = ("sha11", "long_pres_16", "high_fanout", "scale_24",
           "long_preservation-24", "high_fanout-24", "sparse_recurrence-24")
 LOCAL = ("sha11", "long_pres_16", "high_fanout", "scale_24")
 DEV24 = ("long_preservation-24", "high_fanout-24", "sparse_recurrence-24")
 CSV_FIELDS = ("trial_id", "phase", "case_id", "variant", "repetition", "status",
               "minimum_ii", "initiation_interval", "wall_time_seconds", "exit_status",
-              "timeout_reason", "input_sha256", "witness_sha256")
+              "timeout_reason", "input_sha256", "witness_sha256", "canonical_topology_hash",
+              "solver_reported_minimum_ii", "independently_certified_minimum_ii",
+              "solver_seed_applied", "full_timeout_failure_reason")
+
+
+def register_variant(name, runner_variant=None):
+    """Add a campaign label and the runner variant it invokes."""
+    if not name or name in VARIANT_REGISTRY:
+        raise ValueError(f"invalid or existing campaign variant: {name!r}")
+    VARIANT_REGISTRY[name] = runner_variant or name
 
 
 def build_plan(phase):
@@ -156,6 +167,8 @@ def write_trial(trial, campaign, repo_root, deadline, counters):
     else:
         input_path = campaign / "inputs" / f"{case_id}.json"
     input_sha = hashlib.sha256(input_path.read_bytes()).hexdigest()
+    from src.cgra_a1_official_runner import _load_input, canonical_topology_hash
+    _, _, _, links, rows, cols = _load_input(input_path)
     trial_id = f"{phase}:{case_id}:{variant}:r{repetition}"
     safe_id = trial_id.replace(":", "__")
     trial_dir = campaign / "witnesses" / safe_id
@@ -163,7 +176,7 @@ def write_trial(trial, campaign, repo_root, deadline, counters):
     max_ii = json.loads(input_path.read_text()).get("max_ii", 30)
     seed = 20261216 + repetition
     command = [sys.executable, "-m", "src.cgra_a1_official_runner",
-               "--input-json", str(input_path), "--variant", variant,
+               "--input-json", str(input_path), "--variant", VARIANT_REGISTRY[variant],
                "--model", "A1", "--register-count", "4", "--max-ii", str(max_ii),
                "--wall-timeout", "30", "--ra-timeout", "5",
                "--temporal-budget-assignments", "4", "--temporal-budget-seconds", "2.0",
@@ -183,6 +196,12 @@ def write_trial(trial, campaign, repo_root, deadline, counters):
     record = {"trial_id": trial_id, "phase": phase, "case_id": case_id,
               "variant": variant, "repetition": repetition, "measure": measure,
               "command": command, "input_sha256": input_sha,
+              "raw_config": {"model": "A1", "register_count": 4, "max_ii": max_ii,
+                             "wall_timeout_seconds": 30, "ra_timeout_seconds": 5,
+                             "seed": seed, "temporal_budget_assignments": 4,
+                             "temporal_budget_seconds": 2.0},
+              "canonical_topology_hash": canonical_topology_hash(rows, cols, links),
+              "solver_seed_applied": False,
               "started_at_utc": datetime.now(timezone.utc).isoformat(),
               "isolation": {"cpu0_affinity": affinity, "cgroup_8g": cgroup,
                             "workers": 1}}
@@ -223,6 +242,14 @@ def write_trial(trial, campaign, repo_root, deadline, counters):
         elif cgroup == "requested":
             record["isolation"]["cgroup_8g"] = "applied"
     record["finished_at_utc"] = datetime.now(timezone.utc).isoformat()
+    record.setdefault("solver_reported_minimum_ii", record.get("minimum_ii"))
+    record.setdefault("independently_certified_minimum_ii",
+                      record.get("minimum_ii") if record.get("independent_validation") is True else None)
+    record.setdefault("solver_seed_applied", False)
+    record.setdefault("full_timeout_failure_reason", (
+        f"timeout={record.get('timeout_reason')}" if record.get("timeout_reason") else
+        f"status={record.get('status')} exit={record.get('exit_status')} "
+        f"search_reason={record.get('search_reason')} stderr={record.get('stderr', '')}"))
     with (campaign / "MATCHED_BENCHMARK_RAW.jsonl").open("a") as raw:
         raw.write(json.dumps(record, sort_keys=True) + "\n")
     csv_path = campaign / "MATCHED_BENCHMARK_RESULTS.csv"

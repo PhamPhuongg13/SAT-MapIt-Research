@@ -27,6 +27,21 @@ ARCHITECTURE = {
 }
 VARIANTS = ("o0", "o6", "o6_prog", "o9", "exact_temporal_o6", "adaptive",
             "exact_temporal_only", "exact_temporal_o6_prog", "skip_aware")
+CUSTOM_VARIANTS = {}
+
+
+def register_variant(name, solver):
+    """Register a WP-specific handler using the _solve argument signature."""
+    if not name or name in VARIANTS:
+        raise ValueError(f"invalid or existing variant: {name!r}")
+    CUSTOM_VARIANTS[name] = solver
+
+
+def canonical_topology_hash(rows, cols, links):
+    topology = {"rows": int(rows), "cols": int(cols), "connections": {
+        str(pe): sorted(map(int, neighbors)) for pe, neighbors in sorted(links.items())}}
+    encoded = json.dumps(topology, sort_keys=True, separators=(",", ":")).encode()
+    return hashlib.sha256(encoded).hexdigest()
 
 
 def _jsonable(value):
@@ -166,6 +181,15 @@ def _solve(variant, nodes, edges, links, model, registers, max_ii, ra_timeout,
            temporal_checks, temporal_seconds, seed):
     registers = registers if model == "A1" else None
     kwargs = {"min_ii": 1, "max_ii": max_ii, "ra_timeout_seconds": ra_timeout}
+    if variant in CUSTOM_VARIANTS:
+        return CUSTOM_VARIANTS[variant](nodes, edges, links, registers, model, max_ii,
+                                        ra_timeout, temporal_checks, temporal_seconds, seed)
+    if variant.startswith("o6_"):
+        from src.cgra_bt_unified import solve_unified_min_ii
+        directions = variant.removeprefix("o6_").upper()
+        return solve_unified_min_ii(nodes, edges, links, registers, directions=directions,
+                                    min_ii=1, max_ii=max_ii,
+                                    ra_timeout_seconds=ra_timeout)
     if variant == "o0":
         from src.cgra_v3_research import solve_v3_adaptive_min_ii
         return solve_v3_adaptive_min_ii(nodes, edges, links, registers,
@@ -292,7 +316,10 @@ def _worker(args):
         valid = False
     details = {
         "search_status": result.get("status"), "minimum_ii": result.get("minimum_ii"),
+        "solver_reported_minimum_ii": result.get("minimum_ii"),
+        "independently_certified_minimum_ii": result.get("minimum_ii") if valid else None,
         "unresolved_ii": result.get("unresolved_ii"), "search_reason": result.get("reason"),
+        "canonical_topology_hash": canonical_topology_hash(rows, cols, links),
         "inner_time_seconds": elapsed, "solver_seed_applied": False,
         "solver_config": {"variant": args.variant, "model": args.model,
                           "register_count": args.register_count if args.model == "A1" else None,
@@ -313,7 +340,8 @@ def _worker(args):
 def _parser():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--input-json", type=Path, required=True)
-    parser.add_argument("--variant", choices=VARIANTS, required=True)
+    parser.add_argument("--variant", choices=(*VARIANTS, *CUSTOM_VARIANTS,
+                        "o6_b", "o6_a", "o6_c", "o6_ab", "o6_ac", "o6_bc", "o6_abc"), required=True)
     parser.add_argument("--model", choices=("A1", "A0"), default="A1")
     parser.add_argument("--register-count", type=int, default=4)
     parser.add_argument("--max-ii", type=int, default=30)
@@ -352,6 +380,7 @@ def main():
     validator_bytes = VALIDATOR.read_bytes()
     execution = {"command": command, "input_sha256": tracked["input_sha256"],
                  "config": {k: v for k, v in vars(args).items() if k not in ("input_json", "output_dir", "_worker")}}
+    _, _, _, links, rows, cols = _load_input(args.input_json.resolve())
     record = {
         "schema_version": 1, **details,
         "input_sha256": tracked["input_sha256"],
@@ -362,13 +391,19 @@ def main():
         "validator_stdout": details.get("validator_stdout", ""),
         "validator_stderr": details.get("validator_stderr", ""),
         "wall_time_seconds": tracked["wall_time_seconds"],
+        "canonical_topology_hash": canonical_topology_hash(rows, cols, links),
         "worker_rss_mib": _mib(tracked["worker_last_rss_bytes"]),
         "worker_peak_rss_mib": _mib(tracked["worker_peak_rss_bytes"]),
         "process_tree_peak_mib": _mib(tracked["process_tree_peak_bytes"]),
         "cgroup_memory_peak_mib": _mib(tracked["cgroup_peak_bytes"]),
         "python_tracemalloc_peak_mib": _mib(details.get("python_tracemalloc_peak_bytes")),
         "exit_status": tracked["exit_status"], "timeout_reason": tracked["timeout_reason"],
+        "full_timeout_failure_reason": (
+            f"timeout={tracked['timeout_reason']}" if tracked["timeout_reason"] else
+            f"search={details.get('search_status')} reason={details.get('search_reason')} "
+            f"exit={tracked['exit_status']} validator={details.get('validator_stderr', '')}"),
         "command": command,
+        "raw_config": execution["config"],
     }
     (output_dir / "trial_record.json").write_text(json.dumps(record, sort_keys=True, indent=2) + "\n")
     print(json.dumps(record, sort_keys=True))
