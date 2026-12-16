@@ -1,0 +1,693 @@
+{
+  "baseline_sha": "8c0a7d9d5413c94923a905285be4183356a4a37e",
+  "environment": {
+    "platform": "macOS-14.8.1-arm64-arm-64bit-Mach-O",
+    "python": "3.15.2",
+    "python_executable": "/Users/vuphuongpham/Desktop/SAT-MapIt-Research/.venv/bin/python"
+  },
+  "model": "A1",
+  "register_count": 4,
+  "bounds": {
+    "oracle_search_steps": 250000,
+    "oracle_seconds": 2,
+    "o6_per_allocation_seconds": 2,
+    "per_ii_subprocess_seconds": 32,
+    "parallel_fixed_ii_workers": 2
+  },
+  "interpretation": "O6 searches exactly [II, II]. SEARCH_LIMIT_REACHED with certified_lb > II records exclusion by certified bounds or exhaustive search. Oracle None records exclusion; budget exhaustion is unresolved. These are solver/model results, without independently checkable SAT proof logs.",
+  "cases": {
+    "long_preservation-24": {
+      "input": "docs/official_experimental_campaign/20261216t0443z/inputs/long_preservation-24.json",
+      "input_sha256": "33999d13e51d3c42e383edbe715b856ea946fe42241994caa85c88b9c4c9e108",
+      "valid_witness": {
+        "ii": 8,
+        "artifact": "docs/official_experimental_campaign/20261216t0443z/witnesses/main__long_preservation-24__o0__r3/witness.json",
+        "sha256": "4206549b17859c943052c869223b035d2c69e47346504aeb35a76fd9856420c1",
+        "trial_id": "main:long_preservation-24:o0:r3",
+        "execution_sha": "7211ca699da52f30e8a18b030e5b0aac2cd9a3261ad3c2dbf94f0159da9ffb26",
+        "validator_sha": "8615591650fd71875fcafb43fb29ca72349ed5e427c40b4c07e85fb7ebf1fcb9",
+        "historical_validator_result": {
+          "checked_edge_channels": 36,
+          "checked_ir_producers": 2,
+          "ii": 8,
+          "status": "VALID_M_ABSTRACT_RA_WITNESS"
+        },
+        "local_validator_replay": {
+          "status": "VALID_M_ABSTRACT_RA_WITNESS",
+          "ii": 8,
+          "checked_ir_producers": 2,
+          "checked_edge_channels": 36
+        }
+      },
+      "lower_ii": [
+        {
+          "ii": 1,
+          "capacity_lower_bound": 1,
+          "temporal_negative_cycle": null,
+          "oracle": {
+            "status": "UNRESOLVED",
+            "elapsed_seconds": 0.07477
+          },
+          "o6": {
+            "status": "UNSAT",
+            "raw_status": "SEARCH_LIMIT_REACHED",
+            "minimum_ii": null,
+            "certified_lb": 2,
+            "unresolved_ii": null,
+            "runtime_feature_trace": {
+              "certified_lb_calls": 1,
+              "hall_checks": 0,
+              "hall_pruned_iis": [],
+              "hall_removed_literals": 0,
+              "policy_decisions": {},
+              "ra_calls": 0,
+              "ra_cuts_g05": 0,
+              "cegar_cuts": 0
+            },
+            "elapsed_seconds": 0.000509
+          },
+          "status": "UNSAT"
+        },
+        {
+          "ii": 2,
+          "capacity_lower_bound": 1,
+          "temporal_negative_cycle": null,
+          "oracle": {
+            "status": "UNRESOLVED",
+            "elapsed_seconds": 0.079886
+          },
+          "o6": {
+            "status": "UNSAT",
+            "raw_status": "SEARCH_LIMIT_REACHED",
+            "minimum_ii": null,
+            "certified_lb": 3,
+            "unresolved_ii": null,
+            "runtime_feature_trace": {
+              "certified_lb_calls": 1,
+              "hall_checks": 1,
+              "hall_pruned_iis": [],
+              "hall_removed_literals": 0,
+              "policy_decisions": {
+                "2": "factorized_streaming"
+              },
+              "ra_calls": 0,
+              "ra_cuts_g05": 0,
+              "cegar_cuts": 0,
+              "policy_override": "always_eager",
+              "c3_generators": {
+                "2": "custom_eager"
+              }
+            },
+            "elapsed_seconds": 0.045763
+          },
+          "status": "UNSAT"
+        },
+        {
+          "ii": 3,
+          "capacity_lower_bound": 1,
+          "temporal_negative_cycle": null,
+          "oracle": {
+            "status": "UNRESOLVED",
+            "elapsed_seconds": 0.072299
+          },
+          "o6": {
+            "status": "UNSAT",
+            "raw_status": "SEARCH_LIMIT_REACHED",
+            "minimum_ii": null,
+            "certified_lb": 4,
+            "unresolved_ii": null,
+            "runtime_feature_trace": {
+              "certified_lb_calls": 1,
+              "hall_checks": 1,
+              "hall_pruned_iis": [],
+              "hall_removed_literals": 0,
+              "policy_decisions": {
+                "3": "factorized_streaming"
+              },
+              "ra_calls": 0,
+              "ra_cuts_g05": 0,
+              "cegar_cuts": 0,
+              "policy_override": "always_eager",
+              "c3_generators": {
+                "3": "custom_eager"
+              }
+            },
+            "elapsed_seconds": 0.055138
+          },
+          "status": "UNSAT"
+        },
+        {
+          "ii": 4,
+          "capacity_lower_bound": 1,
+          "temporal_negative_cycle": null,
+          "oracle": {
+            "status": "UNRESOLVED",
+            "elapsed_seconds": 0.067381
+          },
+          "o6": {
+            "status": "UNSAT",
+            "raw_status": "SEARCH_LIMIT_REACHED",
+            "minimum_ii": null,
+            "certified_lb": 5,
+            "unresolved_ii": null,
+            "runtime_feature_trace": {
+              "certified_lb_calls": 1,
+              "hall_checks": 1,
+              "hall_pruned_iis": [],
+              "hall_removed_literals": 0,
+              "policy_decisions": {
+                "4": "factorized_streaming"
+              },
+              "ra_calls": 0,
+              "ra_cuts_g05": 0,
+              "cegar_cuts": 0,
+              "policy_override": "always_eager",
+              "c3_generators": {
+                "4": "custom_eager"
+              }
+            },
+            "elapsed_seconds": 0.133165
+          },
+          "status": "UNSAT"
+        },
+        {
+          "ii": 5,
+          "capacity_lower_bound": 1,
+          "temporal_negative_cycle": null,
+          "oracle": {
+            "status": "UNRESOLVED",
+            "elapsed_seconds": 0.079886
+          },
+          "o6": {
+            "status": "UNSAT",
+            "raw_status": "SEARCH_LIMIT_REACHED",
+            "minimum_ii": null,
+            "certified_lb": 6,
+            "unresolved_ii": null,
+            "runtime_feature_trace": {
+              "certified_lb_calls": 1,
+              "hall_checks": 1,
+              "hall_pruned_iis": [],
+              "hall_removed_literals": 0,
+              "policy_decisions": {
+                "5": "factorized_streaming"
+              },
+              "ra_calls": 0,
+              "ra_cuts_g05": 0,
+              "cegar_cuts": 0,
+              "policy_override": "always_eager",
+              "c3_generators": {
+                "5": "custom_eager"
+              }
+            },
+            "elapsed_seconds": 0.289499
+          },
+          "status": "UNSAT"
+        },
+        {
+          "ii": 6,
+          "capacity_lower_bound": 1,
+          "temporal_negative_cycle": null,
+          "oracle": {
+            "status": "UNRESOLVED",
+            "elapsed_seconds": 0.07935
+          },
+          "o6": {
+            "status": "UNSAT",
+            "raw_status": "SEARCH_LIMIT_REACHED",
+            "minimum_ii": null,
+            "certified_lb": 7,
+            "unresolved_ii": null,
+            "runtime_feature_trace": {
+              "certified_lb_calls": 1,
+              "hall_checks": 1,
+              "hall_pruned_iis": [],
+              "hall_removed_literals": 0,
+              "policy_decisions": {
+                "6": "factorized_streaming"
+              },
+              "ra_calls": 0,
+              "ra_cuts_g05": 0,
+              "cegar_cuts": 0,
+              "policy_override": "always_eager",
+              "c3_generators": {
+                "6": "custom_eager"
+              }
+            },
+            "elapsed_seconds": 0.689557
+          },
+          "status": "UNSAT"
+        },
+        {
+          "ii": 7,
+          "capacity_lower_bound": 1,
+          "temporal_negative_cycle": null,
+          "oracle": {
+            "status": "UNRESOLVED",
+            "elapsed_seconds": 0.062621
+          },
+          "o6": {
+            "status": "UNSAT",
+            "raw_status": "SEARCH_LIMIT_REACHED",
+            "minimum_ii": null,
+            "certified_lb": 8,
+            "unresolved_ii": null,
+            "runtime_feature_trace": {
+              "certified_lb_calls": 1,
+              "hall_checks": 1,
+              "hall_pruned_iis": [],
+              "hall_removed_literals": 0,
+              "policy_decisions": {
+                "7": "factorized_streaming"
+              },
+              "ra_calls": 0,
+              "ra_cuts_g05": 0,
+              "cegar_cuts": 0,
+              "policy_override": "always_eager",
+              "c3_generators": {
+                "7": "custom_eager"
+              }
+            },
+            "elapsed_seconds": 1.21553
+          },
+          "status": "UNSAT"
+        }
+      ],
+      "certified_minimum_ii": 8,
+      "architecture": {
+        "rows": 8,
+        "cols": 8,
+        "pe_count": 64
+      }
+    },
+    "scale_24": {
+      "input": "docs/official_experimental_campaign/20261216t0443z/inputs/scale_24.json",
+      "input_sha256": "8508cf1d33d93be9095bfdeee8aa67d3c894fc42b9de78bec57c2df7331bf993",
+      "valid_witness": {
+        "ii": 9,
+        "artifact": "docs/official_experimental_campaign/20261216t0443z/witnesses/main__scale_24__o6_prog__r2/witness.json",
+        "sha256": "60ae75b115804677bd5a576294eb9f1560c8575c5004d102560c1e1b45640bc5",
+        "trial_id": "main:scale_24:o6_prog:r2",
+        "execution_sha": "f34505c134fa96447adbfcf227cc1f509d9952f4d67d763c7f82b3bda4628a53",
+        "validator_sha": "8615591650fd71875fcafb43fb29ca72349ed5e427c40b4c07e85fb7ebf1fcb9",
+        "historical_validator_result": {
+          "checked_edge_channels": 45,
+          "checked_ir_producers": 12,
+          "ii": 9,
+          "status": "VALID_M_ABSTRACT_RA_WITNESS"
+        },
+        "local_validator_replay": {
+          "status": "VALID_M_ABSTRACT_RA_WITNESS",
+          "ii": 9,
+          "checked_ir_producers": 12,
+          "checked_edge_channels": 45
+        }
+      },
+      "lower_ii": [
+        {
+          "ii": 1,
+          "capacity_lower_bound": 2,
+          "temporal_negative_cycle": [
+            [
+              8,
+              7,
+              -1,
+              [
+                7,
+                8,
+                0
+              ]
+            ],
+            [
+              7,
+              6,
+              -1,
+              [
+                6,
+                7,
+                0
+              ]
+            ],
+            [
+              6,
+              5,
+              -1,
+              [
+                5,
+                6,
+                0
+              ]
+            ],
+            [
+              5,
+              8,
+              0,
+              [
+                8,
+                5,
+                1
+              ]
+            ]
+          ],
+          "oracle": {
+            "status": "UNSAT",
+            "elapsed_seconds": 2.4e-05
+          },
+          "o6": {
+            "status": "UNSAT",
+            "raw_status": "SEARCH_LIMIT_REACHED",
+            "minimum_ii": null,
+            "certified_lb": 4,
+            "unresolved_ii": null,
+            "runtime_feature_trace": {
+              "certified_lb_calls": 1,
+              "hall_checks": 0,
+              "hall_pruned_iis": [],
+              "hall_removed_literals": 0,
+              "policy_decisions": {},
+              "ra_calls": 0,
+              "ra_cuts_g05": 0,
+              "cegar_cuts": 0
+            },
+            "elapsed_seconds": 0.000285
+          },
+          "status": "UNSAT"
+        },
+        {
+          "ii": 2,
+          "capacity_lower_bound": 2,
+          "temporal_negative_cycle": [
+            [
+              8,
+              7,
+              -1,
+              [
+                7,
+                8,
+                0
+              ]
+            ],
+            [
+              7,
+              6,
+              -1,
+              [
+                6,
+                7,
+                0
+              ]
+            ],
+            [
+              6,
+              5,
+              -1,
+              [
+                5,
+                6,
+                0
+              ]
+            ],
+            [
+              5,
+              8,
+              1,
+              [
+                8,
+                5,
+                1
+              ]
+            ]
+          ],
+          "oracle": {
+            "status": "UNSAT",
+            "elapsed_seconds": 0.000828
+          },
+          "o6": {
+            "status": "UNSAT",
+            "raw_status": "SEARCH_LIMIT_REACHED",
+            "minimum_ii": null,
+            "certified_lb": 4,
+            "unresolved_ii": null,
+            "runtime_feature_trace": {
+              "certified_lb_calls": 1,
+              "hall_checks": 0,
+              "hall_pruned_iis": [],
+              "hall_removed_literals": 0,
+              "policy_decisions": {},
+              "ra_calls": 0,
+              "ra_cuts_g05": 0,
+              "cegar_cuts": 0
+            },
+            "elapsed_seconds": 0.000238
+          },
+          "status": "UNSAT"
+        },
+        {
+          "ii": 3,
+          "capacity_lower_bound": 2,
+          "temporal_negative_cycle": [
+            [
+              8,
+              7,
+              -1,
+              [
+                7,
+                8,
+                0
+              ]
+            ],
+            [
+              7,
+              6,
+              -1,
+              [
+                6,
+                7,
+                0
+              ]
+            ],
+            [
+              6,
+              5,
+              -1,
+              [
+                5,
+                6,
+                0
+              ]
+            ],
+            [
+              5,
+              8,
+              2,
+              [
+                8,
+                5,
+                1
+              ]
+            ]
+          ],
+          "oracle": {
+            "status": "UNSAT",
+            "elapsed_seconds": 0.000852
+          },
+          "o6": {
+            "status": "UNSAT",
+            "raw_status": "SEARCH_LIMIT_REACHED",
+            "minimum_ii": null,
+            "certified_lb": 4,
+            "unresolved_ii": null,
+            "runtime_feature_trace": {
+              "certified_lb_calls": 1,
+              "hall_checks": 0,
+              "hall_pruned_iis": [],
+              "hall_removed_literals": 0,
+              "policy_decisions": {},
+              "ra_calls": 0,
+              "ra_cuts_g05": 0,
+              "cegar_cuts": 0
+            },
+            "elapsed_seconds": 0.000293
+          },
+          "status": "UNSAT"
+        },
+        {
+          "ii": 4,
+          "capacity_lower_bound": 2,
+          "temporal_negative_cycle": null,
+          "oracle": {
+            "status": "UNRESOLVED",
+            "elapsed_seconds": 0.058638
+          },
+          "o6": {
+            "status": "UNSAT",
+            "raw_status": "SEARCH_LIMIT_REACHED",
+            "minimum_ii": null,
+            "certified_lb": 5,
+            "unresolved_ii": null,
+            "runtime_feature_trace": {
+              "certified_lb_calls": 1,
+              "hall_checks": 1,
+              "hall_pruned_iis": [],
+              "hall_removed_literals": 0,
+              "policy_decisions": {
+                "4": "factorized_streaming"
+              },
+              "ra_calls": 0,
+              "ra_cuts_g05": 0,
+              "cegar_cuts": 0,
+              "policy_override": "always_eager",
+              "c3_generators": {
+                "4": "custom_eager"
+              }
+            },
+            "elapsed_seconds": 0.032525
+          },
+          "status": "UNSAT"
+        },
+        {
+          "ii": 5,
+          "capacity_lower_bound": 2,
+          "temporal_negative_cycle": null,
+          "oracle": {
+            "status": "UNRESOLVED",
+            "elapsed_seconds": 0.067947
+          },
+          "o6": {
+            "status": "UNSAT",
+            "raw_status": "SEARCH_LIMIT_REACHED",
+            "minimum_ii": null,
+            "certified_lb": 6,
+            "unresolved_ii": null,
+            "runtime_feature_trace": {
+              "certified_lb_calls": 1,
+              "hall_checks": 1,
+              "hall_pruned_iis": [],
+              "hall_removed_literals": 0,
+              "policy_decisions": {
+                "5": "factorized_streaming"
+              },
+              "ra_calls": 0,
+              "ra_cuts_g05": 0,
+              "cegar_cuts": 0,
+              "policy_override": "always_eager",
+              "c3_generators": {
+                "5": "custom_eager"
+              }
+            },
+            "elapsed_seconds": 0.066385
+          },
+          "status": "UNSAT"
+        },
+        {
+          "ii": 6,
+          "capacity_lower_bound": 2,
+          "temporal_negative_cycle": null,
+          "oracle": {
+            "status": "UNRESOLVED",
+            "elapsed_seconds": 0.065136
+          },
+          "o6": {
+            "status": "UNSAT",
+            "raw_status": "SEARCH_LIMIT_REACHED",
+            "minimum_ii": null,
+            "certified_lb": 7,
+            "unresolved_ii": null,
+            "runtime_feature_trace": {
+              "certified_lb_calls": 1,
+              "hall_checks": 1,
+              "hall_pruned_iis": [],
+              "hall_removed_literals": 0,
+              "policy_decisions": {
+                "6": "factorized_streaming"
+              },
+              "ra_calls": 0,
+              "ra_cuts_g05": 0,
+              "cegar_cuts": 0,
+              "policy_override": "always_eager",
+              "c3_generators": {
+                "6": "custom_eager"
+              }
+            },
+            "elapsed_seconds": 0.140372
+          },
+          "status": "UNSAT"
+        },
+        {
+          "ii": 7,
+          "capacity_lower_bound": 2,
+          "temporal_negative_cycle": null,
+          "oracle": {
+            "status": "UNRESOLVED",
+            "elapsed_seconds": 0.053368
+          },
+          "o6": {
+            "status": "UNSAT",
+            "raw_status": "SEARCH_LIMIT_REACHED",
+            "minimum_ii": null,
+            "certified_lb": 8,
+            "unresolved_ii": null,
+            "runtime_feature_trace": {
+              "certified_lb_calls": 1,
+              "hall_checks": 1,
+              "hall_pruned_iis": [],
+              "hall_removed_literals": 0,
+              "policy_decisions": {
+                "7": "factorized_streaming"
+              },
+              "ra_calls": 0,
+              "ra_cuts_g05": 0,
+              "cegar_cuts": 0,
+              "policy_override": "always_eager",
+              "c3_generators": {
+                "7": "custom_eager"
+              }
+            },
+            "elapsed_seconds": 0.189947
+          },
+          "status": "UNSAT"
+        },
+        {
+          "ii": 8,
+          "capacity_lower_bound": 2,
+          "temporal_negative_cycle": null,
+          "oracle": {
+            "status": "UNRESOLVED",
+            "elapsed_seconds": 0.058912
+          },
+          "o6": {
+            "status": "UNSAT",
+            "raw_status": "SEARCH_LIMIT_REACHED",
+            "minimum_ii": null,
+            "certified_lb": 9,
+            "unresolved_ii": null,
+            "runtime_feature_trace": {
+              "certified_lb_calls": 1,
+              "hall_checks": 1,
+              "hall_pruned_iis": [],
+              "hall_removed_literals": 0,
+              "policy_decisions": {
+                "8": "factorized_streaming"
+              },
+              "ra_calls": 0,
+              "ra_cuts_g05": 0,
+              "cegar_cuts": 0,
+              "policy_override": "always_eager",
+              "c3_generators": {
+                "8": "custom_eager"
+              }
+            },
+            "elapsed_seconds": 0.302589
+          },
+          "status": "UNSAT"
+        }
+      ],
+      "certified_minimum_ii": 9,
+      "architecture": {
+        "rows": 4,
+        "cols": 4,
+        "pe_count": 16
+      }
+    }
+  }
+}

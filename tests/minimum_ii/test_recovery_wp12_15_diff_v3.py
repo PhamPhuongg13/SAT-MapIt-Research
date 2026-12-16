@@ -7,6 +7,7 @@ import json
 from pathlib import Path
 import random
 import subprocess
+import sys
 
 from src.cgra_bounded_oracle import BOUNDED_UNRESOLVED, fixed_ii_witness, minimum_ii_oracle
 from src.cgra_compact_o456 import solve_compact_min_ii
@@ -18,7 +19,6 @@ from src.register_allocator_verified import STATUS_PROVEN_FEASIBLE
 
 
 ROOT = Path(__file__).resolve().parents[2]
-OUT = ROOT / "docs/correctness_recovery/20261216t0254z"
 SEED = 202612160254
 LINKS = {0: {1}, 1: {0}}
 CONFIGS = (("A0", None), *(('A1', r) for r in (0, 1, 2, 4)))
@@ -107,6 +107,7 @@ def _modules():
     def load(name, path):
         spec = importlib.util.spec_from_file_location(name, ROOT / path)
         module = importlib.util.module_from_spec(spec)
+        sys.modules[spec.name] = module
         spec.loader.exec_module(module)
         return module
     strict = load("wp12_15_strict_ra_validator", "docs/overnight/independent_review/remediation/strict_ra_validator.py")
@@ -204,7 +205,7 @@ def _metamorphic(strict, graphs):
     return checks
 
 
-def test_differential_fuzz_v3_and_metamorphic_validation():
+def test_differential_fuzz_v3_and_metamorphic_validation(tmp_path):
     graphs = _graphs()
     assert len(graphs) == 100 and all(1 <= len(g["nodes"]) <= 6 for g in graphs)
     strict, stage6 = _modules()
@@ -279,9 +280,8 @@ def test_differential_fuzz_v3_and_metamorphic_validation():
         "solver_names": list(NAMES),
         "results": rows,
     }
-    OUT.mkdir(parents=True, exist_ok=True)
-    (OUT / "DIFFERENTIAL_ORACLE_V3_RESULTS.json").write_text(json.dumps(summary, indent=2, sort_keys=True) + "\n")
-    (OUT / "METAMORPHIC_VALIDATION_RESULTS.json").write_text(json.dumps({
+    (tmp_path / "DIFFERENTIAL_ORACLE_V3_RESULTS.json").write_text(json.dumps(summary, indent=2, sort_keys=True) + "\n")
+    (tmp_path / "METAMORPHIC_VALIDATION_RESULTS.json").write_text(json.dumps({
         "execution_sha": execution_sha, "unique_graph_count": len(graphs),
         "invariant_check_count": len(metamorphic), "all_passed": all(c["passed"] for c in metamorphic),
         "invariants": metamorphic,

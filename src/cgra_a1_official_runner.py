@@ -99,6 +99,69 @@ def _load_input(path):
     return payload, nodes, edges, links, rows, cols
 
 
+def _solve_temporal_only(nodes, edges, links, registers, max_ii, ra_timeout,
+                         temporal_checks, temporal_seconds):
+    """Enumerate exact time vectors with one fixed PE per node."""
+    from src.cgra_domain_stage6 import tight_offset_time_domains
+    from src.cgra_exact_search_marathon import _context, _master_assignments
+    from src.cgra_min_ii_verified import SEARCH_LIMIT_REACHED, compute_res_ii
+    from src.cgra_search_stage6 import _fold_absolute_mapping
+    from src.fixed_ii_reference import validate_mapping
+    from src.register_allocator_verified import register_allocation
+
+    context = _context(nodes, edges, links)
+    nodes, edges, links = context.nodes, context.edges, context.connections
+    pes = sorted(links)
+    fixed_pes = {node: pes[index % len(pes)] for index, node in enumerate(nodes)}
+    start_ii = max(1, context.recurrence_lb, compute_res_ii(len(nodes), len(pes)))
+    for ii in range(start_ii, max_ii + 1):
+        started = time.perf_counter()
+        domains, horizon, _ = tight_offset_time_domains(nodes, edges, ii)
+        if domains is None:
+            continue
+        horizon = max(1, horizon)
+        master, time_lits = _master_assignments(context, domains, ii)
+        checks = 0
+        unresolved = {"status": "UNKNOWN", "minimum_ii": None, "unresolved_ii": ii}
+        with master:
+            while True:
+                if ((temporal_checks is not None and checks >= temporal_checks)
+                        or (temporal_seconds is not None
+                            and time.perf_counter() - started >= temporal_seconds)):
+                    return {**unresolved, "reason": "TEMPORAL_BUDGET"}
+                sat = master.solve()
+                if sat is False:
+                    if checks:
+                        # Rejected vectors may be feasible with a different PE assignment.
+                        return {**unresolved, "reason": "FIXED_PLACEMENT_EXHAUSTED"}
+                    break
+                if sat is None:
+                    return {**unresolved, "reason": "TEMPORAL_SOLVER_UNKNOWN"}
+                checks += 1
+                model = set(master.get_model())
+                times = {node: next(t for t, lit in lits.items() if lit in model)
+                         for node, lits in time_lits.items()}
+                mapping = {node: (fixed_pes[node], t) for node, t in times.items()}
+                if validate_mapping(nodes, edges, links, ii, mapping)[0]:
+                    folded = _fold_absolute_mapping(mapping, ii, horizon)
+                    allocation = None
+                    if registers is not None and nodes:
+                        allocation = register_allocation(
+                            folded, edges, ii, registers, nodes=nodes, connections=links,
+                            timeout_seconds=ra_timeout,
+                        )
+                        if allocation.get("proven_infeasible") is True:
+                            master.add_clause([-time_lits[node][t] for node, t in times.items()])
+                            continue
+                        if allocation.get("proven_feasible") is not True:
+                            return {**unresolved, "reason": "REGISTER_ALLOCATION_UNRESOLVED"}
+                    return {"status": "PROVEN_FEASIBLE", "minimum_ii": ii, "mapping": mapping,
+                            "horizon": horizon, "folded_mapping": folded,
+                            "register_allocation": allocation}
+                master.add_clause([-time_lits[node][t] for node, t in times.items()])
+    return {"status": SEARCH_LIMIT_REACHED, "minimum_ii": None}
+
+
 def _solve(variant, nodes, edges, links, model, registers, max_ii, ra_timeout,
            temporal_checks, temporal_seconds, seed):
     registers = registers if model == "A1" else None
@@ -117,7 +180,10 @@ def _solve(variant, nodes, edges, links, model, registers, max_ii, ra_timeout,
             return solve_progressive_min_ii(nodes, edges, links, registers, **kwargs)
         from src.cgra_o6_progressive import solve_o6_progressive_min_ii
         return solve_o6_progressive_min_ii(nodes, edges, links, registers, **kwargs)
-    if variant in ("exact_temporal_o6", "exact_temporal_only"):
+    if variant == "exact_temporal_only":
+        return _solve_temporal_only(nodes, edges, links, registers, max_ii, ra_timeout,
+                                    temporal_checks, temporal_seconds)
+    if variant == "exact_temporal_o6":
         from src.cgra_exact_search_marathon import solve_exact_temporal_min_ii
         return solve_exact_temporal_min_ii(
             nodes, edges, links, registers, max_temporal_checks=temporal_checks,
@@ -226,6 +292,7 @@ def _worker(args):
         valid = False
     details = {
         "search_status": result.get("status"), "minimum_ii": result.get("minimum_ii"),
+        "unresolved_ii": result.get("unresolved_ii"), "search_reason": result.get("reason"),
         "inner_time_seconds": elapsed, "solver_seed_applied": False,
         "solver_config": {"variant": args.variant, "model": args.model,
                           "register_count": args.register_count if args.model == "A1" else None,
