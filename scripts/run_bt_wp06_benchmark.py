@@ -16,7 +16,8 @@ AUTHOR_BENCHMARKS = ROOT / "benchmarks"
 KERNELS = ("BitCount", "GSM", "ReverseBits", "SHA1", "SHA2", "StringSearch", "sqrt")
 FACTORIAL_VARIANTS = tuple(f"o6_factorial_{index:04b}" for index in range(16))
 GENERALIZED_VARIANTS = ("o6", "o6_b", "o6_a2", "o6_b2", "o6_c2", "o6_b_b2",
-                        "o6_b2_c2", "o6_a2_b", "o6_bound_only")
+                        "o6_b2_c2", "o6_a2_b", "o6_bound_only", "o6_b3p",
+                        "o6_b3p_b2", "o6_b3p_a2", "night_unified")
 
 
 def author_kernel(name, root):

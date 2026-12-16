@@ -26,7 +26,8 @@ ARCHITECTURE = {
     "read_before_write": True,
 }
 VARIANTS = ("o0", "o6", "o6_prog", "o9", "exact_temporal_o6", "adaptive",
-            "exact_temporal_only", "exact_temporal_o6_prog", "skip_aware")
+            "exact_temporal_only", "exact_temporal_o6_prog", "skip_aware",
+            "o6_b3p", "o6_b3p_b2", "o6_b3p_a2", "night_unified")
 CUSTOM_VARIANTS = {}
 
 
@@ -184,6 +185,13 @@ def _solve(variant, nodes, edges, links, model, registers, max_ii, ra_timeout,
     if variant in CUSTOM_VARIANTS:
         return CUSTOM_VARIANTS[variant](nodes, edges, links, registers, model, max_ii,
                                         ra_timeout, temporal_checks, temporal_seconds, seed)
+    if variant in ("o6_b3p", "o6_b3p_b2", "o6_b3p_a2", "night_unified"):
+        from src.cgra_night_unified import solve_night_unified_min_ii
+        return solve_night_unified_min_ii(
+            nodes, edges, links, registers, min_ii=1, max_ii=max_ii,
+            ra_timeout_seconds=ra_timeout, wall_timeout=wall_timeout,
+            fallback="a2" if variant == "o6_b3p_a2" else "o6",
+            use_b2=variant in ("o6_b3p_b2", "night_unified"))
     from src.cgra_bt6_unified import FACTORIAL_MODES, MODES, solve_unified_min_ii
     if variant in (*MODES, *FACTORIAL_MODES):
         return solve_unified_min_ii(nodes, edges, links, registers, mode=variant,
@@ -355,6 +363,7 @@ def _parser():
                         "o6_b", "o6_a", "o6_c", "o6_ab", "o6_ac", "o6_bc", "o6_abc",
                         "o6_a2", "o6_b2", "o6_c2", "o6_b_b2", "o6_b2_c2",
                         "o6_a2_b", "o6_bound_only",
+                        "o6_b3p", "o6_b3p_b2", "o6_b3p_a2", "night_unified",
                         *(f"o6_factorial_{index:04b}" for index in range(16))), required=True)
     parser.add_argument("--model", choices=("A1", "A0"), default="A1")
     parser.add_argument("--register-count", type=int, default=4)
