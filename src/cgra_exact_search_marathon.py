@@ -155,7 +155,12 @@ def solve_exact_temporal_min_ii(
                     return {"status": STATUS_UNKNOWN, "minimum_ii": None,
                             "unresolved_ii": II, "mapping": None,
                             "temporal_checks": checks, "reason": "TEMPORAL_BUDGET"}
-                if not master.solve():
+                master_sat = master.solve()
+                if master_sat is None:
+                    return {"status": STATUS_UNKNOWN, "minimum_ii": None,
+                            "unresolved_ii": II, "mapping": None,
+                            "temporal_checks": checks, "reason": "TEMPORAL_SOLVER_UNKNOWN"}
+                if master_sat is False:
                     break
                 checks += 1
                 model = set(master.get_model())
@@ -187,7 +192,14 @@ def solve_exact_temporal_min_ii(
                         nxt, mode="adaptive", stats=c3, variant="O6",
                     ):
                         spatial.add_clause(clause)
-                    while spatial.solve():
+                    while True:
+                        spatial_sat = spatial.solve()
+                        if spatial_sat is None:
+                            return {"status": STATUS_UNKNOWN, "minimum_ii": None,
+                                    "unresolved_ii": II, "mapping": None,
+                                    "temporal_checks": checks, "reason": "SPATIAL_SOLVER_UNKNOWN"}
+                        if spatial_sat is False:
+                            break
                         chosen = get_selected_literals(spatial.get_model(), var_info, context.nodes)
                         mapping = decode_mapping(chosen, var_info, II, horizon)
                         if not validate_mapping(context.nodes, context.edges, context.connections, II, mapping)[0]:

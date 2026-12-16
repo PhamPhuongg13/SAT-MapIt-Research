@@ -195,7 +195,10 @@ def certify_unsat(clauses, assumptions=(), *, solver_name="g3"):
         from pysat.solvers import Solver
         proof_enabled = solver_name.lower() in ("cd15", "cd153", "cadical153", "cd19", "cd195", "cadical195")
         with Solver(name=solver_name, bootstrap_with=query, **({"with_proof": True} if proof_enabled else {})) as solver:
-            unsat = not solver.solve(assumptions=assumptions)
+            solved = solver.solve(assumptions=assumptions)
+            if solved is None:
+                return None
+            unsat = solved is False
             proof = solver.get_proof() if unsat and proof_enabled else None
     except ImportError:
         solver_name, unsat, proof = "python-dpll", not _sat(clauses, assumptions), None
