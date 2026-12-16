@@ -1,0 +1,21 @@
+{
+  "commit_sha": "a4939765f023bff1c69df8c6eeb477e229b8eec5",
+  "runs": {
+    "focused_exp_recovery_cont": {
+      "exit_code": 4,
+      "elapsed_s": 0.187,
+      "tail": "no tests ran in 0.00s\n\nERROR: file or directory not found: tests/minimum_ii/test_recovery_*.py"
+    },
+    "full_regression": {
+      "exit_code": 1,
+      "elapsed_s": 90.843,
+      "tail": "E       assert 448634880 is None\n\ntests/minimum_ii/test_recovery_wp16_19_runner.py:39: AssertionError\n=========================== short test summary info ============================\nFAILED docs/cgra_environment_setup/tests/test_runner.py::ProvenanceTests::test_cli_ignores_venv_startup_hook_that_fakes_passing_pytest\nFAILED docs/cgra_environment_setup/tests/test_runner.py::ProvenanceTests::test_cli_rejects_modified_binary_before_mapper_launch\nFAILED docs/overnight/g3/test_contract.py::ContractTests::test_inputs_and_archived_witness\nFAILED docs/overnight/g3/test_original_ra_contract.py::OriginalRAContractTests::test_all_42_legacy_artifacts_and_scope_checks\nFAILED tests/minimum_ii/test_exp_wp02_a1_runner.py::test_official_a1_runner_exports_independently_validated_witness[o6]\nFAILED tests/minimum_ii/test_exp_wp02_a1_runner.py::test_official_a1_runner_exports_independently_validated_witness[exact_temporal_o6]\nFAILED tests/minimum_ii/test_exp_wp02_a1_runner.py::test_official_a1_runner_exports_independently_validated_witness[adaptive]\nFAILED tests/minimum_ii/test_exp_wp02_a1_runner.py::test_official_a1_runner_exports_independently_validated_witness[skip_aware]\nFAILED tests/minimum_ii/test_recovery_wp12_15_diff_v3.py::test_differential_fuzz_v3_and_metamorphic_validation\nFAILED tests/minimum_ii/test_recovery_wp16_19_runner.py::test_schema_v2_metadata_and_legacy_v1_reading\n10 failed, 1287 passed, 8 skipped, 98 subtests passed in 90.62s (0:01:30)"
+    },
+    "wp24_scaling_bounded": {
+      "exit_code": -1,
+      "elapsed_s": 60.063,
+      "timeout": true,
+      "tail": "Command '['/home/phamvuphuong2008/CGRA-Research/environment/research/bin/python', '-m', 'pytest', '-q', '-p', 'no:cacheprovider', 'tests/minimum_ii/test_marathon_wp24_scaling.py']' timed out after 60 seconds"
+    }
+  }
+}

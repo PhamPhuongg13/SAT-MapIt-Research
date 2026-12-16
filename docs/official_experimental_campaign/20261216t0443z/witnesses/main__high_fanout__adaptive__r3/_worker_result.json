@@ -1,0 +1,50 @@
+{
+  "independent_validation": true,
+  "inner_time_seconds": 0.1563753660002476,
+  "minimum_ii": 3,
+  "python_tracemalloc_peak_bytes": 3745318,
+  "search_status": "PROVEN_FEASIBLE",
+  "solver_config": {
+    "max_ii": 30,
+    "model": "A1",
+    "portfolio_trace": {
+      "exact_status": "UNKNOWN",
+      "fallback": "o6_prog",
+      "fallback_path": "exact_temporal->o9_progressive_cegar->o6_progressive",
+      "phase": "fallback",
+      "requested_algorithm": "adaptive",
+      "selected": "o19_o6prog",
+      "selected_algorithm": "o19_o6prog",
+      "solver_status": "PROVEN_FEASIBLE",
+      "stop_reason": "PROVEN_FEASIBLE",
+      "structural_features": {
+        "edge_count": 11,
+        "edge_density": 0.08333333333333333,
+        "estimated_cnf_size": 368,
+        "estimated_horizon": 2,
+        "estimated_placements": 192,
+        "max_fanout": 11,
+        "mean_fanout": 0.9166666666666666,
+        "node_count": 12,
+        "recurrence_density": 0.0,
+        "start_ii": 1,
+        "temporal_slack": 0
+      },
+      "temporal_checks": 4,
+      "temporal_prepass_skipped": false,
+      "temporal_unresolved_ii": 2,
+      "unresolved_ii": 2,
+      "winning_algorithm": "o6_progressive"
+    },
+    "ra_timeout_seconds": 5.0,
+    "register_count": 4,
+    "temporal_budget_assignments": 4,
+    "temporal_budget_seconds": 2.0,
+    "variant": "adaptive"
+  },
+  "solver_seed_applied": false,
+  "validator_exit_code": 0,
+  "validator_stderr": "",
+  "validator_stdout": "{\"checked_edge_channels\": 11, \"checked_ir_producers\": 0, \"ii\": 3, \"status\": \"VALID_M_ABSTRACT_RA_WITNESS\"}\n",
+  "witness_artifact": "/home/phamvuphuong2008/CGRA-Research/SAT-MapIt-Research/docs/official_experimental_campaign/20261216t0443z/witnesses/main__high_fanout__adaptive__r3/witness.json"
+}

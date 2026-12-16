@@ -1,0 +1,50 @@
+{
+  "independent_validation": true,
+  "inner_time_seconds": 5.873925975999555,
+  "minimum_ii": 8,
+  "python_tracemalloc_peak_bytes": 10449120,
+  "search_status": "PROVEN_FEASIBLE",
+  "solver_config": {
+    "max_ii": 30,
+    "model": "A1",
+    "portfolio_trace": {
+      "exact_status": "UNKNOWN",
+      "fallback": "o6",
+      "fallback_path": "exact_temporal->o6_eager",
+      "phase": "fallback",
+      "requested_algorithm": "adaptive",
+      "selected": "o6",
+      "selected_algorithm": "o6",
+      "solver_status": "PROVEN_FEASIBLE",
+      "stop_reason": "PROVEN_FEASIBLE",
+      "structural_features": {
+        "edge_count": 36,
+        "edge_density": 0.06521739130434782,
+        "estimated_cnf_size": 3840,
+        "estimated_horizon": 2,
+        "estimated_placements": 1536,
+        "max_fanout": 6,
+        "mean_fanout": 1.5,
+        "node_count": 24,
+        "recurrence_density": 0.0,
+        "start_ii": 1,
+        "temporal_slack": 0
+      },
+      "temporal_checks": 3,
+      "temporal_prepass_skipped": false,
+      "temporal_unresolved_ii": 2,
+      "unresolved_ii": 2,
+      "winning_algorithm": "o6_eager"
+    },
+    "ra_timeout_seconds": 5.0,
+    "register_count": 4,
+    "temporal_budget_assignments": 4,
+    "temporal_budget_seconds": 2.0,
+    "variant": "adaptive"
+  },
+  "solver_seed_applied": false,
+  "validator_exit_code": 0,
+  "validator_stderr": "",
+  "validator_stdout": "{\"checked_edge_channels\": 36, \"checked_ir_producers\": 2, \"ii\": 8, \"status\": \"VALID_M_ABSTRACT_RA_WITNESS\"}\n",
+  "witness_artifact": "/home/phamvuphuong2008/CGRA-Research/SAT-MapIt-Research/docs/official_experimental_campaign/20261216t0443z/witnesses/scalability__long_preservation-24__adaptive__r1/witness.json"
+}

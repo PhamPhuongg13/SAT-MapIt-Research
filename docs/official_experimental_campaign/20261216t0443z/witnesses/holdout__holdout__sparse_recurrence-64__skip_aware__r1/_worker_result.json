@@ -1,0 +1,50 @@
+{
+  "independent_validation": false,
+  "inner_time_seconds": 0.1114817090001452,
+  "minimum_ii": null,
+  "python_tracemalloc_peak_bytes": 3462391,
+  "search_status": "SEARCH_LIMIT_REACHED",
+  "solver_config": {
+    "max_ii": 30,
+    "model": "A1",
+    "portfolio_trace": {
+      "exact_status": "SKIPPED",
+      "fallback": "o6",
+      "fallback_path": "exact_temporal->o6_eager",
+      "phase": "fallback",
+      "requested_algorithm": "skip_aware",
+      "selected": "o6",
+      "selected_algorithm": "o6",
+      "solver_status": "SEARCH_LIMIT_REACHED",
+      "stop_reason": "SEARCH_LIMIT_REACHED",
+      "structural_features": {
+        "edge_count": 64,
+        "edge_density": 0.015873015873015872,
+        "estimated_cnf_size": 8192,
+        "estimated_horizon": 64,
+        "estimated_placements": 4096,
+        "max_fanout": 1,
+        "mean_fanout": 1.0,
+        "node_count": 64,
+        "recurrence_density": 0.015625,
+        "start_ii": 64,
+        "temporal_slack": 0
+      },
+      "temporal_checks": 0,
+      "temporal_prepass_skipped": true,
+      "temporal_unresolved_ii": null,
+      "unresolved_ii": null,
+      "winning_algorithm": "o6_eager"
+    },
+    "ra_timeout_seconds": 5.0,
+    "register_count": 4,
+    "temporal_budget_assignments": 4,
+    "temporal_budget_seconds": 2.0,
+    "variant": "skip_aware"
+  },
+  "solver_seed_applied": false,
+  "validator_exit_code": null,
+  "validator_stderr": "",
+  "validator_stdout": "",
+  "witness_artifact": null
+}

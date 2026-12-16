@@ -1,0 +1,22 @@
+{
+  "independent_validation": true,
+  "inner_time_seconds": 5.981902004999938,
+  "minimum_ii": 8,
+  "python_tracemalloc_peak_bytes": 12713703,
+  "search_status": "PROVEN_FEASIBLE",
+  "solver_config": {
+    "max_ii": 30,
+    "model": "A1",
+    "portfolio_trace": null,
+    "ra_timeout_seconds": 5.0,
+    "register_count": 4,
+    "temporal_budget_assignments": 4,
+    "temporal_budget_seconds": 2.0,
+    "variant": "o9"
+  },
+  "solver_seed_applied": false,
+  "validator_exit_code": 0,
+  "validator_stderr": "",
+  "validator_stdout": "{\"checked_edge_channels\": 36, \"checked_ir_producers\": 2, \"ii\": 8, \"status\": \"VALID_M_ABSTRACT_RA_WITNESS\"}\n",
+  "witness_artifact": "/home/phamvuphuong2008/CGRA-Research/SAT-MapIt-Research/docs/official_experimental_campaign/20261216t0443z/witnesses/scalability__long_preservation-24__o9__r1/witness.json"
+}

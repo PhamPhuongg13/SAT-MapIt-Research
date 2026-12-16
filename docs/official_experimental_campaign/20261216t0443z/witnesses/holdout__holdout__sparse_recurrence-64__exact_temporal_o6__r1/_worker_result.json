@@ -1,0 +1,22 @@
+{
+  "independent_validation": false,
+  "inner_time_seconds": 0.08013632000074722,
+  "minimum_ii": null,
+  "python_tracemalloc_peak_bytes": 3313927,
+  "search_status": "SEARCH_LIMIT_REACHED",
+  "solver_config": {
+    "max_ii": 30,
+    "model": "A1",
+    "portfolio_trace": null,
+    "ra_timeout_seconds": 5.0,
+    "register_count": 4,
+    "temporal_budget_assignments": 4,
+    "temporal_budget_seconds": 2.0,
+    "variant": "exact_temporal_o6"
+  },
+  "solver_seed_applied": false,
+  "validator_exit_code": null,
+  "validator_stderr": "",
+  "validator_stdout": "",
+  "witness_artifact": null
+}

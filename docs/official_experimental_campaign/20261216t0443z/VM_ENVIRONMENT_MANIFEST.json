@@ -1,0 +1,26 @@
+{
+  "recorded_at_utc": "2026-12-16T06:33:50.556970+00:00",
+  "campaign_dir": "/home/phamvuphuong2008/CGRA-Research/SAT-MapIt-Research/docs/official_experimental_campaign/20261216t0443z",
+  "commit_sha": "e270b152db74217e38e37c61386dcf8382931a7b",
+  "dirty_worktree": true,
+  "system": "Linux",
+  "release": "6.8.0-1077-gcp",
+  "machine": "x86_64",
+  "processor": "x86_64",
+  "cpu_count": 8,
+  "python": "3.10.12 (main, Dec  2 2026, 15:13:05) [GCC 11.4.0]",
+  "taskset_available": true,
+  "systemd_run_available": true,
+  "isolation_policy": {
+    "cpu_affinity": "CPU 0",
+    "memory_cap_bytes": 8589934592,
+    "workers": 1
+  },
+  "isolation_status": "per-trial requests summarized; see raw JSONL for each trial",
+  "runner_module_available": true,
+  "trial_isolation_status": {
+    "trials": 15,
+    "cpu0_applied": 15,
+    "cgroup_8g_requested": 0
+  }
+}
