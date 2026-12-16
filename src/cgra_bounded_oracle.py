@@ -5,10 +5,13 @@ search that exhausts its assignment budget returns ``BOUNDED_UNRESOLVED``.
 """
 
 from itertools import combinations
+from math import isfinite
+from time import monotonic
 
 
 BOUNDED_UNRESOLVED = "BOUNDED_UNRESOLVED"
 DEFAULT_SEARCH_BUDGET = 1_000_000
+DEFAULT_WALL_CLOCK_BUDGET = 10.0
 
 
 def _colorable(graph, count):
@@ -59,14 +62,8 @@ def _register_feasible(edges, ii, mapping, register_count):
     return True
 
 
-def _time_domains(nodes, edges, ii):
-    """Bound each node's offset from a component root by simple paths.
-
-    For every edge u->v with iteration distance d, legal schedules require
-    1-d*II <= t_v-t_u <= (1-d)*II. Summing these bounds along simple paths
-    bounds all relative times. A component root can be shifted into [0, II)
-    because a whole-component II shift preserves phases and every constraint.
-    """
+def _time_domains(nodes, edges, ii, tick):
+    """Return complete finite absolute-time domains, None if infeasible."""
     adjacency = {node: [] for node in nodes}
     for u, v, distance in edges:
         lo, hi = 1 - distance * ii, (1 - distance) * ii
@@ -85,27 +82,40 @@ def _time_domains(nodes, edges, ii):
                     component.add(v)
                     stack.append(v)
         remaining -= component
-        bounds = {node: [0, 0] for node in component}
-        seen = {root}
+        # Difference constraints give tighter bounds in polynomial time:
+        # dist(root,v) bounds t[v]-t[root] above; -dist(v,root) bounds it below.
+        def shortest(start, reverse=False):
+            distance = {start: 0}
+            arcs = [(u, v, hi) for u in component for v, _, hi in adjacency[u]]
+            if reverse:
+                arcs = [(v, u, weight) for u, v, weight in arcs]
+            for _ in range(len(component) - 1):
+                changed = False
+                for u, v, weight in arcs:
+                    tick()
+                    if u in distance and distance.get(v, float("inf")) > distance[u] + weight:
+                        distance[v] = distance[u] + weight
+                        changed = True
+                if not changed:
+                    break
+            for u, v, weight in arcs:
+                tick()
+                if u in distance and distance.get(v, float("inf")) > distance[u] + weight:
+                    return None
+            return distance
 
-        def walk(u, lo, hi):
-            for v, edge_lo, edge_hi in adjacency[u]:
-                if v in component and v not in seen:
-                    next_lo, next_hi = lo + edge_lo, hi + edge_hi
-                    bounds[v][0] = min(bounds[v][0], next_lo)
-                    bounds[v][1] = max(bounds[v][1], next_hi)
-                    seen.add(v)
-                    walk(v, next_lo, next_hi)
-                    seen.remove(v)
-
-        walk(root, 0, 0)
+        upper = shortest(root)
+        lower_reverse = shortest(root, reverse=True)
+        if upper is None or lower_reverse is None:
+            return None
         domains[root] = range(ii)
         for node in component - {root}:
-            domains[node] = range(bounds[node][0], bounds[node][1] + 1)
+            lo, hi = -lower_reverse[node], upper[node]
+            domains[node] = range(lo, ii + hi)
     return domains
 
 
-def _search(nodes, edges, connections, ii, accept, search_budget):
+def _search(nodes, edges, connections, ii, accept, search_budget, wall_clock_budget):
     nodes, edges = tuple(nodes), tuple(edges)
     if len(set(nodes)) != len(nodes) or any(
         u not in nodes or v not in nodes or type(d) is not int or d < 0
@@ -117,11 +127,26 @@ def _search(nodes, edges, connections, ii, accept, search_budget):
     pes = tuple(sorted(connections))
     if len(nodes) > len(pes) * ii:
         return None
-    domains, mapping, used = _time_domains(nodes, edges, ii), {}, set()
+    deadline = monotonic() + wall_clock_budget
     explored = 0
+
+    def tick():
+        nonlocal explored
+        explored += 1
+        if explored > search_budget or monotonic() >= deadline:
+            raise _SearchExhausted
+
+    try:
+        domains = _time_domains(nodes, edges, ii, tick)
+    except _SearchExhausted:
+        return BOUNDED_UNRESOLVED
+    if domains is None:
+        return None
+    mapping, used = {}, set()
 
     def valid_edges():
         for u, v, distance in edges:
+            tick()
             if u not in mapping or v not in mapping:
                 continue
             up, ut = mapping[u]
@@ -134,12 +159,10 @@ def _search(nodes, edges, connections, ii, accept, search_budget):
         return True
 
     def visit(index):
-        nonlocal explored
-        explored += 1
-        if explored > search_budget:
-            return BOUNDED_UNRESOLVED
+        tick()
         if index == len(nodes):
             for u, v, distance in edges:
+                tick()
                 pe, start = mapping[u]
                 dest_pe, dest_time = mapping[v]
                 delay = dest_time + distance * ii - start
@@ -149,10 +172,12 @@ def _search(nodes, edges, connections, ii, accept, search_budget):
                     for other, (op, time) in mapping.items()
                 ):
                     return None
+            tick()
             return dict(mapping) if accept(edges, ii, mapping) else None
         node = nodes[index]
         for pe in pes:
             for time in domains[node]:
+                tick()
                 slot = (pe, time % ii)
                 if slot in used:
                     continue
@@ -166,20 +191,30 @@ def _search(nodes, edges, connections, ii, accept, search_budget):
                 del mapping[node]
         return None
 
-    return visit(0)
+    try:
+        return visit(0)
+    except _SearchExhausted:
+        return BOUNDED_UNRESOLVED
+
+
+class _SearchExhausted(Exception):
+    pass
 
 
 def _always(edges, ii, mapping):
     return True
 
 
-def placement_witness(nodes, edges, connections, ii, *, search_budget=DEFAULT_SEARCH_BUDGET):
+def placement_witness(nodes, edges, connections, ii, *, search_budget=DEFAULT_SEARCH_BUDGET,
+                      wall_clock_budget=DEFAULT_WALL_CLOCK_BUDGET):
     """Return an A0 placement, ``None`` if infeasible, or unresolved sentinel."""
     if type(ii) is not int or ii < 1:
         raise ValueError("expected positive II")
     if type(search_budget) is not int or search_budget < 1:
         raise ValueError("search_budget must be a positive integer")
-    return _search(nodes, edges, connections, ii, _always, search_budget)
+    if type(wall_clock_budget) not in (int, float) or not isfinite(wall_clock_budget) or wall_clock_budget <= 0:
+        raise ValueError("wall_clock_budget must be positive")
+    return _search(nodes, edges, connections, ii, _always, search_budget, wall_clock_budget)
 
 
 def register_feasible(edges, ii, mapping, registers):
@@ -190,26 +225,38 @@ def register_feasible(edges, ii, mapping, registers):
 
 
 def fixed_ii_witness(nodes, edges, connections, ii, *, model="A0", registers=None,
-                     search_budget=DEFAULT_SEARCH_BUDGET):
+                     search_budget=DEFAULT_SEARCH_BUDGET,
+                     wall_clock_budget=DEFAULT_WALL_CLOCK_BUDGET):
     """Return a legal assignment, ``None`` if infeasible, or unresolved sentinel."""
     if type(ii) is not int or ii < 1 or model not in ("A0", "A1"):
         raise ValueError("expected positive II and model A0 or A1")
     if type(search_budget) is not int or search_budget < 1:
         raise ValueError("search_budget must be a positive integer")
+    if type(wall_clock_budget) not in (int, float) or not isfinite(wall_clock_budget) or wall_clock_budget <= 0:
+        raise ValueError("wall_clock_budget must be positive")
     if model == "A1" and (type(registers) is not int or registers < 0):
         raise ValueError("A1 requires a non-negative register count")
     accept = _always if model == "A0" else lambda e, i, m: _register_feasible(e, i, m, registers)
-    return _search(nodes, edges, connections, ii, accept, search_budget)
+    return _search(nodes, edges, connections, ii, accept, search_budget, wall_clock_budget)
 
 
 def minimum_ii_oracle(nodes, edges, connections, *, model="A0", registers=None, max_ii=4,
-                      search_budget=DEFAULT_SEARCH_BUDGET):
+                      search_budget=DEFAULT_SEARCH_BUDGET,
+                      wall_clock_budget=DEFAULT_WALL_CLOCK_BUDGET):
     """Return least feasible II, ``None`` if disproven through max_ii, or unresolved."""
     if type(max_ii) is not int or max_ii < 1:
         raise ValueError("max_ii must be a positive integer")
+    if type(wall_clock_budget) not in (int, float) or not isfinite(wall_clock_budget) or wall_clock_budget <= 0:
+        raise ValueError("wall_clock_budget must be positive and finite")
+    nodes, edges = tuple(nodes), tuple(edges)
+    deadline = monotonic() + wall_clock_budget
     for ii in range(1, max_ii + 1):
+        remaining = deadline - monotonic()
+        if remaining <= 0:
+            return BOUNDED_UNRESOLVED
         result = fixed_ii_witness(nodes, edges, connections, ii, model=model,
-                                  registers=registers, search_budget=search_budget)
+                                  registers=registers, search_budget=search_budget,
+                                  wall_clock_budget=remaining)
         if result == BOUNDED_UNRESOLVED:
             return BOUNDED_UNRESOLVED
         if result is not None:
