@@ -1,0 +1,85 @@
+{
+  "work_package": "REC-WP06-10",
+  "branch": "rec/wp06-10",
+  "baseline_commit": "26c37659e786593f01fe92df20bf7fcd0fade868",
+  "initial_current_commit": "c78eaf3789b1d79477367fc39b5cc01fedc229c6",
+  "recovery_commit": "2031bd4dc3a3b1aee651f2dbf3d5c9a5b4447901",
+  "pytest_command": "/Users/vuphuongpham/Desktop/SAT-MapIt-Research/.venv/bin/python -m pytest -q --ignore=tests/minimum_ii/test_marathon_wp24_scaling.py",
+  "excluded_test": "tests/minimum_ii/test_marathon_wp24_scaling.py",
+  "baseline_results": {
+    "test_cases": 1228,
+    "passed": 1137,
+    "failed": 84,
+    "skipped": 7,
+    "subtests_passed": 98
+  },
+  "initial_current_results": {
+    "test_cases": 1270,
+    "passed": 1179,
+    "failed": 84,
+    "skipped": 7,
+    "subtests_passed": 98
+  },
+  "final_current_results": {
+    "test_cases": 1270,
+    "passed": 1252,
+    "failed": 2,
+    "skipped": 16,
+    "subtests_passed": 98
+  },
+  "initial_failures_triaged": 84,
+  "groups": {
+    "O8": {
+      "baseline_failed": 31,
+      "current_passed": 31,
+      "current_failed": 0,
+      "current_skipped": 0
+    },
+    "O7/O11": {
+      "baseline_failed": 30,
+      "current_passed": 30,
+      "current_failed": 0,
+      "current_skipped": 0
+    },
+    "Environment runner": {
+      "baseline_failed": 9,
+      "current_passed": 0,
+      "current_failed": 0,
+      "current_skipped": 9
+    },
+    "RA counterexamples": {
+      "baseline_failed": 7,
+      "current_passed": 7,
+      "current_failed": 0,
+      "current_skipped": 0
+    },
+    "O12": {
+      "baseline_failed": 4,
+      "current_passed": 4,
+      "current_failed": 0,
+      "current_skipped": 0
+    },
+    "Archived g3": {
+      "baseline_failed": 2,
+      "current_passed": 0,
+      "current_failed": 2,
+      "current_skipped": 0
+    },
+    "Backend reporting": {
+      "baseline_failed": 1,
+      "current_passed": 1,
+      "current_failed": 0,
+      "current_skipped": 0
+    }
+  },
+  "remaining_failed_test_ids": [
+    "docs/overnight/g3/test_contract.py::ContractTests::test_inputs_and_archived_witness",
+    "docs/overnight/g3/test_original_ra_contract.py::OriginalRAContractTests::test_all_42_legacy_artifacts_and_scope_checks"
+  ],
+  "notes": [
+    "Baseline and initial current runs had the same 84 failing test IDs.",
+    "Final Linux-specific environment runner tests are explicitly skipped on macOS; no Linux data was fabricated.",
+    "The two archived g3 mismatches remain untouched because their pinned upstream-lite checkout is absent.",
+    "Official register-allocation comparisons are conditional on SAT_MAPIT_OFFICIAL_DIR resolving to the pinned upstream commit; local independent checks still run."
+  ]
+}
