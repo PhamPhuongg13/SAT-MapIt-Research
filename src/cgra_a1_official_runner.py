@@ -178,12 +178,18 @@ def _solve_temporal_only(nodes, edges, links, registers, max_ii, ra_timeout,
 
 
 def _solve(variant, nodes, edges, links, model, registers, max_ii, ra_timeout,
-           temporal_checks, temporal_seconds, seed):
+           temporal_checks, temporal_seconds, seed, wall_timeout=30.0):
     registers = registers if model == "A1" else None
     kwargs = {"min_ii": 1, "max_ii": max_ii, "ra_timeout_seconds": ra_timeout}
     if variant in CUSTOM_VARIANTS:
         return CUSTOM_VARIANTS[variant](nodes, edges, links, registers, model, max_ii,
                                         ra_timeout, temporal_checks, temporal_seconds, seed)
+    from src.cgra_bt6_unified import FACTORIAL_MODES, MODES, solve_unified_min_ii
+    if variant in (*MODES, *FACTORIAL_MODES):
+        return solve_unified_min_ii(nodes, edges, links, registers, mode=variant,
+                                    min_ii=1, max_ii=max_ii,
+                                    ra_timeout_seconds=ra_timeout,
+                                    wall_timeout=wall_timeout)
     if variant.startswith("o6_"):
         from src.cgra_bt_unified import solve_unified_min_ii
         directions = variant.removeprefix("o6_").upper()
@@ -246,7 +252,7 @@ def _worker(args):
     started = time.perf_counter()
     result = _solve(args.variant, nodes, edges, links, args.model, args.register_count,
                     args.max_ii, args.ra_timeout, args.temporal_budget_assignments,
-                    args.temporal_budget_seconds, args.seed)
+                    args.temporal_budget_seconds, args.seed, args.wall_timeout)
     elapsed = time.perf_counter() - started
     _, peak = tracemalloc.get_traced_memory()
     tracemalloc.stop()
@@ -341,7 +347,10 @@ def _parser():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--input-json", type=Path, required=True)
     parser.add_argument("--variant", choices=(*VARIANTS, *CUSTOM_VARIANTS,
-                        "o6_b", "o6_a", "o6_c", "o6_ab", "o6_ac", "o6_bc", "o6_abc"), required=True)
+                        "o6_b", "o6_a", "o6_c", "o6_ab", "o6_ac", "o6_bc", "o6_abc",
+                        "o6_a2", "o6_b2", "o6_c2", "o6_b_b2", "o6_b2_c2",
+                        "o6_a2_b", "o6_bound_only",
+                        *(f"o6_factorial_{index:04b}" for index in range(16))), required=True)
     parser.add_argument("--model", choices=("A1", "A0"), default="A1")
     parser.add_argument("--register-count", type=int, default=4)
     parser.add_argument("--max-ii", type=int, default=30)

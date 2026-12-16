@@ -15,7 +15,9 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 AUTHOR_BENCHMARKS = Path("/private/tmp/stage6-sat-mapit-original/benchmarks")
 KERNELS = ("BitCount", "GSM", "ReverseBits", "SHA1", "SHA2", "StringSearch", "sqrt")
-FACTORIAL_VARIANTS = ("o6", "o6_a", "o6_b", "o6_c", "o6_ab", "o6_ac", "o6_bc", "o6_abc")
+FACTORIAL_VARIANTS = tuple(f"o6_factorial_{index:04b}" for index in range(16))
+GENERALIZED_VARIANTS = ("o6", "o6_b", "o6_a2", "o6_b2", "o6_c2", "o6_b_b2",
+                        "o6_b2_c2", "o6_a2_b", "o6_bound_only")
 
 
 def author_kernel(name, root):
@@ -30,12 +32,51 @@ def author_kernel(name, root):
         if fields:
             nodes.append(int(fields[0]))
     edges = []
+    seen_edges = set()
     for line in (directory / f"{prefix}_edges").read_text().splitlines():
         fields = line.split()
         if len(fields) >= 3:
-            edges.append([int(fields[0]), int(fields[1]), int(fields[2])])
+            edge = (int(fields[0]), int(fields[1]), int(fields[2]))
+            if edge not in seen_edges:
+                edges.append(list(edge))
+                seen_edges.add(edge)
     return {"case_id": name, "nodes": nodes, "edges": edges,
             "architecture": {"rows": 4, "cols": 4}}
+
+
+def generalized_cases(root):
+    cases = [author_kernel(name, root) for name in KERNELS]
+    cases.extend([
+        {"case_id": "pure_star_high_fanout", "nodes": list(range(12)), "edges": [[0, v, 0] for v in range(1, 12)], "architecture": {"rows": 4, "cols": 4}},
+        {"case_id": "pure_star_high_fanout_24", "nodes": list(range(24)), "edges": [[0, v, 0] for v in range(1, 24)], "architecture": {"rows": 4, "cols": 4}},
+        {"case_id": "near_star", "nodes": list(range(24)), "edges": [[0, v, 0] for v in range(1, 18)] + [[v, v + 1, 0] for v in range(18, 23)], "architecture": {"rows": 4, "cols": 4}},
+        {"case_id": "multiple_hubs", "nodes": list(range(12)), "edges": [[0, v, 0] for v in (2, 3, 4, 5, 6)] + [[1, v, 0] for v in (3, 4, 7, 8, 9)], "architecture": {"rows": 4, "cols": 4}},
+        {"case_id": "shared_consumers", "nodes": list(range(8)), "edges": [[0, v, 0] for v in (2, 3, 4, 5)] + [[1, v, 0] for v in (3, 4, 6, 7)], "architecture": {"rows": 4, "cols": 4}},
+        {"case_id": "high_fanout_scc", "nodes": list(range(8)), "edges": [[0, v, 0] for v in range(1, 7)] + [[6, 7, 0], [7, 0, 1]], "architecture": {"rows": 4, "cols": 4}},
+        {"case_id": "loop_carried", "nodes": list(range(6)), "edges": [[i, i + 1, 0] for i in range(5)] + [[5, 0, 1]], "architecture": {"rows": 4, "cols": 4}},
+        {"case_id": "register_pressure", "nodes": list(range(10)), "edges": [[0, i, 0] for i in range(1, 7)] + [[i, 7, 0] for i in range(1, 7)] + [[7, 8, 0], [8, 9, 0]], "architecture": {"rows": 4, "cols": 4}},
+    ])
+    mesh = {p: set() for p in range(16)}
+    king = {p: set() for p in range(16)}
+    for r in range(4):
+        for c in range(4):
+            p = 4 * r + c
+            for dr in (-1, 0, 1):
+                for dc in (-1, 0, 1):
+                    rr, cc = r + dr, c + dc
+                    if (dr or dc) and 0 <= rr < 4 and 0 <= cc < 4:
+                        king[p].add(4 * rr + cc)
+                        if abs(dr) + abs(dc) == 1:
+                            mesh[p].add(4 * rr + cc)
+    for name, links in (("mesh", mesh), ("king", king)):
+        cases.append({"case_id": f"topology_{name}", "nodes": list(range(12)),
+                      "edges": [[0, v, 0] for v in range(1, 12)],
+                      "connections": {str(k): sorted(v) for k, v in links.items()},
+                      "architecture": {"rows": 4, "cols": 4}})
+    cases.append({"case_id": "topology_torus", "nodes": list(range(12)),
+                  "edges": [[0, v, 0] for v in range(1, 12)],
+                  "architecture": {"rows": 4, "cols": 4}})
+    return cases
 
 
 def _run_trial(payload, case, variant, repetition, args, outdir):
@@ -63,7 +104,9 @@ def _run_trial(payload, case, variant, repetition, args, outdir):
         record = json.loads(record_path.read_text()) if record_path.exists() else {}
         return {
             "trial_id": f"{case}:{variant}:r{repetition}", "case_id": case,
-            "variant": variant, "repetition": repetition, "status": record.get("search_status", "timeout" if timeout_reason else "worker_error"),
+            "variant": variant, "repetition": repetition,
+            "status": record.get("search_status") or
+                ("timeout" if timeout_reason or record.get("timeout_reason") else "worker_error"),
             "solver_reported_minimum_ii": record.get("solver_reported_minimum_ii", record.get("minimum_ii")),
             "independently_certified_minimum_ii": record.get("independently_certified_minimum_ii"),
             "independent_validation": record.get("independent_validation", False),
@@ -98,9 +141,53 @@ def main(argv=None):
     parser.add_argument("--register-count", type=int, choices=(4, 10), default=4)
     parser.add_argument("--output-prefix", type=Path, default=Path("bt_wp06_benchmark"))
     parser.add_argument("--smoke", action="store_true", help="run one tiny local end-to-end trial")
+    parser.add_argument("--generalized", action="store_true", help="run the bounded WP06 cohort")
     args = parser.parse_args(argv)
     if args.repetitions < 1:
         parser.error("--repetitions must be positive")
+    if args.generalized:
+        cases = generalized_cases(args.benchmark_root)
+        args.timeout = min(args.timeout, 2.0)
+        args.max_ii = min(args.max_ii, 12)
+        factorial_cases = {"BitCount", "SHA2", "pure_star_high_fanout_24",
+                           "high_fanout_scc", "register_pressure", "topology_mesh"}
+        rows = []
+        for payload in cases:
+            case = payload["case_id"]
+            variants = list(GENERALIZED_VARIANTS)
+            if case in factorial_cases:
+                variants.extend(FACTORIAL_VARIANTS)
+            for variant in variants:
+                rows.append(_run_trial(payload, case, variant, 1, args,
+                                       args.output_prefix.parent))
+        sha = subprocess.run(["git", "rev-parse", "HEAD"], cwd=ROOT,
+                             capture_output=True, text=True, check=True).stdout.strip()
+        artifact = {
+            "schema_version": 1, "pinned_sha": sha, "branch": "bt6/wp05-07",
+            "python": sys.executable, "scope": "bounded matched local evaluation; no cloud VM",
+            "configuration": {"per_run_cap_seconds": args.timeout,
+                              "max_ii": args.max_ii, "register_count": args.register_count,
+                              "seed": args.seed, "repetitions": 1},
+            "cases": [{"case_id": p["case_id"], "nodes": len(p["nodes"]),
+                       "edges": len(p["edges"]),
+                       "topology": "custom" if "connections" in p else "4x4 torus"}
+                      for p in cases],
+            "factorial_design": {"factors": ["A2 conflict learning", "B lower bound/direct construction",
+                                               "B2 domain propagation", "C2 certified lower bound"],
+                                 "variants": list(FACTORIAL_VARIANTS),
+                                 "cases": sorted(factorial_cases)},
+            "trials": rows,
+            "summary": {"trial_count": len(rows),
+                        "independently_validated_witnesses": sum(r["independent_validation"] for r in rows),
+                        "invalid_witnesses": sum(bool(r["witness_sha256"] and not r["independent_validation"]) for r in rows),
+                        "statuses": {s: sum(r["status"] == s for r in rows)
+                                     for s in sorted({r["status"] for r in rows})}},
+        }
+        output = args.output_prefix.with_suffix(".json")
+        output.parent.mkdir(parents=True, exist_ok=True)
+        output.write_text(json.dumps(artifact, sort_keys=True, indent=2) + "\n")
+        print(json.dumps({"trials": len(rows), "artifact": str(output)}, sort_keys=True))
+        return 0 if artifact["summary"]["invalid_witnesses"] == 0 else 2
     if args.smoke:
         payload = {"case_id": "smoke-two-node", "nodes": [0, 1], "edges": [[0, 1, 0]],
                    "architecture": {"rows": 4, "cols": 4}}
