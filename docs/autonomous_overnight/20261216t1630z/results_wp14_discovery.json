@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "work_package": "NIGHT-WP14",
+  "direction": "E",
+  "base_commit": "c7c30e2d705bdf12d350fd6862102ee7a270e0f4",
+  "branch": "night/wp14-discovery",
+  "status": "PARTIAL_H1_UNRESOLVED",
+  "route": {
+    "rule": "skip B3-P; if edge_count >= node_count run exact O6, otherwise run B2 then exact O6",
+    "soundness": "B2 is necessary-condition pruning; all surviving II values are decided by exact O6; B3-P non-success is never treated as infeasibility"
+  },
+  "near_star_profile": {
+    "input": "docs/autonomous_overnight/20261216t1630z/inputs/near_star-24.json",
+    "structure": {"nodes": 24, "edges": 22, "hub_fanout": 17, "disconnected_chain_nodes": 6, "isolated_nodes": 1},
+    "b2_by_ii": [
+      {"ii": 1, "seconds": 0.003, "removed_literals": 16, "empty": true},
+      {"ii": 2, "seconds": 0.019, "removed_literals": 16, "empty": true},
+      {"ii": 3, "seconds": 0.050, "removed_literals": 16, "empty": true},
+      {"ii": 4, "seconds": 0.097, "removed_literals": 16, "empty": true},
+      {"ii": 5, "seconds": 0.147, "removed_literals": 0, "empty": false},
+      {"ii": 6, "seconds": 0.212, "removed_literals": 0, "empty": false},
+      {"ii": 7, "seconds": 0.280, "removed_literals": 0, "empty": false},
+      {"ii": 8, "seconds": 0.349, "removed_literals": 0, "empty": false},
+      {"ii": 9, "seconds": 0.440, "removed_literals": 0, "empty": false},
+      {"ii": 10, "seconds": 0.557, "removed_literals": 0, "empty": false},
+      {"ii": 11, "seconds": 0.654, "removed_literals": 0, "empty": false},
+      {"ii": 12, "seconds": 0.780, "removed_literals": 0, "empty": false}
+    ],
+    "direction_e_local": {"status": "UNKNOWN_TIMEOUT", "wall_timeout_seconds": 8, "minimum_ii": null},
+    "pilot_linux_rep1": {
+      "o6": {"status": "WALL_TIMEOUT", "wall_seconds": 15.022},
+      "o6_b": {"status": "WALL_TIMEOUT", "wall_seconds": 15.022},
+      "o6_b3p": {"status": "WALL_TIMEOUT", "wall_seconds": 15.029},
+      "night_unified": {"status": "WALL_TIMEOUT", "wall_seconds": 15.022}
+    }
+  },
+  "local_direction_e_trials": [
+    {"case": "long_preservation-24", "route": "direct_o6", "status": "PROVEN_FEASIBLE", "minimum_ii": 8, "inner_seconds": 3.8174, "wall_seconds": 3.9290, "independent_validation": true, "validator_status": "VALID_M_ABSTRACT_RA_WITNESS"},
+    {"case": "scale_24", "route": "direct_o6", "status": "PROVEN_FEASIBLE", "minimum_ii": 9, "inner_seconds": 5.1117, "wall_seconds": 5.2138, "independent_validation": true, "validator_status": "VALID_M_ABSTRACT_RA_WITNESS"},
+    {"case": "near_star-24", "route": "b2_then_o6", "status": "UNKNOWN_TIMEOUT", "wall_timeout_seconds": 8, "minimum_ii": null}
+  ],
+  "pilot_linux_rep1_baselines": {
+    "near_star-24": {"o6": "timeout_15s", "o6_b": "timeout_15s", "o6_b3p": "timeout_15s", "night_unified": "timeout_15s"},
+    "high_fanout-24": {"o6": "timeout_15s", "o6_b3p_seconds": 0.2681, "night_unified_seconds": 0.2680, "o6_b_seconds": 0.0449, "minimum_ii": 6},
+    "long_preservation-24": {"o6_seconds": 3.5729, "o6_b3p_seconds": 7.4010, "night_unified": "timeout_15s", "minimum_ii": 8},
+    "scale_24": {"o6_seconds": 3.7844, "o6_b3p_seconds": 7.0319, "night_unified_seconds": 7.0475, "minimum_ii": 9},
+    "sha11": {"o6_seconds": 0.9372, "o6_b3p_seconds": 1.4470, "night_unified_seconds": 1.4597, "minimum_ii": 8},
+    "long_pres_16": {"o6_seconds": 0.1528, "o6_b3p_seconds": 0.6570, "night_unified_seconds": 0.6568, "minimum_ii": 6}
+  },
+  "correctness": {
+    "oracle_differential_cases": 7,
+    "oracle_unresolved_cases": 0,
+    "invalid_witnesses": 0,
+    "false_pruning_observed": 0,
+    "strict_validator_acceptances": 2,
+    "tests": {"command": "python3 -m pytest tests/minimum_ii/test_night_wp14_discovery.py -q", "result": "1 passed"}
+  },
+  "coverage_gaps": [
+    "Full matched four-variant comparison across all six requested cases and six author kernels not run",
+    "Direction E and pilot baselines were measured on different operating systems",
+    "Near-star O6 search remains unresolved after II 1-4 certified B2 pruning",
+    "SAT internal clause/conflict profiling not available"
+  ],
+  "environment_constraints_observed": ["No cgra VM started", "Frozen V3 holdout not opened"]
+}
