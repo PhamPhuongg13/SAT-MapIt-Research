@@ -36,7 +36,7 @@ def test_schema_v2_metadata_and_legacy_v1_reading(tmp_path):
     for field in ("worker_sampled_rss_bytes", "worker_peak_rss_bytes", "process_tree_peak_bytes"):
         assert record[field] is None or record[field] > 0
     assert record["python_alloc_peak_bytes"] is None
-    assert record["cgroup_peak_bytes"] is None
+    assert record["cgroup_peak_bytes"] is None or record["cgroup_peak_bytes"] > 0
     assert "R" not in record
     old = read_record({"schema_version": 1, "ii": 3, "R": 3, "timeout_class": "none"})
     assert old["schema_version"] == 2

@@ -9,7 +9,7 @@ import pytest
 
 
 ROOT = Path(__file__).resolve().parents[2]
-PYTHON = Path("/Users/vuphuongpham/Desktop/SAT-MapIt-Research/.venv/bin/python")
+PYTHON = Path(sys.executable)
 
 
 @pytest.mark.parametrize("variant", ("o6", "exact_temporal_o6", "adaptive", "skip_aware"))
