@@ -5,8 +5,6 @@ from pathlib import Path
 import subprocess
 import sys
 
-import pytest
-
 from src import cgra_a1_official_runner as runner
 from .test_exp_wp02_a1_runner import (
     test_official_a1_runner_exports_independently_validated_witness as check_cli_witness,
