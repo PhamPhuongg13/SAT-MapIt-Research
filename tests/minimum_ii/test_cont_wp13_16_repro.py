@@ -63,7 +63,7 @@ def test_repro_runner_emits_provenance_and_measurement_schema(tmp_path):
     record = run(["/bin/echo", '{"inner_time_seconds":0.01,"independent_validation":true}'],
                  input_path=input_path, architecture="16x16-torus", ii=2, seed=9)
     required = {
-        "commit_sha", "input_sha256", "solver_versions", "dependency_versions", "architecture", "R",
+        "commit_sha", "input_sha256", "solver_versions", "dependency_versions", "architecture", "register_count",
         "seed", "wall_time_seconds", "inner_time_seconds", "worker_peak_rss_bytes", "cgroup_peak_bytes",
         "exit_status", "timeout_class", "witness_artifact", "independent_validation",
     }
