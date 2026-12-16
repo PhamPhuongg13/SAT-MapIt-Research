@@ -8,6 +8,6 @@
 - **Audit SHA:** 0c3c1ae0b7a2cadbc5d76f201948a4e859ac197f (source revision inspected); scientific report is bounded to recorded local runs and historical artifacts.
 - **Ablation:** 42 runs (7 cases × 6 configurations), 12-second process cap, RA 5 seconds, temporal budget 4 assignments/2 seconds. O6 remains reference finalist.
 - **VM:** TERMINATED, read-only status recorded at 2026-12-16T02:54:54Z as specified by the work request. No cloud VM was started or accessed; this status was not independently queried from a cloud control plane.
-- **Bundle procedure:** git clone --no-hardlinks --branch rec/wp23-27 --single-branch "$PWD" /tmp/rec_wp23_27_repo; copy new deliverables into the clone; commit; create and verify /tmp/rec_wp23_27.bundle. The documentation commit SHA and final bundle SHA-256 are reported in the completion packet.
+- **Bundle:** Complete-history bundle created with the requested no-hardlinks clone procedure and verified by git bundle verify plus a fresh clone/checkout. First verified package commit e80c8a98a91a4898f18f7e8647a8ee76c16b49f9; the refreshed branch head and final bundle SHA-256 are reported in the completion packet.
 - **Checksums:** SHA256SUMS covers every regular file in this directory except itself and __pycache__; verification command: shasum -a 256 -c SHA256SUMS.
 - **Scope limits:** one run per algorithm/input; no warm-up, randomized ordering, or repeated-trial statistics; hard timeouts are censored observations. No adaptive optimality claim.
