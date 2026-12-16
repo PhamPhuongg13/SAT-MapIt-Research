@@ -59,6 +59,17 @@ def select_structural_portfolio(features):
     return "o6_prog"
 
 
+def should_skip_temporal_prepass(features):
+    """Skip only the bounded prepass when structure predicts little value."""
+    return (
+        features["node_count"] >= 24
+        or features["max_fanout"] >= 6
+        or features["edge_density"] >= 0.25
+        or features["recurrence_density"] >= 0.20
+        or features["temporal_slack"] >= 500
+    )
+
+
 def _o6(nodes, edges, connections, register_count, *, min_ii, max_ii, **kwargs):
     from src.cgra_compact_o456 import solve_compact_min_ii
     return solve_compact_min_ii(nodes, edges, connections, register_count,
@@ -78,23 +89,25 @@ def solve_portfolio_min_ii(
     """
     nodes, edges = tuple(nodes), tuple(tuple(edge) for edge in edges)
     requested = fallback
-    if fallback == "adaptive":
+    if fallback in ("adaptive", "skip_aware"):
         features = extract_structural_features(nodes, edges, connections, min_ii=min_ii)
         selected = select_structural_portfolio(features)
+        skip_temporal = fallback == "skip_aware" and should_skip_temporal_prepass(features)
     elif fallback in PORTFOLIOS:
-        features, selected = None, fallback
+        features, selected, skip_temporal = None, fallback, False
     else:
-        raise ValueError("fallback must be 'adaptive' or one of " + ", ".join(PORTFOLIOS))
+        raise ValueError("fallback must be 'adaptive', 'skip_aware' or one of " + ", ".join(PORTFOLIOS))
     if "timeout_seconds" in kwargs and selected != "o6_prog":
         raise ValueError("timeout_seconds is supported only by the o6_prog fallback; "
                          "temporal_timeout_seconds limits only the temporal pass")
 
-    exact = solve_exact_temporal_min_ii(
-        nodes, edges, connections, register_count, min_ii=min_ii, max_ii=max_ii,
-        max_temporal_checks=max_temporal_checks,
-        temporal_timeout_seconds=temporal_timeout_seconds,
-        ra_timeout_seconds=kwargs.get("ra_timeout_seconds", 25.0),
-    )
+    exact = ({"status": "SKIPPED", "minimum_ii": None, "temporal_checks": 0}
+             if skip_temporal else solve_exact_temporal_min_ii(
+                 nodes, edges, connections, register_count, min_ii=min_ii, max_ii=max_ii,
+                 max_temporal_checks=max_temporal_checks,
+                 temporal_timeout_seconds=temporal_timeout_seconds,
+                 ra_timeout_seconds=kwargs.get("ra_timeout_seconds", 25.0),
+             ))
     if exact["status"] in (STATUS_PROVEN_FEASIBLE, SEARCH_LIMIT_REACHED):
         exact["portfolio_trace"] = {
             "phase": "exact_temporal", "fallback": False,
@@ -155,6 +168,7 @@ def solve_portfolio_min_ii(
     result["portfolio_trace"] = {
         "phase": "fallback", "fallback": actual, "selected": selected,
         "exact_status": exact["status"],
+        "temporal_prepass_skipped": skip_temporal,
         "unresolved_ii": exact.get("unresolved_ii"),
         "temporal_checks": exact.get("temporal_checks"),
         "structural_features": features,
