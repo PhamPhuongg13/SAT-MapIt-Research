@@ -68,7 +68,7 @@ def test_repro_runner_emits_provenance_and_measurement_schema(tmp_path):
         "exit_status", "timeout_class", "witness_artifact", "independent_validation",
     }
     assert required <= record.keys()
-    assert record["schema_version"] == 1 and record["input_sha256"]
+    assert record["schema_version"] == 2 and record["input_sha256"]
     assert record["cgroup_peak_bytes"] is None
     assert record["exit_status"] == 0 and record["inner_time_seconds"] == 0.01
 
