@@ -1,0 +1,174 @@
+record_type,id,name,tier,historical_status,historical_verdict,implementation_path,continuation_status,evidence_file_or_test,provenance_sha_or_note
+optimization,O0,Frozen V3 Eager (+ V2 All ref),CORE,COMPLETED,FROZEN_REFERENCE,src/cgra_v3_research.py:policy_override=always_eager,EXERCISED_IN_140_INSTANCE_ORACLE,CORRECTNESS_REMEDIATION_VI.md; DIFFERENTIAL_ORACLE_RESULTS.json,a675c5c6d3f3d8ac3a4a13b6d9aaf3f67176078e
+optimization,O1,Bitset Arc Consistency,PHASE1,COMPLETED,NEGATIVE_RESULT,src/cgra_bitset_ac_o12.py,NO_NEW_CONTINUATION_EVIDENCE,EXTENDED_RESEARCH_REGISTRY.csv,a675c5c6d3f3d8ac3a4a13b6d9aaf3f67176078e
+optimization,O2,Shared Compatibility Index,PHASE1,COMPLETED,NEGATIVE_RESULT,src/cgra_bitset_ac_o12.py,NO_NEW_CONTINUATION_EVIDENCE,EXTENDED_RESEARCH_REGISTRY.csv,a675c5c6d3f3d8ac3a4a13b6d9aaf3f67176078e
+optimization,O3,Range Support Encoding,PHASE1,COMPLETED,NEGATIVE_RESULT,src/cgra_range_support_o3.py,NO_NEW_CONTINUATION_EVIDENCE,EXTENDED_RESEARCH_REGISTRY.csv,a675c5c6d3f3d8ac3a4a13b6d9aaf3f67176078e
+optimization,O4,PE/Time Channeling,PHASE1,COMPLETED,DOMINATED,src/cgra_compact_o456.py,NO_NEW_CONTINUATION_EVIDENCE,EXTENDED_RESEARCH_REGISTRY.csv,a675c5c6d3f3d8ac3a4a13b6d9aaf3f67176078e
+optimization,O5,Order-based Timing,PHASE1,COMPLETED,DOMINATED,src/cgra_compact_o456.py,NO_NEW_CONTINUATION_EVIDENCE,EXTENDED_RESEARCH_REGISTRY.csv,a675c5c6d3f3d8ac3a4a13b6d9aaf3f67176078e
+optimization,O6,Threshold Preservation,CORE,COMPLETED,VERIFIED_IMPROVEMENT,src/cgra_compact_o456.py,EXERCISED_IN_140_INSTANCE_ORACLE,CORRECTNESS_REMEDIATION_VI.md; DIFFERENTIAL_ORACLE_RESULTS.json,a675c5c6d3f3d8ac3a4a13b6d9aaf3f67176078e
+optimization,O7,Shared C2/Occupancy,PHASE1,COMPLETED,PROMISING,src/cgra_o7_o11.py,NO_NEW_CONTINUATION_EVIDENCE,EXTENDED_RESEARCH_REGISTRY.csv,a675c5c6d3f3d8ac3a4a13b6d9aaf3f67176078e
+optimization,O8,Hall Domain Filtering,PHASE1,COMPLETED,OPTIONAL_MODE,src/cgra_hall_filter_o8.py,NO_NEW_CONTINUATION_EVIDENCE,EXTENDED_RESEARCH_REGISTRY.csv,a675c5c6d3f3d8ac3a4a13b6d9aaf3f67176078e
+optimization,O9,Progressive Hybrid CEGAR,PHASE1,COMPLETED,OPTIONAL_MODE,src/cgra_progressive_cegar_o9.py,EXERCISED_IN_140_INSTANCE_ORACLE,CORRECTNESS_REMEDIATION_VI.md; DIFFERENTIAL_ORACLE_RESULTS.json,a675c5c6d3f3d8ac3a4a13b6d9aaf3f67176078e
+optimization,O10,Certified RA Optimization,PHASE1,COMPLETED,PROMISING,src/cgra_ra_core_o10.py,NO_NEW_CONTINUATION_EVIDENCE,EXTENDED_RESEARCH_REGISTRY.csv,a675c5c6d3f3d8ac3a4a13b6d9aaf3f67176078e
+optimization,O11,Factored Placement,PHASE1,COMPLETED,PROMISING,src/cgra_o7_o11.py,NO_NEW_CONTINUATION_EVIDENCE,EXTENDED_RESEARCH_REGISTRY.csv,a675c5c6d3f3d8ac3a4a13b6d9aaf3f67176078e
+optimization,O12,Native Encoding / Solver Opt,PHASE1,DEFERRED_BY_BUDGET,DEFERRED_BY_BUDGET,src/cgra_native_o12.py,NO_NEW_CONTINUATION_EVIDENCE,EXTENDED_RESEARCH_REGISTRY.csv,a675c5c6d3f3d8ac3a4a13b6d9aaf3f67176078e
+optimization,O13,Temporal-assisted Joint SAT,PHASE1,DEFERRED_BY_BUDGET,DEFERRED_BY_BUDGET,src/cgra_temporal_o13.py,NO_NEW_CONTINUATION_EVIDENCE,EXTENDED_RESEARCH_REGISTRY.csv,a675c5c6d3f3d8ac3a4a13b6d9aaf3f67176078e
+optimization,O14,Modulo Phase Preservation,S++,COMPLETED,DOMINATED_BY_O6_BEATS_O0,src/cgra_phase_o14.py,NO_NEW_CONTINUATION_EVIDENCE,EXTENDED_RESEARCH_REGISTRY.csv,a675c5c6d3f3d8ac3a4a13b6d9aaf3f67176078e
+optimization,O15,Shared Next-Write Distance,S++,COMPLETED,DOMINATED_BY_O6_BEATS_O0,src/cgra_nextwrite_producer_o15_o16.py,NO_NEW_CONTINUATION_EVIDENCE,EXTENDED_RESEARCH_REGISTRY.csv,a675c5c6d3f3d8ac3a4a13b6d9aaf3f67176078e
+optimization,O16,Producer-Centric Preservation Aggregation,S++,COMPLETED,NEGATIVE_RESULT,src/cgra_nextwrite_producer_o15_o16.py,NO_NEW_CONTINUATION_EVIDENCE,EXTENDED_RESEARCH_REGISTRY.csv,a675c5c6d3f3d8ac3a4a13b6d9aaf3f67176078e
+optimization,O17,Compact Order & Hybrid Integer Encodings,S,COMPLETED,VERIFIED_IMPROVEMENT,src/cgra_order_ra_cert_o17_o24_o27.py,NO_NEW_CONTINUATION_EVIDENCE,EXTENDED_RESEARCH_REGISTRY.csv,a675c5c6d3f3d8ac3a4a13b6d9aaf3f67176078e
+optimization,O18,Decision Diagram / Table-Based Encoding,A+,DEFERRED_BY_BUDGET,DEFERRED_BY_BUDGET,,HISTORICALLY_DEFERRED_NOT_REVALIDATED,EXTENDED_RESEARCH_REGISTRY.csv,a675c5c6d3f3d8ac3a4a13b6d9aaf3f67176078e
+optimization,O19,Exact Conflict-Driven Temporal Decomposition,S+,DEFERRED_BY_BUDGET,DEFERRED_BY_BUDGET,,UNAVAILABLE_NO_IMPLEMENTATION_PATH,CORRECTNESS_REMEDIATION_VI.md; DIFFERENTIAL_ORACLE_RESULTS.json,a675c5c6d3f3d8ac3a4a13b6d9aaf3f67176078e
+optimization,O20,Spatial Graph Constraint Propagation,S,DEFERRED_BY_BUDGET,DEFERRED_BY_BUDGET,,HISTORICALLY_DEFERRED_NOT_REVALIDATED,EXTENDED_RESEARCH_REGISTRY.csv,a675c5c6d3f3d8ac3a4a13b6d9aaf3f67176078e
+optimization,O21,Structural Decomposition & Separator Search,A+,DEFERRED_BY_BUDGET,DEFERRED_BY_BUDGET,,HISTORICALLY_DEFERRED_NOT_REVALIDATED,EXTENDED_RESEARCH_REGISTRY.csv,a675c5c6d3f3d8ac3a4a13b6d9aaf3f67176078e
+optimization,O22,Difference-Logic Propagation Inside Search,S+,DEFERRED_BY_BUDGET,DEFERRED_BY_BUDGET,,HISTORICALLY_DEFERRED_NOT_REVALIDATED,EXTENDED_RESEARCH_REGISTRY.csv,a675c5c6d3f3d8ac3a4a13b6d9aaf3f67176078e
+optimization,O23,Certified Redundant Constraint Elimination,S,DEFERRED_BY_BUDGET,DEFERRED_BY_BUDGET,,HISTORICALLY_DEFERRED_NOT_REVALIDATED,EXTENDED_RESEARCH_REGISTRY.csv,a675c5c6d3f3d8ac3a4a13b6d9aaf3f67176078e
+optimization,O24,Integrated Register-Pressure Constraints,S+,COMPLETED,PROMISING,src/cgra_order_ra_cert_o17_o24_o27.py,NO_NEW_CONTINUATION_EVIDENCE,EXTENDED_RESEARCH_REGISTRY.csv,a675c5c6d3f3d8ac3a4a13b6d9aaf3f67176078e
+optimization,O25,Register-Allocation Solver Specialization,A+,DEFERRED_BY_BUDGET,DEFERRED_BY_BUDGET,,HISTORICALLY_DEFERRED_NOT_REVALIDATED,EXTENDED_RESEARCH_REGISTRY.csv,a675c5c6d3f3d8ac3a4a13b6d9aaf3f67176078e
+optimization,O26,Search Across II With Certified Reuse,S,DEFERRED_BY_BUDGET,DEFERRED_BY_BUDGET,,HISTORICALLY_DEFERRED_NOT_REVALIDATED,EXTENDED_RESEARCH_REGISTRY.csv,a675c5c6d3f3d8ac3a4a13b6d9aaf3f67176078e
+optimization,O27,Certified UNSAT & Optimality Proof Pipeline,S+,COMPLETED,OPTIONAL_MODE,src/cgra_order_ra_cert_o17_o24_o27.py,NO_NEW_CONTINUATION_EVIDENCE,EXTENDED_RESEARCH_REGISTRY.csv,a675c5c6d3f3d8ac3a4a13b6d9aaf3f67176078e
+optimization,O28,Exact Oracle & Differential Fuzzing,S+,COMPLETED,VERIFIED_ORACLE,src/cgra_diff_oracle_o28_o29.py,NO_NEW_CONTINUATION_EVIDENCE,EXTENDED_RESEARCH_REGISTRY.csv,a675c5c6d3f3d8ac3a4a13b6d9aaf3f67176078e
+optimization,O29,Benchmark Hardness Discovery,S,COMPLETED,VERIFIED_CHALLENGE_SET,src/cgra_diff_oracle_o28_o29.py,NO_NEW_CONTINUATION_EVIDENCE,EXTENDED_RESEARCH_REGISTRY.csv,a675c5c6d3f3d8ac3a4a13b6d9aaf3f67176078e
+optimization,O30,Low-Overhead Fast Paths,A+,DEFERRED_BY_BUDGET,DEFERRED_BY_BUDGET,,HISTORICALLY_DEFERRED_NOT_REVALIDATED,EXTENDED_RESEARCH_REGISTRY.csv,a675c5c6d3f3d8ac3a4a13b6d9aaf3f67176078e
+optimization,O31,Adaptive Algorithm Portfolio,S+,DEFERRED_BY_BUDGET,DEFERRED_BY_BUDGET,,HISTORICALLY_DEFERRED_NOT_REVALIDATED,EXTENDED_RESEARCH_REGISTRY.csv,a675c5c6d3f3d8ac3a4a13b6d9aaf3f67176078e
+optimization,O32,Multi-Core Portfolio & Parallel Search,A,DEFERRED_BY_BUDGET,DEFERRED_BY_BUDGET,,HISTORICALLY_DEFERRED_NOT_REVALIDATED,EXTENDED_RESEARCH_REGISTRY.csv,a675c5c6d3f3d8ac3a4a13b6d9aaf3f67176078e
+optimization,O33,Engineering & Native Hot-Path Specialization,A+,DEFERRED_BY_BUDGET,DEFERRED_BY_BUDGET,,HISTORICALLY_DEFERRED_NOT_REVALIDATED,EXTENDED_RESEARCH_REGISTRY.csv,a675c5c6d3f3d8ac3a4a13b6d9aaf3f67176078e
+optimization,O34,Multiobjective Optimization After Min-II,A,DEFERRED_BY_BUDGET,DEFERRED_BY_BUDGET,,HISTORICALLY_DEFERRED_NOT_REVALIDATED,EXTENDED_RESEARCH_REGISTRY.csv,a675c5c6d3f3d8ac3a4a13b6d9aaf3f67176078e
+optimization,O35,Automatic Algorithm Configuration,S+,DEFERRED_BY_BUDGET,DEFERRED_BY_BUDGET,,HISTORICALLY_DEFERRED_NOT_REVALIDATED,EXTENDED_RESEARCH_REGISTRY.csv,a675c5c6d3f3d8ac3a4a13b6d9aaf3f67176078e
+work_package,WP01,Temporal witness horizon/allocation metadata,,,,,FIXED_TESTED,TEMPORAL_WITNESS_CORRECTNESS_VI.md; tests/minimum_ii/test_cont_wp01_temporal_witness.py,report baseline SHA not stated
+work_package,WP02,Sequential temporal-bound equivalence,,,,,FIXED_TESTED,TEMPORAL_BOUND_EQUIVALENCE_PROOF_VI.md; tests/minimum_ii/test_cont_wp02_temporal_bounds.py,report baseline SHA not stated
+work_package,WP03,UNKNOWN versus UNSAT / minimum-II audit,,,,,FIXED_AUDITED,MINIMUM_II_CERTIFICATION_AUDIT_VI.md; tests/minimum_ii/test_cont_wp03_min_ii_audit.py,26c37659e786593f01fe92df20bf7fcd0fade868
+work_package,WP04-05,Bounded independent oracle coverage,,,,,FIXED_EXERCISED_WITH_SCOPE_LIMIT,CORRECTNESS_REMEDIATION_VI.md; DIFFERENTIAL_ORACLE_RESULTS.json,3ed725e50ee6004586b3d5a70539e6e01a411377
+work_package,WP06,Differential oracle campaign,,,,,140_INSTANCES_ZERO_MISMATCHES,CORRECTNESS_REMEDIATION_VI.md; DIFFERENTIAL_ORACLE_RESULTS.json,3ed725e50ee6004586b3d5a70539e6e01a411377
+work_package,WP07,Full regression run,,,,,PARTIAL_1167_PASS_84_FAIL,CORRECTNESS_REMEDIATION_VI.md,report SHA not stated
+work_package,WP08,Encoding complexity and memory limits,,,,,ANALYZED_NO_UNIVERSAL_MEMORY_CLAIM,ADAPTIVE_PORTFOLIO_STUDY_VI.md,3ed725e50ee6004586b3d5a70539e6e01a411377
+work_package,WP09,Structural adaptive portfolio prototype,,,,,LOCAL_SINGLE_RUNS_LIMITED,ADAPTIVE_PORTFOLIO_STUDY_VI.md,3ed725e50ee6004586b3d5a70539e6e01a411377
+work_package,WP10,Temporal decomposition bottleneck,,,,,ANALYZED_HYPOTHESIS_REQUIRES_COUNTERS,ADAPTIVE_PORTFOLIO_STUDY_VI.md,3ed725e50ee6004586b3d5a70539e6e01a411377
+work_package,WP11,RA cuts / O24 comparison,,,,,NO_MATCHED_WINNER_ESTABLISHED,ADAPTIVE_PORTFOLIO_STUDY_VI.md,3ed725e50ee6004586b3d5a70539e6e01a411377
+work_package,WP12,Incremental SAT / compact encoding comparison,,,,,IMPLEMENTATION_PRESENT_BENCHMARK_DEFERRED,ADAPTIVE_PORTFOLIO_STUDY_VI.md,3ed725e50ee6004586b3d5a70539e6e01a411377
+work_package,CONT-WP18-20,Scientific consolidation and artifact generation,,,,,DOCUMENTATION_COMPLETE,FINAL_RESEARCH_REPORT_VI.md; this work package,baseline e3e287991149494b3ba32c2d94dce64518eb870d
+work_package,REC-WP23,Controlled O0/O6/O6-Prog/O9/exact-temporal/adaptive ablation,BOUNDED_LOCAL,COMPLETED_BOUNDED,EMPIRICALLY_SUPPORTED_WITH_TIMEOUTS,src/cgra_compact_o456.py; src/cgra_exact_search_marathon.py; src/cgra_portfolio_marathon.py,42 bounded runs (7 fixtures × 6 configurations); O6 reference finalist,CONTROLLED_ABLATION_RESULTS.csv; CONTROLLED_ABLATION_RAW.jsonl,code SHA 0c3c1ae0b7a2cadbc5d76f201948a4e859ac197f; data SHA 66e994af99f9e6cb5e0c44b56f73027ea5d2343764134993aab9576441ed1e0e
+work_package,REC-WP24,16-node sparse recurrence phase profiling,BOUNDED_LOCAL,COMPLETED_BOUNDED,EMPIRICALLY_SUPPORTED_WITH_SCOPE_LIMIT,src/cgra_exact_search_marathon.py; RUN_SPARSE16_PROFILE.py,PROVEN_FEASIBLE at II=16; instrumented phase counters saved,SPARSE16_PROFILE.json,code SHA 0c3c1ae0b7a2cadbc5d76f201948a4e859ac197f; data SHA 0cd64ce37c7b273c81f9668a7501f729130da029e0c93098cb75072e6fff164c
+work_package,REC-WP25,Correctness evidence recovery and claim scoping,DOCUMENTATION,COMPLETED,NO_NEW_TEST_CLAIM,docs/correctness_recovery/20261216t0254z/,Historical evidence attributed to embedded SHAs; WP23-27 pytest not run,CORRECTNESS_RECOVERY_REPORT_VI.md; SCIENTIFIC_CLAIM_EVIDENCE_MATRIX.csv,documentation checkout SHA 0c3c1ae0b7a2cadbc5d76f201948a4e859ac197f
+work_package,REC-WP26,Phase G scientific consolidation and paper outline,DOCUMENTATION,COMPLETED,EVIDENCE_BOUNDED,docs/correctness_recovery/20261216t0254z/,"Vietnamese reports, plan, matrix, registry and outline generated",FINAL_RESEARCH_REPORT_VI.md; RESEARCH_PAPER_OUTLINE_VI.md,documentation checkout SHA 0c3c1ae0b7a2cadbc5d76f201948a4e859ac197f
+work_package,REC-WP20-22,"Deduplicated challenge suite V3, split metadata and evidence classes",CHALLENGE_SUITE,IMPLEMENTED_IN_PINNED_TREE,NOT_RERUN_AS_TESTS_IN_WP23-27,src/cgra_challenge_v3.py,Manifest available; this campaign used only selected dev cases,CHALLENGE_SET_MANIFEST_V3.json; tests/minimum_ii/test_recovery_wp20_22_challenge_v3.py,code SHA 0c3c1ae0b7a2cadbc5d76f201948a4e859ac197f; manifest SHA256 ee88e29b980e3245e9cc3c0198b932c3208f3f1b394c4d0248ba10262f4eca07
+work_package,REC-WP27,"Artifact checksums, checkpoint and git bundle",PACKAGING,COMPLETED_VERIFIED,BUNDLE_AND_CHECKSUMS_VERIFIED,docs/correctness_recovery/20261216t0254z/SHA256SUMS; /tmp/rec_wp23_27.bundle,checksum verified; initial complete-history bundle verified; package commit e80c8a98a91a4898f18f7e8647a8ee76c16b49f9,FINAL_CHECKPOINT.md; SHA256SUMS; /tmp/rec_wp23_27.bundle,initial package bundle SHA256 8e299eb3a47702685f2d024ba3f64c2e7d8aff1ae04b793a8e4c3f885143dfb1; refreshed package verified after this row update
+stage6_sa,A05,Phân tích SCC,S,NOT_STARTED,,,,../../overnight-sa/EXPERIMENT_REGISTRY.csv,
+stage6_sa,B02,Connectivity-aware MII,S,NOT_STARTED,,,,../../overnight-sa/EXPERIMENT_REGISTRY.csv,
+stage6_sa,B05,RecMII hiệu quả hơn,S,NOT_STARTED,,,,../../overnight-sa/EXPERIMENT_REGISTRY.csv,
+stage6_sa,C01,Thu hẹp ASAP/ALAP,S,NOT_STARTED,,,,../../overnight-sa/EXPERIMENT_REGISTRY.csv,
+stage6_sa,C02,Recurrence-aware scheduling,S,NOT_STARTED,,,,../../overnight-sa/EXPERIMENT_REGISTRY.csv,
+stage6_sa,C03,Node-specific domain,S,NOT_STARTED,,,,../../overnight-sa/EXPERIMENT_REGISTRY.csv,
+stage6_sa,C04,Tối ưu Horizon,S,NOT_STARTED,,,,../../overnight-sa/EXPERIMENT_REGISTRY.csv,
+stage6_sa,C06,Constraint propagation,S,NOT_STARTED,,,,../../overnight-sa/EXPERIMENT_REGISTRY.csv,
+stage6_sa,C07,Arc consistency,S,NOT_STARTED,,,,../../overnight-sa/EXPERIMENT_REGISTRY.csv,
+stage6_sa,C10,Symmetry breaking,S,NOT_STARTED,,,,../../overnight-sa/EXPERIMENT_REGISTRY.csv,
+stage6_sa,C12,Sparse KMS,S,NOT_STARTED,,,,../../overnight-sa/EXPERIMENT_REGISTRY.csv,
+stage6_sa,D01,Pairwise Encoding,S,NOT_STARTED,,,,../../overnight-sa/EXPERIMENT_REGISTRY.csv,
+stage6_sa,D02,Sequential Counter,S,NOT_STARTED,,,,../../overnight-sa/EXPERIMENT_REGISTRY.csv,
+stage6_sa,D09,Hybrid Encoding,S,NOT_STARTED,,,,../../overnight-sa/EXPERIMENT_REGISTRY.csv,
+stage6_sa,D10,Compatibility indexing,S,NOT_STARTED,,,,../../overnight-sa/EXPERIMENT_REGISTRY.csv,
+stage6_sa,D11,Forbidden-pair encoding,S,NOT_STARTED,,,,../../overnight-sa/EXPERIMENT_REGISTRY.csv,
+stage6_sa,D12,Support encoding,S,NOT_STARTED,,,,../../overnight-sa/EXPERIMENT_REGISTRY.csv,
+stage6_sa,D13,Adaptive C3 encoding,S,NOT_STARTED,,,,../../overnight-sa/EXPERIMENT_REGISTRY.csv,
+stage6_sa,D14,Factorized encoding,S,NOT_STARTED,,,,../../overnight-sa/EXPERIMENT_REGISTRY.csv,
+stage6_sa,D17,Lazy C3,S,NOT_STARTED,,,,../../overnight-sa/EXPERIMENT_REGISTRY.csv,
+stage6_sa,D21,Data preservation encoding,S,NOT_STARTED,,,,../../overnight-sa/EXPERIMENT_REGISTRY.csv,
+stage6_sa,E01,So sánh SAT Solvers,S,NOT_STARTED,,,,../../overnight-sa/EXPERIMENT_REGISTRY.csv,
+stage6_sa,E02,Incremental SAT tại cùng II,S,NOT_STARTED,,,,../../overnight-sa/EXPERIMENT_REGISTRY.csv,
+stage6_sa,E13,SAT preprocessing,S,NOT_STARTED,,,,../../overnight-sa/EXPERIMENT_REGISTRY.csv,
+stage6_sa,F01,Improved lower-bound search,S,NOT_STARTED,,,,../../overnight-sa/EXPERIMENT_REGISTRY.csv,
+stage6_sa,F08,Exact + Heuristic,S,NOT_STARTED,,,,../../overnight-sa/EXPERIMENT_REGISTRY.csv,
+stage6_sa,F09,Bound-gap reporting,S,NOT_STARTED,,,,../../overnight-sa/EXPERIMENT_REGISTRY.csv,
+stage6_sa,G01,Same-II retry,S,NOT_STARTED,,,,../../overnight-sa/EXPERIMENT_REGISTRY.csv,
+stage6_sa,G04,Lazy RA constraints,S,NOT_STARTED,,,,../../overnight-sa/EXPERIMENT_REGISTRY.csv,
+stage6_sa,G05,RA conflict learning,S,NOT_STARTED,,,,../../overnight-sa/EXPERIMENT_REGISTRY.csv,
+stage6_sa,I08,CEGAR,S,NOT_STARTED,,,,../../overnight-sa/EXPERIMENT_REGISTRY.csv,
+stage6_sa,J12,Hybrid heuristic-exact,S,NOT_STARTED,,,,../../overnight-sa/EXPERIMENT_REGISTRY.csv,
+stage6_sa,K01,Streaming CNF,S,NOT_STARTED,,,,../../overnight-sa/EXPERIMENT_REGISTRY.csv,
+stage6_sa,K02,Compact clause storage,S,NOT_STARTED,,,,../../overnight-sa/EXPERIMENT_REGISTRY.csv,
+stage6_sa,K03,Remove duplicate structures,S,NOT_STARTED,,,,../../overnight-sa/EXPERIMENT_REGISTRY.csv,
+stage6_sa,K10,Adaptive encoder selection,S,NOT_STARTED,,,,../../overnight-sa/EXPERIMENT_REGISTRY.csv,
+stage6_sa,L01,ISA-aware mapping,S,NOT_STARTED,,,,../../overnight-sa/EXPERIMENT_REGISTRY.csv,
+stage6_sa,L02,Branch-aware mapping,S,NOT_STARTED,,,,../../overnight-sa/EXPERIMENT_REGISTRY.csv,
+stage6_sa,L03,Physical register model,S,NOT_STARTED,,,,../../overnight-sa/EXPERIMENT_REGISTRY.csv,
+stage6_sa,M01,Minimize II,S,NOT_STARTED,,,,../../overnight-sa/EXPERIMENT_REGISTRY.csv,
+stage6_sa,A01,Loại bỏ phụ thuộc dư thừa,A,NOT_STARTED,,,,../../overnight-sa/EXPERIMENT_REGISTRY.csv,
+stage6_sa,A04,Phân tích đường găng,A,NOT_STARTED,,,,../../overnight-sa/EXPERIMENT_REGISTRY.csv,
+stage6_sa,A06,Phân rã DFG,A,NOT_STARTED,,,,../../overnight-sa/EXPERIMENT_REGISTRY.csv,
+stage6_sa,A07,Graph clustering,A,NOT_STARTED,,,,../../overnight-sa/EXPERIMENT_REGISTRY.csv,
+stage6_sa,A09,Loop retiming,A,NOT_STARTED,,,,../../overnight-sa/EXPERIMENT_REGISTRY.csv,
+stage6_sa,B01,Resource-aware MII,A,NOT_STARTED,,,,../../overnight-sa/EXPERIMENT_REGISTRY.csv,
+stage6_sa,B03,Register-aware MII,A,NOT_STARTED,,,,../../overnight-sa/EXPERIMENT_REGISTRY.csv,
+stage6_sa,B06,Clique-based lower bound,A,NOT_STARTED,,,,../../overnight-sa/EXPERIMENT_REGISTRY.csv,
+stage6_sa,B07,Relaxation-based lower bound,A,NOT_STARTED,,,,../../overnight-sa/EXPERIMENT_REGISTRY.csv,
+stage6_sa,B08,Phân tích bottleneck cục bộ,A,NOT_STARTED,,,,../../overnight-sa/EXPERIMENT_REGISTRY.csv,
+stage6_sa,C05,Adaptive Horizon,A,NOT_STARTED,,,,../../overnight-sa/EXPERIMENT_REGISTRY.csv,
+stage6_sa,C08,Path consistency,A,NOT_STARTED,,,,../../overnight-sa/EXPERIMENT_REGISTRY.csv,
+stage6_sa,C09,PE candidate pruning,A,NOT_STARTED,,,,../../overnight-sa/EXPERIMENT_REGISTRY.csv,
+stage6_sa,C11,Dominance pruning,A,NOT_STARTED,,,,../../overnight-sa/EXPERIMENT_REGISTRY.csv,
+stage6_sa,D03,Commander Encoding,A,NOT_STARTED,,,,../../overnight-sa/EXPERIMENT_REGISTRY.csv,
+stage6_sa,D04,Binary Encoding,A,NOT_STARTED,,,,../../overnight-sa/EXPERIMENT_REGISTRY.csv,
+stage6_sa,D05,Product Encoding,A,NOT_STARTED,,,,../../overnight-sa/EXPERIMENT_REGISTRY.csv,
+stage6_sa,D08,Native Cardinality,A,NOT_STARTED,,,,../../overnight-sa/EXPERIMENT_REGISTRY.csv,
+stage6_sa,D15,Factored variables,A,NOT_STARTED,,,,../../overnight-sa/EXPERIMENT_REGISTRY.csv,
+stage6_sa,D16,Edge-specific encoding,A,NOT_STARTED,,,,../../overnight-sa/EXPERIMENT_REGISTRY.csv,
+stage6_sa,D18,Shared auxiliary variables,A,NOT_STARTED,,,,../../overnight-sa/EXPERIMENT_REGISTRY.csv,
+stage6_sa,D19,Redundant clause elimination,A,NOT_STARTED,,,,../../overnight-sa/EXPERIMENT_REGISTRY.csv,
+stage6_sa,D20,Compressed connectivity,A,NOT_STARTED,,,,../../overnight-sa/EXPERIMENT_REGISTRY.csv,
+stage6_sa,E03,Incremental SAT giữa các II,A,NOT_STARTED,,,,../../overnight-sa/EXPERIMENT_REGISTRY.csv,
+stage6_sa,E04,Assumption-based solving,A,NOT_STARTED,,,,../../overnight-sa/EXPERIMENT_REGISTRY.csv,
+stage6_sa,E05,Warm start,A,NOT_STARTED,,,,../../overnight-sa/EXPERIMENT_REGISTRY.csv,
+stage6_sa,E06,Variable ordering,A,NOT_STARTED,,,,../../overnight-sa/EXPERIMENT_REGISTRY.csv,
+stage6_sa,E09,Clause learning,A,NOT_STARTED,,,,../../overnight-sa/EXPERIMENT_REGISTRY.csv,
+stage6_sa,E10,UNSAT core analysis,A,NOT_STARTED,,,,../../overnight-sa/EXPERIMENT_REGISTRY.csv,
+stage6_sa,F02,Heuristic upper bound,A,NOT_STARTED,,,,../../overnight-sa/EXPERIMENT_REGISTRY.csv,
+stage6_sa,F03,Bidirectional search,A,NOT_STARTED,,,,../../overnight-sa/EXPERIMENT_REGISTRY.csv,
+stage6_sa,F05,Adaptive timeout,A,NOT_STARTED,,,,../../overnight-sa/EXPERIMENT_REGISTRY.csv,
+stage6_sa,F06,Anytime algorithm,A,NOT_STARTED,,,,../../overnight-sa/EXPERIMENT_REGISTRY.csv,
+stage6_sa,F07,UNSAT-driven search,A,NOT_STARTED,,,,../../overnight-sa/EXPERIMENT_REGISTRY.csv,
+stage6_sa,G02,Register-aware scheduling,A,NOT_STARTED,,,,../../overnight-sa/EXPERIMENT_REGISTRY.csv,
+stage6_sa,G03,Integrated SAT + RA,A,NOT_STARTED,,,,../../overnight-sa/EXPERIMENT_REGISTRY.csv,
+stage6_sa,G06,Lifetime minimization,A,NOT_STARTED,,,,../../overnight-sa/EXPERIMENT_REGISTRY.csv,
+stage6_sa,G07,Register reuse,A,NOT_STARTED,,,,../../overnight-sa/EXPERIMENT_REGISTRY.csv,
+stage6_sa,G11,Alternative graph coloring,A,NOT_STARTED,,,,../../overnight-sa/EXPERIMENT_REGISTRY.csv,
+stage6_sa,G12,SAT-based RA,A,NOT_STARTED,,,,../../overnight-sa/EXPERIMENT_REGISTRY.csv,
+stage6_sa,G13,Register pressure bounds,A,NOT_STARTED,,,,../../overnight-sa/EXPERIMENT_REGISTRY.csv,
+stage6_sa,G14,Routing-register tradeoff,A,NOT_STARTED,,,,../../overnight-sa/EXPERIMENT_REGISTRY.csv,
+stage6_sa,H01,Routing nodes,A,NOT_STARTED,,,,../../overnight-sa/EXPERIMENT_REGISTRY.csv,
+stage6_sa,H02,Multi-hop routing,A,NOT_STARTED,,,,../../overnight-sa/EXPERIMENT_REGISTRY.csv,
+stage6_sa,H03,SAT-based routing,A,NOT_STARTED,,,,../../overnight-sa/EXPERIMENT_REGISTRY.csv,
+stage6_sa,H05,Congestion-aware routing,A,NOT_STARTED,,,,../../overnight-sa/EXPERIMENT_REGISTRY.csv,
+stage6_sa,H07,Joint placement-routing,A,NOT_STARTED,,,,../../overnight-sa/EXPERIMENT_REGISTRY.csv,
+stage6_sa,H08,Adaptive routing,A,NOT_STARTED,,,,../../overnight-sa/EXPERIMENT_REGISTRY.csv,
+stage6_sa,H09,Register-assisted routing,A,NOT_STARTED,,,,../../overnight-sa/EXPERIMENT_REGISTRY.csv,
+stage6_sa,H10,Topology-aware placement,A,NOT_STARTED,,,,../../overnight-sa/EXPERIMENT_REGISTRY.csv,
+stage6_sa,I01,SMT,A,NOT_STARTED,,,,../../overnight-sa/EXPERIMENT_REGISTRY.csv,
+stage6_sa,I02,ILP/MILP,A,NOT_STARTED,,,,../../overnight-sa/EXPERIMENT_REGISTRY.csv,
+stage6_sa,I03,Constraint Programming,A,NOT_STARTED,,,,../../overnight-sa/EXPERIMENT_REGISTRY.csv,
+stage6_sa,I04,CP-SAT,A,NOT_STARTED,,,,../../overnight-sa/EXPERIMENT_REGISTRY.csv,
+stage6_sa,I05,Pseudo-Boolean,A,NOT_STARTED,,,,../../overnight-sa/EXPERIMENT_REGISTRY.csv,
+stage6_sa,I07,Benders decomposition,A,NOT_STARTED,,,,../../overnight-sa/EXPERIMENT_REGISTRY.csv,
+stage6_sa,I09,Graph matching,A,NOT_STARTED,,,,../../overnight-sa/EXPERIMENT_REGISTRY.csv,
+stage6_sa,I10,Space-time decoupling,A,NOT_STARTED,,,,../../overnight-sa/EXPERIMENT_REGISTRY.csv,
+stage6_sa,J01,Greedy mapping,A,NOT_STARTED,,,,../../overnight-sa/EXPERIMENT_REGISTRY.csv,
+stage6_sa,J02,Local search,A,NOT_STARTED,,,,../../overnight-sa/EXPERIMENT_REGISTRY.csv,
+stage6_sa,J03,Large Neighborhood Search,A,NOT_STARTED,,,,../../overnight-sa/EXPERIMENT_REGISTRY.csv,
+stage6_sa,K04,Cache intermediate results,A,NOT_STARTED,,,,../../overnight-sa/EXPERIMENT_REGISTRY.csv,
+stage6_sa,K05,Bitset representation,A,NOT_STARTED,,,,../../overnight-sa/EXPERIMENT_REGISTRY.csv,
+stage6_sa,K06,Efficient graph structures,A,NOT_STARTED,,,,../../overnight-sa/EXPERIMENT_REGISTRY.csv,
+stage6_sa,K09,Memory-budget-aware solving,A,NOT_STARTED,,,,../../overnight-sa/EXPERIMENT_REGISTRY.csv,
+stage6_sa,L04,Heterogeneous PE,A,NOT_STARTED,,,,../../overnight-sa/EXPERIMENT_REGISTRY.csv,
+stage6_sa,L05,Multi-cycle operations,A,NOT_STARTED,,,,../../overnight-sa/EXPERIMENT_REGISTRY.csv,
+stage6_sa,L06,Memory-port constraints,A,NOT_STARTED,,,,../../overnight-sa/EXPERIMENT_REGISTRY.csv,
+stage6_sa,L07,Interconnect bandwidth,A,NOT_STARTED,,,,../../overnight-sa/EXPERIMENT_REGISTRY.csv,
+stage6_sa,M02,Minimize latency,A,NOT_STARTED,,,,../../overnight-sa/EXPERIMENT_REGISTRY.csv,
+stage6_sa,M03,Minimize makespan,A,NOT_STARTED,,,,../../overnight-sa/EXPERIMENT_REGISTRY.csv,
+stage6_sa,M04,Minimize registers,A,NOT_STARTED,,,,../../overnight-sa/EXPERIMENT_REGISTRY.csv,
+stage6_sa,M05,Minimize routing,A,NOT_STARTED,,,,../../overnight-sa/EXPERIMENT_REGISTRY.csv,
+stage6_sa,M09,Multi-objective optimization,A,NOT_STARTED,,,,../../overnight-sa/EXPERIMENT_REGISTRY.csv,
+stage6_sa,M10,Pareto frontier,A,NOT_STARTED,,,,../../overnight-sa/EXPERIMENT_REGISTRY.csv,
+breakthrough,BT-A,Logic-based Benders với lõi thời gian,BT,,,src/cgra_bt_direction_a_benders.py,VALIDATED_BOUNDED,DIRECTION_A_BENDERS_VI.md; results_direction_a.json,Wave 1 SHA in result artifact
+breakthrough,BT-B,Cận ghi đè và phép dựng sao,BT,,,src/cgra_bt_direction_b_fanout.py,FINALIST_SPECIALIZED,DIRECTION_B_HIGH_FANOUT_VI.md; results_direction_b.json,Wave 1 SHA in result artifact
+breakthrough,BT-C,Cận dưới kèm chứng chỉ,BT,,,src/cgra_bt_direction_c_bounds.py,VALIDATED_REDUNDANCY_OBSERVED,DIRECTION_C_CERTIFIED_BOUNDS_VI.md; results_direction_c.json,Wave 1 SHA in result artifact
+breakthrough,BT-D,Bảy tổ hợp kiến trúc hợp nhất,BT,,,src/cgra_bt_unified.py,VALIDATED_BOUNDED,DIRECTION_D_UNIFIED_ARCHITECTURE_VI.md; results_direction_d.json,2c397e5b6b62269e80ba8de8e68f8291687df8db
