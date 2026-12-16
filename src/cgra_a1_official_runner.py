@@ -5,6 +5,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import math
 import os
 from pathlib import Path
 import subprocess
@@ -54,29 +55,48 @@ def _allocation_witness(allocation):
     }
 
 
+def _canonical_int_graph(raw_nodes, raw_edges):
+    """Ensure integer node IDs for strict_ra_validator while preserving order."""
+    if all(isinstance(n, int) or (isinstance(n, str) and n.lstrip("-").isdigit()) for n in raw_nodes):
+        nodes = [int(n) for n in raw_nodes]
+        edges = [(int(u), int(v), int(d)) for u, v, d in raw_edges]
+        return nodes, edges
+    id_map = {node: idx for idx, node in enumerate(raw_nodes)}
+    nodes = [id_map[node] for node in raw_nodes]
+    edges = [(id_map[u], id_map[v], int(d)) for u, v, d in raw_edges]
+    return nodes, edges
+
+
 def _load_input(path):
     payload = json.loads(path.read_text())
-    nodes = payload["nodes"]
-    nodes = [node.get("id") if isinstance(node, dict) else node for node in nodes]
-    edges = [tuple(edge) for edge in payload["edges"]]
+    raw_nodes = payload["nodes"]
+    raw_nodes = [node.get("id") if isinstance(node, dict) else node for node in raw_nodes]
+    raw_edges = [tuple(edge) for edge in payload["edges"]]
+    nodes, edges = _canonical_int_graph(raw_nodes, raw_edges)
     architecture = payload.get("architecture", payload.get("arch", {}))
     if not architecture and "dimensions" in payload:
         dimensions = payload["dimensions"]
         architecture = {"rows": dimensions["rows"], "cols": dimensions["cols"]}
-    if any(key in architecture and architecture[key] != value for key, value in ARCHITECTURE.items()):
-        raise ValueError("Stage6 validator supports only the reviewed 4x4 abstract architecture")
-    rows, cols = architecture.get("rows", 4), architecture.get("cols", 4)
+    for key, value in ARCHITECTURE.items():
+        if key not in ("rows", "cols") and key in architecture and architecture[key] != value:
+            raise ValueError(f"Unsupported architecture field {key}={architecture[key]!r} for Stage6 validator")
     raw_links = payload.get("connections", payload.get("adjacency", architecture.get("adjacency")))
     if raw_links is None:
+        rows, cols = int(architecture.get("rows", 4)), int(architecture.get("cols", 4))
         from src.cgra_physical_stage6 import torus_connections
         links = torus_connections(rows, cols)
     elif isinstance(raw_links, dict):
         links = {int(pe): {int(item) for item in values} for pe, values in raw_links.items()}
+        pe_count = len(links)
+        side = math.isqrt(pe_count)
+        rows = int(architecture.get("rows", side if side * side == pe_count else 4))
+        cols = int(architecture.get("cols", side if side * side == pe_count else 4))
     else:
+        rows, cols = int(architecture.get("rows", 4)), int(architecture.get("cols", 4))
         links = {pe: set() for pe in range(rows * cols)}
         for left, right in raw_links:
             links[int(left)].add(int(right))
-    return payload, nodes, edges, links
+    return payload, nodes, edges, links, rows, cols
 
 
 def _solve(variant, nodes, edges, links, model, registers, max_ii, ra_timeout,
@@ -113,11 +133,12 @@ def _solve(variant, nodes, edges, links, model, registers, max_ii, ra_timeout,
     )
 
 
-def _native_inputs(output_dir, nodes, edges):
+def _native_inputs(output_dir, nodes, edges, rows=4, cols=4):
     directory = output_dir / "stage6_input"
     directory.mkdir(parents=True, exist_ok=True)
     prefix = "input"
-    (directory / "architecture.json").write_text(json.dumps(ARCHITECTURE, sort_keys=True))
+    arch = {**ARCHITECTURE, "rows": rows, "cols": cols}
+    (directory / "architecture.json").write_text(json.dumps(arch, sort_keys=True))
     (directory / f"{prefix}_nodes").write_text("".join(f"{node} add\n" for node in nodes))
     (directory / f"{prefix}_edges").write_text("".join(f"{u} {v} {d} 1\n" for u, v, d in edges))
     for role in ("liveinnodes", "liveoutnodes", "livein_edges", "liveout_edges", "constants"):
@@ -128,7 +149,7 @@ def _native_inputs(output_dir, nodes, edges):
 def _worker(args):
     input_path, output_dir = args.input_json.resolve(), args.output_dir.resolve()
     output_dir.mkdir(parents=True, exist_ok=True)
-    payload, nodes, edges, links = _load_input(input_path)
+    payload, nodes, edges, links, rows, cols = _load_input(input_path)
     if args.model == "A1" and args.register_count not in (4, 10):
         raise ValueError("A1 register-count must be 4 or 10 for the Stage6 validator")
     tracemalloc.start()
@@ -160,7 +181,7 @@ def _worker(args):
                          "solver_status": result.get("status"), "seed": args.seed},
         }
         witness_path.write_text(json.dumps(witness, sort_keys=True, indent=2) + "\n")
-        directory, prefix = _native_inputs(output_dir, nodes, edges)
+        directory, prefix = _native_inputs(output_dir, nodes, edges, rows=rows, cols=cols)
         command = [sys.executable, str(VALIDATOR), "--architecture", str(directory / "architecture.json"),
                    "--oracle-root", str(ORACLE_ROOT), "--model", args.model.lower(),
                    "--max-ii", str(args.max_ii), "--witness", str(witness_path)]
