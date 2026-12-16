@@ -1,0 +1,23 @@
+# WORKER PROMPT — NIGHT-WP14 (Autonomous Discovery Cycle — Direction E)
+
+1. **Worker role:** Principal SAT/CGRA Algorithm Researcher & Engineer (`gpt-6-luna`, `reasoning_effort=high`).
+2. **Research context:** Linux VM `cgra` pilots (`84` isolated trials at `c7c30e2d705bdf12d350fd6862102ee7a270e0f4`) revealed two clear bottlenecks:
+   - `near_star-24` timed out (`>15s`) on ALL 4 variants (`o6`, `o6_b`, `o6_b3p`, `night_unified`).
+   - `night_unified` timed out (`>15s`) on `long_preservation-24` (where `o6` took `3.57s` inner) and `o6_b3p` was `~1.8–2.0x` slower than `o6` on `scale_24` (`7.04s` vs `3.78s`) and `long_preservation-24` (`7.40s` vs `3.57s`) due to paying B3-P search + O6 fallback cost.
+3. **Exact base commit and worktree:** Base commit `c7c30e2d705bdf12d350fd6862102ee7a270e0f4`, branch `night/wp14-discovery`, isolated clone `/tmp/night_wp14`.
+4. **Source files and functions relevant:** `src/cgra_night_unified.py`, `src/cgra_b3p_phase_lifted.py`, `src/cgra_bt6_direction_b2_propagation.py`, `src/cgra_bt6_unified.py`, `src/cgra_a1_official_runner.py`, `src/cgra_bounded_oracle.py`, `docs/autonomous_overnight/20261216t1630z/linux_vm_pilots/linux_pilot_results.json`.
+5. **Problem statement:** Diagnose the exact phase-level bottleneck on `near_star-24` (copied from `/Users/vuphuongpham/.gemini/antigravity/brain/5a196b19-505d-4b09-a5f1-5322b14cd93e/scratch/overnight_refs/wp06_repro/wp6_check/near_star_input.json` into `docs/autonomous_overnight/20261216t1630z/inputs/near_star-24.json` if not yet in repo) and `long_preservation-24`. Design, prove, implement, and test **Direction E** to solve `near_star-24` / eliminate `night_unified` fallback tax while preserving exact minimum II.
+6. **Existing evidence:** `linux_pilot_results.json`, `results_wp07_09.json`, `results_wp04_06.json`.
+7. **Mathematical assumptions:** Exact A1/A0 CGRA modulo scheduling with `R=4`, absolute time + modulo PE occupancy, `1 <= t_v + d*II - t_u <= II` data preservation, strict RA validation (`strict_ra_validator`).
+8. **Correctness invariants:** Zero invalid witnesses, zero false pruning (never prune from `UNKNOWN`/timeout/budget exhaustion), preserve exact minimum II matching `cgra_bounded_oracle.py` on small/adversarial graphs.
+9. **Research hypotheses:**
+   - H1: `near_star-24` stalls in `O6` because multi-hub / near-star topologies have high-fanout producers whose preservation/occupancy conflicts are not pruned by `B2` (or `O6` symmetry/phase search explodes); certified **multi-hub / near-star first-overwrite capacity + generalized Hall/degree pruning or symmetry-breaking/phase-implied clauses** can break the stall.
+   - H2: `night_unified` stalls on `long_preservation-24` because `B3-P` has a too-generous per-II budget before falling back to `O6`; a **structural gate + tight budgeted B3-P + fast O6 handoff** eliminates the `~2x` fallback tax.
+   - Measure both honestly; if H1 or H2 fails, pivot based on profiling and record negative results.
+10. **Implementation scope:** Allowed files: `src/cgra_direction_e.py` (new), `src/cgra_night_unified.py` (if improving unified routing), `src/cgra_a1_official_runner.py` (only if registering `direction_e`), `tests/minimum_ii/test_night_wp14_discovery.py` (new), `docs/autonomous_overnight/20261216t1630z/AUTONOMOUS_DISCOVERY_REPORT_VI.md`, `docs/autonomous_overnight/20261216t1630z/results_wp14_discovery.json`. Do NOT touch historical `docs/` or frozen V3 holdout.
+11. **Experiment design:** Phase-level profiling of `near_star-24` and `long_preservation-24`, oracle cross-check (`cgra_bounded_oracle.py`) on small/adversarial cases, matched comparison (`o6`, `o6_b`, `o6_b3p`, `night_unified`, `direction_e`) across `near_star-24`, `high_fanout-24`, `long_preservation-24`, `scale_24`, `sha11`, `long_pres_16`, and 6 author kernels.
+12. **Baselines:** `o6`, `o6_b`, `o6_b3p`, `night_unified` at `c7c30e2d705bdf12d350fd6862102ee7a270e0f4`.
+13. **Acceptance criteria:** All tests pass, `0` invalid witnesses, exact II preserved, `AUTONOMOUS_DISCOVERY_REPORT_VI.md` + `results_wp14_discovery.json` committed on branch `night/wp14-discovery` and bundled to `/tmp/night_wp14.bundle`.
+14. **Adversarial tests:** Include `HIGH-02/03/04/05` style counterexamples, `near_star` variants with `II=1` / self-edges / tight register pressure, and non-star multi-hub DFGs.
+15. **Required deliverables:** Code + tests + `AUTONOMOUS_DISCOVERY_REPORT_VI.md` + `results_wp14_discovery.json` + `/tmp/night_wp14.bundle` + concise completion packet.
+16. **Stop conditions & resource budgets:** Max 25 minutes wall time; do not start VM `cgra`; do not open frozen V3 holdout; do not push directly to GitHub (bundle to `/tmp/night_wp14.bundle`).
