@@ -120,12 +120,14 @@ class WitnessTests(unittest.TestCase):
         self.assertTrue(result["mapping_completed"])
         self.assertTrue(result["unverified"])
 
+    @unittest.skipUnless(sys.platform.startswith("linux"), "requires Linux process and cgroup semantics")
     def test_real_process_timeout(self):
         rc, timed_out, _, _ = execute(["/bin/sleep", "10"], self.run, self.run,
                                       {"PATH": "/usr/bin:/bin"}, 0.1)
         self.assertTrue(timed_out)
         self.assertNotEqual(rc, 0)
 
+    @unittest.skipUnless(sys.platform.startswith("linux"), "requires Linux process and cgroup semantics")
     def test_timeout_kills_descendant_processes(self):
         pidfile = self.run / "child.pid"
         shell = f"sleep 30 & echo $! > {pidfile}; wait"
@@ -143,6 +145,7 @@ class WitnessTests(unittest.TestCase):
             time.sleep(0.05)
         self.assertIn(state, {"gone", "Z"})
 
+    @unittest.skipUnless(sys.platform.startswith("linux"), "requires Linux process and cgroup semantics")
     def test_term_signal_kills_descendant_processes(self):
         pidfile = self.run / "signal-child.pid"
         worker = self.run / "signal-worker.py"
@@ -207,6 +210,7 @@ class ProvenanceTests(unittest.TestCase):
         return subprocess.run([sys.executable, "-I", "-B", str(script), tool],
                               env=env, capture_output=True, text=True, timeout=20)
 
+    @unittest.skipUnless(sys.platform.startswith("linux"), "requires the pinned Linux runner environment")
     def test_cli_rejects_wrong_revision_before_mapper_launch(self):
         bundle = self.fake_bundle()
         pins = __import__("json").loads((bundle / "environment/pins.json").read_text())
@@ -217,6 +221,7 @@ class ProvenanceTests(unittest.TestCase):
         self.assertIn("unsupported_input", result.stdout)
         self.assertIn("incorrect revision", result.stdout)
 
+    @unittest.skipUnless(sys.platform.startswith("linux"), "requires the pinned Linux runner environment")
     def test_cli_rejects_modified_fixture_before_mapper_launch(self):
         bundle = self.fake_bundle()
         fixture = bundle / FIXTURES["lite"]["edges"]
@@ -226,6 +231,7 @@ class ProvenanceTests(unittest.TestCase):
         self.assertIn("unsupported_input", result.stdout)
         self.assertIn("checksum mismatch", result.stdout)
 
+    @unittest.skipUnless(sys.platform.startswith("linux"), "requires the pinned Linux runner environment")
     def test_cli_rejects_modified_binary_before_mapper_launch(self):
         bundle = self.fake_bundle()
         pins = __import__("json").loads((bundle / "environment/pins.json").read_text())
@@ -243,6 +249,7 @@ class ProvenanceTests(unittest.TestCase):
         self.assertIn("unsupported_input", result.stdout)
         self.assertIn("checksum mismatch", result.stdout)
 
+    @unittest.skipUnless(sys.platform.startswith("linux"), "requires the pinned Linux runner environment")
     def test_cli_ignores_venv_startup_hook_that_fakes_passing_pytest(self):
         bundle = self.fake_bundle()
         pins = json.loads((bundle / "environment/pins.json").read_text())
@@ -309,6 +316,7 @@ class ProvenanceTests(unittest.TestCase):
         with self.assertRaisesRegex(ProvenanceError, "checksum mismatch"):
             check_hashes(self.root, {spec["binary"]: spec["sha256"]})
 
+    @unittest.skipUnless(sys.platform.startswith("linux"), "requires the pinned Linux runner environment")
     def test_lease_serializes_distinct_workspaces(self):
         scripts = Path(__file__).resolve().parents[1] / "scripts"
         ready = self.root / "lease-ready"
@@ -330,6 +338,7 @@ class ProvenanceTests(unittest.TestCase):
         self.assertGreaterEqual(elapsed, 0.25)
         self.assertEqual(first.wait(timeout=2), 0)
 
+    @unittest.skipUnless(sys.platform.startswith("linux"), "requires /proc and Linux cgroup v2")
     def test_active_supervisor_cgroup_blocks_other_mapper(self):
         home = self.root / "fake-home"
         workspace = home / "CGRA-Research"
