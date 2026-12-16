@@ -206,7 +206,7 @@ def _worker(args):
                 "ii, mapping = srv.validate_abstract_placement(prob, wit, max_ii=int(sys.argv[5]))\n"
                 "res = {'status': 'VALID_PRE_RA_WITNESS', 'ii': ii}\n"
                 "if sys.argv[6] == 'A1':\n"
-                "    res = {'status': 'VALID_M_ABSTRACT_RA_WITNESS', 'ii': ii, **s6v.validate_m_abstract_ra(prob, ii, mapping, wit, int(sys.argv[7]))}\n"
+                "    res = {'status': 'VALID_M_ABSTRACT_RA_WITNESS', 'ii': ii, **s6v.check_allocation(prob, wit, mapping, ii, int(sys.argv[7]))}\n"
                 "print(json.dumps(res, sort_keys=True))\n"
             )
             spec_path = output_dir / "stage6_problem.json"
