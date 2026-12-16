@@ -1,0 +1,32 @@
+{
+  "campaign_id": "20261216t1630z",
+  "start_utc": "2026-12-16T16:30:03Z",
+  "hard_deadline_utc": "2026-12-17T00:30:00Z",
+  "final_harvest_cutoff_utc": "2026-12-17T00:00:00Z",
+  "base_sha": "a95cb8237710920564c1be8def0c37279bbdd298",
+  "branch": "agy/overnight-opt-20261215",
+  "codex_preflight": {
+    "model": "gpt-6-luna",
+    "reasoning_effort": "high",
+    "status": "OVERNIGHT_LUNA_HIGH_OK",
+    "short_head": "a95cb82"
+  },
+  "local_env": {
+    "python": "3.15.2",
+    "pytest": "9.2.0",
+    "pysat": "installed",
+    "z3": "5.4.1",
+    "cpu_count": 8,
+    "ram_bytes": 8589934592,
+    "disk_avail": "21Gi"
+  },
+  "vm_cgra": {
+    "name": "cgra",
+    "project": "project-91efc1a9-daf9-4db1-89e",
+    "zone": "us-central1-b",
+    "machine_type": "c4-highcpu-8",
+    "status": "TERMINATED",
+    "last_stop": "2026-12-15T22:39:02.644-08:00",
+    "max_vm_lease_minutes": 90
+  }
+}

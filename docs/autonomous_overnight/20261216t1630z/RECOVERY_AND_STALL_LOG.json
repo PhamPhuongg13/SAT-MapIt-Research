@@ -1,0 +1,20 @@
+{
+  "events": [
+    {
+      "utc": "2026-12-16T17:25:31Z",
+      "event": "SSH_RETRY_AFTER_BOOT",
+      "action": "Waited for sshd port 22 readiness on cgra without restarting VM; task-2906 succeeded 84/84."
+    },
+    {
+      "utc": "2026-12-16T17:47:30Z",
+      "event": "WP14_SALVAGE_AND_HISTORICAL_RESTORE",
+      "action": "Restored docs/overnight_optimization/ modified by full pytest run in /tmp/night_wp14, verified 31 passed, committed and merged 27d135d2."
+    },
+    {
+      "utc": "2026-12-16T17:49:00Z",
+      "event": "REPLAN_WP12_13_TO_AGY",
+      "action": "Approved via enter_plan_mode to complete NIGHT-WP12+13 consolidation with AGY due to Codex gpt-6-luna quota exhaustion."
+    }
+  ],
+  "policy": "10m check, 20m recovery plan, 30m mandatory action"
+}

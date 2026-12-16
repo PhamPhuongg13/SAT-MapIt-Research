@@ -1,0 +1,36 @@
+{
+  "orchestrator": "Neon Medium",
+  "subagents": "Hydrogen Medium",
+  "codex": {
+    "model": "gpt-6-luna",
+    "reasoning_effort": "high"
+  },
+  "events": [
+    {
+      "utc": "2026-12-16T16:30:20Z",
+      "event": "PREFLIGHT_OK",
+      "model": "gpt-6-luna",
+      "effort": "high",
+      "tokens": 20070
+    },
+    {
+      "utc": "2026-12-16T17:25:07Z",
+      "event": "VM_CGRA_STARTED",
+      "note": "Wave 4 Linux pilots"
+    },
+    {
+      "utc": "2026-12-16T17:34:05Z",
+      "event": "VM_CGRA_TERMINATED",
+      "uptime_seconds": 538,
+      "note": "8m 58s / 90m limit"
+    },
+    {
+      "utc": "2026-12-16T17:47:19Z",
+      "event": "CODEX_QUOTA_EXHAUSTED",
+      "model": "gpt-6-luna",
+      "effort": "high",
+      "tokens": 93588,
+      "note": "Hit usage limit during NIGHT-WP14 commit step (reset 4:44 AM); no model downgrade performed."
+    }
+  ]
+}

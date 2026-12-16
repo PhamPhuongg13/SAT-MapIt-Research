@@ -1,0 +1,61 @@
+{
+  "campaign_id": "20261216t1630z",
+  "workers": [
+    {
+      "id": "NIGHT-WP01",
+      "model": "gpt-6-luna",
+      "effort": "high",
+      "branch": "night/wp01",
+      "status": "MERGED",
+      "commit": "32fc98fc9fa1672b593fbf0f344672b2e61efdff"
+    },
+    {
+      "id": "NIGHT-WP04+05+06",
+      "model": "gpt-6-luna",
+      "effort": "high",
+      "branch": "night/wp04",
+      "status": "MERGED",
+      "commit": "fdc0dec5e504d0fb89b3511f84e8401b33f2a6ff"
+    },
+    {
+      "id": "NIGHT-WP02+03",
+      "model": "gpt-6-luna",
+      "effort": "high",
+      "branch": "night/wp02",
+      "status": "MERGED",
+      "commit": "b1c0b7a1f090af318a527c7a24b99e82cb850ef4"
+    },
+    {
+      "id": "NIGHT-WP07+08+09",
+      "model": "gpt-6-luna",
+      "effort": "high",
+      "branch": "night/wp07",
+      "status": "MERGED",
+      "commit": "dbf8ed659418e733dfca6edc7ef82ae265dfb668"
+    },
+    {
+      "id": "NIGHT-WP11",
+      "model": "Linux VM cgra",
+      "effort": "isolated-c0-8G",
+      "branch": "agy/overnight-opt-20261215",
+      "status": "COMPLETED_VM_TERMINATED",
+      "commit": "c7c30e2d705bdf12d350fd6862102ee7a270e0f4"
+    },
+    {
+      "id": "NIGHT-WP14",
+      "model": "gpt-6-luna",
+      "effort": "high",
+      "branch": "night/wp14-discovery",
+      "status": "MERGED_SALVAGED_AT_QUOTA_LIMIT",
+      "commit": "27d135d262622c4d9fd0660a81ff6fa8783efc53"
+    },
+    {
+      "id": "NIGHT-WP12+13",
+      "model": "AGY/Hydrogen (Codex quota exhausted)",
+      "effort": "re-plan approved",
+      "branch": "agy/overnight-opt-20261215",
+      "status": "COMPLETED",
+      "commit": "HEAD"
+    }
+  ]
+}
