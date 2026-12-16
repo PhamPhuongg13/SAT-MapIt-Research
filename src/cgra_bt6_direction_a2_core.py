@@ -96,13 +96,14 @@ def _load_spatial(spatial, context, domains, horizon, ii, time_lits, deadline):
     return info, offset
 
 
-def _o6_at_ii(nodes, edges, links, register_count, ii, seconds):
+def _o6_at_ii(nodes, edges, links, register_count, ii, seconds, ra_timeout):
     # O6 has no native wall-time argument; isolate it so the remaining budget is hard.
     code = ("import pickle,sys; from src.cgra_compact_o456 import solve_compact_min_ii; "
             "a=pickle.loads(sys.stdin.buffer.read()); "
-            "r=solve_compact_min_ii(*a[:4],variant='O6',min_ii=a[4],max_ii=a[4]); "
+            "r=solve_compact_min_ii(*a[:4],variant='O6',min_ii=a[4],max_ii=a[4],"
+            "ra_timeout_seconds=a[5]); "
             "sys.stdout.buffer.write(pickle.dumps(r))")
-    payload = pickle.dumps((nodes, edges, links, register_count, ii))
+    payload = pickle.dumps((nodes, edges, links, register_count, ii, ra_timeout))
     try:
         proc = subprocess.run([sys.executable, "-c", code], input=payload,
                               stdout=subprocess.PIPE, stderr=subprocess.PIPE,
@@ -148,9 +149,12 @@ def _search(nodes, edges, links, register_count, min_ii, max_ii,
         if type(value) not in (int, float) or not isfinite(value) or value < 0:
             raise ValueError(f"invalid {name}")
 
-    deadline = perf_counter() + wall_timeout
-    decomposition_deadline = (deadline if decomposition_timeout is None else
-                               min(deadline, perf_counter() + decomposition_timeout))
+    started = perf_counter()
+    deadline = started + wall_timeout
+    # Keep a bounded slice for exact O6 to resolve the first II A2 cannot close.
+    fallback_reserve = wall_timeout * 0.2
+    decomposition_deadline = min(deadline - fallback_reserve,
+                                 started + decomposition_timeout if decomposition_timeout is not None else deadline)
     profile = dict.fromkeys(("master", "spatial", "core", "ra"), 0.0)
     stats = {"phase_seconds": profile, "temporal_checks": 0, "ra_checks": 0,
              "ra_cuts": 0, "nogood_sizes": {}, "raw_core_sizes": {}}
@@ -162,9 +166,9 @@ def _search(nodes, edges, links, register_count, min_ii, max_ii,
     def phase(name):
         started = perf_counter()
         try:
-            _remaining(deadline)
+            _remaining(decomposition_deadline)
             yield
-            _remaining(deadline)
+            _remaining(decomposition_deadline)
         finally:
             profile[name] += perf_counter() - started
 
@@ -205,7 +209,7 @@ def _search(nodes, edges, links, register_count, min_ii, max_ii,
                 with phase("spatial"):
                     spatial = solvers.enter_context(Solver(name="g3"))
                     info, offset = _load_spatial(
-                        spatial, context, domains, horizon, ii, time_lits, deadline,
+                        spatial, context, domains, horizon, ii, time_lits, decomposition_deadline,
                     )
                 while True:
                     if perf_counter() >= decomposition_deadline or (
@@ -213,7 +217,7 @@ def _search(nodes, edges, links, register_count, min_ii, max_ii,
                             stats["decomposition_iterations"] >= max_decomposition_iterations):
                         raise _Unresolved("DECOMPOSITION_BUDGET")
                     with phase("master"):
-                        if not _solve(master, deadline):
+                        if not _solve(master, decomposition_deadline):
                             break
                         model = set(master.get_model())
                         assumptions = [offset + lit for times in time_lits.values()
@@ -223,7 +227,7 @@ def _search(nodes, edges, links, register_count, min_ii, max_ii,
 
                     while True:
                         with phase("spatial"):
-                            if not _solve(spatial, deadline, assumptions):
+                            if not _solve(spatial, decomposition_deadline, assumptions):
                                 break
                             chosen = get_selected_literals(spatial.get_model(), info, context.nodes)
                             mapping = decode_mapping(chosen, info, ii, horizon)
@@ -238,7 +242,7 @@ def _search(nodes, edges, links, register_count, min_ii, max_ii,
                             allocation = register_allocation(
                                 folded, context.edges, ii, register_count, nodes=context.nodes,
                                 connections=context.connections,
-                                timeout_seconds=min(ra_timeout, _remaining(deadline)),
+                                timeout_seconds=min(ra_timeout, _remaining(decomposition_deadline)),
                             )
                             if allocation.get("proven_feasible") is True:
                                 return feasible(mapping, horizon, folded, allocation)
@@ -260,9 +264,9 @@ def _search(nodes, edges, links, register_count, min_ii, max_ii,
                         elif core_mode == "raw":
                             core = raw_core
                         elif core_mode == "mus":
-                            core = _minimal_core(spatial, deadline)
+                            core = _minimal_core(spatial, decomposition_deadline)
                         else:
-                            core = _minimal_core(spatial, min(deadline, decomposition_deadline),
+                            core = _minimal_core(spatial, decomposition_deadline,
                                                  core_minimization_cap)
                         for key, size in (("raw_core_sizes", raw_size), ("nogood_sizes", len(core))):
                             histogram = stats[key]
@@ -270,39 +274,34 @@ def _search(nodes, edges, links, register_count, min_ii, max_ii,
                         master.add_clause([offset - lit for lit in core])
     except _Unresolved as error:
         remaining = deadline - perf_counter()
-        if remaining > 0 and ii <= max_ii:
-            stats["o6_fallback_calls"] += 1
-            result = _o6_at_ii(nodes, edges, links, register_count, ii, remaining)
-            stats["o6_fallback_status"] = result.get("status")
-            if result.get("status") == STATUS_PROVEN_FEASIBLE:
-                result.update(stats)
-                result["fallback_ii"] = ii
-                return result
-            # An exact same-II UNSAT result closes this II. Continue exact O6
-            # from the next II so the minimum remains proved.
-            if result.get("status") == SEARCH_LIMIT_REACHED and ii < max_ii:
-                remaining = deadline - perf_counter()
-                if remaining > 0:
-                    # Keep each subsequent candidate bounded by the time left.
-                    tail = dict(status=SEARCH_LIMIT_REACHED, minimum_ii=None, mapping=None)
-                    for next_ii in range(ii + 1, max_ii + 1):
-                        tail = _o6_at_ii(nodes, edges, links, register_count,
-                                          next_ii, deadline - perf_counter())
-                        if tail.get("status") != SEARCH_LIMIT_REACHED:
-                            break
-                        if perf_counter() >= deadline:
-                            break
-                    tail.update(stats)
-                    tail["fallback_ii"] = ii
-                    return tail
-            if result.get("status") == SEARCH_LIMIT_REACHED:
-                result.update(stats)
-                result["fallback_ii"] = ii
-                return result
+        if remaining <= 0 or ii > max_ii:
+            return dict(status=STATUS_UNKNOWN, minimum_ii=None, mapping=None,
+                        unresolved_ii=ii, reason=str(error), **stats)
+        stats["o6_fallback_calls"] += 1
+        result = _o6_at_ii(nodes, edges, links, register_count, ii, remaining, ra_timeout)
+        stats["o6_fallback_status"] = result.get("status")
+        if result.get("status") == STATUS_PROVEN_FEASIBLE:
             result.update(stats)
+            result["fallback_ii"] = ii
+            return result
+        if result.get("status") == SEARCH_LIMIT_REACHED:
+            for next_ii in range(ii + 1, max_ii + 1):
+                remaining = deadline - perf_counter()
+                if remaining <= 0:
+                    result = {"status": STATUS_UNKNOWN, "minimum_ii": None,
+                              "mapping": None, "unresolved_ii": next_ii,
+                              "reason": "O6_FALLBACK_TIMEOUT"}
+                    break
+                stats["o6_fallback_calls"] += 1
+                result = _o6_at_ii(nodes, edges, links, register_count,
+                                   next_ii, remaining, ra_timeout)
+                if result.get("status") != SEARCH_LIMIT_REACHED:
+                    result.setdefault("unresolved_ii", next_ii)
+                    break
+        result.update(stats)
+        result["fallback_ii"] = ii
+        if result.get("status") == STATUS_UNKNOWN:
             result.setdefault("unresolved_ii", ii)
             result.setdefault("reason", str(error))
-            return result
-        return dict(status=STATUS_UNKNOWN, minimum_ii=None, mapping=None,
-                    unresolved_ii=ii, reason=str(error), **stats)
+        return result
     return dict(status=SEARCH_LIMIT_REACHED, minimum_ii=None, mapping=None, **stats)

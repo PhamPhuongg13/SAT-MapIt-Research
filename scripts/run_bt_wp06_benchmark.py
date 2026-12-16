@@ -8,12 +8,11 @@ import json
 import random
 import subprocess
 import sys
-import tempfile
 import time
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-AUTHOR_BENCHMARKS = Path("/private/tmp/stage6-sat-mapit-original/benchmarks")
+AUTHOR_BENCHMARKS = ROOT / "benchmarks"
 KERNELS = ("BitCount", "GSM", "ReverseBits", "SHA1", "SHA2", "StringSearch", "sqrt")
 FACTORIAL_VARIANTS = tuple(f"o6_factorial_{index:04b}" for index in range(16))
 GENERALIZED_VARIANTS = ("o6", "o6_b", "o6_a2", "o6_b2", "o6_c2", "o6_b_b2",
@@ -80,29 +79,29 @@ def generalized_cases(root):
 
 
 def _run_trial(payload, case, variant, repetition, args, outdir):
-    with tempfile.TemporaryDirectory(prefix="bt-wp06-") as tmp:
-        tmp = Path(tmp)
-        source = tmp / "input.json"
-        result_dir = tmp / "result"
-        source.write_text(json.dumps(payload, sort_keys=True) + "\n")
-        seed = args.seed + repetition
-        command = [sys.executable, "-m", "src.cgra_a1_official_runner",
+    trial_dir = outdir / "bt_wp06_trials" / case / variant / f"s{args.seed}-r{repetition}"
+    trial_dir.mkdir(parents=True, exist_ok=True)
+    source = trial_dir / "input.json"
+    result_dir = trial_dir / "result"
+    source.write_text(json.dumps(payload, sort_keys=True) + "\n")
+    seed = args.seed + repetition
+    command = [sys.executable, "-m", "src.cgra_a1_official_runner",
                    "--input-json", str(source), "--variant", variant,
                    "--model", "A1", "--register-count", str(args.register_count),
                    "--max-ii", str(args.max_ii), "--wall-timeout", str(args.timeout),
                    "--ra-timeout", str(args.ra_timeout), "--seed", str(seed),
                    "--output-dir", str(result_dir)]
-        started = time.monotonic()
-        try:
-            proc = subprocess.run(command, cwd=ROOT, capture_output=True, text=True,
-                                  timeout=args.timeout + 5)
-            exit_status, stdout, stderr, timeout_reason = proc.returncode, proc.stdout, proc.stderr, None
-        except subprocess.TimeoutExpired as error:
-            exit_status, stdout, stderr, timeout_reason = None, error.stdout or "", error.stderr or "", "outer_wall_timeout"
-        elapsed = time.monotonic() - started
-        record_path = result_dir / "trial_record.json"
-        record = json.loads(record_path.read_text()) if record_path.exists() else {}
-        return {
+    started = time.monotonic()
+    try:
+        proc = subprocess.run(command, cwd=ROOT, capture_output=True, text=True,
+                              timeout=args.timeout + 5)
+        exit_status, stdout, stderr, timeout_reason = proc.returncode, proc.stdout, proc.stderr, None
+    except subprocess.TimeoutExpired as error:
+        exit_status, stdout, stderr, timeout_reason = None, error.stdout or "", error.stderr or "", "outer_wall_timeout"
+    elapsed = time.monotonic() - started
+    record_path = result_dir / "trial_record.json"
+    record = json.loads(record_path.read_text()) if record_path.exists() else {}
+    return {
             "trial_id": f"{case}:{variant}:r{repetition}", "case_id": case,
             "variant": variant, "repetition": repetition,
             "status": record.get("search_status") or
@@ -123,8 +122,9 @@ def _run_trial(payload, case, variant, repetition, args, outdir):
                 (f"timeout={timeout_reason}" if timeout_reason else f"exit={exit_status}; stderr={stderr}"),
             "input_sha256": hashlib.sha256(source.read_bytes()).hexdigest(),
             "witness_sha256": record.get("witness_sha256"),
-            "stdout": stdout, "stderr": stderr,
-        }
+        "stdout": stdout, "stderr": stderr,
+        "artifacts_dir": str(trial_dir),
+    }
 
 
 def main(argv=None):
@@ -132,6 +132,7 @@ def main(argv=None):
     parser.add_argument("--kernel", choices=KERNELS, default="BitCount")
     parser.add_argument("--benchmark-root", type=Path, default=AUTHOR_BENCHMARKS)
     parser.add_argument("--variant", action="append", help="repeat for matched solver variants")
+    parser.add_argument("--variants", nargs="+", help="matched solver variants")
     parser.add_argument("--factorial", action="store_true", help="run the 2^3 A/B/C ablation")
     parser.add_argument("--repetitions", type=int, default=1)
     parser.add_argument("--seed", type=int, default=20261216)
@@ -145,21 +146,26 @@ def main(argv=None):
     args = parser.parse_args(argv)
     if args.repetitions < 1:
         parser.error("--repetitions must be positive")
+    if args.timeout <= 0:
+        parser.error("--timeout must be positive")
     if args.generalized:
         cases = generalized_cases(args.benchmark_root)
-        args.timeout = min(args.timeout, 2.0)
-        args.max_ii = min(args.max_ii, 12)
         factorial_cases = {"BitCount", "SHA2", "pure_star_high_fanout_24",
                            "high_fanout_scc", "register_pressure", "topology_mesh"}
         rows = []
+        trials = []
         for payload in cases:
             case = payload["case_id"]
-            variants = list(GENERALIZED_VARIANTS)
-            if case in factorial_cases:
+            variants = list(args.variants or args.variant or GENERALIZED_VARIANTS)
+            if not (args.variants or args.variant) and case in factorial_cases:
                 variants.extend(FACTORIAL_VARIANTS)
-            for variant in variants:
-                rows.append(_run_trial(payload, case, variant, 1, args,
-                                       args.output_prefix.parent))
+            trials.extend((payload, case, variant, repetition)
+                          for repetition in range(1, args.repetitions + 1)
+                          for variant in variants)
+        random.Random(args.seed).shuffle(trials)
+        for payload, case, variant, repetition in trials:
+            rows.append(_run_trial(payload, case, variant, repetition, args,
+                                   args.output_prefix.parent))
         sha = subprocess.run(["git", "rev-parse", "HEAD"], cwd=ROOT,
                              capture_output=True, text=True, check=True).stdout.strip()
         artifact = {
@@ -167,7 +173,7 @@ def main(argv=None):
             "python": sys.executable, "scope": "bounded matched local evaluation; no cloud VM",
             "configuration": {"per_run_cap_seconds": args.timeout,
                               "max_ii": args.max_ii, "register_count": args.register_count,
-                              "seed": args.seed, "repetitions": 1},
+                              "seed": args.seed, "repetitions": args.repetitions},
             "cases": [{"case_id": p["case_id"], "nodes": len(p["nodes"]),
                        "edges": len(p["edges"]),
                        "topology": "custom" if "connections" in p else "4x4 torus"}
@@ -195,7 +201,7 @@ def main(argv=None):
     else:
         payload = author_kernel(args.kernel, args.benchmark_root)
         case = args.kernel
-    variants = FACTORIAL_VARIANTS if args.factorial else (args.variant or ["o6_b"])
+    variants = FACTORIAL_VARIANTS if args.factorial else (args.variants or args.variant or ["o6_b"])
     trials = [(case, v, r) for r in range(1, args.repetitions + 1) for v in variants]
     random.Random(args.seed).shuffle(trials)
     rows = [_run_trial(payload, c, v, r, args, args.output_prefix.parent)

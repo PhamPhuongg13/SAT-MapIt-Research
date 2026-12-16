@@ -102,7 +102,7 @@ def _local_capacity_certificates(nodes, edges, links, ii, temporal):
                     candidates[v] = {(pe, phase) for pe in accessible for phase in residues
                                      if (pe, phase) != (root_pe, root_phase)}
                 capacity = _maximum_matching(candidates)
-                if capacity > best:
+                if best_witness is None or capacity > best:
                     best = capacity
                     best_witness = (root_pe, root_phase, candidates)
                 if capacity == len(consumers):

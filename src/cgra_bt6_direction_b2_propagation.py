@@ -61,10 +61,12 @@ def _supported(producer, node, domains, edges, links, ii):
                     if q not in links.get(p, ()) or any(delta > overwrite for delta in deltas):
                         continue
                 else:
-                    allowed = range(overwrite, ii) if overwrite < ii else range(1, ii + 1)
+                    allowed = range(overwrite, ii) if overwrite < ii else ()
                     if any(delta not in allowed for delta in deltas):
                         continue
-                choices.add((q, time % ii))
+                slot = (q, time % ii)
+                if slot != (p, t % ii):
+                    choices.add(slot)
             adjacency[consumer] = choices
         if _matching(adjacency):
             return True

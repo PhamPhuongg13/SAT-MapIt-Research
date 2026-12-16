@@ -323,7 +323,12 @@ def _worker(args):
     details = {
         "search_status": result.get("status"), "minimum_ii": result.get("minimum_ii"),
         "solver_reported_minimum_ii": result.get("minimum_ii"),
-        "independently_certified_minimum_ii": result.get("minimum_ii") if valid else None,
+        "verified_feasible_ii": result.get("minimum_ii") if valid else None,
+        "independently_certified_minimum_ii": (
+            result.get("minimum_ii") if valid and
+            type(result.get("certified_lb")) is int and
+            result["certified_lb"] >= result.get("minimum_ii", 0)
+            else None),
         "unresolved_ii": result.get("unresolved_ii"), "search_reason": result.get("reason"),
         "canonical_topology_hash": canonical_topology_hash(rows, cols, links),
         "inner_time_seconds": elapsed, "solver_seed_applied": False,
@@ -374,7 +379,8 @@ def main():
     command = [sys.executable, "-m", "src.cgra_a1_official_runner", "--_worker",
                "--input-json", str(args.input_json.resolve()), "--variant", args.variant,
                "--model", args.model, "--register-count", str(args.register_count),
-               "--max-ii", str(args.max_ii), "--ra-timeout", str(args.ra_timeout),
+               "--max-ii", str(args.max_ii), "--wall-timeout", str(args.wall_timeout),
+               "--ra-timeout", str(args.ra_timeout),
                "--temporal-budget-assignments", str(args.temporal_budget_assignments),
                "--temporal-budget-seconds", str(args.temporal_budget_seconds),
                "--seed", str(args.seed), "--output-dir", str(output_dir)]
