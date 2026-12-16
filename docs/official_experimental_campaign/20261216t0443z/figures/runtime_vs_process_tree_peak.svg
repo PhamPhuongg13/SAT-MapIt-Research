@@ -1,0 +1,247 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="620" viewBox="0 0 1100 620">
+<rect width="100%" height="100%" fill="white"/>
+<style>text{font-family:Arial,sans-serif;fill:#243247}.title{font-size:23px;font-weight:bold}.label{font-size:13px}.small{font-size:11px}.axis{stroke:#506176;stroke-width:1}.grid{stroke:#d8dee8;stroke-width:1}</style>
+<text x="48" y="38" class="title">Runtime and process-tree peak memory (distinct from other memory metrics)</text>
+<line x1="95.0" y1="85" x2="95.0" y2="515" class="grid"/>
+<text x="95.0" y="535" text-anchor="middle" class="small">0</text>
+<line x1="367.7" y1="85" x2="367.7" y2="515" class="grid"/>
+<text x="367.6547136372407" y="535" text-anchor="middle" class="small">10</text>
+<line x1="640.3" y1="85" x2="640.3" y2="515" class="grid"/>
+<text x="640.3094272744814" y="535" text-anchor="middle" class="small">20</text>
+<line x1="913.0" y1="85" x2="913.0" y2="515" class="grid"/>
+<text x="912.9641409117221" y="535" text-anchor="middle" class="small">30</text>
+<line x1="95" y1="515.0" x2="915" y2="515.0" class="grid"/>
+<text x="83" y="519.0" text-anchor="end" class="small">0</text>
+<line x1="95" y1="483.8" x2="915" y2="483.8" class="grid"/>
+<text x="83" y="487.8313159198698" text-anchor="end" class="small">20</text>
+<line x1="95" y1="452.7" x2="915" y2="452.7" class="grid"/>
+<text x="83" y="456.6626318397395" text-anchor="end" class="small">40</text>
+<line x1="95" y1="421.5" x2="915" y2="421.5" class="grid"/>
+<text x="83" y="425.4939477596092" text-anchor="end" class="small">60</text>
+<line x1="95" y1="390.3" x2="915" y2="390.3" class="grid"/>
+<text x="83" y="394.325263679479" text-anchor="end" class="small">80</text>
+<line x1="95" y1="359.2" x2="915" y2="359.2" class="grid"/>
+<text x="83" y="363.1565795993488" text-anchor="end" class="small">100</text>
+<line x1="95" y1="328.0" x2="915" y2="328.0" class="grid"/>
+<text x="83" y="331.9878955192185" text-anchor="end" class="small">120</text>
+<line x1="95" y1="296.8" x2="915" y2="296.8" class="grid"/>
+<text x="83" y="300.81921143908824" text-anchor="end" class="small">140</text>
+<line x1="95" y1="265.7" x2="915" y2="265.7" class="grid"/>
+<text x="83" y="269.650527358958" text-anchor="end" class="small">160</text>
+<line x1="95" y1="234.5" x2="915" y2="234.5" class="grid"/>
+<text x="83" y="238.4818432788278" text-anchor="end" class="small">180</text>
+<line x1="95" y1="203.3" x2="915" y2="203.3" class="grid"/>
+<text x="83" y="207.31315919869752" text-anchor="end" class="small">200</text>
+<line x1="95" y1="172.1" x2="915" y2="172.1" class="grid"/>
+<text x="83" y="176.1444751185673" text-anchor="end" class="small">220</text>
+<line x1="95" y1="141.0" x2="915" y2="141.0" class="grid"/>
+<text x="83" y="144.97579103843702" text-anchor="end" class="small">240</text>
+<line x1="95" y1="109.8" x2="915" y2="109.8" class="grid"/>
+<text x="83" y="113.8071069583068" text-anchor="end" class="small">260</text>
+<circle cx="103.3" cy="465.8" r="4" fill="hsl(67,55%,42%)" fill-opacity="0.72"><title>main:high_fanout-24:exact_temporal_o6:r2 (exact_temporal_o6)</title></circle>
+<circle cx="100.9" cy="468.8" r="4" fill="hsl(67,55%,42%)" fill-opacity="0.72"><title>main:scale_24:exact_temporal_o6:r3 (exact_temporal_o6)</title></circle>
+<circle cx="103.1" cy="465.5" r="4" fill="hsl(67,55%,42%)" fill-opacity="0.72"><title>main:high_fanout-24:exact_temporal_o6:r3 (exact_temporal_o6)</title></circle>
+<circle cx="914.1" cy="384.4" r="4" fill="hsl(0,55%,42%)" fill-opacity="0.72"><title>main:high_fanout-24:adaptive:r3 (adaptive)</title></circle>
+<circle cx="647.9" cy="402.1" r="4" fill="hsl(268,55%,42%)" fill-opacity="0.72"><title>main:long_preservation-24:o0:r3 (o0)</title></circle>
+<circle cx="99.3" cy="456.7" r="4" fill="hsl(42,55%,42%)" fill-opacity="0.72"><title>main:high_fanout:o6_prog:r2 (o6_prog)</title></circle>
+<circle cx="914.1" cy="386.2" r="4" fill="hsl(42,55%,42%)" fill-opacity="0.72"><title>main:high_fanout-24:o6_prog:r3 (o6_prog)</title></circle>
+<circle cx="99.2" cy="457.9" r="4" fill="hsl(335,55%,42%)" fill-opacity="0.72"><title>main:sparse_recurrence-24:o6:r3 (o6)</title></circle>
+<circle cx="217.2" cy="281.1" r="4" fill="hsl(42,55%,42%)" fill-opacity="0.72"><title>main:scale_24:o6_prog:r2 (o6_prog)</title></circle>
+<circle cx="99.3" cy="456.6" r="4" fill="hsl(335,55%,42%)" fill-opacity="0.72"><title>main:high_fanout:o6:r3 (o6)</title></circle>
+<circle cx="207.7" cy="407.0" r="4" fill="hsl(0,55%,42%)" fill-opacity="0.72"><title>main:scale_24:adaptive:r3 (adaptive)</title></circle>
+<circle cx="99.5" cy="458.7" r="4" fill="hsl(67,55%,42%)" fill-opacity="0.72"><title>main:long_pres_16:exact_temporal_o6:r2 (exact_temporal_o6)</title></circle>
+<circle cx="200.7" cy="413.4" r="4" fill="hsl(335,55%,42%)" fill-opacity="0.72"><title>main:scale_24:o6:r1 (o6)</title></circle>
+<circle cx="99.5" cy="461.9" r="4" fill="hsl(0,55%,42%)" fill-opacity="0.72"><title>main:sparse_recurrence-24:adaptive:r1 (adaptive)</title></circle>
+<circle cx="619.8" cy="399.3" r="4" fill="hsl(109,55%,42%)" fill-opacity="0.72"><title>main:scale_24:o9:r3 (o9)</title></circle>
+<circle cx="122.1" cy="389.2" r="4" fill="hsl(42,55%,42%)" fill-opacity="0.72"><title>main:sha11:o6_prog:r3 (o6_prog)</title></circle>
+<circle cx="164.4" cy="401.9" r="4" fill="hsl(268,55%,42%)" fill-opacity="0.72"><title>main:sha11:o0:r3 (o0)</title></circle>
+<circle cx="105.9" cy="463.7" r="4" fill="hsl(268,55%,42%)" fill-opacity="0.72"><title>main:long_pres_16:o0:r2 (o0)</title></circle>
+<circle cx="101.3" cy="461.1" r="4" fill="hsl(0,55%,42%)" fill-opacity="0.72"><title>main:sha11:adaptive:r1 (adaptive)</title></circle>
+<circle cx="100.8" cy="453.8" r="4" fill="hsl(268,55%,42%)" fill-opacity="0.72"><title>main:high_fanout:o0:r3 (o0)</title></circle>
+<circle cx="99.0" cy="455.5" r="4" fill="hsl(268,55%,42%)" fill-opacity="0.72"><title>main:sparse_recurrence-24:o0:r2 (o0)</title></circle>
+<circle cx="99.4" cy="457.1" r="4" fill="hsl(109,55%,42%)" fill-opacity="0.72"><title>main:high_fanout:o9:r1 (o9)</title></circle>
+<circle cx="102.1" cy="450.5" r="4" fill="hsl(0,55%,42%)" fill-opacity="0.72"><title>main:high_fanout:adaptive:r1 (adaptive)</title></circle>
+<circle cx="99.6" cy="459.7" r="4" fill="hsl(0,55%,42%)" fill-opacity="0.72"><title>main:long_pres_16:adaptive:r1 (adaptive)</title></circle>
+<circle cx="194.3" cy="420.8" r="4" fill="hsl(335,55%,42%)" fill-opacity="0.72"><title>main:long_preservation-24:o6:r2 (o6)</title></circle>
+<circle cx="260.4" cy="416.1" r="4" fill="hsl(109,55%,42%)" fill-opacity="0.72"><title>main:long_preservation-24:o9:r3 (o9)</title></circle>
+<circle cx="123.2" cy="437.2" r="4" fill="hsl(335,55%,42%)" fill-opacity="0.72"><title>main:sha11:o6:r1 (o6)</title></circle>
+<circle cx="99.2" cy="457.9" r="4" fill="hsl(335,55%,42%)" fill-opacity="0.72"><title>main:sparse_recurrence-24:o6:r2 (o6)</title></circle>
+<circle cx="258.5" cy="420.1" r="4" fill="hsl(0,55%,42%)" fill-opacity="0.72"><title>main:long_preservation-24:adaptive:r2 (adaptive)</title></circle>
+<circle cx="99.6" cy="460.3" r="4" fill="hsl(0,55%,42%)" fill-opacity="0.72"><title>main:long_pres_16:adaptive:r3 (adaptive)</title></circle>
+<circle cx="258.3" cy="423.5" r="4" fill="hsl(0,55%,42%)" fill-opacity="0.72"><title>main:long_preservation-24:adaptive:r3 (adaptive)</title></circle>
+<circle cx="99.1" cy="455.6" r="4" fill="hsl(42,55%,42%)" fill-opacity="0.72"><title>main:sparse_recurrence-24:o6_prog:r2 (o6_prog)</title></circle>
+<circle cx="99.3" cy="456.9" r="4" fill="hsl(42,55%,42%)" fill-opacity="0.72"><title>main:high_fanout:o6_prog:r1 (o6_prog)</title></circle>
+<circle cx="99.0" cy="455.4" r="4" fill="hsl(268,55%,42%)" fill-opacity="0.72"><title>main:sparse_recurrence-24:o0:r3 (o0)</title></circle>
+<circle cx="101.1" cy="450.8" r="4" fill="hsl(67,55%,42%)" fill-opacity="0.72"><title>main:sha11:exact_temporal_o6:r1 (exact_temporal_o6)</title></circle>
+<circle cx="101.9" cy="446.6" r="4" fill="hsl(335,55%,42%)" fill-opacity="0.72"><title>main:long_pres_16:o6:r3 (o6)</title></circle>
+<circle cx="200.9" cy="403.8" r="4" fill="hsl(335,55%,42%)" fill-opacity="0.72"><title>main:scale_24:o6:r2 (o6)</title></circle>
+<circle cx="99.6" cy="470.5" r="4" fill="hsl(67,55%,42%)" fill-opacity="0.72"><title>main:high_fanout:exact_temporal_o6:r3 (exact_temporal_o6)</title></circle>
+<circle cx="258.0" cy="423.8" r="4" fill="hsl(0,55%,42%)" fill-opacity="0.72"><title>main:long_preservation-24:adaptive:r1 (adaptive)</title></circle>
+<circle cx="195.8" cy="422.0" r="4" fill="hsl(42,55%,42%)" fill-opacity="0.72"><title>main:long_preservation-24:o6_prog:r2 (o6_prog)</title></circle>
+<circle cx="103.2" cy="465.7" r="4" fill="hsl(67,55%,42%)" fill-opacity="0.72"><title>main:high_fanout-24:exact_temporal_o6:r1 (exact_temporal_o6)</title></circle>
+<circle cx="914.1" cy="358.4" r="4" fill="hsl(268,55%,42%)" fill-opacity="0.72"><title>main:high_fanout-24:o0:r1 (o0)</title></circle>
+<circle cx="101.0" cy="453.0" r="4" fill="hsl(42,55%,42%)" fill-opacity="0.72"><title>main:long_pres_16:o6_prog:r2 (o6_prog)</title></circle>
+<circle cx="914.1" cy="386.2" r="4" fill="hsl(42,55%,42%)" fill-opacity="0.72"><title>main:high_fanout-24:o6_prog:r2 (o6_prog)</title></circle>
+<circle cx="165.3" cy="401.4" r="4" fill="hsl(268,55%,42%)" fill-opacity="0.72"><title>main:sha11:o0:r1 (o0)</title></circle>
+<circle cx="100.8" cy="454.9" r="4" fill="hsl(268,55%,42%)" fill-opacity="0.72"><title>main:high_fanout:o0:r1 (o0)</title></circle>
+<circle cx="914.1" cy="396.0" r="4" fill="hsl(109,55%,42%)" fill-opacity="0.72"><title>main:high_fanout-24:o9:r2 (o9)</title></circle>
+<circle cx="99.4" cy="460.2" r="4" fill="hsl(67,55%,42%)" fill-opacity="0.72"><title>main:sparse_recurrence-24:exact_temporal_o6:r3 (exact_temporal_o6)</title></circle>
+<circle cx="99.6" cy="459.8" r="4" fill="hsl(0,55%,42%)" fill-opacity="0.72"><title>main:long_pres_16:adaptive:r2 (adaptive)</title></circle>
+<circle cx="914.2" cy="384.7" r="4" fill="hsl(335,55%,42%)" fill-opacity="0.72"><title>main:high_fanout-24:o6:r3 (o6)</title></circle>
+<circle cx="846.4" cy="227.6" r="4" fill="hsl(268,55%,42%)" fill-opacity="0.72"><title>main:scale_24:o0:r1 (o0)</title></circle>
+<circle cx="99.4" cy="458.6" r="4" fill="hsl(67,55%,42%)" fill-opacity="0.72"><title>main:long_pres_16:exact_temporal_o6:r1 (exact_temporal_o6)</title></circle>
+<circle cx="99.6" cy="470.5" r="4" fill="hsl(67,55%,42%)" fill-opacity="0.72"><title>main:high_fanout:exact_temporal_o6:r1 (exact_temporal_o6)</title></circle>
+<circle cx="260.7" cy="412.3" r="4" fill="hsl(109,55%,42%)" fill-opacity="0.72"><title>main:long_preservation-24:o9:r1 (o9)</title></circle>
+<circle cx="99.3" cy="458.5" r="4" fill="hsl(67,55%,42%)" fill-opacity="0.72"><title>main:sparse_recurrence-24:exact_temporal_o6:r1 (exact_temporal_o6)</title></circle>
+<circle cx="144.9" cy="429.7" r="4" fill="hsl(109,55%,42%)" fill-opacity="0.72"><title>main:sha11:o9:r3 (o9)</title></circle>
+<circle cx="101.1" cy="455.9" r="4" fill="hsl(109,55%,42%)" fill-opacity="0.72"><title>main:long_pres_16:o9:r2 (o9)</title></circle>
+<circle cx="194.3" cy="423.5" r="4" fill="hsl(335,55%,42%)" fill-opacity="0.72"><title>main:long_preservation-24:o6:r1 (o6)</title></circle>
+<circle cx="99.5" cy="461.9" r="4" fill="hsl(0,55%,42%)" fill-opacity="0.72"><title>main:sparse_recurrence-24:adaptive:r3 (adaptive)</title></circle>
+<circle cx="145.0" cy="429.8" r="4" fill="hsl(109,55%,42%)" fill-opacity="0.72"><title>main:sha11:o9:r2 (o9)</title></circle>
+<circle cx="101.8" cy="446.6" r="4" fill="hsl(335,55%,42%)" fill-opacity="0.72"><title>main:long_pres_16:o6:r2 (o6)</title></circle>
+<circle cx="164.8" cy="400.8" r="4" fill="hsl(268,55%,42%)" fill-opacity="0.72"><title>main:sha11:o0:r2 (o0)</title></circle>
+<circle cx="914.1" cy="384.5" r="4" fill="hsl(335,55%,42%)" fill-opacity="0.72"><title>main:high_fanout-24:o6:r1 (o6)</title></circle>
+<circle cx="914.1" cy="365.4" r="4" fill="hsl(268,55%,42%)" fill-opacity="0.72"><title>main:high_fanout-24:o0:r2 (o0)</title></circle>
+<circle cx="99.5" cy="459.6" r="4" fill="hsl(109,55%,42%)" fill-opacity="0.72"><title>main:high_fanout:o9:r3 (o9)</title></circle>
+<circle cx="100.9" cy="455.2" r="4" fill="hsl(268,55%,42%)" fill-opacity="0.72"><title>main:high_fanout:o0:r2 (o0)</title></circle>
+<circle cx="101.8" cy="466.9" r="4" fill="hsl(335,55%,42%)" fill-opacity="0.72"><title>main:long_pres_16:o6:r1 (o6)</title></circle>
+<circle cx="159.6" cy="440.9" r="4" fill="hsl(67,55%,42%)" fill-opacity="0.72"><title>main:long_preservation-24:exact_temporal_o6:r3 (exact_temporal_o6)</title></circle>
+<circle cx="99.2" cy="456.5" r="4" fill="hsl(109,55%,42%)" fill-opacity="0.72"><title>main:sparse_recurrence-24:o9:r3 (o9)</title></circle>
+<circle cx="99.2" cy="458.8" r="4" fill="hsl(67,55%,42%)" fill-opacity="0.72"><title>main:sparse_recurrence-24:exact_temporal_o6:r2 (exact_temporal_o6)</title></circle>
+<circle cx="123.5" cy="441.9" r="4" fill="hsl(335,55%,42%)" fill-opacity="0.72"><title>main:sha11:o6:r3 (o6)</title></circle>
+<circle cx="99.5" cy="457.1" r="4" fill="hsl(109,55%,42%)" fill-opacity="0.72"><title>main:high_fanout:o9:r2 (o9)</title></circle>
+<circle cx="99.1" cy="456.7" r="4" fill="hsl(335,55%,42%)" fill-opacity="0.72"><title>main:sparse_recurrence-24:o6:r1 (o6)</title></circle>
+<circle cx="99.6" cy="470.7" r="4" fill="hsl(67,55%,42%)" fill-opacity="0.72"><title>main:high_fanout:exact_temporal_o6:r2 (exact_temporal_o6)</title></circle>
+<circle cx="100.9" cy="468.7" r="4" fill="hsl(67,55%,42%)" fill-opacity="0.72"><title>main:scale_24:exact_temporal_o6:r1 (exact_temporal_o6)</title></circle>
+<circle cx="101.0" cy="455.1" r="4" fill="hsl(109,55%,42%)" fill-opacity="0.72"><title>main:long_pres_16:o9:r1 (o9)</title></circle>
+<circle cx="101.0" cy="454.8" r="4" fill="hsl(109,55%,42%)" fill-opacity="0.72"><title>main:long_pres_16:o9:r3 (o9)</title></circle>
+<circle cx="914.1" cy="384.2" r="4" fill="hsl(0,55%,42%)" fill-opacity="0.72"><title>main:high_fanout-24:adaptive:r1 (adaptive)</title></circle>
+<circle cx="101.2" cy="455.6" r="4" fill="hsl(67,55%,42%)" fill-opacity="0.72"><title>main:sha11:exact_temporal_o6:r2 (exact_temporal_o6)</title></circle>
+<circle cx="101.1" cy="451.4" r="4" fill="hsl(67,55%,42%)" fill-opacity="0.72"><title>main:sha11:exact_temporal_o6:r3 (exact_temporal_o6)</title></circle>
+<circle cx="914.1" cy="392.5" r="4" fill="hsl(0,55%,42%)" fill-opacity="0.72"><title>main:high_fanout-24:adaptive:r2 (adaptive)</title></circle>
+<circle cx="102.2" cy="451.8" r="4" fill="hsl(0,55%,42%)" fill-opacity="0.72"><title>main:high_fanout:adaptive:r3 (adaptive)</title></circle>
+<circle cx="646.9" cy="394.4" r="4" fill="hsl(268,55%,42%)" fill-opacity="0.72"><title>main:long_preservation-24:o0:r1 (o0)</title></circle>
+<circle cx="207.4" cy="410.7" r="4" fill="hsl(0,55%,42%)" fill-opacity="0.72"><title>main:scale_24:adaptive:r1 (adaptive)</title></circle>
+<circle cx="101.0" cy="453.6" r="4" fill="hsl(42,55%,42%)" fill-opacity="0.72"><title>main:long_pres_16:o6_prog:r1 (o6_prog)</title></circle>
+<circle cx="217.1" cy="280.6" r="4" fill="hsl(42,55%,42%)" fill-opacity="0.72"><title>main:scale_24:o6_prog:r3 (o6_prog)</title></circle>
+<circle cx="99.5" cy="468.4" r="4" fill="hsl(0,55%,42%)" fill-opacity="0.72"><title>main:sparse_recurrence-24:adaptive:r2 (adaptive)</title></circle>
+<circle cx="105.9" cy="456.1" r="4" fill="hsl(268,55%,42%)" fill-opacity="0.72"><title>main:long_pres_16:o0:r1 (o0)</title></circle>
+<circle cx="101.3" cy="461.1" r="4" fill="hsl(0,55%,42%)" fill-opacity="0.72"><title>main:sha11:adaptive:r2 (adaptive)</title></circle>
+<circle cx="99.3" cy="456.6" r="4" fill="hsl(42,55%,42%)" fill-opacity="0.72"><title>main:high_fanout:o6_prog:r3 (o6_prog)</title></circle>
+<circle cx="99.0" cy="455.0" r="4" fill="hsl(42,55%,42%)" fill-opacity="0.72"><title>main:sparse_recurrence-24:o6_prog:r1 (o6_prog)</title></circle>
+<circle cx="101.3" cy="461.3" r="4" fill="hsl(0,55%,42%)" fill-opacity="0.72"><title>main:sha11:adaptive:r3 (adaptive)</title></circle>
+<circle cx="914.1" cy="384.5" r="4" fill="hsl(335,55%,42%)" fill-opacity="0.72"><title>main:high_fanout-24:o6:r2 (o6)</title></circle>
+<circle cx="99.2" cy="457.4" r="4" fill="hsl(109,55%,42%)" fill-opacity="0.72"><title>main:sparse_recurrence-24:o9:r2 (o9)</title></circle>
+<circle cx="850.9" cy="225.7" r="4" fill="hsl(268,55%,42%)" fill-opacity="0.72"><title>main:scale_24:o0:r2 (o0)</title></circle>
+<circle cx="159.7" cy="441.2" r="4" fill="hsl(67,55%,42%)" fill-opacity="0.72"><title>main:long_preservation-24:exact_temporal_o6:r1 (exact_temporal_o6)</title></circle>
+<circle cx="260.3" cy="409.3" r="4" fill="hsl(109,55%,42%)" fill-opacity="0.72"><title>main:long_preservation-24:o9:r2 (o9)</title></circle>
+<circle cx="123.1" cy="438.2" r="4" fill="hsl(335,55%,42%)" fill-opacity="0.72"><title>main:sha11:o6:r2 (o6)</title></circle>
+<circle cx="99.3" cy="456.9" r="4" fill="hsl(335,55%,42%)" fill-opacity="0.72"><title>main:high_fanout:o6:r2 (o6)</title></circle>
+<circle cx="99.0" cy="454.8" r="4" fill="hsl(42,55%,42%)" fill-opacity="0.72"><title>main:sparse_recurrence-24:o6_prog:r3 (o6_prog)</title></circle>
+<circle cx="102.0" cy="450.1" r="4" fill="hsl(0,55%,42%)" fill-opacity="0.72"><title>main:high_fanout:adaptive:r2 (adaptive)</title></circle>
+<circle cx="646.9" cy="402.0" r="4" fill="hsl(268,55%,42%)" fill-opacity="0.72"><title>main:long_preservation-24:o0:r2 (o0)</title></circle>
+<circle cx="914.1" cy="395.9" r="4" fill="hsl(109,55%,42%)" fill-opacity="0.72"><title>main:high_fanout-24:o9:r1 (o9)</title></circle>
+<circle cx="99.4" cy="457.0" r="4" fill="hsl(335,55%,42%)" fill-opacity="0.72"><title>main:high_fanout:o6:r1 (o6)</title></circle>
+<circle cx="612.7" cy="399.0" r="4" fill="hsl(109,55%,42%)" fill-opacity="0.72"><title>main:scale_24:o9:r2 (o9)</title></circle>
+<circle cx="200.0" cy="415.4" r="4" fill="hsl(335,55%,42%)" fill-opacity="0.72"><title>main:scale_24:o6:r3 (o6)</title></circle>
+<circle cx="122.1" cy="389.1" r="4" fill="hsl(42,55%,42%)" fill-opacity="0.72"><title>main:sha11:o6_prog:r1 (o6_prog)</title></circle>
+<circle cx="159.7" cy="440.3" r="4" fill="hsl(67,55%,42%)" fill-opacity="0.72"><title>main:long_preservation-24:exact_temporal_o6:r2 (exact_temporal_o6)</title></circle>
+<circle cx="194.2" cy="420.1" r="4" fill="hsl(335,55%,42%)" fill-opacity="0.72"><title>main:long_preservation-24:o6:r3 (o6)</title></circle>
+<circle cx="122.1" cy="389.1" r="4" fill="hsl(42,55%,42%)" fill-opacity="0.72"><title>main:sha11:o6_prog:r2 (o6_prog)</title></circle>
+<circle cx="99.4" cy="456.4" r="4" fill="hsl(67,55%,42%)" fill-opacity="0.72"><title>main:long_pres_16:exact_temporal_o6:r3 (exact_temporal_o6)</title></circle>
+<circle cx="194.6" cy="405.0" r="4" fill="hsl(42,55%,42%)" fill-opacity="0.72"><title>main:long_preservation-24:o6_prog:r1 (o6_prog)</title></circle>
+<circle cx="105.9" cy="456.9" r="4" fill="hsl(268,55%,42%)" fill-opacity="0.72"><title>main:long_pres_16:o0:r3 (o0)</title></circle>
+<circle cx="217.8" cy="294.6" r="4" fill="hsl(42,55%,42%)" fill-opacity="0.72"><title>main:scale_24:o6_prog:r1 (o6_prog)</title></circle>
+<circle cx="99.1" cy="455.5" r="4" fill="hsl(268,55%,42%)" fill-opacity="0.72"><title>main:sparse_recurrence-24:o0:r1 (o0)</title></circle>
+<circle cx="622.0" cy="399.3" r="4" fill="hsl(109,55%,42%)" fill-opacity="0.72"><title>main:scale_24:o9:r1 (o9)</title></circle>
+<circle cx="914.1" cy="358.2" r="4" fill="hsl(268,55%,42%)" fill-opacity="0.72"><title>main:high_fanout-24:o0:r3 (o0)</title></circle>
+<circle cx="99.2" cy="457.8" r="4" fill="hsl(109,55%,42%)" fill-opacity="0.72"><title>main:sparse_recurrence-24:o9:r1 (o9)</title></circle>
+<circle cx="914.1" cy="395.9" r="4" fill="hsl(109,55%,42%)" fill-opacity="0.72"><title>main:high_fanout-24:o9:r3 (o9)</title></circle>
+<circle cx="194.9" cy="407.6" r="4" fill="hsl(42,55%,42%)" fill-opacity="0.72"><title>main:long_preservation-24:o6_prog:r3 (o6_prog)</title></circle>
+<circle cx="100.9" cy="468.5" r="4" fill="hsl(67,55%,42%)" fill-opacity="0.72"><title>main:scale_24:exact_temporal_o6:r2 (exact_temporal_o6)</title></circle>
+<circle cx="206.7" cy="413.7" r="4" fill="hsl(0,55%,42%)" fill-opacity="0.72"><title>main:scale_24:adaptive:r2 (adaptive)</title></circle>
+<circle cx="914.1" cy="386.4" r="4" fill="hsl(42,55%,42%)" fill-opacity="0.72"><title>main:high_fanout-24:o6_prog:r1 (o6_prog)</title></circle>
+<circle cx="101.0" cy="453.4" r="4" fill="hsl(42,55%,42%)" fill-opacity="0.72"><title>main:long_pres_16:o6_prog:r3 (o6_prog)</title></circle>
+<circle cx="850.0" cy="194.7" r="4" fill="hsl(268,55%,42%)" fill-opacity="0.72"><title>main:scale_24:o0:r3 (o0)</title></circle>
+<circle cx="145.2" cy="440.1" r="4" fill="hsl(109,55%,42%)" fill-opacity="0.72"><title>main:sha11:o9:r1 (o9)</title></circle>
+<circle cx="123.6" cy="441.8" r="4" fill="hsl(335,55%,42%)" fill-opacity="0.72"><title>ablation:sha11:o6:r1 (o6)</title></circle>
+<circle cx="122.1" cy="388.9" r="4" fill="hsl(42,55%,42%)" fill-opacity="0.72"><title>ablation:sha11:o6_prog:r1 (o6_prog)</title></circle>
+<circle cx="101.2" cy="451.3" r="4" fill="hsl(201,55%,42%)" fill-opacity="0.72"><title>ablation:sha11:exact_temporal_only:r1 (exact_temporal_only)</title></circle>
+<circle cx="101.1" cy="451.3" r="4" fill="hsl(67,55%,42%)" fill-opacity="0.72"><title>ablation:sha11:exact_temporal_o6:r1 (exact_temporal_o6)</title></circle>
+<circle cx="101.3" cy="461.4" r="4" fill="hsl(134,55%,42%)" fill-opacity="0.72"><title>ablation:sha11:exact_temporal_o6_prog:r1 (exact_temporal_o6_prog)</title></circle>
+<circle cx="101.3" cy="461.2" r="4" fill="hsl(0,55%,42%)" fill-opacity="0.72"><title>ablation:sha11:adaptive:r1 (adaptive)</title></circle>
+<circle cx="124.2" cy="428.4" r="4" fill="hsl(176,55%,42%)" fill-opacity="0.72"><title>ablation:sha11:skip_aware:r1 (skip_aware)</title></circle>
+<circle cx="101.9" cy="446.6" r="4" fill="hsl(335,55%,42%)" fill-opacity="0.72"><title>ablation:long_pres_16:o6:r1 (o6)</title></circle>
+<circle cx="100.9" cy="452.5" r="4" fill="hsl(42,55%,42%)" fill-opacity="0.72"><title>ablation:long_pres_16:o6_prog:r1 (o6_prog)</title></circle>
+<circle cx="99.4" cy="455.7" r="4" fill="hsl(201,55%,42%)" fill-opacity="0.72"><title>ablation:long_pres_16:exact_temporal_only:r1 (exact_temporal_only)</title></circle>
+<circle cx="99.4" cy="455.7" r="4" fill="hsl(67,55%,42%)" fill-opacity="0.72"><title>ablation:long_pres_16:exact_temporal_o6:r1 (exact_temporal_o6)</title></circle>
+<circle cx="99.5" cy="458.8" r="4" fill="hsl(134,55%,42%)" fill-opacity="0.72"><title>ablation:long_pres_16:exact_temporal_o6_prog:r1 (exact_temporal_o6_prog)</title></circle>
+<circle cx="99.5" cy="458.5" r="4" fill="hsl(0,55%,42%)" fill-opacity="0.72"><title>ablation:long_pres_16:adaptive:r1 (adaptive)</title></circle>
+<circle cx="99.5" cy="459.0" r="4" fill="hsl(176,55%,42%)" fill-opacity="0.72"><title>ablation:long_pres_16:skip_aware:r1 (skip_aware)</title></circle>
+<circle cx="99.3" cy="456.4" r="4" fill="hsl(335,55%,42%)" fill-opacity="0.72"><title>ablation:high_fanout:o6:r1 (o6)</title></circle>
+<circle cx="99.3" cy="456.2" r="4" fill="hsl(42,55%,42%)" fill-opacity="0.72"><title>ablation:high_fanout:o6_prog:r1 (o6_prog)</title></circle>
+<circle cx="99.6" cy="470.7" r="4" fill="hsl(201,55%,42%)" fill-opacity="0.72"><title>ablation:high_fanout:exact_temporal_only:r1 (exact_temporal_only)</title></circle>
+<circle cx="99.6" cy="470.5" r="4" fill="hsl(67,55%,42%)" fill-opacity="0.72"><title>ablation:high_fanout:exact_temporal_o6:r1 (exact_temporal_o6)</title></circle>
+<circle cx="101.6" cy="470.3" r="4" fill="hsl(134,55%,42%)" fill-opacity="0.72"><title>ablation:high_fanout:exact_temporal_o6_prog:r1 (exact_temporal_o6_prog)</title></circle>
+<circle cx="102.1" cy="450.1" r="4" fill="hsl(0,55%,42%)" fill-opacity="0.72"><title>ablation:high_fanout:adaptive:r1 (adaptive)</title></circle>
+<circle cx="100.0" cy="470.7" r="4" fill="hsl(176,55%,42%)" fill-opacity="0.72"><title>ablation:high_fanout:skip_aware:r1 (skip_aware)</title></circle>
+<circle cx="200.8" cy="415.0" r="4" fill="hsl(335,55%,42%)" fill-opacity="0.72"><title>ablation:scale_24:o6:r1 (o6)</title></circle>
+<circle cx="217.0" cy="276.6" r="4" fill="hsl(42,55%,42%)" fill-opacity="0.72"><title>ablation:scale_24:o6_prog:r1 (o6_prog)</title></circle>
+<circle cx="100.9" cy="468.7" r="4" fill="hsl(201,55%,42%)" fill-opacity="0.72"><title>ablation:scale_24:exact_temporal_only:r1 (exact_temporal_only)</title></circle>
+<circle cx="100.9" cy="469.0" r="4" fill="hsl(67,55%,42%)" fill-opacity="0.72"><title>ablation:scale_24:exact_temporal_o6:r1 (exact_temporal_o6)</title></circle>
+<circle cx="221.7" cy="276.6" r="4" fill="hsl(134,55%,42%)" fill-opacity="0.72"><title>ablation:scale_24:exact_temporal_o6_prog:r1 (exact_temporal_o6_prog)</title></circle>
+<circle cx="207.4" cy="406.7" r="4" fill="hsl(0,55%,42%)" fill-opacity="0.72"><title>ablation:scale_24:adaptive:r1 (adaptive)</title></circle>
+<circle cx="204.2" cy="406.4" r="4" fill="hsl(176,55%,42%)" fill-opacity="0.72"><title>ablation:scale_24:skip_aware:r1 (skip_aware)</title></circle>
+<circle cx="648.0" cy="412.1" r="4" fill="hsl(268,55%,42%)" fill-opacity="0.72"><title>scalability:long_preservation-24:o0:r1 (o0)</title></circle>
+<circle cx="194.0" cy="424.2" r="4" fill="hsl(335,55%,42%)" fill-opacity="0.72"><title>scalability:long_preservation-24:o6:r1 (o6)</title></circle>
+<circle cx="194.4" cy="421.8" r="4" fill="hsl(42,55%,42%)" fill-opacity="0.72"><title>scalability:long_preservation-24:o6_prog:r1 (o6_prog)</title></circle>
+<circle cx="261.0" cy="411.7" r="4" fill="hsl(109,55%,42%)" fill-opacity="0.72"><title>scalability:long_preservation-24:o9:r1 (o9)</title></circle>
+<circle cx="165.1" cy="441.0" r="4" fill="hsl(67,55%,42%)" fill-opacity="0.72"><title>scalability:long_preservation-24:exact_temporal_o6:r1 (exact_temporal_o6)</title></circle>
+<circle cx="258.0" cy="424.1" r="4" fill="hsl(0,55%,42%)" fill-opacity="0.72"><title>scalability:long_preservation-24:adaptive:r1 (adaptive)</title></circle>
+<circle cx="914.1" cy="365.5" r="4" fill="hsl(268,55%,42%)" fill-opacity="0.72"><title>scalability:high_fanout-24:o0:r1 (o0)</title></circle>
+<circle cx="914.1" cy="385.0" r="4" fill="hsl(335,55%,42%)" fill-opacity="0.72"><title>scalability:high_fanout-24:o6:r1 (o6)</title></circle>
+<circle cx="914.1" cy="386.3" r="4" fill="hsl(42,55%,42%)" fill-opacity="0.72"><title>scalability:high_fanout-24:o6_prog:r1 (o6_prog)</title></circle>
+<circle cx="914.1" cy="396.2" r="4" fill="hsl(109,55%,42%)" fill-opacity="0.72"><title>scalability:high_fanout-24:o9:r1 (o9)</title></circle>
+<circle cx="103.3" cy="466.0" r="4" fill="hsl(67,55%,42%)" fill-opacity="0.72"><title>scalability:high_fanout-24:exact_temporal_o6:r1 (exact_temporal_o6)</title></circle>
+<circle cx="236.4" cy="401.1" r="4" fill="hsl(268,55%,42%)" fill-opacity="0.72"><title>original:sha11:o0:r1 (o0)</title></circle>
+<circle cx="152.5" cy="427.3" r="4" fill="hsl(335,55%,42%)" fill-opacity="0.72"><title>original:sha11:o6:r1 (o6)</title></circle>
+<circle cx="150.7" cy="380.2" r="4" fill="hsl(42,55%,42%)" fill-opacity="0.72"><title>original:sha11:o6_prog:r1 (o6_prog)</title></circle>
+<circle cx="195.5" cy="421.7" r="4" fill="hsl(109,55%,42%)" fill-opacity="0.72"><title>original:sha11:o9:r1 (o9)</title></circle>
+<circle cx="107.8" cy="440.2" r="4" fill="hsl(67,55%,42%)" fill-opacity="0.72"><title>original:sha11:exact_temporal_o6:r1 (exact_temporal_o6)</title></circle>
+<circle cx="108.1" cy="441.4" r="4" fill="hsl(0,55%,42%)" fill-opacity="0.72"><title>original:sha11:adaptive:r1 (adaptive)</title></circle>
+<circle cx="101.1" cy="472.7" r="4" fill="hsl(335,55%,42%)" fill-opacity="0.72"><title>holdout:holdout:sparse_recurrence-64:o6:r1 (o6)</title></circle>
+<circle cx="100.7" cy="472.6" r="4" fill="hsl(67,55%,42%)" fill-opacity="0.72"><title>holdout:holdout:sparse_recurrence-64:exact_temporal_o6:r1 (exact_temporal_o6)</title></circle>
+<circle cx="101.4" cy="471.8" r="4" fill="hsl(176,55%,42%)" fill-opacity="0.72"><title>holdout:holdout:sparse_recurrence-64:skip_aware:r1 (skip_aware)</title></circle>
+<circle cx="114.3" cy="446.9" r="4" fill="hsl(335,55%,42%)" fill-opacity="0.72"><title>holdout:holdout:sparse_recurrence-128:o6:r1 (o6)</title></circle>
+<circle cx="192.8" cy="469.9" r="4" fill="hsl(67,55%,42%)" fill-opacity="0.72"><title>holdout:holdout:sparse_recurrence-128:exact_temporal_o6:r1 (exact_temporal_o6)</title></circle>
+<circle cx="116.5" cy="449.5" r="4" fill="hsl(176,55%,42%)" fill-opacity="0.72"><title>holdout:holdout:sparse_recurrence-128:skip_aware:r1 (skip_aware)</title></circle>
+<circle cx="914.5" cy="188.6" r="4" fill="hsl(335,55%,42%)" fill-opacity="0.72"><title>holdout:holdout:dense_dependency-64:o6:r1 (o6)</title></circle>
+<circle cx="265.8" cy="406.1" r="4" fill="hsl(67,55%,42%)" fill-opacity="0.72"><title>holdout:holdout:dense_dependency-64:exact_temporal_o6:r1 (exact_temporal_o6)</title></circle>
+<circle cx="914.5" cy="193.7" r="4" fill="hsl(176,55%,42%)" fill-opacity="0.72"><title>holdout:holdout:dense_dependency-64:skip_aware:r1 (skip_aware)</title></circle>
+<circle cx="914.9" cy="147.0" r="4" fill="hsl(335,55%,42%)" fill-opacity="0.72"><title>holdout:holdout:dense_dependency-96:o6:r1 (o6)</title></circle>
+<circle cx="594.3" cy="369.6" r="4" fill="hsl(67,55%,42%)" fill-opacity="0.72"><title>holdout:holdout:dense_dependency-96:exact_temporal_o6:r1 (exact_temporal_o6)</title></circle>
+<circle cx="914.9" cy="159.8" r="4" fill="hsl(176,55%,42%)" fill-opacity="0.72"><title>holdout:holdout:dense_dependency-96:skip_aware:r1 (skip_aware)</title></circle>
+<circle cx="915.0" cy="85.0" r="4" fill="hsl(335,55%,42%)" fill-opacity="0.72"><title>holdout:holdout:dense_dependency-128:o6:r1 (o6)</title></circle>
+<circle cx="914.6" cy="362.7" r="4" fill="hsl(67,55%,42%)" fill-opacity="0.72"><title>holdout:holdout:dense_dependency-128:exact_temporal_o6:r1 (exact_temporal_o6)</title></circle>
+<line x1="95" y1="515" x2="915" y2="515" class="axis"/><line x1="95" y1="85" x2="95" y2="515" class="axis"/>
+<text x="505.0" y="570" text-anchor="middle" class="label">Wall time (seconds)</text>
+<text x="25" y="300" class="label" transform="rotate(-90 25 300)">Process-tree peak (MiB)</text>
+<circle cx="970" cy="96" r="4" fill="hsl(0,55%,42%)"/>
+<text x="980" y="100" text-anchor="start" class="small">adaptive</text>
+<circle cx="970" cy="120" r="4" fill="hsl(67,55%,42%)"/>
+<text x="980" y="124" text-anchor="start" class="small">exact_temporal_o6</text>
+<circle cx="970" cy="144" r="4" fill="hsl(134,55%,42%)"/>
+<text x="980" y="148" text-anchor="start" class="small">exact_temporal_o6_prog</text>
+<circle cx="970" cy="168" r="4" fill="hsl(201,55%,42%)"/>
+<text x="980" y="172" text-anchor="start" class="small">exact_temporal_only</text>
+<circle cx="970" cy="192" r="4" fill="hsl(268,55%,42%)"/>
+<text x="980" y="196" text-anchor="start" class="small">o0</text>
+<circle cx="970" cy="216" r="4" fill="hsl(335,55%,42%)"/>
+<text x="980" y="220" text-anchor="start" class="small">o6</text>
+<circle cx="970" cy="240" r="4" fill="hsl(42,55%,42%)"/>
+<text x="980" y="244" text-anchor="start" class="small">o6_prog</text>
+<circle cx="970" cy="264" r="4" fill="hsl(109,55%,42%)"/>
+<text x="980" y="268" text-anchor="start" class="small">o9</text>
+<circle cx="970" cy="288" r="4" fill="hsl(176,55%,42%)"/>
+<text x="980" y="292" text-anchor="start" class="small">skip_aware</text>
+</svg>

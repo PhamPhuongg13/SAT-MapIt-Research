@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="680" viewBox="0 0 1200 680">
+<rect width="100%" height="100%" fill="white"/>
+<style>text{font-family:Arial,sans-serif;fill:#243247}.title{font-size:23px;font-weight:bold}.label{font-size:13px}.small{font-size:11px}.axis{stroke:#506176;stroke-width:1}.grid{stroke:#d8dee8;stroke-width:1}</style>
+<text x="48" y="38" class="title">Matched-run median wall time and proven-feasible rate by variant</text>
+<line x1="110.0" y1="88" x2="110.0" y2="538" class="grid"/>
+<text x="110.0" y="558" text-anchor="middle" class="small">0</text>
+<line x1="392.6" y1="88" x2="392.6" y2="538" class="grid"/>
+<text x="392.6298860873836" y="558" text-anchor="middle" class="small">10</text>
+<line x1="675.3" y1="88" x2="675.3" y2="538" class="grid"/>
+<text x="675.2597721747672" y="558" text-anchor="middle" class="small">20</text>
+<line x1="957.9" y1="88" x2="957.9" y2="538" class="grid"/>
+<text x="957.889658262151" y="558" text-anchor="middle" class="small">30</text>
+<line x1="110" y1="538.0" x2="960" y2="538.0" class="grid"/>
+<text x="98" y="542.0" text-anchor="end" class="small">0%</text>
+<line x1="110" y1="448.0" x2="960" y2="448.0" class="grid"/>
+<text x="98" y="452.0" text-anchor="end" class="small">20%</text>
+<line x1="110" y1="358.0" x2="960" y2="358.0" class="grid"/>
+<text x="98" y="362.0" text-anchor="end" class="small">40%</text>
+<line x1="110" y1="268.0" x2="960" y2="268.0" class="grid"/>
+<text x="98" y="272.0" text-anchor="end" class="small">60%</text>
+<line x1="110" y1="178.0" x2="960" y2="178.0" class="grid"/>
+<text x="98" y="182.0" text-anchor="end" class="small">80%</text>
+<line x1="110" y1="88.0" x2="960" y2="88.0" class="grid"/>
+<text x="98" y="92.0" text-anchor="end" class="small">100%</text>
+<circle cx="117.4" cy="152.3" r="7" fill="hsl(0,55%,42%)"><title>adaptive median=0.262s independently validated=85.7% n=28</title></circle>
+<text x="126.41736348884967" y="144.28571428571433" text-anchor="start" class="small">adaptive</text>
+<circle cx="116.3" cy="374.4" r="7" fill="hsl(67,55%,42%)"><title>exact_temporal_o6 median=0.224s independently validated=36.4% n=33</title></circle>
+<text x="125.33170386445" y="366.3636363636364" text-anchor="start" class="small">exact_temporal_o6</text>
+<circle cx="116.7" cy="88.0" r="7" fill="hsl(134,55%,42%)"><title>exact_temporal_o6_prog median=0.236s independently validated=100.0% n=4</title></circle>
+<text x="125.66210728783213" y="80.0" text-anchor="start" class="small">exact_temporal_o6_prog</text>
+<circle cx="115.5" cy="313.0" r="7" fill="hsl(201,55%,42%)"><title>exact_temporal_only median=0.193s independently validated=50.0% n=4</title></circle>
+<text x="124.46509140349865" y="305.0" text-anchor="start" class="small">exact_temporal_only</text>
+<circle cx="219.7" cy="163.0" r="7" fill="hsl(268,55%,42%)"><title>o0 median=3.882s independently validated=83.3% n=24</title></circle>
+<text x="228.73047075910216" y="155.0" text-anchor="start" class="small">o0</text>
+<circle cx="139.7" cy="197.1" r="7" fill="hsl(335,55%,42%)"><title>o6 median=1.051s independently validated=75.8% n=33</title></circle>
+<text x="148.69260688265547" y="189.09090909090912" text-anchor="start" class="small">o6</text>
+<circle cx="138.1" cy="152.3" r="7" fill="hsl(42,55%,42%)"><title>o6_prog median=0.995s independently validated=85.7% n=28</title></circle>
+<text x="147.11201524155797" y="144.28571428571433" text-anchor="start" class="small">o6_prog</text>
+<circle cx="188.1" cy="163.0" r="7" fill="hsl(109,55%,42%)"><title>o9 median=2.764s independently validated=83.3% n=24</title></circle>
+<text x="197.123788287546" y="155.0" text-anchor="start" class="small">o9</text>
+<circle cx="140.3" cy="288.0" r="7" fill="hsl(176,55%,42%)"><title>skip_aware median=1.071s independently validated=55.6% n=9</title></circle>
+<text x="149.25896340009712" y="280.0" text-anchor="start" class="small">skip_aware</text>
+<line x1="110" y1="538" x2="960" y2="538" class="axis"/><line x1="110" y1="88" x2="110" y2="538" class="axis"/>
+<text x="535.0" y="610" text-anchor="middle" class="label">Median observed wall time (seconds)</text>
+<text x="25" y="300" class="label" transform="rotate(-90 25 300)">Validated completion rate</text>
+<text x="110" y="652" class="small">Each point aggregates all phases; timeout observations remain at recorded wall time. See reports for PAR-2 and censoring definitions.</text>
+</svg>

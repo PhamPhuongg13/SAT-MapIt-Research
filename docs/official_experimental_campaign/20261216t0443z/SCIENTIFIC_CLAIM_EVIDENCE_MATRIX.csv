@@ -1,0 +1,15 @@
+claim_id,claim,status,evidence,scope_or_limit
+C01,"136 trials returned PROVEN_FEASIBLE and independent_validation=True",PROVEN,"MATCHED_BENCHMARK_RAW.jsonl; WITNESS_VALIDATION_LEDGER.csv",Per recorded witness and validator only
+C02,"Main phase has 99 validated proven trials among 126",PROVEN,"MATCHED_BENCHMARK_RAW.jsonl",Recorded main cohort
+C03,"Exact-temporal+O6 is faster than O6 on sha11 and long_pres_16 in ablation",EMPIRICALLY_SUPPORTED,"MATCHED_BENCHMARK_RAW.jsonl; phase=ablation",One matched observation per cell; no stable causal estimate
+C04,"Temporal prepass will generally reduce runtime",HYPOTHESIS,"Ablation shows two faster cases and two UNKNOWN outcomes",Not established across workloads
+C05,"skip_aware is superior to adaptive or O6",REFUTED,"Ablation matched rows and holdout rows in MATCHED_BENCHMARK_RAW.jsonl",Observed differences vary by case; holdout sparse and dense outcomes
+C06,"Adaptive and skip_aware complete all holdout cases",REFUTED,"MATCHED_BENCHMARK_RAW.jsonl; phase=holdout",Each completed only 1/5
+C07,"The 54 deferred holdout trials have known outcomes",DEFERRED,"EXPERIMENT_INPUT_MANIFEST.json and 15 raw holdout rows",No outcomes recorded for deferred trials
+C08,"Four memory fields are interchangeable",REFUTED,"MATCHED_BENCHMARK_RAW.jsonl; RESOURCE_MEASUREMENT_REPORT_VI.md",Different measurement scopes and missingness
+C09,"A single global Pareto winner is identified",PARTIALLY_SUPPORTED,"PARETO_FRONTIER_VI.md; raw trial records",Observed workload-specific tradeoffs; no universal winner
+C10,"Scalability is established beyond observed 24-node cases",DEFERRED,"MATCHED_BENCHMARK_RAW.jsonl; phase=scalability",Only two 24-node workloads; censored failures
+C11,"Original provenance identifies upstream SHA11 benchmark",REFUTED,"ORIGINAL_PROVENANCE.json",sha11_bench_exists=false
+C12,"Every UNKNOWN or SEARCH_LIMIT result is infeasible",REFUTED,"MATCHED_BENCHMARK_RAW.jsonl",These statuses do not certify UNSAT
+C13,"All holdout runs used requested 8 GiB cgroup",REFUTED,"VM_ENVIRONMENT_MANIFEST.json",cgroup_8g_requested=0 among 15 holdout trials
+C14,"Linux full regression passed cleanly",REFUTED,"LINUX_REGRESSION_RESULTS.json",10 failures; 1287 passed; separate from VM witness validation

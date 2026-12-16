@@ -1,0 +1,4 @@
+record_id,agent,model_or_tier,role,verified_task_or_status,evidence,limitation
+WP15-16-CODEX,Codex,gpt-6-luna / high,Primary research and synthesis,"Analyze all 187 Linux trials; compute matched statistics; generate reproducible figures; author requested scientific reports/matrix/outline; produce checksums and verified git bundle",This work package request; branch exp/wp15-16 pinned SHA bffb62952a1fd276ebdf9ac1b4eff886d7e099de; benchmark source commit e270b152db74217e38e37c61386dcf8382931a7b,Results: 136/187 proven and independently validated; report files and figures under this directory; task runtime trace not supplied
+WP15-16-NEON,Neon,orchestrator,Orchestrator,Orchestrator attribution specified for this package,This work package request,No separate orchestrator action log or output SHA supplied
+WP15-16-DEVIN,Devin,0% utilization,Executor,0% utilization specified for this package,This work package request,No Devin execution attributed
