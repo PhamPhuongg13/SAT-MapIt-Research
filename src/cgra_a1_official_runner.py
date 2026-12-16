@@ -1,0 +1,270 @@
+"""Reproducible A1/A0 minimum-II runner with independent Stage6 validation."""
+
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import os
+from pathlib import Path
+import subprocess
+import sys
+import time
+import tracemalloc
+
+from src import cgra_repro_runner
+
+
+ROOT = Path(__file__).resolve().parents[1]
+VALIDATOR = ROOT / "docs/overnight/supervisor/stage6_validator.py"
+ORACLE_ROOT = ROOT / "docs/overnight/independent_review/remediation"
+ARCHITECTURE = {
+    "rows": 4, "cols": 4, "pe_numbering": "row_major_zero_based",
+    "four_neighbor_wraparound": True, "slots_per_pe_per_cycle": 1,
+    "edge_latency_cycles": 1, "same_pe_storage": "abstract_unbounded",
+    "read_before_write": True,
+}
+VARIANTS = ("o0", "o6", "o6_prog", "o9", "exact_temporal_o6", "adaptive",
+            "exact_temporal_only", "exact_temporal_o6_prog", "skip_aware")
+
+
+def _jsonable(value):
+    if isinstance(value, dict):
+        return {str(key): _jsonable(item) for key, item in value.items()}
+    if isinstance(value, set):
+        return [_jsonable(item) for item in sorted(value, key=str)]
+    if isinstance(value, (tuple, list)):
+        return [_jsonable(item) for item in value]
+    return value
+
+
+def _allocation_witness(allocation):
+    if allocation is None:
+        return None
+    return {
+        **{key: _jsonable(value) for key, value in allocation.items()
+           if key not in {"graphs", "assignments", "kernel"}},
+        "graphs": {str(pe): {str(node): sorted(neighbors, key=str) for node, neighbors in graph.items()}
+                   for pe, graph in allocation["graphs"].items()},
+        "assignments": [{"edge": list(edge), **_jsonable(data)}
+                        for edge, data in allocation["assignments"].items()],
+        "allocation": {str(pe): _jsonable(colors) for pe, colors in allocation["allocation"].items()},
+        "outregs": _jsonable(allocation["outregs"]),
+        "live_ranges": _jsonable(allocation["live_ranges"]),
+    }
+
+
+def _load_input(path):
+    payload = json.loads(path.read_text())
+    nodes = payload["nodes"]
+    nodes = [node.get("id") if isinstance(node, dict) else node for node in nodes]
+    edges = [tuple(edge) for edge in payload["edges"]]
+    architecture = payload.get("architecture", payload.get("arch", {}))
+    if not architecture and "dimensions" in payload:
+        dimensions = payload["dimensions"]
+        architecture = {"rows": dimensions["rows"], "cols": dimensions["cols"]}
+    if any(key in architecture and architecture[key] != value for key, value in ARCHITECTURE.items()):
+        raise ValueError("Stage6 validator supports only the reviewed 4x4 abstract architecture")
+    rows, cols = architecture.get("rows", 4), architecture.get("cols", 4)
+    raw_links = payload.get("connections", payload.get("adjacency", architecture.get("adjacency")))
+    if raw_links is None:
+        from src.cgra_physical_stage6 import torus_connections
+        links = torus_connections(rows, cols)
+    elif isinstance(raw_links, dict):
+        links = {int(pe): {int(item) for item in values} for pe, values in raw_links.items()}
+    else:
+        links = {pe: set() for pe in range(rows * cols)}
+        for left, right in raw_links:
+            links[int(left)].add(int(right))
+    return payload, nodes, edges, links
+
+
+def _solve(variant, nodes, edges, links, model, registers, max_ii, ra_timeout,
+           temporal_checks, temporal_seconds, seed):
+    registers = registers if model == "A1" else None
+    kwargs = {"min_ii": 1, "max_ii": max_ii, "ra_timeout_seconds": ra_timeout}
+    if variant == "o0":
+        from src.cgra_v3_research import solve_v3_adaptive_min_ii
+        return solve_v3_adaptive_min_ii(nodes, edges, links, registers,
+                                        policy_override="always_eager", **kwargs)
+    if variant == "o6":
+        from src.cgra_compact_o456 import solve_compact_min_ii
+        return solve_compact_min_ii(nodes, edges, links, registers,
+                                    variant=variant.upper(), **kwargs)
+    if variant in ("o6_prog", "o9"):
+        if variant == "o9":
+            from src.cgra_progressive_cegar_o9 import solve_progressive_min_ii
+            return solve_progressive_min_ii(nodes, edges, links, registers, **kwargs)
+        from src.cgra_o6_progressive import solve_o6_progressive_min_ii
+        return solve_o6_progressive_min_ii(nodes, edges, links, registers, **kwargs)
+    if variant in ("exact_temporal_o6", "exact_temporal_only"):
+        from src.cgra_exact_search_marathon import solve_exact_temporal_min_ii
+        return solve_exact_temporal_min_ii(
+            nodes, edges, links, registers, max_temporal_checks=temporal_checks,
+            temporal_timeout_seconds=temporal_seconds, **kwargs,
+        )
+    from src.cgra_portfolio_marathon import solve_portfolio_min_ii
+    fallback = "o6_prog" if variant == "exact_temporal_o6_prog" else variant
+    return solve_portfolio_min_ii(
+        nodes, edges, links, registers, fallback=fallback,
+        max_temporal_checks=temporal_checks, temporal_timeout_seconds=temporal_seconds,
+        **{k: v for k, v in kwargs.items() if k != "ra_timeout_seconds"},
+        ra_timeout_seconds=ra_timeout,
+    )
+
+
+def _native_inputs(output_dir, nodes, edges):
+    directory = output_dir / "stage6_input"
+    directory.mkdir(parents=True, exist_ok=True)
+    prefix = "input"
+    (directory / "architecture.json").write_text(json.dumps(ARCHITECTURE, sort_keys=True))
+    (directory / f"{prefix}_nodes").write_text("".join(f"{node} add\n" for node in nodes))
+    (directory / f"{prefix}_edges").write_text("".join(f"{u} {v} {d} 1\n" for u, v, d in edges))
+    for role in ("liveinnodes", "liveoutnodes", "livein_edges", "liveout_edges", "constants"):
+        (directory / f"{prefix}_{role}").write_text("")
+    return directory, prefix
+
+
+def _worker(args):
+    input_path, output_dir = args.input_json.resolve(), args.output_dir.resolve()
+    output_dir.mkdir(parents=True, exist_ok=True)
+    payload, nodes, edges, links = _load_input(input_path)
+    if args.model == "A1" and args.register_count not in (4, 10):
+        raise ValueError("A1 register-count must be 4 or 10 for the Stage6 validator")
+    tracemalloc.start()
+    started = time.perf_counter()
+    result = _solve(args.variant, nodes, edges, links, args.model, args.register_count,
+                    args.max_ii, args.ra_timeout, args.temporal_budget_assignments,
+                    args.temporal_budget_seconds, args.seed)
+    elapsed = time.perf_counter() - started
+    _, peak = tracemalloc.get_traced_memory()
+    tracemalloc.stop()
+    proven = result.get("status") == "PROVEN_FEASIBLE" and result.get("mapping") is not None
+    validator_code, validator_stdout, validator_stderr = None, "", ""
+    witness_path = output_dir / "witness.json"
+    if proven:
+        ii, horizon = result["minimum_ii"], result["horizon"]
+        mapping, folded, allocation = result["mapping"], result["folded_mapping"], result.get("register_allocation")
+        placements = [{"node": node, "pe": pe, "cycle": cycle % ii, "time": cycle}
+                      for node, (pe, cycle) in sorted(mapping.items())]
+        allocation_witness = _allocation_witness(allocation)
+        witness = {
+            "ii": ii, "register_count": args.register_count if args.model == "A1" else None,
+            "horizon": horizon, "original_horizon": horizon,
+            "placements": placements,
+            "absolute_time_mapping": _jsonable(mapping),
+            "folded_mapping": _jsonable(folded),
+            "allocation": allocation_witness,
+            "register_allocation": allocation_witness,
+            "metadata": {"model": args.model, "variant": args.variant,
+                         "solver_status": result.get("status"), "seed": args.seed},
+        }
+        witness_path.write_text(json.dumps(witness, sort_keys=True, indent=2) + "\n")
+        directory, prefix = _native_inputs(output_dir, nodes, edges)
+        command = [sys.executable, str(VALIDATOR), "--architecture", str(directory / "architecture.json"),
+                   "--oracle-root", str(ORACLE_ROOT), "--model", args.model.lower(),
+                   "--max-ii", str(args.max_ii), "--witness", str(witness_path)]
+        if args.model == "A1":
+            command.extend(("--registers", str(args.register_count)))
+        for role in ("nodes", "edges", "liveinnodes", "liveoutnodes", "livein_edges", "liveout_edges", "constants"):
+            command.extend(("--" + role.replace("_", "-"), str(directory / f"{prefix}_{role}")))
+        checked = subprocess.run(command, capture_output=True, text=True)
+        validator_code, validator_stdout, validator_stderr = checked.returncode, checked.stdout, checked.stderr
+        try:
+            valid = checked.returncode == 0 and json.loads(checked.stdout).get("status") == "VALID_M_ABSTRACT_RA_WITNESS"
+            if args.model == "A0":
+                valid = checked.returncode == 0 and json.loads(checked.stdout).get("status") == "VALID_PRE_RA_WITNESS"
+        except (json.JSONDecodeError, AttributeError):
+            valid = False
+    else:
+        valid = False
+    details = {
+        "search_status": result.get("status"), "minimum_ii": result.get("minimum_ii"),
+        "inner_time_seconds": elapsed, "solver_seed_applied": False,
+        "solver_config": {"variant": args.variant, "model": args.model,
+                          "register_count": args.register_count if args.model == "A1" else None,
+                          "max_ii": args.max_ii, "ra_timeout_seconds": args.ra_timeout,
+                          "temporal_budget_assignments": args.temporal_budget_assignments,
+                          "temporal_budget_seconds": args.temporal_budget_seconds,
+                          "portfolio_trace": result.get("portfolio_trace")},
+        "witness_artifact": str(witness_path) if proven else None,
+        "validator_exit_code": validator_code, "validator_stdout": validator_stdout,
+        "validator_stderr": validator_stderr, "independent_validation": valid,
+        "python_tracemalloc_peak_bytes": peak,
+    }
+    (output_dir / "_worker_result.json").write_text(json.dumps(details, sort_keys=True, indent=2))
+    print(json.dumps(details, sort_keys=True))
+    return 0 if valid else 2
+
+
+def _parser():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--input-json", type=Path, required=True)
+    parser.add_argument("--variant", choices=VARIANTS, required=True)
+    parser.add_argument("--model", choices=("A1", "A0"), default="A1")
+    parser.add_argument("--register-count", type=int, default=4)
+    parser.add_argument("--max-ii", type=int, default=30)
+    parser.add_argument("--wall-timeout", type=float, default=30)
+    parser.add_argument("--ra-timeout", type=float, default=5)
+    parser.add_argument("--temporal-budget-assignments", type=int, default=4)
+    parser.add_argument("--temporal-budget-seconds", type=float, default=2.0)
+    parser.add_argument("--seed", type=int, default=42)
+    parser.add_argument("--output-dir", type=Path, required=True)
+    parser.add_argument("--_worker", action="store_true", help=argparse.SUPPRESS)
+    return parser
+
+
+def main():
+    parser = _parser()
+    args = parser.parse_args()
+    if args._worker:
+        return _worker(args)
+    output_dir = args.output_dir.resolve()
+    output_dir.mkdir(parents=True, exist_ok=True)
+    command = [sys.executable, "-m", "src.cgra_a1_official_runner", "--_worker",
+               "--input-json", str(args.input_json.resolve()), "--variant", args.variant,
+               "--model", args.model, "--register-count", str(args.register_count),
+               "--max-ii", str(args.max_ii), "--ra-timeout", str(args.ra_timeout),
+               "--temporal-budget-assignments", str(args.temporal_budget_assignments),
+               "--temporal-budget-seconds", str(args.temporal_budget_seconds),
+               "--seed", str(args.seed), "--output-dir", str(output_dir)]
+    tracked = cgra_repro_runner.run(
+        command, input_path=args.input_json, architecture="input-json-architecture",
+        register_count=args.register_count if args.model == "A1" else None,
+        max_ii=args.max_ii, seed=args.seed, timeout_seconds=args.wall_timeout,
+    )
+    details_path = output_dir / "_worker_result.json"
+    details = json.loads(details_path.read_text()) if details_path.exists() else {}
+    witness = output_dir / "witness.json"
+    validator_bytes = VALIDATOR.read_bytes()
+    execution = {"command": command, "input_sha256": tracked["input_sha256"],
+                 "config": {k: v for k, v in vars(args).items() if k not in ("input_json", "output_dir", "_worker")}}
+    record = {
+        "schema_version": 1, **details,
+        "input_sha256": tracked["input_sha256"],
+        "witness_sha256": hashlib.sha256(witness.read_bytes()).hexdigest() if witness.exists() else None,
+        "execution_sha": hashlib.sha256(json.dumps(execution, sort_keys=True).encode()).hexdigest(),
+        "validator_sha": hashlib.sha256(validator_bytes).hexdigest(),
+        "validator_exit_code": details.get("validator_exit_code"),
+        "validator_stdout": details.get("validator_stdout", ""),
+        "validator_stderr": details.get("validator_stderr", ""),
+        "wall_time_seconds": tracked["wall_time_seconds"],
+        "worker_rss_mib": _mib(tracked["worker_last_rss_bytes"]),
+        "worker_peak_rss_mib": _mib(tracked["worker_peak_rss_bytes"]),
+        "process_tree_peak_mib": _mib(tracked["process_tree_peak_bytes"]),
+        "cgroup_memory_peak_mib": _mib(tracked["cgroup_peak_bytes"]),
+        "python_tracemalloc_peak_mib": _mib(details.get("python_tracemalloc_peak_bytes")),
+        "exit_status": tracked["exit_status"], "timeout_reason": tracked["timeout_reason"],
+        "command": command,
+    }
+    (output_dir / "trial_record.json").write_text(json.dumps(record, sort_keys=True, indent=2) + "\n")
+    print(json.dumps(record, sort_keys=True))
+    return 0 if details.get("independent_validation") is True and tracked["exit_status"] == 0 else 2
+
+
+def _mib(value):
+    return None if value is None else value / (1024 * 1024)
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

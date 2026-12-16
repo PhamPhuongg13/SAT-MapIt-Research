@@ -75,6 +75,17 @@ def _tree_rss_bytes(pgid):
         return None
 
 
+def _cgroup_peak_bytes(pid):
+    """Read the worker cgroup's peak counter when the host exposes cgroup v2."""
+    try:
+        line = next(line for line in Path(f"/proc/{pid}/cgroup").read_text().splitlines()
+                    if line.startswith("0::"))
+        counter = Path("/sys/fs/cgroup") / line[3:].lstrip("/") / "memory.peak"
+        return int(counter.read_text().strip())
+    except (OSError, ValueError, StopIteration):
+        return None
+
+
 def _kill_process_group(proc):
     try:
         os.killpg(proc.pid, signal.SIGTERM)
@@ -107,20 +118,24 @@ def run(command, *, input_path, architecture, ii=None, initiation_interval=None,
     input_sha256 = hashlib.sha256(input_path.read_bytes()).hexdigest()
     proc = subprocess.Popen(command, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
                             text=True, start_new_session=True)
-    worker_sampled_rss = worker_peak_rss = tree_peak_rss = None
+    worker_sampled_rss = worker_last_rss = worker_peak_rss = tree_peak_rss = cgroup_peak = None
     finished = threading.Event()
 
     def sample_rss():
-        nonlocal worker_sampled_rss, worker_peak_rss, tree_peak_rss
+        nonlocal worker_sampled_rss, worker_last_rss, worker_peak_rss, tree_peak_rss, cgroup_peak
         while not finished.is_set():
             worker_rss, worker_hwm = _rss_metrics(proc.pid)
             if worker_rss is not None:
+                worker_last_rss = worker_rss
                 worker_sampled_rss = max(worker_sampled_rss or 0, worker_rss)
             if worker_hwm is not None:
                 worker_peak_rss = max(worker_peak_rss or 0, worker_hwm)
             tree_rss = _tree_rss_bytes(proc.pid)
             if tree_rss is not None:
                 tree_peak_rss = max(tree_peak_rss or 0, tree_rss)
+            group_peak = _cgroup_peak_bytes(proc.pid)
+            if group_peak is not None:
+                cgroup_peak = max(cgroup_peak or 0, group_peak)
             finished.wait(RSS_SAMPLING_INTERVAL_SECONDS)
 
     sampler = threading.Thread(target=sample_rss, daemon=True)
@@ -167,10 +182,11 @@ def run(command, *, input_path, architecture, ii=None, initiation_interval=None,
         "seed": seed, "solver_seed_applied": bool(applied_seed) if applied_seed is not None else False,
         "wall_time_seconds": wall, "inner_time_seconds": payload.get("inner_time_seconds"),
         "worker_sampled_rss_bytes": worker_sampled_rss,
+        "worker_last_rss_bytes": worker_last_rss,
         "worker_peak_rss_bytes": worker_peak_rss, "process_tree_peak_bytes": tree_peak_rss,
         "python_alloc_peak_bytes": payload.get("python_alloc_peak_bytes"),
         "rss_sampling_interval_seconds": RSS_SAMPLING_INTERVAL_SECONDS,
-        "cgroup_peak_bytes": None, "exit_status": proc.returncode,
+        "cgroup_peak_bytes": cgroup_peak, "exit_status": proc.returncode,
         "timeout_class": "wall" if timeout_reason else "none", "timeout_reason": timeout_reason,
         "witness_artifact": payload.get("witness_artifact"),
         "witness_sha256": payload.get("witness_sha256"),
