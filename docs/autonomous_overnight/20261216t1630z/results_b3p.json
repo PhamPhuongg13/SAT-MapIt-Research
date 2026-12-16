@@ -1,36 +1,2289 @@
 {
-  "schema_version": 1,
-  "worktree_base_commit": "a95cb8237710920564c1be8def0c37279bbdd298",
+  "schema_version": 2,
+  "worktree_base_commit": "e1737a2b03174b495d63d1e7f00d1efd9c1c1ea1",
   "branch": "night/wp02",
   "implementation": "src/cgra_b3p_phase_lifted.py",
   "verification": {
     "command": "/Users/vuphuongpham/Desktop/SAT-MapIt-Research/.venv/bin/python -m pytest -q tests/minimum_ii/test_night_b3p_phase_lifted.py",
     "status": "PASS",
-    "passed": 4,
+    "passed": 5,
     "failed": 0,
     "fixed_ii_bounded_oracle_cases": 120,
-    "minimum_ii_a0_a1_bounded_oracle_cases": 64
+    "minimum_ii_a0_a1_bounded_oracle_cases": 64,
+    "rerun_after_closure_option": true,
+    "fresh_closure_ablation_test": true,
+    "closure_ablation_test": true
   },
-  "experiments": [
-    {"case": "SHA2 II=8 closure ON/OFF, 5 repeats", "status": "NOT_RUN_INPUTS_UNAVAILABLE"},
-    {"case": "near_star-24 II=5", "status": "NOT_RUN_INPUTS_UNAVAILABLE"},
-    {"case": "connected near_star-24 II=5", "status": "NOT_RUN_INPUTS_UNAVAILABLE"},
-    {"case": "7 author kernels", "status": "NOT_RUN_INPUTS_UNAVAILABLE"},
-    {"case": "scale_24", "status": "NOT_RUN_INPUTS_UNAVAILABLE"},
-    {"case": "long_preservation-24", "status": "NOT_RUN_INPUTS_UNAVAILABLE"},
-    {"case": "register_pressure", "status": "NOT_RUN_INPUTS_UNAVAILABLE"},
-    {"case": "hub-chain/multi-hub/shared-consumer/SCC and ID/edge permutations", "status": "NOT_RUN_INPUTS_UNAVAILABLE"},
-    {"case": "O6 frozen and O6+B baselines", "status": "NOT_RUN"}
-  ],
-  "unavailable_inputs": [
-    "/scratch/overnight_refs/b3_repro/b3_experiment/b3_probe.py",
-    "/scratch/overnight_refs/b3_repro/b3_experiment/results.json",
-    "/scratch/overnight_refs/b3_repro/b3_experiment/sha2_repeated.json",
-    "/scratch/overnight_refs/b3_repro/b3_experiment/diagnostics.json",
-    "/scratch/overnight_refs/b3_repro/b3_experiment/generalization.json"
-  ],
+  "fresh_b3p_campaign": {
+    "status": "MEASUREMENTS_RECORDED_WITH_BOUNDED_BASELINE_TIMEOUTS_AND_INPUT_REJECTION",
+    "sha2_ii8_closure_ablation_fixed_ii": {
+      "repeats": 5,
+      "order": "alternating ON/OFF",
+      "search_budget_seconds": 0.75,
+      "registers": 4,
+      "measurements": [
+        {
+          "repeat": 1,
+          "closure": true,
+          "status": "UNKNOWN",
+          "seconds": 0.181057250010781,
+          "R": 4
+        },
+        {
+          "repeat": 1,
+          "closure": false,
+          "status": "UNKNOWN",
+          "seconds": 0.7500564170186408,
+          "R": 4
+        },
+        {
+          "repeat": 2,
+          "closure": false,
+          "status": "UNKNOWN",
+          "seconds": 0.7249303749995306,
+          "R": 4
+        },
+        {
+          "repeat": 2,
+          "closure": true,
+          "status": "UNKNOWN",
+          "seconds": 0.17564929198124446,
+          "R": 4
+        },
+        {
+          "repeat": 3,
+          "closure": true,
+          "status": "UNKNOWN",
+          "seconds": 0.1929442920081783,
+          "R": 4
+        },
+        {
+          "repeat": 3,
+          "closure": false,
+          "status": "UNKNOWN",
+          "seconds": 0.750038541998947,
+          "R": 4
+        },
+        {
+          "repeat": 4,
+          "closure": false,
+          "status": "UNKNOWN",
+          "seconds": 0.7312564580061007,
+          "R": 4
+        },
+        {
+          "repeat": 4,
+          "closure": true,
+          "status": "UNKNOWN",
+          "seconds": 0.1760739159944933,
+          "R": 4
+        },
+        {
+          "repeat": 5,
+          "closure": true,
+          "status": "UNKNOWN",
+          "seconds": 0.17939166599535383,
+          "R": 4
+        },
+        {
+          "repeat": 5,
+          "closure": false,
+          "status": "UNKNOWN",
+          "seconds": 0.7500627499830443,
+          "R": 4
+        }
+      ],
+      "accepted_witnesses": 0
+    },
+    "near_star_ii5_fixed_ii": {
+      "measurements": {
+        "near_star": {
+          "0": {
+            "status": "UNKNOWN",
+            "seconds": 0.21889245801139623,
+            "R": 0,
+            "closure": true
+          },
+          "4": {
+            "status": "UNKNOWN",
+            "seconds": 0.21301512498757802,
+            "R": 4,
+            "closure": true
+          }
+        },
+        "connected_near_star": {
+          "0": {
+            "status": "UNKNOWN",
+            "seconds": 0.22889662499073893,
+            "R": 0,
+            "closure": true
+          },
+          "4": {
+            "status": "UNKNOWN",
+            "seconds": 0.26862654197611846,
+            "R": 4,
+            "closure": true
+          }
+        }
+      },
+      "accepted_witnesses": 0,
+      "R0_and_R4_checked": true
+    },
+    "author_kernels_A1_R4_minimum_ii": {
+      "budget_seconds": 5,
+      "measurements": [
+        {
+          "kernel": "bit_count1",
+          "nodes": 6,
+          "edges": 7,
+          "status": "PROVEN_FEASIBLE",
+          "minimum_ii": 3,
+          "elapsed_seconds": 0.008599833003245294,
+          "method": "B3-P",
+          "R4_witness_validated": true,
+          "stage6_validation": {
+            "checked_ir_producers": 2,
+            "checked_edge_channels": 7
+          },
+          "R0_RA_status": "PROVEN_INFEASIBLE"
+        },
+        {
+          "kernel": "gsm1",
+          "nodes": 14,
+          "edges": 20,
+          "status": "PROVEN_FEASIBLE",
+          "minimum_ii": 4,
+          "elapsed_seconds": 1.3782678330026101,
+          "method": "O6-fallback",
+          "R4_witness_validated": true,
+          "stage6_validation": {
+            "checked_ir_producers": 0,
+            "checked_edge_channels": 20
+          },
+          "R0_RA_status": null
+        },
+        {
+          "kernel": "ReverseBits1",
+          "nodes": 9,
+          "edges": 10,
+          "status": "PROVEN_FEASIBLE",
+          "minimum_ii": 3,
+          "elapsed_seconds": 0.4783972500008531,
+          "method": "O6-fallback",
+          "R4_witness_validated": true,
+          "stage6_validation": {
+            "checked_ir_producers": 3,
+            "checked_edge_channels": 10
+          },
+          "R0_RA_status": "PROVEN_INFEASIBLE"
+        },
+        {
+          "kernel": "sha_transform1",
+          "nodes": 25,
+          "edges": 29,
+          "status": "PROVEN_FEASIBLE",
+          "minimum_ii": 3,
+          "elapsed_seconds": 0.7008278339926619,
+          "method": "O6-fallback",
+          "R4_witness_validated": true,
+          "stage6_validation": {
+            "checked_ir_producers": 0,
+            "checked_edge_channels": 29
+          },
+          "R0_RA_status": null
+        },
+        {
+          "kernel": "sha11",
+          "nodes": 25,
+          "edges": 33,
+          "status": "PROVEN_FEASIBLE",
+          "minimum_ii": 8,
+          "elapsed_seconds": 3.289043666998623,
+          "method": "O6-fallback",
+          "R4_witness_validated": true,
+          "stage6_validation": {
+            "checked_ir_producers": 4,
+            "checked_edge_channels": 33
+          },
+          "R0_RA_status": "PROVEN_INFEASIBLE"
+        },
+        {
+          "kernel": "stringsearch1",
+          "nodes": 15,
+          "edges": 17,
+          "status": "PROVEN_FEASIBLE",
+          "minimum_ii": 2,
+          "elapsed_seconds": 0.007475708000129089,
+          "method": "B3-P",
+          "R4_witness_validated": true,
+          "stage6_validation": {
+            "checked_ir_producers": 0,
+            "checked_edge_channels": 17
+          },
+          "R0_RA_status": null
+        },
+        {
+          "kernel": "isqrt321",
+          "status": "INPUT_REJECTED_BY_STRICT_VALIDATOR",
+          "reason": "duplicate ordered edge pair in DFG"
+        }
+      ],
+      "validated_R4_witnesses": 6,
+      "strict_validator_rejections": 1
+    },
+    "canonical_and_parameterized_family_end_to_end": {
+      "budget_seconds": 0.6,
+      "search_budget": 400000,
+      "measurements": [
+        {
+          "case": "scale_24",
+          "status": "UNKNOWN",
+          "ii": null,
+          "seconds": 3.56250093318522e-05,
+          "method": "B3-P"
+        },
+        {
+          "case": "scale_24_id_edge_permutation",
+          "status": "UNKNOWN",
+          "ii": null,
+          "seconds": 0.00010133301839232445,
+          "method": "B3-P"
+        },
+        {
+          "case": "long_preservation-24",
+          "status": "UNKNOWN",
+          "ii": null,
+          "seconds": 4.254200030118227e-05,
+          "method": "B3-P"
+        },
+        {
+          "case": "long_preservation-24_id_edge_permutation",
+          "status": "UNKNOWN",
+          "ii": null,
+          "seconds": 1.4750025002285838e-05,
+          "method": "B3-P"
+        },
+        {
+          "case": "high_fanout-24",
+          "status": "UNKNOWN",
+          "ii": null,
+          "seconds": 7.708993507549167e-06,
+          "method": "B3-P"
+        },
+        {
+          "case": "high_fanout-24_id_edge_permutation",
+          "status": "UNKNOWN",
+          "ii": null,
+          "seconds": 6.832997314631939e-06,
+          "method": "B3-P"
+        },
+        {
+          "case": "sparse_recurrence-24",
+          "status": "UNKNOWN",
+          "ii": null,
+          "seconds": 9.916984708979726e-06,
+          "method": "B3-P"
+        },
+        {
+          "case": "sparse_recurrence-24_id_edge_permutation",
+          "status": "UNKNOWN",
+          "ii": null,
+          "seconds": 1.025001984089613e-05,
+          "method": "B3-P"
+        },
+        {
+          "case": "hub_chain",
+          "status": "UNKNOWN",
+          "ii": null,
+          "seconds": 0.08988495799712837,
+          "method": "B3-P"
+        },
+        {
+          "case": "hub_chain_id_edge_permutation",
+          "status": "UNKNOWN",
+          "ii": null,
+          "seconds": 0.03919908299576491,
+          "method": "B3-P"
+        },
+        {
+          "case": "multi_hub",
+          "status": "UNKNOWN",
+          "ii": null,
+          "seconds": 0.10254937500576489,
+          "method": "B3-P"
+        },
+        {
+          "case": "multi_hub_id_edge_permutation",
+          "status": "UNKNOWN",
+          "ii": null,
+          "seconds": 0.03703920799307525,
+          "method": "B3-P"
+        },
+        {
+          "case": "shared_consumer",
+          "status": "UNKNOWN",
+          "ii": null,
+          "seconds": 0.058112792001338676,
+          "method": "B3-P"
+        },
+        {
+          "case": "shared_consumer_id_edge_permutation",
+          "status": "UNKNOWN",
+          "ii": null,
+          "seconds": 0.09530250000534579,
+          "method": "B3-P"
+        },
+        {
+          "case": "high_fanout_scc",
+          "status": "UNKNOWN",
+          "ii": null,
+          "seconds": 0.03278583299834281,
+          "method": "B3-P"
+        },
+        {
+          "case": "high_fanout_scc_id_edge_permutation",
+          "status": "UNKNOWN",
+          "ii": null,
+          "seconds": 0.08937641599914059,
+          "method": "B3-P"
+        },
+        {
+          "case": "register_pressure",
+          "status": "UNKNOWN",
+          "ii": null,
+          "seconds": 0.013910750014474615,
+          "method": "B3-P"
+        },
+        {
+          "case": "register_pressure_id_edge_permutation",
+          "status": "UNKNOWN",
+          "ii": null,
+          "seconds": 0.014211125002475455,
+          "method": "B3-P"
+        }
+      ],
+      "validated_witnesses": 0,
+      "status": "CONSTRUCTIVE_ONLY_CALLS_NOT_MINIMUM_II_SWEEPS",
+      "note": "fallback=False intentionally isolates B3-P; each call stops when II=1 returns UNKNOWN, so these are not end-to-end minimum-II measurements. No witness was produced.",
+      "budget_seconds_per_call": 0.6
+    },
+    "comparison_baselines": {
+      "status": "COMPLETED_WITH_BOUNDED_TIMEOUTS",
+      "budget_seconds_per_worker": 0.65,
+      "outer_process_timeout_seconds": 1.3,
+      "semantics": "Fixed-II and end-to-end minimum-II are separate. O6 and O6+B SAT calls were isolated in workers; statuses OUTER_TIMEOUT were terminated at the outer limit. Successful baseline witnesses were checked with strict_ra_validator and stage6_validator.",
+      "summary": {
+        "minimum": {
+          "B3-P": {
+            "trials": 29,
+            "statuses": {
+              "UNKNOWN": 13,
+              "PROVEN_FEASIBLE": 12,
+              "OUTER_TIMEOUT": 4
+            },
+            "target_register_witnesses_validated": 12,
+            "outer_timeouts": 4
+          },
+          "O6-frozen": {
+            "trials": 29,
+            "statuses": {
+              "OUTER_TIMEOUT": 12,
+              "SEARCH_LIMIT_REACHED": 2,
+              "PROVEN_FEASIBLE": 15
+            },
+            "target_register_witnesses_validated": 15,
+            "outer_timeouts": 12
+          },
+          "O6+B": {
+            "trials": 29,
+            "statuses": {
+              "OUTER_TIMEOUT": 11,
+              "SEARCH_LIMIT_REACHED": 2,
+              "PROVEN_FEASIBLE": 16
+            },
+            "target_register_witnesses_validated": 16,
+            "outer_timeouts": 11
+          }
+        },
+        "fixed": {
+          "B3-P": {
+            "trials": 13,
+            "statuses": {
+              "OUTER_TIMEOUT": 2,
+              "PROVEN_FEASIBLE": 11
+            },
+            "target_register_witnesses_validated": 11,
+            "outer_timeouts": 2
+          },
+          "O6-frozen": {
+            "trials": 13,
+            "statuses": {
+              "OUTER_TIMEOUT": 2,
+              "PROVEN_FEASIBLE": 11
+            },
+            "target_register_witnesses_validated": 11,
+            "outer_timeouts": 2
+          },
+          "O6+B": {
+            "trials": 13,
+            "statuses": {
+              "PROVEN_FEASIBLE": 13
+            },
+            "target_register_witnesses_validated": 13,
+            "outer_timeouts": 0
+          }
+        }
+      },
+      "records": [
+        {
+          "case": "scale_24",
+          "method": "B3-P",
+          "mode": "minimum",
+          "fixed_ii": null,
+          "status": "UNKNOWN",
+          "minimum_ii": null,
+          "seconds": 0.653577209013747,
+          "solver_method": null
+        },
+        {
+          "case": "scale_24",
+          "method": "O6-frozen",
+          "mode": "minimum",
+          "fixed_ii": null,
+          "status": "OUTER_TIMEOUT",
+          "outer_timeout_seconds": 1.3
+        },
+        {
+          "case": "scale_24",
+          "method": "O6+B",
+          "mode": "minimum",
+          "fixed_ii": null,
+          "status": "OUTER_TIMEOUT",
+          "outer_timeout_seconds": 1.3
+        },
+        {
+          "case": "long_preservation-24",
+          "method": "B3-P",
+          "mode": "minimum",
+          "fixed_ii": null,
+          "status": "UNKNOWN",
+          "minimum_ii": null,
+          "seconds": 0.6500598750135396,
+          "solver_method": "B3-P"
+        },
+        {
+          "case": "long_preservation-24",
+          "method": "O6-frozen",
+          "mode": "minimum",
+          "fixed_ii": null,
+          "status": "OUTER_TIMEOUT",
+          "outer_timeout_seconds": 1.3
+        },
+        {
+          "case": "long_preservation-24",
+          "method": "O6+B",
+          "mode": "minimum",
+          "fixed_ii": null,
+          "status": "OUTER_TIMEOUT",
+          "outer_timeout_seconds": 1.3
+        },
+        {
+          "case": "high_fanout-24",
+          "method": "B3-P",
+          "mode": "minimum",
+          "fixed_ii": null,
+          "status": "UNKNOWN",
+          "minimum_ii": null,
+          "seconds": 0.6500327920075506,
+          "solver_method": "B3-P"
+        },
+        {
+          "case": "high_fanout-24",
+          "method": "O6-frozen",
+          "mode": "minimum",
+          "fixed_ii": null,
+          "status": "OUTER_TIMEOUT",
+          "outer_timeout_seconds": 1.3
+        },
+        {
+          "case": "high_fanout-24",
+          "method": "O6+B",
+          "mode": "minimum",
+          "fixed_ii": null,
+          "status": "OUTER_TIMEOUT",
+          "outer_timeout_seconds": 1.3
+        },
+        {
+          "case": "sparse_recurrence-24",
+          "method": "B3-P",
+          "mode": "minimum",
+          "fixed_ii": null,
+          "status": "UNKNOWN",
+          "minimum_ii": null,
+          "seconds": 0.6501170830160845,
+          "solver_method": "B3-P"
+        },
+        {
+          "case": "sparse_recurrence-24",
+          "method": "O6-frozen",
+          "mode": "minimum",
+          "fixed_ii": null,
+          "status": "SEARCH_LIMIT_REACHED",
+          "minimum_ii": null,
+          "seconds": 0.0006091250106692314,
+          "solver_method": null
+        },
+        {
+          "case": "sparse_recurrence-24",
+          "method": "O6+B",
+          "mode": "minimum",
+          "fixed_ii": null,
+          "status": "SEARCH_LIMIT_REACHED",
+          "minimum_ii": null,
+          "seconds": 0.0005582500016316772,
+          "solver_method": null
+        },
+        {
+          "case": "hub_chain",
+          "method": "B3-P",
+          "mode": "minimum",
+          "fixed_ii": null,
+          "status": "PROVEN_FEASIBLE",
+          "minimum_ii": 2,
+          "seconds": 0.1818096670031082,
+          "solver_method": "O6-fallback",
+          "R4_validated": true,
+          "validator": {
+            "checked_ir_producers": 0,
+            "checked_edge_channels": 15
+          }
+        },
+        {
+          "case": "hub_chain",
+          "method": "O6-frozen",
+          "mode": "minimum",
+          "fixed_ii": null,
+          "status": "PROVEN_FEASIBLE",
+          "minimum_ii": 2,
+          "seconds": 0.012538832990685478,
+          "solver_method": null,
+          "R4_validated": true,
+          "validator": {
+            "checked_ir_producers": 0,
+            "checked_edge_channels": 15
+          }
+        },
+        {
+          "case": "hub_chain",
+          "method": "O6+B",
+          "mode": "minimum",
+          "fixed_ii": null,
+          "status": "PROVEN_FEASIBLE",
+          "minimum_ii": 2,
+          "seconds": 0.03780220900080167,
+          "solver_method": null,
+          "R4_validated": true,
+          "validator": {
+            "checked_ir_producers": 0,
+            "checked_edge_channels": 15
+          }
+        },
+        {
+          "case": "multi_hub",
+          "method": "B3-P",
+          "mode": "minimum",
+          "fixed_ii": null,
+          "status": "PROVEN_FEASIBLE",
+          "minimum_ii": 2,
+          "seconds": 0.3612365419976413,
+          "solver_method": "O6-fallback",
+          "R4_validated": true,
+          "validator": {
+            "checked_ir_producers": 0,
+            "checked_edge_channels": 12
+          }
+        },
+        {
+          "case": "multi_hub",
+          "method": "O6-frozen",
+          "mode": "minimum",
+          "fixed_ii": null,
+          "status": "PROVEN_FEASIBLE",
+          "minimum_ii": 2,
+          "seconds": 0.010804624995216727,
+          "solver_method": null,
+          "R4_validated": true,
+          "validator": {
+            "checked_ir_producers": 0,
+            "checked_edge_channels": 12
+          }
+        },
+        {
+          "case": "multi_hub",
+          "method": "O6+B",
+          "mode": "minimum",
+          "fixed_ii": null,
+          "status": "PROVEN_FEASIBLE",
+          "minimum_ii": 2,
+          "seconds": 0.009857249999186024,
+          "solver_method": null,
+          "R4_validated": true,
+          "validator": {
+            "checked_ir_producers": 0,
+            "checked_edge_channels": 12
+          }
+        },
+        {
+          "case": "shared_consumer",
+          "method": "B3-P",
+          "mode": "minimum",
+          "fixed_ii": null,
+          "status": "PROVEN_FEASIBLE",
+          "minimum_ii": 2,
+          "seconds": 0.1949734580121003,
+          "solver_method": "O6-fallback",
+          "R4_validated": true,
+          "validator": {
+            "checked_ir_producers": 0,
+            "checked_edge_channels": 10
+          }
+        },
+        {
+          "case": "shared_consumer",
+          "method": "O6-frozen",
+          "mode": "minimum",
+          "fixed_ii": null,
+          "status": "PROVEN_FEASIBLE",
+          "minimum_ii": 2,
+          "seconds": 0.006148916989332065,
+          "solver_method": null,
+          "R4_validated": true,
+          "validator": {
+            "checked_ir_producers": 0,
+            "checked_edge_channels": 10
+          }
+        },
+        {
+          "case": "shared_consumer",
+          "method": "O6+B",
+          "mode": "minimum",
+          "fixed_ii": null,
+          "status": "PROVEN_FEASIBLE",
+          "minimum_ii": 2,
+          "seconds": 0.008377958001801744,
+          "solver_method": null,
+          "R4_validated": true,
+          "validator": {
+            "checked_ir_producers": 0,
+            "checked_edge_channels": 10
+          }
+        },
+        {
+          "case": "high_fanout_scc",
+          "method": "B3-P",
+          "mode": "minimum",
+          "fixed_ii": null,
+          "status": "PROVEN_FEASIBLE",
+          "minimum_ii": 4,
+          "seconds": 0.5770647079916671,
+          "solver_method": "O6-fallback",
+          "R4_validated": true,
+          "validator": {
+            "checked_ir_producers": 0,
+            "checked_edge_channels": 11
+          }
+        },
+        {
+          "case": "high_fanout_scc",
+          "method": "O6-frozen",
+          "mode": "minimum",
+          "fixed_ii": null,
+          "status": "PROVEN_FEASIBLE",
+          "minimum_ii": 4,
+          "seconds": 0.005563041981076822,
+          "solver_method": null,
+          "R4_validated": true,
+          "validator": {
+            "checked_ir_producers": 0,
+            "checked_edge_channels": 11
+          }
+        },
+        {
+          "case": "high_fanout_scc",
+          "method": "O6+B",
+          "mode": "minimum",
+          "fixed_ii": null,
+          "status": "PROVEN_FEASIBLE",
+          "minimum_ii": 4,
+          "seconds": 0.014103916008025408,
+          "solver_method": null,
+          "R4_validated": true,
+          "validator": {
+            "checked_ir_producers": 0,
+            "checked_edge_channels": 11
+          }
+        },
+        {
+          "case": "register_pressure",
+          "method": "B3-P",
+          "mode": "minimum",
+          "fixed_ii": null,
+          "status": "UNKNOWN",
+          "minimum_ii": null,
+          "seconds": 0.7044406250061002,
+          "solver_method": null
+        },
+        {
+          "case": "register_pressure",
+          "method": "O6-frozen",
+          "mode": "minimum",
+          "fixed_ii": null,
+          "status": "OUTER_TIMEOUT",
+          "outer_timeout_seconds": 1.3
+        },
+        {
+          "case": "register_pressure",
+          "method": "O6+B",
+          "mode": "minimum",
+          "fixed_ii": null,
+          "status": "PROVEN_FEASIBLE",
+          "minimum_ii": 6,
+          "seconds": 1.1613422080117743,
+          "solver_method": null,
+          "R4_validated": true,
+          "validator": {
+            "checked_ir_producers": 4,
+            "checked_edge_channels": 19
+          }
+        },
+        {
+          "case": "near_star",
+          "method": "B3-P",
+          "mode": "minimum",
+          "fixed_ii": null,
+          "status": "OUTER_TIMEOUT",
+          "outer_timeout_seconds": 1.3
+        },
+        {
+          "case": "near_star",
+          "method": "O6-frozen",
+          "mode": "minimum",
+          "fixed_ii": null,
+          "status": "OUTER_TIMEOUT",
+          "outer_timeout_seconds": 1.3
+        },
+        {
+          "case": "near_star",
+          "method": "O6+B",
+          "mode": "minimum",
+          "fixed_ii": null,
+          "status": "OUTER_TIMEOUT",
+          "outer_timeout_seconds": 1.3
+        },
+        {
+          "case": "near_star",
+          "method": "B3-P",
+          "mode": "fixed",
+          "fixed_ii": 5,
+          "status": "OUTER_TIMEOUT",
+          "outer_timeout_seconds": 1.3
+        },
+        {
+          "case": "near_star",
+          "method": "O6-frozen",
+          "mode": "fixed",
+          "fixed_ii": 5,
+          "status": "OUTER_TIMEOUT",
+          "outer_timeout_seconds": 1.3
+        },
+        {
+          "case": "near_star",
+          "method": "O6+B",
+          "mode": "fixed",
+          "fixed_ii": 5,
+          "status": "PROVEN_FEASIBLE",
+          "minimum_ii": 5,
+          "seconds": 0.20346583300852217,
+          "solver_method": null,
+          "R4_validated": true,
+          "validator": {
+            "checked_ir_producers": 0,
+            "checked_edge_channels": 22
+          }
+        },
+        {
+          "case": "connected_near_star",
+          "method": "B3-P",
+          "mode": "minimum",
+          "fixed_ii": null,
+          "status": "OUTER_TIMEOUT",
+          "outer_timeout_seconds": 1.3
+        },
+        {
+          "case": "connected_near_star",
+          "method": "O6-frozen",
+          "mode": "minimum",
+          "fixed_ii": null,
+          "status": "OUTER_TIMEOUT",
+          "outer_timeout_seconds": 1.3
+        },
+        {
+          "case": "connected_near_star",
+          "method": "O6+B",
+          "mode": "minimum",
+          "fixed_ii": null,
+          "status": "OUTER_TIMEOUT",
+          "outer_timeout_seconds": 1.3
+        },
+        {
+          "case": "connected_near_star",
+          "method": "B3-P",
+          "mode": "fixed",
+          "fixed_ii": 5,
+          "status": "PROVEN_FEASIBLE",
+          "minimum_ii": 5,
+          "seconds": 0.3975955840141978,
+          "solver_method": "O6-fallback",
+          "R4_validated": true,
+          "validator": {
+            "checked_ir_producers": 0,
+            "checked_edge_channels": 23
+          }
+        },
+        {
+          "case": "connected_near_star",
+          "method": "O6-frozen",
+          "mode": "fixed",
+          "fixed_ii": 5,
+          "status": "PROVEN_FEASIBLE",
+          "minimum_ii": 5,
+          "seconds": 0.185201957996469,
+          "solver_method": null,
+          "R4_validated": true,
+          "validator": {
+            "checked_ir_producers": 0,
+            "checked_edge_channels": 23
+          }
+        },
+        {
+          "case": "connected_near_star",
+          "method": "O6+B",
+          "mode": "fixed",
+          "fixed_ii": 5,
+          "status": "PROVEN_FEASIBLE",
+          "minimum_ii": 5,
+          "seconds": 0.2905486249946989,
+          "solver_method": null,
+          "R4_validated": true,
+          "validator": {
+            "checked_ir_producers": 2,
+            "checked_edge_channels": 23
+          }
+        },
+        {
+          "case": "bit_count1",
+          "method": "B3-P",
+          "mode": "minimum",
+          "fixed_ii": null,
+          "status": "PROVEN_FEASIBLE",
+          "minimum_ii": 3,
+          "seconds": 0.007486832997528836,
+          "solver_method": "B3-P",
+          "R4_validated": true,
+          "validator": {
+            "checked_ir_producers": 2,
+            "checked_edge_channels": 7
+          }
+        },
+        {
+          "case": "bit_count1",
+          "method": "O6-frozen",
+          "mode": "minimum",
+          "fixed_ii": null,
+          "status": "PROVEN_FEASIBLE",
+          "minimum_ii": 3,
+          "seconds": 0.0032998339738696814,
+          "solver_method": null,
+          "R4_validated": true,
+          "validator": {
+            "checked_ir_producers": 2,
+            "checked_edge_channels": 7
+          }
+        },
+        {
+          "case": "bit_count1",
+          "method": "O6+B",
+          "mode": "minimum",
+          "fixed_ii": null,
+          "status": "PROVEN_FEASIBLE",
+          "minimum_ii": 3,
+          "seconds": 0.004444209014764056,
+          "solver_method": null,
+          "R4_validated": true,
+          "validator": {
+            "checked_ir_producers": 2,
+            "checked_edge_channels": 7
+          }
+        },
+        {
+          "case": "bit_count1",
+          "method": "B3-P",
+          "mode": "fixed",
+          "fixed_ii": 3,
+          "status": "PROVEN_FEASIBLE",
+          "minimum_ii": 3,
+          "seconds": 0.0003525000065565109,
+          "solver_method": "B3-P",
+          "R4_validated": true,
+          "validator": {
+            "checked_ir_producers": 2,
+            "checked_edge_channels": 7
+          }
+        },
+        {
+          "case": "bit_count1",
+          "method": "O6-frozen",
+          "mode": "fixed",
+          "fixed_ii": 3,
+          "status": "PROVEN_FEASIBLE",
+          "minimum_ii": 3,
+          "seconds": 0.0035473329771775752,
+          "solver_method": null,
+          "R4_validated": true,
+          "validator": {
+            "checked_ir_producers": 2,
+            "checked_edge_channels": 7
+          }
+        },
+        {
+          "case": "bit_count1",
+          "method": "O6+B",
+          "mode": "fixed",
+          "fixed_ii": 3,
+          "status": "PROVEN_FEASIBLE",
+          "minimum_ii": 3,
+          "seconds": 0.0040452910179737955,
+          "solver_method": null,
+          "R4_validated": true,
+          "validator": {
+            "checked_ir_producers": 2,
+            "checked_edge_channels": 7
+          }
+        },
+        {
+          "case": "gsm1",
+          "method": "B3-P",
+          "mode": "minimum",
+          "fixed_ii": null,
+          "status": "PROVEN_FEASIBLE",
+          "minimum_ii": 4,
+          "seconds": 0.5735961669997778,
+          "solver_method": "O6-fallback",
+          "R4_validated": true,
+          "validator": {
+            "checked_ir_producers": 0,
+            "checked_edge_channels": 20
+          }
+        },
+        {
+          "case": "gsm1",
+          "method": "O6-frozen",
+          "mode": "minimum",
+          "fixed_ii": null,
+          "status": "PROVEN_FEASIBLE",
+          "minimum_ii": 4,
+          "seconds": 0.05433524999534711,
+          "solver_method": null,
+          "R4_validated": true,
+          "validator": {
+            "checked_ir_producers": 0,
+            "checked_edge_channels": 20
+          }
+        },
+        {
+          "case": "gsm1",
+          "method": "O6+B",
+          "mode": "minimum",
+          "fixed_ii": null,
+          "status": "PROVEN_FEASIBLE",
+          "minimum_ii": 4,
+          "seconds": 0.06231387497973628,
+          "solver_method": null,
+          "R4_validated": true,
+          "validator": {
+            "checked_ir_producers": 1,
+            "checked_edge_channels": 20
+          }
+        },
+        {
+          "case": "gsm1",
+          "method": "B3-P",
+          "mode": "fixed",
+          "fixed_ii": 4,
+          "status": "PROVEN_FEASIBLE",
+          "minimum_ii": 4,
+          "seconds": 0.2001264580176212,
+          "solver_method": "O6-fallback",
+          "R4_validated": true,
+          "validator": {
+            "checked_ir_producers": 0,
+            "checked_edge_channels": 20
+          }
+        },
+        {
+          "case": "gsm1",
+          "method": "O6-frozen",
+          "mode": "fixed",
+          "fixed_ii": 4,
+          "status": "PROVEN_FEASIBLE",
+          "minimum_ii": 4,
+          "seconds": 0.03369958300027065,
+          "solver_method": null,
+          "R4_validated": true,
+          "validator": {
+            "checked_ir_producers": 0,
+            "checked_edge_channels": 20
+          }
+        },
+        {
+          "case": "gsm1",
+          "method": "O6+B",
+          "mode": "fixed",
+          "fixed_ii": 4,
+          "status": "PROVEN_FEASIBLE",
+          "minimum_ii": 4,
+          "seconds": 0.03936187500949018,
+          "solver_method": null,
+          "R4_validated": true,
+          "validator": {
+            "checked_ir_producers": 1,
+            "checked_edge_channels": 20
+          }
+        },
+        {
+          "case": "ReverseBits1",
+          "method": "B3-P",
+          "mode": "minimum",
+          "fixed_ii": null,
+          "status": "PROVEN_FEASIBLE",
+          "minimum_ii": 3,
+          "seconds": 0.19815712500712834,
+          "solver_method": "O6-fallback",
+          "R4_validated": true,
+          "validator": {
+            "checked_ir_producers": 3,
+            "checked_edge_channels": 10
+          }
+        },
+        {
+          "case": "ReverseBits1",
+          "method": "O6-frozen",
+          "mode": "minimum",
+          "fixed_ii": null,
+          "status": "PROVEN_FEASIBLE",
+          "minimum_ii": 3,
+          "seconds": 0.010708334011724219,
+          "solver_method": null,
+          "R4_validated": true,
+          "validator": {
+            "checked_ir_producers": 3,
+            "checked_edge_channels": 10
+          }
+        },
+        {
+          "case": "ReverseBits1",
+          "method": "O6+B",
+          "mode": "minimum",
+          "fixed_ii": null,
+          "status": "PROVEN_FEASIBLE",
+          "minimum_ii": 3,
+          "seconds": 0.01105016699875705,
+          "solver_method": null,
+          "R4_validated": true,
+          "validator": {
+            "checked_ir_producers": 2,
+            "checked_edge_channels": 10
+          }
+        },
+        {
+          "case": "ReverseBits1",
+          "method": "B3-P",
+          "mode": "fixed",
+          "fixed_ii": 3,
+          "status": "PROVEN_FEASIBLE",
+          "minimum_ii": 3,
+          "seconds": 0.1832745420106221,
+          "solver_method": "O6-fallback",
+          "R4_validated": true,
+          "validator": {
+            "checked_ir_producers": 3,
+            "checked_edge_channels": 10
+          }
+        },
+        {
+          "case": "ReverseBits1",
+          "method": "O6-frozen",
+          "mode": "fixed",
+          "fixed_ii": 3,
+          "status": "PROVEN_FEASIBLE",
+          "minimum_ii": 3,
+          "seconds": 0.010768165986519307,
+          "solver_method": null,
+          "R4_validated": true,
+          "validator": {
+            "checked_ir_producers": 3,
+            "checked_edge_channels": 10
+          }
+        },
+        {
+          "case": "ReverseBits1",
+          "method": "O6+B",
+          "mode": "fixed",
+          "fixed_ii": 3,
+          "status": "PROVEN_FEASIBLE",
+          "minimum_ii": 3,
+          "seconds": 0.010579208988929167,
+          "solver_method": null,
+          "R4_validated": true,
+          "validator": {
+            "checked_ir_producers": 2,
+            "checked_edge_channels": 10
+          }
+        },
+        {
+          "case": "sha_transform1",
+          "method": "B3-P",
+          "mode": "minimum",
+          "fixed_ii": null,
+          "status": "PROVEN_FEASIBLE",
+          "minimum_ii": 3,
+          "seconds": 0.2726356670027599,
+          "solver_method": "O6-fallback",
+          "R4_validated": true,
+          "validator": {
+            "checked_ir_producers": 0,
+            "checked_edge_channels": 29
+          }
+        },
+        {
+          "case": "sha_transform1",
+          "method": "O6-frozen",
+          "mode": "minimum",
+          "fixed_ii": null,
+          "status": "PROVEN_FEASIBLE",
+          "minimum_ii": 3,
+          "seconds": 0.014839082985417917,
+          "solver_method": null,
+          "R4_validated": true,
+          "validator": {
+            "checked_ir_producers": 0,
+            "checked_edge_channels": 29
+          }
+        },
+        {
+          "case": "sha_transform1",
+          "method": "O6+B",
+          "mode": "minimum",
+          "fixed_ii": null,
+          "status": "PROVEN_FEASIBLE",
+          "minimum_ii": 3,
+          "seconds": 0.016583749995334074,
+          "solver_method": null,
+          "R4_validated": true,
+          "validator": {
+            "checked_ir_producers": 0,
+            "checked_edge_channels": 29
+          }
+        },
+        {
+          "case": "sha_transform1",
+          "method": "B3-P",
+          "mode": "fixed",
+          "fixed_ii": 3,
+          "status": "PROVEN_FEASIBLE",
+          "minimum_ii": 3,
+          "seconds": 0.144199666014174,
+          "solver_method": "O6-fallback",
+          "R4_validated": true,
+          "validator": {
+            "checked_ir_producers": 0,
+            "checked_edge_channels": 29
+          }
+        },
+        {
+          "case": "sha_transform1",
+          "method": "O6-frozen",
+          "mode": "fixed",
+          "fixed_ii": 3,
+          "status": "PROVEN_FEASIBLE",
+          "minimum_ii": 3,
+          "seconds": 0.016090166987851262,
+          "solver_method": null,
+          "R4_validated": true,
+          "validator": {
+            "checked_ir_producers": 0,
+            "checked_edge_channels": 29
+          }
+        },
+        {
+          "case": "sha_transform1",
+          "method": "O6+B",
+          "mode": "fixed",
+          "fixed_ii": 3,
+          "status": "PROVEN_FEASIBLE",
+          "minimum_ii": 3,
+          "seconds": 0.0188779589952901,
+          "solver_method": null,
+          "R4_validated": true,
+          "validator": {
+            "checked_ir_producers": 0,
+            "checked_edge_channels": 29
+          }
+        },
+        {
+          "case": "sha11",
+          "method": "B3-P",
+          "mode": "minimum",
+          "fixed_ii": null,
+          "status": "UNKNOWN",
+          "minimum_ii": null,
+          "seconds": 0.6500562920118682,
+          "solver_method": "B3-P"
+        },
+        {
+          "case": "sha11",
+          "method": "O6-frozen",
+          "mode": "minimum",
+          "fixed_ii": null,
+          "status": "PROVEN_FEASIBLE",
+          "minimum_ii": 8,
+          "seconds": 0.30397433397592977,
+          "solver_method": null,
+          "R4_validated": true,
+          "validator": {
+            "checked_ir_producers": 4,
+            "checked_edge_channels": 33
+          }
+        },
+        {
+          "case": "sha11",
+          "method": "O6+B",
+          "mode": "minimum",
+          "fixed_ii": null,
+          "status": "PROVEN_FEASIBLE",
+          "minimum_ii": 8,
+          "seconds": 1.1313324999937322,
+          "solver_method": null,
+          "R4_validated": true,
+          "validator": {
+            "checked_ir_producers": 5,
+            "checked_edge_channels": 33
+          }
+        },
+        {
+          "case": "sha11",
+          "method": "B3-P",
+          "mode": "fixed",
+          "fixed_ii": 8,
+          "status": "PROVEN_FEASIBLE",
+          "minimum_ii": 8,
+          "seconds": 0.47965924997697584,
+          "solver_method": "O6-fallback",
+          "R4_validated": true,
+          "validator": {
+            "checked_ir_producers": 4,
+            "checked_edge_channels": 33
+          }
+        },
+        {
+          "case": "sha11",
+          "method": "O6-frozen",
+          "mode": "fixed",
+          "fixed_ii": 8,
+          "status": "PROVEN_FEASIBLE",
+          "minimum_ii": 8,
+          "seconds": 0.2987315829959698,
+          "solver_method": null,
+          "R4_validated": true,
+          "validator": {
+            "checked_ir_producers": 4,
+            "checked_edge_channels": 33
+          }
+        },
+        {
+          "case": "sha11",
+          "method": "O6+B",
+          "mode": "fixed",
+          "fixed_ii": 8,
+          "status": "PROVEN_FEASIBLE",
+          "minimum_ii": 8,
+          "seconds": 1.1589782499941066,
+          "solver_method": null,
+          "R4_validated": true,
+          "validator": {
+            "checked_ir_producers": 5,
+            "checked_edge_channels": 33
+          }
+        },
+        {
+          "case": "sha11",
+          "method": "B3-P",
+          "mode": "fixed",
+          "fixed_ii": 8,
+          "status": "PROVEN_FEASIBLE",
+          "minimum_ii": 8,
+          "seconds": 0.47706887498497963,
+          "solver_method": "O6-fallback",
+          "R4_validated": true,
+          "validator": {
+            "checked_ir_producers": 4,
+            "checked_edge_channels": 33
+          }
+        },
+        {
+          "case": "sha11",
+          "method": "O6-frozen",
+          "mode": "fixed",
+          "fixed_ii": 8,
+          "status": "PROVEN_FEASIBLE",
+          "minimum_ii": 8,
+          "seconds": 0.2866363749781158,
+          "solver_method": null,
+          "R4_validated": true,
+          "validator": {
+            "checked_ir_producers": 4,
+            "checked_edge_channels": 33
+          }
+        },
+        {
+          "case": "sha11",
+          "method": "O6+B",
+          "mode": "fixed",
+          "fixed_ii": 8,
+          "status": "PROVEN_FEASIBLE",
+          "minimum_ii": 8,
+          "seconds": 1.180178042006446,
+          "solver_method": null,
+          "R4_validated": true,
+          "validator": {
+            "checked_ir_producers": 5,
+            "checked_edge_channels": 33
+          }
+        },
+        {
+          "case": "stringsearch1",
+          "method": "B3-P",
+          "mode": "minimum",
+          "fixed_ii": null,
+          "status": "PROVEN_FEASIBLE",
+          "minimum_ii": 2,
+          "seconds": 0.00881458300864324,
+          "solver_method": "B3-P",
+          "R4_validated": true,
+          "validator": {
+            "checked_ir_producers": 0,
+            "checked_edge_channels": 17
+          }
+        },
+        {
+          "case": "stringsearch1",
+          "method": "O6-frozen",
+          "mode": "minimum",
+          "fixed_ii": null,
+          "status": "PROVEN_FEASIBLE",
+          "minimum_ii": 2,
+          "seconds": 0.025629624986322597,
+          "solver_method": null,
+          "R4_validated": true,
+          "validator": {
+            "checked_ir_producers": 0,
+            "checked_edge_channels": 17
+          }
+        },
+        {
+          "case": "stringsearch1",
+          "method": "O6+B",
+          "mode": "minimum",
+          "fixed_ii": null,
+          "status": "PROVEN_FEASIBLE",
+          "minimum_ii": 2,
+          "seconds": 0.027031500008888543,
+          "solver_method": null,
+          "R4_validated": true,
+          "validator": {
+            "checked_ir_producers": 0,
+            "checked_edge_channels": 17
+          }
+        },
+        {
+          "case": "stringsearch1",
+          "method": "B3-P",
+          "mode": "fixed",
+          "fixed_ii": 2,
+          "status": "PROVEN_FEASIBLE",
+          "minimum_ii": 2,
+          "seconds": 0.007126417011022568,
+          "solver_method": "B3-P",
+          "R4_validated": true,
+          "validator": {
+            "checked_ir_producers": 0,
+            "checked_edge_channels": 17
+          }
+        },
+        {
+          "case": "stringsearch1",
+          "method": "O6-frozen",
+          "mode": "fixed",
+          "fixed_ii": 2,
+          "status": "PROVEN_FEASIBLE",
+          "minimum_ii": 2,
+          "seconds": 0.025817500019911677,
+          "solver_method": null,
+          "R4_validated": true,
+          "validator": {
+            "checked_ir_producers": 0,
+            "checked_edge_channels": 17
+          }
+        },
+        {
+          "case": "stringsearch1",
+          "method": "O6+B",
+          "mode": "fixed",
+          "fixed_ii": 2,
+          "status": "PROVEN_FEASIBLE",
+          "minimum_ii": 2,
+          "seconds": 0.027718791010556743,
+          "solver_method": null,
+          "R4_validated": true,
+          "validator": {
+            "checked_ir_producers": 0,
+            "checked_edge_channels": 17
+          }
+        },
+        {
+          "case": "sha11",
+          "method": "B3-P",
+          "mode": "minimum",
+          "fixed_ii": null,
+          "status": "UNKNOWN",
+          "minimum_ii": null,
+          "seconds": 0.6500472080078907,
+          "solver_method": "B3-P"
+        },
+        {
+          "case": "sha11",
+          "method": "O6-frozen",
+          "mode": "minimum",
+          "fixed_ii": null,
+          "status": "PROVEN_FEASIBLE",
+          "minimum_ii": 8,
+          "seconds": 0.29720541698043235,
+          "solver_method": null,
+          "R4_validated": true,
+          "validator": {
+            "checked_ir_producers": 4,
+            "checked_edge_channels": 33
+          }
+        },
+        {
+          "case": "sha11",
+          "method": "O6+B",
+          "mode": "minimum",
+          "fixed_ii": null,
+          "status": "PROVEN_FEASIBLE",
+          "minimum_ii": 8,
+          "seconds": 1.181560041004559,
+          "solver_method": null,
+          "R4_validated": true,
+          "validator": {
+            "checked_ir_producers": 5,
+            "checked_edge_channels": 33
+          }
+        },
+        {
+          "case": "sha11",
+          "method": "B3-P",
+          "mode": "fixed",
+          "fixed_ii": 8,
+          "status": "PROVEN_FEASIBLE",
+          "minimum_ii": 8,
+          "seconds": 0.4854519590153359,
+          "solver_method": "O6-fallback",
+          "R4_validated": true,
+          "validator": {
+            "checked_ir_producers": 4,
+            "checked_edge_channels": 33
+          }
+        },
+        {
+          "case": "sha11",
+          "method": "O6-frozen",
+          "mode": "fixed",
+          "fixed_ii": 8,
+          "status": "PROVEN_FEASIBLE",
+          "minimum_ii": 8,
+          "seconds": 0.3783021249982994,
+          "solver_method": null,
+          "R4_validated": true,
+          "validator": {
+            "checked_ir_producers": 4,
+            "checked_edge_channels": 33
+          }
+        },
+        {
+          "case": "sha11",
+          "method": "O6+B",
+          "mode": "fixed",
+          "fixed_ii": 8,
+          "status": "PROVEN_FEASIBLE",
+          "minimum_ii": 8,
+          "seconds": 1.1946926669916138,
+          "solver_method": null,
+          "R4_validated": true,
+          "validator": {
+            "checked_ir_producers": 5,
+            "checked_edge_channels": 33
+          }
+        },
+        {
+          "case": "sha11",
+          "method": "B3-P",
+          "mode": "fixed",
+          "fixed_ii": 8,
+          "status": "PROVEN_FEASIBLE",
+          "minimum_ii": 8,
+          "seconds": 0.4867364169913344,
+          "solver_method": "O6-fallback",
+          "R4_validated": true,
+          "validator": {
+            "checked_ir_producers": 4,
+            "checked_edge_channels": 33
+          }
+        },
+        {
+          "case": "sha11",
+          "method": "O6-frozen",
+          "mode": "fixed",
+          "fixed_ii": 8,
+          "status": "PROVEN_FEASIBLE",
+          "minimum_ii": 8,
+          "seconds": 0.3033364590082783,
+          "solver_method": null,
+          "R4_validated": true,
+          "validator": {
+            "checked_ir_producers": 4,
+            "checked_edge_channels": 33
+          }
+        },
+        {
+          "case": "sha11",
+          "method": "O6+B",
+          "mode": "fixed",
+          "fixed_ii": 8,
+          "status": "PROVEN_FEASIBLE",
+          "minimum_ii": 8,
+          "seconds": 1.1720120829995722,
+          "solver_method": null,
+          "R4_validated": true,
+          "validator": {
+            "checked_ir_producers": 5,
+            "checked_edge_channels": 33
+          }
+        },
+        {
+          "case": "scale_24_perm",
+          "method": "B3-P",
+          "mode": "minimum",
+          "fixed_ii": null,
+          "status": "UNKNOWN",
+          "minimum_ii": null,
+          "seconds": 0.6500589580100495,
+          "solver_method": "B3-P"
+        },
+        {
+          "case": "scale_24_perm",
+          "method": "O6-frozen",
+          "mode": "minimum",
+          "fixed_ii": null,
+          "status": "OUTER_TIMEOUT",
+          "outer_timeout_seconds": 1.3
+        },
+        {
+          "case": "scale_24_perm",
+          "method": "O6+B",
+          "mode": "minimum",
+          "fixed_ii": null,
+          "status": "OUTER_TIMEOUT",
+          "outer_timeout_seconds": 1.3
+        },
+        {
+          "case": "long_preservation-24_perm",
+          "method": "B3-P",
+          "mode": "minimum",
+          "fixed_ii": null,
+          "status": "UNKNOWN",
+          "minimum_ii": null,
+          "seconds": 0.6500530419871211,
+          "solver_method": "B3-P"
+        },
+        {
+          "case": "long_preservation-24_perm",
+          "method": "O6-frozen",
+          "mode": "minimum",
+          "fixed_ii": null,
+          "status": "OUTER_TIMEOUT",
+          "outer_timeout_seconds": 1.3
+        },
+        {
+          "case": "long_preservation-24_perm",
+          "method": "O6+B",
+          "mode": "minimum",
+          "fixed_ii": null,
+          "status": "OUTER_TIMEOUT",
+          "outer_timeout_seconds": 1.3
+        },
+        {
+          "case": "high_fanout-24_perm",
+          "method": "B3-P",
+          "mode": "minimum",
+          "fixed_ii": null,
+          "status": "UNKNOWN",
+          "minimum_ii": null,
+          "seconds": 0.6500279580068309,
+          "solver_method": "B3-P"
+        },
+        {
+          "case": "high_fanout-24_perm",
+          "method": "O6-frozen",
+          "mode": "minimum",
+          "fixed_ii": null,
+          "status": "OUTER_TIMEOUT",
+          "outer_timeout_seconds": 1.3
+        },
+        {
+          "case": "high_fanout-24_perm",
+          "method": "O6+B",
+          "mode": "minimum",
+          "fixed_ii": null,
+          "status": "OUTER_TIMEOUT",
+          "outer_timeout_seconds": 1.3
+        },
+        {
+          "case": "sparse_recurrence-24_perm",
+          "method": "B3-P",
+          "mode": "minimum",
+          "fixed_ii": null,
+          "status": "UNKNOWN",
+          "minimum_ii": null,
+          "seconds": 0.6500800829962827,
+          "solver_method": "B3-P"
+        },
+        {
+          "case": "sparse_recurrence-24_perm",
+          "method": "O6-frozen",
+          "mode": "minimum",
+          "fixed_ii": null,
+          "status": "SEARCH_LIMIT_REACHED",
+          "minimum_ii": null,
+          "seconds": 0.0005955829983577132,
+          "solver_method": null
+        },
+        {
+          "case": "sparse_recurrence-24_perm",
+          "method": "O6+B",
+          "mode": "minimum",
+          "fixed_ii": null,
+          "status": "SEARCH_LIMIT_REACHED",
+          "minimum_ii": null,
+          "seconds": 0.0006183329969644547,
+          "solver_method": null
+        },
+        {
+          "case": "hub_chain_perm",
+          "method": "B3-P",
+          "mode": "minimum",
+          "fixed_ii": null,
+          "status": "PROVEN_FEASIBLE",
+          "minimum_ii": 2,
+          "seconds": 0.18700195898418315,
+          "solver_method": "O6-fallback",
+          "R4_validated": true,
+          "validator": {
+            "checked_ir_producers": 0,
+            "checked_edge_channels": 15
+          }
+        },
+        {
+          "case": "hub_chain_perm",
+          "method": "O6-frozen",
+          "mode": "minimum",
+          "fixed_ii": null,
+          "status": "PROVEN_FEASIBLE",
+          "minimum_ii": 2,
+          "seconds": 0.014002957992488518,
+          "solver_method": null,
+          "R4_validated": true,
+          "validator": {
+            "checked_ir_producers": 0,
+            "checked_edge_channels": 15
+          }
+        },
+        {
+          "case": "hub_chain_perm",
+          "method": "O6+B",
+          "mode": "minimum",
+          "fixed_ii": null,
+          "status": "PROVEN_FEASIBLE",
+          "minimum_ii": 2,
+          "seconds": 0.019560499989893287,
+          "solver_method": null,
+          "R4_validated": true,
+          "validator": {
+            "checked_ir_producers": 0,
+            "checked_edge_channels": 15
+          }
+        },
+        {
+          "case": "multi_hub_perm",
+          "method": "B3-P",
+          "mode": "minimum",
+          "fixed_ii": null,
+          "status": "PROVEN_FEASIBLE",
+          "minimum_ii": 2,
+          "seconds": 0.1737093750271015,
+          "solver_method": "O6-fallback",
+          "R4_validated": true,
+          "validator": {
+            "checked_ir_producers": 0,
+            "checked_edge_channels": 12
+          }
+        },
+        {
+          "case": "multi_hub_perm",
+          "method": "O6-frozen",
+          "mode": "minimum",
+          "fixed_ii": null,
+          "status": "PROVEN_FEASIBLE",
+          "minimum_ii": 2,
+          "seconds": 0.009334667003713548,
+          "solver_method": null,
+          "R4_validated": true,
+          "validator": {
+            "checked_ir_producers": 0,
+            "checked_edge_channels": 12
+          }
+        },
+        {
+          "case": "multi_hub_perm",
+          "method": "O6+B",
+          "mode": "minimum",
+          "fixed_ii": null,
+          "status": "PROVEN_FEASIBLE",
+          "minimum_ii": 2,
+          "seconds": 0.010117917001480237,
+          "solver_method": null,
+          "R4_validated": true,
+          "validator": {
+            "checked_ir_producers": 0,
+            "checked_edge_channels": 12
+          }
+        },
+        {
+          "case": "shared_consumer_perm",
+          "method": "B3-P",
+          "mode": "minimum",
+          "fixed_ii": null,
+          "status": "PROVEN_FEASIBLE",
+          "minimum_ii": 2,
+          "seconds": 0.19932966699707322,
+          "solver_method": "B3-P",
+          "R4_validated": true,
+          "validator": {
+            "checked_ir_producers": 0,
+            "checked_edge_channels": 10
+          }
+        },
+        {
+          "case": "shared_consumer_perm",
+          "method": "O6-frozen",
+          "mode": "minimum",
+          "fixed_ii": null,
+          "status": "PROVEN_FEASIBLE",
+          "minimum_ii": 2,
+          "seconds": 0.006712958012940362,
+          "solver_method": null,
+          "R4_validated": true,
+          "validator": {
+            "checked_ir_producers": 0,
+            "checked_edge_channels": 10
+          }
+        },
+        {
+          "case": "shared_consumer_perm",
+          "method": "O6+B",
+          "mode": "minimum",
+          "fixed_ii": null,
+          "status": "PROVEN_FEASIBLE",
+          "minimum_ii": 2,
+          "seconds": 0.008580166002502665,
+          "solver_method": null,
+          "R4_validated": true,
+          "validator": {
+            "checked_ir_producers": 0,
+            "checked_edge_channels": 10
+          }
+        },
+        {
+          "case": "high_fanout_scc_perm",
+          "method": "B3-P",
+          "mode": "minimum",
+          "fixed_ii": null,
+          "status": "UNKNOWN",
+          "minimum_ii": null,
+          "seconds": 0.650034374993993,
+          "solver_method": "B3-P"
+        },
+        {
+          "case": "high_fanout_scc_perm",
+          "method": "O6-frozen",
+          "mode": "minimum",
+          "fixed_ii": null,
+          "status": "PROVEN_FEASIBLE",
+          "minimum_ii": 4,
+          "seconds": 0.005842417012900114,
+          "solver_method": null,
+          "R4_validated": true,
+          "validator": {
+            "checked_ir_producers": 0,
+            "checked_edge_channels": 11
+          }
+        },
+        {
+          "case": "high_fanout_scc_perm",
+          "method": "O6+B",
+          "mode": "minimum",
+          "fixed_ii": null,
+          "status": "PROVEN_FEASIBLE",
+          "minimum_ii": 4,
+          "seconds": 0.013577916979556903,
+          "solver_method": null,
+          "R4_validated": true,
+          "validator": {
+            "checked_ir_producers": 0,
+            "checked_edge_channels": 11
+          }
+        },
+        {
+          "case": "register_pressure_perm",
+          "method": "B3-P",
+          "mode": "minimum",
+          "fixed_ii": null,
+          "status": "UNKNOWN",
+          "minimum_ii": null,
+          "seconds": 0.7476146249973681,
+          "solver_method": null
+        },
+        {
+          "case": "register_pressure_perm",
+          "method": "O6-frozen",
+          "mode": "minimum",
+          "fixed_ii": null,
+          "status": "OUTER_TIMEOUT",
+          "outer_timeout_seconds": 1.3
+        },
+        {
+          "case": "register_pressure_perm",
+          "method": "O6+B",
+          "mode": "minimum",
+          "fixed_ii": null,
+          "status": "OUTER_TIMEOUT",
+          "outer_timeout_seconds": 1.3
+        },
+        {
+          "case": "near_star_R0",
+          "method": "B3-P",
+          "mode": "fixed",
+          "fixed_ii": 5,
+          "status": "OUTER_TIMEOUT",
+          "outer_timeout_seconds": 1.3
+        },
+        {
+          "case": "near_star_R0",
+          "method": "O6-frozen",
+          "mode": "fixed",
+          "fixed_ii": 5,
+          "status": "OUTER_TIMEOUT",
+          "outer_timeout_seconds": 1.3
+        },
+        {
+          "case": "near_star_R0",
+          "method": "O6+B",
+          "mode": "fixed",
+          "fixed_ii": 5,
+          "status": "PROVEN_FEASIBLE",
+          "minimum_ii": 5,
+          "seconds": 0.19295395899098366,
+          "solver_method": null,
+          "registers_validated": true,
+          "target_register_count": 0,
+          "validator": {
+            "checked_ir_producers": 0,
+            "checked_edge_channels": 22
+          },
+          "R4_validated": true
+        },
+        {
+          "case": "near_star_R0",
+          "method": "B3-P",
+          "mode": "minimum",
+          "fixed_ii": null,
+          "status": "OUTER_TIMEOUT",
+          "outer_timeout_seconds": 1.3
+        },
+        {
+          "case": "near_star_R0",
+          "method": "O6-frozen",
+          "mode": "minimum",
+          "fixed_ii": null,
+          "status": "OUTER_TIMEOUT",
+          "outer_timeout_seconds": 1.3
+        },
+        {
+          "case": "near_star_R0",
+          "method": "O6+B",
+          "mode": "minimum",
+          "fixed_ii": null,
+          "status": "OUTER_TIMEOUT",
+          "outer_timeout_seconds": 1.3
+        },
+        {
+          "case": "connected_near_star_R0",
+          "method": "B3-P",
+          "mode": "fixed",
+          "fixed_ii": 5,
+          "status": "PROVEN_FEASIBLE",
+          "minimum_ii": 5,
+          "seconds": 0.3627430409833323,
+          "solver_method": "O6-fallback",
+          "registers_validated": true,
+          "target_register_count": 0,
+          "validator": {
+            "checked_ir_producers": 0,
+            "checked_edge_channels": 23
+          },
+          "R4_validated": true
+        },
+        {
+          "case": "connected_near_star_R0",
+          "method": "O6-frozen",
+          "mode": "fixed",
+          "fixed_ii": 5,
+          "status": "PROVEN_FEASIBLE",
+          "minimum_ii": 5,
+          "seconds": 0.188476500014076,
+          "solver_method": null,
+          "registers_validated": true,
+          "target_register_count": 0,
+          "validator": {
+            "checked_ir_producers": 0,
+            "checked_edge_channels": 23
+          },
+          "R4_validated": true
+        },
+        {
+          "case": "connected_near_star_R0",
+          "method": "O6+B",
+          "mode": "fixed",
+          "fixed_ii": 5,
+          "status": "PROVEN_FEASIBLE",
+          "minimum_ii": 5,
+          "seconds": 0.28014725001412444,
+          "solver_method": null,
+          "registers_validated": true,
+          "target_register_count": 0,
+          "validator": {
+            "checked_ir_producers": 0,
+            "checked_edge_channels": 23
+          },
+          "R4_validated": true
+        },
+        {
+          "case": "connected_near_star_R0",
+          "method": "B3-P",
+          "mode": "minimum",
+          "fixed_ii": null,
+          "status": "OUTER_TIMEOUT",
+          "outer_timeout_seconds": 1.3
+        },
+        {
+          "case": "connected_near_star_R0",
+          "method": "O6-frozen",
+          "mode": "minimum",
+          "fixed_ii": null,
+          "status": "OUTER_TIMEOUT",
+          "outer_timeout_seconds": 1.3
+        },
+        {
+          "case": "connected_near_star_R0",
+          "method": "O6+B",
+          "mode": "minimum",
+          "fixed_ii": null,
+          "status": "OUTER_TIMEOUT",
+          "outer_timeout_seconds": 1.3
+        }
+      ]
+    },
+    "limitations": [
+      "B3-P bounded search reports UNKNOWN for constructive failures; this is not an infeasibility proof.",
+      "Family set includes node-ID remapping and reverse edge ordering; broader random permutation sampling was not run.",
+      "O6/O6+B baseline measurements remain incomplete."
+    ]
+  },
+  "independent_b3_reference": {
+    "source": "/Users/vuphuongpham/.gemini/antigravity/brain/5a196b19-505d-4b09-a5f1-5322b14cd93e/scratch/overnight_refs/b3_repro/b3_experiment",
+    "classification": "Historical reference experiments supplied for reproduction; these are the independent b3_probe implementation, not src/cgra_b3p_phase_lifted.py.",
+    "sha2_ii8_path_check": {
+      "input_sha256": "a2dc4f241a3b04f06913fca48dd3d827482f7f0ac0d957156102fcfc2d81a65c",
+      "certified_lb": 8,
+      "trials": [
+        {
+          "rep": 0,
+          "closure": false,
+          "validated_R4": false,
+          "seconds": 0.7501505509999902,
+          "checks": 13330
+        },
+        {
+          "rep": 0,
+          "closure": true,
+          "validated_R4": true,
+          "seconds": 0.114641808999977,
+          "checks": 2346
+        },
+        {
+          "rep": 1,
+          "closure": true,
+          "validated_R4": true,
+          "seconds": 0.1193696010000167,
+          "checks": 2346
+        },
+        {
+          "rep": 1,
+          "closure": false,
+          "validated_R4": false,
+          "seconds": 0.7501162940000086,
+          "checks": 12928
+        },
+        {
+          "rep": 2,
+          "closure": false,
+          "validated_R4": false,
+          "seconds": 0.7500318790000051,
+          "checks": 13070
+        },
+        {
+          "rep": 2,
+          "closure": true,
+          "validated_R4": true,
+          "seconds": 0.12465291199998774,
+          "checks": 2346
+        },
+        {
+          "rep": 3,
+          "closure": true,
+          "validated_R4": true,
+          "seconds": 0.12706675999999106,
+          "checks": 2346
+        },
+        {
+          "rep": 3,
+          "closure": false,
+          "validated_R4": false,
+          "seconds": 0.750150270000006,
+          "checks": 12662
+        },
+        {
+          "rep": 4,
+          "closure": false,
+          "validated_R4": false,
+          "seconds": 0.7500418920000129,
+          "checks": 11965
+        },
+        {
+          "rep": 4,
+          "closure": true,
+          "validated_R4": true,
+          "seconds": 0.13383967400000074,
+          "checks": 2346
+        }
+      ]
+    },
+    "generalization_cases": [
+      {
+        "case": "star12",
+        "lower_ii": 3,
+        "feasible_ii": 3,
+        "exact_minimum": true,
+        "checks": 12,
+        "R4_validator_edge_checks": 22
+      },
+      {
+        "case": "star24",
+        "lower_ii": 6,
+        "feasible_ii": 6,
+        "exact_minimum": true,
+        "checks": 24,
+        "R4_validator_edge_checks": 46
+      },
+      {
+        "case": "near_star",
+        "lower_ii": 5,
+        "feasible_ii": 5,
+        "exact_minimum": true,
+        "checks": 24,
+        "R4_validator_edge_checks": 44
+      },
+      {
+        "case": "connected_near_star",
+        "lower_ii": 5,
+        "feasible_ii": 5,
+        "exact_minimum": true,
+        "checks": 27,
+        "R4_validator_edge_checks": 46
+      },
+      {
+        "case": "multiple_hubs",
+        "lower_ii": 2,
+        "feasible_ii": 2,
+        "exact_minimum": true,
+        "checks": 12,
+        "R4_validator_edge_checks": 20
+      },
+      {
+        "case": "shared_consumers",
+        "lower_ii": 1,
+        "feasible_ii": 1,
+        "exact_minimum": true,
+        "checks": 8,
+        "R4_validator_edge_checks": 16
+      },
+      {
+        "case": "high_fanout_scc",
+        "lower_ii": 3,
+        "feasible_ii": 3,
+        "exact_minimum": true,
+        "checks": 8,
+        "R4_validator_edge_checks": 16
+      },
+      {
+        "case": "loop_carried",
+        "lower_ii": 6,
+        "feasible_ii": 6,
+        "exact_minimum": true,
+        "checks": 6,
+        "R4_validator_edge_checks": 12
+      },
+      {
+        "case": "register_pressure",
+        "lower_ii": 2,
+        "feasible_ii": 4,
+        "exact_minimum": false,
+        "checks": 71713,
+        "R4_validator_edge_checks": 14
+      },
+      {
+        "case": "mesh",
+        "lower_ii": 3,
+        "feasible_ii": 3,
+        "exact_minimum": true,
+        "checks": 12,
+        "R4_validator_edge_checks": 22
+      },
+      {
+        "case": "king",
+        "lower_ii": 2,
+        "feasible_ii": 2,
+        "exact_minimum": true,
+        "checks": 12,
+        "R4_validator_edge_checks": 22
+      },
+      {
+        "case": "archive_high_fanout-24",
+        "lower_ii": 6,
+        "feasible_ii": 6,
+        "exact_minimum": true,
+        "checks": 24,
+        "R4_validator_edge_checks": 46
+      },
+      {
+        "case": "archive_high_fanout",
+        "lower_ii": 3,
+        "feasible_ii": 3,
+        "exact_minimum": true,
+        "checks": 12,
+        "R4_validator_edge_checks": 22
+      },
+      {
+        "case": "archive_long_pres_16",
+        "lower_ii": 6,
+        "feasible_ii": null,
+        "exact_minimum": null,
+        "checks": 120504,
+        "R4_validator_edge_checks": 0
+      },
+      {
+        "case": "archive_long_preservation-24",
+        "lower_ii": 2,
+        "feasible_ii": null,
+        "exact_minimum": null,
+        "checks": 75230,
+        "R4_validator_edge_checks": 0
+      },
+      {
+        "case": "archive_scale_24",
+        "lower_ii": 4,
+        "feasible_ii": null,
+        "exact_minimum": null,
+        "checks": 76202,
+        "R4_validator_edge_checks": 0
+      },
+      {
+        "case": "archive_sha11",
+        "lower_ii": 8,
+        "feasible_ii": null,
+        "exact_minimum": null,
+        "checks": 86920,
+        "R4_validator_edge_checks": 0
+      },
+      {
+        "case": "archive_sparse_recurrence-24",
+        "lower_ii": 13,
+        "feasible_ii": null,
+        "exact_minimum": null,
+        "checks": 0,
+        "R4_validator_edge_checks": 0
+      }
+    ],
+    "validator_counts": {
+      "R4_accepted_witness_cases": 13,
+      "independent_R4_edge_checks": 348,
+      "failed_or_unresolved_cases": [
+        "archive_long_pres_16",
+        "archive_long_preservation-24",
+        "archive_scale_24",
+        "archive_sha11",
+        "archive_sparse_recurrence-24"
+      ]
+    },
+    "negative_results": [
+      "SHA2 II=8 without path closure exhausted 0.75s in all five repetitions and yielded no accepted R4 witness; path closure produced an accepted R4 witness in all five runs at 0.115–0.134s.",
+      "Register-pressure reference case had lower bound II=2 and first accepted R4 witness at II=4; this does not establish minimum II.",
+      "The archived scale_24, long_preservation-24, SHA2, and sparse_recurrence-24 attempts did not find accepted witnesses within their bounded searches."
+    ]
+  },
   "limitations": [
-    "The O6 SAT solver API has no general wall-clock cancellation parameter; the B3 wrapper can check the deadline before fallback but cannot hard-stop an in-progress A0 fallback.",
-    "The requested experiment set and strict_ra_validator/stage6_validator campaign were not reproduced."
+    "Fresh requested B3-P campaign remains incomplete.",
+    "O6/O6+B SAT solver calls are not hard-wall-clock bounded by their current public APIs.",
+    "Historical independent-probe results must not be attributed to B3-P."
   ]
 }

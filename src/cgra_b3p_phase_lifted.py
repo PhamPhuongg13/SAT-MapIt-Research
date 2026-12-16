@@ -71,7 +71,7 @@ def _closure_consistent(nodes, edges, phases, ii, tick):
     return True
 
 
-def _b3_search(nodes, edges, connections, ii, registers, deadline, budget, ir_aware=True):
+def _b3_search(nodes, edges, connections, ii, registers, deadline, budget, ir_aware=True, closure=True):
     nodes, edges = tuple(nodes), tuple(edges)
     if len(set(nodes)) != len(nodes) or any(u not in nodes or v not in nodes or type(d) is not int or d < 0 for u, v, d in edges):
         raise ValueError("expected unique nodes and non-negative edges with known endpoints")
@@ -156,7 +156,7 @@ def _b3_search(nodes, edges, connections, ii, registers, deadline, budget, ir_aw
                 if not dsu.constrain(u, v, delta):
                     feasible = False
                     break
-            if feasible and _closure_consistent(nodes, edges, phases, ii, tick):
+            if feasible and (not closure or _closure_consistent(nodes, edges, phases, ii, tick)):
                 # Align a newly joined component to the absolute lift of its first assigned neighbor.
                 proposals = []
                 for u, v, d in incident[node]:
@@ -192,14 +192,15 @@ def _b3_search(nodes, edges, connections, ii, registers, deadline, budget, ir_aw
 
 
 def solve_b3p_fixed_ii(nodes, edges, connections, register_count=None, *, ii, budget_seconds=2.0,
-                       search_budget=2_000_000, ir_aware=True, fallback=True, **o6_kwargs):
+                       search_budget=2_000_000, ir_aware=True, closure=True, fallback=True, **o6_kwargs):
     """Find a valid witness at exactly ``ii``; constructive failure is UNKNOWN."""
     if type(ii) is not int or ii < 1:
         raise ValueError("ii must be a positive integer")
     if budget_seconds <= 0 or type(search_budget) is not int or search_budget < 1:
         raise ValueError("budgets must be positive")
     start, deadline = monotonic(), monotonic() + budget_seconds
-    found, alloc = _b3_search(nodes, edges, connections, ii, register_count, deadline, search_budget, ir_aware)
+    found, alloc = _b3_search(nodes, edges, connections, ii, register_count, deadline, search_budget,
+                              ir_aware, closure)
     if found == STATUS_UNKNOWN_LOCAL:
         pass
     elif found is not None:

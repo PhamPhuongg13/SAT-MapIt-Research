@@ -70,3 +70,12 @@ def test_deadline_returns_unknown_without_claiming_fixed_ii_infeasible():
                                 budget_seconds=1e-9, search_budget=1, fallback=False)
     assert result["status"] == "UNKNOWN"
     assert result["unresolved_ii"] == 1
+
+
+def test_temporal_closure_can_be_disabled_for_ablation():
+    nodes, edges, links = (0, 1), ((0, 1, 0),), {0: {1}, 1: {0}}
+    for closure in (True, False):
+        result = solve_b3p_fixed_ii(nodes, edges, links, ii=2, fallback=False,
+                                    closure=closure, budget_seconds=1, search_budget=10_000)
+        assert result["status"] == STATUS_PROVEN_FEASIBLE
+        assert validate_mapping(nodes, edges, links, 2, result["mapping"])[0]
