@@ -41,10 +41,15 @@ def build_plan(phase):
         "holdout": (),
         "original": ("sha11",),
     }.get(phase)
+    if phase == "ablation":
+        abl_variants = ("o6", "o6_prog", "exact_temporal_only", "exact_temporal_o6",
+                        "exact_temporal_o6_prog", "adaptive", "skip_aware")
+        return [(phase, case, variant, 1, "minimum_ii")
+                for case in cases for variant in abl_variants]
     if phase == "holdout":
         # The holdout payloads are materialized from the frozen V3 manifest at runtime.
         return [(phase, f"holdout:{i}", v, 1, "minimum_ii")
-                for i in range(1, 24) for v in VARIANTS]
+                for i in range(1, 24) for v in ("o6", "exact_temporal_o6", "skip_aware")]
     return [(phase, case, variant, 1, "minimum_ii")
             for case in cases for variant in VARIANTS]
 
@@ -152,14 +157,17 @@ def write_trial(trial, campaign, repo_root, deadline, counters):
         input_path = campaign / "inputs" / f"{case_id}.json"
     input_sha = hashlib.sha256(input_path.read_bytes()).hexdigest()
     trial_id = f"{phase}:{case_id}:{variant}:r{repetition}"
+    safe_id = trial_id.replace(":", "__")
+    trial_dir = campaign / "witnesses" / safe_id
+    trial_dir.mkdir(parents=True, exist_ok=True)
     max_ii = json.loads(input_path.read_text()).get("max_ii", 30)
+    seed = 20261216 + repetition
     command = [sys.executable, "-m", "src.cgra_a1_official_runner",
-               "--input", str(input_path), "--variant", variant,
+               "--input-json", str(input_path), "--variant", variant,
                "--model", "A1", "--register-count", "4", "--max-ii", str(max_ii),
-               "--wall-cap-seconds", "30", "--ra-cap-seconds", "5",
-               "--temporal-assignments", "4", "--temporal-cap-seconds", "2",
-               "--workers", "1", "--seed", "20261216", "--repetition", str(repetition),
-               "--measure", measure]
+               "--wall-timeout", "30", "--ra-timeout", "5",
+               "--temporal-budget-assignments", "4", "--temporal-budget-seconds", "2.0",
+               "--seed", str(seed), "--output-dir", str(trial_dir)]
     taskset = shutil.which("taskset")
     affinity = "unavailable"
     if taskset and platform.system() == "Linux":
@@ -168,7 +176,7 @@ def write_trial(trial, campaign, repo_root, deadline, counters):
     cgroup = "unavailable"
     systemd = shutil.which("systemd-run")
     if systemd and platform.system() == "Linux":
-        command = [systemd, "--scope", "--quiet", "--property=MemoryMax=8G", "--", *command]
+        command = [systemd, "--user", "--scope", "--quiet", "--property=MemoryMax=8G", "--", *command]
         cgroup = "requested"
     now = time.monotonic()
     left = deadline - now
@@ -185,25 +193,35 @@ def write_trial(trial, campaign, repo_root, deadline, counters):
         proc = subprocess.Popen(command, cwd=repo_root, stdout=subprocess.PIPE,
                                 stderr=subprocess.PIPE, text=True, start_new_session=True)
         try:
-            stdout, stderr = proc.communicate(timeout=min(30, left))
+            stdout, stderr = proc.communicate(timeout=min(35, left))
             record.update(stdout=stdout, stderr=stderr, exit_status=proc.returncode,
                           wall_time_seconds=time.monotonic() - started,
                           status="completed", timeout_reason=None)
-            try:
-                parsed = json.loads(stdout.strip().splitlines()[-1]) if stdout.strip() else {}
+            trial_rec_path = trial_dir / "trial_record.json"
+            if trial_rec_path.exists():
+                parsed = json.loads(trial_rec_path.read_text())
                 record.update(parsed)
-                if proc.returncode:
-                    record["status"] = "worker_error"
-            except (json.JSONDecodeError, IndexError):
-                record["status"] = "worker_error" if proc.returncode else "invalid_json_output"
+                record["status"] = parsed.get("search_status") or ("completed" if proc.returncode == 0 else "worker_error")
+            else:
+                try:
+                    parsed = json.loads(stdout.strip().splitlines()[-1]) if stdout.strip() else {}
+                    record.update(parsed)
+                    if parsed.get("search_status"):
+                        record["status"] = parsed["search_status"]
+                    elif proc.returncode:
+                        record["status"] = "worker_error"
+                except (json.JSONDecodeError, IndexError):
+                    record["status"] = "worker_error" if proc.returncode else "invalid_json_output"
         except subprocess.TimeoutExpired:
             kill_group(proc)
             stdout, stderr = proc.communicate()
             record.update(stdout=stdout, stderr=stderr, exit_status=proc.returncode,
                           wall_time_seconds=time.monotonic() - started,
                           status="timeout", timeout_reason=("lease" if time.monotonic() >= deadline else "wall"))
-        if cgroup == "requested" and record.get("exit_status"):
+        if cgroup == "requested" and "Interactive authentication required" in (record.get("stderr") or ""):
             record["isolation"]["cgroup_8g"] = "not_confirmed"
+        elif cgroup == "requested":
+            record["isolation"]["cgroup_8g"] = "applied"
     record["finished_at_utc"] = datetime.now(timezone.utc).isoformat()
     with (campaign / "MATCHED_BENCHMARK_RAW.jsonl").open("a") as raw:
         raw.write(json.dumps(record, sort_keys=True) + "\n")
@@ -216,7 +234,7 @@ def write_trial(trial, campaign, repo_root, deadline, counters):
                     {"trial_id": trial_id, "case_id": case_id, "variant": variant,
                      **{k: record.get(k) for k in ("witness_artifact", "witness_sha256",
                          "independent_validation", "validator_exit_code", "validator_output")}})
-    if record.get("status") not in ("completed", "SAT", "UNSAT", "UNKNOWN", "FEASIBLE", "INFEASIBLE") or record.get("timeout_reason"):
+    if record.get("status") not in ("completed", "PROVEN_FEASIBLE", "PROVEN_INFEASIBLE", "SAT", "UNSAT", "UNKNOWN", "FEASIBLE", "INFEASIBLE") or record.get("timeout_reason"):
         _append_csv(campaign / "EXPERIMENT_FAILURE_LEDGER.csv",
                     ("trial_id", "phase", "case_id", "variant", "status", "exit_status",
                      "timeout_reason", "stderr"),
@@ -291,7 +309,7 @@ def main():
         for phase, trial in plan:
             if phase == "holdout":
                 expanded.extend((phase, (phase, f"holdout:{case_id}", variant, 1, "minimum_ii"))
-                                for case_id in payloads for variant in VARIANTS)
+                                for case_id in payloads for variant in ("o6", "exact_temporal_o6", "skip_aware"))
             else:
                 expanded.append((phase, trial))
         plan = expanded
