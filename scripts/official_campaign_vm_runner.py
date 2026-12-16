@@ -261,7 +261,7 @@ def write_trial(trial, campaign, repo_root, deadline, counters):
                     {"trial_id": trial_id, "case_id": case_id, "variant": variant,
                      **{k: record.get(k) for k in ("witness_artifact", "witness_sha256",
                          "independent_validation", "validator_exit_code", "validator_output")}})
-    if record.get("status") not in ("completed", "PROVEN_FEASIBLE", "PROVEN_INFEASIBLE", "SAT", "UNSAT", "UNKNOWN", "FEASIBLE", "INFEASIBLE") or record.get("timeout_reason"):
+    if record.get("status") not in ("completed", "PROVEN_FEASIBLE", "PROVEN_INFEASIBLE", "SAT", "UNSAT", "FEASIBLE", "INFEASIBLE") or record.get("timeout_reason"):
         _append_csv(campaign / "EXPERIMENT_FAILURE_LEDGER.csv",
                     ("trial_id", "phase", "case_id", "variant", "status", "exit_status",
                      "timeout_reason", "stderr"),
