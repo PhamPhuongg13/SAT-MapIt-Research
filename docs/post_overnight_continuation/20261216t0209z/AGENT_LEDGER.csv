@@ -1,0 +1,4 @@
+record_id,agent,model_or_tier,role,verified_task_or_status,evidence,limitation
+A1,Codex,gpt-6-luna / high,research agent routing recorded,"Continuation documentation, report and research task attribution from requested continuation record",../../overnight_optimization/20261215t165621z/FINAL_CHECKPOINT.md; ../../overnight_optimization/20261215t165621z/AGENT_UTILIZATION_REPORT.md,No per-task worker ledger or output hashes were present; this row does not claim runtime or individual task completion beyond this artifact set
+A2,Neon,Low (neon_low),orchestrator recorded,Orchestrator role only,../../overnight_optimization/20261215t165621z/AGENT_UTILIZATION_REPORT.md,No detailed usage log or task-level ledger
+A3,Devin,not recorded,disabled,0% utilization reported from disabled state,../../overnight_optimization/20261215t165621z/AGENT_UTILIZATION_REPORT.md,No separate runtime statistics; do not infer hidden execution
