@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "worktree_base_commit": "a95cb8237710920564c1be8def0c37279bbdd298",
+  "branch": "night/wp02",
+  "implementation": "src/cgra_b3p_phase_lifted.py",
+  "verification": {
+    "command": "/Users/vuphuongpham/Desktop/SAT-MapIt-Research/.venv/bin/python -m pytest -q tests/minimum_ii/test_night_b3p_phase_lifted.py",
+    "status": "PASS",
+    "passed": 4,
+    "failed": 0,
+    "fixed_ii_bounded_oracle_cases": 120,
+    "minimum_ii_a0_a1_bounded_oracle_cases": 64
+  },
+  "experiments": [
+    {"case": "SHA2 II=8 closure ON/OFF, 5 repeats", "status": "NOT_RUN_INPUTS_UNAVAILABLE"},
+    {"case": "near_star-24 II=5", "status": "NOT_RUN_INPUTS_UNAVAILABLE"},
+    {"case": "connected near_star-24 II=5", "status": "NOT_RUN_INPUTS_UNAVAILABLE"},
+    {"case": "7 author kernels", "status": "NOT_RUN_INPUTS_UNAVAILABLE"},
+    {"case": "scale_24", "status": "NOT_RUN_INPUTS_UNAVAILABLE"},
+    {"case": "long_preservation-24", "status": "NOT_RUN_INPUTS_UNAVAILABLE"},
+    {"case": "register_pressure", "status": "NOT_RUN_INPUTS_UNAVAILABLE"},
+    {"case": "hub-chain/multi-hub/shared-consumer/SCC and ID/edge permutations", "status": "NOT_RUN_INPUTS_UNAVAILABLE"},
+    {"case": "O6 frozen and O6+B baselines", "status": "NOT_RUN"}
+  ],
+  "unavailable_inputs": [
+    "/scratch/overnight_refs/b3_repro/b3_experiment/b3_probe.py",
+    "/scratch/overnight_refs/b3_repro/b3_experiment/results.json",
+    "/scratch/overnight_refs/b3_repro/b3_experiment/sha2_repeated.json",
+    "/scratch/overnight_refs/b3_repro/b3_experiment/diagnostics.json",
+    "/scratch/overnight_refs/b3_repro/b3_experiment/generalization.json"
+  ],
+  "limitations": [
+    "The O6 SAT solver API has no general wall-clock cancellation parameter; the B3 wrapper can check the deadline before fallback but cannot hard-stop an in-progress A0 fallback.",
+    "The requested experiment set and strict_ra_validator/stage6_validator campaign were not reproduced."
+  ]
+}
