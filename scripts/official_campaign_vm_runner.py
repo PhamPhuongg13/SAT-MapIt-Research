@@ -263,10 +263,11 @@ def _update_isolation_manifest(campaign, record):
         return
     manifest = json.loads(path.read_text())
     summary = manifest.setdefault("trial_isolation_status", {"trials": 0, "cpu0_applied": 0,
-                                                                "cgroup_8g_requested": 0})
+                                                                "cgroup_8g_requested": 0, "cgroup_8g_applied": 0})
     summary["trials"] += 1
     summary["cpu0_applied"] += record["isolation"]["cpu0_affinity"] == "applied"
-    summary["cgroup_8g_requested"] += record["isolation"]["cgroup_8g"] == "requested"
+    summary["cgroup_8g_requested"] += record["isolation"]["cgroup_8g"] in ("requested", "applied")
+    summary["cgroup_8g_applied"] = summary.get("cgroup_8g_applied", 0) + (record["isolation"]["cgroup_8g"] == "applied")
     manifest["isolation_status"] = "per-trial requests summarized; see raw JSONL for each trial"
     path.write_text(json.dumps(manifest, indent=2) + "\n")
 

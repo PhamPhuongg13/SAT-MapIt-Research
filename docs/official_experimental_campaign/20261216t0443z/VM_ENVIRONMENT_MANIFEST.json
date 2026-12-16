@@ -22,5 +22,20 @@
     "trials": 15,
     "cpu0_applied": 15,
     "cgroup_8g_requested": 0
+  },
+  "reconciled_campaign_isolation_from_raw_jsonl": {
+    "total_trials": 187,
+    "cpu0_applied": 187,
+    "cgroup_8g_applied": 187,
+    "cgroup_memory_peak_mib_non_null": 185,
+    "holdout_trials": 15,
+    "holdout_cgroup_8g_applied": 15,
+    "note": "Original manifest counter checked cgroup_8g == 'requested' instead of ('requested', 'applied') and was overwritten by the final 15-trial holdout phase; fixed in scripts/official_campaign_vm_runner.py."
+  },
+  "provenance_reconciliation": {
+    "benchmark_execution_commit_sha": "e270b152db74217e38e37c61386dcf8382931a7b",
+    "regression_commit_sha": "a4939765f023bff1c69df8c6eeb477e229b8eec5",
+    "src_diff_lines_vs_benchmark_sha": 0,
+    "dirty_worktree_cause": "In-tree campaign outputs (LINUX_REGRESSION_RESULTS.json, MATCHED_BENCHMARK_RAW.jsonl, witnesses/) written inside docs/official_experimental_campaign/20261216t0443z/ during VM execution."
   }
 }

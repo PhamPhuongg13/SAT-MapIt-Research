@@ -11,5 +11,5 @@ C09,"A single global Pareto winner is identified",PARTIALLY_SUPPORTED,"PARETO_FR
 C10,"Scalability is established beyond observed 24-node cases",DEFERRED,"MATCHED_BENCHMARK_RAW.jsonl; phase=scalability",Only two 24-node workloads; censored failures
 C11,"Original provenance identifies upstream SHA11 benchmark",REFUTED,"ORIGINAL_PROVENANCE.json",sha11_bench_exists=false
 C12,"Every UNKNOWN or SEARCH_LIMIT result is infeasible",REFUTED,"MATCHED_BENCHMARK_RAW.jsonl",These statuses do not certify UNSAT
-C13,"All holdout runs used requested 8 GiB cgroup",REFUTED,"VM_ENVIRONMENT_MANIFEST.json",cgroup_8g_requested=0 among 15 holdout trials
+C13,"All 187 campaign trials (including 15 holdout trials) ran under systemd-run --user MemoryMax=8G and taskset -c 0",PROVEN,"MATCHED_BENCHMARK_RAW.jsonl; VM_ENVIRONMENT_MANIFEST.json",187/187 cgroup_8g=applied and cpu0_affinity=applied (185/187 non-null cgroup_memory_peak_mib); legacy manifest counter fixed in scripts/official_campaign_vm_runner.py
 C14,"Linux full regression passed cleanly",REFUTED,"LINUX_REGRESSION_RESULTS.json",10 failures; 1287 passed; separate from VM witness validation
