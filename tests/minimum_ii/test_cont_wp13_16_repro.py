@@ -85,9 +85,8 @@ def test_repro_runner_executes_real_o6_solver(tmp_path):
         f"open({str(witness_path)!r}, 'w').write(json.dumps({{'ii': r['minimum_ii']}})); "
         "print(json.dumps({'inner_time_seconds': 0.001, 'independent_validation': r['status'] == 'PROVEN_FEASIBLE'}))"
     )
-    record = run([sys.executable, "-c", code], input_path=input_path, architecture="2x2-torus",
-                 register_count=2, ii=1, seed=1, witness_artifact=witness_path)
+    record = run([sys.executable, "-c", code], input_path=input_path, architecture="2x2-torus", ii=1, seed=1)
     assert record["exit_status"] == 0
-    assert record["timeout_class"] is None
+    assert record["timeout_class"] == "none"
     assert record["independent_validation"] is True
     assert witness_path.is_file()
