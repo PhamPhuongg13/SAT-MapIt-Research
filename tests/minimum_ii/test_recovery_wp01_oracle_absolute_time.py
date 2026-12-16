@@ -43,6 +43,19 @@ def test_disconnected_component_shifts_preserve_joint_feasibility():
         )
 
 
+def test_disconnected_live_ranges_share_interference_graph():
+    # The two edge components are disjoint, but their live ranges share PE 0
+    # and overlap; independent II shifts must preserve the same coloring result.
+    nodes = (0, 1, 2, 3)
+    edges = ((0, 1, 0), (2, 3, 0))
+    mapping = {0: (0, 0), 1: (0, 2), 2: (0, 1), 3: (0, 3)}
+    assert register_feasible(edges, 4, mapping, 1) is False
+    assert register_feasible(edges, 4, mapping, 2) is True
+    shifted = {**mapping, 2: (0, 5), 3: (0, 7)}
+    assert register_feasible(edges, 4, shifted, 1) is False
+    assert register_feasible(edges, 4, shifted, 2) is True
+
+
 def test_search_budget_reports_unresolved_not_unsat():
     nodes, edges, links = (0, 1, 2), (), {0: set()}
     assert placement_witness(nodes, edges, links, 3, search_budget=1) == BOUNDED_UNRESOLVED
