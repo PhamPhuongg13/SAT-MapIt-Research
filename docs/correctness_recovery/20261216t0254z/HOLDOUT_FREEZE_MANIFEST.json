@@ -1,0 +1,126 @@
+{
+  "cases": [
+    {
+      "canonical_fingerprint": "3a0b91f7a5743310b953cc54a9e751b65cf837fc5447aa909da300a55ef9c260",
+      "case_id": "sparse_recurrence-64",
+      "input_sha256": "f92075ac9a10de07dbf21eb82f2a1b52fd6fa4d0a80b27e7e6a5f4a12ce84475"
+    },
+    {
+      "canonical_fingerprint": "791a6b48196b4a7fbdbd83ea3483824468689a2ee54f80238fc9d3bc82768b48",
+      "case_id": "sparse_recurrence-128",
+      "input_sha256": "faa319ab7dae2d05fd1cb76f7a860f239b0c0ac1234b3513d7afe06d08029d31"
+    },
+    {
+      "canonical_fingerprint": "040f4de3d5553f740133043e34f816946e517cf54e6745b59581be9b2ebba7ab",
+      "case_id": "dense_dependency-64",
+      "input_sha256": "67eeca6bae9115bace67782067452a3b4505a746ddc8b156ebecca00e6665712"
+    },
+    {
+      "canonical_fingerprint": "abfa6a54c660807d898732628de59335eb43a197c3eae0a80bcba373c637b2bb",
+      "case_id": "dense_dependency-96",
+      "input_sha256": "95047f83b38fc11cf90a24a8376ccf8da1c8e151723459e4c5fec402e131bbcc"
+    },
+    {
+      "canonical_fingerprint": "43a0098df059987f12768302d91c3bbd1c4fa4c9d7ce455739e564ab70526878",
+      "case_id": "dense_dependency-128",
+      "input_sha256": "2b2f0e6083cb1ea321790bee339d37a742da4c780a9e3f5aa6a6ccbee1ba3730"
+    },
+    {
+      "canonical_fingerprint": "d8d23ca74c36f3c84e8ca3a49257eea423a0ba57e004acfbf0ebf1c3b9ae568c",
+      "case_id": "high_fanout-64",
+      "input_sha256": "4ae2aa3f98dd60d7e540fcdeda161eb908939b2f85c3e201373bc8127208b60a"
+    },
+    {
+      "canonical_fingerprint": "330cef9654f9ce367bd355bcdb658a233f70f4044894a92d10bad0d617a1f80d",
+      "case_id": "high_fanout-96",
+      "input_sha256": "dd06562d4f4a95f27da7a07ff787d9f32b4bc4717e60d757d1d81a8f091711d5"
+    },
+    {
+      "canonical_fingerprint": "b2ed4bfd67982a05dfb54363d2f3e19c6da7a74cf0a4dbb265c511a6aded8856",
+      "case_id": "long_preservation-16",
+      "input_sha256": "081a1f005bd1a2363f88774486d3e8d23bdefd0867e5a8af1e30ecf08c4bce84"
+    },
+    {
+      "canonical_fingerprint": "1eba84267c54fa01a4adf81944d803f4e35969dc2ce3a290d94c59cba150012c",
+      "case_id": "long_preservation-32",
+      "input_sha256": "76ef8d8cc871a2512f03b9e69436b7422eb967fceb36ddfdb083dae2fcaaa8a7"
+    },
+    {
+      "canonical_fingerprint": "9c2d9080ae8eec8fbae703d8e9e9389a2ba24263634f88522a949f099c106cc0",
+      "case_id": "long_preservation-64",
+      "input_sha256": "8fbebf986bb32c02532c4e96e11e71fe5fc9dbed9074808f76e9e1b1972151e3"
+    },
+    {
+      "canonical_fingerprint": "da29292f13d4fd25308efb425ec7e93003d0ed2523cc290074a1e85a3fc2d22e",
+      "case_id": "resource_saturation-16",
+      "input_sha256": "68846c9dfe646692acc70f33359551ab4653ba33126129a07eb50a1a2d28b3da"
+    },
+    {
+      "canonical_fingerprint": "cff4701eb52a973194ea14a8fde3516c3458ef8a24fa4d44d6aa8c9a76780f47",
+      "case_id": "resource_saturation-64",
+      "input_sha256": "78ed369a5e91b3f7b7dcfc331c22b56f8a91a265868b207a24bd2885e46ccb4e"
+    },
+    {
+      "canonical_fingerprint": "1dbea8621d80a20c8bceb4ac5072b47d8d1e34ae8bd5a1d1c362bb500d4c02c9",
+      "case_id": "register_pressure_stress-32",
+      "input_sha256": "15e55ca60ed631d6249caac38bd3b8fd023dc46ba868d3eebbc935b00662a828"
+    },
+    {
+      "canonical_fingerprint": "ff616aae20266ed90091b62af9f4bc3c10ba15530320eae5d322e4c88bb7b4f9",
+      "case_id": "register_pressure_stress-48",
+      "input_sha256": "c369fc75bc64d13981165619415018799283b4a08ffabfed24c5424bf52c7c5d"
+    },
+    {
+      "canonical_fingerprint": "7d863af97406283e9d38fcaaa2646f9c0bbe3a2d4dc7c7c537519605f968e716",
+      "case_id": "register_pressure_stress-64",
+      "input_sha256": "a4ee04114234a4cb7ea9b3df7eb829df1e7b76a9f0414c32d14996c636e0e821"
+    },
+    {
+      "canonical_fingerprint": "04c7c0245afeb1de881ab060d037e8dba6c1672ea4411a182eca490a3ecedac5",
+      "case_id": "register_pressure_stress-128",
+      "input_sha256": "e6a94d8976da3db2af4a31f94b7e01ff5b2536942fbc54c1aa351c7b158c3a31"
+    },
+    {
+      "canonical_fingerprint": "50cd56759f21bc4df6736b66fd90760e5326091ca31e03bfc5e0e74cc6c0a410",
+      "case_id": "topology_constrained_placement-48",
+      "input_sha256": "482d191b348df8fdb08c6bb2ad86792fa2cfb2d130a76b1c0fe57d483524282d"
+    },
+    {
+      "canonical_fingerprint": "838b8d866f2731e4b67dec351fc20da0771da258e6c201de2e0a6658bdb0f18f",
+      "case_id": "dependent_planted_feasible-16",
+      "input_sha256": "fa2107fab55d311a38301e992bf41b1c685607c51c5d46cdcdc5e5658cab49df"
+    },
+    {
+      "canonical_fingerprint": "d0dc34d14eca449831550e4c992095fa88395ae07296b9db35ffd44e73f20b67",
+      "case_id": "dependent_planted_feasible-48",
+      "input_sha256": "61007c8ebcc15a69c714bf9c00f4a8ce31ea61e224650387eb0fd514791ac7f3"
+    },
+    {
+      "canonical_fingerprint": "dea581ec93d64b2bbb967f790581c65622175e5fa4fc00c78e5f8564b4496b38",
+      "case_id": "dependent_planted_feasible-128",
+      "input_sha256": "7f1ce5f1b6bffc935ee99009c2d2187ff312b8fafc7143cebc5f07360dbf4b58"
+    },
+    {
+      "canonical_fingerprint": "34e34d004c1f9fbefb0ba3a1ed918128c3aa0f9c3b574ad59060fda8486c2f3d",
+      "case_id": "tight_lb_unsat_candidate-128",
+      "input_sha256": "d416837c53b23b8a59b7e0273fd6b700426e99a87ff401c11d2182d69e47854d"
+    },
+    {
+      "canonical_fingerprint": "e42ec25038dccc289e46601169d9a82d85729e67764798ab6b4b485dd2cdfc15",
+      "case_id": "mixed_architecture-16",
+      "input_sha256": "5ac74910f412a5d2e165c01ea506e4bc278efd568b78e090d620b9c793ca4206"
+    },
+    {
+      "canonical_fingerprint": "caf81b9ec42e7e0130abeabd21cd9bf81ddc8a36411e9d8abbee723ecc766dd6",
+      "case_id": "mixed_architecture-96",
+      "input_sha256": "87eaf3158022c06c80d22a6a6b2d31af8fa41468d21bc2c52872acfc1c80ca41"
+    }
+  ],
+  "freeze_policy": "Do not tune or select against holdout outcomes; changes require a new versioned freeze manifest.",
+  "frozen_at_utc": "2026-12-16",
+  "holdout_case_count": 23,
+  "holdout_sha256": "ff8346e8b7edd6be483d6cb0ace5362d619fa5f8a22e51a97bde856ff12d0592",
+  "pinned_base_sha": "f4bf7152a76d8b443bbeff2317b5ced824acd751",
+  "schema_version": 1,
+  "source_manifest": "CHALLENGE_SET_MANIFEST_V3.json"
+}
