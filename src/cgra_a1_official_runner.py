@@ -194,19 +194,20 @@ def _worker(args):
         else:
             # Non-4x4 or custom topology: invoke independent strict_ra_validator + stage6_validator functions directly.
             val_script = (
-                "import json, sys; from pathlib import Path; "
-                "sys.path.insert(0, str(Path(sys.argv[1]))); sys.path.insert(0, str(Path(sys.argv[2]))); "
-                "import strict_ra_validator as srv, stage6_validator as s6v; "
-                "spec = json.loads(Path(sys.argv[3]).read_text()); "
-                "links = {int(k): set(v) for k, v in spec['links'].items()}; "
+                "import json, sys; from pathlib import Path\n"
+                "sys.path.insert(0, str(Path(sys.argv[1]))); sys.path.insert(0, str(Path(sys.argv[2])))\n"
+                "import strict_ra_validator as srv, stage6_validator as s6v\n"
+                "spec = json.loads(Path(sys.argv[3]).read_text())\n"
+                "links = {int(k): set(v) for k, v in spec['links'].items()}\n"
                 "prob = srv.ProblemSpec(nodes=tuple(spec['nodes']), edges=tuple(tuple(e) for e in spec['edges']), "
                 "livein_nodes=frozenset(), liveout_nodes=frozenset(), livein_edges=frozenset(), liveout_edges=frozenset(), "
-                "constants=frozenset(), links=links); "
-                "wit = json.loads(Path(sys.argv[4]).read_text()); "
-                "ii, mapping = srv.validate_abstract_placement(prob, wit, max_ii=int(sys.argv[5])); "
-                "res = {'status': 'VALID_PRE_RA_WITNESS', 'ii': ii}; "
-                "if sys.argv[6] == 'A1': res = {'status': 'VALID_M_ABSTRACT_RA_WITNESS', 'ii': ii, **s6v.validate_m_abstract_ra(prob, ii, mapping, wit, int(sys.argv[7]))}; "
-                "print(json.dumps(res, sort_keys=True))"
+                "constants=frozenset(), links=links)\n"
+                "wit = json.loads(Path(sys.argv[4]).read_text())\n"
+                "ii, mapping = srv.validate_abstract_placement(prob, wit, max_ii=int(sys.argv[5]))\n"
+                "res = {'status': 'VALID_PRE_RA_WITNESS', 'ii': ii}\n"
+                "if sys.argv[6] == 'A1':\n"
+                "    res = {'status': 'VALID_M_ABSTRACT_RA_WITNESS', 'ii': ii, **s6v.validate_m_abstract_ra(prob, ii, mapping, wit, int(sys.argv[7]))}\n"
+                "print(json.dumps(res, sort_keys=True))\n"
             )
             spec_path = output_dir / "stage6_problem.json"
             spec_path.write_text(json.dumps({"nodes": nodes, "edges": [list(e) for e in edges],
