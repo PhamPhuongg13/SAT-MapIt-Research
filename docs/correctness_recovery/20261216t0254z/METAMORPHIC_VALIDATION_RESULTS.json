@@ -1,0 +1,296 @@
+{
+  "all_passed": true,
+  "execution_sha": "f4bf7152a76d8b443bbeff2317b5ced824acd751",
+  "invariant_check_count": 48,
+  "invariants": [
+    {
+      "graph_id": "g000",
+      "invariant": "node_relabeling",
+      "model": "A0",
+      "passed": true
+    },
+    {
+      "graph_id": "g000",
+      "invariant": "dependency_order_permutation",
+      "model": "A0",
+      "passed": true
+    },
+    {
+      "graph_id": "g000",
+      "invariant": "topology_automorphism",
+      "model": "A0",
+      "passed": true
+    },
+    {
+      "graph_id": "g000",
+      "invariant": "global_time_translation",
+      "model": "A0",
+      "passed": true
+    },
+    {
+      "graph_id": "g000",
+      "invariant": "node_relabeling",
+      "model": "A1",
+      "passed": true
+    },
+    {
+      "graph_id": "g000",
+      "invariant": "dependency_order_permutation",
+      "model": "A1",
+      "passed": true
+    },
+    {
+      "graph_id": "g000",
+      "invariant": "topology_automorphism",
+      "model": "A1",
+      "passed": true
+    },
+    {
+      "graph_id": "g000",
+      "invariant": "global_time_translation",
+      "model": "A1",
+      "passed": true
+    },
+    {
+      "graph_id": "g001",
+      "invariant": "node_relabeling",
+      "model": "A0",
+      "passed": true
+    },
+    {
+      "graph_id": "g001",
+      "invariant": "dependency_order_permutation",
+      "model": "A0",
+      "passed": true
+    },
+    {
+      "graph_id": "g001",
+      "invariant": "topology_automorphism",
+      "model": "A0",
+      "passed": true
+    },
+    {
+      "graph_id": "g001",
+      "invariant": "global_time_translation",
+      "model": "A0",
+      "passed": true
+    },
+    {
+      "graph_id": "g001",
+      "invariant": "node_relabeling",
+      "model": "A1",
+      "passed": true
+    },
+    {
+      "graph_id": "g001",
+      "invariant": "dependency_order_permutation",
+      "model": "A1",
+      "passed": true
+    },
+    {
+      "graph_id": "g001",
+      "invariant": "topology_automorphism",
+      "model": "A1",
+      "passed": true
+    },
+    {
+      "graph_id": "g001",
+      "invariant": "global_time_translation",
+      "model": "A1",
+      "passed": true
+    },
+    {
+      "graph_id": "g002",
+      "invariant": "node_relabeling",
+      "model": "A0",
+      "passed": true
+    },
+    {
+      "graph_id": "g002",
+      "invariant": "dependency_order_permutation",
+      "model": "A0",
+      "passed": true
+    },
+    {
+      "graph_id": "g002",
+      "invariant": "topology_automorphism",
+      "model": "A0",
+      "passed": true
+    },
+    {
+      "graph_id": "g002",
+      "invariant": "global_time_translation",
+      "model": "A0",
+      "passed": true
+    },
+    {
+      "graph_id": "g002",
+      "invariant": "node_relabeling",
+      "model": "A1",
+      "passed": true
+    },
+    {
+      "graph_id": "g002",
+      "invariant": "dependency_order_permutation",
+      "model": "A1",
+      "passed": true
+    },
+    {
+      "graph_id": "g002",
+      "invariant": "topology_automorphism",
+      "model": "A1",
+      "passed": true
+    },
+    {
+      "graph_id": "g002",
+      "invariant": "global_time_translation",
+      "model": "A1",
+      "passed": true
+    },
+    {
+      "graph_id": "g003",
+      "invariant": "node_relabeling",
+      "model": "A0",
+      "passed": true
+    },
+    {
+      "graph_id": "g003",
+      "invariant": "dependency_order_permutation",
+      "model": "A0",
+      "passed": true
+    },
+    {
+      "graph_id": "g003",
+      "invariant": "topology_automorphism",
+      "model": "A0",
+      "passed": true
+    },
+    {
+      "graph_id": "g003",
+      "invariant": "global_time_translation",
+      "model": "A0",
+      "passed": true
+    },
+    {
+      "graph_id": "g003",
+      "invariant": "node_relabeling",
+      "model": "A1",
+      "passed": true
+    },
+    {
+      "graph_id": "g003",
+      "invariant": "dependency_order_permutation",
+      "model": "A1",
+      "passed": true
+    },
+    {
+      "graph_id": "g003",
+      "invariant": "topology_automorphism",
+      "model": "A1",
+      "passed": true
+    },
+    {
+      "graph_id": "g003",
+      "invariant": "global_time_translation",
+      "model": "A1",
+      "passed": true
+    },
+    {
+      "graph_id": "g004",
+      "invariant": "node_relabeling",
+      "model": "A0",
+      "passed": true
+    },
+    {
+      "graph_id": "g004",
+      "invariant": "dependency_order_permutation",
+      "model": "A0",
+      "passed": true
+    },
+    {
+      "graph_id": "g004",
+      "invariant": "topology_automorphism",
+      "model": "A0",
+      "passed": true
+    },
+    {
+      "graph_id": "g004",
+      "invariant": "global_time_translation",
+      "model": "A0",
+      "passed": true
+    },
+    {
+      "graph_id": "g004",
+      "invariant": "node_relabeling",
+      "model": "A1",
+      "passed": true
+    },
+    {
+      "graph_id": "g004",
+      "invariant": "dependency_order_permutation",
+      "model": "A1",
+      "passed": true
+    },
+    {
+      "graph_id": "g004",
+      "invariant": "topology_automorphism",
+      "model": "A1",
+      "passed": true
+    },
+    {
+      "graph_id": "g004",
+      "invariant": "global_time_translation",
+      "model": "A1",
+      "passed": true
+    },
+    {
+      "graph_id": "g005",
+      "invariant": "node_relabeling",
+      "model": "A0",
+      "passed": true
+    },
+    {
+      "graph_id": "g005",
+      "invariant": "dependency_order_permutation",
+      "model": "A0",
+      "passed": true
+    },
+    {
+      "graph_id": "g005",
+      "invariant": "topology_automorphism",
+      "model": "A0",
+      "passed": true
+    },
+    {
+      "graph_id": "g005",
+      "invariant": "global_time_translation",
+      "model": "A0",
+      "passed": true
+    },
+    {
+      "graph_id": "g005",
+      "invariant": "node_relabeling",
+      "model": "A1",
+      "passed": true
+    },
+    {
+      "graph_id": "g005",
+      "invariant": "dependency_order_permutation",
+      "model": "A1",
+      "passed": true
+    },
+    {
+      "graph_id": "g005",
+      "invariant": "topology_automorphism",
+      "model": "A1",
+      "passed": true
+    },
+    {
+      "graph_id": "g005",
+      "invariant": "global_time_translation",
+      "model": "A1",
+      "passed": true
+    }
+  ],
+  "unique_graph_count": 100
+}
