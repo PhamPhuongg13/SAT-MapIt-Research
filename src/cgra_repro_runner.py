@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from datetime import datetime, timezone
 import argparse
 import hashlib
 import importlib.metadata
@@ -9,11 +10,13 @@ import json
 import os
 from pathlib import Path
 import platform
+import shutil
 import signal
 import subprocess
 import sys
 import threading
 import time
+import uuid
 
 
 RSS_SAMPLING_INTERVAL_SECONDS = 0.05
@@ -75,15 +78,55 @@ def _tree_rss_bytes(pgid):
         return None
 
 
-def _cgroup_peak_bytes(pid):
-    """Read the worker cgroup's peak counter when the host exposes cgroup v2."""
+def _cgroup_info(pid):
+    """Read cgroup v2 path, memory.peak, and memory.max for pid when exposed."""
     try:
         line = next(line for line in Path(f"/proc/{pid}/cgroup").read_text().splitlines()
                     if line.startswith("0::"))
-        counter = Path("/sys/fs/cgroup") / line[3:].lstrip("/") / "memory.peak"
-        return int(counter.read_text().strip())
+        cgroup_path = line[3:].strip()
+        cg_dir = Path("/sys/fs/cgroup") / cgroup_path.lstrip("/")
+        peak_raw = (cg_dir / "memory.peak").read_text().strip()
+        peak_bytes = int(peak_raw) if peak_raw.isdigit() else None
+        max_bytes = None
+        try:
+            max_raw = (cg_dir / "memory.max").read_text().strip()
+            max_bytes = "max" if max_raw == "max" else (int(max_raw) if max_raw.isdigit() else max_raw)
+        except OSError:
+            pass
+        return {
+            "cgroup_path": cgroup_path,
+            "memory_peak_bytes": peak_bytes,
+            "memory_max_bytes": max_bytes,
+        }
     except (OSError, ValueError, StopIteration):
         return None
+
+
+_SYSTEMD_USER_SCOPE_OK = None
+
+
+def _systemd_scope_prefix(unit_name):
+    """Return systemd-run --user --scope prefix on Linux when functional."""
+    global _SYSTEMD_USER_SCOPE_OK
+    if not sys.platform.startswith("linux"):
+        return None
+    if shutil.which("systemd-run") is None:
+        return None
+    if _SYSTEMD_USER_SCOPE_OK is None:
+        try:
+            probe = subprocess.run(
+                ["systemd-run", "--user", "--scope", "-q", "--", "true"],
+                capture_output=True, text=True, timeout=5.0,
+            )
+            _SYSTEMD_USER_SCOPE_OK = (probe.returncode == 0)
+        except (OSError, subprocess.SubprocessError):
+            _SYSTEMD_USER_SCOPE_OK = False
+    if not _SYSTEMD_USER_SCOPE_OK:
+        return None
+    return [
+        "systemd-run", "--user", "--scope", "-q",
+        f"--unit={unit_name}", "-p", "MemoryAccounting=yes", "--",
+    ]
 
 
 def _kill_process_group(proc):
@@ -116,13 +159,22 @@ def run(command, *, input_path, architecture, ii=None, initiation_interval=None,
         initiation_interval = ii  # v1 caller compatibility
     started = time.perf_counter()
     input_sha256 = hashlib.sha256(input_path.read_bytes()).hexdigest()
-    proc = subprocess.Popen(command, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+    unit_name = f"satmapit-trial-{os.getpid()}-{uuid.uuid4().hex[:10]}"
+    scope_prefix = _systemd_scope_prefix(unit_name)
+    launch_cmd = (scope_prefix + command) if scope_prefix else command
+    expected_identity = f"{unit_name}.scope" if scope_prefix else None
+    proc = subprocess.Popen(launch_cmd, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
                             text=True, start_new_session=True)
-    worker_sampled_rss = worker_last_rss = worker_peak_rss = tree_peak_rss = cgroup_peak = None
+    worker_sampled_rss = worker_last_rss = worker_peak_rss = tree_peak_rss = None
+    cgroup_peak = cgroup_path = cgroup_memory_max = cgroup_peak_ts = None
+    cgroup_isolated = False
+    cgroup_membership_verified = False
     finished = threading.Event()
 
     def sample_rss():
-        nonlocal worker_sampled_rss, worker_last_rss, worker_peak_rss, tree_peak_rss, cgroup_peak
+        nonlocal worker_sampled_rss, worker_last_rss, worker_peak_rss, tree_peak_rss
+        nonlocal cgroup_peak, cgroup_path, cgroup_memory_max, cgroup_peak_ts
+        nonlocal cgroup_isolated, cgroup_membership_verified
         while not finished.is_set():
             worker_rss, worker_hwm = _rss_metrics(proc.pid)
             if worker_rss is not None:
@@ -133,9 +185,17 @@ def run(command, *, input_path, architecture, ii=None, initiation_interval=None,
             tree_rss = _tree_rss_bytes(proc.pid)
             if tree_rss is not None:
                 tree_peak_rss = max(tree_peak_rss or 0, tree_rss)
-            group_peak = _cgroup_peak_bytes(proc.pid)
-            if group_peak is not None:
-                cgroup_peak = max(cgroup_peak or 0, group_peak)
+            cg = _cgroup_info(proc.pid)
+            if cg is not None:
+                cgroup_path = cg["cgroup_path"]
+                if cg["memory_max_bytes"] is not None:
+                    cgroup_memory_max = cg["memory_max_bytes"]
+                if expected_identity and expected_identity in cgroup_path:
+                    cgroup_isolated = True
+                    cgroup_membership_verified = True
+                    if cg["memory_peak_bytes"] is not None:
+                        cgroup_peak = max(cgroup_peak or 0, cg["memory_peak_bytes"])
+                        cgroup_peak_ts = datetime.now(timezone.utc).isoformat()
             finished.wait(RSS_SAMPLING_INTERVAL_SECONDS)
 
     sampler = threading.Thread(target=sample_rss, daemon=True)
@@ -183,10 +243,19 @@ def run(command, *, input_path, architecture, ii=None, initiation_interval=None,
         "wall_time_seconds": wall, "inner_time_seconds": payload.get("inner_time_seconds"),
         "worker_sampled_rss_bytes": worker_sampled_rss,
         "worker_last_rss_bytes": worker_last_rss,
-        "worker_peak_rss_bytes": worker_peak_rss, "process_tree_peak_bytes": tree_peak_rss,
+        "worker_peak_rss_bytes": worker_peak_rss,
+        "worker_vmhwm_bytes": worker_peak_rss,
+        "process_tree_peak_bytes": tree_peak_rss,
         "python_alloc_peak_bytes": payload.get("python_alloc_peak_bytes"),
         "rss_sampling_interval_seconds": RSS_SAMPLING_INTERVAL_SECONDS,
-        "cgroup_peak_bytes": cgroup_peak, "exit_status": proc.returncode,
+        "cgroup_isolated": cgroup_isolated,
+        "cgroup_path": cgroup_path,
+        "cgroup_identity": expected_identity if cgroup_isolated else None,
+        "cgroup_memory_max_bytes": cgroup_memory_max,
+        "cgroup_worker_membership_verified": cgroup_membership_verified,
+        "cgroup_peak_bytes": cgroup_peak if (cgroup_isolated and cgroup_membership_verified) else None,
+        "cgroup_peak_timestamp_utc": cgroup_peak_ts,
+        "exit_status": proc.returncode,
         "timeout_class": "wall" if timeout_reason else "none", "timeout_reason": timeout_reason,
         "witness_artifact": payload.get("witness_artifact"),
         "witness_sha256": payload.get("witness_sha256"),

@@ -1,0 +1,8 @@
+{
+  "source_results": "docs/wp31_research_campaign/20261217t1025z/results_wp36_linux.json",
+  "total_trials": 250,
+  "consecutive_non_decreasing_cgroup_peaks": 249,
+  "cgroup_memory_peak_mib_status": "SHARED_CGROUP_NON_ISOLATED_INVALID",
+  "worker_peak_rss_mib_status": "VALID_PER_PROCESS_VMHWM",
+  "note": "WP36 ran without per-trial cgroup isolation; shared cgroup memory.peak monotonically accumulated across trials. Per-process worker_peak_rss_mib (Linux VmHWM) remains valid."
+}
