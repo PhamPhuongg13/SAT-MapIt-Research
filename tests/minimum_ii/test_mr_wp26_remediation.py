@@ -148,3 +148,29 @@ def test_pairwise_twin_encoding_matches_oracle_on_ten_cases():
                                        twin_encoding="pairwise"),
         )
         assert result.get("minimum_ii") == expected, (nodes, edges, expected, result)
+
+
+def test_profile_wp16_causal_stops_on_ra_unresolved_and_excludes_from_unsat(monkeypatch):
+    from scripts import profile_wp16_causal as prof
+
+    nodes, edges, links = [0, 1], [(0, 1, 0)], {0: {1}, 1: {0}}
+    for ra_status, expected_status in (("TIMEOUT", "RA_TIMEOUT"), ("UNKNOWN", "RA_UNKNOWN")):
+        monkeypatch.setattr(
+            prof,
+            "register_allocation",
+            lambda *args, _s=ra_status, **kwargs: {
+                "proven_feasible": False,
+                "proven_infeasible": False,
+                "status": _s,
+            },
+        )
+        rows = prof.profile_variant_per_ii(nodes, edges, links, max_ii=4)
+        assert len(rows) == 1
+        assert rows[0]["ii"] == 1
+        assert rows[0]["status"] == expected_status
+        unsat_s = sum(
+            r["total_s"]
+            for r in rows
+            if r["status"] in ("LB_UNSAT", "PRUNE_UNSAT", "HALL_UNSAT", "UNSAT")
+        )
+        assert unsat_s == 0.0

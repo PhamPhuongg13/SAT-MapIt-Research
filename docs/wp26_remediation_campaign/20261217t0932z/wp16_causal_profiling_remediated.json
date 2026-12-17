@@ -1,0 +1,1084 @@
+{
+  "near_star-24": {
+    "o6_total_s": 4.2081,
+    "o6_lower_ii_unsat_s": 0.0089,
+    "o6_lower_ii_pct": 0.21,
+    "o6_sb_twin_total_s": 0.181,
+    "o6_end_status": "TIMEOUT",
+    "o6_end_ii": 4,
+    "sb_end_status": "SAT_RA_FEASIBLE",
+    "sb_end_ii": 5,
+    "o6_per_ii": [
+      {
+        "ii": 1,
+        "stage": "hall_check",
+        "status": "HALL_UNSAT",
+        "total_s": 0.00165
+      },
+      {
+        "ii": 2,
+        "stage": "hall_check",
+        "status": "HALL_UNSAT",
+        "total_s": 0.00299
+      },
+      {
+        "ii": 3,
+        "stage": "hall_check",
+        "status": "HALL_UNSAT",
+        "total_s": 0.00423
+      },
+      {
+        "ii": 4,
+        "status": "TIMEOUT",
+        "vars": 2567,
+        "clauses": 144731,
+        "twin_sb_clauses": 0,
+        "pre_s": 0.00542,
+        "cnf_s": 0.01902,
+        "sat_s": 4.14326,
+        "ra_s": 0.0,
+        "sat_calls": 1,
+        "ra_rejects": 0,
+        "total_s": 4.19918
+      }
+    ],
+    "o6_sb_twin_per_ii": [
+      {
+        "ii": 1,
+        "stage": "hall_check",
+        "status": "HALL_UNSAT",
+        "total_s": 0.00159
+      },
+      {
+        "ii": 2,
+        "stage": "hall_check",
+        "status": "HALL_UNSAT",
+        "total_s": 0.00283
+      },
+      {
+        "ii": 3,
+        "stage": "hall_check",
+        "status": "HALL_UNSAT",
+        "total_s": 0.00435
+      },
+      {
+        "ii": 4,
+        "status": "UNSAT",
+        "vars": 2615,
+        "clauses": 145163,
+        "twin_sb_clauses": 432,
+        "pre_s": 0.00535,
+        "cnf_s": 0.02511,
+        "sat_s": 0.00055,
+        "ra_s": 0.0,
+        "sat_calls": 1,
+        "ra_rejects": 0,
+        "total_s": 0.06276
+      },
+      {
+        "ii": 5,
+        "status": "SAT_RA_FEASIBLE",
+        "vars": 3357,
+        "clauses": 241264,
+        "twin_sb_clauses": 752,
+        "pre_s": 0.00743,
+        "cnf_s": 0.04862,
+        "sat_s": 0.00133,
+        "ra_s": 8e-05,
+        "sat_calls": 1,
+        "ra_rejects": 0,
+        "total_s": 0.10947
+      }
+    ]
+  },
+  "high_fanout-24": {
+    "o6_total_s": 5.5638,
+    "o6_lower_ii_unsat_s": 1.4768,
+    "o6_lower_ii_pct": 26.54,
+    "o6_sb_twin_total_s": 1.8994,
+    "o6_end_status": "TIMEOUT",
+    "o6_end_ii": 3,
+    "sb_end_status": "SAT_RA_FEASIBLE",
+    "sb_end_ii": 6,
+    "o6_per_ii": [
+      {
+        "ii": 1,
+        "status": "UNSAT",
+        "vars": 1728,
+        "clauses": 27636,
+        "twin_sb_clauses": 0,
+        "pre_s": 0.00232,
+        "cnf_s": 0.00627,
+        "sat_s": 0.00525,
+        "ra_s": 0.0,
+        "sat_calls": 1,
+        "ra_rejects": 0,
+        "total_s": 0.02022
+      },
+      {
+        "ii": 2,
+        "status": "UNSAT",
+        "vars": 2615,
+        "clauses": 85182,
+        "twin_sb_clauses": 0,
+        "pre_s": 0.00353,
+        "cnf_s": 0.01435,
+        "sat_s": 1.41957,
+        "ra_s": 0.0,
+        "sat_calls": 1,
+        "ra_rejects": 0,
+        "total_s": 1.45656
+      },
+      {
+        "ii": 3,
+        "status": "TIMEOUT",
+        "vars": 3502,
+        "clauses": 172559,
+        "twin_sb_clauses": 0,
+        "pre_s": 0.00519,
+        "cnf_s": 0.03489,
+        "sat_s": 4.00891,
+        "ra_s": 0.0,
+        "sat_calls": 1,
+        "ra_rejects": 0,
+        "total_s": 4.08698
+      }
+    ],
+    "o6_sb_twin_per_ii": [
+      {
+        "ii": 1,
+        "status": "UNSAT",
+        "vars": 2036,
+        "clauses": 29330,
+        "twin_sb_clauses": 1694,
+        "pre_s": 0.00232,
+        "cnf_s": 0.00633,
+        "sat_s": 0.00044,
+        "ra_s": 0.0,
+        "sat_calls": 1,
+        "ra_rejects": 0,
+        "total_s": 0.01605
+      },
+      {
+        "ii": 2,
+        "status": "UNSAT",
+        "vars": 3715,
+        "clauses": 90044,
+        "twin_sb_clauses": 4862,
+        "pre_s": 0.00382,
+        "cnf_s": 0.01519,
+        "sat_s": 0.01209,
+        "ra_s": 0.0,
+        "sat_calls": 1,
+        "ra_rejects": 0,
+        "total_s": 0.05167
+      },
+      {
+        "ii": 3,
+        "status": "UNSAT",
+        "vars": 5394,
+        "clauses": 180589,
+        "twin_sb_clauses": 8030,
+        "pre_s": 0.0057,
+        "cnf_s": 0.03738,
+        "sat_s": 0.07493,
+        "ra_s": 0.0,
+        "sat_calls": 1,
+        "ra_rejects": 0,
+        "total_s": 0.16013
+      },
+      {
+        "ii": 4,
+        "status": "UNSAT",
+        "vars": 7073,
+        "clauses": 300942,
+        "twin_sb_clauses": 11198,
+        "pre_s": 0.0068,
+        "cnf_s": 0.05972,
+        "sat_s": 0.25021,
+        "ra_s": 0.0,
+        "sat_calls": 1,
+        "ra_rejects": 0,
+        "total_s": 0.38547
+      },
+      {
+        "ii": 5,
+        "status": "UNSAT",
+        "vars": 8752,
+        "clauses": 451103,
+        "twin_sb_clauses": 14366,
+        "pre_s": 0.00815,
+        "cnf_s": 0.10897,
+        "sat_s": 0.58227,
+        "ra_s": 0.0,
+        "sat_calls": 1,
+        "ra_rejects": 0,
+        "total_s": 0.79836
+      },
+      {
+        "ii": 6,
+        "status": "SAT_RA_FEASIBLE",
+        "vars": 10431,
+        "clauses": 631072,
+        "twin_sb_clauses": 17534,
+        "pre_s": 0.00857,
+        "cnf_s": 0.14519,
+        "sat_s": 0.19738,
+        "ra_s": 6e-05,
+        "sat_calls": 1,
+        "ra_rejects": 0,
+        "total_s": 0.48768
+      }
+    ]
+  },
+  "long_preservation-24": {
+    "o6_total_s": 4.8447,
+    "o6_lower_ii_unsat_s": 3.9941,
+    "o6_lower_ii_pct": 82.44,
+    "o6_sb_twin_total_s": 3.2122,
+    "o6_end_status": "SAT_RA_FEASIBLE",
+    "o6_end_ii": 8,
+    "sb_end_status": "SAT_RA_FEASIBLE",
+    "sb_end_ii": 8,
+    "o6_per_ii": [
+      {
+        "ii": 1,
+        "stage": "hall_check",
+        "status": "HALL_UNSAT",
+        "total_s": 0.00791
+      },
+      {
+        "ii": 2,
+        "status": "UNSAT",
+        "vars": 3959,
+        "clauses": 116340,
+        "twin_sb_clauses": 0,
+        "pre_s": 0.01509,
+        "cnf_s": 0.01462,
+        "sat_s": 0.00121,
+        "ra_s": 0.0,
+        "sat_calls": 1,
+        "ra_rejects": 0,
+        "total_s": 0.0559
+      },
+      {
+        "ii": 3,
+        "status": "UNSAT",
+        "vars": 5525,
+        "clauses": 250716,
+        "twin_sb_clauses": 0,
+        "pre_s": 0.01398,
+        "cnf_s": 0.04788,
+        "sat_s": 0.01135,
+        "ra_s": 0.0,
+        "sat_calls": 1,
+        "ra_rejects": 0,
+        "total_s": 0.12702
+      },
+      {
+        "ii": 4,
+        "status": "UNSAT",
+        "vars": 7091,
+        "clauses": 435636,
+        "twin_sb_clauses": 0,
+        "pre_s": 0.01767,
+        "cnf_s": 0.10402,
+        "sat_s": 0.06216,
+        "ra_s": 0.0,
+        "sat_calls": 1,
+        "ra_rejects": 0,
+        "total_s": 0.27618
+      },
+      {
+        "ii": 5,
+        "status": "UNSAT",
+        "vars": 8657,
+        "clauses": 671100,
+        "twin_sb_clauses": 0,
+        "pre_s": 0.0218,
+        "cnf_s": 0.1787,
+        "sat_s": 0.17638,
+        "ra_s": 0.0,
+        "sat_calls": 1,
+        "ra_rejects": 0,
+        "total_s": 0.52737
+      },
+      {
+        "ii": 6,
+        "status": "UNSAT",
+        "vars": 10223,
+        "clauses": 957108,
+        "twin_sb_clauses": 0,
+        "pre_s": 0.0259,
+        "cnf_s": 0.32134,
+        "sat_s": 0.5866,
+        "ra_s": 0.0,
+        "sat_calls": 1,
+        "ra_rejects": 0,
+        "total_s": 1.13881
+      },
+      {
+        "ii": 7,
+        "status": "UNSAT",
+        "vars": 11789,
+        "clauses": 1293660,
+        "twin_sb_clauses": 0,
+        "pre_s": 0.09018,
+        "cnf_s": 0.39385,
+        "sat_s": 1.10322,
+        "ra_s": 0.0,
+        "sat_calls": 1,
+        "ra_rejects": 0,
+        "total_s": 1.8609
+      },
+      {
+        "ii": 8,
+        "status": "SAT_RA_FEASIBLE",
+        "vars": 13355,
+        "clauses": 1680756,
+        "twin_sb_clauses": 0,
+        "pre_s": 0.03391,
+        "cnf_s": 0.45922,
+        "sat_s": 0.00687,
+        "ra_s": 0.00013,
+        "sat_calls": 1,
+        "ra_rejects": 0,
+        "total_s": 0.8506
+      }
+    ],
+    "o6_sb_twin_per_ii": [
+      {
+        "ii": 1,
+        "stage": "hall_check",
+        "status": "HALL_UNSAT",
+        "total_s": 0.00785
+      },
+      {
+        "ii": 2,
+        "status": "UNSAT",
+        "vars": 5271,
+        "clauses": 121718,
+        "twin_sb_clauses": 5378,
+        "pre_s": 0.01084,
+        "cnf_s": 0.01594,
+        "sat_s": 0.0008,
+        "ra_s": 0.0,
+        "sat_calls": 1,
+        "ra_rejects": 0,
+        "total_s": 0.0535
+      },
+      {
+        "ii": 3,
+        "status": "UNSAT",
+        "vars": 7566,
+        "clauses": 259010,
+        "twin_sb_clauses": 8294,
+        "pre_s": 0.01487,
+        "cnf_s": 0.04345,
+        "sat_s": 0.00229,
+        "ra_s": 0.0,
+        "sat_calls": 1,
+        "ra_rejects": 0,
+        "total_s": 0.11487
+      },
+      {
+        "ii": 4,
+        "status": "UNSAT",
+        "vars": 9861,
+        "clauses": 446846,
+        "twin_sb_clauses": 11210,
+        "pre_s": 0.01746,
+        "cnf_s": 0.0994,
+        "sat_s": 0.00902,
+        "ra_s": 0.0,
+        "sat_calls": 1,
+        "ra_rejects": 0,
+        "total_s": 0.22196
+      },
+      {
+        "ii": 5,
+        "status": "UNSAT",
+        "vars": 12156,
+        "clauses": 685226,
+        "twin_sb_clauses": 14126,
+        "pre_s": 0.02175,
+        "cnf_s": 0.20358,
+        "sat_s": 0.01624,
+        "ra_s": 0.0,
+        "sat_calls": 1,
+        "ra_rejects": 0,
+        "total_s": 0.40382
+      },
+      {
+        "ii": 6,
+        "status": "UNSAT",
+        "vars": 14451,
+        "clauses": 974150,
+        "twin_sb_clauses": 17042,
+        "pre_s": 0.02573,
+        "cnf_s": 0.29555,
+        "sat_s": 0.04972,
+        "ra_s": 0.0,
+        "sat_calls": 1,
+        "ra_rejects": 0,
+        "total_s": 0.57743
+      },
+      {
+        "ii": 7,
+        "status": "UNSAT",
+        "vars": 16746,
+        "clauses": 1313618,
+        "twin_sb_clauses": 19958,
+        "pre_s": 0.0298,
+        "cnf_s": 0.37034,
+        "sat_s": 0.16258,
+        "ra_s": 0.0,
+        "sat_calls": 1,
+        "ra_rejects": 0,
+        "total_s": 0.84245
+      },
+      {
+        "ii": 8,
+        "status": "SAT_RA_FEASIBLE",
+        "vars": 19041,
+        "clauses": 1703630,
+        "twin_sb_clauses": 22874,
+        "pre_s": 0.033,
+        "cnf_s": 0.52742,
+        "sat_s": 0.04315,
+        "ra_s": 0.00011,
+        "sat_calls": 1,
+        "ra_rejects": 0,
+        "total_s": 0.99032
+      }
+    ]
+  },
+  "scale_24": {
+    "o6_total_s": 5.2219,
+    "o6_lower_ii_unsat_s": 2.9366,
+    "o6_lower_ii_pct": 56.24,
+    "o6_sb_twin_total_s": 5.2065,
+    "o6_end_status": "SAT_RA_FEASIBLE",
+    "o6_end_ii": 9,
+    "sb_end_status": "SAT_RA_FEASIBLE",
+    "sb_end_ii": 9,
+    "o6_per_ii": [
+      {
+        "ii": 1,
+        "stage": "tight_offset_lb",
+        "status": "LB_UNSAT",
+        "total_s": 0.00024
+      },
+      {
+        "ii": 2,
+        "stage": "tight_offset_lb",
+        "status": "LB_UNSAT",
+        "total_s": 0.0002
+      },
+      {
+        "ii": 3,
+        "stage": "tight_offset_lb",
+        "status": "LB_UNSAT",
+        "total_s": 0.00018
+      },
+      {
+        "ii": 4,
+        "status": "UNSAT",
+        "vars": 2002,
+        "clauses": 90491,
+        "twin_sb_clauses": 0,
+        "pre_s": 0.00667,
+        "cnf_s": 0.01583,
+        "sat_s": 0.00078,
+        "ra_s": 0.0,
+        "sat_calls": 1,
+        "ra_rejects": 0,
+        "total_s": 0.04316
+      },
+      {
+        "ii": 5,
+        "status": "UNSAT",
+        "vars": 3905,
+        "clauses": 382439,
+        "twin_sb_clauses": 0,
+        "pre_s": 0.0139,
+        "cnf_s": 0.05919,
+        "sat_s": 0.00169,
+        "ra_s": 0.0,
+        "sat_calls": 1,
+        "ra_rejects": 0,
+        "total_s": 0.15894
+      },
+      {
+        "ii": 6,
+        "status": "UNSAT",
+        "vars": 5808,
+        "clauses": 863409,
+        "twin_sb_clauses": 0,
+        "pre_s": 0.03955,
+        "cnf_s": 0.23254,
+        "sat_s": 0.00657,
+        "ra_s": 0.0,
+        "sat_calls": 1,
+        "ra_rejects": 0,
+        "total_s": 0.4645
+      },
+      {
+        "ii": 7,
+        "status": "UNSAT",
+        "vars": 7711,
+        "clauses": 1527748,
+        "twin_sb_clauses": 0,
+        "pre_s": 0.02873,
+        "cnf_s": 0.50091,
+        "sat_s": 0.02012,
+        "ra_s": 0.0,
+        "sat_calls": 1,
+        "ra_rejects": 0,
+        "total_s": 0.87746
+      },
+      {
+        "ii": 8,
+        "status": "UNSAT",
+        "vars": 9614,
+        "clauses": 2372641,
+        "twin_sb_clauses": 0,
+        "pre_s": 0.03737,
+        "cnf_s": 0.70383,
+        "sat_s": 0.15151,
+        "ra_s": 0.0,
+        "sat_calls": 1,
+        "ra_rejects": 0,
+        "total_s": 1.39188
+      },
+      {
+        "ii": 9,
+        "status": "SAT_RA_FEASIBLE",
+        "vars": 11517,
+        "clauses": 3396688,
+        "twin_sb_clauses": 0,
+        "pre_s": 0.04386,
+        "cnf_s": 1.09075,
+        "sat_s": 0.42549,
+        "ra_s": 0.00048,
+        "sat_calls": 4,
+        "ra_rejects": 3,
+        "total_s": 2.28536
+      }
+    ],
+    "o6_sb_twin_per_ii": [
+      {
+        "ii": 1,
+        "stage": "tight_offset_lb",
+        "status": "LB_UNSAT",
+        "total_s": 0.00022
+      },
+      {
+        "ii": 2,
+        "stage": "tight_offset_lb",
+        "status": "LB_UNSAT",
+        "total_s": 0.0002
+      },
+      {
+        "ii": 3,
+        "stage": "tight_offset_lb",
+        "status": "LB_UNSAT",
+        "total_s": 0.00018
+      },
+      {
+        "ii": 4,
+        "status": "UNSAT",
+        "vars": 2002,
+        "clauses": 90491,
+        "twin_sb_clauses": 0,
+        "pre_s": 0.00687,
+        "cnf_s": 0.01618,
+        "sat_s": 0.00081,
+        "ra_s": 0.0,
+        "sat_calls": 1,
+        "ra_rejects": 0,
+        "total_s": 0.04425
+      },
+      {
+        "ii": 5,
+        "status": "UNSAT",
+        "vars": 3905,
+        "clauses": 382439,
+        "twin_sb_clauses": 0,
+        "pre_s": 0.01369,
+        "cnf_s": 0.07308,
+        "sat_s": 0.0017,
+        "ra_s": 0.0,
+        "sat_calls": 1,
+        "ra_rejects": 0,
+        "total_s": 0.17004
+      },
+      {
+        "ii": 6,
+        "status": "UNSAT",
+        "vars": 5808,
+        "clauses": 863409,
+        "twin_sb_clauses": 0,
+        "pre_s": 0.02196,
+        "cnf_s": 0.22299,
+        "sat_s": 0.00547,
+        "ra_s": 0.0,
+        "sat_calls": 1,
+        "ra_rejects": 0,
+        "total_s": 0.43409
+      },
+      {
+        "ii": 7,
+        "status": "UNSAT",
+        "vars": 7711,
+        "clauses": 1527748,
+        "twin_sb_clauses": 0,
+        "pre_s": 0.02934,
+        "cnf_s": 0.45742,
+        "sat_s": 0.02017,
+        "ra_s": 0.0,
+        "sat_calls": 1,
+        "ra_rejects": 0,
+        "total_s": 0.83264
+      },
+      {
+        "ii": 8,
+        "status": "UNSAT",
+        "vars": 9614,
+        "clauses": 2372641,
+        "twin_sb_clauses": 0,
+        "pre_s": 0.09827,
+        "cnf_s": 0.74156,
+        "sat_s": 0.1523,
+        "ra_s": 0.0,
+        "sat_calls": 1,
+        "ra_rejects": 0,
+        "total_s": 1.50905
+      },
+      {
+        "ii": 9,
+        "status": "SAT_RA_FEASIBLE",
+        "vars": 11517,
+        "clauses": 3396688,
+        "twin_sb_clauses": 0,
+        "pre_s": 0.04248,
+        "cnf_s": 1.02071,
+        "sat_s": 0.42411,
+        "ra_s": 0.00052,
+        "sat_calls": 4,
+        "ra_rejects": 3,
+        "total_s": 2.21587
+      }
+    ]
+  },
+  "sha11": {
+    "o6_total_s": 1.0836,
+    "o6_lower_ii_unsat_s": 0.0012,
+    "o6_lower_ii_pct": 0.11,
+    "o6_sb_twin_total_s": 0.6968,
+    "o6_end_status": "SAT_RA_FEASIBLE",
+    "o6_end_ii": 8,
+    "sb_end_status": "SAT_RA_FEASIBLE",
+    "sb_end_ii": 8,
+    "o6_per_ii": [
+      {
+        "ii": 1,
+        "stage": "tight_offset_lb",
+        "status": "LB_UNSAT",
+        "total_s": 0.00031
+      },
+      {
+        "ii": 2,
+        "stage": "tight_offset_lb",
+        "status": "LB_UNSAT",
+        "total_s": 0.00016
+      },
+      {
+        "ii": 3,
+        "stage": "tight_offset_lb",
+        "status": "LB_UNSAT",
+        "total_s": 0.00014
+      },
+      {
+        "ii": 4,
+        "stage": "tight_offset_lb",
+        "status": "LB_UNSAT",
+        "total_s": 0.00015
+      },
+      {
+        "ii": 5,
+        "stage": "tight_offset_lb",
+        "status": "LB_UNSAT",
+        "total_s": 0.00015
+      },
+      {
+        "ii": 6,
+        "stage": "tight_offset_lb",
+        "status": "LB_UNSAT",
+        "total_s": 0.00016
+      },
+      {
+        "ii": 7,
+        "stage": "tight_offset_lb",
+        "status": "LB_UNSAT",
+        "total_s": 0.00013
+      },
+      {
+        "ii": 8,
+        "status": "SAT_RA_FEASIBLE",
+        "vars": 11627,
+        "clauses": 1372312,
+        "twin_sb_clauses": 0,
+        "pre_s": 0.04412,
+        "cnf_s": 0.35161,
+        "sat_s": 0.39718,
+        "ra_s": 0.00013,
+        "sat_calls": 1,
+        "ra_rejects": 0,
+        "total_s": 1.08241
+      }
+    ],
+    "o6_sb_twin_per_ii": [
+      {
+        "ii": 1,
+        "stage": "tight_offset_lb",
+        "status": "LB_UNSAT",
+        "total_s": 0.0002
+      },
+      {
+        "ii": 2,
+        "stage": "tight_offset_lb",
+        "status": "LB_UNSAT",
+        "total_s": 0.00016
+      },
+      {
+        "ii": 3,
+        "stage": "tight_offset_lb",
+        "status": "LB_UNSAT",
+        "total_s": 0.00017
+      },
+      {
+        "ii": 4,
+        "stage": "tight_offset_lb",
+        "status": "LB_UNSAT",
+        "total_s": 0.00014
+      },
+      {
+        "ii": 5,
+        "stage": "tight_offset_lb",
+        "status": "LB_UNSAT",
+        "total_s": 0.00013
+      },
+      {
+        "ii": 6,
+        "stage": "tight_offset_lb",
+        "status": "LB_UNSAT",
+        "total_s": 0.00013
+      },
+      {
+        "ii": 7,
+        "stage": "tight_offset_lb",
+        "status": "LB_UNSAT",
+        "total_s": 0.00012
+      },
+      {
+        "ii": 8,
+        "status": "SAT_RA_FEASIBLE",
+        "vars": 12076,
+        "clauses": 1374108,
+        "twin_sb_clauses": 1796,
+        "pre_s": 0.04428,
+        "cnf_s": 0.32304,
+        "sat_s": 0.03265,
+        "ra_s": 0.00012,
+        "sat_calls": 1,
+        "ra_rejects": 0,
+        "total_s": 0.69576
+      }
+    ]
+  },
+  "SHA2": {
+    "o6_total_s": 1.1729,
+    "o6_lower_ii_unsat_s": 0.0011,
+    "o6_lower_ii_pct": 0.1,
+    "o6_sb_twin_total_s": 0.731,
+    "o6_end_status": "SAT_RA_FEASIBLE",
+    "o6_end_ii": 8,
+    "sb_end_status": "SAT_RA_FEASIBLE",
+    "sb_end_ii": 8,
+    "o6_per_ii": [
+      {
+        "ii": 1,
+        "stage": "tight_offset_lb",
+        "status": "LB_UNSAT",
+        "total_s": 0.00025
+      },
+      {
+        "ii": 2,
+        "stage": "tight_offset_lb",
+        "status": "LB_UNSAT",
+        "total_s": 0.00017
+      },
+      {
+        "ii": 3,
+        "stage": "tight_offset_lb",
+        "status": "LB_UNSAT",
+        "total_s": 0.00015
+      },
+      {
+        "ii": 4,
+        "stage": "tight_offset_lb",
+        "status": "LB_UNSAT",
+        "total_s": 0.00015
+      },
+      {
+        "ii": 5,
+        "stage": "tight_offset_lb",
+        "status": "LB_UNSAT",
+        "total_s": 0.00013
+      },
+      {
+        "ii": 6,
+        "stage": "tight_offset_lb",
+        "status": "LB_UNSAT",
+        "total_s": 0.00013
+      },
+      {
+        "ii": 7,
+        "stage": "tight_offset_lb",
+        "status": "LB_UNSAT",
+        "total_s": 0.00015
+      },
+      {
+        "ii": 8,
+        "status": "SAT_RA_FEASIBLE",
+        "vars": 11627,
+        "clauses": 1372312,
+        "twin_sb_clauses": 0,
+        "pre_s": 0.04382,
+        "cnf_s": 0.32798,
+        "sat_s": 0.49806,
+        "ra_s": 0.00012,
+        "sat_calls": 1,
+        "ra_rejects": 0,
+        "total_s": 1.17178
+      }
+    ],
+    "o6_sb_twin_per_ii": [
+      {
+        "ii": 1,
+        "stage": "tight_offset_lb",
+        "status": "LB_UNSAT",
+        "total_s": 0.00024
+      },
+      {
+        "ii": 2,
+        "stage": "tight_offset_lb",
+        "status": "LB_UNSAT",
+        "total_s": 0.00018
+      },
+      {
+        "ii": 3,
+        "stage": "tight_offset_lb",
+        "status": "LB_UNSAT",
+        "total_s": 0.00021
+      },
+      {
+        "ii": 4,
+        "stage": "tight_offset_lb",
+        "status": "LB_UNSAT",
+        "total_s": 0.00017
+      },
+      {
+        "ii": 5,
+        "stage": "tight_offset_lb",
+        "status": "LB_UNSAT",
+        "total_s": 0.00013
+      },
+      {
+        "ii": 6,
+        "stage": "tight_offset_lb",
+        "status": "LB_UNSAT",
+        "total_s": 0.00013
+      },
+      {
+        "ii": 7,
+        "stage": "tight_offset_lb",
+        "status": "LB_UNSAT",
+        "total_s": 0.00016
+      },
+      {
+        "ii": 8,
+        "status": "SAT_RA_FEASIBLE",
+        "vars": 12076,
+        "clauses": 1374108,
+        "twin_sb_clauses": 1796,
+        "pre_s": 0.04302,
+        "cnf_s": 0.32797,
+        "sat_s": 0.03577,
+        "ra_s": 0.00014,
+        "sat_calls": 1,
+        "ra_rejects": 0,
+        "total_s": 0.72982
+      }
+    ]
+  },
+  "sparse_recurrence-24": {
+    "o6_total_s": 0.0012,
+    "o6_lower_ii_unsat_s": 0.0012,
+    "o6_lower_ii_pct": 100.0,
+    "o6_sb_twin_total_s": 0.0012,
+    "o6_end_status": "LB_UNSAT",
+    "o6_end_ii": 12,
+    "sb_end_status": "LB_UNSAT",
+    "sb_end_ii": 12,
+    "o6_per_ii": [
+      {
+        "ii": 1,
+        "stage": "tight_offset_lb",
+        "status": "LB_UNSAT",
+        "total_s": 0.00012
+      },
+      {
+        "ii": 2,
+        "stage": "tight_offset_lb",
+        "status": "LB_UNSAT",
+        "total_s": 0.0001
+      },
+      {
+        "ii": 3,
+        "stage": "tight_offset_lb",
+        "status": "LB_UNSAT",
+        "total_s": 0.0001
+      },
+      {
+        "ii": 4,
+        "stage": "tight_offset_lb",
+        "status": "LB_UNSAT",
+        "total_s": 0.0001
+      },
+      {
+        "ii": 5,
+        "stage": "tight_offset_lb",
+        "status": "LB_UNSAT",
+        "total_s": 0.0001
+      },
+      {
+        "ii": 6,
+        "stage": "tight_offset_lb",
+        "status": "LB_UNSAT",
+        "total_s": 9e-05
+      },
+      {
+        "ii": 7,
+        "stage": "tight_offset_lb",
+        "status": "LB_UNSAT",
+        "total_s": 9e-05
+      },
+      {
+        "ii": 8,
+        "stage": "tight_offset_lb",
+        "status": "LB_UNSAT",
+        "total_s": 0.0001
+      },
+      {
+        "ii": 9,
+        "stage": "tight_offset_lb",
+        "status": "LB_UNSAT",
+        "total_s": 0.0001
+      },
+      {
+        "ii": 10,
+        "stage": "tight_offset_lb",
+        "status": "LB_UNSAT",
+        "total_s": 0.0001
+      },
+      {
+        "ii": 11,
+        "stage": "tight_offset_lb",
+        "status": "LB_UNSAT",
+        "total_s": 9e-05
+      },
+      {
+        "ii": 12,
+        "stage": "tight_offset_lb",
+        "status": "LB_UNSAT",
+        "total_s": 0.00011
+      }
+    ],
+    "o6_sb_twin_per_ii": [
+      {
+        "ii": 1,
+        "stage": "tight_offset_lb",
+        "status": "LB_UNSAT",
+        "total_s": 0.00011
+      },
+      {
+        "ii": 2,
+        "stage": "tight_offset_lb",
+        "status": "LB_UNSAT",
+        "total_s": 0.00012
+      },
+      {
+        "ii": 3,
+        "stage": "tight_offset_lb",
+        "status": "LB_UNSAT",
+        "total_s": 0.00011
+      },
+      {
+        "ii": 4,
+        "stage": "tight_offset_lb",
+        "status": "LB_UNSAT",
+        "total_s": 0.0001
+      },
+      {
+        "ii": 5,
+        "stage": "tight_offset_lb",
+        "status": "LB_UNSAT",
+        "total_s": 0.00011
+      },
+      {
+        "ii": 6,
+        "stage": "tight_offset_lb",
+        "status": "LB_UNSAT",
+        "total_s": 0.0001
+      },
+      {
+        "ii": 7,
+        "stage": "tight_offset_lb",
+        "status": "LB_UNSAT",
+        "total_s": 9e-05
+      },
+      {
+        "ii": 8,
+        "stage": "tight_offset_lb",
+        "status": "LB_UNSAT",
+        "total_s": 9e-05
+      },
+      {
+        "ii": 9,
+        "stage": "tight_offset_lb",
+        "status": "LB_UNSAT",
+        "total_s": 9e-05
+      },
+      {
+        "ii": 10,
+        "stage": "tight_offset_lb",
+        "status": "LB_UNSAT",
+        "total_s": 0.0001
+      },
+      {
+        "ii": 11,
+        "stage": "tight_offset_lb",
+        "status": "LB_UNSAT",
+        "total_s": 0.0001
+      },
+      {
+        "ii": 12,
+        "stage": "tight_offset_lb",
+        "status": "LB_UNSAT",
+        "total_s": 9e-05
+      }
+    ]
+  }
+}

@@ -1,7 +1,9 @@
 """WP16 Causal Profiling: separate per-II LB, CNF build, SAT solve, and RA times."""
 
+import argparse
 import json
 import sys
+import tempfile
 import threading
 import time
 from functools import partial
@@ -118,47 +120,63 @@ def profile_variant_per_ii(nodes, edges, links, *, max_ii=12, use_twin_sb=False,
             "ra_rejects": ra_rejects,
             "total_s": round(total_s, 5),
         })
-        if status in ("SAT_RA_FEASIBLE", "TIMEOUT"):
+        if status in ("SAT_RA_FEASIBLE", "TIMEOUT", "RA_TIMEOUT", "RA_UNKNOWN"):
             break
     return rows
 
 
 def main():
-    camp = ROOT / "docs/master_research/20261217t0736z"
+    parser = argparse.ArgumentParser(description="WP16 Causal Profiling")
+    parser.add_argument(
+        "--out-json",
+        type=Path,
+        default=ROOT / "docs/wp26_remediation_campaign/20261217t0932z/wp16_causal_profiling_remediated.json",
+    )
+    args = parser.parse_args()
+
     inputs_dir = ROOT / "docs/official_experimental_campaign/20261216t0443z/inputs"
     sha2_payload = author_kernel("SHA2", Path("/private/tmp/stage6-sat-mapit-original/benchmarks"))
-    sha2_path = camp / "tmp_sha2.json"
-    sha2_path.write_text(json.dumps(sha2_payload))
+    with tempfile.TemporaryDirectory() as tmpdir:
+        sha2_path = Path(tmpdir) / "tmp_sha2.json"
+        sha2_path.write_text(json.dumps(sha2_payload))
 
-    workloads = [
-        ("near_star-24", ROOT / "docs/autonomous_overnight/20261216t1630z/inputs/near_star-24.json", 12),
-        ("high_fanout-24", inputs_dir / "high_fanout-24.json", 12),
-        ("long_preservation-24", inputs_dir / "long_preservation-24.json", 12),
-        ("scale_24", inputs_dir / "scale_24.json", 12),
-        ("sha11", inputs_dir / "sha11.json", 12),
-        ("SHA2", sha2_path, 12),
-        ("sparse_recurrence-24", inputs_dir / "sparse_recurrence-24.json", 12),
-    ]
-    report = {}
-    for name, path, max_ii in workloads:
-        _, nodes, edges, links, *_ = runner._load_input(path)
-        o6_rows = profile_variant_per_ii(nodes, edges, links, max_ii=max_ii, use_twin_sb=False)
-        sb_rows = profile_variant_per_ii(nodes, edges, links, max_ii=max_ii, use_twin_sb=True)
-        o6_tot = sum(r["total_s"] for r in o6_rows)
-        o6_lower = sum(r["total_s"] for r in o6_rows if r["status"] not in ("SAT_RA_FEASIBLE", "TIMEOUT"))
-        sb_tot = sum(r["total_s"] for r in sb_rows)
-        report[name] = {
-            "o6_total_s": round(o6_tot, 4),
-            "o6_lower_ii_unsat_s": round(o6_lower, 4),
-            "o6_lower_ii_pct": round(100.0 * o6_lower / o6_tot, 2) if o6_tot > 0 else 0.0,
-            "o6_sb_twin_total_s": round(sb_tot, 4),
-            "o6_per_ii": o6_rows,
-            "o6_sb_twin_per_ii": sb_rows,
-        }
-        print(f"{name:22s} | o6={o6_tot:.3f}s (lower_ii={o6_lower:.3f}s, {report[name]['o6_lower_ii_pct']}%) | o6_sb_twin={sb_tot:.3f}s | o6_end={o6_rows[-1]['status']}@{o6_rows[-1]['ii']} | sb_end={sb_rows[-1]['status']}@{sb_rows[-1]['ii']}")
+        workloads = [
+            ("near_star-24", ROOT / "docs/autonomous_overnight/20261216t1630z/inputs/near_star-24.json", 12),
+            ("high_fanout-24", inputs_dir / "high_fanout-24.json", 12),
+            ("long_preservation-24", inputs_dir / "long_preservation-24.json", 12),
+            ("scale_24", inputs_dir / "scale_24.json", 12),
+            ("sha11", inputs_dir / "sha11.json", 12),
+            ("SHA2", sha2_path, 12),
+            ("sparse_recurrence-24", inputs_dir / "sparse_recurrence-24.json", 12),
+        ]
+        report = {}
+        for name, path, max_ii in workloads:
+            _, nodes, edges, links, *_ = runner._load_input(path)
+            o6_rows = profile_variant_per_ii(nodes, edges, links, max_ii=max_ii, use_twin_sb=False)
+            sb_rows = profile_variant_per_ii(nodes, edges, links, max_ii=max_ii, use_twin_sb=True)
+            o6_tot = sum(r["total_s"] for r in o6_rows)
+            o6_lower = sum(
+                r["total_s"]
+                for r in o6_rows
+                if r["status"] in ("LB_UNSAT", "PRUNE_UNSAT", "HALL_UNSAT", "UNSAT")
+            )
+            sb_tot = sum(r["total_s"] for r in sb_rows)
+            report[name] = {
+                "o6_total_s": round(o6_tot, 4),
+                "o6_lower_ii_unsat_s": round(o6_lower, 4),
+                "o6_lower_ii_pct": round(100.0 * o6_lower / o6_tot, 2) if o6_tot > 0 else 0.0,
+                "o6_sb_twin_total_s": round(sb_tot, 4),
+                "o6_end_status": o6_rows[-1]["status"] if o6_rows else None,
+                "o6_end_ii": o6_rows[-1]["ii"] if o6_rows else None,
+                "sb_end_status": sb_rows[-1]["status"] if sb_rows else None,
+                "sb_end_ii": sb_rows[-1]["ii"] if sb_rows else None,
+                "o6_per_ii": o6_rows,
+                "o6_sb_twin_per_ii": sb_rows,
+            }
+            print(f"{name:22s} | o6={o6_tot:.3f}s (lower_ii={o6_lower:.3f}s, {report[name]['o6_lower_ii_pct']}%) | o6_sb_twin={sb_tot:.3f}s | o6_end={o6_rows[-1]['status']}@{o6_rows[-1]['ii']} | sb_end={sb_rows[-1]['status']}@{sb_rows[-1]['ii']}")
 
-    sha2_path.unlink(missing_ok=True)
-    (camp / "wp16_causal_profiling.json").write_text(json.dumps(report, indent=2) + "\n")
+    args.out_json.parent.mkdir(parents=True, exist_ok=True)
+    args.out_json.write_text(json.dumps(report, indent=2) + "\n")
 
 
 if __name__ == "__main__":
