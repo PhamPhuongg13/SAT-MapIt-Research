@@ -3,7 +3,7 @@
 - **Trạng thái nghiệm thu độc lập:** **`APPROVED_FOR_NEXT_RESEARCH_STAGE`** (theo `FINAL_INDEPENDENT_REVIEW_VI.md`, commit `62f8e4e1f`; không đồng nghĩa sẵn sàng xuất bản — `PAPER_READINESS_ASSESSMENT_VI.md`).
 - **Branch:** `agy/overnight-opt-20261215`
 - **Base commit ban đầu:** `12f877d09390dde583e3ca059df3a0e49124dd0f`
-- **Trạng thái VM `cgra`:** **`TERMINATED`** (không bật trong chiến dịch này).
+- **Trạng thái VM `cgra`:** **`TERMINATED`** (đã bật 1 lần cho Linux 144-trial pilot: `2026-12-17T09:02:57.054Z` → `09:08:59.218Z`, tổng **6m 2s** / 60m; xác nhận `53 passed` và `144/144` trials `0` invalid witness, `o6_sb_twin` 36/36 PAR-2 `1.0056s` vs `o6` `4.3291s`).
 - **Bảo toàn di sản & Holdout:** `HISTORICAL_DOCS_CLEAN`; frozen V3 holdout không bị mở.
 - **Các điểm mở cần xử lý ở giai đoạn tiếp theo (từ `FINAL_INDEPENDENT_REVIEW_VI.md`):**
   1. **(Medium)** Bổ sung suy diễn chứng minh tường minh cho cận fanout trong Định lý 3 (`MATHEMATICAL_PROOFS_VI.md`).
