@@ -1,0 +1,67 @@
+{
+  "case_id": "famC_tiny_near_twin_diff_dist_5",
+  "family": "C_adversarial",
+  "size_tier": "tiny",
+  "nodes": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "edges": [
+    [
+      0,
+      1,
+      0
+    ],
+    [
+      0,
+      2,
+      0
+    ],
+    [
+      0,
+      3,
+      1
+    ],
+    [
+      1,
+      4,
+      0
+    ],
+    [
+      2,
+      4,
+      0
+    ],
+    [
+      3,
+      4,
+      0
+    ]
+  ],
+  "architecture": {
+    "name": "2x2_torus",
+    "connections": {
+      "0": [
+        1,
+        2
+      ],
+      "1": [
+        0,
+        3
+      ],
+      "2": [
+        0,
+        3
+      ],
+      "3": [
+        1,
+        2
+      ]
+    }
+  },
+  "model": "A0",
+  "register_count": null
+}

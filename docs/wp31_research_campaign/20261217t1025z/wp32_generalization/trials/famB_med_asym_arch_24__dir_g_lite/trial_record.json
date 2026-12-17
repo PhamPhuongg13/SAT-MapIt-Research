@@ -1,0 +1,121 @@
+{
+  "canonical_topology_hash": "60e312254baaeeee37a4c3da8ec7065271aa20a83863403a7a1c464f70a85b4e",
+  "cgroup_memory_peak_mib": null,
+  "command": [
+    "/Users/vuphuongpham/Desktop/SAT-MapIt-Research/.venv/bin/python",
+    "-m",
+    "src.cgra_a1_official_runner",
+    "--_worker",
+    "--input-json",
+    "/Users/vuphuongpham/.gemini/antigravity/brain/5a196b19-505d-4b09-a5f1-5322b14cd93e/scratch/overnight-opt/docs/wp31_research_campaign/20261217t1025z/wp32_generalization/inputs/famB_med_asym_arch_24.json",
+    "--variant",
+    "dir_g_lite",
+    "--model",
+    "A1",
+    "--register-count",
+    "4",
+    "--max-ii",
+    "12",
+    "--wall-timeout",
+    "8.0",
+    "--ra-timeout",
+    "2.0",
+    "--temporal-budget-assignments",
+    "4",
+    "--temporal-budget-seconds",
+    "2.0",
+    "--seed",
+    "20261217",
+    "--output-dir",
+    "/Users/vuphuongpham/.gemini/antigravity/brain/5a196b19-505d-4b09-a5f1-5322b14cd93e/scratch/overnight-opt/docs/wp31_research_campaign/20261217t1025z/wp32_generalization/trials/famB_med_asym_arch_24__dir_g_lite"
+  ],
+  "execution_sha": "414216608e6f1c1328c23c0c7298145385435713228471596a6014f2de1254d5",
+  "exit_status": 0,
+  "full_timeout_failure_reason": "search=PROVEN_FEASIBLE reason=None exit=0 validator=",
+  "independent_minimum_ii_proof": null,
+  "independent_validation": true,
+  "independently_certified_minimum_ii": null,
+  "inner_time_seconds": 0.39427154196891934,
+  "input_sha256": "73eb7b6dfb1db4303e89acab564e3319c17c4fa9bfa2a954a88849ab1e3b8b65",
+  "minimum_ii": 4,
+  "process_tree_peak_mib": 36.25,
+  "python_tracemalloc_peak_bytes": 4261239,
+  "python_tracemalloc_peak_mib": 4.063834190368652,
+  "raw_config": {
+    "max_ii": 12,
+    "model": "A1",
+    "ra_timeout": 2.0,
+    "register_count": 4,
+    "seed": 20261217,
+    "temporal_budget_assignments": 4,
+    "temporal_budget_seconds": 2.0,
+    "variant": "dir_g_lite",
+    "wall_timeout": 8.0
+  },
+  "runtime_feature_trace": {
+    "c3_generators": {
+      "4": "custom_eager"
+    },
+    "cegar_cuts": 0,
+    "certified_lb_calls": 1,
+    "direction_f_sb": {
+      "enable_b2": false,
+      "enable_stab_sb": false,
+      "enable_twin_sb": true,
+      "twin_group_sizes": [
+        15
+      ]
+    },
+    "direction_g": {
+      "b2_enabled": false,
+      "edge_density": 0.03985507246376811,
+      "fallback": null,
+      "fanout_lower_bound": 4,
+      "max_out_degree": 15,
+      "max_pe_degree": 4,
+      "primary_backend": "o6_sb_twin",
+      "pure_star": false,
+      "select_b2": true,
+      "stab_enabled": false,
+      "twin_group_sizes": [
+        15
+      ]
+    },
+    "hall_checks": 1,
+    "hall_pruned_iis": [],
+    "hall_removed_literals": 0,
+    "policy_decisions": {
+      "4": "factorized_streaming"
+    },
+    "policy_override": "always_eager",
+    "ra_calls": 1,
+    "ra_cuts_g05": 0
+  },
+  "schema_version": 1,
+  "search_reason": null,
+  "search_status": "PROVEN_FEASIBLE",
+  "solver_config": {
+    "max_ii": 12,
+    "model": "A1",
+    "portfolio_trace": null,
+    "ra_timeout_seconds": 2.0,
+    "register_count": 4,
+    "temporal_budget_assignments": 4,
+    "temporal_budget_seconds": 2.0,
+    "variant": "dir_g_lite"
+  },
+  "solver_reported_minimum_ii": 4,
+  "solver_seed_applied": false,
+  "timeout_reason": null,
+  "unresolved_ii": null,
+  "validator_exit_code": 0,
+  "validator_sha": "8615591650fd71875fcafb43fb29ca72349ed5e427c40b4c07e85fb7ebf1fcb9",
+  "validator_stderr": "",
+  "validator_stdout": "{\"checked_edge_channels\": 22, \"checked_ir_producers\": 0, \"ii\": 4, \"status\": \"VALID_M_ABSTRACT_RA_WITNESS\"}\n",
+  "verified_feasible_ii": 4,
+  "wall_time_seconds": 0.47993345803115517,
+  "witness_artifact": "/Users/vuphuongpham/.gemini/antigravity/brain/5a196b19-505d-4b09-a5f1-5322b14cd93e/scratch/overnight-opt/docs/wp31_research_campaign/20261217t1025z/wp32_generalization/trials/famB_med_asym_arch_24__dir_g_lite/witness.json",
+  "witness_sha256": "83fd958129342e220ffa53d110768d2368d19444ac4e446864f18f3dac7847b9",
+  "worker_peak_rss_mib": null,
+  "worker_rss_mib": 36.25
+}

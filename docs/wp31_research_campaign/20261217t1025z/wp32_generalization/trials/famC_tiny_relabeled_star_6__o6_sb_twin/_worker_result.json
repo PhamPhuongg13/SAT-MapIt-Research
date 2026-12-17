@@ -1,0 +1,55 @@
+{
+  "canonical_topology_hash": "87ebc4490b6da2b84f0afbd3f32535005d440db923246df07cd20b838c185876",
+  "independent_minimum_ii_proof": null,
+  "independent_validation": true,
+  "independently_certified_minimum_ii": null,
+  "inner_time_seconds": 0.05120154202450067,
+  "minimum_ii": 3,
+  "python_tracemalloc_peak_bytes": 2725378,
+  "runtime_feature_trace": {
+    "c3_generators": {
+      "2": "custom_eager",
+      "3": "custom_eager"
+    },
+    "cegar_cuts": 0,
+    "certified_lb_calls": 1,
+    "direction_f_sb": {
+      "enable_b2": false,
+      "enable_stab_sb": false,
+      "enable_twin_sb": true,
+      "twin_group_sizes": [
+        5
+      ]
+    },
+    "hall_checks": 2,
+    "hall_pruned_iis": [],
+    "hall_removed_literals": 0,
+    "policy_decisions": {
+      "2": "factorized_streaming",
+      "3": "factorized_streaming"
+    },
+    "policy_override": "always_eager",
+    "ra_calls": 1,
+    "ra_cuts_g05": 0
+  },
+  "search_reason": null,
+  "search_status": "PROVEN_FEASIBLE",
+  "solver_config": {
+    "max_ii": 12,
+    "model": "A1",
+    "portfolio_trace": null,
+    "ra_timeout_seconds": 2.0,
+    "register_count": 2,
+    "temporal_budget_assignments": 4,
+    "temporal_budget_seconds": 2.0,
+    "variant": "o6_sb_twin"
+  },
+  "solver_reported_minimum_ii": 3,
+  "solver_seed_applied": false,
+  "unresolved_ii": null,
+  "validator_exit_code": 0,
+  "validator_stderr": "",
+  "validator_stdout": "{\"checked_edge_channels\": 5, \"checked_ir_producers\": 0, \"ii\": 3, \"status\": \"VALID_M_ABSTRACT_RA_WITNESS\"}\n",
+  "verified_feasible_ii": 3,
+  "witness_artifact": "/Users/vuphuongpham/.gemini/antigravity/brain/5a196b19-505d-4b09-a5f1-5322b14cd93e/scratch/overnight-opt/docs/wp31_research_campaign/20261217t1025z/wp32_generalization/trials/famC_tiny_relabeled_star_6__o6_sb_twin/witness.json"
+}

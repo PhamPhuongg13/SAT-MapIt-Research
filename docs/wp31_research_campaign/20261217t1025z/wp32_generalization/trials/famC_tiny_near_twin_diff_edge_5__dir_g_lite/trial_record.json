@@ -1,0 +1,121 @@
+{
+  "canonical_topology_hash": "87ebc4490b6da2b84f0afbd3f32535005d440db923246df07cd20b838c185876",
+  "cgroup_memory_peak_mib": null,
+  "command": [
+    "/Users/vuphuongpham/Desktop/SAT-MapIt-Research/.venv/bin/python",
+    "-m",
+    "src.cgra_a1_official_runner",
+    "--_worker",
+    "--input-json",
+    "/Users/vuphuongpham/.gemini/antigravity/brain/5a196b19-505d-4b09-a5f1-5322b14cd93e/scratch/overnight-opt/docs/wp31_research_campaign/20261217t1025z/wp32_generalization/inputs/famC_tiny_near_twin_diff_edge_5.json",
+    "--variant",
+    "dir_g_lite",
+    "--model",
+    "A1",
+    "--register-count",
+    "2",
+    "--max-ii",
+    "12",
+    "--wall-timeout",
+    "8.0",
+    "--ra-timeout",
+    "2.0",
+    "--temporal-budget-assignments",
+    "4",
+    "--temporal-budget-seconds",
+    "2.0",
+    "--seed",
+    "20261217",
+    "--output-dir",
+    "/Users/vuphuongpham/.gemini/antigravity/brain/5a196b19-505d-4b09-a5f1-5322b14cd93e/scratch/overnight-opt/docs/wp31_research_campaign/20261217t1025z/wp32_generalization/trials/famC_tiny_near_twin_diff_edge_5__dir_g_lite"
+  ],
+  "execution_sha": "34144e81af9f880261c3d3cfc2ea2a47de2af933552bff91d321dcc444fe8a48",
+  "exit_status": 0,
+  "full_timeout_failure_reason": "search=PROVEN_FEASIBLE reason=None exit=0 validator=",
+  "independent_minimum_ii_proof": null,
+  "independent_validation": true,
+  "independently_certified_minimum_ii": null,
+  "inner_time_seconds": 0.03623687505023554,
+  "input_sha256": "8d5a271c18ee2541a90fd39178ea881c4c558ee77fcdca03fa10dbb4c92e7dec",
+  "minimum_ii": 2,
+  "process_tree_peak_mib": 29.125,
+  "python_tracemalloc_peak_bytes": 2774008,
+  "python_tracemalloc_peak_mib": 2.6455001831054688,
+  "raw_config": {
+    "max_ii": 12,
+    "model": "A1",
+    "ra_timeout": 2.0,
+    "register_count": 2,
+    "seed": 20261217,
+    "temporal_budget_assignments": 4,
+    "temporal_budget_seconds": 2.0,
+    "variant": "dir_g_lite",
+    "wall_timeout": 8.0
+  },
+  "runtime_feature_trace": {
+    "c3_generators": {
+      "2": "custom_eager"
+    },
+    "cegar_cuts": 0,
+    "certified_lb_calls": 1,
+    "direction_f_sb": {
+      "enable_b2": false,
+      "enable_stab_sb": false,
+      "enable_twin_sb": true,
+      "twin_group_sizes": [
+        2
+      ]
+    },
+    "direction_g": {
+      "b2_enabled": false,
+      "edge_density": 0.2,
+      "fallback": null,
+      "fanout_lower_bound": 2,
+      "max_out_degree": 3,
+      "max_pe_degree": 2,
+      "primary_backend": "o6_sb_twin",
+      "pure_star": false,
+      "select_b2": false,
+      "stab_enabled": false,
+      "twin_group_sizes": [
+        2
+      ]
+    },
+    "hall_checks": 1,
+    "hall_pruned_iis": [],
+    "hall_removed_literals": 0,
+    "policy_decisions": {
+      "2": "factorized_streaming"
+    },
+    "policy_override": "always_eager",
+    "ra_calls": 1,
+    "ra_cuts_g05": 0
+  },
+  "schema_version": 1,
+  "search_reason": null,
+  "search_status": "PROVEN_FEASIBLE",
+  "solver_config": {
+    "max_ii": 12,
+    "model": "A1",
+    "portfolio_trace": null,
+    "ra_timeout_seconds": 2.0,
+    "register_count": 2,
+    "temporal_budget_assignments": 4,
+    "temporal_budget_seconds": 2.0,
+    "variant": "dir_g_lite"
+  },
+  "solver_reported_minimum_ii": 2,
+  "solver_seed_applied": false,
+  "timeout_reason": null,
+  "unresolved_ii": null,
+  "validator_exit_code": 0,
+  "validator_sha": "8615591650fd71875fcafb43fb29ca72349ed5e427c40b4c07e85fb7ebf1fcb9",
+  "validator_stderr": "",
+  "validator_stdout": "{\"checked_edge_channels\": 4, \"checked_ir_producers\": 0, \"ii\": 2, \"status\": \"VALID_M_ABSTRACT_RA_WITNESS\"}\n",
+  "verified_feasible_ii": 2,
+  "wall_time_seconds": 0.12923737498931587,
+  "witness_artifact": "/Users/vuphuongpham/.gemini/antigravity/brain/5a196b19-505d-4b09-a5f1-5322b14cd93e/scratch/overnight-opt/docs/wp31_research_campaign/20261217t1025z/wp32_generalization/trials/famC_tiny_near_twin_diff_edge_5__dir_g_lite/witness.json",
+  "witness_sha256": "de16aa10f8110108cc9623daca36f038e39a5585dfc8a08e57879382cd71be05",
+  "worker_peak_rss_mib": null,
+  "worker_rss_mib": 29.9375
+}

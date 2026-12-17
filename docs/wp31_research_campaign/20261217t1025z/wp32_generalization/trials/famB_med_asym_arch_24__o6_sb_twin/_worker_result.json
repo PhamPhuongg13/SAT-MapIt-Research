@@ -1,0 +1,53 @@
+{
+  "canonical_topology_hash": "60e312254baaeeee37a4c3da8ec7065271aa20a83863403a7a1c464f70a85b4e",
+  "independent_minimum_ii_proof": null,
+  "independent_validation": true,
+  "independently_certified_minimum_ii": null,
+  "inner_time_seconds": 0.41866849997313693,
+  "minimum_ii": 4,
+  "python_tracemalloc_peak_bytes": 4218331,
+  "runtime_feature_trace": {
+    "c3_generators": {
+      "4": "custom_eager"
+    },
+    "cegar_cuts": 0,
+    "certified_lb_calls": 1,
+    "direction_f_sb": {
+      "enable_b2": false,
+      "enable_stab_sb": false,
+      "enable_twin_sb": true,
+      "twin_group_sizes": [
+        15
+      ]
+    },
+    "hall_checks": 1,
+    "hall_pruned_iis": [],
+    "hall_removed_literals": 0,
+    "policy_decisions": {
+      "4": "factorized_streaming"
+    },
+    "policy_override": "always_eager",
+    "ra_calls": 1,
+    "ra_cuts_g05": 0
+  },
+  "search_reason": null,
+  "search_status": "PROVEN_FEASIBLE",
+  "solver_config": {
+    "max_ii": 12,
+    "model": "A1",
+    "portfolio_trace": null,
+    "ra_timeout_seconds": 2.0,
+    "register_count": 4,
+    "temporal_budget_assignments": 4,
+    "temporal_budget_seconds": 2.0,
+    "variant": "o6_sb_twin"
+  },
+  "solver_reported_minimum_ii": 4,
+  "solver_seed_applied": false,
+  "unresolved_ii": null,
+  "validator_exit_code": 0,
+  "validator_stderr": "",
+  "validator_stdout": "{\"checked_edge_channels\": 22, \"checked_ir_producers\": 0, \"ii\": 4, \"status\": \"VALID_M_ABSTRACT_RA_WITNESS\"}\n",
+  "verified_feasible_ii": 4,
+  "witness_artifact": "/Users/vuphuongpham/.gemini/antigravity/brain/5a196b19-505d-4b09-a5f1-5322b14cd93e/scratch/overnight-opt/docs/wp31_research_campaign/20261217t1025z/wp32_generalization/trials/famB_med_asym_arch_24__o6_sb_twin/witness.json"
+}

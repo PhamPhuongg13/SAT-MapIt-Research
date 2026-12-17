@@ -1,0 +1,61 @@
+{
+  "case_id": "famD_tiny_cycle_self_4",
+  "family": "D_temporal_ra",
+  "size_tier": "tiny",
+  "nodes": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "edges": [
+    [
+      0,
+      1,
+      0
+    ],
+    [
+      1,
+      2,
+      0
+    ],
+    [
+      2,
+      3,
+      0
+    ],
+    [
+      3,
+      0,
+      1
+    ],
+    [
+      1,
+      1,
+      1
+    ]
+  ],
+  "architecture": {
+    "name": "2x2_torus",
+    "connections": {
+      "0": [
+        1,
+        2
+      ],
+      "1": [
+        0,
+        3
+      ],
+      "2": [
+        0,
+        3
+      ],
+      "3": [
+        1,
+        2
+      ]
+    }
+  },
+  "model": "A1",
+  "register_count": 1
+}

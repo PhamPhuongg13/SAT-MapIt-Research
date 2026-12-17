@@ -1,0 +1,95 @@
+{
+  "absolute_time_mapping": {
+    "0": [
+      0,
+      1
+    ],
+    "1": [
+      0,
+      2
+    ],
+    "2": [
+      1,
+      2
+    ],
+    "3": [
+      0,
+      0
+    ],
+    "4": [
+      0,
+      3
+    ]
+  },
+  "allocation": null,
+  "folded_mapping": {
+    "0": [
+      0,
+      0,
+      0
+    ],
+    "1": [
+      0,
+      1,
+      0
+    ],
+    "2": [
+      1,
+      1,
+      0
+    ],
+    "3": [
+      0,
+      3,
+      1
+    ],
+    "4": [
+      0,
+      2,
+      0
+    ]
+  },
+  "horizon": 5,
+  "ii": 4,
+  "metadata": {
+    "model": "A0",
+    "seed": 20261217,
+    "solver_status": "PROVEN_FEASIBLE",
+    "variant": "o6_h2_anon"
+  },
+  "original_horizon": 5,
+  "placements": [
+    {
+      "cycle": 1,
+      "node": 0,
+      "pe": 0,
+      "time": 1
+    },
+    {
+      "cycle": 2,
+      "node": 1,
+      "pe": 0,
+      "time": 2
+    },
+    {
+      "cycle": 2,
+      "node": 2,
+      "pe": 1,
+      "time": 2
+    },
+    {
+      "cycle": 0,
+      "node": 3,
+      "pe": 0,
+      "time": 0
+    },
+    {
+      "cycle": 3,
+      "node": 4,
+      "pe": 0,
+      "time": 3
+    }
+  ],
+  "register_allocation": null,
+  "register_count": null
+}

@@ -1,0 +1,123 @@
+{
+  "canonical_topology_hash": "894a0e2cb5017ca3ebebc01487c3c65469ef418f4adddff6a747755b4e74a01c",
+  "cgroup_memory_peak_mib": null,
+  "command": [
+    "/Users/vuphuongpham/Desktop/SAT-MapIt-Research/.venv/bin/python",
+    "-m",
+    "src.cgra_a1_official_runner",
+    "--_worker",
+    "--input-json",
+    "/Users/vuphuongpham/.gemini/antigravity/brain/5a196b19-505d-4b09-a5f1-5322b14cd93e/scratch/overnight-opt/docs/wp31_research_campaign/20261217t1025z/wp32_generalization/inputs/SHA2.json",
+    "--variant",
+    "dir_g_lite",
+    "--model",
+    "A1",
+    "--register-count",
+    "4",
+    "--max-ii",
+    "12",
+    "--wall-timeout",
+    "8.0",
+    "--ra-timeout",
+    "2.0",
+    "--temporal-budget-assignments",
+    "4",
+    "--temporal-budget-seconds",
+    "2.0",
+    "--seed",
+    "20261217",
+    "--output-dir",
+    "/Users/vuphuongpham/.gemini/antigravity/brain/5a196b19-505d-4b09-a5f1-5322b14cd93e/scratch/overnight-opt/docs/wp31_research_campaign/20261217t1025z/wp32_generalization/trials/SHA2__dir_g_lite"
+  ],
+  "execution_sha": "f0390e35bc228a8d9b859ef47432667b58b5e085d7007b0a01f0c8af2d6639fb",
+  "exit_status": 0,
+  "full_timeout_failure_reason": "search=PROVEN_FEASIBLE reason=None exit=0 validator=",
+  "independent_minimum_ii_proof": null,
+  "independent_validation": true,
+  "independently_certified_minimum_ii": null,
+  "inner_time_seconds": 1.5177118750289083,
+  "input_sha256": "b963cea9c2b34549848e85fa5b0b0fccd267a7921fe8377357c50727b4173486",
+  "minimum_ii": 8,
+  "process_tree_peak_mib": 49.640625,
+  "python_tracemalloc_peak_bytes": 5513225,
+  "python_tracemalloc_peak_mib": 5.257821083068848,
+  "raw_config": {
+    "max_ii": 12,
+    "model": "A1",
+    "ra_timeout": 2.0,
+    "register_count": 4,
+    "seed": 20261217,
+    "temporal_budget_assignments": 4,
+    "temporal_budget_seconds": 2.0,
+    "variant": "dir_g_lite",
+    "wall_timeout": 8.0
+  },
+  "runtime_feature_trace": {
+    "c3_generators": {
+      "8": "custom_eager"
+    },
+    "cegar_cuts": 0,
+    "certified_lb_calls": 1,
+    "direction_f_sb": {
+      "enable_b2": false,
+      "enable_stab_sb": false,
+      "enable_twin_sb": true,
+      "twin_group_sizes": [
+        2,
+        2
+      ]
+    },
+    "direction_g": {
+      "b2_enabled": false,
+      "edge_density": 0.055,
+      "fallback": null,
+      "fanout_lower_bound": 8,
+      "max_out_degree": 4,
+      "max_pe_degree": 4,
+      "primary_backend": "o6_sb_twin",
+      "pure_star": false,
+      "select_b2": false,
+      "stab_enabled": false,
+      "twin_group_sizes": [
+        2,
+        2
+      ]
+    },
+    "hall_checks": 1,
+    "hall_pruned_iis": [],
+    "hall_removed_literals": 0,
+    "policy_decisions": {
+      "8": "factorized_streaming"
+    },
+    "policy_override": "always_eager",
+    "ra_calls": 1,
+    "ra_cuts_g05": 0
+  },
+  "schema_version": 1,
+  "search_reason": null,
+  "search_status": "PROVEN_FEASIBLE",
+  "solver_config": {
+    "max_ii": 12,
+    "model": "A1",
+    "portfolio_trace": null,
+    "ra_timeout_seconds": 2.0,
+    "register_count": 4,
+    "temporal_budget_assignments": 4,
+    "temporal_budget_seconds": 2.0,
+    "variant": "dir_g_lite"
+  },
+  "solver_reported_minimum_ii": 8,
+  "solver_seed_applied": false,
+  "timeout_reason": null,
+  "unresolved_ii": null,
+  "validator_exit_code": 0,
+  "validator_sha": "8615591650fd71875fcafb43fb29ca72349ed5e427c40b4c07e85fb7ebf1fcb9",
+  "validator_stderr": "",
+  "validator_stdout": "{\"checked_edge_channels\": 33, \"checked_ir_producers\": 2, \"ii\": 8, \"status\": \"VALID_M_ABSTRACT_RA_WITNESS\"}\n",
+  "verified_feasible_ii": 8,
+  "wall_time_seconds": 1.6372373339836486,
+  "witness_artifact": "/Users/vuphuongpham/.gemini/antigravity/brain/5a196b19-505d-4b09-a5f1-5322b14cd93e/scratch/overnight-opt/docs/wp31_research_campaign/20261217t1025z/wp32_generalization/trials/SHA2__dir_g_lite/witness.json",
+  "witness_sha256": "afbd21920feda8209ed6c14afbec6e57c815c3b50b6a36fa23d0a7417bca44ab",
+  "worker_peak_rss_mib": null,
+  "worker_rss_mib": 46.953125
+}
