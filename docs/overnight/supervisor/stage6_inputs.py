@@ -38,7 +38,13 @@ def add_input_arguments(parser):
 
 
 def load_problem(args):
-    if json.loads(args.architecture.read_text()) != ARCHITECTURE:
+    architecture = json.loads(args.architecture.read_text())
+    expected = dict(ARCHITECTURE)
+    sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
+    from src.cgra_physical_stage6 import torus_connections
+    expected["connections"] = {str(pe): sorted(neighbors)
+                               for pe, neighbors in sorted(torus_connections(4, 4).items())}
+    if architecture not in (ARCHITECTURE, expected):
         raise ValueError("unsupported architecture")
     if args.max_ii < 1 or args.model == "a0" and args.registers is not None:
         raise ValueError("invalid analysis cap or A0 register argument")

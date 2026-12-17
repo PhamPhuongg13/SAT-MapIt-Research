@@ -124,7 +124,10 @@ def _load_input(path):
     for key, value in ARCHITECTURE.items():
         if key not in ("rows", "cols") and key in architecture and architecture[key] != value:
             raise ValueError(f"Unsupported architecture field {key}={architecture[key]!r} for Stage6 validator")
-    raw_links = payload.get("connections", payload.get("adjacency", architecture.get("adjacency")))
+    raw_links = next((value for value in (
+        payload.get("connections"), payload.get("adjacency"),
+        architecture.get("connections"), architecture.get("adjacency"),
+    ) if value is not None), None)
     if raw_links is None:
         rows, cols = int(architecture.get("rows", 4)), int(architecture.get("cols", 4))
         from src.cgra_physical_stage6 import torus_connections
@@ -293,12 +296,20 @@ def _solve(variant, nodes, edges, links, model, registers, max_ii, ra_timeout,
     )
 
 
-def _native_inputs(output_dir, nodes, edges, rows=4, cols=4):
+def _write_architecture(output_dir, links, rows, cols):
     directory = output_dir / "stage6_input"
     directory.mkdir(parents=True, exist_ok=True)
-    prefix = "input"
-    arch = {**ARCHITECTURE, "rows": rows, "cols": cols}
+    from src.cgra_physical_stage6 import torus_connections
+    arch = {**ARCHITECTURE, "rows": rows, "cols": cols,
+            "four_neighbor_wraparound": links == torus_connections(rows, cols),
+            "connections": {str(pe): sorted(neighbors) for pe, neighbors in sorted(links.items())}}
     (directory / "architecture.json").write_text(json.dumps(arch, sort_keys=True))
+    return directory
+
+
+def _native_inputs(output_dir, nodes, edges, links, rows=4, cols=4):
+    directory = _write_architecture(output_dir, links, rows, cols)
+    prefix = "input"
     (directory / f"{prefix}_nodes").write_text("".join(f"{node} add\n" for node in nodes))
     (directory / f"{prefix}_edges").write_text("".join(f"{u} {v} {d} 1\n" for u, v, d in edges))
     for role in ("liveinnodes", "liveoutnodes", "livein_edges", "liveout_edges", "constants"):
@@ -343,7 +354,7 @@ def _worker(args):
         witness_path.write_text(json.dumps(witness, sort_keys=True, indent=2) + "\n")
         from src.cgra_physical_stage6 import torus_connections
         if rows == 4 and cols == 4 and links == torus_connections(4, 4):
-            directory, prefix = _native_inputs(output_dir, nodes, edges, rows=rows, cols=cols)
+            directory, prefix = _native_inputs(output_dir, nodes, edges, links, rows=rows, cols=cols)
             command = [sys.executable, str(VALIDATOR), "--architecture", str(directory / "architecture.json"),
                        "--oracle-root", str(ORACLE_ROOT), "--model", args.model.lower(),
                        "--max-ii", str(args.max_ii), "--witness", str(witness_path)]
@@ -357,23 +368,29 @@ def _worker(args):
                 "import json, sys; from pathlib import Path\n"
                 "sys.path.insert(0, str(Path(sys.argv[1]))); sys.path.insert(0, str(Path(sys.argv[2])))\n"
                 "import strict_ra_validator as srv, stage6_validator as s6v\n"
-                "spec = json.loads(Path(sys.argv[3]).read_text())\n"
+                "assert sys.argv[3] == '--architecture'\n"
+                "architecture = json.loads(Path(sys.argv[4]).read_text())\n"
+                "spec = json.loads(Path(sys.argv[5]).read_text())\n"
+                "assert architecture == spec['architecture']\n"
                 "links = {int(k): set(v) for k, v in spec['links'].items()}\n"
                 "prob = srv.ProblemSpec(nodes=list(spec['nodes']), opcodes={n: 'add' for n in spec['nodes']}, branch_nodes=[], "
                 "edges=[tuple(e) for e in spec['edges']], livein_nodes=set(), liveout_nodes=set(), "
                 "livein_edges=[], liveout_edges=[], constants_by_dst={}, neighbors=links)\n"
-                "wit = json.loads(Path(sys.argv[4]).read_text())\n"
-                "ii, mapping = srv.validate_abstract_placement(prob, wit, max_ii=int(sys.argv[5]))\n"
+                "wit = json.loads(Path(sys.argv[6]).read_text())\n"
+                "ii, mapping = srv.validate_abstract_placement(prob, wit, max_ii=int(sys.argv[7]))\n"
                 "res = {'status': 'VALID_PRE_RA_WITNESS', 'ii': ii}\n"
-                "if sys.argv[6] == 'A1':\n"
-                "    res = {'status': 'VALID_M_ABSTRACT_RA_WITNESS', 'ii': ii, **s6v.check_allocation(prob, wit, mapping, ii, int(sys.argv[7]))}\n"
+                "if sys.argv[8] == 'A1':\n"
+                "    res = {'status': 'VALID_M_ABSTRACT_RA_WITNESS', 'ii': ii, **s6v.check_allocation(prob, wit, mapping, ii, int(sys.argv[9]))}\n"
                 "print(json.dumps(res, sort_keys=True))\n"
             )
+            directory = _write_architecture(output_dir, links, rows, cols)
             spec_path = output_dir / "stage6_problem.json"
             spec_path.write_text(json.dumps({"nodes": nodes, "edges": [list(e) for e in edges],
-                                             "links": {str(k): sorted(v) for k, v in links.items()}}))
+                                             "links": {str(k): sorted(v) for k, v in links.items()},
+                                             "architecture": json.loads((directory / "architecture.json").read_text())}))
             command = [sys.executable, "-c", val_script, str(ORACLE_ROOT), str(VALIDATOR.parent),
-                       str(spec_path), str(witness_path), str(args.max_ii), args.model, str(args.register_count)]
+                       "--architecture", str(directory / "architecture.json"), str(spec_path),
+                       str(witness_path), str(args.max_ii), args.model, str(args.register_count)]
         checked = subprocess.run(command, capture_output=True, text=True)
         validator_code, validator_stdout, validator_stderr = checked.returncode, checked.stdout, checked.stderr
         valid = _validator_accepts(checked.stdout, checked.returncode, args.model,

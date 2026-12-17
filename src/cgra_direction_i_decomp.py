@@ -6,7 +6,7 @@ from math import ceil
 from src.cgra_b3p_phase_lifted import _b3_search, STATUS_UNKNOWN_LOCAL
 from src.cgra_compact_o456 import solve_compact_min_ii
 from src.cgra_min_ii_verified import SEARCH_LIMIT_REACHED
-from src.register_allocator_verified import STATUS_PROVEN_FEASIBLE
+from src.register_allocator_verified import STATUS_PROVEN_FEASIBLE, register_allocation
 
 
 def _single_directed_cycle(nodes, edges):
@@ -91,13 +91,29 @@ def solve_direction_i_min_ii(nodes, edges, links, register_count=None, *, min_ii
             from src.cgra_search_stage6 import _fold_absolute_mapping
             shift = -min((time for _, time in found.values()), default=0)
             found = {node: (pe, time + shift) for node, (pe, time) in found.items()}
-            horizon = max(1, max((time for _, time in found.values()), default=0) // ii + 1)
-            return {"status": STATUS_PROVEN_FEASIBLE, "minimum_ii": ii, "mapping": found,
-                    "horizon": horizon, "folded_mapping": _fold_absolute_mapping(found, ii, horizon),
-                    "register_allocation": allocation, "method": "Direction-I constructive",
-                    "runtime_feature_trace": {"direction_i": {
-                        "cycle_distance": cycle_distance, "component_sizes": list(map(len, components)),
-                        "probes": probe_trace + [{"ii": ii, "result": "feasible"}]}}}
+            horizon = max(1, max((time for _, time in found.values()), default=0) + 1)
+            folded = _fold_absolute_mapping(found, ii, horizon)
+            if register_count is not None:
+                allocation = register_allocation(
+                    folded, edges, ii, register_count, nodes=nodes, connections=links,
+                    timeout_seconds=max(.001, wall_timeout - (monotonic() - started)),
+                )
+                if allocation.get("proven_feasible") is not True:
+                    found = None
+                else:
+                    return {"status": STATUS_PROVEN_FEASIBLE, "minimum_ii": ii, "mapping": found,
+                            "horizon": horizon, "folded_mapping": folded,
+                            "register_allocation": allocation, "method": "Direction-I constructive",
+                            "runtime_feature_trace": {"direction_i": {
+                                "cycle_distance": cycle_distance, "component_sizes": list(map(len, components)),
+                                "probes": probe_trace + [{"ii": ii, "result": "feasible"}]}}}
+            else:
+                return {"status": STATUS_PROVEN_FEASIBLE, "minimum_ii": ii, "mapping": found,
+                        "horizon": horizon, "folded_mapping": folded,
+                        "register_allocation": allocation, "method": "Direction-I constructive",
+                        "runtime_feature_trace": {"direction_i": {
+                            "cycle_distance": cycle_distance, "component_sizes": list(map(len, components)),
+                            "probes": probe_trace + [{"ii": ii, "result": "feasible"}]}}}
         probe_trace.append({"ii": ii, "result": "budget_exhausted" if found == STATUS_UNKNOWN_LOCAL else "no_witness"})
         remaining = wall_timeout - (monotonic() - started)
         if remaining <= 0:

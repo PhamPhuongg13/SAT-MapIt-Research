@@ -95,6 +95,9 @@ def profile_variant_per_ii(nodes, edges, links, *, max_ii=12, use_twin_sb=False,
                     if ra.get("proven_feasible"):
                         status = "SAT_RA_FEASIBLE"
                         break
+                    if ra.get("proven_infeasible") is not True:
+                        status = "RA_TIMEOUT" if ra.get("status") == "TIMEOUT" else "RA_UNKNOWN"
+                        break
                     ra_rejects += 1
                     solver.add_clause([-lit for lit in chosen])
             finally:

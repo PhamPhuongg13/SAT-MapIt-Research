@@ -48,7 +48,8 @@ def _run_trial(cpath, var, model, regs, max_ii, wall_timeout, ra_timeout, rep, o
         wall = round(time.monotonic() - t0, 4)
         rf = out_dir / "trial_record.json"
         rec = json.loads(rf.read_text()) if rf.exists() else {}
-        status = rec.get("search_status") or ("OUTER_TIMEOUT" if p.returncode != 0 else "UNKNOWN")
+        status = (f"RUNNER_ERROR_EXIT_{p.returncode}" if p.returncode != 0
+                  else rec.get("search_status") or "UNKNOWN")
         return {
             "status": status,
             "minimum_ii": rec.get("minimum_ii"),
@@ -177,7 +178,7 @@ def main():
         out_gen = td / "gen"
         for idx, (c, var) in enumerate(gen_jobs, 1):
             max_ii = 24 if "recurrence" in c["case_id"] else 12
-            r = _run_trial(ROOT / c["path"], var, c["model"], c["registers"] or 4, max_ii, 8.0, 2.0, 1,
+            r = _run_trial(ROOT / c["path"], var, c["model"], c["registers"] if c["registers"] is not None else 0, max_ii, 8.0, 2.0, 1,
                            out_gen / f"{c['case_id']}__{var}")
             r.update({"case": c["case_id"], "family": c["family"], "size_tier": c["size_tier"], "arch": c["arch"], "variant": var})
             gen_trials.append(r)

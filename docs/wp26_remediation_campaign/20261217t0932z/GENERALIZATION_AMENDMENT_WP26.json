@@ -1,0 +1,717 @@
+{
+  "annotations": [
+    {
+      "arch": "6x6_torus",
+      "case": "famA_large_multi_hub_64",
+      "classification": "WRONG_TOPOLOGY",
+      "exit_code": 2,
+      "outer_wall_s": 8.1322,
+      "reason": "Input architecture.connections was ignored by the runner; the archived result used a fallback topology.",
+      "trial_index": 0,
+      "variant": "dir_g"
+    },
+    {
+      "arch": "2x2_torus",
+      "case": "famA_tiny_pure_star_6",
+      "classification": "WRONG_TOPOLOGY",
+      "exit_code": 2,
+      "outer_wall_s": 0.1916,
+      "reason": "Input architecture.connections was ignored by the runner; the archived result used a fallback topology.",
+      "trial_index": 1,
+      "variant": "dir_i"
+    },
+    {
+      "arch": "2x2_torus",
+      "case": "famA_tiny_pure_star_6",
+      "classification": "MISLABELED_RUNNER_ERROR_EXIT",
+      "corrected_status": "RUNNER_ERROR_EXIT_2",
+      "exit_code": 2,
+      "outer_wall_s": 0.1916,
+      "reason": "Process exited non-zero in under one second; subprocess.TimeoutExpired did not occur.",
+      "trial_index": 1,
+      "variant": "dir_i"
+    },
+    {
+      "arch": "2x2_torus",
+      "case": "famD_tiny_cycle_self_4",
+      "classification": "WRONG_TOPOLOGY",
+      "exit_code": 2,
+      "outer_wall_s": 0.1888,
+      "reason": "Input architecture.connections was ignored by the runner; the archived result used a fallback topology.",
+      "trial_index": 2,
+      "variant": "dir_i"
+    },
+    {
+      "arch": "2x2_torus",
+      "case": "famD_tiny_cycle_self_4",
+      "classification": "MISLABELED_RUNNER_ERROR_EXIT",
+      "corrected_status": "RUNNER_ERROR_EXIT_2",
+      "exit_code": 2,
+      "outer_wall_s": 0.1888,
+      "reason": "Process exited non-zero in under one second; subprocess.TimeoutExpired did not occur.",
+      "trial_index": 2,
+      "variant": "dir_i"
+    },
+    {
+      "arch": "2x2_torus",
+      "case": "famC_tiny_near_twin_diff_edge_5",
+      "classification": "WRONG_TOPOLOGY",
+      "exit_code": 2,
+      "outer_wall_s": 0.1859,
+      "reason": "Input architecture.connections was ignored by the runner; the archived result used a fallback topology.",
+      "trial_index": 3,
+      "variant": "o6_sb_twin"
+    },
+    {
+      "arch": "2x2_torus",
+      "case": "famC_tiny_near_twin_diff_edge_5",
+      "classification": "MISLABELED_RUNNER_ERROR_EXIT",
+      "corrected_status": "RUNNER_ERROR_EXIT_2",
+      "exit_code": 2,
+      "outer_wall_s": 0.1859,
+      "reason": "Process exited non-zero in under one second; subprocess.TimeoutExpired did not occur.",
+      "trial_index": 3,
+      "variant": "o6_sb_twin"
+    },
+    {
+      "arch": "6x6_torus",
+      "case": "famA_large_multi_hub_64",
+      "classification": "WRONG_TOPOLOGY",
+      "exit_code": 2,
+      "outer_wall_s": 8.1315,
+      "reason": "Input architecture.connections was ignored by the runner; the archived result used a fallback topology.",
+      "trial_index": 4,
+      "variant": "dir_i"
+    },
+    {
+      "arch": "2x2_torus",
+      "case": "famC_tiny_relabeled_star_6",
+      "classification": "WRONG_TOPOLOGY",
+      "exit_code": 2,
+      "outer_wall_s": 0.1865,
+      "reason": "Input architecture.connections was ignored by the runner; the archived result used a fallback topology.",
+      "trial_index": 11,
+      "variant": "dir_i"
+    },
+    {
+      "arch": "2x2_torus",
+      "case": "famC_tiny_relabeled_star_6",
+      "classification": "MISLABELED_RUNNER_ERROR_EXIT",
+      "corrected_status": "RUNNER_ERROR_EXIT_2",
+      "exit_code": 2,
+      "outer_wall_s": 0.1865,
+      "reason": "Process exited non-zero in under one second; subprocess.TimeoutExpired did not occur.",
+      "trial_index": 11,
+      "variant": "dir_i"
+    },
+    {
+      "arch": "2x2_torus",
+      "case": "famC_tiny_near_twin_diff_edge_5",
+      "classification": "WRONG_TOPOLOGY",
+      "exit_code": 2,
+      "outer_wall_s": 0.1832,
+      "reason": "Input architecture.connections was ignored by the runner; the archived result used a fallback topology.",
+      "trial_index": 13,
+      "variant": "o6"
+    },
+    {
+      "arch": "2x2_torus",
+      "case": "famC_tiny_near_twin_diff_edge_5",
+      "classification": "MISLABELED_RUNNER_ERROR_EXIT",
+      "corrected_status": "RUNNER_ERROR_EXIT_2",
+      "exit_code": 2,
+      "outer_wall_s": 0.1832,
+      "reason": "Process exited non-zero in under one second; subprocess.TimeoutExpired did not occur.",
+      "trial_index": 13,
+      "variant": "o6"
+    },
+    {
+      "arch": "2x2_torus",
+      "case": "famC_tiny_relabeled_star_6",
+      "classification": "WRONG_TOPOLOGY",
+      "exit_code": 2,
+      "outer_wall_s": 0.1897,
+      "reason": "Input architecture.connections was ignored by the runner; the archived result used a fallback topology.",
+      "trial_index": 14,
+      "variant": "dir_g"
+    },
+    {
+      "arch": "2x2_torus",
+      "case": "famC_tiny_relabeled_star_6",
+      "classification": "MISLABELED_RUNNER_ERROR_EXIT",
+      "corrected_status": "RUNNER_ERROR_EXIT_2",
+      "exit_code": 2,
+      "outer_wall_s": 0.1897,
+      "reason": "Process exited non-zero in under one second; subprocess.TimeoutExpired did not occur.",
+      "trial_index": 14,
+      "variant": "dir_g"
+    },
+    {
+      "arch": "4x4_directed_asym",
+      "case": "famB_med_asym_arch_24",
+      "classification": "WRONG_TOPOLOGY",
+      "exit_code": 0,
+      "outer_wall_s": 2.7973,
+      "reason": "Input architecture.connections was ignored by the runner; the archived result used a fallback topology.",
+      "trial_index": 17,
+      "variant": "dir_g"
+    },
+    {
+      "arch": "2x2_torus",
+      "case": "famC_tiny_near_twin_diff_dist_5",
+      "classification": "WRONG_TOPOLOGY",
+      "exit_code": 0,
+      "outer_wall_s": 0.2513,
+      "reason": "Input architecture.connections was ignored by the runner; the archived result used a fallback topology.",
+      "trial_index": 18,
+      "variant": "o6_sb_twin"
+    },
+    {
+      "arch": "4x4_king",
+      "case": "famB_med_king_twins_28",
+      "classification": "WRONG_TOPOLOGY",
+      "exit_code": 0,
+      "outer_wall_s": 0.5931,
+      "reason": "Input architecture.connections was ignored by the runner; the archived result used a fallback topology.",
+      "trial_index": 20,
+      "variant": "dir_i"
+    },
+    {
+      "arch": "2x2_torus",
+      "case": "famC_tiny_near_twin_diff_dist_5",
+      "classification": "WRONG_TOPOLOGY",
+      "exit_code": 0,
+      "outer_wall_s": 0.5151,
+      "reason": "Input architecture.connections was ignored by the runner; the archived result used a fallback topology.",
+      "trial_index": 22,
+      "variant": "dir_i"
+    },
+    {
+      "arch": "2x2_torus",
+      "case": "famD_tiny_cycle_self_4",
+      "classification": "WRONG_TOPOLOGY",
+      "exit_code": 2,
+      "outer_wall_s": 0.187,
+      "reason": "Input architecture.connections was ignored by the runner; the archived result used a fallback topology.",
+      "trial_index": 23,
+      "variant": "o6"
+    },
+    {
+      "arch": "2x2_torus",
+      "case": "famD_tiny_cycle_self_4",
+      "classification": "MISLABELED_RUNNER_ERROR_EXIT",
+      "corrected_status": "RUNNER_ERROR_EXIT_2",
+      "exit_code": 2,
+      "outer_wall_s": 0.187,
+      "reason": "Process exited non-zero in under one second; subprocess.TimeoutExpired did not occur.",
+      "trial_index": 23,
+      "variant": "o6"
+    },
+    {
+      "arch": "3x3_mesh",
+      "case": "famC_small_random_nontwin_16",
+      "classification": "WRONG_TOPOLOGY",
+      "exit_code": 2,
+      "outer_wall_s": 0.1942,
+      "reason": "Input architecture.connections was ignored by the runner; the archived result used a fallback topology.",
+      "trial_index": 26,
+      "variant": "o6_sb_twin"
+    },
+    {
+      "arch": "2x2_torus",
+      "case": "famC_tiny_near_twin_diff_dist_5",
+      "classification": "WRONG_TOPOLOGY",
+      "exit_code": 0,
+      "outer_wall_s": 0.2787,
+      "reason": "Input architecture.connections was ignored by the runner; the archived result used a fallback topology.",
+      "trial_index": 27,
+      "variant": "dir_g"
+    },
+    {
+      "arch": "2x2_torus",
+      "case": "famC_tiny_relabeled_star_6",
+      "classification": "WRONG_TOPOLOGY",
+      "exit_code": 2,
+      "outer_wall_s": 0.1969,
+      "reason": "Input architecture.connections was ignored by the runner; the archived result used a fallback topology.",
+      "trial_index": 28,
+      "variant": "o6_sb_twin"
+    },
+    {
+      "arch": "2x2_torus",
+      "case": "famC_tiny_relabeled_star_6",
+      "classification": "MISLABELED_RUNNER_ERROR_EXIT",
+      "corrected_status": "RUNNER_ERROR_EXIT_2",
+      "exit_code": 2,
+      "outer_wall_s": 0.1969,
+      "reason": "Process exited non-zero in under one second; subprocess.TimeoutExpired did not occur.",
+      "trial_index": 28,
+      "variant": "o6_sb_twin"
+    },
+    {
+      "arch": "3x3_mesh",
+      "case": "famC_small_random_nontwin_16",
+      "classification": "WRONG_TOPOLOGY",
+      "exit_code": 2,
+      "outer_wall_s": 2.2407,
+      "reason": "Input architecture.connections was ignored by the runner; the archived result used a fallback topology.",
+      "trial_index": 29,
+      "variant": "dir_i"
+    },
+    {
+      "arch": "2x2_torus",
+      "case": "famC_tiny_near_twin_diff_edge_5",
+      "classification": "WRONG_TOPOLOGY",
+      "exit_code": 2,
+      "outer_wall_s": 0.1943,
+      "reason": "Input architecture.connections was ignored by the runner; the archived result used a fallback topology.",
+      "trial_index": 30,
+      "variant": "dir_i"
+    },
+    {
+      "arch": "2x2_torus",
+      "case": "famC_tiny_near_twin_diff_edge_5",
+      "classification": "MISLABELED_RUNNER_ERROR_EXIT",
+      "corrected_status": "RUNNER_ERROR_EXIT_2",
+      "exit_code": 2,
+      "outer_wall_s": 0.1943,
+      "reason": "Process exited non-zero in under one second; subprocess.TimeoutExpired did not occur.",
+      "trial_index": 30,
+      "variant": "dir_i"
+    },
+    {
+      "arch": "3x3_mesh",
+      "case": "famD_small_reg_pressure_12",
+      "classification": "WRONG_TOPOLOGY",
+      "exit_code": 2,
+      "outer_wall_s": 0.2602,
+      "reason": "Input architecture.connections was ignored by the runner; the archived result used a fallback topology.",
+      "trial_index": 32,
+      "variant": "o6_sb_twin"
+    },
+    {
+      "arch": "3x3_mesh",
+      "case": "famD_small_reg_pressure_12",
+      "classification": "MISLABELED_RUNNER_ERROR_EXIT",
+      "corrected_status": "RUNNER_ERROR_EXIT_2",
+      "exit_code": 2,
+      "outer_wall_s": 0.2602,
+      "reason": "Process exited non-zero in under one second; subprocess.TimeoutExpired did not occur.",
+      "trial_index": 32,
+      "variant": "o6_sb_twin"
+    },
+    {
+      "arch": "6x6_torus",
+      "case": "famA_large_multi_hub_64",
+      "classification": "WRONG_TOPOLOGY",
+      "exit_code": 2,
+      "outer_wall_s": 8.1357,
+      "reason": "Input architecture.connections was ignored by the runner; the archived result used a fallback topology.",
+      "trial_index": 33,
+      "variant": "o6_sb_twin"
+    },
+    {
+      "arch": "3x3_mesh",
+      "case": "famD_small_reg_pressure_12",
+      "classification": "WRONG_TOPOLOGY",
+      "exit_code": 2,
+      "outer_wall_s": 0.1974,
+      "reason": "Input architecture.connections was ignored by the runner; the archived result used a fallback topology.",
+      "trial_index": 35,
+      "variant": "o6"
+    },
+    {
+      "arch": "3x3_mesh",
+      "case": "famD_small_reg_pressure_12",
+      "classification": "MISLABELED_RUNNER_ERROR_EXIT",
+      "corrected_status": "RUNNER_ERROR_EXIT_2",
+      "exit_code": 2,
+      "outer_wall_s": 0.1974,
+      "reason": "Process exited non-zero in under one second; subprocess.TimeoutExpired did not occur.",
+      "trial_index": 35,
+      "variant": "o6"
+    },
+    {
+      "arch": "4x4_king",
+      "case": "famB_med_king_twins_28",
+      "classification": "WRONG_TOPOLOGY",
+      "exit_code": 0,
+      "outer_wall_s": 0.3855,
+      "reason": "Input architecture.connections was ignored by the runner; the archived result used a fallback topology.",
+      "trial_index": 37,
+      "variant": "o6_sb_twin"
+    },
+    {
+      "arch": "3x3_mesh",
+      "case": "famC_small_random_nontwin_16",
+      "classification": "WRONG_TOPOLOGY",
+      "exit_code": 2,
+      "outer_wall_s": 0.189,
+      "reason": "Input architecture.connections was ignored by the runner; the archived result used a fallback topology.",
+      "trial_index": 38,
+      "variant": "o6"
+    },
+    {
+      "arch": "2x2_torus",
+      "case": "famB_tiny_twin_chains_6",
+      "classification": "WRONG_TOPOLOGY",
+      "exit_code": 2,
+      "outer_wall_s": 0.1882,
+      "reason": "Input architecture.connections was ignored by the runner; the archived result used a fallback topology.",
+      "trial_index": 40,
+      "variant": "dir_i"
+    },
+    {
+      "arch": "2x2_torus",
+      "case": "famB_tiny_twin_chains_6",
+      "classification": "MISLABELED_RUNNER_ERROR_EXIT",
+      "corrected_status": "RUNNER_ERROR_EXIT_2",
+      "exit_code": 2,
+      "outer_wall_s": 0.1882,
+      "reason": "Process exited non-zero in under one second; subprocess.TimeoutExpired did not occur.",
+      "trial_index": 40,
+      "variant": "dir_i"
+    },
+    {
+      "arch": "3x3_mesh",
+      "case": "famD_small_reg_pressure_12",
+      "classification": "WRONG_TOPOLOGY",
+      "exit_code": 2,
+      "outer_wall_s": 0.187,
+      "reason": "Input architecture.connections was ignored by the runner; the archived result used a fallback topology.",
+      "trial_index": 41,
+      "variant": "dir_i"
+    },
+    {
+      "arch": "3x3_mesh",
+      "case": "famD_small_reg_pressure_12",
+      "classification": "MISLABELED_RUNNER_ERROR_EXIT",
+      "corrected_status": "RUNNER_ERROR_EXIT_2",
+      "exit_code": 2,
+      "outer_wall_s": 0.187,
+      "reason": "Process exited non-zero in under one second; subprocess.TimeoutExpired did not occur.",
+      "trial_index": 41,
+      "variant": "dir_i"
+    },
+    {
+      "arch": "2x2_torus",
+      "case": "famA_tiny_pure_star_6",
+      "classification": "WRONG_TOPOLOGY",
+      "exit_code": 2,
+      "outer_wall_s": 0.195,
+      "reason": "Input architecture.connections was ignored by the runner; the archived result used a fallback topology.",
+      "trial_index": 43,
+      "variant": "o6_sb_twin"
+    },
+    {
+      "arch": "2x2_torus",
+      "case": "famA_tiny_pure_star_6",
+      "classification": "MISLABELED_RUNNER_ERROR_EXIT",
+      "corrected_status": "RUNNER_ERROR_EXIT_2",
+      "exit_code": 2,
+      "outer_wall_s": 0.195,
+      "reason": "Process exited non-zero in under one second; subprocess.TimeoutExpired did not occur.",
+      "trial_index": 43,
+      "variant": "o6_sb_twin"
+    },
+    {
+      "arch": "2x2_torus",
+      "case": "famC_tiny_near_twin_diff_edge_5",
+      "classification": "WRONG_TOPOLOGY",
+      "exit_code": 2,
+      "outer_wall_s": 0.1971,
+      "reason": "Input architecture.connections was ignored by the runner; the archived result used a fallback topology.",
+      "trial_index": 44,
+      "variant": "dir_g"
+    },
+    {
+      "arch": "2x2_torus",
+      "case": "famC_tiny_near_twin_diff_edge_5",
+      "classification": "MISLABELED_RUNNER_ERROR_EXIT",
+      "corrected_status": "RUNNER_ERROR_EXIT_2",
+      "exit_code": 2,
+      "outer_wall_s": 0.1971,
+      "reason": "Process exited non-zero in under one second; subprocess.TimeoutExpired did not occur.",
+      "trial_index": 44,
+      "variant": "dir_g"
+    },
+    {
+      "arch": "6x6_torus",
+      "case": "famA_large_multi_hub_64",
+      "classification": "WRONG_TOPOLOGY",
+      "exit_code": 2,
+      "outer_wall_s": 8.1295,
+      "reason": "Input architecture.connections was ignored by the runner; the archived result used a fallback topology.",
+      "trial_index": 45,
+      "variant": "o6"
+    },
+    {
+      "arch": "4x4_king",
+      "case": "famB_med_king_twins_28",
+      "classification": "WRONG_TOPOLOGY",
+      "exit_code": 0,
+      "outer_wall_s": 1.1607,
+      "reason": "Input architecture.connections was ignored by the runner; the archived result used a fallback topology.",
+      "trial_index": 46,
+      "variant": "dir_g"
+    },
+    {
+      "arch": "4x4_directed_asym",
+      "case": "famB_med_asym_arch_24",
+      "classification": "WRONG_TOPOLOGY",
+      "exit_code": 0,
+      "outer_wall_s": 0.7479,
+      "reason": "Input architecture.connections was ignored by the runner; the archived result used a fallback topology.",
+      "trial_index": 47,
+      "variant": "dir_i"
+    },
+    {
+      "arch": "4x4_king",
+      "case": "famB_med_king_twins_28",
+      "classification": "WRONG_TOPOLOGY",
+      "exit_code": 0,
+      "outer_wall_s": 0.3885,
+      "reason": "Input architecture.connections was ignored by the runner; the archived result used a fallback topology.",
+      "trial_index": 48,
+      "variant": "o6"
+    },
+    {
+      "arch": "2x2_torus",
+      "case": "famB_tiny_twin_chains_6",
+      "classification": "WRONG_TOPOLOGY",
+      "exit_code": 2,
+      "outer_wall_s": 0.1885,
+      "reason": "Input architecture.connections was ignored by the runner; the archived result used a fallback topology.",
+      "trial_index": 49,
+      "variant": "o6"
+    },
+    {
+      "arch": "2x2_torus",
+      "case": "famB_tiny_twin_chains_6",
+      "classification": "MISLABELED_RUNNER_ERROR_EXIT",
+      "corrected_status": "RUNNER_ERROR_EXIT_2",
+      "exit_code": 2,
+      "outer_wall_s": 0.1885,
+      "reason": "Process exited non-zero in under one second; subprocess.TimeoutExpired did not occur.",
+      "trial_index": 49,
+      "variant": "o6"
+    },
+    {
+      "arch": "2x2_torus",
+      "case": "famC_tiny_relabeled_star_6",
+      "classification": "WRONG_TOPOLOGY",
+      "exit_code": 2,
+      "outer_wall_s": 0.1974,
+      "reason": "Input architecture.connections was ignored by the runner; the archived result used a fallback topology.",
+      "trial_index": 51,
+      "variant": "o6"
+    },
+    {
+      "arch": "2x2_torus",
+      "case": "famC_tiny_relabeled_star_6",
+      "classification": "MISLABELED_RUNNER_ERROR_EXIT",
+      "corrected_status": "RUNNER_ERROR_EXIT_2",
+      "exit_code": 2,
+      "outer_wall_s": 0.1974,
+      "reason": "Process exited non-zero in under one second; subprocess.TimeoutExpired did not occur.",
+      "trial_index": 51,
+      "variant": "o6"
+    },
+    {
+      "arch": "4x4_directed_asym",
+      "case": "famB_med_asym_arch_24",
+      "classification": "WRONG_TOPOLOGY",
+      "exit_code": 0,
+      "outer_wall_s": 0.462,
+      "reason": "Input architecture.connections was ignored by the runner; the archived result used a fallback topology.",
+      "trial_index": 52,
+      "variant": "o6_sb_twin"
+    },
+    {
+      "arch": "3x3_mesh",
+      "case": "famC_small_random_nontwin_16",
+      "classification": "WRONG_TOPOLOGY",
+      "exit_code": 2,
+      "outer_wall_s": 0.2019,
+      "reason": "Input architecture.connections was ignored by the runner; the archived result used a fallback topology.",
+      "trial_index": 53,
+      "variant": "dir_g"
+    },
+    {
+      "arch": "4x4_directed_asym",
+      "case": "famB_med_asym_arch_24",
+      "classification": "WRONG_TOPOLOGY",
+      "exit_code": 0,
+      "outer_wall_s": 0.4633,
+      "reason": "Input architecture.connections was ignored by the runner; the archived result used a fallback topology.",
+      "trial_index": 54,
+      "variant": "o6"
+    },
+    {
+      "arch": "2x2_torus",
+      "case": "famB_tiny_twin_chains_6",
+      "classification": "WRONG_TOPOLOGY",
+      "exit_code": 2,
+      "outer_wall_s": 0.1846,
+      "reason": "Input architecture.connections was ignored by the runner; the archived result used a fallback topology.",
+      "trial_index": 55,
+      "variant": "dir_g"
+    },
+    {
+      "arch": "2x2_torus",
+      "case": "famB_tiny_twin_chains_6",
+      "classification": "MISLABELED_RUNNER_ERROR_EXIT",
+      "corrected_status": "RUNNER_ERROR_EXIT_2",
+      "exit_code": 2,
+      "outer_wall_s": 0.1846,
+      "reason": "Process exited non-zero in under one second; subprocess.TimeoutExpired did not occur.",
+      "trial_index": 55,
+      "variant": "dir_g"
+    },
+    {
+      "arch": "2x2_torus",
+      "case": "famD_tiny_cycle_self_4",
+      "classification": "WRONG_TOPOLOGY",
+      "exit_code": 2,
+      "outer_wall_s": 0.1825,
+      "reason": "Input architecture.connections was ignored by the runner; the archived result used a fallback topology.",
+      "trial_index": 56,
+      "variant": "dir_g"
+    },
+    {
+      "arch": "2x2_torus",
+      "case": "famD_tiny_cycle_self_4",
+      "classification": "MISLABELED_RUNNER_ERROR_EXIT",
+      "corrected_status": "RUNNER_ERROR_EXIT_2",
+      "exit_code": 2,
+      "outer_wall_s": 0.1825,
+      "reason": "Process exited non-zero in under one second; subprocess.TimeoutExpired did not occur.",
+      "trial_index": 56,
+      "variant": "dir_g"
+    },
+    {
+      "arch": "2x2_torus",
+      "case": "famA_tiny_pure_star_6",
+      "classification": "WRONG_TOPOLOGY",
+      "exit_code": 2,
+      "outer_wall_s": 0.1853,
+      "reason": "Input architecture.connections was ignored by the runner; the archived result used a fallback topology.",
+      "trial_index": 57,
+      "variant": "dir_g"
+    },
+    {
+      "arch": "2x2_torus",
+      "case": "famA_tiny_pure_star_6",
+      "classification": "MISLABELED_RUNNER_ERROR_EXIT",
+      "corrected_status": "RUNNER_ERROR_EXIT_2",
+      "exit_code": 2,
+      "outer_wall_s": 0.1853,
+      "reason": "Process exited non-zero in under one second; subprocess.TimeoutExpired did not occur.",
+      "trial_index": 57,
+      "variant": "dir_g"
+    },
+    {
+      "arch": "2x2_torus",
+      "case": "famB_tiny_twin_chains_6",
+      "classification": "WRONG_TOPOLOGY",
+      "exit_code": 2,
+      "outer_wall_s": 0.1873,
+      "reason": "Input architecture.connections was ignored by the runner; the archived result used a fallback topology.",
+      "trial_index": 59,
+      "variant": "o6_sb_twin"
+    },
+    {
+      "arch": "2x2_torus",
+      "case": "famB_tiny_twin_chains_6",
+      "classification": "MISLABELED_RUNNER_ERROR_EXIT",
+      "corrected_status": "RUNNER_ERROR_EXIT_2",
+      "exit_code": 2,
+      "outer_wall_s": 0.1873,
+      "reason": "Process exited non-zero in under one second; subprocess.TimeoutExpired did not occur.",
+      "trial_index": 59,
+      "variant": "o6_sb_twin"
+    },
+    {
+      "arch": "2x2_torus",
+      "case": "famC_tiny_near_twin_diff_dist_5",
+      "classification": "WRONG_TOPOLOGY",
+      "exit_code": 0,
+      "outer_wall_s": 0.243,
+      "reason": "Input architecture.connections was ignored by the runner; the archived result used a fallback topology.",
+      "trial_index": 60,
+      "variant": "o6"
+    },
+    {
+      "arch": "3x3_mesh",
+      "case": "famD_small_reg_pressure_12",
+      "classification": "WRONG_TOPOLOGY",
+      "exit_code": 2,
+      "outer_wall_s": 0.1953,
+      "reason": "Input architecture.connections was ignored by the runner; the archived result used a fallback topology.",
+      "trial_index": 61,
+      "variant": "dir_g"
+    },
+    {
+      "arch": "3x3_mesh",
+      "case": "famD_small_reg_pressure_12",
+      "classification": "MISLABELED_RUNNER_ERROR_EXIT",
+      "corrected_status": "RUNNER_ERROR_EXIT_2",
+      "exit_code": 2,
+      "outer_wall_s": 0.1953,
+      "reason": "Process exited non-zero in under one second; subprocess.TimeoutExpired did not occur.",
+      "trial_index": 61,
+      "variant": "dir_g"
+    },
+    {
+      "arch": "2x2_torus",
+      "case": "famA_tiny_pure_star_6",
+      "classification": "WRONG_TOPOLOGY",
+      "exit_code": 2,
+      "outer_wall_s": 0.1963,
+      "reason": "Input architecture.connections was ignored by the runner; the archived result used a fallback topology.",
+      "trial_index": 62,
+      "variant": "o6"
+    },
+    {
+      "arch": "2x2_torus",
+      "case": "famA_tiny_pure_star_6",
+      "classification": "MISLABELED_RUNNER_ERROR_EXIT",
+      "corrected_status": "RUNNER_ERROR_EXIT_2",
+      "exit_code": 2,
+      "outer_wall_s": 0.1963,
+      "reason": "Process exited non-zero in under one second; subprocess.TimeoutExpired did not occur.",
+      "trial_index": 62,
+      "variant": "o6"
+    },
+    {
+      "arch": "2x2_torus",
+      "case": "famD_tiny_cycle_self_4",
+      "classification": "WRONG_TOPOLOGY",
+      "exit_code": 2,
+      "outer_wall_s": 0.198,
+      "reason": "Input architecture.connections was ignored by the runner; the archived result used a fallback topology.",
+      "trial_index": 63,
+      "variant": "o6_sb_twin"
+    },
+    {
+      "arch": "2x2_torus",
+      "case": "famD_tiny_cycle_self_4",
+      "classification": "MISLABELED_RUNNER_ERROR_EXIT",
+      "corrected_status": "RUNNER_ERROR_EXIT_2",
+      "exit_code": 2,
+      "outer_wall_s": 0.198,
+      "reason": "Process exited non-zero in under one second; subprocess.TimeoutExpired did not occur.",
+      "trial_index": 63,
+      "variant": "o6_sb_twin"
+    }
+  ],
+  "campaign": "WP26-FIX",
+  "historical_source_modified": false,
+  "schema_version": 1,
+  "source_file": "docs/master_research/20261217t0736z/results_wp22_23_generalization.json",
+  "source_sha256": "efa29bd2c09709e5b4e1d1c2f0d435a4faacf33cffeb308139f4f7657a10dc46",
+  "summary": {
+    "MISLABELED_RUNNER_ERROR_EXIT": 24,
+    "WRONG_TOPOLOGY": 44
+  }
+}
