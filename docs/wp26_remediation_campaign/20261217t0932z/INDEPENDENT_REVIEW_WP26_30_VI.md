@@ -1,22 +1,21 @@
-# Review độc lập WP26–WP30
+# Rà soát khoa học độc lập WP26–WP30
 
-## Verdict: `CHANGES_REQUIRED`
+## Verdict: `APPROVED_FOR_NEXT_RESEARCH_STAGE`
 
-### Phát hiện cần sửa
+Rà soát trên commit được ghim `b00c4a39636893b9b97e3df0206fe8ec32292c01` (`mr/review-wp26-30-r2`). Hai phát hiện trong lần rà soát trước đã được khắc phục và xác minh lại.
 
-1. **WP26 — profiler WP16 không dừng ở RA chưa xác định.** Trong [profile_wp16_causal.py](/tmp/wp26_review/scripts/profile_wp16_causal.py:98), `RA_TIMEOUT` và `RA_UNKNOWN` thoát vòng SAT của II hiện tại, nhưng điều kiện sau đó chỉ dừng vòng II với `SAT_RA_FEASIBLE` hoặc `TIMEOUT` (dòng 121). Vì vậy profiler tiếp tục II cao hơn và tổng hợp `RA_TIMEOUT`/`RA_UNKNOWN` vào `o6_lower_ii_unsat_s` (dòng 148). Đây có thể ghi nhầm thời gian unresolved thành bằng chứng lower-II không khả thi, trái với mô tả WP26. Cần dừng toàn bộ phép thử ở hai trạng thái này và loại chúng khỏi thống kê UNSAT; chạy lại profiler và cập nhật báo cáo/dữ liệu phụ thuộc.
+## Xác minh các phát hiện đã khắc phục
 
-2. **WP30 — chưa đủ provenance để tái kiểm chứng 135 lượt.** Manifest có 135 tên trial, SHA256 witness, stdout validator và cờ pass, nhưng `variant` đều `null`; không có witness được đóng gói trong thư mục campaign, hash input/topology, validator/version/command hay bằng chứng replay theo từng trial. Do đó số đếm `135/135` nhất quán nội bộ, nhưng tuyên bố replay độc lập và nguồn gốc Linux chưa kiểm chứng được từ artifact được cung cấp. Bổ sung manifest tái lập được hoặc hạ nhãn kết quả xuống chưa xác minh.
+1. **WP26 — dừng profiling khi RA chưa kết luận và không tính thời gian đó là UNSAT.** Trong `scripts/profile_wp16_causal.py`, trạng thái `RA_TIMEOUT` và `RA_UNKNOWN` thoát vòng SAT hiện tại; vòng II bên ngoài cũng dừng ở cả hai trạng thái. Phép tính `o6_lower_ii_unsat_s` chỉ cộng các trạng thái `LB_UNSAT`, `PRUNE_UNSAT`, `HALL_UNSAT` và `UNSAT`. Regression mới trong `tests/minimum_ii/test_mr_wp26_remediation.py` kiểm tra riêng cả RA timeout lẫn RA unknown, xác nhận chỉ có một II được xử lý và thời gian unresolved không bị cộng vào UNSAT. Đã kiểm tra dữ liệu `wp16_causal_profiling_remediated.json`: các hàng dừng ở trạng thái unresolved không xuất hiện II tiếp theo và các trạng thái đó không thuộc nhóm được cộng vào chỉ số lower-II UNSAT.
 
-### Các phần đã đối chiếu
+2. **WP30 — manifest có provenance và replay tái lập được.** `scripts/replay_wp30_witnesses.py` lấy variant từ cấu hình trial/solver hoặc tên thư mục, ghi input SHA, topology hash, đường dẫn và SHA256 witness, đường dẫn problem/input, lệnh validator từng trial cùng kết quả validator. Trong manifest, cả 135 trial có witness đều có variant khác null và đủ các trường được yêu cầu. Đối chiếu toàn bộ 135 bản ghi với `trial_record.json`/`_worker_result.json` cho thấy input SHA và topology hash khớp; SHA256 của từng witness trên đĩa cũng khớp. SHA256 của hai validator trong manifest khớp các tệp validator hiện tại. Đã chạy lại `scripts/replay_wp30_witnesses.py` trên commit ghim: **144** trial directories, **135** witness được replay, **135 passed**, **0 failed**, **9** lượt không có witness. Manifest được giữ nguyên sau lần chạy xác minh; khác biệt duy nhất khi script tái sinh là trường `git_head` cập nhật từ commit remediation trước sang commit đang ghim.
 
-- **WP26:** loader đọc `architecture.connections`; hash topology chuẩn hóa; kiểm tra sao II=3 trên 2×2 và II=2 trên 4×4; giữ `R=0`; Direction I tính lại horizon/folded mapping và RA trên mapping cuối; Direction H có công thức đếm encoding. Phần lớn regression tương ứng có mặt.
-- **WP27:** chứng minh fanout là cận dưới an toàn: giữ ràng buộc topology, thời gian/độ trễ, preservation theo cửa sổ ghi đè chung và ghép các ô PE-cycle phân biệt; bỏ node khác chỉ nới lỏng. Consumer cùng PE được xử lý; II=1 không sinh ứng viên cùng PE vì điều kiện `delta < II`. Raw results có 37 witness hợp lệ, 5 timeout; không thấy tuyên bố timeout là nghiệm.
-- **WP28:** H2 thêm đúng kênh `y ↔ OR(x)` và giữ nguyên biến/ràng buộc placement nền, nên projection SAT chính xác và witness không đổi. Đây chưa phải quotient giảm biến chính; helper lift chỉ dùng được với occupancy hợp lệ. Báo cáo thận trọng về hiệu năng và nêu đúng giới hạn phép đo so SB-Twin.
-- **WP29:** 100/100 trial có status phân loại; 56 nghiệm đều được validator độc lập chấp nhận, 0 witness sai; dữ liệu giữ input hash, topology hash, witness hash và provenance. Các tỷ lệ tóm tắt khớp raw results. Timeout/runner errors được phân biệt.
+## Kiểm tra hồi quy
 
-### Kiểm tra
+Đã chạy đúng lệnh được yêu cầu:
 
-`python3 -m pytest -q -p no:cacheprovider tests/minimum_ii/test_mr_*.py tests/minimum_ii/test_night_*.py tests/minimum_ii/test_exp_wp02_a1_runner.py` — **64 passed**. Lệnh `pytest` trực tiếp không có trên PATH.
+`/Users/vuphuongpham/Desktop/SAT-MapIt-Research/.venv/bin/python -m pytest -q -p no:cacheprovider tests/minimum_ii/test_mr_*.py tests/minimum_ii/test_night_*.py tests/minimum_ii/test_exp_wp02_a1_runner.py`
 
-Chưa chấp thuận sang giai đoạn tiếp theo cho tới khi khắc phục lỗi phân loại profiler và hoàn thiện provenance WP30.
+**Kết quả: 65 passed trong 16.33 giây.**
+
+Các phần WP26–WP29 đã đối chiếu trong lần rà soát trước vẫn được giữ nguyên: kiểm tra topology/hash và correctness, chứng minh cận dưới fanout, projection và chi phí encoding WP28, cùng phân loại/validator cho kết quả WP29. Không phát hiện vấn đề mới trong phạm vi rà soát này.
