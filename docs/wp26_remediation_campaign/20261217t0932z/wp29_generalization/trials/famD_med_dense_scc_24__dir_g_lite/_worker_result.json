@@ -1,0 +1,41 @@
+{
+  "canonical_topology_hash": "894a0e2cb5017ca3ebebc01487c3c65469ef418f4adddff6a747755b4e74a01c",
+  "independent_minimum_ii_proof": null,
+  "independent_validation": false,
+  "independently_certified_minimum_ii": null,
+  "inner_time_seconds": 0.03770987497409806,
+  "minimum_ii": null,
+  "python_tracemalloc_peak_bytes": 2771967,
+  "runtime_feature_trace": {
+    "direction_g": {
+      "edge_density": 0.06521739130434782,
+      "fallback": null,
+      "fanout_lower_bound": 13,
+      "max_out_degree": 2,
+      "max_pe_degree": 4,
+      "primary_backend": null,
+      "pure_star": false,
+      "select_b2": false
+    }
+  },
+  "search_reason": null,
+  "search_status": "SEARCH_LIMIT_REACHED",
+  "solver_config": {
+    "max_ii": 12,
+    "model": "A1",
+    "portfolio_trace": null,
+    "ra_timeout_seconds": 2.0,
+    "register_count": 4,
+    "temporal_budget_assignments": 4,
+    "temporal_budget_seconds": 2.0,
+    "variant": "dir_g_lite"
+  },
+  "solver_reported_minimum_ii": null,
+  "solver_seed_applied": false,
+  "unresolved_ii": null,
+  "validator_exit_code": null,
+  "validator_stderr": "",
+  "validator_stdout": "",
+  "verified_feasible_ii": null,
+  "witness_artifact": null
+}

@@ -1,0 +1,63 @@
+{
+  "case_id": "famC_tiny_relabeled_star_6",
+  "family": "C_adversarial",
+  "size_tier": "tiny",
+  "nodes": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "edges": [
+    [
+      5,
+      4,
+      0
+    ],
+    [
+      5,
+      3,
+      0
+    ],
+    [
+      5,
+      2,
+      0
+    ],
+    [
+      5,
+      1,
+      0
+    ],
+    [
+      5,
+      0,
+      0
+    ]
+  ],
+  "architecture": {
+    "name": "2x2_torus",
+    "connections": {
+      "0": [
+        1,
+        2
+      ],
+      "1": [
+        0,
+        3
+      ],
+      "2": [
+        0,
+        3
+      ],
+      "3": [
+        1,
+        2
+      ]
+    }
+  },
+  "model": "A1",
+  "register_count": 2
+}
