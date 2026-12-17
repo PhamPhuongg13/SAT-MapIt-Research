@@ -1,0 +1,1884 @@
+{
+  "benchmark_provenance": "SAT-MapIt Original checkout at /private/tmp/stage6-sat-mapit-original",
+  "branch": "mr/wp50-baselines",
+  "configuration": {
+    "cols": 4,
+    "max_ii": 12,
+    "original_outer_timeout_s": 8.0,
+    "per_trial_timeout_s": 8.0,
+    "register_allocation_timeout_s": 2,
+    "registers_per_pe": 10,
+    "repetitions": 1,
+    "repo_model": "M_abstract (runner label A1)",
+    "rows": 4,
+    "seed": 20261217,
+    "topology": "4x4 torus"
+  },
+  "created_utc": "2026-12-17",
+  "dependencies": {
+    "python-sat": "1.9.dev27",
+    "z3-solver": "5.4.1.0"
+  },
+  "evidence_separation": {
+    "independently_reproduced_trials": [
+      {
+        "case_id": "BitCount",
+        "result": {
+          "artifacts_dir": "/tmp/wp50_matched_trials/BitCount/o6",
+          "command": [
+            "/Library/Frameworks/Python.framework/Versions/3.15/bin/python3",
+            "-m",
+            "src.cgra_a1_official_runner",
+            "--input-json",
+            "/tmp/wp50_matched_trials/BitCount/o6/input.json",
+            "--variant",
+            "o6",
+            "--model",
+            "A1",
+            "--register-count",
+            "10",
+            "--max-ii",
+            "12",
+            "--wall-timeout",
+            "8.0",
+            "--ra-timeout",
+            "2",
+            "--seed",
+            "20261217",
+            "--output-dir",
+            "/tmp/wp50_matched_trials/BitCount/o6/output"
+          ],
+          "comparability": "COMPARABLE_M_ABSTRACT_A1",
+          "exit_code": 0,
+          "failure_reason": "search=PROVEN_FEASIBLE reason=None exit=0 validator=",
+          "independent_validation": true,
+          "independently_certified_minimum_ii": null,
+          "inner_time_seconds": 0.03315579198533669,
+          "input_sha256": "8574e26f9862045b0b122a9605fbf957da738974024a620c1288dd36e189fa47",
+          "minimum_ii": 3,
+          "outer_wall_seconds": 0.555046,
+          "source_files": {
+            "edges": {
+              "path": "/private/tmp/stage6-sat-mapit-original/benchmarks/BitCount/bit_count1_edges",
+              "sha256": "932b77df6737c578af8065837a2fa251fdae5bae75ed4aa44cc6db36a20a5389"
+            },
+            "nodes": {
+              "path": "/private/tmp/stage6-sat-mapit-original/benchmarks/BitCount/bit_count1_nodes",
+              "sha256": "49517485a09f76314dcaf04f3cc1f9e610b577d51a8f91d08a1fc66c70e81052"
+            }
+          },
+          "status": "PROVEN_FEASIBLE",
+          "stderr_tail": "",
+          "stdout_tail": "643e\", \"exit_status\": 0, \"full_timeout_failure_reason\": \"search=PROVEN_FEASIBLE reason=None exit=0 validator=\", \"independent_minimum_ii_proof\": null, \"independent_validation\": true, \"independently_certified_minimum_ii\": null, \"inner_time_seconds\": 0.03315579198533669, \"input_sha256\": \"8574e26f9862045b0b122a9605fbf957da738974024a620c1288dd36e189fa47\", \"minimum_ii\": 3, \"process_tree_peak_mib\": 45.359375, \"python_tracemalloc_peak_bytes\": 635085, \"python_tracemalloc_peak_mib\": 0.6056642532348633, \"raw_config\": {\"max_ii\": 12, \"model\": \"A1\", \"ra_timeout\": 2.0, \"register_count\": 10, \"seed\": 20261217, \"temporal_budget_assignments\": 4, \"temporal_budget_seconds\": 2.0, \"variant\": \"o6\", \"wall_timeout\": 8.0}, \"runtime_feature_trace\": {\"c3_generators\": {\"3\": \"custom_eager\"}, \"cegar_cuts\": 0, \"certified_lb_calls\": 1, \"hall_checks\": 1, \"hall_pruned_iis\": [], \"hall_removed_literals\": 0, \"policy_decisions\": {\"3\": \"factorized_streaming\"}, \"policy_override\": \"always_eager\", \"ra_calls\": 1, \"ra_cuts_g05\": 0}, \"schema_version\": 1, \"search_reason\": null, \"search_status\": \"PROVEN_FEASIBLE\", \"solver_config\": {\"max_ii\": 12, \"model\": \"A1\", \"portfolio_trace\": null, \"ra_timeout_seconds\": 2.0, \"register_count\": 10, \"temporal_budget_assignments\": 4, \"temporal_budget_seconds\": 2.0, \"variant\": \"o6\"}, \"solver_reported_minimum_ii\": 3, \"solver_seed_applied\": false, \"timeout_reason\": null, \"unresolved_ii\": null, \"validator_exit_code\": 0, \"validator_sha\": \"8615591650fd71875fcafb43fb29ca72349ed5e427c40b4c07e85fb7ebf1fcb9\", \"validator_stderr\": \"\", \"validator_stdout\": \"{\\\"checked_edge_channels\\\": 7, \\\"checked_ir_producers\\\": 2, \\\"ii\\\": 3, \\\"status\\\": \\\"VALID_M_ABSTRACT_RA_WITNESS\\\"}\\n\", \"verified_feasible_ii\": 3, \"wall_time_seconds\": 0.16983958397759125, \"witness_artifact\": \"/private/tmp/wp50_matched_trials/BitCount/o6/output/witness.json\", \"witness_sha256\": \"1edd701bc04852c1042ce0bb9a17eda475820e3b80496cb3ebc0a0e8aeff7e59\", \"worker_peak_rss_mib\": null, \"worker_rss_mib\": 28.78125, \"worker_vmhwm_mib\": null}\n",
+          "system": "o6",
+          "timeout_reason": null,
+          "verified_feasible_ii": 3,
+          "witness_sha256": "1edd701bc04852c1042ce0bb9a17eda475820e3b80496cb3ebc0a0e8aeff7e59"
+        }
+      },
+      {
+        "case_id": "BitCount",
+        "result": {
+          "artifacts_dir": "/tmp/wp50_matched_trials/BitCount/o6_sb_twin",
+          "command": [
+            "/Library/Frameworks/Python.framework/Versions/3.15/bin/python3",
+            "-m",
+            "src.cgra_a1_official_runner",
+            "--input-json",
+            "/tmp/wp50_matched_trials/BitCount/o6_sb_twin/input.json",
+            "--variant",
+            "o6_sb_twin",
+            "--model",
+            "A1",
+            "--register-count",
+            "10",
+            "--max-ii",
+            "12",
+            "--wall-timeout",
+            "8.0",
+            "--ra-timeout",
+            "2",
+            "--seed",
+            "20261217",
+            "--output-dir",
+            "/tmp/wp50_matched_trials/BitCount/o6_sb_twin/output"
+          ],
+          "comparability": "COMPARABLE_M_ABSTRACT_A1",
+          "exit_code": 0,
+          "failure_reason": "search=PROVEN_FEASIBLE reason=None exit=0 validator=",
+          "independent_validation": true,
+          "independently_certified_minimum_ii": null,
+          "inner_time_seconds": 0.02641537500312552,
+          "input_sha256": "8574e26f9862045b0b122a9605fbf957da738974024a620c1288dd36e189fa47",
+          "minimum_ii": 3,
+          "outer_wall_seconds": 0.341288,
+          "source_files": {
+            "edges": {
+              "path": "/private/tmp/stage6-sat-mapit-original/benchmarks/BitCount/bit_count1_edges",
+              "sha256": "932b77df6737c578af8065837a2fa251fdae5bae75ed4aa44cc6db36a20a5389"
+            },
+            "nodes": {
+              "path": "/private/tmp/stage6-sat-mapit-original/benchmarks/BitCount/bit_count1_nodes",
+              "sha256": "49517485a09f76314dcaf04f3cc1f9e610b577d51a8f91d08a1fc66c70e81052"
+            }
+          },
+          "status": "PROVEN_FEASIBLE",
+          "stderr_tail": "",
+          "stdout_tail": "roof\": null, \"independent_validation\": true, \"independently_certified_minimum_ii\": null, \"inner_time_seconds\": 0.02641537500312552, \"input_sha256\": \"8574e26f9862045b0b122a9605fbf957da738974024a620c1288dd36e189fa47\", \"minimum_ii\": 3, \"process_tree_peak_mib\": 51.046875, \"python_tracemalloc_peak_bytes\": 576166, \"python_tracemalloc_peak_mib\": 0.5494747161865234, \"raw_config\": {\"max_ii\": 12, \"model\": \"A1\", \"ra_timeout\": 2.0, \"register_count\": 10, \"seed\": 20261217, \"temporal_budget_assignments\": 4, \"temporal_budget_seconds\": 2.0, \"variant\": \"o6_sb_twin\", \"wall_timeout\": 8.0}, \"runtime_feature_trace\": {\"c3_generators\": {\"3\": \"custom_eager\"}, \"cegar_cuts\": 0, \"certified_lb_calls\": 1, \"direction_f_sb\": {\"enable_b2\": false, \"enable_stab_sb\": false, \"enable_twin_sb\": true, \"twin_group_sizes\": []}, \"hall_checks\": 1, \"hall_pruned_iis\": [], \"hall_removed_literals\": 0, \"policy_decisions\": {\"3\": \"factorized_streaming\"}, \"policy_override\": \"always_eager\", \"ra_calls\": 1, \"ra_cuts_g05\": 0}, \"schema_version\": 1, \"search_reason\": null, \"search_status\": \"PROVEN_FEASIBLE\", \"solver_config\": {\"max_ii\": 12, \"model\": \"A1\", \"portfolio_trace\": null, \"ra_timeout_seconds\": 2.0, \"register_count\": 10, \"temporal_budget_assignments\": 4, \"temporal_budget_seconds\": 2.0, \"variant\": \"o6_sb_twin\"}, \"solver_reported_minimum_ii\": 3, \"solver_seed_applied\": false, \"timeout_reason\": null, \"unresolved_ii\": null, \"validator_exit_code\": 0, \"validator_sha\": \"8615591650fd71875fcafb43fb29ca72349ed5e427c40b4c07e85fb7ebf1fcb9\", \"validator_stderr\": \"\", \"validator_stdout\": \"{\\\"checked_edge_channels\\\": 7, \\\"checked_ir_producers\\\": 2, \\\"ii\\\": 3, \\\"status\\\": \\\"VALID_M_ABSTRACT_RA_WITNESS\\\"}\\n\", \"verified_feasible_ii\": 3, \"wall_time_seconds\": 0.15352462499868125, \"witness_artifact\": \"/private/tmp/wp50_matched_trials/BitCount/o6_sb_twin/output/witness.json\", \"witness_sha256\": \"0c2e4faa0a43ed5be580276e80de2b598545223dbcab3eb102816ec3896ed5e5\", \"worker_peak_rss_mib\": null, \"worker_rss_mib\": 29.40625, \"worker_vmhwm_mib\": null}\n",
+          "system": "o6_sb_twin",
+          "timeout_reason": null,
+          "verified_feasible_ii": 3,
+          "witness_sha256": "0c2e4faa0a43ed5be580276e80de2b598545223dbcab3eb102816ec3896ed5e5"
+        }
+      },
+      {
+        "case_id": "BitCount",
+        "result": {
+          "artifacts_dir": "/tmp/wp50_matched_trials/BitCount/dir_g_lite_v2",
+          "command": [
+            "/Library/Frameworks/Python.framework/Versions/3.15/bin/python3",
+            "-m",
+            "src.cgra_a1_official_runner",
+            "--input-json",
+            "/tmp/wp50_matched_trials/BitCount/dir_g_lite_v2/input.json",
+            "--variant",
+            "dir_g_lite_v2",
+            "--model",
+            "A1",
+            "--register-count",
+            "10",
+            "--max-ii",
+            "12",
+            "--wall-timeout",
+            "8.0",
+            "--ra-timeout",
+            "2",
+            "--seed",
+            "20261217",
+            "--output-dir",
+            "/tmp/wp50_matched_trials/BitCount/dir_g_lite_v2/output"
+          ],
+          "comparability": "COMPARABLE_M_ABSTRACT_A1",
+          "exit_code": 0,
+          "failure_reason": "search=PROVEN_FEASIBLE reason=None exit=0 validator=",
+          "independent_validation": true,
+          "independently_certified_minimum_ii": null,
+          "inner_time_seconds": 0.041664040996693075,
+          "input_sha256": "8574e26f9862045b0b122a9605fbf957da738974024a620c1288dd36e189fa47",
+          "minimum_ii": 3,
+          "outer_wall_seconds": 0.342667,
+          "source_files": {
+            "edges": {
+              "path": "/private/tmp/stage6-sat-mapit-original/benchmarks/BitCount/bit_count1_edges",
+              "sha256": "932b77df6737c578af8065837a2fa251fdae5bae75ed4aa44cc6db36a20a5389"
+            },
+            "nodes": {
+              "path": "/private/tmp/stage6-sat-mapit-original/benchmarks/BitCount/bit_count1_nodes",
+              "sha256": "49517485a09f76314dcaf04f3cc1f9e610b577d51a8f91d08a1fc66c70e81052"
+            }
+          },
+          "status": "PROVEN_FEASIBLE",
+          "stderr_tail": "",
+          "stdout_tail": "\"python_tracemalloc_peak_bytes\": 634780, \"python_tracemalloc_peak_mib\": 0.6053733825683594, \"raw_config\": {\"max_ii\": 12, \"model\": \"A1\", \"ra_timeout\": 2.0, \"register_count\": 10, \"seed\": 20261217, \"temporal_budget_assignments\": 4, \"temporal_budget_seconds\": 2.0, \"variant\": \"dir_g_lite_v2\", \"wall_timeout\": 8.0}, \"runtime_feature_trace\": {\"c3_generators\": {\"3\": \"custom_eager\"}, \"cegar_cuts\": 0, \"certified_lb_calls\": 1, \"direction_f_sb\": {\"enable_b2\": false, \"enable_stab_sb\": true, \"enable_twin_sb\": true, \"twin_group_sizes\": []}, \"direction_g_v2\": {\"edge_density\": 0.23333333333333334, \"fallback\": null, \"fanout_lower_bound\": 3, \"max_out_degree\": 2, \"max_pe_degree\": 4, \"primary_backend\": \"o6_sb_twin\", \"pure_star\": false, \"select_b2\": false, \"stab_enabled\": true, \"twin_group_sizes\": []}, \"hall_checks\": 1, \"hall_pruned_iis\": [], \"hall_removed_literals\": 14, \"policy_decisions\": {\"3\": \"factorized_streaming\"}, \"policy_override\": \"always_eager\", \"ra_calls\": 1, \"ra_cuts_g05\": 0}, \"schema_version\": 1, \"search_reason\": null, \"search_status\": \"PROVEN_FEASIBLE\", \"solver_config\": {\"max_ii\": 12, \"model\": \"A1\", \"portfolio_trace\": null, \"ra_timeout_seconds\": 2.0, \"register_count\": 10, \"temporal_budget_assignments\": 4, \"temporal_budget_seconds\": 2.0, \"variant\": \"dir_g_lite_v2\"}, \"solver_reported_minimum_ii\": 3, \"solver_seed_applied\": false, \"timeout_reason\": null, \"unresolved_ii\": null, \"validator_exit_code\": 0, \"validator_sha\": \"8615591650fd71875fcafb43fb29ca72349ed5e427c40b4c07e85fb7ebf1fcb9\", \"validator_stderr\": \"\", \"validator_stdout\": \"{\\\"checked_edge_channels\\\": 7, \\\"checked_ir_producers\\\": 2, \\\"ii\\\": 3, \\\"status\\\": \\\"VALID_M_ABSTRACT_RA_WITNESS\\\"}\\n\", \"verified_feasible_ii\": 3, \"wall_time_seconds\": 0.1605645419913344, \"witness_artifact\": \"/private/tmp/wp50_matched_trials/BitCount/dir_g_lite_v2/output/witness.json\", \"witness_sha256\": \"24cfa96ed8646898ea92af83a5acbefea5a6632cf58fbec443d33cf93dcc6ad0\", \"worker_peak_rss_mib\": null, \"worker_rss_mib\": 28.859375, \"worker_vmhwm_mib\": null}\n",
+          "system": "dir_g_lite_v2",
+          "timeout_reason": null,
+          "verified_feasible_ii": 3,
+          "witness_sha256": "24cfa96ed8646898ea92af83a5acbefea5a6632cf58fbec443d33cf93dcc6ad0"
+        }
+      },
+      {
+        "case_id": "BitCount",
+        "result": {
+          "artifacts_dir": "/tmp/wp50_matched_trials/BitCount/dir_g_lite_v2_nostab",
+          "command": [
+            "/Library/Frameworks/Python.framework/Versions/3.15/bin/python3",
+            "-m",
+            "src.cgra_a1_official_runner",
+            "--input-json",
+            "/tmp/wp50_matched_trials/BitCount/dir_g_lite_v2_nostab/input.json",
+            "--variant",
+            "dir_g_lite_v2_nostab",
+            "--model",
+            "A1",
+            "--register-count",
+            "10",
+            "--max-ii",
+            "12",
+            "--wall-timeout",
+            "8.0",
+            "--ra-timeout",
+            "2",
+            "--seed",
+            "20261217",
+            "--output-dir",
+            "/tmp/wp50_matched_trials/BitCount/dir_g_lite_v2_nostab/output"
+          ],
+          "comparability": "COMPARABLE_M_ABSTRACT_A1",
+          "exit_code": 0,
+          "failure_reason": "search=PROVEN_FEASIBLE reason=None exit=0 validator=",
+          "independent_validation": true,
+          "independently_certified_minimum_ii": null,
+          "inner_time_seconds": 0.026656166999600828,
+          "input_sha256": "8574e26f9862045b0b122a9605fbf957da738974024a620c1288dd36e189fa47",
+          "minimum_ii": 3,
+          "outer_wall_seconds": 0.31219,
+          "source_files": {
+            "edges": {
+              "path": "/private/tmp/stage6-sat-mapit-original/benchmarks/BitCount/bit_count1_edges",
+              "sha256": "932b77df6737c578af8065837a2fa251fdae5bae75ed4aa44cc6db36a20a5389"
+            },
+            "nodes": {
+              "path": "/private/tmp/stage6-sat-mapit-original/benchmarks/BitCount/bit_count1_nodes",
+              "sha256": "49517485a09f76314dcaf04f3cc1f9e610b577d51a8f91d08a1fc66c70e81052"
+            }
+          },
+          "status": "PROVEN_FEASIBLE",
+          "stderr_tail": "",
+          "stdout_tail": "c_peak_bytes\": 627809, \"python_tracemalloc_peak_mib\": 0.5987253189086914, \"raw_config\": {\"max_ii\": 12, \"model\": \"A1\", \"ra_timeout\": 2.0, \"register_count\": 10, \"seed\": 20261217, \"temporal_budget_assignments\": 4, \"temporal_budget_seconds\": 2.0, \"variant\": \"dir_g_lite_v2_nostab\", \"wall_timeout\": 8.0}, \"runtime_feature_trace\": {\"c3_generators\": {\"3\": \"custom_eager\"}, \"cegar_cuts\": 0, \"certified_lb_calls\": 1, \"direction_f_sb\": {\"enable_b2\": false, \"enable_stab_sb\": false, \"enable_twin_sb\": true, \"twin_group_sizes\": []}, \"direction_g_v2\": {\"edge_density\": 0.23333333333333334, \"fallback\": null, \"fanout_lower_bound\": 3, \"max_out_degree\": 2, \"max_pe_degree\": 4, \"primary_backend\": \"o6_sb_twin\", \"pure_star\": false, \"select_b2\": false, \"stab_enabled\": false, \"twin_group_sizes\": []}, \"hall_checks\": 1, \"hall_pruned_iis\": [], \"hall_removed_literals\": 0, \"policy_decisions\": {\"3\": \"factorized_streaming\"}, \"policy_override\": \"always_eager\", \"ra_calls\": 1, \"ra_cuts_g05\": 0}, \"schema_version\": 1, \"search_reason\": null, \"search_status\": \"PROVEN_FEASIBLE\", \"solver_config\": {\"max_ii\": 12, \"model\": \"A1\", \"portfolio_trace\": null, \"ra_timeout_seconds\": 2.0, \"register_count\": 10, \"temporal_budget_assignments\": 4, \"temporal_budget_seconds\": 2.0, \"variant\": \"dir_g_lite_v2_nostab\"}, \"solver_reported_minimum_ii\": 3, \"solver_seed_applied\": false, \"timeout_reason\": null, \"unresolved_ii\": null, \"validator_exit_code\": 0, \"validator_sha\": \"8615591650fd71875fcafb43fb29ca72349ed5e427c40b4c07e85fb7ebf1fcb9\", \"validator_stderr\": \"\", \"validator_stdout\": \"{\\\"checked_edge_channels\\\": 7, \\\"checked_ir_producers\\\": 2, \\\"ii\\\": 3, \\\"status\\\": \\\"VALID_M_ABSTRACT_RA_WITNESS\\\"}\\n\", \"verified_feasible_ii\": 3, \"wall_time_seconds\": 0.1376155840116553, \"witness_artifact\": \"/private/tmp/wp50_matched_trials/BitCount/dir_g_lite_v2_nostab/output/witness.json\", \"witness_sha256\": \"1bf90ddf9b830206d2dc70de7305916fde24a9d91b4f19583808d90081734b72\", \"worker_peak_rss_mib\": null, \"worker_rss_mib\": 28.75, \"worker_vmhwm_mib\": null}\n",
+          "system": "dir_g_lite_v2_nostab",
+          "timeout_reason": null,
+          "verified_feasible_ii": 3,
+          "witness_sha256": "1bf90ddf9b830206d2dc70de7305916fde24a9d91b4f19583808d90081734b72"
+        }
+      },
+      {
+        "case_id": "BitCount",
+        "result": {
+          "artifacts_dir": "/tmp/wp50_matched_trials/BitCount/sat_mapit_original",
+          "command": [
+            "/Library/Frameworks/Python.framework/Versions/3.15/bin/python3",
+            "-c",
+            "import json, sys\nfrom parser import Parser\nfrom mapper import Mapper\nbdir, prefix, name = sys.argv[1:4]\np = Parser()\nfor method, suffix in ((\"parseNodeFile\", \"_nodes\"), (\"parseEdgeFile\", \"_edges\"),\n                       (\"parseLiveInNodeFile\", \"_liveinnodes\"), (\"parseLiveOutNodeFile\", \"_liveoutnodes\"),\n                       (\"parseLiveInEdgeFile\", \"_livein_edges\"), (\"parseLiveOutEdgeFile\", \"_liveout_edges\"),\n                       (\"parseConstantsFile\", \"_constants\")):\n    getattr(p, method)(bdir + \"/\" + prefix + suffix)\ndfg = p.getDFG()\nm = Mapper(4, 4, 10, dfg, name)\nm.findMapping()\nii = m.II\nkernel = m.getKernel()\nfrom main import generateInstructions\ninstructions = generateInstructions(kernel, dfg)\nm.generateMapping(instructions)\nm.printAssembly()\nprint(\"__WP50_RESULT__\" + json.dumps({\"minimum_ii\": ii, \"kernel_cycles\": len(kernel), \"mapped_pes\": sum(len(x) for x in kernel.values()), \"physical_mapping_and_assembly_generated\": True}))\n",
+            "/private/tmp/stage6-sat-mapit-original/benchmarks/BitCount",
+            "bit_count1",
+            "BitCount"
+          ],
+          "comparability": "NOT_COMPARABLE_PHYSICAL_ISA_PC_INSTRUCTIONS",
+          "exit_code": 0,
+          "failure_reason": null,
+          "independent_validation": null,
+          "minimum_ii": 4,
+          "outer_wall_seconds": 0.472294,
+          "physical_result": {
+            "kernel_cycles": 4,
+            "mapped_pes": 6,
+            "minimum_ii": 4,
+            "physical_mapping_and_assembly_generated": true
+          },
+          "status": "PHYSICAL_FLOW_COMPLETED",
+          "stderr_tail": "",
+          "stdout_tail": "- - - \n|  | -1 |  ||  | -1 |  ||  | -1 |  ||  | -1 |  |\n|- - - - - - - - - - - - - - - - - - - - - \n|  | -1 |  ||  | -1 |  ||  | -1 |  ||  | 0 |  |\n - - - - - - - - - - - - - - - - - - - -- -\n\nT = 2\n _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n|  | -1 |  ||  | -1 |  ||  | -1 |  ||  | -1 |  |\n|- - - - - - - - - - - - - - - - - - - - - \n|  | -1 |  ||  | -1 |  ||  | -1 |  ||  | 2 |  |\n|- - - - - - - - - - - - - - - - - - - - - \n|  | -1 |  ||  | -1 |  ||  | -1 |  ||  | -1 |  |\n|- - - - - - - - - - - - - - - - - - - - - \n|  | -1 |  ||  | -1 |  ||  | -1 |  ||  | 3 |  |\n - - - - - - - - - - - - - - - - - - - -- -\n\nT = 3\n _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n|  | -1 |  ||  | -1 |  ||  | -1 |  ||  | -1 |  |\n|- - - - - - - - - - - - - - - - - - - - - \n|  | -1 |  ||  | -1 |  ||  | -1 |  ||  | -1 |  |\n|- - - - - - - - - - - - - - - - - - - - - \n|  | -1 |  ||  | -1 |  ||  | -1 |  ||  | -1 |  |\n|- - - - - - - - - - - - - - - - - - - - - \n|  | -1 |  ||  | -1 |  ||  | -1 |  ||  | 4 |  |\n - - - - - - - - - - - - - - - - - - - -- -\n\nT = 4\n _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n|  | -1 |  ||  | -1 |  ||  | -1 |  ||  | -1 |  |\n|- - - - - - - - - - - - - - - - - - - - - \n|  | -1 |  ||  | -1 |  ||  | -1 |  ||  | -1 |  |\n|- - - - - - - - - - - - - - - - - - - - - \n|  | -1 |  ||  | -1 |  ||  | -1 |  ||  | -1 |  |\n|- - - - - - - - - - - - - - - - - - - - - \n|  | -1 |  ||  | -1 |  ||  | 5 |  ||  | -1 |  |\n - - - - - - - - - - - - - - - - - - - -- -\n\nT = 5\n _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n|  | -1 |  ||  | -1 |  ||  | -1 |  ||  | -1 |  |\n|- - - - - - - - - - - - - - - - - - - - - \n|  | -1 |  ||  | -1 |  ||  | -1 |  ||  | 42 |  |\n|- - - - - - - - - - - - - - - - - - - - - \n|  | -1 |  ||  | -1 |  ||  | -1 |  ||  | -1 |  |\n|- - - - - - - - - - - - - - - - - - - - - \n|  | -1 |  ||  | -1 |  ||  | -1 |  ||  | -1 |  |\n - - - - - - - - - - - - - - - - - - - -- -\n\n__WP50_RESULT__{\"minimum_ii\": 4, \"kernel_cycles\": 4, \"mapped_pes\": 6, \"physical_mapping_and_assembly_generated\": true}\n",
+          "system": "SAT-MapIt Original",
+          "timeout_reason": null
+        },
+        "source_files": {
+          "edges": {
+            "path": "/private/tmp/stage6-sat-mapit-original/benchmarks/BitCount/bit_count1_edges",
+            "sha256": "932b77df6737c578af8065837a2fa251fdae5bae75ed4aa44cc6db36a20a5389"
+          },
+          "nodes": {
+            "path": "/private/tmp/stage6-sat-mapit-original/benchmarks/BitCount/bit_count1_nodes",
+            "sha256": "49517485a09f76314dcaf04f3cc1f9e610b577d51a8f91d08a1fc66c70e81052"
+          }
+        }
+      },
+      {
+        "case_id": "GSM",
+        "result": {
+          "artifacts_dir": "/tmp/wp50_matched_trials/GSM/o6",
+          "command": [
+            "/Library/Frameworks/Python.framework/Versions/3.15/bin/python3",
+            "-m",
+            "src.cgra_a1_official_runner",
+            "--input-json",
+            "/tmp/wp50_matched_trials/GSM/o6/input.json",
+            "--variant",
+            "o6",
+            "--model",
+            "A1",
+            "--register-count",
+            "10",
+            "--max-ii",
+            "12",
+            "--wall-timeout",
+            "8.0",
+            "--ra-timeout",
+            "2",
+            "--seed",
+            "20261217",
+            "--output-dir",
+            "/tmp/wp50_matched_trials/GSM/o6/output"
+          ],
+          "comparability": "COMPARABLE_M_ABSTRACT_A1",
+          "exit_code": 0,
+          "failure_reason": "search=PROVEN_FEASIBLE reason=None exit=0 validator=",
+          "independent_validation": true,
+          "independently_certified_minimum_ii": null,
+          "inner_time_seconds": 0.2556840420002118,
+          "input_sha256": "8d3ec8756195d1556f98270ef2670f0c1bb9408205b73b89c0181f81f1a6ded0",
+          "minimum_ii": 4,
+          "outer_wall_seconds": 0.581691,
+          "source_files": {
+            "edges": {
+              "path": "/private/tmp/stage6-sat-mapit-original/benchmarks/GSM/gsm1_edges",
+              "sha256": "e2dd14d2e99e6a0eec737940b9c55db43822ea901c7dec16c2b938066713d279"
+            },
+            "nodes": {
+              "path": "/private/tmp/stage6-sat-mapit-original/benchmarks/GSM/gsm1_nodes",
+              "sha256": "a56640364adf9cc62389c2391fc3ef70b5cd3cd03416d27379e03b8ba9537fb1"
+            }
+          },
+          "status": "PROVEN_FEASIBLE",
+          "stderr_tail": "",
+          "stdout_tail": "e_reason\": \"search=PROVEN_FEASIBLE reason=None exit=0 validator=\", \"independent_minimum_ii_proof\": null, \"independent_validation\": true, \"independently_certified_minimum_ii\": null, \"inner_time_seconds\": 0.2556840420002118, \"input_sha256\": \"8d3ec8756195d1556f98270ef2670f0c1bb9408205b73b89c0181f81f1a6ded0\", \"minimum_ii\": 4, \"process_tree_peak_mib\": 31.78125, \"python_tracemalloc_peak_bytes\": 1575846, \"python_tracemalloc_peak_mib\": 1.5028438568115234, \"raw_config\": {\"max_ii\": 12, \"model\": \"A1\", \"ra_timeout\": 2.0, \"register_count\": 10, \"seed\": 20261217, \"temporal_budget_assignments\": 4, \"temporal_budget_seconds\": 2.0, \"variant\": \"o6\", \"wall_timeout\": 8.0}, \"runtime_feature_trace\": {\"c3_generators\": {\"3\": \"custom_eager\", \"4\": \"custom_eager\"}, \"cegar_cuts\": 0, \"certified_lb_calls\": 1, \"hall_checks\": 2, \"hall_pruned_iis\": [], \"hall_removed_literals\": 0, \"policy_decisions\": {\"3\": \"factorized_streaming\", \"4\": \"factorized_streaming\"}, \"policy_override\": \"always_eager\", \"ra_calls\": 1, \"ra_cuts_g05\": 0}, \"schema_version\": 1, \"search_reason\": null, \"search_status\": \"PROVEN_FEASIBLE\", \"solver_config\": {\"max_ii\": 12, \"model\": \"A1\", \"portfolio_trace\": null, \"ra_timeout_seconds\": 2.0, \"register_count\": 10, \"temporal_budget_assignments\": 4, \"temporal_budget_seconds\": 2.0, \"variant\": \"o6\"}, \"solver_reported_minimum_ii\": 4, \"solver_seed_applied\": false, \"timeout_reason\": null, \"unresolved_ii\": null, \"validator_exit_code\": 0, \"validator_sha\": \"8615591650fd71875fcafb43fb29ca72349ed5e427c40b4c07e85fb7ebf1fcb9\", \"validator_stderr\": \"\", \"validator_stdout\": \"{\\\"checked_edge_channels\\\": 20, \\\"checked_ir_producers\\\": 0, \\\"ii\\\": 4, \\\"status\\\": \\\"VALID_M_ABSTRACT_RA_WITNESS\\\"}\\n\", \"verified_feasible_ii\": 4, \"wall_time_seconds\": 0.3710400839918293, \"witness_artifact\": \"/private/tmp/wp50_matched_trials/GSM/o6/output/witness.json\", \"witness_sha256\": \"6ac7e097d0895055748f3b6f43ea60870dbd8fe75435240e41356ec08a297ff2\", \"worker_peak_rss_mib\": null, \"worker_rss_mib\": 31.578125, \"worker_vmhwm_mib\": null}\n",
+          "system": "o6",
+          "timeout_reason": null,
+          "verified_feasible_ii": 4,
+          "witness_sha256": "6ac7e097d0895055748f3b6f43ea60870dbd8fe75435240e41356ec08a297ff2"
+        }
+      },
+      {
+        "case_id": "GSM",
+        "result": {
+          "artifacts_dir": "/tmp/wp50_matched_trials/GSM/o6_sb_twin",
+          "command": [
+            "/Library/Frameworks/Python.framework/Versions/3.15/bin/python3",
+            "-m",
+            "src.cgra_a1_official_runner",
+            "--input-json",
+            "/tmp/wp50_matched_trials/GSM/o6_sb_twin/input.json",
+            "--variant",
+            "o6_sb_twin",
+            "--model",
+            "A1",
+            "--register-count",
+            "10",
+            "--max-ii",
+            "12",
+            "--wall-timeout",
+            "8.0",
+            "--ra-timeout",
+            "2",
+            "--seed",
+            "20261217",
+            "--output-dir",
+            "/tmp/wp50_matched_trials/GSM/o6_sb_twin/output"
+          ],
+          "comparability": "COMPARABLE_M_ABSTRACT_A1",
+          "exit_code": 0,
+          "failure_reason": "search=PROVEN_FEASIBLE reason=None exit=0 validator=",
+          "independent_validation": true,
+          "independently_certified_minimum_ii": null,
+          "inner_time_seconds": 0.2613874999806285,
+          "input_sha256": "8d3ec8756195d1556f98270ef2670f0c1bb9408205b73b89c0181f81f1a6ded0",
+          "minimum_ii": 4,
+          "outer_wall_seconds": 0.576204,
+          "source_files": {
+            "edges": {
+              "path": "/private/tmp/stage6-sat-mapit-original/benchmarks/GSM/gsm1_edges",
+              "sha256": "e2dd14d2e99e6a0eec737940b9c55db43822ea901c7dec16c2b938066713d279"
+            },
+            "nodes": {
+              "path": "/private/tmp/stage6-sat-mapit-original/benchmarks/GSM/gsm1_nodes",
+              "sha256": "a56640364adf9cc62389c2391fc3ef70b5cd3cd03416d27379e03b8ba9537fb1"
+            }
+          },
+          "status": "PROVEN_FEASIBLE",
+          "stderr_tail": "",
+          "stdout_tail": "\"independently_certified_minimum_ii\": null, \"inner_time_seconds\": 0.2613874999806285, \"input_sha256\": \"8d3ec8756195d1556f98270ef2670f0c1bb9408205b73b89c0181f81f1a6ded0\", \"minimum_ii\": 4, \"process_tree_peak_mib\": 55.09375, \"python_tracemalloc_peak_bytes\": 1519557, \"python_tracemalloc_peak_mib\": 1.449162483215332, \"raw_config\": {\"max_ii\": 12, \"model\": \"A1\", \"ra_timeout\": 2.0, \"register_count\": 10, \"seed\": 20261217, \"temporal_budget_assignments\": 4, \"temporal_budget_seconds\": 2.0, \"variant\": \"o6_sb_twin\", \"wall_timeout\": 8.0}, \"runtime_feature_trace\": {\"c3_generators\": {\"3\": \"custom_eager\", \"4\": \"custom_eager\"}, \"cegar_cuts\": 0, \"certified_lb_calls\": 1, \"direction_f_sb\": {\"enable_b2\": false, \"enable_stab_sb\": false, \"enable_twin_sb\": true, \"twin_group_sizes\": [2]}, \"hall_checks\": 2, \"hall_pruned_iis\": [], \"hall_removed_literals\": 0, \"policy_decisions\": {\"3\": \"factorized_streaming\", \"4\": \"factorized_streaming\"}, \"policy_override\": \"always_eager\", \"ra_calls\": 1, \"ra_cuts_g05\": 0}, \"schema_version\": 1, \"search_reason\": null, \"search_status\": \"PROVEN_FEASIBLE\", \"solver_config\": {\"max_ii\": 12, \"model\": \"A1\", \"portfolio_trace\": null, \"ra_timeout_seconds\": 2.0, \"register_count\": 10, \"temporal_budget_assignments\": 4, \"temporal_budget_seconds\": 2.0, \"variant\": \"o6_sb_twin\"}, \"solver_reported_minimum_ii\": 4, \"solver_seed_applied\": false, \"timeout_reason\": null, \"unresolved_ii\": null, \"validator_exit_code\": 0, \"validator_sha\": \"8615591650fd71875fcafb43fb29ca72349ed5e427c40b4c07e85fb7ebf1fcb9\", \"validator_stderr\": \"\", \"validator_stdout\": \"{\\\"checked_edge_channels\\\": 20, \\\"checked_ir_producers\\\": 0, \\\"ii\\\": 4, \\\"status\\\": \\\"VALID_M_ABSTRACT_RA_WITNESS\\\"}\\n\", \"verified_feasible_ii\": 4, \"wall_time_seconds\": 0.38135137502104044, \"witness_artifact\": \"/private/tmp/wp50_matched_trials/GSM/o6_sb_twin/output/witness.json\", \"witness_sha256\": \"253793eeb3815bd705776a071642486d77eb8db33d1a0e338b25500d696cf47c\", \"worker_peak_rss_mib\": null, \"worker_rss_mib\": 32.03125, \"worker_vmhwm_mib\": null}\n",
+          "system": "o6_sb_twin",
+          "timeout_reason": null,
+          "verified_feasible_ii": 4,
+          "witness_sha256": "253793eeb3815bd705776a071642486d77eb8db33d1a0e338b25500d696cf47c"
+        }
+      },
+      {
+        "case_id": "GSM",
+        "result": {
+          "artifacts_dir": "/tmp/wp50_matched_trials/GSM/dir_g_lite_v2",
+          "command": [
+            "/Library/Frameworks/Python.framework/Versions/3.15/bin/python3",
+            "-m",
+            "src.cgra_a1_official_runner",
+            "--input-json",
+            "/tmp/wp50_matched_trials/GSM/dir_g_lite_v2/input.json",
+            "--variant",
+            "dir_g_lite_v2",
+            "--model",
+            "A1",
+            "--register-count",
+            "10",
+            "--max-ii",
+            "12",
+            "--wall-timeout",
+            "8.0",
+            "--ra-timeout",
+            "2",
+            "--seed",
+            "20261217",
+            "--output-dir",
+            "/tmp/wp50_matched_trials/GSM/dir_g_lite_v2/output"
+          ],
+          "comparability": "COMPARABLE_M_ABSTRACT_A1",
+          "exit_code": 0,
+          "failure_reason": "search=PROVEN_FEASIBLE reason=None exit=0 validator=",
+          "independent_validation": true,
+          "independently_certified_minimum_ii": null,
+          "inner_time_seconds": 0.2632587499683723,
+          "input_sha256": "8d3ec8756195d1556f98270ef2670f0c1bb9408205b73b89c0181f81f1a6ded0",
+          "minimum_ii": 4,
+          "outer_wall_seconds": 0.569646,
+          "source_files": {
+            "edges": {
+              "path": "/private/tmp/stage6-sat-mapit-original/benchmarks/GSM/gsm1_edges",
+              "sha256": "e2dd14d2e99e6a0eec737940b9c55db43822ea901c7dec16c2b938066713d279"
+            },
+            "nodes": {
+              "path": "/private/tmp/stage6-sat-mapit-original/benchmarks/GSM/gsm1_nodes",
+              "sha256": "a56640364adf9cc62389c2391fc3ef70b5cd3cd03416d27379e03b8ba9537fb1"
+            }
+          },
+          "status": "PROVEN_FEASIBLE",
+          "stderr_tail": "",
+          "stdout_tail": "_tracemalloc_peak_mib\": 1.4865055084228516, \"raw_config\": {\"max_ii\": 12, \"model\": \"A1\", \"ra_timeout\": 2.0, \"register_count\": 10, \"seed\": 20261217, \"temporal_budget_assignments\": 4, \"temporal_budget_seconds\": 2.0, \"variant\": \"dir_g_lite_v2\", \"wall_timeout\": 8.0}, \"runtime_feature_trace\": {\"c3_generators\": {\"3\": \"custom_eager\", \"4\": \"custom_eager\"}, \"cegar_cuts\": 0, \"certified_lb_calls\": 1, \"direction_f_sb\": {\"enable_b2\": false, \"enable_stab_sb\": true, \"enable_twin_sb\": true, \"twin_group_sizes\": [2]}, \"direction_g_v2\": {\"edge_density\": 0.10989010989010989, \"fallback\": null, \"fanout_lower_bound\": 3, \"max_out_degree\": 4, \"max_pe_degree\": 4, \"primary_backend\": \"o6_sb_twin\", \"pure_star\": false, \"select_b2\": false, \"stab_enabled\": true, \"twin_group_sizes\": [2]}, \"hall_checks\": 2, \"hall_pruned_iis\": [], \"hall_removed_literals\": 252, \"policy_decisions\": {\"3\": \"factorized_streaming\", \"4\": \"factorized_streaming\"}, \"policy_override\": \"always_eager\", \"ra_calls\": 1, \"ra_cuts_g05\": 0}, \"schema_version\": 1, \"search_reason\": null, \"search_status\": \"PROVEN_FEASIBLE\", \"solver_config\": {\"max_ii\": 12, \"model\": \"A1\", \"portfolio_trace\": null, \"ra_timeout_seconds\": 2.0, \"register_count\": 10, \"temporal_budget_assignments\": 4, \"temporal_budget_seconds\": 2.0, \"variant\": \"dir_g_lite_v2\"}, \"solver_reported_minimum_ii\": 4, \"solver_seed_applied\": false, \"timeout_reason\": null, \"unresolved_ii\": null, \"validator_exit_code\": 0, \"validator_sha\": \"8615591650fd71875fcafb43fb29ca72349ed5e427c40b4c07e85fb7ebf1fcb9\", \"validator_stderr\": \"\", \"validator_stdout\": \"{\\\"checked_edge_channels\\\": 20, \\\"checked_ir_producers\\\": 0, \\\"ii\\\": 4, \\\"status\\\": \\\"VALID_M_ABSTRACT_RA_WITNESS\\\"}\\n\", \"verified_feasible_ii\": 4, \"wall_time_seconds\": 0.3798176249838434, \"witness_artifact\": \"/private/tmp/wp50_matched_trials/GSM/dir_g_lite_v2/output/witness.json\", \"witness_sha256\": \"09c67e04890b744fe7ee03380ad128e3100d1548bb1d9d4d9804ce4748f8ca0a\", \"worker_peak_rss_mib\": null, \"worker_rss_mib\": 31.59375, \"worker_vmhwm_mib\": null}\n",
+          "system": "dir_g_lite_v2",
+          "timeout_reason": null,
+          "verified_feasible_ii": 4,
+          "witness_sha256": "09c67e04890b744fe7ee03380ad128e3100d1548bb1d9d4d9804ce4748f8ca0a"
+        }
+      },
+      {
+        "case_id": "GSM",
+        "result": {
+          "artifacts_dir": "/tmp/wp50_matched_trials/GSM/dir_g_lite_v2_nostab",
+          "command": [
+            "/Library/Frameworks/Python.framework/Versions/3.15/bin/python3",
+            "-m",
+            "src.cgra_a1_official_runner",
+            "--input-json",
+            "/tmp/wp50_matched_trials/GSM/dir_g_lite_v2_nostab/input.json",
+            "--variant",
+            "dir_g_lite_v2_nostab",
+            "--model",
+            "A1",
+            "--register-count",
+            "10",
+            "--max-ii",
+            "12",
+            "--wall-timeout",
+            "8.0",
+            "--ra-timeout",
+            "2",
+            "--seed",
+            "20261217",
+            "--output-dir",
+            "/tmp/wp50_matched_trials/GSM/dir_g_lite_v2_nostab/output"
+          ],
+          "comparability": "COMPARABLE_M_ABSTRACT_A1",
+          "exit_code": 0,
+          "failure_reason": "search=PROVEN_FEASIBLE reason=None exit=0 validator=",
+          "independent_validation": true,
+          "independently_certified_minimum_ii": null,
+          "inner_time_seconds": 0.2685966250137426,
+          "input_sha256": "8d3ec8756195d1556f98270ef2670f0c1bb9408205b73b89c0181f81f1a6ded0",
+          "minimum_ii": 4,
+          "outer_wall_seconds": 0.624481,
+          "source_files": {
+            "edges": {
+              "path": "/private/tmp/stage6-sat-mapit-original/benchmarks/GSM/gsm1_edges",
+              "sha256": "e2dd14d2e99e6a0eec737940b9c55db43822ea901c7dec16c2b938066713d279"
+            },
+            "nodes": {
+              "path": "/private/tmp/stage6-sat-mapit-original/benchmarks/GSM/gsm1_nodes",
+              "sha256": "a56640364adf9cc62389c2391fc3ef70b5cd3cd03416d27379e03b8ba9537fb1"
+            }
+          },
+          "status": "PROVEN_FEASIBLE",
+          "stderr_tail": "",
+          "stdout_tail": ": 1.4989404678344727, \"raw_config\": {\"max_ii\": 12, \"model\": \"A1\", \"ra_timeout\": 2.0, \"register_count\": 10, \"seed\": 20261217, \"temporal_budget_assignments\": 4, \"temporal_budget_seconds\": 2.0, \"variant\": \"dir_g_lite_v2_nostab\", \"wall_timeout\": 8.0}, \"runtime_feature_trace\": {\"c3_generators\": {\"3\": \"custom_eager\", \"4\": \"custom_eager\"}, \"cegar_cuts\": 0, \"certified_lb_calls\": 1, \"direction_f_sb\": {\"enable_b2\": false, \"enable_stab_sb\": false, \"enable_twin_sb\": true, \"twin_group_sizes\": [2]}, \"direction_g_v2\": {\"edge_density\": 0.10989010989010989, \"fallback\": null, \"fanout_lower_bound\": 3, \"max_out_degree\": 4, \"max_pe_degree\": 4, \"primary_backend\": \"o6_sb_twin\", \"pure_star\": false, \"select_b2\": false, \"stab_enabled\": false, \"twin_group_sizes\": [2]}, \"hall_checks\": 2, \"hall_pruned_iis\": [], \"hall_removed_literals\": 0, \"policy_decisions\": {\"3\": \"factorized_streaming\", \"4\": \"factorized_streaming\"}, \"policy_override\": \"always_eager\", \"ra_calls\": 1, \"ra_cuts_g05\": 0}, \"schema_version\": 1, \"search_reason\": null, \"search_status\": \"PROVEN_FEASIBLE\", \"solver_config\": {\"max_ii\": 12, \"model\": \"A1\", \"portfolio_trace\": null, \"ra_timeout_seconds\": 2.0, \"register_count\": 10, \"temporal_budget_assignments\": 4, \"temporal_budget_seconds\": 2.0, \"variant\": \"dir_g_lite_v2_nostab\"}, \"solver_reported_minimum_ii\": 4, \"solver_seed_applied\": false, \"timeout_reason\": null, \"unresolved_ii\": null, \"validator_exit_code\": 0, \"validator_sha\": \"8615591650fd71875fcafb43fb29ca72349ed5e427c40b4c07e85fb7ebf1fcb9\", \"validator_stderr\": \"\", \"validator_stdout\": \"{\\\"checked_edge_channels\\\": 20, \\\"checked_ir_producers\\\": 0, \\\"ii\\\": 4, \\\"status\\\": \\\"VALID_M_ABSTRACT_RA_WITNESS\\\"}\\n\", \"verified_feasible_ii\": 4, \"wall_time_seconds\": 0.3963652499951422, \"witness_artifact\": \"/private/tmp/wp50_matched_trials/GSM/dir_g_lite_v2_nostab/output/witness.json\", \"witness_sha256\": \"2e1cf9687a5e94a7f6cc6592e44354af6cb796c0fc67898597e0ff35a5d90a72\", \"worker_peak_rss_mib\": null, \"worker_rss_mib\": 31.984375, \"worker_vmhwm_mib\": null}\n",
+          "system": "dir_g_lite_v2_nostab",
+          "timeout_reason": null,
+          "verified_feasible_ii": 4,
+          "witness_sha256": "2e1cf9687a5e94a7f6cc6592e44354af6cb796c0fc67898597e0ff35a5d90a72"
+        }
+      },
+      {
+        "case_id": "GSM",
+        "result": {
+          "artifacts_dir": "/tmp/wp50_matched_trials/GSM/sat_mapit_original",
+          "command": [
+            "/Library/Frameworks/Python.framework/Versions/3.15/bin/python3",
+            "-c",
+            "import json, sys\nfrom parser import Parser\nfrom mapper import Mapper\nbdir, prefix, name = sys.argv[1:4]\np = Parser()\nfor method, suffix in ((\"parseNodeFile\", \"_nodes\"), (\"parseEdgeFile\", \"_edges\"),\n                       (\"parseLiveInNodeFile\", \"_liveinnodes\"), (\"parseLiveOutNodeFile\", \"_liveoutnodes\"),\n                       (\"parseLiveInEdgeFile\", \"_livein_edges\"), (\"parseLiveOutEdgeFile\", \"_liveout_edges\"),\n                       (\"parseConstantsFile\", \"_constants\")):\n    getattr(p, method)(bdir + \"/\" + prefix + suffix)\ndfg = p.getDFG()\nm = Mapper(4, 4, 10, dfg, name)\nm.findMapping()\nii = m.II\nkernel = m.getKernel()\nfrom main import generateInstructions\ninstructions = generateInstructions(kernel, dfg)\nm.generateMapping(instructions)\nm.printAssembly()\nprint(\"__WP50_RESULT__\" + json.dumps({\"minimum_ii\": ii, \"kernel_cycles\": len(kernel), \"mapped_pes\": sum(len(x) for x in kernel.values()), \"physical_mapping_and_assembly_generated\": True}))\n",
+            "/private/tmp/stage6-sat-mapit-original/benchmarks/GSM",
+            "gsm1",
+            "GSM"
+          ],
+          "comparability": "NOT_COMPARABLE_PHYSICAL_ISA_PC_INSTRUCTIONS",
+          "exit_code": 0,
+          "failure_reason": null,
+          "independent_validation": null,
+          "minimum_ii": 4,
+          "outer_wall_seconds": 2.194926,
+          "physical_result": {
+            "kernel_cycles": 4,
+            "mapped_pes": 14,
+            "minimum_ii": 4,
+            "physical_mapping_and_assembly_generated": true
+          },
+          "status": "PHYSICAL_FLOW_COMPLETED",
+          "stderr_tail": "",
+          "stdout_tail": "\n|  | -1 |  ||  | 7 |  ||  | -1 |  ||  | -1 |  |\n|- - - - - - - - - - - - - - - - - - - - - \n|  | -1 |  ||  | 4 |  ||  | -1 |  ||  | -1 |  |\n - - - - - - - - - - - - - - - - - - - -- -\n\nT = 15\n _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n|  | -1 |  ||  | -1 |  ||  | -1 |  ||  | -1 |  |\n|- - - - - - - - - - - - - - - - - - - - - \n|  | -1 |  ||  | -1 |  ||  | -1 |  ||  | -1 |  |\n|- - - - - - - - - - - - - - - - - - - - - \n|  | -1 |  ||  | -1 |  ||  | -1 |  ||  | -1 |  |\n|- - - - - - - - - - - - - - - - - - - - - \n|  | -1 |  ||  | 8 |  ||  | -1 |  ||  | -1 |  |\n - - - - - - - - - - - - - - - - - - - -- -\n\nT = 16\n _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n|  | -1 |  ||  | 9 |  ||  | -1 |  ||  | -1 |  |\n|- - - - - - - - - - - - - - - - - - - - - \n|  | -1 |  ||  | -1 |  ||  | -1 |  ||  | -1 |  |\n|- - - - - - - - - - - - - - - - - - - - - \n|  | -1 |  ||  | -1 |  ||  | -1 |  ||  | -1 |  |\n|- - - - - - - - - - - - - - - - - - - - - \n|  | -1 |  ||  | -1 |  ||  | -1 |  ||  | -1 |  |\n - - - - - - - - - - - - - - - - - - - -- -\n\nT = 17\n _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n|  | -1 |  ||  | 10 |  ||  | -1 |  ||  | -1 |  |\n|- - - - - - - - - - - - - - - - - - - - - \n|  | -1 |  ||  | -1 |  ||  | -1 |  ||  | -1 |  |\n|- - - - - - - - - - - - - - - - - - - - - \n|  | -1 |  ||  | -1 |  ||  | -1 |  ||  | -1 |  |\n|- - - - - - - - - - - - - - - - - - - - - \n|  | -1 |  ||  | -1 |  ||  | -1 |  ||  | -1 |  |\n - - - - - - - - - - - - - - - - - - - -- -\n\nT = 18\n _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n|  | -1 |  ||  | 53 |  ||  | -1 |  ||  | -1 |  |\n|- - - - - - - - - - - - - - - - - - - - - \n|  | -1 |  ||  | -1 |  ||  | -1 |  ||  | -1 |  |\n|- - - - - - - - - - - - - - - - - - - - - \n|  | -1 |  ||  | -1 |  ||  | -1 |  ||  | -1 |  |\n|- - - - - - - - - - - - - - - - - - - - - \n|  | -1 |  ||  | -1 |  ||  | -1 |  ||  | -1 |  |\n - - - - - - - - - - - - - - - - - - - -- -\n\n__WP50_RESULT__{\"minimum_ii\": 4, \"kernel_cycles\": 4, \"mapped_pes\": 14, \"physical_mapping_and_assembly_generated\": true}\n",
+          "system": "SAT-MapIt Original",
+          "timeout_reason": null
+        },
+        "source_files": {
+          "edges": {
+            "path": "/private/tmp/stage6-sat-mapit-original/benchmarks/GSM/gsm1_edges",
+            "sha256": "e2dd14d2e99e6a0eec737940b9c55db43822ea901c7dec16c2b938066713d279"
+          },
+          "nodes": {
+            "path": "/private/tmp/stage6-sat-mapit-original/benchmarks/GSM/gsm1_nodes",
+            "sha256": "a56640364adf9cc62389c2391fc3ef70b5cd3cd03416d27379e03b8ba9537fb1"
+          }
+        }
+      },
+      {
+        "case_id": "ReverseBits",
+        "result": {
+          "artifacts_dir": "/tmp/wp50_matched_trials/ReverseBits/o6",
+          "command": [
+            "/Library/Frameworks/Python.framework/Versions/3.15/bin/python3",
+            "-m",
+            "src.cgra_a1_official_runner",
+            "--input-json",
+            "/tmp/wp50_matched_trials/ReverseBits/o6/input.json",
+            "--variant",
+            "o6",
+            "--model",
+            "A1",
+            "--register-count",
+            "10",
+            "--max-ii",
+            "12",
+            "--wall-timeout",
+            "8.0",
+            "--ra-timeout",
+            "2",
+            "--seed",
+            "20261217",
+            "--output-dir",
+            "/tmp/wp50_matched_trials/ReverseBits/o6/output"
+          ],
+          "comparability": "COMPARABLE_M_ABSTRACT_A1",
+          "exit_code": 0,
+          "failure_reason": "search=PROVEN_FEASIBLE reason=None exit=0 validator=",
+          "independent_validation": true,
+          "independently_certified_minimum_ii": null,
+          "inner_time_seconds": 0.063562290975824,
+          "input_sha256": "d17a3309a618d1337ba067821876f969633c653b628a5e73f851e40dd1e0c0e3",
+          "minimum_ii": 3,
+          "outer_wall_seconds": 0.373736,
+          "source_files": {
+            "edges": {
+              "path": "/private/tmp/stage6-sat-mapit-original/benchmarks/ReverseBits/ReverseBits1_edges",
+              "sha256": "4d783563e96469dbef02756494590fd26940aa815047c73a51e805bb60ba255a"
+            },
+            "nodes": {
+              "path": "/private/tmp/stage6-sat-mapit-original/benchmarks/ReverseBits/ReverseBits1_nodes",
+              "sha256": "d460f9583c6fb2f7397b088baf82434a80e35dd8636c1d7b004424e908dc7d8b"
+            }
+          },
+          "status": "PROVEN_FEASIBLE",
+          "stderr_tail": "",
+          "stdout_tail": "ee4f\", \"exit_status\": 0, \"full_timeout_failure_reason\": \"search=PROVEN_FEASIBLE reason=None exit=0 validator=\", \"independent_minimum_ii_proof\": null, \"independent_validation\": true, \"independently_certified_minimum_ii\": null, \"inner_time_seconds\": 0.063562290975824, \"input_sha256\": \"d17a3309a618d1337ba067821876f969633c653b628a5e73f851e40dd1e0c0e3\", \"minimum_ii\": 3, \"process_tree_peak_mib\": 29.65625, \"python_tracemalloc_peak_bytes\": 828496, \"python_tracemalloc_peak_mib\": 0.7901153564453125, \"raw_config\": {\"max_ii\": 12, \"model\": \"A1\", \"ra_timeout\": 2.0, \"register_count\": 10, \"seed\": 20261217, \"temporal_budget_assignments\": 4, \"temporal_budget_seconds\": 2.0, \"variant\": \"o6\", \"wall_timeout\": 8.0}, \"runtime_feature_trace\": {\"c3_generators\": {\"3\": \"custom_eager\"}, \"cegar_cuts\": 0, \"certified_lb_calls\": 1, \"hall_checks\": 1, \"hall_pruned_iis\": [], \"hall_removed_literals\": 0, \"policy_decisions\": {\"3\": \"factorized_streaming\"}, \"policy_override\": \"always_eager\", \"ra_calls\": 1, \"ra_cuts_g05\": 0}, \"schema_version\": 1, \"search_reason\": null, \"search_status\": \"PROVEN_FEASIBLE\", \"solver_config\": {\"max_ii\": 12, \"model\": \"A1\", \"portfolio_trace\": null, \"ra_timeout_seconds\": 2.0, \"register_count\": 10, \"temporal_budget_assignments\": 4, \"temporal_budget_seconds\": 2.0, \"variant\": \"o6\"}, \"solver_reported_minimum_ii\": 3, \"solver_seed_applied\": false, \"timeout_reason\": null, \"unresolved_ii\": null, \"validator_exit_code\": 0, \"validator_sha\": \"8615591650fd71875fcafb43fb29ca72349ed5e427c40b4c07e85fb7ebf1fcb9\", \"validator_stderr\": \"\", \"validator_stdout\": \"{\\\"checked_edge_channels\\\": 10, \\\"checked_ir_producers\\\": 3, \\\"ii\\\": 3, \\\"status\\\": \\\"VALID_M_ABSTRACT_RA_WITNESS\\\"}\\n\", \"verified_feasible_ii\": 3, \"wall_time_seconds\": 0.1897416659630835, \"witness_artifact\": \"/private/tmp/wp50_matched_trials/ReverseBits/o6/output/witness.json\", \"witness_sha256\": \"dbd1e8ee78e962a168910b838a33118499d23929c55f3ae4aacebaf69ab0ecd6\", \"worker_peak_rss_mib\": null, \"worker_rss_mib\": 29.34375, \"worker_vmhwm_mib\": null}\n",
+          "system": "o6",
+          "timeout_reason": null,
+          "verified_feasible_ii": 3,
+          "witness_sha256": "dbd1e8ee78e962a168910b838a33118499d23929c55f3ae4aacebaf69ab0ecd6"
+        }
+      },
+      {
+        "case_id": "ReverseBits",
+        "result": {
+          "artifacts_dir": "/tmp/wp50_matched_trials/ReverseBits/o6_sb_twin",
+          "command": [
+            "/Library/Frameworks/Python.framework/Versions/3.15/bin/python3",
+            "-m",
+            "src.cgra_a1_official_runner",
+            "--input-json",
+            "/tmp/wp50_matched_trials/ReverseBits/o6_sb_twin/input.json",
+            "--variant",
+            "o6_sb_twin",
+            "--model",
+            "A1",
+            "--register-count",
+            "10",
+            "--max-ii",
+            "12",
+            "--wall-timeout",
+            "8.0",
+            "--ra-timeout",
+            "2",
+            "--seed",
+            "20261217",
+            "--output-dir",
+            "/tmp/wp50_matched_trials/ReverseBits/o6_sb_twin/output"
+          ],
+          "comparability": "COMPARABLE_M_ABSTRACT_A1",
+          "exit_code": 0,
+          "failure_reason": "search=PROVEN_FEASIBLE reason=None exit=0 validator=",
+          "independent_validation": true,
+          "independently_certified_minimum_ii": null,
+          "inner_time_seconds": 0.060788374976255,
+          "input_sha256": "d17a3309a618d1337ba067821876f969633c653b628a5e73f851e40dd1e0c0e3",
+          "minimum_ii": 3,
+          "outer_wall_seconds": 0.353874,
+          "source_files": {
+            "edges": {
+              "path": "/private/tmp/stage6-sat-mapit-original/benchmarks/ReverseBits/ReverseBits1_edges",
+              "sha256": "4d783563e96469dbef02756494590fd26940aa815047c73a51e805bb60ba255a"
+            },
+            "nodes": {
+              "path": "/private/tmp/stage6-sat-mapit-original/benchmarks/ReverseBits/ReverseBits1_nodes",
+              "sha256": "d460f9583c6fb2f7397b088baf82434a80e35dd8636c1d7b004424e908dc7d8b"
+            }
+          },
+          "status": "PROVEN_FEASIBLE",
+          "stderr_tail": "",
+          "stdout_tail": "of\": null, \"independent_validation\": true, \"independently_certified_minimum_ii\": null, \"inner_time_seconds\": 0.060788374976255, \"input_sha256\": \"d17a3309a618d1337ba067821876f969633c653b628a5e73f851e40dd1e0c0e3\", \"minimum_ii\": 3, \"process_tree_peak_mib\": 40.640625, \"python_tracemalloc_peak_bytes\": 769381, \"python_tracemalloc_peak_mib\": 0.733738899230957, \"raw_config\": {\"max_ii\": 12, \"model\": \"A1\", \"ra_timeout\": 2.0, \"register_count\": 10, \"seed\": 20261217, \"temporal_budget_assignments\": 4, \"temporal_budget_seconds\": 2.0, \"variant\": \"o6_sb_twin\", \"wall_timeout\": 8.0}, \"runtime_feature_trace\": {\"c3_generators\": {\"3\": \"custom_eager\"}, \"cegar_cuts\": 0, \"certified_lb_calls\": 1, \"direction_f_sb\": {\"enable_b2\": false, \"enable_stab_sb\": false, \"enable_twin_sb\": true, \"twin_group_sizes\": []}, \"hall_checks\": 1, \"hall_pruned_iis\": [], \"hall_removed_literals\": 0, \"policy_decisions\": {\"3\": \"factorized_streaming\"}, \"policy_override\": \"always_eager\", \"ra_calls\": 1, \"ra_cuts_g05\": 0}, \"schema_version\": 1, \"search_reason\": null, \"search_status\": \"PROVEN_FEASIBLE\", \"solver_config\": {\"max_ii\": 12, \"model\": \"A1\", \"portfolio_trace\": null, \"ra_timeout_seconds\": 2.0, \"register_count\": 10, \"temporal_budget_assignments\": 4, \"temporal_budget_seconds\": 2.0, \"variant\": \"o6_sb_twin\"}, \"solver_reported_minimum_ii\": 3, \"solver_seed_applied\": false, \"timeout_reason\": null, \"unresolved_ii\": null, \"validator_exit_code\": 0, \"validator_sha\": \"8615591650fd71875fcafb43fb29ca72349ed5e427c40b4c07e85fb7ebf1fcb9\", \"validator_stderr\": \"\", \"validator_stdout\": \"{\\\"checked_edge_channels\\\": 10, \\\"checked_ir_producers\\\": 3, \\\"ii\\\": 3, \\\"status\\\": \\\"VALID_M_ABSTRACT_RA_WITNESS\\\"}\\n\", \"verified_feasible_ii\": 3, \"wall_time_seconds\": 0.17477241600863636, \"witness_artifact\": \"/private/tmp/wp50_matched_trials/ReverseBits/o6_sb_twin/output/witness.json\", \"witness_sha256\": \"10c60a85588a14387630ad625ec8a42d388d54dafe28b8dc2cc3265e83533f13\", \"worker_peak_rss_mib\": null, \"worker_rss_mib\": 29.296875, \"worker_vmhwm_mib\": null}\n",
+          "system": "o6_sb_twin",
+          "timeout_reason": null,
+          "verified_feasible_ii": 3,
+          "witness_sha256": "10c60a85588a14387630ad625ec8a42d388d54dafe28b8dc2cc3265e83533f13"
+        }
+      },
+      {
+        "case_id": "ReverseBits",
+        "result": {
+          "artifacts_dir": "/tmp/wp50_matched_trials/ReverseBits/dir_g_lite_v2",
+          "command": [
+            "/Library/Frameworks/Python.framework/Versions/3.15/bin/python3",
+            "-m",
+            "src.cgra_a1_official_runner",
+            "--input-json",
+            "/tmp/wp50_matched_trials/ReverseBits/dir_g_lite_v2/input.json",
+            "--variant",
+            "dir_g_lite_v2",
+            "--model",
+            "A1",
+            "--register-count",
+            "10",
+            "--max-ii",
+            "12",
+            "--wall-timeout",
+            "8.0",
+            "--ra-timeout",
+            "2",
+            "--seed",
+            "20261217",
+            "--output-dir",
+            "/tmp/wp50_matched_trials/ReverseBits/dir_g_lite_v2/output"
+          ],
+          "comparability": "COMPARABLE_M_ABSTRACT_A1",
+          "exit_code": 0,
+          "failure_reason": "search=PROVEN_FEASIBLE reason=None exit=0 validator=",
+          "independent_validation": true,
+          "independently_certified_minimum_ii": null,
+          "inner_time_seconds": 0.0745859169983305,
+          "input_sha256": "d17a3309a618d1337ba067821876f969633c653b628a5e73f851e40dd1e0c0e3",
+          "minimum_ii": 3,
+          "outer_wall_seconds": 0.372644,
+          "source_files": {
+            "edges": {
+              "path": "/private/tmp/stage6-sat-mapit-original/benchmarks/ReverseBits/ReverseBits1_edges",
+              "sha256": "4d783563e96469dbef02756494590fd26940aa815047c73a51e805bb60ba255a"
+            },
+            "nodes": {
+              "path": "/private/tmp/stage6-sat-mapit-original/benchmarks/ReverseBits/ReverseBits1_nodes",
+              "sha256": "d460f9583c6fb2f7397b088baf82434a80e35dd8636c1d7b004424e908dc7d8b"
+            }
+          },
+          "status": "PROVEN_FEASIBLE",
+          "stderr_tail": "",
+          "stdout_tail": "thon_tracemalloc_peak_bytes\": 828711, \"python_tracemalloc_peak_mib\": 0.7903203964233398, \"raw_config\": {\"max_ii\": 12, \"model\": \"A1\", \"ra_timeout\": 2.0, \"register_count\": 10, \"seed\": 20261217, \"temporal_budget_assignments\": 4, \"temporal_budget_seconds\": 2.0, \"variant\": \"dir_g_lite_v2\", \"wall_timeout\": 8.0}, \"runtime_feature_trace\": {\"c3_generators\": {\"3\": \"custom_eager\"}, \"cegar_cuts\": 0, \"certified_lb_calls\": 1, \"direction_f_sb\": {\"enable_b2\": false, \"enable_stab_sb\": true, \"enable_twin_sb\": true, \"twin_group_sizes\": []}, \"direction_g_v2\": {\"edge_density\": 0.1388888888888889, \"fallback\": null, \"fanout_lower_bound\": 3, \"max_out_degree\": 2, \"max_pe_degree\": 4, \"primary_backend\": \"o6_sb_twin\", \"pure_star\": false, \"select_b2\": false, \"stab_enabled\": true, \"twin_group_sizes\": []}, \"hall_checks\": 1, \"hall_pruned_iis\": [], \"hall_removed_literals\": 56, \"policy_decisions\": {\"3\": \"factorized_streaming\"}, \"policy_override\": \"always_eager\", \"ra_calls\": 1, \"ra_cuts_g05\": 0}, \"schema_version\": 1, \"search_reason\": null, \"search_status\": \"PROVEN_FEASIBLE\", \"solver_config\": {\"max_ii\": 12, \"model\": \"A1\", \"portfolio_trace\": null, \"ra_timeout_seconds\": 2.0, \"register_count\": 10, \"temporal_budget_assignments\": 4, \"temporal_budget_seconds\": 2.0, \"variant\": \"dir_g_lite_v2\"}, \"solver_reported_minimum_ii\": 3, \"solver_seed_applied\": false, \"timeout_reason\": null, \"unresolved_ii\": null, \"validator_exit_code\": 0, \"validator_sha\": \"8615591650fd71875fcafb43fb29ca72349ed5e427c40b4c07e85fb7ebf1fcb9\", \"validator_stderr\": \"\", \"validator_stdout\": \"{\\\"checked_edge_channels\\\": 10, \\\"checked_ir_producers\\\": 2, \\\"ii\\\": 3, \\\"status\\\": \\\"VALID_M_ABSTRACT_RA_WITNESS\\\"}\\n\", \"verified_feasible_ii\": 3, \"wall_time_seconds\": 0.19107275002170354, \"witness_artifact\": \"/private/tmp/wp50_matched_trials/ReverseBits/dir_g_lite_v2/output/witness.json\", \"witness_sha256\": \"dc29bfcc90a024a9f0a6f11009dce8d6eb600e96fe5f09b7d1807c631f2aed0d\", \"worker_peak_rss_mib\": null, \"worker_rss_mib\": 29.34375, \"worker_vmhwm_mib\": null}\n",
+          "system": "dir_g_lite_v2",
+          "timeout_reason": null,
+          "verified_feasible_ii": 3,
+          "witness_sha256": "dc29bfcc90a024a9f0a6f11009dce8d6eb600e96fe5f09b7d1807c631f2aed0d"
+        }
+      },
+      {
+        "case_id": "ReverseBits",
+        "result": {
+          "artifacts_dir": "/tmp/wp50_matched_trials/ReverseBits/dir_g_lite_v2_nostab",
+          "command": [
+            "/Library/Frameworks/Python.framework/Versions/3.15/bin/python3",
+            "-m",
+            "src.cgra_a1_official_runner",
+            "--input-json",
+            "/tmp/wp50_matched_trials/ReverseBits/dir_g_lite_v2_nostab/input.json",
+            "--variant",
+            "dir_g_lite_v2_nostab",
+            "--model",
+            "A1",
+            "--register-count",
+            "10",
+            "--max-ii",
+            "12",
+            "--wall-timeout",
+            "8.0",
+            "--ra-timeout",
+            "2",
+            "--seed",
+            "20261217",
+            "--output-dir",
+            "/tmp/wp50_matched_trials/ReverseBits/dir_g_lite_v2_nostab/output"
+          ],
+          "comparability": "COMPARABLE_M_ABSTRACT_A1",
+          "exit_code": 0,
+          "failure_reason": "search=PROVEN_FEASIBLE reason=None exit=0 validator=",
+          "independent_validation": true,
+          "independently_certified_minimum_ii": null,
+          "inner_time_seconds": 0.06225487502524629,
+          "input_sha256": "d17a3309a618d1337ba067821876f969633c653b628a5e73f851e40dd1e0c0e3",
+          "minimum_ii": 3,
+          "outer_wall_seconds": 0.362372,
+          "source_files": {
+            "edges": {
+              "path": "/private/tmp/stage6-sat-mapit-original/benchmarks/ReverseBits/ReverseBits1_edges",
+              "sha256": "4d783563e96469dbef02756494590fd26940aa815047c73a51e805bb60ba255a"
+            },
+            "nodes": {
+              "path": "/private/tmp/stage6-sat-mapit-original/benchmarks/ReverseBits/ReverseBits1_nodes",
+              "sha256": "d460f9583c6fb2f7397b088baf82434a80e35dd8636c1d7b004424e908dc7d8b"
+            }
+          },
+          "status": "PROVEN_FEASIBLE",
+          "stderr_tail": "",
+          "stdout_tail": "ytes\": 821100, \"python_tracemalloc_peak_mib\": 0.7830619812011719, \"raw_config\": {\"max_ii\": 12, \"model\": \"A1\", \"ra_timeout\": 2.0, \"register_count\": 10, \"seed\": 20261217, \"temporal_budget_assignments\": 4, \"temporal_budget_seconds\": 2.0, \"variant\": \"dir_g_lite_v2_nostab\", \"wall_timeout\": 8.0}, \"runtime_feature_trace\": {\"c3_generators\": {\"3\": \"custom_eager\"}, \"cegar_cuts\": 0, \"certified_lb_calls\": 1, \"direction_f_sb\": {\"enable_b2\": false, \"enable_stab_sb\": false, \"enable_twin_sb\": true, \"twin_group_sizes\": []}, \"direction_g_v2\": {\"edge_density\": 0.1388888888888889, \"fallback\": null, \"fanout_lower_bound\": 3, \"max_out_degree\": 2, \"max_pe_degree\": 4, \"primary_backend\": \"o6_sb_twin\", \"pure_star\": false, \"select_b2\": false, \"stab_enabled\": false, \"twin_group_sizes\": []}, \"hall_checks\": 1, \"hall_pruned_iis\": [], \"hall_removed_literals\": 0, \"policy_decisions\": {\"3\": \"factorized_streaming\"}, \"policy_override\": \"always_eager\", \"ra_calls\": 1, \"ra_cuts_g05\": 0}, \"schema_version\": 1, \"search_reason\": null, \"search_status\": \"PROVEN_FEASIBLE\", \"solver_config\": {\"max_ii\": 12, \"model\": \"A1\", \"portfolio_trace\": null, \"ra_timeout_seconds\": 2.0, \"register_count\": 10, \"temporal_budget_assignments\": 4, \"temporal_budget_seconds\": 2.0, \"variant\": \"dir_g_lite_v2_nostab\"}, \"solver_reported_minimum_ii\": 3, \"solver_seed_applied\": false, \"timeout_reason\": null, \"unresolved_ii\": null, \"validator_exit_code\": 0, \"validator_sha\": \"8615591650fd71875fcafb43fb29ca72349ed5e427c40b4c07e85fb7ebf1fcb9\", \"validator_stderr\": \"\", \"validator_stdout\": \"{\\\"checked_edge_channels\\\": 10, \\\"checked_ir_producers\\\": 3, \\\"ii\\\": 3, \\\"status\\\": \\\"VALID_M_ABSTRACT_RA_WITNESS\\\"}\\n\", \"verified_feasible_ii\": 3, \"wall_time_seconds\": 0.17703854199498892, \"witness_artifact\": \"/private/tmp/wp50_matched_trials/ReverseBits/dir_g_lite_v2_nostab/output/witness.json\", \"witness_sha256\": \"b1b7975e7e07216289ea12e06b1a20ce0db3a2f081353e077dde0130a3caa4e9\", \"worker_peak_rss_mib\": null, \"worker_rss_mib\": 29.046875, \"worker_vmhwm_mib\": null}\n",
+          "system": "dir_g_lite_v2_nostab",
+          "timeout_reason": null,
+          "verified_feasible_ii": 3,
+          "witness_sha256": "b1b7975e7e07216289ea12e06b1a20ce0db3a2f081353e077dde0130a3caa4e9"
+        }
+      },
+      {
+        "case_id": "ReverseBits",
+        "result": {
+          "artifacts_dir": "/tmp/wp50_matched_trials/ReverseBits/sat_mapit_original",
+          "command": [
+            "/Library/Frameworks/Python.framework/Versions/3.15/bin/python3",
+            "-c",
+            "import json, sys\nfrom parser import Parser\nfrom mapper import Mapper\nbdir, prefix, name = sys.argv[1:4]\np = Parser()\nfor method, suffix in ((\"parseNodeFile\", \"_nodes\"), (\"parseEdgeFile\", \"_edges\"),\n                       (\"parseLiveInNodeFile\", \"_liveinnodes\"), (\"parseLiveOutNodeFile\", \"_liveoutnodes\"),\n                       (\"parseLiveInEdgeFile\", \"_livein_edges\"), (\"parseLiveOutEdgeFile\", \"_liveout_edges\"),\n                       (\"parseConstantsFile\", \"_constants\")):\n    getattr(p, method)(bdir + \"/\" + prefix + suffix)\ndfg = p.getDFG()\nm = Mapper(4, 4, 10, dfg, name)\nm.findMapping()\nii = m.II\nkernel = m.getKernel()\nfrom main import generateInstructions\ninstructions = generateInstructions(kernel, dfg)\nm.generateMapping(instructions)\nm.printAssembly()\nprint(\"__WP50_RESULT__\" + json.dumps({\"minimum_ii\": ii, \"kernel_cycles\": len(kernel), \"mapped_pes\": sum(len(x) for x in kernel.values()), \"physical_mapping_and_assembly_generated\": True}))\n",
+            "/private/tmp/stage6-sat-mapit-original/benchmarks/ReverseBits",
+            "ReverseBits1",
+            "ReverseBits"
+          ],
+          "comparability": "NOT_COMPARABLE_PHYSICAL_ISA_PC_INSTRUCTIONS",
+          "exit_code": 0,
+          "failure_reason": null,
+          "independent_validation": null,
+          "minimum_ii": 3,
+          "outer_wall_seconds": 0.161423,
+          "physical_result": {
+            "kernel_cycles": 3,
+            "mapped_pes": 9,
+            "minimum_ii": 3,
+            "physical_mapping_and_assembly_generated": true
+          },
+          "status": "PHYSICAL_FLOW_COMPLETED",
+          "stderr_tail": "",
+          "stdout_tail": "- - - - - \n|  | -1 |  ||  | -1 |  ||  | -1 |  ||  | -1 |  |\n|- - - - - - - - - - - - - - - - - - - - - \n|  | 37 |  ||  | -1 |  ||  | -1 |  ||  | 21 |  |\n - - - - - - - - - - - - - - - - - - - -- -\n\nT = 1\n _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n|  | 2 |  ||  | -1 |  ||  | -1 |  ||  | -1 |  |\n|- - - - - - - - - - - - - - - - - - - - - \n|  | -1 |  ||  | 0 |  ||  | -1 |  ||  | -1 |  |\n|- - - - - - - - - - - - - - - - - - - - - \n|  | -1 |  ||  | -1 |  ||  | -1 |  ||  | -1 |  |\n|- - - - - - - - - - - - - - - - - - - - - \n|  | -1 |  ||  | -1 |  ||  | -1 |  ||  | 1 |  |\n - - - - - - - - - - - - - - - - - - - -- -\n\nT = 2\n _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n|  | -1 |  ||  | -1 |  ||  | -1 |  ||  | -1 |  |\n|- - - - - - - - - - - - - - - - - - - - - \n|  | 4 |  ||  | -1 |  ||  | 3 |  ||  | -1 |  |\n|- - - - - - - - - - - - - - - - - - - - - \n|  | -1 |  ||  | -1 |  ||  | -1 |  ||  | -1 |  |\n|- - - - - - - - - - - - - - - - - - - - - \n|  | -1 |  ||  | -1 |  ||  | -1 |  ||  | 7 |  |\n - - - - - - - - - - - - - - - - - - - -- -\n\nT = 3\n _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n|  | -1 |  ||  | -1 |  ||  | -1 |  ||  | -1 |  |\n|- - - - - - - - - - - - - - - - - - - - - \n|  | 6 |  ||  | 5 |  ||  | -1 |  ||  | -1 |  |\n|- - - - - - - - - - - - - - - - - - - - - \n|  | -1 |  ||  | -1 |  ||  | -1 |  ||  | -1 |  |\n|- - - - - - - - - - - - - - - - - - - - - \n|  | 8 |  ||  | -1 |  ||  | -1 |  ||  | -1 |  |\n - - - - - - - - - - - - - - - - - - - -- -\n\nT = 4\n _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n|  | -1 |  ||  | -1 |  ||  | -1 |  ||  | -1 |  |\n|- - - - - - - - - - - - - - - - - - - - - \n|  | -1 |  ||  | 48 |  ||  | -1 |  ||  | -1 |  |\n|- - - - - - - - - - - - - - - - - - - - - \n|  | -1 |  ||  | -1 |  ||  | -1 |  ||  | -1 |  |\n|- - - - - - - - - - - - - - - - - - - - - \n|  | -1 |  ||  | -1 |  ||  | -1 |  ||  | -1 |  |\n - - - - - - - - - - - - - - - - - - - -- -\n\n__WP50_RESULT__{\"minimum_ii\": 3, \"kernel_cycles\": 3, \"mapped_pes\": 9, \"physical_mapping_and_assembly_generated\": true}\n",
+          "system": "SAT-MapIt Original",
+          "timeout_reason": null
+        },
+        "source_files": {
+          "edges": {
+            "path": "/private/tmp/stage6-sat-mapit-original/benchmarks/ReverseBits/ReverseBits1_edges",
+            "sha256": "4d783563e96469dbef02756494590fd26940aa815047c73a51e805bb60ba255a"
+          },
+          "nodes": {
+            "path": "/private/tmp/stage6-sat-mapit-original/benchmarks/ReverseBits/ReverseBits1_nodes",
+            "sha256": "d460f9583c6fb2f7397b088baf82434a80e35dd8636c1d7b004424e908dc7d8b"
+          }
+        }
+      },
+      {
+        "case_id": "SHA1",
+        "result": {
+          "artifacts_dir": "/tmp/wp50_matched_trials/SHA1/o6",
+          "command": [
+            "/Library/Frameworks/Python.framework/Versions/3.15/bin/python3",
+            "-m",
+            "src.cgra_a1_official_runner",
+            "--input-json",
+            "/tmp/wp50_matched_trials/SHA1/o6/input.json",
+            "--variant",
+            "o6",
+            "--model",
+            "A1",
+            "--register-count",
+            "10",
+            "--max-ii",
+            "12",
+            "--wall-timeout",
+            "8.0",
+            "--ra-timeout",
+            "2",
+            "--seed",
+            "20261217",
+            "--output-dir",
+            "/tmp/wp50_matched_trials/SHA1/o6/output"
+          ],
+          "comparability": "COMPARABLE_M_ABSTRACT_A1",
+          "exit_code": 0,
+          "failure_reason": "search=PROVEN_FEASIBLE reason=None exit=0 validator=",
+          "independent_validation": true,
+          "independently_certified_minimum_ii": null,
+          "inner_time_seconds": 0.09815712500130758,
+          "input_sha256": "11a2e907439463f403a9ee51c0d193f0d943cbc28b291fffe7296413c270f07b",
+          "minimum_ii": 3,
+          "outer_wall_seconds": 0.400889,
+          "source_files": {
+            "edges": {
+              "path": "/private/tmp/stage6-sat-mapit-original/benchmarks/SHA1/sha_transform1_edges",
+              "sha256": "727f57bf688f957c89edcea9a300705376ff381e6bdd0564489518689f7a651b"
+            },
+            "nodes": {
+              "path": "/private/tmp/stage6-sat-mapit-original/benchmarks/SHA1/sha_transform1_nodes",
+              "sha256": "e608d9c0ef9cf6f5b05ce5da4eeb31fcf76f6159c002d2b1b9aa311ef0f56bd4"
+            }
+          },
+          "status": "PROVEN_FEASIBLE",
+          "stderr_tail": "",
+          "stdout_tail": "74910\", \"exit_status\": 0, \"full_timeout_failure_reason\": \"search=PROVEN_FEASIBLE reason=None exit=0 validator=\", \"independent_minimum_ii_proof\": null, \"independent_validation\": true, \"independently_certified_minimum_ii\": null, \"inner_time_seconds\": 0.09815712500130758, \"input_sha256\": \"11a2e907439463f403a9ee51c0d193f0d943cbc28b291fffe7296413c270f07b\", \"minimum_ii\": 3, \"process_tree_peak_mib\": 47.390625, \"python_tracemalloc_peak_bytes\": 1158165, \"python_tracemalloc_peak_mib\": 1.1045122146606445, \"raw_config\": {\"max_ii\": 12, \"model\": \"A1\", \"ra_timeout\": 2.0, \"register_count\": 10, \"seed\": 20261217, \"temporal_budget_assignments\": 4, \"temporal_budget_seconds\": 2.0, \"variant\": \"o6\", \"wall_timeout\": 8.0}, \"runtime_feature_trace\": {\"c3_generators\": {\"3\": \"custom_eager\"}, \"cegar_cuts\": 0, \"certified_lb_calls\": 1, \"hall_checks\": 1, \"hall_pruned_iis\": [], \"hall_removed_literals\": 0, \"policy_decisions\": {\"3\": \"factorized_streaming\"}, \"policy_override\": \"always_eager\", \"ra_calls\": 1, \"ra_cuts_g05\": 0}, \"schema_version\": 1, \"search_reason\": null, \"search_status\": \"PROVEN_FEASIBLE\", \"solver_config\": {\"max_ii\": 12, \"model\": \"A1\", \"portfolio_trace\": null, \"ra_timeout_seconds\": 2.0, \"register_count\": 10, \"temporal_budget_assignments\": 4, \"temporal_budget_seconds\": 2.0, \"variant\": \"o6\"}, \"solver_reported_minimum_ii\": 3, \"solver_seed_applied\": false, \"timeout_reason\": null, \"unresolved_ii\": null, \"validator_exit_code\": 0, \"validator_sha\": \"8615591650fd71875fcafb43fb29ca72349ed5e427c40b4c07e85fb7ebf1fcb9\", \"validator_stderr\": \"\", \"validator_stdout\": \"{\\\"checked_edge_channels\\\": 29, \\\"checked_ir_producers\\\": 0, \\\"ii\\\": 3, \\\"status\\\": \\\"VALID_M_ABSTRACT_RA_WITNESS\\\"}\\n\", \"verified_feasible_ii\": 3, \"wall_time_seconds\": 0.21796924999216571, \"witness_artifact\": \"/private/tmp/wp50_matched_trials/SHA1/o6/output/witness.json\", \"witness_sha256\": \"780152456fc28cd81301d56a9804f8a83349ca8b0f3865f53ed16ef66f9bbf82\", \"worker_peak_rss_mib\": null, \"worker_rss_mib\": 30.015625, \"worker_vmhwm_mib\": null}\n",
+          "system": "o6",
+          "timeout_reason": null,
+          "verified_feasible_ii": 3,
+          "witness_sha256": "780152456fc28cd81301d56a9804f8a83349ca8b0f3865f53ed16ef66f9bbf82"
+        }
+      },
+      {
+        "case_id": "SHA1",
+        "result": {
+          "artifacts_dir": "/tmp/wp50_matched_trials/SHA1/o6_sb_twin",
+          "command": [
+            "/Library/Frameworks/Python.framework/Versions/3.15/bin/python3",
+            "-m",
+            "src.cgra_a1_official_runner",
+            "--input-json",
+            "/tmp/wp50_matched_trials/SHA1/o6_sb_twin/input.json",
+            "--variant",
+            "o6_sb_twin",
+            "--model",
+            "A1",
+            "--register-count",
+            "10",
+            "--max-ii",
+            "12",
+            "--wall-timeout",
+            "8.0",
+            "--ra-timeout",
+            "2",
+            "--seed",
+            "20261217",
+            "--output-dir",
+            "/tmp/wp50_matched_trials/SHA1/o6_sb_twin/output"
+          ],
+          "comparability": "COMPARABLE_M_ABSTRACT_A1",
+          "exit_code": 0,
+          "failure_reason": "search=PROVEN_FEASIBLE reason=None exit=0 validator=",
+          "independent_validation": true,
+          "independently_certified_minimum_ii": null,
+          "inner_time_seconds": 0.0974735000054352,
+          "input_sha256": "11a2e907439463f403a9ee51c0d193f0d943cbc28b291fffe7296413c270f07b",
+          "minimum_ii": 3,
+          "outer_wall_seconds": 0.401615,
+          "source_files": {
+            "edges": {
+              "path": "/private/tmp/stage6-sat-mapit-original/benchmarks/SHA1/sha_transform1_edges",
+              "sha256": "727f57bf688f957c89edcea9a300705376ff381e6bdd0564489518689f7a651b"
+            },
+            "nodes": {
+              "path": "/private/tmp/stage6-sat-mapit-original/benchmarks/SHA1/sha_transform1_nodes",
+              "sha256": "e608d9c0ef9cf6f5b05ce5da4eeb31fcf76f6159c002d2b1b9aa311ef0f56bd4"
+            }
+          },
+          "status": "PROVEN_FEASIBLE",
+          "stderr_tail": "",
+          "stdout_tail": "i_proof\": null, \"independent_validation\": true, \"independently_certified_minimum_ii\": null, \"inner_time_seconds\": 0.0974735000054352, \"input_sha256\": \"11a2e907439463f403a9ee51c0d193f0d943cbc28b291fffe7296413c270f07b\", \"minimum_ii\": 3, \"process_tree_peak_mib\": 47.40625, \"python_tracemalloc_peak_bytes\": 1100493, \"python_tracemalloc_peak_mib\": 1.0495119094848633, \"raw_config\": {\"max_ii\": 12, \"model\": \"A1\", \"ra_timeout\": 2.0, \"register_count\": 10, \"seed\": 20261217, \"temporal_budget_assignments\": 4, \"temporal_budget_seconds\": 2.0, \"variant\": \"o6_sb_twin\", \"wall_timeout\": 8.0}, \"runtime_feature_trace\": {\"c3_generators\": {\"3\": \"custom_eager\"}, \"cegar_cuts\": 0, \"certified_lb_calls\": 1, \"direction_f_sb\": {\"enable_b2\": false, \"enable_stab_sb\": false, \"enable_twin_sb\": true, \"twin_group_sizes\": []}, \"hall_checks\": 1, \"hall_pruned_iis\": [], \"hall_removed_literals\": 0, \"policy_decisions\": {\"3\": \"factorized_streaming\"}, \"policy_override\": \"always_eager\", \"ra_calls\": 1, \"ra_cuts_g05\": 0}, \"schema_version\": 1, \"search_reason\": null, \"search_status\": \"PROVEN_FEASIBLE\", \"solver_config\": {\"max_ii\": 12, \"model\": \"A1\", \"portfolio_trace\": null, \"ra_timeout_seconds\": 2.0, \"register_count\": 10, \"temporal_budget_assignments\": 4, \"temporal_budget_seconds\": 2.0, \"variant\": \"o6_sb_twin\"}, \"solver_reported_minimum_ii\": 3, \"solver_seed_applied\": false, \"timeout_reason\": null, \"unresolved_ii\": null, \"validator_exit_code\": 0, \"validator_sha\": \"8615591650fd71875fcafb43fb29ca72349ed5e427c40b4c07e85fb7ebf1fcb9\", \"validator_stderr\": \"\", \"validator_stdout\": \"{\\\"checked_edge_channels\\\": 29, \\\"checked_ir_producers\\\": 0, \\\"ii\\\": 3, \\\"status\\\": \\\"VALID_M_ABSTRACT_RA_WITNESS\\\"}\\n\", \"verified_feasible_ii\": 3, \"wall_time_seconds\": 0.21797400002833456, \"witness_artifact\": \"/private/tmp/wp50_matched_trials/SHA1/o6_sb_twin/output/witness.json\", \"witness_sha256\": \"8f3d87b0ccf13b6a7517bd59fef8ccbc841d6aa9c86fa99d271b0c9e1115dc25\", \"worker_peak_rss_mib\": null, \"worker_rss_mib\": 30.515625, \"worker_vmhwm_mib\": null}\n",
+          "system": "o6_sb_twin",
+          "timeout_reason": null,
+          "verified_feasible_ii": 3,
+          "witness_sha256": "8f3d87b0ccf13b6a7517bd59fef8ccbc841d6aa9c86fa99d271b0c9e1115dc25"
+        }
+      },
+      {
+        "case_id": "SHA1",
+        "result": {
+          "artifacts_dir": "/tmp/wp50_matched_trials/SHA1/dir_g_lite_v2",
+          "command": [
+            "/Library/Frameworks/Python.framework/Versions/3.15/bin/python3",
+            "-m",
+            "src.cgra_a1_official_runner",
+            "--input-json",
+            "/tmp/wp50_matched_trials/SHA1/dir_g_lite_v2/input.json",
+            "--variant",
+            "dir_g_lite_v2",
+            "--model",
+            "A1",
+            "--register-count",
+            "10",
+            "--max-ii",
+            "12",
+            "--wall-timeout",
+            "8.0",
+            "--ra-timeout",
+            "2",
+            "--seed",
+            "20261217",
+            "--output-dir",
+            "/tmp/wp50_matched_trials/SHA1/dir_g_lite_v2/output"
+          ],
+          "comparability": "COMPARABLE_M_ABSTRACT_A1",
+          "exit_code": 0,
+          "failure_reason": "search=PROVEN_FEASIBLE reason=None exit=0 validator=",
+          "independent_validation": true,
+          "independently_certified_minimum_ii": null,
+          "inner_time_seconds": 0.11611845798324794,
+          "input_sha256": "11a2e907439463f403a9ee51c0d193f0d943cbc28b291fffe7296413c270f07b",
+          "minimum_ii": 3,
+          "outer_wall_seconds": 0.419021,
+          "source_files": {
+            "edges": {
+              "path": "/private/tmp/stage6-sat-mapit-original/benchmarks/SHA1/sha_transform1_edges",
+              "sha256": "727f57bf688f957c89edcea9a300705376ff381e6bdd0564489518689f7a651b"
+            },
+            "nodes": {
+              "path": "/private/tmp/stage6-sat-mapit-original/benchmarks/SHA1/sha_transform1_nodes",
+              "sha256": "e608d9c0ef9cf6f5b05ce5da4eeb31fcf76f6159c002d2b1b9aa311ef0f56bd4"
+            }
+          },
+          "status": "PROVEN_FEASIBLE",
+          "stderr_tail": "",
+          "stdout_tail": "875, \"python_tracemalloc_peak_bytes\": 1166930, \"python_tracemalloc_peak_mib\": 1.1128711700439453, \"raw_config\": {\"max_ii\": 12, \"model\": \"A1\", \"ra_timeout\": 2.0, \"register_count\": 10, \"seed\": 20261217, \"temporal_budget_assignments\": 4, \"temporal_budget_seconds\": 2.0, \"variant\": \"dir_g_lite_v2\", \"wall_timeout\": 8.0}, \"runtime_feature_trace\": {\"c3_generators\": {\"3\": \"custom_eager\"}, \"cegar_cuts\": 0, \"certified_lb_calls\": 1, \"direction_f_sb\": {\"enable_b2\": false, \"enable_stab_sb\": true, \"enable_twin_sb\": true, \"twin_group_sizes\": []}, \"direction_g_v2\": {\"edge_density\": 0.04833333333333333, \"fallback\": null, \"fanout_lower_bound\": 3, \"max_out_degree\": 6, \"max_pe_degree\": 4, \"primary_backend\": \"o6_sb_twin\", \"pure_star\": false, \"select_b2\": true, \"stab_enabled\": true, \"twin_group_sizes\": []}, \"hall_checks\": 1, \"hall_pruned_iis\": [], \"hall_removed_literals\": 28, \"policy_decisions\": {\"3\": \"factorized_streaming\"}, \"policy_override\": \"always_eager\", \"ra_calls\": 1, \"ra_cuts_g05\": 0}, \"schema_version\": 1, \"search_reason\": null, \"search_status\": \"PROVEN_FEASIBLE\", \"solver_config\": {\"max_ii\": 12, \"model\": \"A1\", \"portfolio_trace\": null, \"ra_timeout_seconds\": 2.0, \"register_count\": 10, \"temporal_budget_assignments\": 4, \"temporal_budget_seconds\": 2.0, \"variant\": \"dir_g_lite_v2\"}, \"solver_reported_minimum_ii\": 3, \"solver_seed_applied\": false, \"timeout_reason\": null, \"unresolved_ii\": null, \"validator_exit_code\": 0, \"validator_sha\": \"8615591650fd71875fcafb43fb29ca72349ed5e427c40b4c07e85fb7ebf1fcb9\", \"validator_stderr\": \"\", \"validator_stdout\": \"{\\\"checked_edge_channels\\\": 29, \\\"checked_ir_producers\\\": 1, \\\"ii\\\": 3, \\\"status\\\": \\\"VALID_M_ABSTRACT_RA_WITNESS\\\"}\\n\", \"verified_feasible_ii\": 3, \"wall_time_seconds\": 0.23489458300173283, \"witness_artifact\": \"/private/tmp/wp50_matched_trials/SHA1/dir_g_lite_v2/output/witness.json\", \"witness_sha256\": \"cef08f261ce051c1e0d4a6fb67789c0ae078097a5bac3c9f178737356dec9ea7\", \"worker_peak_rss_mib\": null, \"worker_rss_mib\": 30.625, \"worker_vmhwm_mib\": null}\n",
+          "system": "dir_g_lite_v2",
+          "timeout_reason": null,
+          "verified_feasible_ii": 3,
+          "witness_sha256": "cef08f261ce051c1e0d4a6fb67789c0ae078097a5bac3c9f178737356dec9ea7"
+        }
+      },
+      {
+        "case_id": "SHA1",
+        "result": {
+          "artifacts_dir": "/tmp/wp50_matched_trials/SHA1/dir_g_lite_v2_nostab",
+          "command": [
+            "/Library/Frameworks/Python.framework/Versions/3.15/bin/python3",
+            "-m",
+            "src.cgra_a1_official_runner",
+            "--input-json",
+            "/tmp/wp50_matched_trials/SHA1/dir_g_lite_v2_nostab/input.json",
+            "--variant",
+            "dir_g_lite_v2_nostab",
+            "--model",
+            "A1",
+            "--register-count",
+            "10",
+            "--max-ii",
+            "12",
+            "--wall-timeout",
+            "8.0",
+            "--ra-timeout",
+            "2",
+            "--seed",
+            "20261217",
+            "--output-dir",
+            "/tmp/wp50_matched_trials/SHA1/dir_g_lite_v2_nostab/output"
+          ],
+          "comparability": "COMPARABLE_M_ABSTRACT_A1",
+          "exit_code": 0,
+          "failure_reason": "search=PROVEN_FEASIBLE reason=None exit=0 validator=",
+          "independent_validation": true,
+          "independently_certified_minimum_ii": null,
+          "inner_time_seconds": 0.09750120801618323,
+          "input_sha256": "11a2e907439463f403a9ee51c0d193f0d943cbc28b291fffe7296413c270f07b",
+          "minimum_ii": 3,
+          "outer_wall_seconds": 0.388533,
+          "source_files": {
+            "edges": {
+              "path": "/private/tmp/stage6-sat-mapit-original/benchmarks/SHA1/sha_transform1_edges",
+              "sha256": "727f57bf688f957c89edcea9a300705376ff381e6bdd0564489518689f7a651b"
+            },
+            "nodes": {
+              "path": "/private/tmp/stage6-sat-mapit-original/benchmarks/SHA1/sha_transform1_nodes",
+              "sha256": "e608d9c0ef9cf6f5b05ce5da4eeb31fcf76f6159c002d2b1b9aa311ef0f56bd4"
+            }
+          },
+          "status": "PROVEN_FEASIBLE",
+          "stderr_tail": "",
+          "stdout_tail": "_peak_bytes\": 1153754, \"python_tracemalloc_peak_mib\": 1.1003055572509766, \"raw_config\": {\"max_ii\": 12, \"model\": \"A1\", \"ra_timeout\": 2.0, \"register_count\": 10, \"seed\": 20261217, \"temporal_budget_assignments\": 4, \"temporal_budget_seconds\": 2.0, \"variant\": \"dir_g_lite_v2_nostab\", \"wall_timeout\": 8.0}, \"runtime_feature_trace\": {\"c3_generators\": {\"3\": \"custom_eager\"}, \"cegar_cuts\": 0, \"certified_lb_calls\": 1, \"direction_f_sb\": {\"enable_b2\": false, \"enable_stab_sb\": false, \"enable_twin_sb\": true, \"twin_group_sizes\": []}, \"direction_g_v2\": {\"edge_density\": 0.04833333333333333, \"fallback\": null, \"fanout_lower_bound\": 3, \"max_out_degree\": 6, \"max_pe_degree\": 4, \"primary_backend\": \"o6_sb_twin\", \"pure_star\": false, \"select_b2\": true, \"stab_enabled\": false, \"twin_group_sizes\": []}, \"hall_checks\": 1, \"hall_pruned_iis\": [], \"hall_removed_literals\": 0, \"policy_decisions\": {\"3\": \"factorized_streaming\"}, \"policy_override\": \"always_eager\", \"ra_calls\": 1, \"ra_cuts_g05\": 0}, \"schema_version\": 1, \"search_reason\": null, \"search_status\": \"PROVEN_FEASIBLE\", \"solver_config\": {\"max_ii\": 12, \"model\": \"A1\", \"portfolio_trace\": null, \"ra_timeout_seconds\": 2.0, \"register_count\": 10, \"temporal_budget_assignments\": 4, \"temporal_budget_seconds\": 2.0, \"variant\": \"dir_g_lite_v2_nostab\"}, \"solver_reported_minimum_ii\": 3, \"solver_seed_applied\": false, \"timeout_reason\": null, \"unresolved_ii\": null, \"validator_exit_code\": 0, \"validator_sha\": \"8615591650fd71875fcafb43fb29ca72349ed5e427c40b4c07e85fb7ebf1fcb9\", \"validator_stderr\": \"\", \"validator_stdout\": \"{\\\"checked_edge_channels\\\": 29, \\\"checked_ir_producers\\\": 0, \\\"ii\\\": 3, \\\"status\\\": \\\"VALID_M_ABSTRACT_RA_WITNESS\\\"}\\n\", \"verified_feasible_ii\": 3, \"wall_time_seconds\": 0.21349158399971202, \"witness_artifact\": \"/private/tmp/wp50_matched_trials/SHA1/dir_g_lite_v2_nostab/output/witness.json\", \"witness_sha256\": \"e887dc261a7c5386e483ebdd8b4efdf738d7525166925d6740ff5a7678e7ee93\", \"worker_peak_rss_mib\": null, \"worker_rss_mib\": 29.96875, \"worker_vmhwm_mib\": null}\n",
+          "system": "dir_g_lite_v2_nostab",
+          "timeout_reason": null,
+          "verified_feasible_ii": 3,
+          "witness_sha256": "e887dc261a7c5386e483ebdd8b4efdf738d7525166925d6740ff5a7678e7ee93"
+        }
+      },
+      {
+        "case_id": "SHA1",
+        "result": {
+          "artifacts_dir": "/tmp/wp50_matched_trials/SHA1/sat_mapit_original",
+          "command": [
+            "/Library/Frameworks/Python.framework/Versions/3.15/bin/python3",
+            "-c",
+            "import json, sys\nfrom parser import Parser\nfrom mapper import Mapper\nbdir, prefix, name = sys.argv[1:4]\np = Parser()\nfor method, suffix in ((\"parseNodeFile\", \"_nodes\"), (\"parseEdgeFile\", \"_edges\"),\n                       (\"parseLiveInNodeFile\", \"_liveinnodes\"), (\"parseLiveOutNodeFile\", \"_liveoutnodes\"),\n                       (\"parseLiveInEdgeFile\", \"_livein_edges\"), (\"parseLiveOutEdgeFile\", \"_liveout_edges\"),\n                       (\"parseConstantsFile\", \"_constants\")):\n    getattr(p, method)(bdir + \"/\" + prefix + suffix)\ndfg = p.getDFG()\nm = Mapper(4, 4, 10, dfg, name)\nm.findMapping()\nii = m.II\nkernel = m.getKernel()\nfrom main import generateInstructions\ninstructions = generateInstructions(kernel, dfg)\nm.generateMapping(instructions)\nm.printAssembly()\nprint(\"__WP50_RESULT__\" + json.dumps({\"minimum_ii\": ii, \"kernel_cycles\": len(kernel), \"mapped_pes\": sum(len(x) for x in kernel.values()), \"physical_mapping_and_assembly_generated\": True}))\n",
+            "/private/tmp/stage6-sat-mapit-original/benchmarks/SHA1",
+            "sha_transform1",
+            "SHA1"
+          ],
+          "comparability": "NOT_COMPARABLE_PHYSICAL_ISA_PC_INSTRUCTIONS",
+          "exit_code": 0,
+          "failure_reason": null,
+          "independent_validation": null,
+          "minimum_ii": 3,
+          "outer_wall_seconds": 3.694831,
+          "physical_result": {
+            "kernel_cycles": 3,
+            "mapped_pes": 25,
+            "minimum_ii": 3,
+            "physical_mapping_and_assembly_generated": true
+          },
+          "status": "PHYSICAL_FLOW_COMPLETED",
+          "stderr_tail": "",
+          "stdout_tail": "  | 15 |  ||  | -1 |  ||  | -1 |  ||  | 9 |  |\n|- - - - - - - - - - - - - - - - - - - - - \n|  | -1 |  ||  | -1 |  ||  | -1 |  ||  | -1 |  |\n - - - - - - - - - - - - - - - - - - - -- -\n\nT = 12\n _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n|  | -1 |  ||  | -1 |  ||  | 19 |  ||  | -1 |  |\n|- - - - - - - - - - - - - - - - - - - - - \n|  | -1 |  ||  | -1 |  ||  | -1 |  ||  | 7 |  |\n|- - - - - - - - - - - - - - - - - - - - - \n|  | 10 |  ||  | -1 |  ||  | 16 |  ||  | 17 |  |\n|- - - - - - - - - - - - - - - - - - - - - \n|  | 13 |  ||  | -1 |  ||  | -1 |  ||  | -1 |  |\n - - - - - - - - - - - - - - - - - - - -- -\n\nT = 13\n _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n|  | -1 |  ||  | -1 |  ||  | -1 |  ||  | -1 |  |\n|- - - - - - - - - - - - - - - - - - - - - \n|  | -1 |  ||  | -1 |  ||  | -1 |  ||  | -1 |  |\n|- - - - - - - - - - - - - - - - - - - - - \n|  | -1 |  ||  | -1 |  ||  | -1 |  ||  | 11 |  |\n|- - - - - - - - - - - - - - - - - - - - - \n|  | 14 |  ||  | -1 |  ||  | -1 |  ||  | -1 |  |\n - - - - - - - - - - - - - - - - - - - -- -\n\nT = 14\n _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n|  | -1 |  ||  | -1 |  ||  | -1 |  ||  | -1 |  |\n|- - - - - - - - - - - - - - - - - - - - - \n|  | -1 |  ||  | -1 |  ||  | -1 |  ||  | -1 |  |\n|- - - - - - - - - - - - - - - - - - - - - \n|  | 15 |  ||  | -1 |  ||  | -1 |  ||  | -1 |  |\n|- - - - - - - - - - - - - - - - - - - - - \n|  | -1 |  ||  | -1 |  ||  | -1 |  ||  | -1 |  |\n - - - - - - - - - - - - - - - - - - - -- -\n\nT = 15\n _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n|  | -1 |  ||  | -1 |  ||  | -1 |  ||  | -1 |  |\n|- - - - - - - - - - - - - - - - - - - - - \n|  | -1 |  ||  | -1 |  ||  | -1 |  ||  | -1 |  |\n|- - - - - - - - - - - - - - - - - - - - - \n|  | -1 |  ||  | -1 |  ||  | -1 |  ||  | 17 |  |\n|- - - - - - - - - - - - - - - - - - - - - \n|  | -1 |  ||  | -1 |  ||  | -1 |  ||  | -1 |  |\n - - - - - - - - - - - - - - - - - - - -- -\n\n__WP50_RESULT__{\"minimum_ii\": 3, \"kernel_cycles\": 3, \"mapped_pes\": 25, \"physical_mapping_and_assembly_generated\": true}\n",
+          "system": "SAT-MapIt Original",
+          "timeout_reason": null
+        },
+        "source_files": {
+          "edges": {
+            "path": "/private/tmp/stage6-sat-mapit-original/benchmarks/SHA1/sha_transform1_edges",
+            "sha256": "727f57bf688f957c89edcea9a300705376ff381e6bdd0564489518689f7a651b"
+          },
+          "nodes": {
+            "path": "/private/tmp/stage6-sat-mapit-original/benchmarks/SHA1/sha_transform1_nodes",
+            "sha256": "e608d9c0ef9cf6f5b05ce5da4eeb31fcf76f6159c002d2b1b9aa311ef0f56bd4"
+          }
+        }
+      },
+      {
+        "case_id": "SHA2",
+        "result": {
+          "artifacts_dir": "/tmp/wp50_matched_trials/SHA2/o6",
+          "command": [
+            "/Library/Frameworks/Python.framework/Versions/3.15/bin/python3",
+            "-m",
+            "src.cgra_a1_official_runner",
+            "--input-json",
+            "/tmp/wp50_matched_trials/SHA2/o6/input.json",
+            "--variant",
+            "o6",
+            "--model",
+            "A1",
+            "--register-count",
+            "10",
+            "--max-ii",
+            "12",
+            "--wall-timeout",
+            "8.0",
+            "--ra-timeout",
+            "2",
+            "--seed",
+            "20261217",
+            "--output-dir",
+            "/tmp/wp50_matched_trials/SHA2/o6/output"
+          ],
+          "comparability": "COMPARABLE_M_ABSTRACT_A1",
+          "exit_code": 0,
+          "failure_reason": "search=PROVEN_FEASIBLE reason=None exit=0 validator=",
+          "independent_validation": true,
+          "independently_certified_minimum_ii": null,
+          "inner_time_seconds": 1.4231674170005135,
+          "input_sha256": "634739bc4d8b3e22d87d676d40c0dd972d7c4188f49c78d55c4ebfd32d915bd7",
+          "minimum_ii": 8,
+          "outer_wall_seconds": 1.72282,
+          "source_files": {
+            "edges": {
+              "path": "/private/tmp/stage6-sat-mapit-original/benchmarks/SHA2/sha11_edges",
+              "sha256": "204d425bb4ad2cd6eb791d1da05d2e15da39c5b1c6bb625e966fc382b7f00239"
+            },
+            "nodes": {
+              "path": "/private/tmp/stage6-sat-mapit-original/benchmarks/SHA2/sha11_nodes",
+              "sha256": "513f5680611b3e1f210b837e4bf7bf2e3a652d87c7bd605f75da0d11d04b4d3b"
+            }
+          },
+          "status": "PROVEN_FEASIBLE",
+          "stderr_tail": "",
+          "stdout_tail": "02c6fb4fd2\", \"exit_status\": 0, \"full_timeout_failure_reason\": \"search=PROVEN_FEASIBLE reason=None exit=0 validator=\", \"independent_minimum_ii_proof\": null, \"independent_validation\": true, \"independently_certified_minimum_ii\": null, \"inner_time_seconds\": 1.4231674170005135, \"input_sha256\": \"634739bc4d8b3e22d87d676d40c0dd972d7c4188f49c78d55c4ebfd32d915bd7\", \"minimum_ii\": 8, \"process_tree_peak_mib\": 72.21875, \"python_tracemalloc_peak_bytes\": 5525091, \"python_tracemalloc_peak_mib\": 5.269137382507324, \"raw_config\": {\"max_ii\": 12, \"model\": \"A1\", \"ra_timeout\": 2.0, \"register_count\": 10, \"seed\": 20261217, \"temporal_budget_assignments\": 4, \"temporal_budget_seconds\": 2.0, \"variant\": \"o6\", \"wall_timeout\": 8.0}, \"runtime_feature_trace\": {\"c3_generators\": {\"8\": \"custom_eager\"}, \"cegar_cuts\": 0, \"certified_lb_calls\": 1, \"hall_checks\": 1, \"hall_pruned_iis\": [], \"hall_removed_literals\": 0, \"policy_decisions\": {\"8\": \"factorized_streaming\"}, \"policy_override\": \"always_eager\", \"ra_calls\": 1, \"ra_cuts_g05\": 0}, \"schema_version\": 1, \"search_reason\": null, \"search_status\": \"PROVEN_FEASIBLE\", \"solver_config\": {\"max_ii\": 12, \"model\": \"A1\", \"portfolio_trace\": null, \"ra_timeout_seconds\": 2.0, \"register_count\": 10, \"temporal_budget_assignments\": 4, \"temporal_budget_seconds\": 2.0, \"variant\": \"o6\"}, \"solver_reported_minimum_ii\": 8, \"solver_seed_applied\": false, \"timeout_reason\": null, \"unresolved_ii\": null, \"validator_exit_code\": 0, \"validator_sha\": \"8615591650fd71875fcafb43fb29ca72349ed5e427c40b4c07e85fb7ebf1fcb9\", \"validator_stderr\": \"\", \"validator_stdout\": \"{\\\"checked_edge_channels\\\": 33, \\\"checked_ir_producers\\\": 4, \\\"ii\\\": 8, \\\"status\\\": \\\"VALID_M_ABSTRACT_RA_WITNESS\\\"}\\n\", \"verified_feasible_ii\": 8, \"wall_time_seconds\": 1.543389083002694, \"witness_artifact\": \"/private/tmp/wp50_matched_trials/SHA2/o6/output/witness.json\", \"witness_sha256\": \"954f4bf4652aea74365313fc4f0168205bc8e15b29830fff81b6b66915d6f1dd\", \"worker_peak_rss_mib\": null, \"worker_rss_mib\": 53.796875, \"worker_vmhwm_mib\": null}\n",
+          "system": "o6",
+          "timeout_reason": null,
+          "verified_feasible_ii": 8,
+          "witness_sha256": "954f4bf4652aea74365313fc4f0168205bc8e15b29830fff81b6b66915d6f1dd"
+        }
+      },
+      {
+        "case_id": "SHA2",
+        "result": {
+          "artifacts_dir": "/tmp/wp50_matched_trials/SHA2/o6_sb_twin",
+          "command": [
+            "/Library/Frameworks/Python.framework/Versions/3.15/bin/python3",
+            "-m",
+            "src.cgra_a1_official_runner",
+            "--input-json",
+            "/tmp/wp50_matched_trials/SHA2/o6_sb_twin/input.json",
+            "--variant",
+            "o6_sb_twin",
+            "--model",
+            "A1",
+            "--register-count",
+            "10",
+            "--max-ii",
+            "12",
+            "--wall-timeout",
+            "8.0",
+            "--ra-timeout",
+            "2",
+            "--seed",
+            "20261217",
+            "--output-dir",
+            "/tmp/wp50_matched_trials/SHA2/o6_sb_twin/output"
+          ],
+          "comparability": "COMPARABLE_M_ABSTRACT_A1",
+          "exit_code": 0,
+          "failure_reason": "search=PROVEN_FEASIBLE reason=None exit=0 validator=",
+          "independent_validation": true,
+          "independently_certified_minimum_ii": null,
+          "inner_time_seconds": 1.3485867499839514,
+          "input_sha256": "634739bc4d8b3e22d87d676d40c0dd972d7c4188f49c78d55c4ebfd32d915bd7",
+          "minimum_ii": 8,
+          "outer_wall_seconds": 1.652275,
+          "source_files": {
+            "edges": {
+              "path": "/private/tmp/stage6-sat-mapit-original/benchmarks/SHA2/sha11_edges",
+              "sha256": "204d425bb4ad2cd6eb791d1da05d2e15da39c5b1c6bb625e966fc382b7f00239"
+            },
+            "nodes": {
+              "path": "/private/tmp/stage6-sat-mapit-original/benchmarks/SHA2/sha11_nodes",
+              "sha256": "513f5680611b3e1f210b837e4bf7bf2e3a652d87c7bd605f75da0d11d04b4d3b"
+            }
+          },
+          "status": "PROVEN_FEASIBLE",
+          "stderr_tail": "",
+          "stdout_tail": "um_ii_proof\": null, \"independent_validation\": true, \"independently_certified_minimum_ii\": null, \"inner_time_seconds\": 1.3485867499839514, \"input_sha256\": \"634739bc4d8b3e22d87d676d40c0dd972d7c4188f49c78d55c4ebfd32d915bd7\", \"minimum_ii\": 8, \"process_tree_peak_mib\": 70.25, \"python_tracemalloc_peak_bytes\": 5466965, \"python_tracemalloc_peak_mib\": 5.2137041091918945, \"raw_config\": {\"max_ii\": 12, \"model\": \"A1\", \"ra_timeout\": 2.0, \"register_count\": 10, \"seed\": 20261217, \"temporal_budget_assignments\": 4, \"temporal_budget_seconds\": 2.0, \"variant\": \"o6_sb_twin\", \"wall_timeout\": 8.0}, \"runtime_feature_trace\": {\"c3_generators\": {\"8\": \"custom_eager\"}, \"cegar_cuts\": 0, \"certified_lb_calls\": 1, \"direction_f_sb\": {\"enable_b2\": false, \"enable_stab_sb\": false, \"enable_twin_sb\": true, \"twin_group_sizes\": [2, 2]}, \"hall_checks\": 1, \"hall_pruned_iis\": [], \"hall_removed_literals\": 0, \"policy_decisions\": {\"8\": \"factorized_streaming\"}, \"policy_override\": \"always_eager\", \"ra_calls\": 1, \"ra_cuts_g05\": 0}, \"schema_version\": 1, \"search_reason\": null, \"search_status\": \"PROVEN_FEASIBLE\", \"solver_config\": {\"max_ii\": 12, \"model\": \"A1\", \"portfolio_trace\": null, \"ra_timeout_seconds\": 2.0, \"register_count\": 10, \"temporal_budget_assignments\": 4, \"temporal_budget_seconds\": 2.0, \"variant\": \"o6_sb_twin\"}, \"solver_reported_minimum_ii\": 8, \"solver_seed_applied\": false, \"timeout_reason\": null, \"unresolved_ii\": null, \"validator_exit_code\": 0, \"validator_sha\": \"8615591650fd71875fcafb43fb29ca72349ed5e427c40b4c07e85fb7ebf1fcb9\", \"validator_stderr\": \"\", \"validator_stdout\": \"{\\\"checked_edge_channels\\\": 33, \\\"checked_ir_producers\\\": 2, \\\"ii\\\": 8, \\\"status\\\": \\\"VALID_M_ABSTRACT_RA_WITNESS\\\"}\\n\", \"verified_feasible_ii\": 8, \"wall_time_seconds\": 1.4690688750124536, \"witness_artifact\": \"/private/tmp/wp50_matched_trials/SHA2/o6_sb_twin/output/witness.json\", \"witness_sha256\": \"4e15e50e55e4d1e5b7f3e02efeeccf0fc3c03c4b21547a8fb4848b74c7a3acfe\", \"worker_peak_rss_mib\": null, \"worker_rss_mib\": 46.25, \"worker_vmhwm_mib\": null}\n",
+          "system": "o6_sb_twin",
+          "timeout_reason": null,
+          "verified_feasible_ii": 8,
+          "witness_sha256": "4e15e50e55e4d1e5b7f3e02efeeccf0fc3c03c4b21547a8fb4848b74c7a3acfe"
+        }
+      },
+      {
+        "case_id": "SHA2",
+        "result": {
+          "artifacts_dir": "/tmp/wp50_matched_trials/SHA2/dir_g_lite_v2",
+          "command": [
+            "/Library/Frameworks/Python.framework/Versions/3.15/bin/python3",
+            "-m",
+            "src.cgra_a1_official_runner",
+            "--input-json",
+            "/tmp/wp50_matched_trials/SHA2/dir_g_lite_v2/input.json",
+            "--variant",
+            "dir_g_lite_v2",
+            "--model",
+            "A1",
+            "--register-count",
+            "10",
+            "--max-ii",
+            "12",
+            "--wall-timeout",
+            "8.0",
+            "--ra-timeout",
+            "2",
+            "--seed",
+            "20261217",
+            "--output-dir",
+            "/tmp/wp50_matched_trials/SHA2/dir_g_lite_v2/output"
+          ],
+          "comparability": "COMPARABLE_M_ABSTRACT_A1",
+          "exit_code": 0,
+          "failure_reason": "search=PROVEN_FEASIBLE reason=None exit=0 validator=",
+          "independent_validation": true,
+          "independently_certified_minimum_ii": null,
+          "inner_time_seconds": 1.3199566249968484,
+          "input_sha256": "634739bc4d8b3e22d87d676d40c0dd972d7c4188f49c78d55c4ebfd32d915bd7",
+          "minimum_ii": 8,
+          "outer_wall_seconds": 1.622155,
+          "source_files": {
+            "edges": {
+              "path": "/private/tmp/stage6-sat-mapit-original/benchmarks/SHA2/sha11_edges",
+              "sha256": "204d425bb4ad2cd6eb791d1da05d2e15da39c5b1c6bb625e966fc382b7f00239"
+            },
+            "nodes": {
+              "path": "/private/tmp/stage6-sat-mapit-original/benchmarks/SHA2/sha11_nodes",
+              "sha256": "513f5680611b3e1f210b837e4bf7bf2e3a652d87c7bd605f75da0d11d04b4d3b"
+            }
+          },
+          "status": "PROVEN_FEASIBLE",
+          "stderr_tail": "",
+          "stdout_tail": "984375, \"python_tracemalloc_peak_bytes\": 5532758, \"python_tracemalloc_peak_mib\": 5.276449203491211, \"raw_config\": {\"max_ii\": 12, \"model\": \"A1\", \"ra_timeout\": 2.0, \"register_count\": 10, \"seed\": 20261217, \"temporal_budget_assignments\": 4, \"temporal_budget_seconds\": 2.0, \"variant\": \"dir_g_lite_v2\", \"wall_timeout\": 8.0}, \"runtime_feature_trace\": {\"c3_generators\": {\"8\": \"custom_eager\"}, \"cegar_cuts\": 0, \"certified_lb_calls\": 1, \"direction_f_sb\": {\"enable_b2\": false, \"enable_stab_sb\": true, \"enable_twin_sb\": true, \"twin_group_sizes\": [2, 2]}, \"direction_g_v2\": {\"edge_density\": 0.055, \"fallback\": null, \"fanout_lower_bound\": 8, \"max_out_degree\": 4, \"max_pe_degree\": 4, \"primary_backend\": \"o6_sb_twin\", \"pure_star\": false, \"select_b2\": false, \"stab_enabled\": true, \"twin_group_sizes\": [2, 2]}, \"hall_checks\": 1, \"hall_pruned_iis\": [], \"hall_removed_literals\": 364, \"policy_decisions\": {\"8\": \"factorized_streaming\"}, \"policy_override\": \"always_eager\", \"ra_calls\": 1, \"ra_cuts_g05\": 0}, \"schema_version\": 1, \"search_reason\": null, \"search_status\": \"PROVEN_FEASIBLE\", \"solver_config\": {\"max_ii\": 12, \"model\": \"A1\", \"portfolio_trace\": null, \"ra_timeout_seconds\": 2.0, \"register_count\": 10, \"temporal_budget_assignments\": 4, \"temporal_budget_seconds\": 2.0, \"variant\": \"dir_g_lite_v2\"}, \"solver_reported_minimum_ii\": 8, \"solver_seed_applied\": false, \"timeout_reason\": null, \"unresolved_ii\": null, \"validator_exit_code\": 0, \"validator_sha\": \"8615591650fd71875fcafb43fb29ca72349ed5e427c40b4c07e85fb7ebf1fcb9\", \"validator_stderr\": \"\", \"validator_stdout\": \"{\\\"checked_edge_channels\\\": 33, \\\"checked_ir_producers\\\": 6, \\\"ii\\\": 8, \\\"status\\\": \\\"VALID_M_ABSTRACT_RA_WITNESS\\\"}\\n\", \"verified_feasible_ii\": 8, \"wall_time_seconds\": 1.4363237919751555, \"witness_artifact\": \"/private/tmp/wp50_matched_trials/SHA2/dir_g_lite_v2/output/witness.json\", \"witness_sha256\": \"340e0f34d6d5cf3c10a899276cd97c1de160fc5a3e44c63cf7e752eea220dfde\", \"worker_peak_rss_mib\": null, \"worker_rss_mib\": 46.171875, \"worker_vmhwm_mib\": null}\n",
+          "system": "dir_g_lite_v2",
+          "timeout_reason": null,
+          "verified_feasible_ii": 8,
+          "witness_sha256": "340e0f34d6d5cf3c10a899276cd97c1de160fc5a3e44c63cf7e752eea220dfde"
+        }
+      },
+      {
+        "case_id": "SHA2",
+        "result": {
+          "artifacts_dir": "/tmp/wp50_matched_trials/SHA2/dir_g_lite_v2_nostab",
+          "command": [
+            "/Library/Frameworks/Python.framework/Versions/3.15/bin/python3",
+            "-m",
+            "src.cgra_a1_official_runner",
+            "--input-json",
+            "/tmp/wp50_matched_trials/SHA2/dir_g_lite_v2_nostab/input.json",
+            "--variant",
+            "dir_g_lite_v2_nostab",
+            "--model",
+            "A1",
+            "--register-count",
+            "10",
+            "--max-ii",
+            "12",
+            "--wall-timeout",
+            "8.0",
+            "--ra-timeout",
+            "2",
+            "--seed",
+            "20261217",
+            "--output-dir",
+            "/tmp/wp50_matched_trials/SHA2/dir_g_lite_v2_nostab/output"
+          ],
+          "comparability": "COMPARABLE_M_ABSTRACT_A1",
+          "exit_code": 0,
+          "failure_reason": "search=PROVEN_FEASIBLE reason=None exit=0 validator=",
+          "independent_validation": true,
+          "independently_certified_minimum_ii": null,
+          "inner_time_seconds": 1.4689924579579383,
+          "input_sha256": "634739bc4d8b3e22d87d676d40c0dd972d7c4188f49c78d55c4ebfd32d915bd7",
+          "minimum_ii": 8,
+          "outer_wall_seconds": 1.781587,
+          "source_files": {
+            "edges": {
+              "path": "/private/tmp/stage6-sat-mapit-original/benchmarks/SHA2/sha11_edges",
+              "sha256": "204d425bb4ad2cd6eb791d1da05d2e15da39c5b1c6bb625e966fc382b7f00239"
+            },
+            "nodes": {
+              "path": "/private/tmp/stage6-sat-mapit-original/benchmarks/SHA2/sha11_nodes",
+              "sha256": "513f5680611b3e1f210b837e4bf7bf2e3a652d87c7bd605f75da0d11d04b4d3b"
+            }
+          },
+          "status": "PROVEN_FEASIBLE",
+          "stderr_tail": "",
+          "stdout_tail": "malloc_peak_bytes\": 5519582, \"python_tracemalloc_peak_mib\": 5.263883590698242, \"raw_config\": {\"max_ii\": 12, \"model\": \"A1\", \"ra_timeout\": 2.0, \"register_count\": 10, \"seed\": 20261217, \"temporal_budget_assignments\": 4, \"temporal_budget_seconds\": 2.0, \"variant\": \"dir_g_lite_v2_nostab\", \"wall_timeout\": 8.0}, \"runtime_feature_trace\": {\"c3_generators\": {\"8\": \"custom_eager\"}, \"cegar_cuts\": 0, \"certified_lb_calls\": 1, \"direction_f_sb\": {\"enable_b2\": false, \"enable_stab_sb\": false, \"enable_twin_sb\": true, \"twin_group_sizes\": [2, 2]}, \"direction_g_v2\": {\"edge_density\": 0.055, \"fallback\": null, \"fanout_lower_bound\": 8, \"max_out_degree\": 4, \"max_pe_degree\": 4, \"primary_backend\": \"o6_sb_twin\", \"pure_star\": false, \"select_b2\": false, \"stab_enabled\": false, \"twin_group_sizes\": [2, 2]}, \"hall_checks\": 1, \"hall_pruned_iis\": [], \"hall_removed_literals\": 0, \"policy_decisions\": {\"8\": \"factorized_streaming\"}, \"policy_override\": \"always_eager\", \"ra_calls\": 1, \"ra_cuts_g05\": 0}, \"schema_version\": 1, \"search_reason\": null, \"search_status\": \"PROVEN_FEASIBLE\", \"solver_config\": {\"max_ii\": 12, \"model\": \"A1\", \"portfolio_trace\": null, \"ra_timeout_seconds\": 2.0, \"register_count\": 10, \"temporal_budget_assignments\": 4, \"temporal_budget_seconds\": 2.0, \"variant\": \"dir_g_lite_v2_nostab\"}, \"solver_reported_minimum_ii\": 8, \"solver_seed_applied\": false, \"timeout_reason\": null, \"unresolved_ii\": null, \"validator_exit_code\": 0, \"validator_sha\": \"8615591650fd71875fcafb43fb29ca72349ed5e427c40b4c07e85fb7ebf1fcb9\", \"validator_stderr\": \"\", \"validator_stdout\": \"{\\\"checked_edge_channels\\\": 33, \\\"checked_ir_producers\\\": 2, \\\"ii\\\": 8, \\\"status\\\": \\\"VALID_M_ABSTRACT_RA_WITNESS\\\"}\\n\", \"verified_feasible_ii\": 8, \"wall_time_seconds\": 1.5975017079617828, \"witness_artifact\": \"/private/tmp/wp50_matched_trials/SHA2/dir_g_lite_v2_nostab/output/witness.json\", \"witness_sha256\": \"513d5cbf22b2af73eaec73ba90152046ecfe317efb6234cb8818ec5988f8c231\", \"worker_peak_rss_mib\": null, \"worker_rss_mib\": 41.546875, \"worker_vmhwm_mib\": null}\n",
+          "system": "dir_g_lite_v2_nostab",
+          "timeout_reason": null,
+          "verified_feasible_ii": 8,
+          "witness_sha256": "513d5cbf22b2af73eaec73ba90152046ecfe317efb6234cb8818ec5988f8c231"
+        }
+      },
+      {
+        "case_id": "SHA2",
+        "result": {
+          "artifacts_dir": "/tmp/wp50_matched_trials/SHA2/sat_mapit_original",
+          "command": [
+            "/Library/Frameworks/Python.framework/Versions/3.15/bin/python3",
+            "-c",
+            "import json, sys\nfrom parser import Parser\nfrom mapper import Mapper\nbdir, prefix, name = sys.argv[1:4]\np = Parser()\nfor method, suffix in ((\"parseNodeFile\", \"_nodes\"), (\"parseEdgeFile\", \"_edges\"),\n                       (\"parseLiveInNodeFile\", \"_liveinnodes\"), (\"parseLiveOutNodeFile\", \"_liveoutnodes\"),\n                       (\"parseLiveInEdgeFile\", \"_livein_edges\"), (\"parseLiveOutEdgeFile\", \"_liveout_edges\"),\n                       (\"parseConstantsFile\", \"_constants\")):\n    getattr(p, method)(bdir + \"/\" + prefix + suffix)\ndfg = p.getDFG()\nm = Mapper(4, 4, 10, dfg, name)\nm.findMapping()\nii = m.II\nkernel = m.getKernel()\nfrom main import generateInstructions\ninstructions = generateInstructions(kernel, dfg)\nm.generateMapping(instructions)\nm.printAssembly()\nprint(\"__WP50_RESULT__\" + json.dumps({\"minimum_ii\": ii, \"kernel_cycles\": len(kernel), \"mapped_pes\": sum(len(x) for x in kernel.values()), \"physical_mapping_and_assembly_generated\": True}))\n",
+            "/private/tmp/stage6-sat-mapit-original/benchmarks/SHA2",
+            "sha11",
+            "SHA2"
+          ],
+          "comparability": "NOT_COMPARABLE_PHYSICAL_ISA_PC_INSTRUCTIONS",
+          "exit_code": 0,
+          "failure_reason": null,
+          "independent_validation": null,
+          "minimum_ii": 8,
+          "outer_wall_seconds": 5.363501,
+          "physical_result": {
+            "kernel_cycles": 8,
+            "mapped_pes": 25,
+            "minimum_ii": 8,
+            "physical_mapping_and_assembly_generated": true
+          },
+          "status": "PHYSICAL_FLOW_COMPLETED",
+          "stderr_tail": "",
+          "stdout_tail": "\n|  | 12 |  ||  | 15 |  ||  | -1 |  ||  | -1 |  |\n|- - - - - - - - - - - - - - - - - - - - - \n|  | -1 |  ||  | -1 |  ||  | -1 |  ||  | -1 |  |\n - - - - - - - - - - - - - - - - - - - -- -\n\nT = 6\n _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n|  | -1 |  ||  | -1 |  ||  | -1 |  ||  | -1 |  |\n|- - - - - - - - - - - - - - - - - - - - - \n|  | 22 |  ||  | -1 |  ||  | -1 |  ||  | -1 |  |\n|- - - - - - - - - - - - - - - - - - - - - \n|  | 16 |  ||  | -1 |  ||  | -1 |  ||  | -1 |  |\n|- - - - - - - - - - - - - - - - - - - - - \n|  | 13 |  ||  | 20 |  ||  | -1 |  ||  | -1 |  |\n - - - - - - - - - - - - - - - - - - - -- -\n\nT = 7\n _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n|  | -1 |  ||  | 19 |  ||  | -1 |  ||  | -1 |  |\n|- - - - - - - - - - - - - - - - - - - - - \n|  | -1 |  ||  | -1 |  ||  | -1 |  ||  | -1 |  |\n|- - - - - - - - - - - - - - - - - - - - - \n|  | 17 |  ||  | -1 |  ||  | -1 |  ||  | -1 |  |\n|- - - - - - - - - - - - - - - - - - - - - \n|  | -1 |  ||  | -1 |  ||  | -1 |  ||  | -1 |  |\n - - - - - - - - - - - - - - - - - - - -- -\n\nT = 8\n _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n|  | -1 |  ||  | -1 |  ||  | -1 |  ||  | -1 |  |\n|- - - - - - - - - - - - - - - - - - - - - \n|  | -1 |  ||  | 23 |  ||  | -1 |  ||  | -1 |  |\n|- - - - - - - - - - - - - - - - - - - - - \n|  | -1 |  ||  | -1 |  ||  | -1 |  ||  | -1 |  |\n|- - - - - - - - - - - - - - - - - - - - - \n|  | 18 |  ||  | 21 |  ||  | -1 |  ||  | -1 |  |\n - - - - - - - - - - - - - - - - - - - -- -\n\nT = 9\n _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n|  | 72 |  ||  | -1 |  ||  | -1 |  ||  | -1 |  |\n|- - - - - - - - - - - - - - - - - - - - - \n|  | -1 |  ||  | -1 |  ||  | -1 |  ||  | -1 |  |\n|- - - - - - - - - - - - - - - - - - - - - \n|  | -1 |  ||  | -1 |  ||  | -1 |  ||  | -1 |  |\n|- - - - - - - - - - - - - - - - - - - - - \n|  | 73 |  ||  | 74 |  ||  | 71 |  ||  | 70 |  |\n - - - - - - - - - - - - - - - - - - - -- -\n\n__WP50_RESULT__{\"minimum_ii\": 8, \"kernel_cycles\": 8, \"mapped_pes\": 25, \"physical_mapping_and_assembly_generated\": true}\n",
+          "system": "SAT-MapIt Original",
+          "timeout_reason": null
+        },
+        "source_files": {
+          "edges": {
+            "path": "/private/tmp/stage6-sat-mapit-original/benchmarks/SHA2/sha11_edges",
+            "sha256": "204d425bb4ad2cd6eb791d1da05d2e15da39c5b1c6bb625e966fc382b7f00239"
+          },
+          "nodes": {
+            "path": "/private/tmp/stage6-sat-mapit-original/benchmarks/SHA2/sha11_nodes",
+            "sha256": "513f5680611b3e1f210b837e4bf7bf2e3a652d87c7bd605f75da0d11d04b4d3b"
+          }
+        }
+      },
+      {
+        "case_id": "StringSearch",
+        "result": {
+          "artifacts_dir": "/tmp/wp50_matched_trials/StringSearch/o6",
+          "command": [
+            "/Library/Frameworks/Python.framework/Versions/3.15/bin/python3",
+            "-m",
+            "src.cgra_a1_official_runner",
+            "--input-json",
+            "/tmp/wp50_matched_trials/StringSearch/o6/input.json",
+            "--variant",
+            "o6",
+            "--model",
+            "A1",
+            "--register-count",
+            "10",
+            "--max-ii",
+            "12",
+            "--wall-timeout",
+            "8.0",
+            "--ra-timeout",
+            "2",
+            "--seed",
+            "20261217",
+            "--output-dir",
+            "/tmp/wp50_matched_trials/StringSearch/o6/output"
+          ],
+          "comparability": "COMPARABLE_M_ABSTRACT_A1",
+          "exit_code": 0,
+          "failure_reason": "search=PROVEN_FEASIBLE reason=None exit=0 validator=",
+          "independent_validation": true,
+          "independently_certified_minimum_ii": null,
+          "inner_time_seconds": 0.14423920802073553,
+          "input_sha256": "c616c96dac11cf03655642bf571c964e885c18705164437c78075c8d904f64d2",
+          "minimum_ii": 2,
+          "outer_wall_seconds": 0.460283,
+          "source_files": {
+            "edges": {
+              "path": "/private/tmp/stage6-sat-mapit-original/benchmarks/StringSearch/stringsearch1_edges",
+              "sha256": "7dd8383685e2ae3e44bc841128e2bd10d9c740d66aaa8aae49d3ff43ee11b801"
+            },
+            "nodes": {
+              "path": "/private/tmp/stage6-sat-mapit-original/benchmarks/StringSearch/stringsearch1_nodes",
+              "sha256": "0614b04d37eb620891cf5771c951209e236fa689228518352aa4eacc6439b8e2"
+            }
+          },
+          "status": "PROVEN_FEASIBLE",
+          "stderr_tail": "",
+          "stdout_tail": "8f8\", \"exit_status\": 0, \"full_timeout_failure_reason\": \"search=PROVEN_FEASIBLE reason=None exit=0 validator=\", \"independent_minimum_ii_proof\": null, \"independent_validation\": true, \"independently_certified_minimum_ii\": null, \"inner_time_seconds\": 0.14423920802073553, \"input_sha256\": \"c616c96dac11cf03655642bf571c964e885c18705164437c78075c8d904f64d2\", \"minimum_ii\": 2, \"process_tree_peak_mib\": 55.0, \"python_tracemalloc_peak_bytes\": 1226824, \"python_tracemalloc_peak_mib\": 1.1699905395507812, \"raw_config\": {\"max_ii\": 12, \"model\": \"A1\", \"ra_timeout\": 2.0, \"register_count\": 10, \"seed\": 20261217, \"temporal_budget_assignments\": 4, \"temporal_budget_seconds\": 2.0, \"variant\": \"o6\", \"wall_timeout\": 8.0}, \"runtime_feature_trace\": {\"c3_generators\": {\"2\": \"custom_eager\"}, \"cegar_cuts\": 0, \"certified_lb_calls\": 1, \"hall_checks\": 1, \"hall_pruned_iis\": [], \"hall_removed_literals\": 0, \"policy_decisions\": {\"2\": \"factorized_streaming\"}, \"policy_override\": \"always_eager\", \"ra_calls\": 1, \"ra_cuts_g05\": 0}, \"schema_version\": 1, \"search_reason\": null, \"search_status\": \"PROVEN_FEASIBLE\", \"solver_config\": {\"max_ii\": 12, \"model\": \"A1\", \"portfolio_trace\": null, \"ra_timeout_seconds\": 2.0, \"register_count\": 10, \"temporal_budget_assignments\": 4, \"temporal_budget_seconds\": 2.0, \"variant\": \"o6\"}, \"solver_reported_minimum_ii\": 2, \"solver_seed_applied\": false, \"timeout_reason\": null, \"unresolved_ii\": null, \"validator_exit_code\": 0, \"validator_sha\": \"8615591650fd71875fcafb43fb29ca72349ed5e427c40b4c07e85fb7ebf1fcb9\", \"validator_stderr\": \"\", \"validator_stdout\": \"{\\\"checked_edge_channels\\\": 17, \\\"checked_ir_producers\\\": 0, \\\"ii\\\": 2, \\\"status\\\": \\\"VALID_M_ABSTRACT_RA_WITNESS\\\"}\\n\", \"verified_feasible_ii\": 2, \"wall_time_seconds\": 0.2642625829903409, \"witness_artifact\": \"/private/tmp/wp50_matched_trials/StringSearch/o6/output/witness.json\", \"witness_sha256\": \"b499ef4552dcc3d0dc1525ff36ffdb70ce5b32d737fa60c8bf54aec94b910ab2\", \"worker_peak_rss_mib\": null, \"worker_rss_mib\": 30.734375, \"worker_vmhwm_mib\": null}\n",
+          "system": "o6",
+          "timeout_reason": null,
+          "verified_feasible_ii": 2,
+          "witness_sha256": "b499ef4552dcc3d0dc1525ff36ffdb70ce5b32d737fa60c8bf54aec94b910ab2"
+        }
+      },
+      {
+        "case_id": "StringSearch",
+        "result": {
+          "artifacts_dir": "/tmp/wp50_matched_trials/StringSearch/o6_sb_twin",
+          "command": [
+            "/Library/Frameworks/Python.framework/Versions/3.15/bin/python3",
+            "-m",
+            "src.cgra_a1_official_runner",
+            "--input-json",
+            "/tmp/wp50_matched_trials/StringSearch/o6_sb_twin/input.json",
+            "--variant",
+            "o6_sb_twin",
+            "--model",
+            "A1",
+            "--register-count",
+            "10",
+            "--max-ii",
+            "12",
+            "--wall-timeout",
+            "8.0",
+            "--ra-timeout",
+            "2",
+            "--seed",
+            "20261217",
+            "--output-dir",
+            "/tmp/wp50_matched_trials/StringSearch/o6_sb_twin/output"
+          ],
+          "comparability": "COMPARABLE_M_ABSTRACT_A1",
+          "exit_code": 0,
+          "failure_reason": "search=PROVEN_FEASIBLE reason=None exit=0 validator=",
+          "independent_validation": true,
+          "independently_certified_minimum_ii": null,
+          "inner_time_seconds": 0.1426620000274852,
+          "input_sha256": "c616c96dac11cf03655642bf571c964e885c18705164437c78075c8d904f64d2",
+          "minimum_ii": 2,
+          "outer_wall_seconds": 0.441883,
+          "source_files": {
+            "edges": {
+              "path": "/private/tmp/stage6-sat-mapit-original/benchmarks/StringSearch/stringsearch1_edges",
+              "sha256": "7dd8383685e2ae3e44bc841128e2bd10d9c740d66aaa8aae49d3ff43ee11b801"
+            },
+            "nodes": {
+              "path": "/private/tmp/stage6-sat-mapit-original/benchmarks/StringSearch/stringsearch1_nodes",
+              "sha256": "0614b04d37eb620891cf5771c951209e236fa689228518352aa4eacc6439b8e2"
+            }
+          },
+          "status": "PROVEN_FEASIBLE",
+          "stderr_tail": "",
+          "stdout_tail": "\": null, \"independent_validation\": true, \"independently_certified_minimum_ii\": null, \"inner_time_seconds\": 0.1426620000274852, \"input_sha256\": \"c616c96dac11cf03655642bf571c964e885c18705164437c78075c8d904f64d2\", \"minimum_ii\": 2, \"process_tree_peak_mib\": 53.71875, \"python_tracemalloc_peak_bytes\": 1167581, \"python_tracemalloc_peak_mib\": 1.1134920120239258, \"raw_config\": {\"max_ii\": 12, \"model\": \"A1\", \"ra_timeout\": 2.0, \"register_count\": 10, \"seed\": 20261217, \"temporal_budget_assignments\": 4, \"temporal_budget_seconds\": 2.0, \"variant\": \"o6_sb_twin\", \"wall_timeout\": 8.0}, \"runtime_feature_trace\": {\"c3_generators\": {\"2\": \"custom_eager\"}, \"cegar_cuts\": 0, \"certified_lb_calls\": 1, \"direction_f_sb\": {\"enable_b2\": false, \"enable_stab_sb\": false, \"enable_twin_sb\": true, \"twin_group_sizes\": []}, \"hall_checks\": 1, \"hall_pruned_iis\": [], \"hall_removed_literals\": 0, \"policy_decisions\": {\"2\": \"factorized_streaming\"}, \"policy_override\": \"always_eager\", \"ra_calls\": 1, \"ra_cuts_g05\": 0}, \"schema_version\": 1, \"search_reason\": null, \"search_status\": \"PROVEN_FEASIBLE\", \"solver_config\": {\"max_ii\": 12, \"model\": \"A1\", \"portfolio_trace\": null, \"ra_timeout_seconds\": 2.0, \"register_count\": 10, \"temporal_budget_assignments\": 4, \"temporal_budget_seconds\": 2.0, \"variant\": \"o6_sb_twin\"}, \"solver_reported_minimum_ii\": 2, \"solver_seed_applied\": false, \"timeout_reason\": null, \"unresolved_ii\": null, \"validator_exit_code\": 0, \"validator_sha\": \"8615591650fd71875fcafb43fb29ca72349ed5e427c40b4c07e85fb7ebf1fcb9\", \"validator_stderr\": \"\", \"validator_stdout\": \"{\\\"checked_edge_channels\\\": 17, \\\"checked_ir_producers\\\": 0, \\\"ii\\\": 2, \\\"status\\\": \\\"VALID_M_ABSTRACT_RA_WITNESS\\\"}\\n\", \"verified_feasible_ii\": 2, \"wall_time_seconds\": 0.2587131659965962, \"witness_artifact\": \"/private/tmp/wp50_matched_trials/StringSearch/o6_sb_twin/output/witness.json\", \"witness_sha256\": \"263bf108a852dfd9711dad9e9057e114aadd7f2b3ea06b2073e264d7184daf9a\", \"worker_peak_rss_mib\": null, \"worker_rss_mib\": 29.984375, \"worker_vmhwm_mib\": null}\n",
+          "system": "o6_sb_twin",
+          "timeout_reason": null,
+          "verified_feasible_ii": 2,
+          "witness_sha256": "263bf108a852dfd9711dad9e9057e114aadd7f2b3ea06b2073e264d7184daf9a"
+        }
+      },
+      {
+        "case_id": "StringSearch",
+        "result": {
+          "artifacts_dir": "/tmp/wp50_matched_trials/StringSearch/dir_g_lite_v2",
+          "command": [
+            "/Library/Frameworks/Python.framework/Versions/3.15/bin/python3",
+            "-m",
+            "src.cgra_a1_official_runner",
+            "--input-json",
+            "/tmp/wp50_matched_trials/StringSearch/dir_g_lite_v2/input.json",
+            "--variant",
+            "dir_g_lite_v2",
+            "--model",
+            "A1",
+            "--register-count",
+            "10",
+            "--max-ii",
+            "12",
+            "--wall-timeout",
+            "8.0",
+            "--ra-timeout",
+            "2",
+            "--seed",
+            "20261217",
+            "--output-dir",
+            "/tmp/wp50_matched_trials/StringSearch/dir_g_lite_v2/output"
+          ],
+          "comparability": "COMPARABLE_M_ABSTRACT_A1",
+          "exit_code": 0,
+          "failure_reason": "search=PROVEN_FEASIBLE reason=None exit=0 validator=",
+          "independent_validation": true,
+          "independently_certified_minimum_ii": null,
+          "inner_time_seconds": 0.15479487500851974,
+          "input_sha256": "c616c96dac11cf03655642bf571c964e885c18705164437c78075c8d904f64d2",
+          "minimum_ii": 2,
+          "outer_wall_seconds": 0.4452,
+          "source_files": {
+            "edges": {
+              "path": "/private/tmp/stage6-sat-mapit-original/benchmarks/StringSearch/stringsearch1_edges",
+              "sha256": "7dd8383685e2ae3e44bc841128e2bd10d9c740d66aaa8aae49d3ff43ee11b801"
+            },
+            "nodes": {
+              "path": "/private/tmp/stage6-sat-mapit-original/benchmarks/StringSearch/stringsearch1_nodes",
+              "sha256": "0614b04d37eb620891cf5771c951209e236fa689228518352aa4eacc6439b8e2"
+            }
+          },
+          "status": "PROVEN_FEASIBLE",
+          "stderr_tail": "",
+          "stdout_tail": "on_tracemalloc_peak_bytes\": 1229605, \"python_tracemalloc_peak_mib\": 1.172642707824707, \"raw_config\": {\"max_ii\": 12, \"model\": \"A1\", \"ra_timeout\": 2.0, \"register_count\": 10, \"seed\": 20261217, \"temporal_budget_assignments\": 4, \"temporal_budget_seconds\": 2.0, \"variant\": \"dir_g_lite_v2\", \"wall_timeout\": 8.0}, \"runtime_feature_trace\": {\"c3_generators\": {\"2\": \"custom_eager\"}, \"cegar_cuts\": 0, \"certified_lb_calls\": 1, \"direction_f_sb\": {\"enable_b2\": false, \"enable_stab_sb\": true, \"enable_twin_sb\": true, \"twin_group_sizes\": []}, \"direction_g_v2\": {\"edge_density\": 0.08095238095238096, \"fallback\": null, \"fanout_lower_bound\": 2, \"max_out_degree\": 2, \"max_pe_degree\": 4, \"primary_backend\": \"o6_sb_twin\", \"pure_star\": false, \"select_b2\": false, \"stab_enabled\": true, \"twin_group_sizes\": []}, \"hall_checks\": 1, \"hall_pruned_iis\": [], \"hall_removed_literals\": 112, \"policy_decisions\": {\"2\": \"factorized_streaming\"}, \"policy_override\": \"always_eager\", \"ra_calls\": 1, \"ra_cuts_g05\": 0}, \"schema_version\": 1, \"search_reason\": null, \"search_status\": \"PROVEN_FEASIBLE\", \"solver_config\": {\"max_ii\": 12, \"model\": \"A1\", \"portfolio_trace\": null, \"ra_timeout_seconds\": 2.0, \"register_count\": 10, \"temporal_budget_assignments\": 4, \"temporal_budget_seconds\": 2.0, \"variant\": \"dir_g_lite_v2\"}, \"solver_reported_minimum_ii\": 2, \"solver_seed_applied\": false, \"timeout_reason\": null, \"unresolved_ii\": null, \"validator_exit_code\": 0, \"validator_sha\": \"8615591650fd71875fcafb43fb29ca72349ed5e427c40b4c07e85fb7ebf1fcb9\", \"validator_stderr\": \"\", \"validator_stdout\": \"{\\\"checked_edge_channels\\\": 17, \\\"checked_ir_producers\\\": 0, \\\"ii\\\": 2, \\\"status\\\": \\\"VALID_M_ABSTRACT_RA_WITNESS\\\"}\\n\", \"verified_feasible_ii\": 2, \"wall_time_seconds\": 0.2680865830043331, \"witness_artifact\": \"/private/tmp/wp50_matched_trials/StringSearch/dir_g_lite_v2/output/witness.json\", \"witness_sha256\": \"82d96901106a023d424d62b369a178a46b6187f30dae32d870778d6dd9421582\", \"worker_peak_rss_mib\": null, \"worker_rss_mib\": 30.28125, \"worker_vmhwm_mib\": null}\n",
+          "system": "dir_g_lite_v2",
+          "timeout_reason": null,
+          "verified_feasible_ii": 2,
+          "witness_sha256": "82d96901106a023d424d62b369a178a46b6187f30dae32d870778d6dd9421582"
+        }
+      },
+      {
+        "case_id": "StringSearch",
+        "result": {
+          "artifacts_dir": "/tmp/wp50_matched_trials/StringSearch/dir_g_lite_v2_nostab",
+          "command": [
+            "/Library/Frameworks/Python.framework/Versions/3.15/bin/python3",
+            "-m",
+            "src.cgra_a1_official_runner",
+            "--input-json",
+            "/tmp/wp50_matched_trials/StringSearch/dir_g_lite_v2_nostab/input.json",
+            "--variant",
+            "dir_g_lite_v2_nostab",
+            "--model",
+            "A1",
+            "--register-count",
+            "10",
+            "--max-ii",
+            "12",
+            "--wall-timeout",
+            "8.0",
+            "--ra-timeout",
+            "2",
+            "--seed",
+            "20261217",
+            "--output-dir",
+            "/tmp/wp50_matched_trials/StringSearch/dir_g_lite_v2_nostab/output"
+          ],
+          "comparability": "COMPARABLE_M_ABSTRACT_A1",
+          "exit_code": 0,
+          "failure_reason": "search=PROVEN_FEASIBLE reason=None exit=0 validator=",
+          "independent_validation": true,
+          "independently_certified_minimum_ii": null,
+          "inner_time_seconds": 0.1442417079815641,
+          "input_sha256": "c616c96dac11cf03655642bf571c964e885c18705164437c78075c8d904f64d2",
+          "minimum_ii": 2,
+          "outer_wall_seconds": 0.433953,
+          "source_files": {
+            "edges": {
+              "path": "/private/tmp/stage6-sat-mapit-original/benchmarks/StringSearch/stringsearch1_edges",
+              "sha256": "7dd8383685e2ae3e44bc841128e2bd10d9c740d66aaa8aae49d3ff43ee11b801"
+            },
+            "nodes": {
+              "path": "/private/tmp/stage6-sat-mapit-original/benchmarks/StringSearch/stringsearch1_nodes",
+              "sha256": "0614b04d37eb620891cf5771c951209e236fa689228518352aa4eacc6439b8e2"
+            }
+          },
+          "status": "PROVEN_FEASIBLE",
+          "stderr_tail": "",
+          "stdout_tail": "tes\": 1220310, \"python_tracemalloc_peak_mib\": 1.163778305053711, \"raw_config\": {\"max_ii\": 12, \"model\": \"A1\", \"ra_timeout\": 2.0, \"register_count\": 10, \"seed\": 20261217, \"temporal_budget_assignments\": 4, \"temporal_budget_seconds\": 2.0, \"variant\": \"dir_g_lite_v2_nostab\", \"wall_timeout\": 8.0}, \"runtime_feature_trace\": {\"c3_generators\": {\"2\": \"custom_eager\"}, \"cegar_cuts\": 0, \"certified_lb_calls\": 1, \"direction_f_sb\": {\"enable_b2\": false, \"enable_stab_sb\": false, \"enable_twin_sb\": true, \"twin_group_sizes\": []}, \"direction_g_v2\": {\"edge_density\": 0.08095238095238096, \"fallback\": null, \"fanout_lower_bound\": 2, \"max_out_degree\": 2, \"max_pe_degree\": 4, \"primary_backend\": \"o6_sb_twin\", \"pure_star\": false, \"select_b2\": false, \"stab_enabled\": false, \"twin_group_sizes\": []}, \"hall_checks\": 1, \"hall_pruned_iis\": [], \"hall_removed_literals\": 0, \"policy_decisions\": {\"2\": \"factorized_streaming\"}, \"policy_override\": \"always_eager\", \"ra_calls\": 1, \"ra_cuts_g05\": 0}, \"schema_version\": 1, \"search_reason\": null, \"search_status\": \"PROVEN_FEASIBLE\", \"solver_config\": {\"max_ii\": 12, \"model\": \"A1\", \"portfolio_trace\": null, \"ra_timeout_seconds\": 2.0, \"register_count\": 10, \"temporal_budget_assignments\": 4, \"temporal_budget_seconds\": 2.0, \"variant\": \"dir_g_lite_v2_nostab\"}, \"solver_reported_minimum_ii\": 2, \"solver_seed_applied\": false, \"timeout_reason\": null, \"unresolved_ii\": null, \"validator_exit_code\": 0, \"validator_sha\": \"8615591650fd71875fcafb43fb29ca72349ed5e427c40b4c07e85fb7ebf1fcb9\", \"validator_stderr\": \"\", \"validator_stdout\": \"{\\\"checked_edge_channels\\\": 17, \\\"checked_ir_producers\\\": 0, \\\"ii\\\": 2, \\\"status\\\": \\\"VALID_M_ABSTRACT_RA_WITNESS\\\"}\\n\", \"verified_feasible_ii\": 2, \"wall_time_seconds\": 0.25664483301807195, \"witness_artifact\": \"/private/tmp/wp50_matched_trials/StringSearch/dir_g_lite_v2_nostab/output/witness.json\", \"witness_sha256\": \"1f7c99483bf727dcf140f0169a56047f0723f3b1353ea9dd92d6ba4dd314e472\", \"worker_peak_rss_mib\": null, \"worker_rss_mib\": 30.65625, \"worker_vmhwm_mib\": null}\n",
+          "system": "dir_g_lite_v2_nostab",
+          "timeout_reason": null,
+          "verified_feasible_ii": 2,
+          "witness_sha256": "1f7c99483bf727dcf140f0169a56047f0723f3b1353ea9dd92d6ba4dd314e472"
+        }
+      },
+      {
+        "case_id": "StringSearch",
+        "result": {
+          "artifacts_dir": "/tmp/wp50_matched_trials/StringSearch/sat_mapit_original",
+          "command": [
+            "/Library/Frameworks/Python.framework/Versions/3.15/bin/python3",
+            "-c",
+            "import json, sys\nfrom parser import Parser\nfrom mapper import Mapper\nbdir, prefix, name = sys.argv[1:4]\np = Parser()\nfor method, suffix in ((\"parseNodeFile\", \"_nodes\"), (\"parseEdgeFile\", \"_edges\"),\n                       (\"parseLiveInNodeFile\", \"_liveinnodes\"), (\"parseLiveOutNodeFile\", \"_liveoutnodes\"),\n                       (\"parseLiveInEdgeFile\", \"_livein_edges\"), (\"parseLiveOutEdgeFile\", \"_liveout_edges\"),\n                       (\"parseConstantsFile\", \"_constants\")):\n    getattr(p, method)(bdir + \"/\" + prefix + suffix)\ndfg = p.getDFG()\nm = Mapper(4, 4, 10, dfg, name)\nm.findMapping()\nii = m.II\nkernel = m.getKernel()\nfrom main import generateInstructions\ninstructions = generateInstructions(kernel, dfg)\nm.generateMapping(instructions)\nm.printAssembly()\nprint(\"__WP50_RESULT__\" + json.dumps({\"minimum_ii\": ii, \"kernel_cycles\": len(kernel), \"mapped_pes\": sum(len(x) for x in kernel.values()), \"physical_mapping_and_assembly_generated\": True}))\n",
+            "/private/tmp/stage6-sat-mapit-original/benchmarks/StringSearch",
+            "stringsearch1",
+            "StringSearch"
+          ],
+          "comparability": "NOT_COMPARABLE_PHYSICAL_ISA_PC_INSTRUCTIONS",
+          "exit_code": 0,
+          "failure_reason": null,
+          "independent_validation": null,
+          "minimum_ii": 2,
+          "outer_wall_seconds": 1.724327,
+          "physical_result": {
+            "kernel_cycles": 2,
+            "mapped_pes": 15,
+            "minimum_ii": 2,
+            "physical_mapping_and_assembly_generated": true
+          },
+          "status": "PHYSICAL_FLOW_COMPLETED",
+          "stderr_tail": "",
+          "stdout_tail": "- \n|  | -1 |  ||  | -1 |  ||  | 8 |  ||  | -1 |  |\n|- - - - - - - - - - - - - - - - - - - - - \n|  | -1 |  ||  | -1 |  ||  | 2 |  ||  | 10 |  |\n - - - - - - - - - - - - - - - - - - - -- -\n\nT = 12\n _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n|  | -1 |  ||  | -1 |  ||  | -1 |  ||  | 9 |  |\n|- - - - - - - - - - - - - - - - - - - - - \n|  | -1 |  ||  | -1 |  ||  | -1 |  ||  | -1 |  |\n|- - - - - - - - - - - - - - - - - - - - - \n|  | -1 |  ||  | -1 |  ||  | -1 |  ||  | 7 |  |\n|- - - - - - - - - - - - - - - - - - - - - \n|  | -1 |  ||  | -1 |  ||  | 11 |  ||  | -1 |  |\n - - - - - - - - - - - - - - - - - - - -- -\n\nT = 13\n _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n|  | -1 |  ||  | -1 |  ||  | -1 |  ||  | -1 |  |\n|- - - - - - - - - - - - - - - - - - - - - \n|  | -1 |  ||  | -1 |  ||  | -1 |  ||  | -1 |  |\n|- - - - - - - - - - - - - - - - - - - - - \n|  | -1 |  ||  | -1 |  ||  | 8 |  ||  | -1 |  |\n|- - - - - - - - - - - - - - - - - - - - - \n|  | -1 |  ||  | -1 |  ||  | 2 |  ||  | 10 |  |\n - - - - - - - - - - - - - - - - - - - -- -\n\nT = 14\n _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n|  | -1 |  ||  | -1 |  ||  | -1 |  ||  | -1 |  |\n|- - - - - - - - - - - - - - - - - - - - - \n|  | -1 |  ||  | -1 |  ||  | -1 |  ||  | -1 |  |\n|- - - - - - - - - - - - - - - - - - - - - \n|  | -1 |  ||  | -1 |  ||  | -1 |  ||  | -1 |  |\n|- - - - - - - - - - - - - - - - - - - - - \n|  | -1 |  ||  | -1 |  ||  | 11 |  ||  | -1 |  |\n - - - - - - - - - - - - - - - - - - - -- -\n\nT = 15\n _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n|  | -1 |  ||  | -1 |  ||  | -1 |  ||  | -1 |  |\n|- - - - - - - - - - - - - - - - - - - - - \n|  | -1 |  ||  | -1 |  ||  | -1 |  ||  | -1 |  |\n|- - - - - - - - - - - - - - - - - - - - - \n|  | -1 |  ||  | -1 |  ||  | -1 |  ||  | -1 |  |\n|- - - - - - - - - - - - - - - - - - - - - \n|  | -1 |  ||  | -1 |  ||  | 57 |  ||  | -1 |  |\n - - - - - - - - - - - - - - - - - - - -- -\n\n__WP50_RESULT__{\"minimum_ii\": 2, \"kernel_cycles\": 2, \"mapped_pes\": 15, \"physical_mapping_and_assembly_generated\": true}\n",
+          "system": "SAT-MapIt Original",
+          "timeout_reason": null
+        },
+        "source_files": {
+          "edges": {
+            "path": "/private/tmp/stage6-sat-mapit-original/benchmarks/StringSearch/stringsearch1_edges",
+            "sha256": "7dd8383685e2ae3e44bc841128e2bd10d9c740d66aaa8aae49d3ff43ee11b801"
+          },
+          "nodes": {
+            "path": "/private/tmp/stage6-sat-mapit-original/benchmarks/StringSearch/stringsearch1_nodes",
+            "sha256": "0614b04d37eb620891cf5771c951209e236fa689228518352aa4eacc6439b8e2"
+          }
+        }
+      },
+      {
+        "case_id": "sha11",
+        "result": {
+          "artifacts_dir": "/tmp/wp50_matched_trials/sha11/o6",
+          "command": [
+            "/Library/Frameworks/Python.framework/Versions/3.15/bin/python3",
+            "-m",
+            "src.cgra_a1_official_runner",
+            "--input-json",
+            "/tmp/wp50_matched_trials/sha11/o6/input.json",
+            "--variant",
+            "o6",
+            "--model",
+            "A1",
+            "--register-count",
+            "10",
+            "--max-ii",
+            "12",
+            "--wall-timeout",
+            "8.0",
+            "--ra-timeout",
+            "2",
+            "--seed",
+            "20261217",
+            "--output-dir",
+            "/tmp/wp50_matched_trials/sha11/o6/output"
+          ],
+          "comparability": "COMPARABLE_M_ABSTRACT_A1",
+          "exit_code": 0,
+          "failure_reason": "search=PROVEN_FEASIBLE reason=None exit=0 validator=",
+          "independent_validation": true,
+          "independently_certified_minimum_ii": null,
+          "inner_time_seconds": 1.4056058329879306,
+          "input_sha256": "243eac7a3fee538e5fe2e9fec75c3030505882ce2c44b9b5039f4f491fbca76d",
+          "minimum_ii": 8,
+          "outer_wall_seconds": 1.71339,
+          "source_files": {
+            "edges": {
+              "path": "/private/tmp/stage6-sat-mapit-original/benchmarks/SHA2/sha11_edges",
+              "sha256": "204d425bb4ad2cd6eb791d1da05d2e15da39c5b1c6bb625e966fc382b7f00239"
+            },
+            "nodes": {
+              "path": "/private/tmp/stage6-sat-mapit-original/benchmarks/SHA2/sha11_nodes",
+              "sha256": "513f5680611b3e1f210b837e4bf7bf2e3a652d87c7bd605f75da0d11d04b4d3b"
+            }
+          },
+          "status": "PROVEN_FEASIBLE",
+          "stderr_tail": "",
+          "stdout_tail": "1ddf3664\", \"exit_status\": 0, \"full_timeout_failure_reason\": \"search=PROVEN_FEASIBLE reason=None exit=0 validator=\", \"independent_minimum_ii_proof\": null, \"independent_validation\": true, \"independently_certified_minimum_ii\": null, \"inner_time_seconds\": 1.4056058329879306, \"input_sha256\": \"243eac7a3fee538e5fe2e9fec75c3030505882ce2c44b9b5039f4f491fbca76d\", \"minimum_ii\": 8, \"process_tree_peak_mib\": 72.15625, \"python_tracemalloc_peak_bytes\": 5525091, \"python_tracemalloc_peak_mib\": 5.269137382507324, \"raw_config\": {\"max_ii\": 12, \"model\": \"A1\", \"ra_timeout\": 2.0, \"register_count\": 10, \"seed\": 20261217, \"temporal_budget_assignments\": 4, \"temporal_budget_seconds\": 2.0, \"variant\": \"o6\", \"wall_timeout\": 8.0}, \"runtime_feature_trace\": {\"c3_generators\": {\"8\": \"custom_eager\"}, \"cegar_cuts\": 0, \"certified_lb_calls\": 1, \"hall_checks\": 1, \"hall_pruned_iis\": [], \"hall_removed_literals\": 0, \"policy_decisions\": {\"8\": \"factorized_streaming\"}, \"policy_override\": \"always_eager\", \"ra_calls\": 1, \"ra_cuts_g05\": 0}, \"schema_version\": 1, \"search_reason\": null, \"search_status\": \"PROVEN_FEASIBLE\", \"solver_config\": {\"max_ii\": 12, \"model\": \"A1\", \"portfolio_trace\": null, \"ra_timeout_seconds\": 2.0, \"register_count\": 10, \"temporal_budget_assignments\": 4, \"temporal_budget_seconds\": 2.0, \"variant\": \"o6\"}, \"solver_reported_minimum_ii\": 8, \"solver_seed_applied\": false, \"timeout_reason\": null, \"unresolved_ii\": null, \"validator_exit_code\": 0, \"validator_sha\": \"8615591650fd71875fcafb43fb29ca72349ed5e427c40b4c07e85fb7ebf1fcb9\", \"validator_stderr\": \"\", \"validator_stdout\": \"{\\\"checked_edge_channels\\\": 33, \\\"checked_ir_producers\\\": 4, \\\"ii\\\": 8, \\\"status\\\": \\\"VALID_M_ABSTRACT_RA_WITNESS\\\"}\\n\", \"verified_feasible_ii\": 8, \"wall_time_seconds\": 1.5251736249774694, \"witness_artifact\": \"/private/tmp/wp50_matched_trials/sha11/o6/output/witness.json\", \"witness_sha256\": \"954f4bf4652aea74365313fc4f0168205bc8e15b29830fff81b6b66915d6f1dd\", \"worker_peak_rss_mib\": null, \"worker_rss_mib\": 50.703125, \"worker_vmhwm_mib\": null}\n",
+          "system": "o6",
+          "timeout_reason": null,
+          "verified_feasible_ii": 8,
+          "witness_sha256": "954f4bf4652aea74365313fc4f0168205bc8e15b29830fff81b6b66915d6f1dd"
+        }
+      },
+      {
+        "case_id": "sha11",
+        "result": {
+          "artifacts_dir": "/tmp/wp50_matched_trials/sha11/o6_sb_twin",
+          "command": [
+            "/Library/Frameworks/Python.framework/Versions/3.15/bin/python3",
+            "-m",
+            "src.cgra_a1_official_runner",
+            "--input-json",
+            "/tmp/wp50_matched_trials/sha11/o6_sb_twin/input.json",
+            "--variant",
+            "o6_sb_twin",
+            "--model",
+            "A1",
+            "--register-count",
+            "10",
+            "--max-ii",
+            "12",
+            "--wall-timeout",
+            "8.0",
+            "--ra-timeout",
+            "2",
+            "--seed",
+            "20261217",
+            "--output-dir",
+            "/tmp/wp50_matched_trials/sha11/o6_sb_twin/output"
+          ],
+          "comparability": "COMPARABLE_M_ABSTRACT_A1",
+          "exit_code": 0,
+          "failure_reason": "search=PROVEN_FEASIBLE reason=None exit=0 validator=",
+          "independent_validation": true,
+          "independently_certified_minimum_ii": null,
+          "inner_time_seconds": 1.3669920000247657,
+          "input_sha256": "243eac7a3fee538e5fe2e9fec75c3030505882ce2c44b9b5039f4f491fbca76d",
+          "minimum_ii": 8,
+          "outer_wall_seconds": 1.699596,
+          "source_files": {
+            "edges": {
+              "path": "/private/tmp/stage6-sat-mapit-original/benchmarks/SHA2/sha11_edges",
+              "sha256": "204d425bb4ad2cd6eb791d1da05d2e15da39c5b1c6bb625e966fc382b7f00239"
+            },
+            "nodes": {
+              "path": "/private/tmp/stage6-sat-mapit-original/benchmarks/SHA2/sha11_nodes",
+              "sha256": "513f5680611b3e1f210b837e4bf7bf2e3a652d87c7bd605f75da0d11d04b4d3b"
+            }
+          },
+          "status": "PROVEN_FEASIBLE",
+          "stderr_tail": "",
+          "stdout_tail": "oof\": null, \"independent_validation\": true, \"independently_certified_minimum_ii\": null, \"inner_time_seconds\": 1.3669920000247657, \"input_sha256\": \"243eac7a3fee538e5fe2e9fec75c3030505882ce2c44b9b5039f4f491fbca76d\", \"minimum_ii\": 8, \"process_tree_peak_mib\": 63.546875, \"python_tracemalloc_peak_bytes\": 5466965, \"python_tracemalloc_peak_mib\": 5.2137041091918945, \"raw_config\": {\"max_ii\": 12, \"model\": \"A1\", \"ra_timeout\": 2.0, \"register_count\": 10, \"seed\": 20261217, \"temporal_budget_assignments\": 4, \"temporal_budget_seconds\": 2.0, \"variant\": \"o6_sb_twin\", \"wall_timeout\": 8.0}, \"runtime_feature_trace\": {\"c3_generators\": {\"8\": \"custom_eager\"}, \"cegar_cuts\": 0, \"certified_lb_calls\": 1, \"direction_f_sb\": {\"enable_b2\": false, \"enable_stab_sb\": false, \"enable_twin_sb\": true, \"twin_group_sizes\": [2, 2]}, \"hall_checks\": 1, \"hall_pruned_iis\": [], \"hall_removed_literals\": 0, \"policy_decisions\": {\"8\": \"factorized_streaming\"}, \"policy_override\": \"always_eager\", \"ra_calls\": 1, \"ra_cuts_g05\": 0}, \"schema_version\": 1, \"search_reason\": null, \"search_status\": \"PROVEN_FEASIBLE\", \"solver_config\": {\"max_ii\": 12, \"model\": \"A1\", \"portfolio_trace\": null, \"ra_timeout_seconds\": 2.0, \"register_count\": 10, \"temporal_budget_assignments\": 4, \"temporal_budget_seconds\": 2.0, \"variant\": \"o6_sb_twin\"}, \"solver_reported_minimum_ii\": 8, \"solver_seed_applied\": false, \"timeout_reason\": null, \"unresolved_ii\": null, \"validator_exit_code\": 0, \"validator_sha\": \"8615591650fd71875fcafb43fb29ca72349ed5e427c40b4c07e85fb7ebf1fcb9\", \"validator_stderr\": \"\", \"validator_stdout\": \"{\\\"checked_edge_channels\\\": 33, \\\"checked_ir_producers\\\": 2, \\\"ii\\\": 8, \\\"status\\\": \\\"VALID_M_ABSTRACT_RA_WITNESS\\\"}\\n\", \"verified_feasible_ii\": 8, \"wall_time_seconds\": 1.485298000043258, \"witness_artifact\": \"/private/tmp/wp50_matched_trials/sha11/o6_sb_twin/output/witness.json\", \"witness_sha256\": \"4e15e50e55e4d1e5b7f3e02efeeccf0fc3c03c4b21547a8fb4848b74c7a3acfe\", \"worker_peak_rss_mib\": null, \"worker_rss_mib\": 47.515625, \"worker_vmhwm_mib\": null}\n",
+          "system": "o6_sb_twin",
+          "timeout_reason": null,
+          "verified_feasible_ii": 8,
+          "witness_sha256": "4e15e50e55e4d1e5b7f3e02efeeccf0fc3c03c4b21547a8fb4848b74c7a3acfe"
+        }
+      },
+      {
+        "case_id": "sha11",
+        "result": {
+          "artifacts_dir": "/tmp/wp50_matched_trials/sha11/dir_g_lite_v2",
+          "command": [
+            "/Library/Frameworks/Python.framework/Versions/3.15/bin/python3",
+            "-m",
+            "src.cgra_a1_official_runner",
+            "--input-json",
+            "/tmp/wp50_matched_trials/sha11/dir_g_lite_v2/input.json",
+            "--variant",
+            "dir_g_lite_v2",
+            "--model",
+            "A1",
+            "--register-count",
+            "10",
+            "--max-ii",
+            "12",
+            "--wall-timeout",
+            "8.0",
+            "--ra-timeout",
+            "2",
+            "--seed",
+            "20261217",
+            "--output-dir",
+            "/tmp/wp50_matched_trials/sha11/dir_g_lite_v2/output"
+          ],
+          "comparability": "COMPARABLE_M_ABSTRACT_A1",
+          "exit_code": 0,
+          "failure_reason": "search=PROVEN_FEASIBLE reason=None exit=0 validator=",
+          "independent_validation": true,
+          "independently_certified_minimum_ii": null,
+          "inner_time_seconds": 1.3048692080192268,
+          "input_sha256": "243eac7a3fee538e5fe2e9fec75c3030505882ce2c44b9b5039f4f491fbca76d",
+          "minimum_ii": 8,
+          "outer_wall_seconds": 1.668358,
+          "source_files": {
+            "edges": {
+              "path": "/private/tmp/stage6-sat-mapit-original/benchmarks/SHA2/sha11_edges",
+              "sha256": "204d425bb4ad2cd6eb791d1da05d2e15da39c5b1c6bb625e966fc382b7f00239"
+            },
+            "nodes": {
+              "path": "/private/tmp/stage6-sat-mapit-original/benchmarks/SHA2/sha11_nodes",
+              "sha256": "513f5680611b3e1f210b837e4bf7bf2e3a652d87c7bd605f75da0d11d04b4d3b"
+            }
+          },
+          "status": "PROVEN_FEASIBLE",
+          "stderr_tail": "",
+          "stdout_tail": "21875, \"python_tracemalloc_peak_bytes\": 5532803, \"python_tracemalloc_peak_mib\": 5.276492118835449, \"raw_config\": {\"max_ii\": 12, \"model\": \"A1\", \"ra_timeout\": 2.0, \"register_count\": 10, \"seed\": 20261217, \"temporal_budget_assignments\": 4, \"temporal_budget_seconds\": 2.0, \"variant\": \"dir_g_lite_v2\", \"wall_timeout\": 8.0}, \"runtime_feature_trace\": {\"c3_generators\": {\"8\": \"custom_eager\"}, \"cegar_cuts\": 0, \"certified_lb_calls\": 1, \"direction_f_sb\": {\"enable_b2\": false, \"enable_stab_sb\": true, \"enable_twin_sb\": true, \"twin_group_sizes\": [2, 2]}, \"direction_g_v2\": {\"edge_density\": 0.055, \"fallback\": null, \"fanout_lower_bound\": 8, \"max_out_degree\": 4, \"max_pe_degree\": 4, \"primary_backend\": \"o6_sb_twin\", \"pure_star\": false, \"select_b2\": false, \"stab_enabled\": true, \"twin_group_sizes\": [2, 2]}, \"hall_checks\": 1, \"hall_pruned_iis\": [], \"hall_removed_literals\": 364, \"policy_decisions\": {\"8\": \"factorized_streaming\"}, \"policy_override\": \"always_eager\", \"ra_calls\": 1, \"ra_cuts_g05\": 0}, \"schema_version\": 1, \"search_reason\": null, \"search_status\": \"PROVEN_FEASIBLE\", \"solver_config\": {\"max_ii\": 12, \"model\": \"A1\", \"portfolio_trace\": null, \"ra_timeout_seconds\": 2.0, \"register_count\": 10, \"temporal_budget_assignments\": 4, \"temporal_budget_seconds\": 2.0, \"variant\": \"dir_g_lite_v2\"}, \"solver_reported_minimum_ii\": 8, \"solver_seed_applied\": false, \"timeout_reason\": null, \"unresolved_ii\": null, \"validator_exit_code\": 0, \"validator_sha\": \"8615591650fd71875fcafb43fb29ca72349ed5e427c40b4c07e85fb7ebf1fcb9\", \"validator_stderr\": \"\", \"validator_stdout\": \"{\\\"checked_edge_channels\\\": 33, \\\"checked_ir_producers\\\": 6, \\\"ii\\\": 8, \\\"status\\\": \\\"VALID_M_ABSTRACT_RA_WITNESS\\\"}\\n\", \"verified_feasible_ii\": 8, \"wall_time_seconds\": 1.4230001249816269, \"witness_artifact\": \"/private/tmp/wp50_matched_trials/sha11/dir_g_lite_v2/output/witness.json\", \"witness_sha256\": \"340e0f34d6d5cf3c10a899276cd97c1de160fc5a3e44c63cf7e752eea220dfde\", \"worker_peak_rss_mib\": null, \"worker_rss_mib\": 47.765625, \"worker_vmhwm_mib\": null}\n",
+          "system": "dir_g_lite_v2",
+          "timeout_reason": null,
+          "verified_feasible_ii": 8,
+          "witness_sha256": "340e0f34d6d5cf3c10a899276cd97c1de160fc5a3e44c63cf7e752eea220dfde"
+        }
+      },
+      {
+        "case_id": "sha11",
+        "result": {
+          "artifacts_dir": "/tmp/wp50_matched_trials/sha11/dir_g_lite_v2_nostab",
+          "command": [
+            "/Library/Frameworks/Python.framework/Versions/3.15/bin/python3",
+            "-m",
+            "src.cgra_a1_official_runner",
+            "--input-json",
+            "/tmp/wp50_matched_trials/sha11/dir_g_lite_v2_nostab/input.json",
+            "--variant",
+            "dir_g_lite_v2_nostab",
+            "--model",
+            "A1",
+            "--register-count",
+            "10",
+            "--max-ii",
+            "12",
+            "--wall-timeout",
+            "8.0",
+            "--ra-timeout",
+            "2",
+            "--seed",
+            "20261217",
+            "--output-dir",
+            "/tmp/wp50_matched_trials/sha11/dir_g_lite_v2_nostab/output"
+          ],
+          "comparability": "COMPARABLE_M_ABSTRACT_A1",
+          "exit_code": 0,
+          "failure_reason": "search=PROVEN_FEASIBLE reason=None exit=0 validator=",
+          "independent_validation": true,
+          "independently_certified_minimum_ii": null,
+          "inner_time_seconds": 1.3653262499719858,
+          "input_sha256": "243eac7a3fee538e5fe2e9fec75c3030505882ce2c44b9b5039f4f491fbca76d",
+          "minimum_ii": 8,
+          "outer_wall_seconds": 1.811887,
+          "source_files": {
+            "edges": {
+              "path": "/private/tmp/stage6-sat-mapit-original/benchmarks/SHA2/sha11_edges",
+              "sha256": "204d425bb4ad2cd6eb791d1da05d2e15da39c5b1c6bb625e966fc382b7f00239"
+            },
+            "nodes": {
+              "path": "/private/tmp/stage6-sat-mapit-original/benchmarks/SHA2/sha11_nodes",
+              "sha256": "513f5680611b3e1f210b837e4bf7bf2e3a652d87c7bd605f75da0d11d04b4d3b"
+            }
+          },
+          "status": "PROVEN_FEASIBLE",
+          "stderr_tail": "",
+          "stdout_tail": "malloc_peak_bytes\": 5519582, \"python_tracemalloc_peak_mib\": 5.263883590698242, \"raw_config\": {\"max_ii\": 12, \"model\": \"A1\", \"ra_timeout\": 2.0, \"register_count\": 10, \"seed\": 20261217, \"temporal_budget_assignments\": 4, \"temporal_budget_seconds\": 2.0, \"variant\": \"dir_g_lite_v2_nostab\", \"wall_timeout\": 8.0}, \"runtime_feature_trace\": {\"c3_generators\": {\"8\": \"custom_eager\"}, \"cegar_cuts\": 0, \"certified_lb_calls\": 1, \"direction_f_sb\": {\"enable_b2\": false, \"enable_stab_sb\": false, \"enable_twin_sb\": true, \"twin_group_sizes\": [2, 2]}, \"direction_g_v2\": {\"edge_density\": 0.055, \"fallback\": null, \"fanout_lower_bound\": 8, \"max_out_degree\": 4, \"max_pe_degree\": 4, \"primary_backend\": \"o6_sb_twin\", \"pure_star\": false, \"select_b2\": false, \"stab_enabled\": false, \"twin_group_sizes\": [2, 2]}, \"hall_checks\": 1, \"hall_pruned_iis\": [], \"hall_removed_literals\": 0, \"policy_decisions\": {\"8\": \"factorized_streaming\"}, \"policy_override\": \"always_eager\", \"ra_calls\": 1, \"ra_cuts_g05\": 0}, \"schema_version\": 1, \"search_reason\": null, \"search_status\": \"PROVEN_FEASIBLE\", \"solver_config\": {\"max_ii\": 12, \"model\": \"A1\", \"portfolio_trace\": null, \"ra_timeout_seconds\": 2.0, \"register_count\": 10, \"temporal_budget_assignments\": 4, \"temporal_budget_seconds\": 2.0, \"variant\": \"dir_g_lite_v2_nostab\"}, \"solver_reported_minimum_ii\": 8, \"solver_seed_applied\": false, \"timeout_reason\": null, \"unresolved_ii\": null, \"validator_exit_code\": 0, \"validator_sha\": \"8615591650fd71875fcafb43fb29ca72349ed5e427c40b4c07e85fb7ebf1fcb9\", \"validator_stderr\": \"\", \"validator_stdout\": \"{\\\"checked_edge_channels\\\": 33, \\\"checked_ir_producers\\\": 2, \\\"ii\\\": 8, \\\"status\\\": \\\"VALID_M_ABSTRACT_RA_WITNESS\\\"}\\n\", \"verified_feasible_ii\": 8, \"wall_time_seconds\": 1.4971277919830754, \"witness_artifact\": \"/private/tmp/wp50_matched_trials/sha11/dir_g_lite_v2_nostab/output/witness.json\", \"witness_sha256\": \"513d5cbf22b2af73eaec73ba90152046ecfe317efb6234cb8818ec5988f8c231\", \"worker_peak_rss_mib\": null, \"worker_rss_mib\": 48.84375, \"worker_vmhwm_mib\": null}\n",
+          "system": "dir_g_lite_v2_nostab",
+          "timeout_reason": null,
+          "verified_feasible_ii": 8,
+          "witness_sha256": "513d5cbf22b2af73eaec73ba90152046ecfe317efb6234cb8818ec5988f8c231"
+        }
+      },
+      {
+        "case_id": "sha11",
+        "result": {
+          "artifacts_dir": "/tmp/wp50_matched_trials/sha11/sat_mapit_original",
+          "command": [
+            "/Library/Frameworks/Python.framework/Versions/3.15/bin/python3",
+            "-c",
+            "import json, sys\nfrom parser import Parser\nfrom mapper import Mapper\nbdir, prefix, name = sys.argv[1:4]\np = Parser()\nfor method, suffix in ((\"parseNodeFile\", \"_nodes\"), (\"parseEdgeFile\", \"_edges\"),\n                       (\"parseLiveInNodeFile\", \"_liveinnodes\"), (\"parseLiveOutNodeFile\", \"_liveoutnodes\"),\n                       (\"parseLiveInEdgeFile\", \"_livein_edges\"), (\"parseLiveOutEdgeFile\", \"_liveout_edges\"),\n                       (\"parseConstantsFile\", \"_constants\")):\n    getattr(p, method)(bdir + \"/\" + prefix + suffix)\ndfg = p.getDFG()\nm = Mapper(4, 4, 10, dfg, name)\nm.findMapping()\nii = m.II\nkernel = m.getKernel()\nfrom main import generateInstructions\ninstructions = generateInstructions(kernel, dfg)\nm.generateMapping(instructions)\nm.printAssembly()\nprint(\"__WP50_RESULT__\" + json.dumps({\"minimum_ii\": ii, \"kernel_cycles\": len(kernel), \"mapped_pes\": sum(len(x) for x in kernel.values()), \"physical_mapping_and_assembly_generated\": True}))\n",
+            "/private/tmp/stage6-sat-mapit-original/benchmarks/SHA2",
+            "sha11",
+            "SHA2"
+          ],
+          "comparability": "NOT_COMPARABLE_PHYSICAL_ISA_PC_INSTRUCTIONS",
+          "exit_code": 0,
+          "failure_reason": null,
+          "independent_validation": null,
+          "minimum_ii": 8,
+          "outer_wall_seconds": 5.359035,
+          "physical_result": {
+            "kernel_cycles": 8,
+            "mapped_pes": 25,
+            "minimum_ii": 8,
+            "physical_mapping_and_assembly_generated": true
+          },
+          "status": "PHYSICAL_FLOW_COMPLETED",
+          "stderr_tail": "",
+          "stdout_tail": "\n|  | 12 |  ||  | 15 |  ||  | -1 |  ||  | -1 |  |\n|- - - - - - - - - - - - - - - - - - - - - \n|  | -1 |  ||  | -1 |  ||  | -1 |  ||  | -1 |  |\n - - - - - - - - - - - - - - - - - - - -- -\n\nT = 6\n _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n|  | -1 |  ||  | -1 |  ||  | -1 |  ||  | -1 |  |\n|- - - - - - - - - - - - - - - - - - - - - \n|  | 22 |  ||  | -1 |  ||  | -1 |  ||  | -1 |  |\n|- - - - - - - - - - - - - - - - - - - - - \n|  | 16 |  ||  | -1 |  ||  | -1 |  ||  | -1 |  |\n|- - - - - - - - - - - - - - - - - - - - - \n|  | 13 |  ||  | 20 |  ||  | -1 |  ||  | -1 |  |\n - - - - - - - - - - - - - - - - - - - -- -\n\nT = 7\n _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n|  | -1 |  ||  | 19 |  ||  | -1 |  ||  | -1 |  |\n|- - - - - - - - - - - - - - - - - - - - - \n|  | -1 |  ||  | -1 |  ||  | -1 |  ||  | -1 |  |\n|- - - - - - - - - - - - - - - - - - - - - \n|  | 17 |  ||  | -1 |  ||  | -1 |  ||  | -1 |  |\n|- - - - - - - - - - - - - - - - - - - - - \n|  | -1 |  ||  | -1 |  ||  | -1 |  ||  | -1 |  |\n - - - - - - - - - - - - - - - - - - - -- -\n\nT = 8\n _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n|  | -1 |  ||  | -1 |  ||  | -1 |  ||  | -1 |  |\n|- - - - - - - - - - - - - - - - - - - - - \n|  | -1 |  ||  | 23 |  ||  | -1 |  ||  | -1 |  |\n|- - - - - - - - - - - - - - - - - - - - - \n|  | -1 |  ||  | -1 |  ||  | -1 |  ||  | -1 |  |\n|- - - - - - - - - - - - - - - - - - - - - \n|  | 18 |  ||  | 21 |  ||  | -1 |  ||  | -1 |  |\n - - - - - - - - - - - - - - - - - - - -- -\n\nT = 9\n _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n|  | 72 |  ||  | -1 |  ||  | -1 |  ||  | -1 |  |\n|- - - - - - - - - - - - - - - - - - - - - \n|  | -1 |  ||  | -1 |  ||  | -1 |  ||  | -1 |  |\n|- - - - - - - - - - - - - - - - - - - - - \n|  | -1 |  ||  | -1 |  ||  | -1 |  ||  | -1 |  |\n|- - - - - - - - - - - - - - - - - - - - - \n|  | 73 |  ||  | 74 |  ||  | 71 |  ||  | 70 |  |\n - - - - - - - - - - - - - - - - - - - -- -\n\n__WP50_RESULT__{\"minimum_ii\": 8, \"kernel_cycles\": 8, \"mapped_pes\": 25, \"physical_mapping_and_assembly_generated\": true}\n",
+          "system": "SAT-MapIt Original",
+          "timeout_reason": null
+        },
+        "source_files": {
+          "edges": {
+            "path": "/private/tmp/stage6-sat-mapit-original/benchmarks/SHA2/sha11_edges",
+            "sha256": "204d425bb4ad2cd6eb791d1da05d2e15da39c5b1c6bb625e966fc382b7f00239"
+          },
+          "nodes": {
+            "path": "/private/tmp/stage6-sat-mapit-original/benchmarks/SHA2/sha11_nodes",
+            "sha256": "513f5680611b3e1f210b837e4bf7bf2e3a652d87c7bd605f75da0d11d04b4d3b"
+          }
+        }
+      }
+    ],
+    "note": "This pilot contains independently executed outcomes only. Literature-reported measurements belong in the VI report and are not mixed into these trials.",
+    "paper_reported_numbers": []
+  },
+  "git_head_at_run": "6bf3ffa1e502de16b8f096087a986f30c27d8710",
+  "machine": {
+    "cpu": "arm64",
+    "platform": "darwin",
+    "python": "3.15.2"
+  },
+  "pinned_base_commit": "6bf3ffa1e502de16b8f096087a986f30c27d8710",
+  "schema_version": 1,
+  "scope": "matched local 4x4 torus author-kernel pilot; no VM",
+  "summary": {
+    "comparable_trials": 28,
+    "not_comparable_trials": 7,
+    "trial_count": 35
+  },
+  "systems": {
+    "repo_variants": [
+      "o6",
+      "o6_sb_twin",
+      "dir_g_lite_v2",
+      "dir_g_lite_v2_nostab"
+    ],
+    "upstream_original": {
+      "commit": "4c2b09452f6cfccd708449da9a2630a39fd32833",
+      "model_boundary": "NOT_COMPARABLE: source DFG includes opcode/predicate/constants/live-in/out; mapper emits physical ISA instructions and PC/prologue/epilogue plus physical register assignment; no M_abstract conformance adapter exists.",
+      "path": "/private/tmp/stage6-sat-mapit-original",
+      "src_cgra_original_py_equivalence": "NOT_EQUIVALENT: this file is a small edge-only CNF illustration using PySAT/Glucose3, with no source DFG parser, ISA, PC, physical RA, or full original code-generation pipeline."
+    }
+  },
+  "work_package": "WP50"
+}
