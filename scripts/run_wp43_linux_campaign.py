@@ -1,6 +1,7 @@
 """WP43: Linux Development Campaign with per-trial isolated cgroup v2 memory & >=5 reps."""
 
 import hashlib
+import argparse
 import json
 import random
 import shutil
@@ -16,8 +17,6 @@ sys.path.insert(0, str(ROOT))
 
 from src.cgra_a1_official_runner import classify_trial_status
 
-CAMP = ROOT / "docs/wp38_consolidation_campaign/20261217t1135z"
-OUT_ROOT = CAMP / "wp43_linux_campaign"
 WP32_INPUTS = ROOT / "docs/wp31_research_campaign/20261217t1025z/wp32_generalization/inputs"
 OFFICIAL_INPUTS = ROOT / "docs/official_experimental_campaign/20261216t0443z/inputs"
 
@@ -39,8 +38,13 @@ def _iqr(vals: list[float]) -> float | None:
 
 
 def main():
-    OUT_ROOT.mkdir(parents=True, exist_ok=True)
-    inputs_dir = OUT_ROOT / "inputs"
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--output-dir", type=Path, required=True,
+                        help="New directory only; never reuse historical campaign paths.")
+    out_root = parser.parse_args().output_dir.resolve()
+    git_head = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip()
+    out_root.mkdir(parents=True, exist_ok=False)
+    inputs_dir = out_root / "inputs"
     inputs_dir.mkdir(exist_ok=True)
 
     workload_specs = [
@@ -74,7 +78,7 @@ def main():
     random.Random(20261217).shuffle(jobs)
 
     has_taskset = shutil.which("taskset") is not None
-    trials_dir = OUT_ROOT / "trials"
+    trials_dir = out_root / "trials"
     records = []
     for idx, (c, var, rep_idx, seed) in enumerate(jobs, 1):
         tdir = trials_dir / f"{c['case_id']}__{var}__r{rep_idx}"
@@ -162,8 +166,7 @@ def main():
             "solver_seed_applied_true": sum(1 for x in items if x.get("solver_seed_applied") is True),
         }
 
-    git_head = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip()
-    (CAMP / "results_wp43_linux.json").write_text(json.dumps({
+    (out_root / "results_wp43_linux.json").write_text(json.dumps({
         "schema_version": 1, "work_package": "WP43", "git_head": git_head, "platform": sys.platform,
         "cpu_pinned": has_taskset, "wall_timeout_s": WALL_TIMEOUT,
         "par2_penalty_s": PAR2_PENALTY, "reps_per_cell": len(SEEDS),

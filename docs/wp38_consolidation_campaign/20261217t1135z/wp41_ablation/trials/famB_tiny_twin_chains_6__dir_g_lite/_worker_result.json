@@ -1,0 +1,64 @@
+{
+  "canonical_topology_hash": "87ebc4490b6da2b84f0afbd3f32535005d440db923246df07cd20b838c185876",
+  "independent_minimum_ii_proof": null,
+  "independent_validation": true,
+  "independently_certified_minimum_ii": null,
+  "inner_time_seconds": 0.040102750004734844,
+  "minimum_ii": 2,
+  "python_tracemalloc_peak_bytes": 2790336,
+  "runtime_feature_trace": {
+    "c3_generators": {
+      "2": "custom_eager"
+    },
+    "cegar_cuts": 0,
+    "certified_lb_calls": 1,
+    "direction_f_sb": {
+      "enable_b2": false,
+      "enable_stab_sb": false,
+      "enable_twin_sb": true,
+      "twin_group_sizes": []
+    },
+    "direction_g": {
+      "b2_enabled": false,
+      "edge_density": 0.2,
+      "fallback": null,
+      "fanout_lower_bound": 1,
+      "max_out_degree": 2,
+      "max_pe_degree": 2,
+      "primary_backend": "o6_sb_twin",
+      "pure_star": false,
+      "select_b2": false,
+      "stab_enabled": false,
+      "twin_group_sizes": []
+    },
+    "hall_checks": 1,
+    "hall_pruned_iis": [],
+    "hall_removed_literals": 0,
+    "policy_decisions": {
+      "2": "factorized_streaming"
+    },
+    "policy_override": "always_eager",
+    "ra_calls": 1,
+    "ra_cuts_g05": 0
+  },
+  "search_reason": null,
+  "search_status": "PROVEN_FEASIBLE",
+  "solver_config": {
+    "max_ii": 12,
+    "model": "A1",
+    "portfolio_trace": null,
+    "ra_timeout_seconds": 2.0,
+    "register_count": 4,
+    "temporal_budget_assignments": 4,
+    "temporal_budget_seconds": 2.0,
+    "variant": "dir_g_lite"
+  },
+  "solver_reported_minimum_ii": 2,
+  "solver_seed_applied": false,
+  "unresolved_ii": null,
+  "validator_exit_code": 0,
+  "validator_stderr": "",
+  "validator_stdout": "{\"checked_edge_channels\": 6, \"checked_ir_producers\": 0, \"ii\": 2, \"status\": \"VALID_M_ABSTRACT_RA_WITNESS\"}\n",
+  "verified_feasible_ii": 2,
+  "witness_artifact": "/Users/vuphuongpham/.gemini/antigravity/brain/5a196b19-505d-4b09-a5f1-5322b14cd93e/scratch/overnight-opt/docs/wp38_consolidation_campaign/20261217t1135z/wp41_ablation/trials/famB_tiny_twin_chains_6__dir_g_lite/witness.json"
+}

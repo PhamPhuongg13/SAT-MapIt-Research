@@ -1,0 +1,70 @@
+{
+  "canonical_topology_hash": "894a0e2cb5017ca3ebebc01487c3c65469ef418f4adddff6a747755b4e74a01c",
+  "independent_minimum_ii_proof": null,
+  "independent_validation": true,
+  "independently_certified_minimum_ii": null,
+  "inner_time_seconds": 0.27645541704259813,
+  "minimum_ii": 4,
+  "python_tracemalloc_peak_bytes": 1575434,
+  "runtime_feature_trace": {
+    "c3_generators": {
+      "3": "custom_eager",
+      "4": "custom_eager"
+    },
+    "cegar_cuts": 0,
+    "certified_lb_calls": 1,
+    "direction_f_sb": {
+      "enable_b2": false,
+      "enable_stab_sb": false,
+      "enable_twin_sb": true,
+      "twin_group_sizes": [
+        2
+      ]
+    },
+    "direction_g": {
+      "b2_enabled": false,
+      "edge_density": 0.10989010989010989,
+      "fallback": null,
+      "fanout_lower_bound": 3,
+      "max_out_degree": 4,
+      "max_pe_degree": 4,
+      "primary_backend": "o6_sb_twin",
+      "pure_star": false,
+      "select_b2": false,
+      "stab_enabled": false,
+      "twin_group_sizes": [
+        2
+      ]
+    },
+    "hall_checks": 2,
+    "hall_pruned_iis": [],
+    "hall_removed_literals": 0,
+    "policy_decisions": {
+      "3": "factorized_streaming",
+      "4": "factorized_streaming"
+    },
+    "policy_override": "always_eager",
+    "ra_calls": 1,
+    "ra_cuts_g05": 0
+  },
+  "search_reason": null,
+  "search_status": "PROVEN_FEASIBLE",
+  "solver_config": {
+    "max_ii": 12,
+    "model": "A1",
+    "portfolio_trace": null,
+    "ra_timeout_seconds": 2.0,
+    "register_count": 4,
+    "temporal_budget_assignments": 4,
+    "temporal_budget_seconds": 2.0,
+    "variant": "dir_g_bound_sbtwin"
+  },
+  "solver_reported_minimum_ii": 4,
+  "solver_seed_applied": false,
+  "unresolved_ii": null,
+  "validator_exit_code": 0,
+  "validator_stderr": "",
+  "validator_stdout": "{\"checked_edge_channels\": 20, \"checked_ir_producers\": 0, \"ii\": 4, \"status\": \"VALID_M_ABSTRACT_RA_WITNESS\"}\n",
+  "verified_feasible_ii": 4,
+  "witness_artifact": "/Users/vuphuongpham/.gemini/antigravity/brain/5a196b19-505d-4b09-a5f1-5322b14cd93e/scratch/overnight-opt/docs/wp38_consolidation_campaign/20261217t1135z/wp41_ablation/trials/GSM__dir_g_bound_sbtwin/witness.json"
+}

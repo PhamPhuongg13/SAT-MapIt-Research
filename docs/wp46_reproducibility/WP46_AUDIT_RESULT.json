@@ -1,0 +1,14 @@
+{
+  "manifest_entries": 2741,
+  "wp41": {
+    "trials": 104,
+    "witnesses_revalidated": 73
+  },
+  "wp43": {
+    "peak_decreases": 157,
+    "solver_seed_applied": 0,
+    "trials": 300,
+    "unique_isolated_scopes": 300,
+    "witnesses_revalidated": 260
+  }
+}

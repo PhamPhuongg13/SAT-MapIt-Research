@@ -1,5 +1,6 @@
 """WP41: Controlled factorial ablation across O6, SB, G-Lite v1/v2, Aut-SB, H3, and H4."""
 
+import argparse
 import json
 import statistics
 import subprocess
@@ -13,8 +14,6 @@ sys.path.insert(0, str(ROOT))
 
 from src.cgra_a1_official_runner import classify_trial_status
 
-CAMP = ROOT / "docs/wp38_consolidation_campaign/20261217t1135z"
-OUT_ROOT = CAMP / "wp41_ablation"
 WP32_INPUTS = ROOT / "docs/wp31_research_campaign/20261217t1025z/wp32_generalization/inputs"
 OFFICIAL_INPUTS = ROOT / "docs/official_experimental_campaign/20261216t0443z/inputs"
 
@@ -22,7 +21,7 @@ WALL_TIMEOUT = 8.0
 PAR2_PENALTY = 16.0
 VARIANTS = (
     "o6",
-    "o6_b",
+    "o6_b_pure_star",
     "o6_sb_twin",
     "o6_sb",
     "dir_g_lite",
@@ -38,8 +37,13 @@ VARIANTS = (
 
 
 def main():
-    OUT_ROOT.mkdir(parents=True, exist_ok=True)
-    trials_dir = OUT_ROOT / "trials"
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--output-dir", type=Path, required=True,
+                        help="New directory only; never reuse historical campaign paths.")
+    out_root = parser.parse_args().output_dir.resolve()
+    git_head = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip()
+    out_root.mkdir(parents=True, exist_ok=False)
+    trials_dir = out_root / "trials"
     cases = [
         ("BitCount", WP32_INPUTS / "BitCount.json", 4),
         ("GSM", WP32_INPUTS / "GSM.json", 4),
@@ -126,9 +130,10 @@ def main():
         }
         print(f"  {var:22s}: solved={len(solved)}/{len(items)} | par2={summary[var]['par2_mean_s']:.4f}s | med_inner={summary[var]['median_inner_s']}")
 
-    (CAMP / "results_wp41_ablation.json").write_text(json.dumps({
+    (out_root / "results_wp41_ablation.json").write_text(json.dumps({
         "schema_version": 1,
         "work_package": "WP41",
+        "git_head": git_head,
         "wall_timeout_s": WALL_TIMEOUT,
         "par2_penalty_s": PAR2_PENALTY,
         "summary": summary,
