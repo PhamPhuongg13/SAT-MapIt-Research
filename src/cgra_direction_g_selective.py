@@ -314,7 +314,7 @@ def solve_direction_g_lite_min_ii(nodes, edges, connections, register_count=None
 
 def solve_direction_g_lite_v2_min_ii(nodes, edges, connections, register_count=None, *,
                                       min_ii=1, max_ii=12, ra_timeout_seconds=25.0,
-                                      pass_cap=32, **kwargs):
+                                      pass_cap=32, enable_stab_sb=None, **kwargs):
     """G-Lite v2: direct star construction, then a selectively exact fanout bound."""
     try:
         nodes, edges = _checked_graph(nodes, edges)
@@ -350,7 +350,7 @@ def solve_direction_g_lite_v2_min_ii(nodes, edges, connections, register_count=N
                 "mapping": None, "certified_lb": fanout_lb,
                 "runtime_feature_trace": trace}
     twins = detect_structural_twin_groups(nodes, edges)
-    use_stab = not twins or max(map(len, twins)) <= 3
+    use_stab = (not twins or max(map(len, twins)) <= 3) if enable_stab_sb is None else bool(enable_stab_sb)
     result = solve_o6_sb_min_ii(
         nodes, edges, links, register_count, min_ii=max(min_ii, fanout_lb),
         max_ii=max_ii, ra_timeout_seconds=ra_timeout_seconds,
