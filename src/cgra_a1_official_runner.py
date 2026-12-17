@@ -28,7 +28,8 @@ ARCHITECTURE = {
 VARIANTS = ("o0", "o6", "o6_prog", "o9", "exact_temporal_o6", "adaptive",
             "exact_temporal_only", "exact_temporal_o6_prog", "skip_aware",
             "o6_b3p", "o6_b3p_b2", "o6_b3p_a2", "night_unified", "direction_e",
-            "o6_sb_twin", "o6_sb_stab", "o6_sb", "o6_b2_sb", "dir_i")
+            "o6_sb_twin", "o6_sb_stab", "o6_sb", "o6_b2_sb", "dir_i",
+            "dir_g", "dir_g_bbound_sbtwin", "dir_g_selb_sbtwin")
 CUSTOM_VARIANTS = {}
 
 
@@ -221,6 +222,14 @@ def _solve(variant, nodes, edges, links, model, registers, max_ii, ra_timeout,
             enable_stab_sb=variant in ("o6_sb_stab", "o6_sb", "o6_b2_sb"),
             enable_b2=(variant == "o6_b2_sb"),
         )
+    if variant in ("dir_g", "dir_g_bbound_sbtwin", "dir_g_selb_sbtwin"):
+        from src.cgra_direction_g_selective import solve_direction_g_min_ii
+        mode = {"dir_g": "full", "dir_g_bbound_sbtwin": "bbound",
+                "dir_g_selb_sbtwin": "selb"}[variant]
+        return solve_direction_g_min_ii(
+            nodes, edges, links, registers, min_ii=1, max_ii=max_ii,
+            ra_timeout_seconds=ra_timeout, mode=mode,
+        )
     if variant == "direction_e":
         from src.cgra_direction_e import solve_direction_e_min_ii
         return solve_direction_e_min_ii(nodes, edges, links, registers,
@@ -375,6 +384,7 @@ def _worker(args):
         "search_status": result.get("status"),
         **_minimum_ii_claims(result, valid),
         "unresolved_ii": result.get("unresolved_ii"), "search_reason": result.get("reason"),
+        "runtime_feature_trace": result.get("runtime_feature_trace"),
         "canonical_topology_hash": canonical_topology_hash(rows, cols, links),
         "inner_time_seconds": elapsed, "solver_seed_applied": False,
         "solver_config": {"variant": args.variant, "model": args.model,
