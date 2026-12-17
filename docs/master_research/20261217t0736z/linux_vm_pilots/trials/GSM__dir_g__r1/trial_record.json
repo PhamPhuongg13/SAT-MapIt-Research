@@ -1,0 +1,122 @@
+{
+  "canonical_topology_hash": "894a0e2cb5017ca3ebebc01487c3c65469ef418f4adddff6a747755b4e74a01c",
+  "cgroup_memory_peak_mib": 29.12890625,
+  "command": [
+    "/home/phamvuphuong2008/CGRA-Research/environment/research/bin/python",
+    "-m",
+    "src.cgra_a1_official_runner",
+    "--_worker",
+    "--input-json",
+    "/tmp/linux_pilot_inputs/GSM.json",
+    "--variant",
+    "dir_g",
+    "--model",
+    "A1",
+    "--register-count",
+    "4",
+    "--max-ii",
+    "12",
+    "--wall-timeout",
+    "10.0",
+    "--ra-timeout",
+    "2.0",
+    "--temporal-budget-assignments",
+    "4",
+    "--temporal-budget-seconds",
+    "2.0",
+    "--seed",
+    "20261218",
+    "--output-dir",
+    "/home/phamvuphuong2008/CGRA-Research/SAT-MapIt-Research/docs/master_research/20261217t0736z/linux_vm_pilots/trials/GSM__dir_g__r1"
+  ],
+  "execution_sha": "750bf1c098069b5216ea584a3ddff491c2b720eec4a74496b1db9eb091421a25",
+  "exit_status": 0,
+  "full_timeout_failure_reason": "search=PROVEN_FEASIBLE reason=None exit=0 validator=",
+  "independent_minimum_ii_proof": null,
+  "independent_validation": true,
+  "independently_certified_minimum_ii": null,
+  "inner_time_seconds": 0.17107649700000138,
+  "input_sha256": "9628cd3cdd1482c9b4e160e9f016db36d590e5d8a66ba4e2a51121e88b7872d7",
+  "minimum_ii": 4,
+  "process_tree_peak_mib": 35.24609375,
+  "python_tracemalloc_peak_bytes": 1536475,
+  "python_tracemalloc_peak_mib": 1.465296745300293,
+  "raw_config": {
+    "max_ii": 12,
+    "model": "A1",
+    "ra_timeout": 2.0,
+    "register_count": 4,
+    "seed": 20261218,
+    "temporal_budget_assignments": 4,
+    "temporal_budget_seconds": 2.0,
+    "variant": "dir_g",
+    "wall_timeout": 10.0
+  },
+  "runtime_feature_trace": {
+    "c3_generators": {
+      "3": "custom_eager",
+      "4": "custom_eager"
+    },
+    "cegar_cuts": 0,
+    "certified_lb_calls": 1,
+    "direction_f_sb": {
+      "enable_b2": false,
+      "enable_stab_sb": true,
+      "enable_twin_sb": true,
+      "twin_group_sizes": [
+        2
+      ]
+    },
+    "direction_g": {
+      "b2_enabled": false,
+      "edge_density": 0.10989010989010989,
+      "fallback": null,
+      "max_out_degree": 4,
+      "max_pe_degree": 4,
+      "primary_backend": "o6_sb_twin",
+      "pure_star": false,
+      "select_b2": false,
+      "stab_enabled": true,
+      "twin_group_sizes": [
+        2
+      ]
+    },
+    "hall_checks": 2,
+    "hall_pruned_iis": [],
+    "hall_removed_literals": 252,
+    "policy_decisions": {
+      "3": "factorized_streaming",
+      "4": "factorized_streaming"
+    },
+    "policy_override": "always_eager",
+    "ra_calls": 1,
+    "ra_cuts_g05": 0
+  },
+  "schema_version": 1,
+  "search_reason": null,
+  "search_status": "PROVEN_FEASIBLE",
+  "solver_config": {
+    "max_ii": 12,
+    "model": "A1",
+    "portfolio_trace": null,
+    "ra_timeout_seconds": 2.0,
+    "register_count": 4,
+    "temporal_budget_assignments": 4,
+    "temporal_budget_seconds": 2.0,
+    "variant": "dir_g"
+  },
+  "solver_reported_minimum_ii": 4,
+  "solver_seed_applied": false,
+  "timeout_reason": null,
+  "unresolved_ii": null,
+  "validator_exit_code": 0,
+  "validator_sha": "8615591650fd71875fcafb43fb29ca72349ed5e427c40b4c07e85fb7ebf1fcb9",
+  "validator_stderr": "",
+  "validator_stdout": "{\"checked_edge_channels\": 20, \"checked_ir_producers\": 0, \"ii\": 4, \"status\": \"VALID_M_ABSTRACT_RA_WITNESS\"}\n",
+  "verified_feasible_ii": 4,
+  "wall_time_seconds": 0.288913277000006,
+  "witness_artifact": "/home/phamvuphuong2008/CGRA-Research/SAT-MapIt-Research/docs/master_research/20261217t0736z/linux_vm_pilots/trials/GSM__dir_g__r1/witness.json",
+  "witness_sha256": "43fe0dea44951131e174b715889028b8e8655d86aa64d4652c22e6d3d330dad3",
+  "worker_peak_rss_mib": 28.9140625,
+  "worker_rss_mib": 28.9140625
+}
