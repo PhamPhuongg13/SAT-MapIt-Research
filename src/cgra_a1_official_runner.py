@@ -30,7 +30,8 @@ VARIANTS = ("o0", "o6", "o6_prog", "o9", "exact_temporal_o6", "adaptive",
             "o6_b3p", "o6_b3p_b2", "o6_b3p_a2", "night_unified", "direction_e",
             "o6_sb_twin", "o6_sb_stab", "o6_sb", "o6_b2_sb", "dir_i",
             "dir_g", "dir_g_bbound_sbtwin", "dir_g_selb_sbtwin",
-            "o6_h2_anon", "dir_g_lite", "dir_g_bound_sbtwin")
+            "o6_h2_anon", "o6_h3_quotient", "o6_aut_sb",
+            "dir_g_lite", "dir_g_lite_v2", "dir_g_bound_sbtwin")
 CUSTOM_VARIANTS = {}
 
 
@@ -217,6 +218,24 @@ def _solve(variant, nodes, edges, links, model, registers, max_ii, ra_timeout,
     if variant in CUSTOM_VARIANTS:
         return CUSTOM_VARIANTS[variant](nodes, edges, links, registers, model, max_ii,
                                         ra_timeout, temporal_checks, temporal_seconds, seed)
+    if variant == "o6_h3_quotient":
+        from src.cgra_direction_h3_quotient import solve_direction_h3_min_ii
+        return solve_direction_h3_min_ii(
+            nodes, edges, links, registers, min_ii=1, max_ii=max_ii,
+            wall_timeout=wall_timeout, ra_timeout_seconds=ra_timeout,
+        )
+    if variant == "o6_aut_sb":
+        from src.cgra_direction_aut_sb import solve_direction_aut_sb_min_ii
+        return solve_direction_aut_sb_min_ii(
+            nodes, edges, links, registers, min_ii=1, max_ii=max_ii,
+            wall_timeout=wall_timeout, ra_timeout_seconds=ra_timeout,
+        )
+    if variant == "dir_g_lite_v2":
+        from src.cgra_direction_g_selective import solve_direction_g_lite_v2_min_ii
+        return solve_direction_g_lite_v2_min_ii(
+            nodes, edges, links, registers, min_ii=1, max_ii=max_ii,
+            ra_timeout_seconds=ra_timeout,
+        )
     if variant == "o6_h2_anon":
         from src.cgra_direction_h2_anonymous import solve_h2_anonymous_min_ii
         return solve_h2_anonymous_min_ii(
