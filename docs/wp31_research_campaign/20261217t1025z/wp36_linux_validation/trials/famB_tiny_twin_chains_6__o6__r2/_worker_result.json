@@ -1,0 +1,45 @@
+{
+  "canonical_topology_hash": "87ebc4490b6da2b84f0afbd3f32535005d440db923246df07cd20b838c185876",
+  "independent_minimum_ii_proof": null,
+  "independent_validation": true,
+  "independently_certified_minimum_ii": null,
+  "inner_time_seconds": 0.037140086000022166,
+  "minimum_ii": 2,
+  "python_tracemalloc_peak_bytes": 3441156,
+  "runtime_feature_trace": {
+    "c3_generators": {
+      "2": "custom_eager"
+    },
+    "cegar_cuts": 0,
+    "certified_lb_calls": 1,
+    "hall_checks": 1,
+    "hall_pruned_iis": [],
+    "hall_removed_literals": 0,
+    "policy_decisions": {
+      "2": "factorized_streaming"
+    },
+    "policy_override": "always_eager",
+    "ra_calls": 1,
+    "ra_cuts_g05": 0
+  },
+  "search_reason": null,
+  "search_status": "PROVEN_FEASIBLE",
+  "solver_config": {
+    "max_ii": 12,
+    "model": "A1",
+    "portfolio_trace": null,
+    "ra_timeout_seconds": 2.0,
+    "register_count": 4,
+    "temporal_budget_assignments": 4,
+    "temporal_budget_seconds": 2.0,
+    "variant": "o6"
+  },
+  "solver_reported_minimum_ii": 2,
+  "solver_seed_applied": false,
+  "unresolved_ii": null,
+  "validator_exit_code": 0,
+  "validator_stderr": "",
+  "validator_stdout": "{\"checked_edge_channels\": 6, \"checked_ir_producers\": 0, \"ii\": 2, \"status\": \"VALID_M_ABSTRACT_RA_WITNESS\"}\n",
+  "verified_feasible_ii": 2,
+  "witness_artifact": "/home/phamvuphuong2008/CGRA-Research/SAT-MapIt-Research/docs/wp31_research_campaign/20261217t1025z/wp36_linux_validation/trials/famB_tiny_twin_chains_6__o6__r2/witness.json"
+}
