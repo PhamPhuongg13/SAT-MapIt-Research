@@ -1,0 +1,243 @@
+{
+  "benchmark": "WP35 AUT SB",
+  "date": "2026-12-17",
+  "solvers": [
+    "o6",
+    "o6_sb_twin",
+    "o6_aut_sb"
+  ],
+  "cases": [
+    {
+      "case_id": "famB_tiny_twin_chains_6",
+      "node_count": 6,
+      "edge_count": 6,
+      "register_count": 2,
+      "runs": {
+        "o6": {
+          "seconds": 0.001417,
+          "status": "PROVEN_FEASIBLE",
+          "minimum_ii": 2,
+          "feature_trace": null
+        },
+        "o6_sb_twin": {
+          "seconds": 0.001191,
+          "status": "PROVEN_FEASIBLE",
+          "minimum_ii": 2,
+          "feature_trace": null
+        },
+        "o6_aut_sb": {
+          "seconds": 0.001604,
+          "status": "PROVEN_FEASIBLE",
+          "minimum_ii": 2,
+          "feature_trace": {
+            "exact_generators": 1,
+            "discovery_nodes": 6,
+            "discovery_time_cap_seconds": 0.15
+          }
+        }
+      }
+    },
+    {
+      "case_id": "multi_chain_3x4",
+      "node_count": 10,
+      "edge_count": 11,
+      "register_count": 4,
+      "runs": {
+        "o6": {
+          "seconds": 0.008222,
+          "status": "PROVEN_FEASIBLE",
+          "minimum_ii": 2,
+          "feature_trace": null
+        },
+        "o6_sb_twin": {
+          "seconds": 0.014332,
+          "status": "PROVEN_FEASIBLE",
+          "minimum_ii": 2,
+          "feature_trace": null
+        },
+        "o6_aut_sb": {
+          "seconds": 0.009115,
+          "status": "PROVEN_FEASIBLE",
+          "minimum_ii": 2,
+          "feature_trace": {
+            "exact_generators": 1,
+            "discovery_nodes": 10,
+            "discovery_time_cap_seconds": 0.15
+          }
+        }
+      }
+    },
+    {
+      "case_id": "isomorphic_subgraphs_chains",
+      "node_count": 9,
+      "edge_count": 8,
+      "register_count": 4,
+      "runs": {
+        "o6": {
+          "seconds": 0.003946,
+          "status": "PROVEN_FEASIBLE",
+          "minimum_ii": 1,
+          "feature_trace": null
+        },
+        "o6_sb_twin": {
+          "seconds": 0.007345,
+          "status": "PROVEN_FEASIBLE",
+          "minimum_ii": 1,
+          "feature_trace": null
+        },
+        "o6_aut_sb": {
+          "seconds": 0.003355,
+          "status": "PROVEN_FEASIBLE",
+          "minimum_ii": 1,
+          "feature_trace": {
+            "exact_generators": 1,
+            "discovery_nodes": 9,
+            "discovery_time_cap_seconds": 0.15
+          }
+        }
+      }
+    },
+    {
+      "case_id": "famC_tiny_near_twin_diff_edge_5",
+      "node_count": 5,
+      "edge_count": 4,
+      "register_count": 2,
+      "runs": {
+        "o6": {
+          "seconds": 0.000829,
+          "status": "PROVEN_FEASIBLE",
+          "minimum_ii": 2,
+          "feature_trace": null
+        },
+        "o6_sb_twin": {
+          "seconds": 0.000689,
+          "status": "PROVEN_FEASIBLE",
+          "minimum_ii": 2,
+          "feature_trace": null
+        },
+        "o6_aut_sb": {
+          "seconds": 0.000965,
+          "status": "PROVEN_FEASIBLE",
+          "minimum_ii": 2,
+          "feature_trace": {
+            "exact_generators": 1,
+            "discovery_nodes": 5,
+            "discovery_time_cap_seconds": 0.15
+          }
+        }
+      }
+    },
+    {
+      "case_id": "famC_tiny_near_twin_diff_dist_5",
+      "node_count": 5,
+      "edge_count": 6,
+      "register_count": 2,
+      "runs": {
+        "o6": {
+          "seconds": 0.001692,
+          "status": "PROVEN_FEASIBLE",
+          "minimum_ii": 4,
+          "feature_trace": null
+        },
+        "o6_sb_twin": {
+          "seconds": 0.001846,
+          "status": "PROVEN_FEASIBLE",
+          "minimum_ii": 4,
+          "feature_trace": null
+        },
+        "o6_aut_sb": {
+          "seconds": 0.002128,
+          "status": "PROVEN_FEASIBLE",
+          "minimum_ii": 4,
+          "feature_trace": {
+            "exact_generators": 1,
+            "discovery_nodes": 5,
+            "discovery_time_cap_seconds": 0.15
+          }
+        }
+      }
+    },
+    {
+      "case_id": "BitCount",
+      "node_count": 6,
+      "edge_count": 7,
+      "register_count": 4,
+      "runs": {
+        "o6": {
+          "seconds": 0.003193,
+          "status": "PROVEN_FEASIBLE",
+          "minimum_ii": 3,
+          "feature_trace": null
+        },
+        "o6_sb_twin": {
+          "seconds": 0.009237,
+          "status": "PROVEN_FEASIBLE",
+          "minimum_ii": 3,
+          "feature_trace": null
+        },
+        "o6_aut_sb": {
+          "seconds": 0.009576,
+          "status": "PROVEN_FEASIBLE",
+          "minimum_ii": 3,
+          "feature_trace": "fallback_o6_sb_twin"
+        }
+      }
+    },
+    {
+      "case_id": "GSM",
+      "node_count": 14,
+      "edge_count": 20,
+      "register_count": 4,
+      "runs": {
+        "o6": {
+          "seconds": 0.043805,
+          "status": "PROVEN_FEASIBLE",
+          "minimum_ii": 4,
+          "feature_trace": null
+        },
+        "o6_sb_twin": {
+          "seconds": 0.046721,
+          "status": "PROVEN_FEASIBLE",
+          "minimum_ii": 4,
+          "feature_trace": null
+        },
+        "o6_aut_sb": {
+          "seconds": 0.085,
+          "status": "PROVEN_FEASIBLE",
+          "minimum_ii": 4,
+          "feature_trace": {
+            "exact_generators": 1,
+            "discovery_nodes": 14,
+            "discovery_time_cap_seconds": 0.15
+          }
+        }
+      }
+    },
+    {
+      "case_id": "famC_small_random_nontwin_16",
+      "node_count": 16,
+      "edge_count": 26,
+      "register_count": 4,
+      "runs": {
+        "o6": {
+          "seconds": 0.000876,
+          "status": "SEARCH_LIMIT_REACHED",
+          "minimum_ii": null,
+          "feature_trace": null
+        },
+        "o6_sb_twin": {
+          "seconds": 0.001003,
+          "status": "SEARCH_LIMIT_REACHED",
+          "minimum_ii": null,
+          "feature_trace": null
+        },
+        "o6_aut_sb": {
+          "seconds": 0.001065,
+          "status": "SEARCH_LIMIT_REACHED",
+          "minimum_ii": null,
+          "feature_trace": "fallback_o6_sb_twin"
+        }
+      }
+    }
+  ]
+}
