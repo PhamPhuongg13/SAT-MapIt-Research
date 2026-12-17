@@ -1,0 +1,151 @@
+{
+  "cases": {
+    "famA_med_shared_consumer_24": {
+      "H2": {
+        "auxiliary_vars": 1160,
+        "clauses": 3752,
+        "formula_build_seconds": 0.019517124979756773,
+        "literal_occurrences": 9856,
+        "peak_rss_mib": null,
+        "primary_vars": 384,
+        "python_peak_bytes": 598760,
+        "solver_runtime_seconds": null
+      },
+      "SB-Twin": {
+        "auxiliary_vars": 1286,
+        "clauses": 4160,
+        "formula_build_seconds": 0.02271058299811557,
+        "literal_occurrences": 10252,
+        "peak_rss_mib": null,
+        "primary_vars": 384,
+        "python_peak_bytes": 598968,
+        "solver_runtime_seconds": null
+      },
+      "edges": 27,
+      "ii": 1,
+      "nodes": 24,
+      "twin_groups": [
+        6,
+        6,
+        9
+      ]
+    },
+    "high_fanout-24": {
+      "H2": {
+        "auxiliary_vars": 2568,
+        "clauses": 8388,
+        "formula_build_seconds": 0.037100749963428825,
+        "literal_occurrences": 21144,
+        "peak_rss_mib": null,
+        "primary_vars": 864,
+        "python_peak_bytes": 1392008,
+        "solver_runtime_seconds": null
+      },
+      "SB-Twin": {
+        "auxiliary_vars": 2840,
+        "clauses": 9218,
+        "formula_build_seconds": 0.0474302499787882,
+        "literal_occurrences": 21506,
+        "peak_rss_mib": null,
+        "primary_vars": 864,
+        "python_peak_bytes": 1472584,
+        "solver_runtime_seconds": null
+      },
+      "edges": 23,
+      "ii": 1,
+      "nodes": 24,
+      "twin_groups": [
+        23
+      ]
+    },
+    "long_preservation-24": {
+      "H2": {
+        "auxiliary_vars": 4712,
+        "clauses": 15992,
+        "formula_build_seconds": 0.09788729198044166,
+        "literal_occurrences": 44032,
+        "peak_rss_mib": null,
+        "primary_vars": 1536,
+        "python_peak_bytes": 2774704,
+        "solver_runtime_seconds": null
+      },
+      "SB-Twin": {
+        "auxiliary_vars": 5693,
+        "clauses": 19106,
+        "formula_build_seconds": 0.12436095898738131,
+        "literal_occurrences": 48724,
+        "peak_rss_mib": null,
+        "primary_vars": 1536,
+        "python_peak_bytes": 2811192,
+        "solver_runtime_seconds": null
+      },
+      "edges": 36,
+      "ii": 1,
+      "nodes": 24,
+      "twin_groups": [
+        6,
+        12,
+        6
+      ]
+    },
+    "near_star-24": {
+      "H2": {
+        "auxiliary_vars": 1128,
+        "clauses": 3576,
+        "formula_build_seconds": 0.014106916962191463,
+        "literal_occurrences": 9152,
+        "peak_rss_mib": null,
+        "primary_vars": 384,
+        "python_peak_bytes": 587496,
+        "solver_runtime_seconds": null
+      },
+      "SB-Twin": {
+        "auxiliary_vars": 1112,
+        "clauses": 3289,
+        "formula_build_seconds": 0.015365207975264639,
+        "literal_occurrences": 8320,
+        "peak_rss_mib": null,
+        "primary_vars": 384,
+        "python_peak_bytes": 655984,
+        "solver_runtime_seconds": null
+      },
+      "edges": 22,
+      "ii": 1,
+      "nodes": 24,
+      "twin_groups": [
+        17
+      ]
+    },
+    "sha11": {
+      "H2": {
+        "auxiliary_vars": 23205,
+        "clauses": 196442,
+        "formula_build_seconds": 0.9553282499546185,
+        "literal_occurrences": 585871,
+        "peak_rss_mib": null,
+        "primary_vars": 10608,
+        "python_peak_bytes": 31739528,
+        "solver_runtime_seconds": null
+      },
+      "SB-Twin": {
+        "auxiliary_vars": 23203,
+        "clauses": 197410,
+        "formula_build_seconds": 1.0163707910105586,
+        "literal_occurrences": 586827,
+        "peak_rss_mib": null,
+        "primary_vars": 10608,
+        "python_peak_bytes": 31686936,
+        "solver_runtime_seconds": null
+      },
+      "edges": 33,
+      "ii": 8,
+      "nodes": 25,
+      "twin_groups": [
+        2,
+        2
+      ]
+    }
+  },
+  "measurement_scope": "CNF build metrics at the first temporally consistent II; solver runtime and process RSS unavailable in this formula-only comparison.",
+  "schema": "wp28-h2-occupancy-projection-v1"
+}

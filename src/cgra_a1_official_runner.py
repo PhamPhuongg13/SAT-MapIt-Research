@@ -29,7 +29,8 @@ VARIANTS = ("o0", "o6", "o6_prog", "o9", "exact_temporal_o6", "adaptive",
             "exact_temporal_only", "exact_temporal_o6_prog", "skip_aware",
             "o6_b3p", "o6_b3p_b2", "o6_b3p_a2", "night_unified", "direction_e",
             "o6_sb_twin", "o6_sb_stab", "o6_sb", "o6_b2_sb", "dir_i",
-            "dir_g", "dir_g_bbound_sbtwin", "dir_g_selb_sbtwin")
+            "dir_g", "dir_g_bbound_sbtwin", "dir_g_selb_sbtwin",
+            "o6_h2_anon")
 CUSTOM_VARIANTS = {}
 
 
@@ -216,6 +217,12 @@ def _solve(variant, nodes, edges, links, model, registers, max_ii, ra_timeout,
     if variant in CUSTOM_VARIANTS:
         return CUSTOM_VARIANTS[variant](nodes, edges, links, registers, model, max_ii,
                                         ra_timeout, temporal_checks, temporal_seconds, seed)
+    if variant == "o6_h2_anon":
+        from src.cgra_direction_h2_anonymous import solve_h2_anonymous_min_ii
+        return solve_h2_anonymous_min_ii(
+            nodes, edges, links, registers, min_ii=1, max_ii=max_ii,
+            ra_timeout_seconds=ra_timeout,
+        )
     if variant in ("o6_sb_twin", "o6_sb_stab", "o6_sb", "o6_b2_sb"):
         from src.cgra_symmetry_breaking import solve_o6_sb_min_ii
         return solve_o6_sb_min_ii(
