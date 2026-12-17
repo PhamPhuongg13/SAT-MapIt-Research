@@ -28,7 +28,7 @@ ARCHITECTURE = {
 VARIANTS = ("o0", "o6", "o6_prog", "o9", "exact_temporal_o6", "adaptive",
             "exact_temporal_only", "exact_temporal_o6_prog", "skip_aware",
             "o6_b3p", "o6_b3p_b2", "o6_b3p_a2", "night_unified", "direction_e",
-            "o6_sb_twin", "o6_sb_stab", "o6_sb", "o6_b2_sb")
+            "o6_sb_twin", "o6_sb_stab", "o6_sb", "o6_b2_sb", "dir_i")
 CUSTOM_VARIANTS = {}
 
 
@@ -226,6 +226,12 @@ def _solve(variant, nodes, edges, links, model, registers, max_ii, ra_timeout,
         return solve_direction_e_min_ii(nodes, edges, links, registers,
                                         min_ii=1, max_ii=max_ii,
                                         ra_timeout_seconds=ra_timeout)
+    if variant == "dir_i":
+        from src.cgra_direction_i_decomp import solve_direction_i_min_ii
+        return solve_direction_i_min_ii(nodes, edges, links, registers,
+                                        min_ii=1, max_ii=max_ii,
+                                        ra_timeout_seconds=ra_timeout,
+                                        wall_timeout=wall_timeout)
     if variant in ("o6_b3p", "o6_b3p_b2", "o6_b3p_a2", "night_unified"):
         from src.cgra_night_unified import solve_night_unified_min_ii
         return solve_night_unified_min_ii(
