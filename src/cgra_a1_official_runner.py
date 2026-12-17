@@ -72,6 +72,32 @@ def _allocation_witness(allocation):
     }
 
 
+def _minimum_ii_claims(result, independently_validated):
+    reported = result.get("minimum_ii")
+    verified = reported if independently_validated else None
+    certified = verified if type(verified) is int and verified == 1 else None
+    return {
+        "minimum_ii": reported,
+        "solver_reported_minimum_ii": reported,
+        "verified_feasible_ii": verified,
+        "independently_certified_minimum_ii": certified,
+        "independent_minimum_ii_proof": (
+            "validated feasible II=1 and positive-II domain lower bound"
+            if certified == 1 else None),
+    }
+
+
+def _validator_accepts(stdout, returncode, model, expected_ii):
+    try:
+        validation = json.loads(stdout)
+    except (json.JSONDecodeError, TypeError):
+        return False
+    status = "VALID_M_ABSTRACT_RA_WITNESS" if model == "A1" else "VALID_PRE_RA_WITNESS"
+    validated_ii = validation.get("ii")
+    return (returncode == 0 and type(expected_ii) is int and type(validated_ii) is int
+            and validation.get("status") == status and validated_ii == expected_ii)
+
+
 def _canonical_int_graph(raw_nodes, raw_edges):
     """Ensure integer node IDs for strict_ra_validator while preserving order."""
     if all(isinstance(n, int) or (isinstance(n, str) and n.lstrip("-").isdigit()) for n in raw_nodes):
@@ -335,23 +361,13 @@ def _worker(args):
                        str(spec_path), str(witness_path), str(args.max_ii), args.model, str(args.register_count)]
         checked = subprocess.run(command, capture_output=True, text=True)
         validator_code, validator_stdout, validator_stderr = checked.returncode, checked.stdout, checked.stderr
-        try:
-            valid = checked.returncode == 0 and json.loads(checked.stdout).get("status") == "VALID_M_ABSTRACT_RA_WITNESS"
-            if args.model == "A0":
-                valid = checked.returncode == 0 and json.loads(checked.stdout).get("status") == "VALID_PRE_RA_WITNESS"
-        except (json.JSONDecodeError, AttributeError):
-            valid = False
+        valid = _validator_accepts(checked.stdout, checked.returncode, args.model,
+                                   result.get("minimum_ii"))
     else:
         valid = False
     details = {
-        "search_status": result.get("status"), "minimum_ii": result.get("minimum_ii"),
-        "solver_reported_minimum_ii": result.get("minimum_ii"),
-        "verified_feasible_ii": result.get("minimum_ii") if valid else None,
-        "independently_certified_minimum_ii": (
-            result.get("minimum_ii") if valid and
-            type(result.get("certified_lb")) is int and
-            result["certified_lb"] >= result.get("minimum_ii", 0)
-            else None),
+        "search_status": result.get("status"),
+        **_minimum_ii_claims(result, valid),
         "unresolved_ii": result.get("unresolved_ii"), "search_reason": result.get("reason"),
         "canonical_topology_hash": canonical_topology_hash(rows, cols, links),
         "inner_time_seconds": elapsed, "solver_seed_applied": False,
