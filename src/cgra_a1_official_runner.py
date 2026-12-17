@@ -27,7 +27,8 @@ ARCHITECTURE = {
 }
 VARIANTS = ("o0", "o6", "o6_prog", "o9", "exact_temporal_o6", "adaptive",
             "exact_temporal_only", "exact_temporal_o6_prog", "skip_aware",
-            "o6_b3p", "o6_b3p_b2", "o6_b3p_a2", "night_unified", "direction_e")
+            "o6_b3p", "o6_b3p_b2", "o6_b3p_a2", "night_unified", "direction_e",
+            "o6_sb_twin", "o6_sb_stab", "o6_sb", "o6_b2_sb")
 CUSTOM_VARIANTS = {}
 
 
@@ -61,7 +62,7 @@ def _allocation_witness(allocation):
     return {
         **{key: _jsonable(value) for key, value in allocation.items()
            if key not in {"graphs", "assignments", "kernel"}},
-        "graphs": {str(pe): {str(node): sorted(neighbors, key=str) for node, neighbors in graph.items()}
+        "graphs": {str(pe): {str(node): sorted(neighbors, key=lambda n: (0, n) if isinstance(n, int) else (1, str(n))) for node, neighbors in graph.items()}
                    for pe, graph in allocation["graphs"].items()},
         "assignments": [{"edge": list(edge), **_jsonable(data)}
                         for edge, data in allocation["assignments"].items()],
@@ -185,6 +186,15 @@ def _solve(variant, nodes, edges, links, model, registers, max_ii, ra_timeout,
     if variant in CUSTOM_VARIANTS:
         return CUSTOM_VARIANTS[variant](nodes, edges, links, registers, model, max_ii,
                                         ra_timeout, temporal_checks, temporal_seconds, seed)
+    if variant in ("o6_sb_twin", "o6_sb_stab", "o6_sb", "o6_b2_sb"):
+        from src.cgra_symmetry_breaking import solve_o6_sb_min_ii
+        return solve_o6_sb_min_ii(
+            nodes, edges, links, registers, min_ii=1, max_ii=max_ii,
+            ra_timeout_seconds=ra_timeout,
+            enable_twin_sb=variant in ("o6_sb_twin", "o6_sb", "o6_b2_sb"),
+            enable_stab_sb=variant in ("o6_sb_stab", "o6_sb", "o6_b2_sb"),
+            enable_b2=(variant == "o6_b2_sb"),
+        )
     if variant == "direction_e":
         from src.cgra_direction_e import solve_direction_e_min_ii
         return solve_direction_e_min_ii(nodes, edges, links, registers,
