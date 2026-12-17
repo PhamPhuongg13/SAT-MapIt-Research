@@ -189,8 +189,11 @@ def _solve(nodes, edges, links, register_count, *, strategy, min_ii, max_ii,
                                 "horizon": horizon, "folded_mapping": folded, "register_allocation": alloc, "runtime_feature_trace": trace}
                     if alloc.get("status") == STATUS_PROVEN_INFEASIBLE:
                         solver.add_clause([-l for l in selected]); learned_literals += len(selected); trace["learned_literals"] += len(selected); trace["ra_cuts"] += 1; trace["full_cuts"] += 1; continue
-                    if alloc.get("status") == STATUS_TIMEOUT: break
-                    return {"status": "UNKNOWN", "minimum_ii": None, "mapping": None, "runtime_feature_trace": trace}
+                    if alloc.get("status") == STATUS_TIMEOUT:
+                        return {"status": STATUS_TIMEOUT, "reason": "RA_TIMEOUT", "unresolved_ii": ii,
+                                "minimum_ii": None, "mapping": None, "runtime_feature_trace": trace}
+                    return {"status": "UNKNOWN", "reason": "RA_UNKNOWN", "unresolved_ii": ii,
+                            "minimum_ii": None, "mapping": None, "runtime_feature_trace": trace}
             finally:
                 timer.cancel()
     trace["final_vars"] = trace["initial_vars"]

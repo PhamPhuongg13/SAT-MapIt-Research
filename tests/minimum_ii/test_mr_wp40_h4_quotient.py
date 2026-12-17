@@ -104,3 +104,17 @@ def test_projection_boundaries_and_counterexamples():
     swapped = {0: (0, 1), 1: (0, 0), 2: (1, 1), 3: (1, 2)}
     assert validate_mapping([0, 1, 2, 3], [(0, 2, 0), (1, 3, 0)], {0: {1}, 1: {0}}, 3, valid)[0]
     assert not validate_mapping([0, 1, 2, 3], [(0, 2, 0), (1, 3, 0)], {0: {1}, 1: {0}}, 3, swapped)[0]
+
+
+def test_h4_preserves_ra_timeout_and_unknown_without_advancing_ii(monkeypatch):
+    import src.cgra_direction_h4_quotient as h4
+
+    nodes, edges = [0, 1], [(0, 1, 0)]
+    for ra_status, exp_status, exp_reason in (("TIMEOUT", "TIMEOUT", "RA_TIMEOUT"), ("UNKNOWN", "UNKNOWN", "RA_UNKNOWN")):
+        monkeypatch.setattr(h4, "register_allocation", lambda *a, _s=ra_status, **kw: {"status": _s})
+        for solve in (solve_direction_h4a_min_ii, solve_direction_h4b_min_ii):
+            res = solve(nodes, edges, {0: {1}, 1: {0}}, 4, min_ii=1, max_ii=4, wall_timeout=10.0)
+            assert res["status"] == exp_status
+            assert res["reason"] == exp_reason
+            assert res["unresolved_ii"] == 1
+            assert res["minimum_ii"] is None

@@ -162,8 +162,9 @@ def main():
             "solver_seed_applied_true": sum(1 for x in items if x.get("solver_seed_applied") is True),
         }
 
+    git_head = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip()
     (CAMP / "results_wp43_linux.json").write_text(json.dumps({
-        "schema_version": 1, "work_package": "WP43", "platform": sys.platform,
+        "schema_version": 1, "work_package": "WP43", "git_head": git_head, "platform": sys.platform,
         "cpu_pinned": has_taskset, "wall_timeout_s": WALL_TIMEOUT,
         "par2_penalty_s": PAR2_PENALTY, "reps_per_cell": len(SEEDS),
         "total_trials": len(records), "summary": summary, "trials": records,

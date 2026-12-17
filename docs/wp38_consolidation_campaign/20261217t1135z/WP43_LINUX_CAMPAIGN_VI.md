@@ -1,7 +1,7 @@
 # WP43 — LINUX DEVELOPMENT CAMPAIGN REPORT (`cgra`)
 
 - **Môi trường:** GCP VM `cgra` (`c4-highcpu-8`, Linux x86_64, Python 3.10.12), ghim CPU (`taskset -c 0`), cách ly cgroup v2 từng trial (`systemd-run --user --scope`).
-- **Commit thực thi:** `8bb2ed2982473e49f6676580f3932145e7546edf`
+- **Commit thực thi:** `8bb2ed2982473e49f6676580f3932145e7546edf` (cả `wp43_linux_cgroup_proof.json` lẫn `300` trial WP43 đều được chạy trực tiếp trên VM `cgra` tại commit này trước khi thu hoạch và commit kết quả tại `6fcf31c37e628a5526deabd2822d6cac202fa919`).
 - **Cấu hình:** `12` workloads × `5` variants × `5` lần lặp = **`300` trials**, `wall_timeout = 12.0s`, `PAR-2 penalty = 24.0s`.
 - **Bằng chứng cách ly cgroup:** [wp43_linux_cgroup_proof.json](file:///Users/vuphuongpham/.gemini/antigravity/brain/5a196b19-505d-4b09-a5f1-5322b14cd93e/scratch/overnight-opt/docs/wp38_consolidation_campaign/20261217t1135z/wp43_linux_cgroup_proof.json) (`64 MiB` → `71,221,248 bytes`; `1 MiB` → `4,792,320 bytes`). Trong `300/300` trial WP43 (`isolated_cgroup_count = 60/60` mỗi variant), `157/299` bước chuyển giảm `cgroup_memory_peak_mib` (biên độ `11.65 MiB` – `82.53 MiB`).
 - **Trạng thái VM sau thu hoạch:** **`TERMINATED`**.

@@ -13,7 +13,7 @@
 1. **O6 Threshold Preservation** (`src/cgra_compact_o456.py`): Biểu diễn điều kiện ghi đè theo ngưỡng thời gian thay vì liệt kê từng cặp vị trí, bảo toàn tương đương logic với C3 gốc và cho phép streaming CNF.
 2. **Certified Fanout Lower Bound & Pure-Star Construction** (`src/cgra_direction_g_selective.py`): Với mọi nút nguồn $u$ có tập đích phân biệt $C(u)$, sức chứa tối đa trên một PE là $(|L(p)| + 1)\cdot \text{II} - 1$. `certified_fanout_lower_bound_v2` kết hợp bộ lọc phân tích, cache view đẳng cấu an toàn và fallback chính xác khi hết ngân sách matching (không bao giờ loại `II` khi chưa chứng minh).
 3. **Structural Twin Symmetry Breaking (`SB-Twin`)** (`src/cgra_symmetry_breaking.py`): Các nút có cùng $(N^-_{\text{dist}}, N^+_{\text{dist}})$ và cùng miền tọa độ hợp lệ được phá đối xứng bằng thứ tự từ điển (ladder/pairwise), bảo toàn tính khả thi `M_abstract` RA.
-4. **Quotient H3/H4 & Exact Automorphic SB (`Aut-SB`)** (`src/cgra_direction_h3_quotient.py`, `src/cgra_direction_h4_quotient.py`, `src/cgra_direction_aut_sb.py`): Đã chứng minh projection/lifting hai chiều cho nhóm twin cùng miền tọa độ và song ánh automorphism có kiểm chứng; đồng thời ghi nhận giới hạn mở rộng trên đồ thị 24 nút.
+4. **Quotient H3/H4 & Exact Automorphic SB (`Aut-SB`)** (`src/cgra_direction_h3_quotient.py`, `src/cgra_direction_h4_quotient.py`, `src/cgra_direction_aut_sb.py`): Đã triển khai và kiểm thử vi phân trên các ca nêu rõ (kèm lập luận soundness trong `M_abstract` cho nhóm twin cùng miền tọa độ và song ánh automorphism có kiểm chứng); chứng minh tổng quát đầy đủ còn thiếu, đồng thời ghi nhận giới hạn mở rộng trên đồ thị 24 nút.
 
 ## 3. Pseudocode thuật toán chính (`dir_g_lite_v2` / `dir_g_lite_v2_nostab`)
 ```text
@@ -35,7 +35,7 @@ Chi tiết đầy đủ tại [WP42_PRIOR_ART_NOVELTY_MATRIX_VI.md](file:///User
 
 ## 5. Bằng chứng Correctness, Ablation, Runtime/Memory & Negative Results
 - **Correctness:** `90/90` unit & differential tests pass (`tests/minimum_ii/test_mr_*.py`, `test_night_*.py`, `test_exp_wp02_a1_runner.py`); `100/100` WP32 witnesses (`R=0,1,2,4,10`, mesh/king/torus/directed) và `260/260` WP43 Linux witnesses hợp lệ qua validator độc lập (`0` invalid witness).
-- **Memory isolation (WP38 & WP43):** Sửa lỗi cgroup dùng chung của WP36; trên Linux `cgra`, `300/300` trial WP43 chạy trong `systemd-run --user --scope` riêng biệt với `157/299` bước chuyển giảm peak (`11.65`–`82.53 MiB`).
+- **Memory isolation (WP38 & WP43):** Sửa lỗi cgroup dùng chung của WP36; trên Linux `cgra` (chạy tại commit `8bb2ed2982473e49f6676580f3932145e7546edf` và thu hoạch về `6fcf31c37`), `300/300` trial WP43 chạy trong `systemd-run --user --scope` riêng biệt với `157/299` bước chuyển giảm peak (`11.65`–`82.53 MiB`).
 - **Ablation (WP41, 104 trials):** `dir_g_lite_v2_nostab` (`8/8`, PAR-2 `1.9553s`) > `o6_sb_twin` (`8/8`, `2.0136s`) > `o6_sb` (`8/8`, `2.0372s`) > `dir_g_bound_sbtwin` (`8/8`, `2.2044s`) > `dir_g_lite_v2` (`8/8`, `2.5077s`) > `dir_g_lite` (`8/8`, `2.8302s`) > `o6` (`5/8`, `7.4165s`).
 - **Linux Development Campaign (WP43, 300 trials, `taskset -c 0`):** `dir_g_lite_v2` (`55/60`, PAR-2 `3.06842s`, median `0.06420s`) và `dir_g_lite_v2_nostab` (`55/60`, PAR-2 `3.07214s`, median `0.06446s`) vượt `o6` (`40/60`, PAR-2 `8.80314s`) và rút ngắn `high_fanout-24` xuống `0.0426s`–`0.0429s` so với `1.1891s` của `o6_sb_twin` (~`27.7x`).
 - **Negative Results:**
