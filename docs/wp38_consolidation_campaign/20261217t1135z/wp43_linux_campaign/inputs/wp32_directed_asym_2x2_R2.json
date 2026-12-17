@@ -1,0 +1,71 @@
+{
+  "case_id": "wp32_directed_asym_2x2_R2",
+  "family": "WP32_directed_asymmetric",
+  "nodes": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "edges": [
+    [
+      0,
+      1,
+      0
+    ],
+    [
+      1,
+      2,
+      0
+    ],
+    [
+      2,
+      3,
+      0
+    ],
+    [
+      3,
+      4,
+      0
+    ],
+    [
+      4,
+      5,
+      0
+    ],
+    [
+      0,
+      3,
+      0
+    ],
+    [
+      5,
+      0,
+      1
+    ]
+  ],
+  "architecture": {
+    "name": "dir_asym_2x2",
+    "rows": 2,
+    "cols": 2,
+    "connections": {
+      "0": [
+        1,
+        2
+      ],
+      "1": [
+        2
+      ],
+      "2": [
+        3
+      ],
+      "3": [
+        0
+      ]
+    }
+  },
+  "model": "A1",
+  "register_count": 2
+}

@@ -1,0 +1,63 @@
+{
+  "canonical_topology_hash": "502b6b48d42e9582b19c1fb820a1dc19e5cae08f4728bd4d891fe5c8104deaf0",
+  "independent_minimum_ii_proof": null,
+  "independent_validation": true,
+  "independently_certified_minimum_ii": null,
+  "inner_time_seconds": 0.04927823999997827,
+  "minimum_ii": 4,
+  "python_tracemalloc_peak_bytes": 3490398,
+  "runtime_feature_trace": {
+    "c3_generators": {
+      "4": "custom_eager"
+    },
+    "cegar_cuts": 0,
+    "certified_lb_calls": 1,
+    "direction_f_sb": {
+      "enable_b2": false,
+      "enable_stab_sb": true,
+      "enable_twin_sb": true,
+      "twin_group_sizes": []
+    },
+    "direction_g_v2": {
+      "edge_density": 0.14285714285714285,
+      "fallback": null,
+      "fanout_lower_bound": 4,
+      "max_out_degree": 1,
+      "max_pe_degree": 4,
+      "primary_backend": "o6_sb_twin",
+      "pure_star": false,
+      "select_b2": false,
+      "stab_enabled": true,
+      "twin_group_sizes": []
+    },
+    "hall_checks": 1,
+    "hall_pruned_iis": [],
+    "hall_removed_literals": 0,
+    "policy_decisions": {
+      "4": "factorized_streaming"
+    },
+    "policy_override": "always_eager",
+    "ra_calls": 4,
+    "ra_cuts_g05": 3
+  },
+  "search_reason": null,
+  "search_status": "PROVEN_FEASIBLE",
+  "solver_config": {
+    "max_ii": 12,
+    "model": "A1",
+    "portfolio_trace": null,
+    "ra_timeout_seconds": 2.0,
+    "register_count": 0,
+    "temporal_budget_assignments": 4,
+    "temporal_budget_seconds": 2.0,
+    "variant": "dir_g_lite_v2"
+  },
+  "solver_reported_minimum_ii": 4,
+  "solver_seed_applied": false,
+  "unresolved_ii": null,
+  "validator_exit_code": 0,
+  "validator_stderr": "",
+  "validator_stdout": "{\"checked_edge_channels\": 9, \"checked_ir_producers\": 0, \"ii\": 4, \"status\": \"VALID_M_ABSTRACT_RA_WITNESS\"}\n",
+  "verified_feasible_ii": 4,
+  "witness_artifact": "/home/phamvuphuong2008/CGRA-Research/SAT-MapIt-Research/docs/wp38_consolidation_campaign/20261217t1135z/wp43_linux_campaign/trials/wp32_mesh_3x3_self_rec_R0__dir_g_lite_v2__r4/witness.json"
+}

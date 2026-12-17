@@ -1,0 +1,61 @@
+{
+  "canonical_topology_hash": "894a0e2cb5017ca3ebebc01487c3c65469ef418f4adddff6a747755b4e74a01c",
+  "independent_minimum_ii_proof": null,
+  "independent_validation": true,
+  "independently_certified_minimum_ii": null,
+  "inner_time_seconds": 3.939477588999978,
+  "minimum_ii": 9,
+  "python_tracemalloc_peak_bytes": 8151250,
+  "runtime_feature_trace": {
+    "c3_generators": {
+      "4": "custom_eager",
+      "5": "custom_eager",
+      "6": "custom_eager",
+      "7": "custom_eager",
+      "8": "custom_eager",
+      "9": "custom_eager"
+    },
+    "cegar_cuts": 0,
+    "certified_lb_calls": 1,
+    "direction_f_sb": {
+      "enable_b2": false,
+      "enable_stab_sb": false,
+      "enable_twin_sb": true,
+      "twin_group_sizes": []
+    },
+    "hall_checks": 6,
+    "hall_pruned_iis": [],
+    "hall_removed_literals": 0,
+    "policy_decisions": {
+      "4": "factorized_streaming",
+      "5": "factorized_streaming",
+      "6": "factorized_streaming",
+      "7": "factorized_streaming",
+      "8": "factorized_streaming",
+      "9": "factorized_streaming"
+    },
+    "policy_override": "always_eager",
+    "ra_calls": 1,
+    "ra_cuts_g05": 0
+  },
+  "search_reason": null,
+  "search_status": "PROVEN_FEASIBLE",
+  "solver_config": {
+    "max_ii": 12,
+    "model": "A1",
+    "portfolio_trace": null,
+    "ra_timeout_seconds": 2.0,
+    "register_count": 4,
+    "temporal_budget_assignments": 4,
+    "temporal_budget_seconds": 2.0,
+    "variant": "o6_sb_twin"
+  },
+  "solver_reported_minimum_ii": 9,
+  "solver_seed_applied": false,
+  "unresolved_ii": null,
+  "validator_exit_code": 0,
+  "validator_stderr": "",
+  "validator_stdout": "{\"checked_edge_channels\": 45, \"checked_ir_producers\": 12, \"ii\": 9, \"status\": \"VALID_M_ABSTRACT_RA_WITNESS\"}\n",
+  "verified_feasible_ii": 9,
+  "witness_artifact": "/home/phamvuphuong2008/CGRA-Research/SAT-MapIt-Research/docs/wp38_consolidation_campaign/20261217t1135z/wp43_linux_campaign/trials/scale_24__o6_sb_twin__r4/witness.json"
+}

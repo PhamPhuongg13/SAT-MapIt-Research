@@ -1,0 +1,122 @@
+{
+  "high": {
+    "schema_version": 2,
+    "commit_sha": "8bb2ed2982473e49f6676580f3932145e7546edf",
+    "dirty_worktree": false,
+    "input_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+    "command": [
+      "/home/phamvuphuong2008/CGRA-Research/environment/research/bin/python",
+      "-c",
+      "import json, time; buf=bytearray(64*1024*1024); buf[0::4096]=b\"x\"*len(buf[0::4096]); time.sleep(0.18); print(json.dumps({}))"
+    ],
+    "solver_versions": {
+      "worker_command": "python",
+      "python-sat": "1.9.dev27"
+    },
+    "dependency_versions": {
+      "python": "3.10.12",
+      "python-sat": "1.9.dev27",
+      "pytest": "9.2.0"
+    },
+    "host_info": {
+      "system": "Linux",
+      "release": "6.8.0-1077-gcp",
+      "machine": "x86_64",
+      "python": "3.10.12"
+    },
+    "architecture": "linux_proof",
+    "initiation_interval": null,
+    "minimum_ii": null,
+    "register_count": null,
+    "max_ii": null,
+    "solver_config": {},
+    "search_status": null,
+    "seed": null,
+    "solver_seed_applied": false,
+    "wall_time_seconds": 0.24556469099999845,
+    "inner_time_seconds": null,
+    "worker_sampled_rss_bytes": 76533760,
+    "worker_last_rss_bytes": 76533760,
+    "worker_peak_rss_bytes": 76533760,
+    "worker_vmhwm_bytes": 76533760,
+    "process_tree_peak_bytes": 76533760,
+    "python_alloc_peak_bytes": null,
+    "rss_sampling_interval_seconds": 0.05,
+    "cgroup_isolated": true,
+    "cgroup_path": "/user.slice/user-1002.slice/user@1002.service/app.slice/satmapit-trial-1259-e198f50125.scope",
+    "cgroup_identity": "satmapit-trial-1259-e198f50125.scope",
+    "cgroup_memory_max_bytes": "max",
+    "cgroup_worker_membership_verified": true,
+    "cgroup_peak_bytes": 71221248,
+    "cgroup_peak_timestamp_utc": "2026-12-17T11:57:56.027783+00:00",
+    "exit_status": 0,
+    "timeout_class": "none",
+    "timeout_reason": null,
+    "witness_artifact": null,
+    "witness_sha256": null,
+    "validator_exit_code": null,
+    "validator_output": null,
+    "independent_validation": null,
+    "stderr": ""
+  },
+  "low": {
+    "schema_version": 2,
+    "commit_sha": "8bb2ed2982473e49f6676580f3932145e7546edf",
+    "dirty_worktree": false,
+    "input_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+    "command": [
+      "/home/phamvuphuong2008/CGRA-Research/environment/research/bin/python",
+      "-c",
+      "import json, time; buf=bytearray(1*1024*1024); buf[0::4096]=b\"y\"*len(buf[0::4096]); time.sleep(0.18); print(json.dumps({}))"
+    ],
+    "solver_versions": {
+      "worker_command": "python",
+      "python-sat": "1.9.dev27"
+    },
+    "dependency_versions": {
+      "python": "3.10.12",
+      "python-sat": "1.9.dev27",
+      "pytest": "9.2.0"
+    },
+    "host_info": {
+      "system": "Linux",
+      "release": "6.8.0-1077-gcp",
+      "machine": "x86_64",
+      "python": "3.10.12"
+    },
+    "architecture": "linux_proof",
+    "initiation_interval": null,
+    "minimum_ii": null,
+    "register_count": null,
+    "max_ii": null,
+    "solver_config": {},
+    "search_status": null,
+    "seed": null,
+    "solver_seed_applied": false,
+    "wall_time_seconds": 0.213119571,
+    "inner_time_seconds": null,
+    "worker_sampled_rss_bytes": 10547200,
+    "worker_last_rss_bytes": 10547200,
+    "worker_peak_rss_bytes": 10547200,
+    "worker_vmhwm_bytes": 10547200,
+    "process_tree_peak_bytes": 10547200,
+    "python_alloc_peak_bytes": null,
+    "rss_sampling_interval_seconds": 0.05,
+    "cgroup_isolated": true,
+    "cgroup_path": "/user.slice/user-1002.slice/user@1002.service/app.slice/satmapit-trial-1259-c5f959115e.scope",
+    "cgroup_identity": "satmapit-trial-1259-c5f959115e.scope",
+    "cgroup_memory_max_bytes": "max",
+    "cgroup_worker_membership_verified": true,
+    "cgroup_peak_bytes": 4792320,
+    "cgroup_peak_timestamp_utc": "2026-12-17T11:57:56.233470+00:00",
+    "exit_status": 0,
+    "timeout_class": "none",
+    "timeout_reason": null,
+    "witness_artifact": null,
+    "witness_sha256": null,
+    "validator_exit_code": null,
+    "validator_output": null,
+    "independent_validation": null,
+    "stderr": ""
+  }
+}

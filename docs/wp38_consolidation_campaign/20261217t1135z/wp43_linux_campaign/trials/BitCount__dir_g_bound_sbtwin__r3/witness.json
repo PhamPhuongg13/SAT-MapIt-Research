@@ -1,0 +1,330 @@
+{
+  "absolute_time_mapping": {
+    "0": [
+      0,
+      0
+    ],
+    "1": [
+      1,
+      1
+    ],
+    "2": [
+      1,
+      2
+    ],
+    "3": [
+      12,
+      1
+    ],
+    "4": [
+      0,
+      2
+    ],
+    "5": [
+      0,
+      4
+    ]
+  },
+  "allocation": {
+    "allocation": {
+      "0": {
+        "0": 0,
+        "4": 1
+      }
+    },
+    "assignments": [
+      {
+        "edge": [
+          0,
+          4,
+          0
+        ],
+        "pe": 0,
+        "register": 0,
+        "type": "IR"
+      },
+      {
+        "edge": [
+          0,
+          3,
+          0
+        ],
+        "pe": 0,
+        "type": "OR"
+      },
+      {
+        "edge": [
+          1,
+          2,
+          0
+        ],
+        "pe": 1,
+        "type": "OR"
+      },
+      {
+        "edge": [
+          2,
+          1,
+          1
+        ],
+        "pe": 1,
+        "type": "OR"
+      },
+      {
+        "edge": [
+          3,
+          4,
+          0
+        ],
+        "pe": 12,
+        "type": "OR"
+      },
+      {
+        "edge": [
+          4,
+          5,
+          0
+        ],
+        "pe": 0,
+        "register": 1,
+        "type": "IR"
+      },
+      {
+        "edge": [
+          4,
+          0,
+          1
+        ],
+        "pe": 0,
+        "type": "OR"
+      }
+    ],
+    "failure_reason": null,
+    "graphs": {
+      "0": {
+        "0": [
+          4
+        ],
+        "4": [
+          0
+        ]
+      }
+    },
+    "live_ranges": {
+      "0": {
+        "0": [
+          0,
+          2
+        ],
+        "4": [
+          2,
+          4
+        ]
+      }
+    },
+    "model": "M_abstract",
+    "outregs": {
+      "0": 0,
+      "1": -1,
+      "2": -1,
+      "3": -1,
+      "4": 1,
+      "5": -1
+    },
+    "proven_feasible": true,
+    "proven_infeasible": false,
+    "status": "PROVEN_FEASIBLE",
+    "success": true
+  },
+  "folded_mapping": {
+    "0": [
+      0,
+      0,
+      1
+    ],
+    "1": [
+      1,
+      1,
+      1
+    ],
+    "2": [
+      1,
+      2,
+      1
+    ],
+    "3": [
+      12,
+      1,
+      1
+    ],
+    "4": [
+      0,
+      2,
+      1
+    ],
+    "5": [
+      0,
+      1,
+      0
+    ]
+  },
+  "horizon": 6,
+  "ii": 3,
+  "metadata": {
+    "model": "A1",
+    "seed": 20261219,
+    "solver_status": "PROVEN_FEASIBLE",
+    "variant": "dir_g_bound_sbtwin"
+  },
+  "original_horizon": 6,
+  "placements": [
+    {
+      "cycle": 0,
+      "node": 0,
+      "pe": 0,
+      "time": 0
+    },
+    {
+      "cycle": 1,
+      "node": 1,
+      "pe": 1,
+      "time": 1
+    },
+    {
+      "cycle": 2,
+      "node": 2,
+      "pe": 1,
+      "time": 2
+    },
+    {
+      "cycle": 1,
+      "node": 3,
+      "pe": 12,
+      "time": 1
+    },
+    {
+      "cycle": 2,
+      "node": 4,
+      "pe": 0,
+      "time": 2
+    },
+    {
+      "cycle": 1,
+      "node": 5,
+      "pe": 0,
+      "time": 4
+    }
+  ],
+  "register_allocation": {
+    "allocation": {
+      "0": {
+        "0": 0,
+        "4": 1
+      }
+    },
+    "assignments": [
+      {
+        "edge": [
+          0,
+          4,
+          0
+        ],
+        "pe": 0,
+        "register": 0,
+        "type": "IR"
+      },
+      {
+        "edge": [
+          0,
+          3,
+          0
+        ],
+        "pe": 0,
+        "type": "OR"
+      },
+      {
+        "edge": [
+          1,
+          2,
+          0
+        ],
+        "pe": 1,
+        "type": "OR"
+      },
+      {
+        "edge": [
+          2,
+          1,
+          1
+        ],
+        "pe": 1,
+        "type": "OR"
+      },
+      {
+        "edge": [
+          3,
+          4,
+          0
+        ],
+        "pe": 12,
+        "type": "OR"
+      },
+      {
+        "edge": [
+          4,
+          5,
+          0
+        ],
+        "pe": 0,
+        "register": 1,
+        "type": "IR"
+      },
+      {
+        "edge": [
+          4,
+          0,
+          1
+        ],
+        "pe": 0,
+        "type": "OR"
+      }
+    ],
+    "failure_reason": null,
+    "graphs": {
+      "0": {
+        "0": [
+          4
+        ],
+        "4": [
+          0
+        ]
+      }
+    },
+    "live_ranges": {
+      "0": {
+        "0": [
+          0,
+          2
+        ],
+        "4": [
+          2,
+          4
+        ]
+      }
+    },
+    "model": "M_abstract",
+    "outregs": {
+      "0": 0,
+      "1": -1,
+      "2": -1,
+      "3": -1,
+      "4": 1,
+      "5": -1
+    },
+    "proven_feasible": true,
+    "proven_infeasible": false,
+    "status": "PROVEN_FEASIBLE",
+    "success": true
+  },
+  "register_count": 4
+}
