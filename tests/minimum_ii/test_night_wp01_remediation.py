@@ -172,7 +172,7 @@ def test_worker_separates_verified_feasible_ii_from_minimum_claim(monkeypatch, t
     })
     monkeypatch.setattr(runner, "_allocation_witness", lambda allocation: None)
     monkeypatch.setattr(runner.subprocess, "run", lambda *a, **k: SimpleNamespace(
-        returncode=0, stdout='{"status":"VALID_PRE_RA_WITNESS"}\n', stderr=""))
+        returncode=0, stdout='{"status":"VALID_PRE_RA_WITNESS","ii":2}\n', stderr=""))
     args = SimpleNamespace(input_json=tmp_path / "in.json", output_dir=tmp_path / "out",
                            model="A0", register_count=4, max_ii=3, ra_timeout=1,
                            temporal_budget_assignments=1, temporal_budget_seconds=1,
