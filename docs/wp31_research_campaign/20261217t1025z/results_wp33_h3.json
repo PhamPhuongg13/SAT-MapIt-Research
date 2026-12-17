@@ -1,0 +1,89 @@
+{
+  "schema_version": 1,
+  "commit_base": "1c8847ed38b2059611b0c338781f25728b5ee78a",
+  "method": "Matched fixed-II sparse domains, 4-node star, 2-PE bidirectional link, II=3; raw CNF build and one SAT solve; tracemalloc peak; H3 performs exact lazy C3/RA validation after lift.",
+  "instance": {
+    "nodes": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "edges": [
+      [
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        2,
+        0
+      ],
+      [
+        0,
+        3,
+        0
+      ]
+    ],
+    "pe_count": 2,
+    "ii": 3,
+    "twin_groups": [
+      [
+        1,
+        2,
+        3
+      ]
+    ]
+  },
+  "results": [
+    {
+      "variant": "o6_sb_twin_ladder",
+      "primary_vars": 20,
+      "auxiliary_vars": 26,
+      "clauses": 193,
+      "literal_occurrences": 434,
+      "cnf_generation_seconds": 0.000887917005456984,
+      "solve_seconds": 0.0011322920327074826,
+      "peak_ram_bytes": 27976,
+      "sat": true,
+      "encoding": "full C1/C2/C3"
+    },
+    {
+      "variant": "pairwise",
+      "primary_vars": 20,
+      "auxiliary_vars": 18,
+      "clauses": 207,
+      "literal_occurrences": 462,
+      "cnf_generation_seconds": 0.0007198750390671194,
+      "solve_seconds": 9.816698729991913e-05,
+      "peak_ram_bytes": 23360,
+      "sat": true,
+      "encoding": "full C1/C2/C3"
+    },
+    {
+      "variant": "o6_h2_anon",
+      "primary_vars": 20,
+      "auxiliary_vars": 24,
+      "clauses": 183,
+      "literal_occurrences": 432,
+      "cnf_generation_seconds": 0.000574790989048779,
+      "solve_seconds": 0.00012058299034833908,
+      "peak_ram_bytes": 21064,
+      "sat": true,
+      "encoding": "full C1/C2/C3"
+    },
+    {
+      "variant": "o6_h3_quotient",
+      "primary_vars": 8,
+      "auxiliary_vars": 18,
+      "clauses": 40,
+      "literal_occurrences": 92,
+      "cnf_generation_seconds": 0.0003022089949809015,
+      "solve_seconds": 8.691701805219054e-05,
+      "peak_ram_bytes": 5027,
+      "sat": true,
+      "encoding": "C1/C2 core; C3 and M_abstract exact lazy validation"
+    }
+  ]
+}
