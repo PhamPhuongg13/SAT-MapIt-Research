@@ -1,0 +1,68 @@
+{
+  "case_id": "famB_tiny_twin_chains_6",
+  "family": "B_symmetry",
+  "size_tier": "tiny",
+  "nodes": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "edges": [
+    [
+      0,
+      1,
+      0
+    ],
+    [
+      1,
+      2,
+      0
+    ],
+    [
+      0,
+      3,
+      0
+    ],
+    [
+      3,
+      4,
+      0
+    ],
+    [
+      2,
+      5,
+      0
+    ],
+    [
+      4,
+      5,
+      0
+    ]
+  ],
+  "architecture": {
+    "name": "2x2_torus",
+    "connections": {
+      "0": [
+        1,
+        2
+      ],
+      "1": [
+        0,
+        3
+      ],
+      "2": [
+        0,
+        3
+      ],
+      "3": [
+        1,
+        2
+      ]
+    }
+  },
+  "model": "A1",
+  "register_count": 2
+}

@@ -1,0 +1,63 @@
+{
+  "case_id": "famA_tiny_pure_star_6",
+  "family": "A_fanout",
+  "size_tier": "tiny",
+  "nodes": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "edges": [
+    [
+      0,
+      1,
+      0
+    ],
+    [
+      0,
+      2,
+      0
+    ],
+    [
+      0,
+      3,
+      0
+    ],
+    [
+      0,
+      4,
+      0
+    ],
+    [
+      0,
+      5,
+      0
+    ]
+  ],
+  "architecture": {
+    "name": "2x2_torus",
+    "connections": {
+      "0": [
+        1,
+        2
+      ],
+      "1": [
+        0,
+        3
+      ],
+      "2": [
+        0,
+        3
+      ],
+      "3": [
+        1,
+        2
+      ]
+    }
+  },
+  "model": "A1",
+  "register_count": 2
+}
