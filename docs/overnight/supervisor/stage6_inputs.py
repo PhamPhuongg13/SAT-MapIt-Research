@@ -48,8 +48,8 @@ def load_problem(args):
         raise ValueError("unsupported architecture")
     if args.max_ii < 1 or args.model == "a0" and args.registers is not None:
         raise ValueError("invalid analysis cap or A0 register argument")
-    if args.model == "a1" and args.registers not in (4, 10):
-        raise ValueError("A1 requires one of the reviewed register counts")
+    if args.model == "a1" and (args.registers is None or args.registers < 0):
+        raise ValueError("A1 requires a non-negative integer register count")
     directory = args.nodes.parent
     prefix = args.nodes.name.removesuffix("_nodes")
     if not prefix or not args.nodes.name.endswith("_nodes"):

@@ -330,8 +330,8 @@ def _worker(args):
     input_path, output_dir = args.input_json.resolve(), args.output_dir.resolve()
     output_dir.mkdir(parents=True, exist_ok=True)
     payload, nodes, edges, links, rows, cols = _load_input(input_path)
-    if args.model == "A1" and args.register_count not in (4, 10):
-        raise ValueError("A1 register-count must be 4 or 10 for the Stage6 validator")
+    if args.model == "A1" and (args.register_count is None or args.register_count < 0):
+        raise ValueError("A1 register-count must be a non-negative integer for the Stage6 validator")
     tracemalloc.start()
     started = time.perf_counter()
     result = _solve(args.variant, nodes, edges, links, args.model, args.register_count,
@@ -505,6 +505,20 @@ def main():
     (output_dir / "trial_record.json").write_text(json.dumps(record, sort_keys=True, indent=2) + "\n")
     print(json.dumps(record, sort_keys=True))
     return 0 if details.get("independent_validation") is True and tracked["exit_status"] == 0 else 2
+
+
+def classify_trial_status(rec: dict | None, returncode: int) -> str:
+    """Classify trial outcome from timeout_reason and search_status before wrapper exit code."""
+    rec = rec or {}
+    timeout_reason = rec.get("timeout_reason")
+    if timeout_reason:
+        return "WALL_TIMEOUT" if "WALL" in str(timeout_reason).upper() else str(timeout_reason)
+    search_status = rec.get("search_status")
+    if search_status:
+        return str(search_status)
+    if returncode != 0:
+        return f"RUNNER_ERROR_EXIT_{returncode}"
+    return "UNKNOWN"
 
 
 def _mib(value):

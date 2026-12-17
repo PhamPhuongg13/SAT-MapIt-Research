@@ -15,6 +15,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
 from scripts.run_bt_wp06_benchmark import author_kernel
+from src.cgra_a1_official_runner import classify_trial_status
 
 CAMP = ROOT / "docs/wp26_remediation_campaign/20261217t0932z"
 OUT_ROOT = CAMP / "wp29_generalization"
@@ -128,7 +129,7 @@ def main():
             wall = round(time.monotonic() - t0, 4)
             rf = tdir / "trial_record.json"
             rec = json.loads(rf.read_text()) if rf.exists() else {}
-            status = rec.get("search_status") or (f"RUNNER_ERROR_EXIT_{p.returncode}" if p.returncode != 0 else "UNKNOWN")
+            status = classify_trial_status(rec, p.returncode)
             records.append({
                 "case": c["case_id"],
                 "family": c["family"],
@@ -151,6 +152,9 @@ def main():
                 "outer_wall_s": wall,
                 "inner_time_seconds": rec.get("inner_time_seconds"),
                 "exit_code": p.returncode,
+                "timeout_reason": rec.get("timeout_reason"),
+                "stdout": p.stdout,
+                "stderr": p.stderr,
             })
         except subprocess.TimeoutExpired:
             records.append({

@@ -1,0 +1,1012 @@
+{
+  "source_results": "docs/wp26_remediation_campaign/20261217t0932z/results_wp29_generalization.json",
+  "total_trials": 100,
+  "counts": {
+    "PROVEN_FEASIBLE": 56,
+    "UNSUPPORTED_REGISTER_ERROR": 28,
+    "WALL_TIMEOUT": 8,
+    "SEARCH_LIMIT_REACHED": 8
+  },
+  "trials": [
+    {
+      "case": "famA_small_multi_hub_14",
+      "variant": "o6_h2_anon",
+      "registers": 4,
+      "old_status": "PROVEN_FEASIBLE",
+      "reclassified_status": "PROVEN_FEASIBLE",
+      "timeout_reason": null,
+      "search_status": "PROVEN_FEASIBLE",
+      "exit_code": 0
+    },
+    {
+      "case": "GSM",
+      "variant": "o6_sb_twin",
+      "registers": 4,
+      "old_status": "PROVEN_FEASIBLE",
+      "reclassified_status": "PROVEN_FEASIBLE",
+      "timeout_reason": null,
+      "search_status": "PROVEN_FEASIBLE",
+      "exit_code": 0
+    },
+    {
+      "case": "SHA1",
+      "variant": "dir_g_lite",
+      "registers": 4,
+      "old_status": "PROVEN_FEASIBLE",
+      "reclassified_status": "PROVEN_FEASIBLE",
+      "timeout_reason": null,
+      "search_status": "PROVEN_FEASIBLE",
+      "exit_code": 0
+    },
+    {
+      "case": "famB_tiny_twin_chains_6",
+      "variant": "dir_g_lite",
+      "registers": 2,
+      "old_status": "RUNNER_ERROR_EXIT_2",
+      "reclassified_status": "UNSUPPORTED_REGISTER_ERROR",
+      "timeout_reason": null,
+      "search_status": null,
+      "exit_code": 2
+    },
+    {
+      "case": "famD_small_reg_pressure_12",
+      "variant": "dir_g_lite",
+      "registers": 1,
+      "old_status": "RUNNER_ERROR_EXIT_2",
+      "reclassified_status": "UNSUPPORTED_REGISTER_ERROR",
+      "timeout_reason": null,
+      "search_status": null,
+      "exit_code": 2
+    },
+    {
+      "case": "GSM",
+      "variant": "o6_h2_anon",
+      "registers": 4,
+      "old_status": "PROVEN_FEASIBLE",
+      "reclassified_status": "PROVEN_FEASIBLE",
+      "timeout_reason": null,
+      "search_status": "PROVEN_FEASIBLE",
+      "exit_code": 0
+    },
+    {
+      "case": "SHA2",
+      "variant": "o6",
+      "registers": 4,
+      "old_status": "PROVEN_FEASIBLE",
+      "reclassified_status": "PROVEN_FEASIBLE",
+      "timeout_reason": null,
+      "search_status": "PROVEN_FEASIBLE",
+      "exit_code": 0
+    },
+    {
+      "case": "BitCount",
+      "variant": "dir_g_lite",
+      "registers": 4,
+      "old_status": "PROVEN_FEASIBLE",
+      "reclassified_status": "PROVEN_FEASIBLE",
+      "timeout_reason": null,
+      "search_status": "PROVEN_FEASIBLE",
+      "exit_code": 0
+    },
+    {
+      "case": "famB_med_asym_arch_24",
+      "variant": "o6",
+      "registers": 4,
+      "old_status": "PROVEN_FEASIBLE",
+      "reclassified_status": "PROVEN_FEASIBLE",
+      "timeout_reason": null,
+      "search_status": "PROVEN_FEASIBLE",
+      "exit_code": 0
+    },
+    {
+      "case": "famB_tiny_twin_chains_6",
+      "variant": "o6_h2_anon",
+      "registers": 2,
+      "old_status": "RUNNER_ERROR_EXIT_2",
+      "reclassified_status": "UNSUPPORTED_REGISTER_ERROR",
+      "timeout_reason": null,
+      "search_status": null,
+      "exit_code": 2
+    },
+    {
+      "case": "wp29_connected_near_star_24",
+      "variant": "o6_h2_anon",
+      "registers": 4,
+      "old_status": "RUNNER_ERROR_EXIT_2",
+      "reclassified_status": "WALL_TIMEOUT",
+      "timeout_reason": "wall_timeout",
+      "search_status": null,
+      "exit_code": 2
+    },
+    {
+      "case": "famD_small_reg_pressure_12",
+      "variant": "o6",
+      "registers": 1,
+      "old_status": "RUNNER_ERROR_EXIT_2",
+      "reclassified_status": "UNSUPPORTED_REGISTER_ERROR",
+      "timeout_reason": null,
+      "search_status": null,
+      "exit_code": 2
+    },
+    {
+      "case": "famD_med_dense_scc_24",
+      "variant": "o6",
+      "registers": 4,
+      "old_status": "SEARCH_LIMIT_REACHED",
+      "reclassified_status": "SEARCH_LIMIT_REACHED",
+      "timeout_reason": null,
+      "search_status": "SEARCH_LIMIT_REACHED",
+      "exit_code": 2
+    },
+    {
+      "case": "famA_med_shared_consumer_24",
+      "variant": "o6_sb_twin",
+      "registers": 4,
+      "old_status": "PROVEN_FEASIBLE",
+      "reclassified_status": "PROVEN_FEASIBLE",
+      "timeout_reason": null,
+      "search_status": "PROVEN_FEASIBLE",
+      "exit_code": 0
+    },
+    {
+      "case": "famD_small_reg_pressure_12",
+      "variant": "o6_h2_anon",
+      "registers": 1,
+      "old_status": "RUNNER_ERROR_EXIT_2",
+      "reclassified_status": "UNSUPPORTED_REGISTER_ERROR",
+      "timeout_reason": null,
+      "search_status": null,
+      "exit_code": 2
+    },
+    {
+      "case": "famB_med_king_twins_28",
+      "variant": "dir_g_lite",
+      "registers": 4,
+      "old_status": "PROVEN_FEASIBLE",
+      "reclassified_status": "PROVEN_FEASIBLE",
+      "timeout_reason": null,
+      "search_status": "PROVEN_FEASIBLE",
+      "exit_code": 0
+    },
+    {
+      "case": "BitCount",
+      "variant": "o6_h2_anon",
+      "registers": 4,
+      "old_status": "PROVEN_FEASIBLE",
+      "reclassified_status": "PROVEN_FEASIBLE",
+      "timeout_reason": null,
+      "search_status": "PROVEN_FEASIBLE",
+      "exit_code": 0
+    },
+    {
+      "case": "GSM",
+      "variant": "dir_g_lite",
+      "registers": 4,
+      "old_status": "PROVEN_FEASIBLE",
+      "reclassified_status": "PROVEN_FEASIBLE",
+      "timeout_reason": null,
+      "search_status": "PROVEN_FEASIBLE",
+      "exit_code": 0
+    },
+    {
+      "case": "famD_tiny_cycle_self_4",
+      "variant": "o6_h2_anon",
+      "registers": 1,
+      "old_status": "RUNNER_ERROR_EXIT_2",
+      "reclassified_status": "UNSUPPORTED_REGISTER_ERROR",
+      "timeout_reason": null,
+      "search_status": null,
+      "exit_code": 2
+    },
+    {
+      "case": "ReverseBits",
+      "variant": "o6_sb_twin",
+      "registers": 4,
+      "old_status": "PROVEN_FEASIBLE",
+      "reclassified_status": "PROVEN_FEASIBLE",
+      "timeout_reason": null,
+      "search_status": "PROVEN_FEASIBLE",
+      "exit_code": 0
+    },
+    {
+      "case": "famB_small_het_twins_16",
+      "variant": "o6",
+      "registers": 4,
+      "old_status": "PROVEN_FEASIBLE",
+      "reclassified_status": "PROVEN_FEASIBLE",
+      "timeout_reason": null,
+      "search_status": "PROVEN_FEASIBLE",
+      "exit_code": 0
+    },
+    {
+      "case": "SHA1",
+      "variant": "o6",
+      "registers": 4,
+      "old_status": "PROVEN_FEASIBLE",
+      "reclassified_status": "PROVEN_FEASIBLE",
+      "timeout_reason": null,
+      "search_status": "PROVEN_FEASIBLE",
+      "exit_code": 0
+    },
+    {
+      "case": "famC_small_random_nontwin_16",
+      "variant": "o6",
+      "registers": 4,
+      "old_status": "SEARCH_LIMIT_REACHED",
+      "reclassified_status": "SEARCH_LIMIT_REACHED",
+      "timeout_reason": null,
+      "search_status": "SEARCH_LIMIT_REACHED",
+      "exit_code": 2
+    },
+    {
+      "case": "famD_med_recurrence_20",
+      "variant": "dir_g_lite",
+      "registers": 4,
+      "old_status": "PROVEN_FEASIBLE",
+      "reclassified_status": "PROVEN_FEASIBLE",
+      "timeout_reason": null,
+      "search_status": "PROVEN_FEASIBLE",
+      "exit_code": 0
+    },
+    {
+      "case": "famA_tiny_pure_star_6",
+      "variant": "o6_sb_twin",
+      "registers": 2,
+      "old_status": "RUNNER_ERROR_EXIT_2",
+      "reclassified_status": "UNSUPPORTED_REGISTER_ERROR",
+      "timeout_reason": null,
+      "search_status": null,
+      "exit_code": 2
+    },
+    {
+      "case": "famB_tiny_twin_chains_6",
+      "variant": "o6_sb_twin",
+      "registers": 2,
+      "old_status": "RUNNER_ERROR_EXIT_2",
+      "reclassified_status": "UNSUPPORTED_REGISTER_ERROR",
+      "timeout_reason": null,
+      "search_status": null,
+      "exit_code": 2
+    },
+    {
+      "case": "SHA2",
+      "variant": "o6_h2_anon",
+      "registers": 4,
+      "old_status": "PROVEN_FEASIBLE",
+      "reclassified_status": "PROVEN_FEASIBLE",
+      "timeout_reason": null,
+      "search_status": "PROVEN_FEASIBLE",
+      "exit_code": 0
+    },
+    {
+      "case": "famB_med_asym_arch_24",
+      "variant": "o6_sb_twin",
+      "registers": 4,
+      "old_status": "PROVEN_FEASIBLE",
+      "reclassified_status": "PROVEN_FEASIBLE",
+      "timeout_reason": null,
+      "search_status": "PROVEN_FEASIBLE",
+      "exit_code": 0
+    },
+    {
+      "case": "famA_med_shared_consumer_24",
+      "variant": "o6_h2_anon",
+      "registers": 4,
+      "old_status": "RUNNER_ERROR_EXIT_2",
+      "reclassified_status": "WALL_TIMEOUT",
+      "timeout_reason": "wall_timeout",
+      "search_status": null,
+      "exit_code": 2
+    },
+    {
+      "case": "famA_large_multi_hub_64",
+      "variant": "o6_h2_anon",
+      "registers": 4,
+      "old_status": "RUNNER_ERROR_EXIT_2",
+      "reclassified_status": "WALL_TIMEOUT",
+      "timeout_reason": "wall_timeout",
+      "search_status": null,
+      "exit_code": 2
+    },
+    {
+      "case": "famC_tiny_near_twin_diff_edge_5",
+      "variant": "o6_sb_twin",
+      "registers": 2,
+      "old_status": "RUNNER_ERROR_EXIT_2",
+      "reclassified_status": "UNSUPPORTED_REGISTER_ERROR",
+      "timeout_reason": null,
+      "search_status": null,
+      "exit_code": 2
+    },
+    {
+      "case": "SHA2",
+      "variant": "o6_sb_twin",
+      "registers": 4,
+      "old_status": "PROVEN_FEASIBLE",
+      "reclassified_status": "PROVEN_FEASIBLE",
+      "timeout_reason": null,
+      "search_status": "PROVEN_FEASIBLE",
+      "exit_code": 0
+    },
+    {
+      "case": "famB_tiny_twin_chains_6",
+      "variant": "o6",
+      "registers": 2,
+      "old_status": "RUNNER_ERROR_EXIT_2",
+      "reclassified_status": "UNSUPPORTED_REGISTER_ERROR",
+      "timeout_reason": null,
+      "search_status": null,
+      "exit_code": 2
+    },
+    {
+      "case": "StringSearch",
+      "variant": "dir_g_lite",
+      "registers": 4,
+      "old_status": "PROVEN_FEASIBLE",
+      "reclassified_status": "PROVEN_FEASIBLE",
+      "timeout_reason": null,
+      "search_status": "PROVEN_FEASIBLE",
+      "exit_code": 0
+    },
+    {
+      "case": "famD_med_recurrence_20",
+      "variant": "o6",
+      "registers": 4,
+      "old_status": "PROVEN_FEASIBLE",
+      "reclassified_status": "PROVEN_FEASIBLE",
+      "timeout_reason": null,
+      "search_status": "PROVEN_FEASIBLE",
+      "exit_code": 0
+    },
+    {
+      "case": "famA_tiny_pure_star_6_A0",
+      "variant": "dir_g_lite",
+      "registers": 0,
+      "old_status": "PROVEN_FEASIBLE",
+      "reclassified_status": "PROVEN_FEASIBLE",
+      "timeout_reason": null,
+      "search_status": "PROVEN_FEASIBLE",
+      "exit_code": 0
+    },
+    {
+      "case": "wp29_connected_near_star_24",
+      "variant": "o6_sb_twin",
+      "registers": 4,
+      "old_status": "PROVEN_FEASIBLE",
+      "reclassified_status": "PROVEN_FEASIBLE",
+      "timeout_reason": null,
+      "search_status": "PROVEN_FEASIBLE",
+      "exit_code": 0
+    },
+    {
+      "case": "famA_tiny_pure_star_6",
+      "variant": "dir_g_lite",
+      "registers": 2,
+      "old_status": "RUNNER_ERROR_EXIT_2",
+      "reclassified_status": "UNSUPPORTED_REGISTER_ERROR",
+      "timeout_reason": null,
+      "search_status": null,
+      "exit_code": 2
+    },
+    {
+      "case": "famC_tiny_near_twin_diff_dist_5",
+      "variant": "o6_sb_twin",
+      "registers": 0,
+      "old_status": "PROVEN_FEASIBLE",
+      "reclassified_status": "PROVEN_FEASIBLE",
+      "timeout_reason": null,
+      "search_status": "PROVEN_FEASIBLE",
+      "exit_code": 0
+    },
+    {
+      "case": "famC_tiny_near_twin_diff_dist_5",
+      "variant": "o6_h2_anon",
+      "registers": 0,
+      "old_status": "PROVEN_FEASIBLE",
+      "reclassified_status": "PROVEN_FEASIBLE",
+      "timeout_reason": null,
+      "search_status": "PROVEN_FEASIBLE",
+      "exit_code": 0
+    },
+    {
+      "case": "famC_small_random_nontwin_16",
+      "variant": "o6_h2_anon",
+      "registers": 4,
+      "old_status": "SEARCH_LIMIT_REACHED",
+      "reclassified_status": "SEARCH_LIMIT_REACHED",
+      "timeout_reason": null,
+      "search_status": "SEARCH_LIMIT_REACHED",
+      "exit_code": 2
+    },
+    {
+      "case": "famD_med_recurrence_20",
+      "variant": "o6_h2_anon",
+      "registers": 4,
+      "old_status": "PROVEN_FEASIBLE",
+      "reclassified_status": "PROVEN_FEASIBLE",
+      "timeout_reason": null,
+      "search_status": "PROVEN_FEASIBLE",
+      "exit_code": 0
+    },
+    {
+      "case": "famD_med_dense_scc_24",
+      "variant": "o6_sb_twin",
+      "registers": 4,
+      "old_status": "SEARCH_LIMIT_REACHED",
+      "reclassified_status": "SEARCH_LIMIT_REACHED",
+      "timeout_reason": null,
+      "search_status": "SEARCH_LIMIT_REACHED",
+      "exit_code": 2
+    },
+    {
+      "case": "famB_med_king_twins_28",
+      "variant": "o6_h2_anon",
+      "registers": 4,
+      "old_status": "PROVEN_FEASIBLE",
+      "reclassified_status": "PROVEN_FEASIBLE",
+      "timeout_reason": null,
+      "search_status": "PROVEN_FEASIBLE",
+      "exit_code": 0
+    },
+    {
+      "case": "famA_tiny_pure_star_6",
+      "variant": "o6_h2_anon",
+      "registers": 2,
+      "old_status": "RUNNER_ERROR_EXIT_2",
+      "reclassified_status": "UNSUPPORTED_REGISTER_ERROR",
+      "timeout_reason": null,
+      "search_status": null,
+      "exit_code": 2
+    },
+    {
+      "case": "famA_tiny_pure_star_6_R1",
+      "variant": "o6_h2_anon",
+      "registers": 1,
+      "old_status": "RUNNER_ERROR_EXIT_2",
+      "reclassified_status": "UNSUPPORTED_REGISTER_ERROR",
+      "timeout_reason": null,
+      "search_status": null,
+      "exit_code": 2
+    },
+    {
+      "case": "famA_tiny_pure_star_6_A0",
+      "variant": "o6_h2_anon",
+      "registers": 0,
+      "old_status": "PROVEN_FEASIBLE",
+      "reclassified_status": "PROVEN_FEASIBLE",
+      "timeout_reason": null,
+      "search_status": "PROVEN_FEASIBLE",
+      "exit_code": 0
+    },
+    {
+      "case": "famA_tiny_pure_star_6_R1",
+      "variant": "o6_sb_twin",
+      "registers": 1,
+      "old_status": "RUNNER_ERROR_EXIT_2",
+      "reclassified_status": "UNSUPPORTED_REGISTER_ERROR",
+      "timeout_reason": null,
+      "search_status": null,
+      "exit_code": 2
+    },
+    {
+      "case": "famD_med_dense_scc_24",
+      "variant": "dir_g_lite",
+      "registers": 4,
+      "old_status": "SEARCH_LIMIT_REACHED",
+      "reclassified_status": "SEARCH_LIMIT_REACHED",
+      "timeout_reason": null,
+      "search_status": "SEARCH_LIMIT_REACHED",
+      "exit_code": 2
+    },
+    {
+      "case": "ReverseBits",
+      "variant": "dir_g_lite",
+      "registers": 4,
+      "old_status": "PROVEN_FEASIBLE",
+      "reclassified_status": "PROVEN_FEASIBLE",
+      "timeout_reason": null,
+      "search_status": "PROVEN_FEASIBLE",
+      "exit_code": 0
+    },
+    {
+      "case": "famB_small_het_twins_16",
+      "variant": "o6_sb_twin",
+      "registers": 4,
+      "old_status": "PROVEN_FEASIBLE",
+      "reclassified_status": "PROVEN_FEASIBLE",
+      "timeout_reason": null,
+      "search_status": "PROVEN_FEASIBLE",
+      "exit_code": 0
+    },
+    {
+      "case": "famC_tiny_relabeled_star_6",
+      "variant": "dir_g_lite",
+      "registers": 2,
+      "old_status": "RUNNER_ERROR_EXIT_2",
+      "reclassified_status": "UNSUPPORTED_REGISTER_ERROR",
+      "timeout_reason": null,
+      "search_status": null,
+      "exit_code": 2
+    },
+    {
+      "case": "famC_tiny_near_twin_diff_edge_5",
+      "variant": "o6_h2_anon",
+      "registers": 2,
+      "old_status": "RUNNER_ERROR_EXIT_2",
+      "reclassified_status": "UNSUPPORTED_REGISTER_ERROR",
+      "timeout_reason": null,
+      "search_status": null,
+      "exit_code": 2
+    },
+    {
+      "case": "SHA2",
+      "variant": "dir_g_lite",
+      "registers": 4,
+      "old_status": "PROVEN_FEASIBLE",
+      "reclassified_status": "PROVEN_FEASIBLE",
+      "timeout_reason": null,
+      "search_status": "PROVEN_FEASIBLE",
+      "exit_code": 0
+    },
+    {
+      "case": "famD_small_reg_pressure_12",
+      "variant": "o6_sb_twin",
+      "registers": 1,
+      "old_status": "RUNNER_ERROR_EXIT_2",
+      "reclassified_status": "UNSUPPORTED_REGISTER_ERROR",
+      "timeout_reason": null,
+      "search_status": null,
+      "exit_code": 2
+    },
+    {
+      "case": "ReverseBits",
+      "variant": "o6_h2_anon",
+      "registers": 4,
+      "old_status": "PROVEN_FEASIBLE",
+      "reclassified_status": "PROVEN_FEASIBLE",
+      "timeout_reason": null,
+      "search_status": "PROVEN_FEASIBLE",
+      "exit_code": 0
+    },
+    {
+      "case": "StringSearch",
+      "variant": "o6_sb_twin",
+      "registers": 4,
+      "old_status": "PROVEN_FEASIBLE",
+      "reclassified_status": "PROVEN_FEASIBLE",
+      "timeout_reason": null,
+      "search_status": "PROVEN_FEASIBLE",
+      "exit_code": 0
+    },
+    {
+      "case": "famC_tiny_relabeled_star_6",
+      "variant": "o6_sb_twin",
+      "registers": 2,
+      "old_status": "RUNNER_ERROR_EXIT_2",
+      "reclassified_status": "UNSUPPORTED_REGISTER_ERROR",
+      "timeout_reason": null,
+      "search_status": null,
+      "exit_code": 2
+    },
+    {
+      "case": "SHA1",
+      "variant": "o6_sb_twin",
+      "registers": 4,
+      "old_status": "PROVEN_FEASIBLE",
+      "reclassified_status": "PROVEN_FEASIBLE",
+      "timeout_reason": null,
+      "search_status": "PROVEN_FEASIBLE",
+      "exit_code": 0
+    },
+    {
+      "case": "famA_tiny_pure_star_6_R1",
+      "variant": "dir_g_lite",
+      "registers": 1,
+      "old_status": "RUNNER_ERROR_EXIT_2",
+      "reclassified_status": "UNSUPPORTED_REGISTER_ERROR",
+      "timeout_reason": null,
+      "search_status": null,
+      "exit_code": 2
+    },
+    {
+      "case": "BitCount",
+      "variant": "o6",
+      "registers": 4,
+      "old_status": "PROVEN_FEASIBLE",
+      "reclassified_status": "PROVEN_FEASIBLE",
+      "timeout_reason": null,
+      "search_status": "PROVEN_FEASIBLE",
+      "exit_code": 0
+    },
+    {
+      "case": "famB_med_king_twins_28",
+      "variant": "o6_sb_twin",
+      "registers": 4,
+      "old_status": "PROVEN_FEASIBLE",
+      "reclassified_status": "PROVEN_FEASIBLE",
+      "timeout_reason": null,
+      "search_status": "PROVEN_FEASIBLE",
+      "exit_code": 0
+    },
+    {
+      "case": "wp29_connected_near_star_24",
+      "variant": "dir_g_lite",
+      "registers": 4,
+      "old_status": "PROVEN_FEASIBLE",
+      "reclassified_status": "PROVEN_FEASIBLE",
+      "timeout_reason": null,
+      "search_status": "PROVEN_FEASIBLE",
+      "exit_code": 0
+    },
+    {
+      "case": "famC_tiny_near_twin_diff_dist_5",
+      "variant": "dir_g_lite",
+      "registers": 0,
+      "old_status": "PROVEN_FEASIBLE",
+      "reclassified_status": "PROVEN_FEASIBLE",
+      "timeout_reason": null,
+      "search_status": "PROVEN_FEASIBLE",
+      "exit_code": 0
+    },
+    {
+      "case": "StringSearch",
+      "variant": "o6_h2_anon",
+      "registers": 4,
+      "old_status": "PROVEN_FEASIBLE",
+      "reclassified_status": "PROVEN_FEASIBLE",
+      "timeout_reason": null,
+      "search_status": "PROVEN_FEASIBLE",
+      "exit_code": 0
+    },
+    {
+      "case": "famA_tiny_pure_star_6_A0",
+      "variant": "o6_sb_twin",
+      "registers": 0,
+      "old_status": "PROVEN_FEASIBLE",
+      "reclassified_status": "PROVEN_FEASIBLE",
+      "timeout_reason": null,
+      "search_status": "PROVEN_FEASIBLE",
+      "exit_code": 0
+    },
+    {
+      "case": "BitCount",
+      "variant": "o6_sb_twin",
+      "registers": 4,
+      "old_status": "PROVEN_FEASIBLE",
+      "reclassified_status": "PROVEN_FEASIBLE",
+      "timeout_reason": null,
+      "search_status": "PROVEN_FEASIBLE",
+      "exit_code": 0
+    },
+    {
+      "case": "famA_large_multi_hub_64",
+      "variant": "o6_sb_twin",
+      "registers": 4,
+      "old_status": "RUNNER_ERROR_EXIT_2",
+      "reclassified_status": "WALL_TIMEOUT",
+      "timeout_reason": "wall_timeout",
+      "search_status": null,
+      "exit_code": 2
+    },
+    {
+      "case": "SHA1",
+      "variant": "o6_h2_anon",
+      "registers": 4,
+      "old_status": "PROVEN_FEASIBLE",
+      "reclassified_status": "PROVEN_FEASIBLE",
+      "timeout_reason": null,
+      "search_status": "PROVEN_FEASIBLE",
+      "exit_code": 0
+    },
+    {
+      "case": "GSM",
+      "variant": "o6",
+      "registers": 4,
+      "old_status": "PROVEN_FEASIBLE",
+      "reclassified_status": "PROVEN_FEASIBLE",
+      "timeout_reason": null,
+      "search_status": "PROVEN_FEASIBLE",
+      "exit_code": 0
+    },
+    {
+      "case": "famA_large_multi_hub_64",
+      "variant": "o6",
+      "registers": 4,
+      "old_status": "RUNNER_ERROR_EXIT_2",
+      "reclassified_status": "WALL_TIMEOUT",
+      "timeout_reason": "wall_timeout",
+      "search_status": null,
+      "exit_code": 2
+    },
+    {
+      "case": "famC_tiny_relabeled_star_6",
+      "variant": "o6",
+      "registers": 2,
+      "old_status": "RUNNER_ERROR_EXIT_2",
+      "reclassified_status": "UNSUPPORTED_REGISTER_ERROR",
+      "timeout_reason": null,
+      "search_status": null,
+      "exit_code": 2
+    },
+    {
+      "case": "famB_small_het_twins_16",
+      "variant": "o6_h2_anon",
+      "registers": 4,
+      "old_status": "PROVEN_FEASIBLE",
+      "reclassified_status": "PROVEN_FEASIBLE",
+      "timeout_reason": null,
+      "search_status": "PROVEN_FEASIBLE",
+      "exit_code": 0
+    },
+    {
+      "case": "famB_med_king_twins_28",
+      "variant": "o6",
+      "registers": 4,
+      "old_status": "PROVEN_FEASIBLE",
+      "reclassified_status": "PROVEN_FEASIBLE",
+      "timeout_reason": null,
+      "search_status": "PROVEN_FEASIBLE",
+      "exit_code": 0
+    },
+    {
+      "case": "famB_med_asym_arch_24",
+      "variant": "o6_h2_anon",
+      "registers": 4,
+      "old_status": "PROVEN_FEASIBLE",
+      "reclassified_status": "PROVEN_FEASIBLE",
+      "timeout_reason": null,
+      "search_status": "PROVEN_FEASIBLE",
+      "exit_code": 0
+    },
+    {
+      "case": "famC_tiny_near_twin_diff_edge_5",
+      "variant": "o6",
+      "registers": 2,
+      "old_status": "RUNNER_ERROR_EXIT_2",
+      "reclassified_status": "UNSUPPORTED_REGISTER_ERROR",
+      "timeout_reason": null,
+      "search_status": null,
+      "exit_code": 2
+    },
+    {
+      "case": "famA_tiny_pure_star_6",
+      "variant": "o6",
+      "registers": 2,
+      "old_status": "RUNNER_ERROR_EXIT_2",
+      "reclassified_status": "UNSUPPORTED_REGISTER_ERROR",
+      "timeout_reason": null,
+      "search_status": null,
+      "exit_code": 2
+    },
+    {
+      "case": "famD_med_recurrence_20",
+      "variant": "o6_sb_twin",
+      "registers": 4,
+      "old_status": "PROVEN_FEASIBLE",
+      "reclassified_status": "PROVEN_FEASIBLE",
+      "timeout_reason": null,
+      "search_status": "PROVEN_FEASIBLE",
+      "exit_code": 0
+    },
+    {
+      "case": "StringSearch",
+      "variant": "o6",
+      "registers": 4,
+      "old_status": "PROVEN_FEASIBLE",
+      "reclassified_status": "PROVEN_FEASIBLE",
+      "timeout_reason": null,
+      "search_status": "PROVEN_FEASIBLE",
+      "exit_code": 0
+    },
+    {
+      "case": "famA_large_multi_hub_64",
+      "variant": "dir_g_lite",
+      "registers": 4,
+      "old_status": "RUNNER_ERROR_EXIT_2",
+      "reclassified_status": "WALL_TIMEOUT",
+      "timeout_reason": "wall_timeout",
+      "search_status": null,
+      "exit_code": 2
+    },
+    {
+      "case": "famB_med_asym_arch_24",
+      "variant": "dir_g_lite",
+      "registers": 4,
+      "old_status": "PROVEN_FEASIBLE",
+      "reclassified_status": "PROVEN_FEASIBLE",
+      "timeout_reason": null,
+      "search_status": "PROVEN_FEASIBLE",
+      "exit_code": 0
+    },
+    {
+      "case": "ReverseBits",
+      "variant": "o6",
+      "registers": 4,
+      "old_status": "PROVEN_FEASIBLE",
+      "reclassified_status": "PROVEN_FEASIBLE",
+      "timeout_reason": null,
+      "search_status": "PROVEN_FEASIBLE",
+      "exit_code": 0
+    },
+    {
+      "case": "famC_tiny_near_twin_diff_edge_5",
+      "variant": "dir_g_lite",
+      "registers": 2,
+      "old_status": "RUNNER_ERROR_EXIT_2",
+      "reclassified_status": "UNSUPPORTED_REGISTER_ERROR",
+      "timeout_reason": null,
+      "search_status": null,
+      "exit_code": 2
+    },
+    {
+      "case": "famA_tiny_pure_star_6_A0",
+      "variant": "o6",
+      "registers": 0,
+      "old_status": "PROVEN_FEASIBLE",
+      "reclassified_status": "PROVEN_FEASIBLE",
+      "timeout_reason": null,
+      "search_status": "PROVEN_FEASIBLE",
+      "exit_code": 0
+    },
+    {
+      "case": "wp29_connected_near_star_24",
+      "variant": "o6",
+      "registers": 4,
+      "old_status": "RUNNER_ERROR_EXIT_2",
+      "reclassified_status": "WALL_TIMEOUT",
+      "timeout_reason": "wall_timeout",
+      "search_status": null,
+      "exit_code": 2
+    },
+    {
+      "case": "famD_tiny_cycle_self_4",
+      "variant": "o6_sb_twin",
+      "registers": 1,
+      "old_status": "RUNNER_ERROR_EXIT_2",
+      "reclassified_status": "UNSUPPORTED_REGISTER_ERROR",
+      "timeout_reason": null,
+      "search_status": null,
+      "exit_code": 2
+    },
+    {
+      "case": "famD_med_dense_scc_24",
+      "variant": "o6_h2_anon",
+      "registers": 4,
+      "old_status": "SEARCH_LIMIT_REACHED",
+      "reclassified_status": "SEARCH_LIMIT_REACHED",
+      "timeout_reason": null,
+      "search_status": "SEARCH_LIMIT_REACHED",
+      "exit_code": 2
+    },
+    {
+      "case": "famC_tiny_relabeled_star_6",
+      "variant": "o6_h2_anon",
+      "registers": 2,
+      "old_status": "RUNNER_ERROR_EXIT_2",
+      "reclassified_status": "UNSUPPORTED_REGISTER_ERROR",
+      "timeout_reason": null,
+      "search_status": null,
+      "exit_code": 2
+    },
+    {
+      "case": "famA_med_shared_consumer_24",
+      "variant": "o6",
+      "registers": 4,
+      "old_status": "RUNNER_ERROR_EXIT_2",
+      "reclassified_status": "WALL_TIMEOUT",
+      "timeout_reason": "wall_timeout",
+      "search_status": null,
+      "exit_code": 2
+    },
+    {
+      "case": "famA_small_multi_hub_14",
+      "variant": "o6_sb_twin",
+      "registers": 4,
+      "old_status": "PROVEN_FEASIBLE",
+      "reclassified_status": "PROVEN_FEASIBLE",
+      "timeout_reason": null,
+      "search_status": "PROVEN_FEASIBLE",
+      "exit_code": 0
+    },
+    {
+      "case": "famC_small_random_nontwin_16",
+      "variant": "o6_sb_twin",
+      "registers": 4,
+      "old_status": "SEARCH_LIMIT_REACHED",
+      "reclassified_status": "SEARCH_LIMIT_REACHED",
+      "timeout_reason": null,
+      "search_status": "SEARCH_LIMIT_REACHED",
+      "exit_code": 2
+    },
+    {
+      "case": "famA_small_multi_hub_14",
+      "variant": "o6",
+      "registers": 4,
+      "old_status": "PROVEN_FEASIBLE",
+      "reclassified_status": "PROVEN_FEASIBLE",
+      "timeout_reason": null,
+      "search_status": "PROVEN_FEASIBLE",
+      "exit_code": 0
+    },
+    {
+      "case": "famB_small_het_twins_16",
+      "variant": "dir_g_lite",
+      "registers": 4,
+      "old_status": "PROVEN_FEASIBLE",
+      "reclassified_status": "PROVEN_FEASIBLE",
+      "timeout_reason": null,
+      "search_status": "PROVEN_FEASIBLE",
+      "exit_code": 0
+    },
+    {
+      "case": "famD_tiny_cycle_self_4",
+      "variant": "o6",
+      "registers": 1,
+      "old_status": "RUNNER_ERROR_EXIT_2",
+      "reclassified_status": "UNSUPPORTED_REGISTER_ERROR",
+      "timeout_reason": null,
+      "search_status": null,
+      "exit_code": 2
+    },
+    {
+      "case": "famC_tiny_near_twin_diff_dist_5",
+      "variant": "o6",
+      "registers": 0,
+      "old_status": "PROVEN_FEASIBLE",
+      "reclassified_status": "PROVEN_FEASIBLE",
+      "timeout_reason": null,
+      "search_status": "PROVEN_FEASIBLE",
+      "exit_code": 0
+    },
+    {
+      "case": "famA_small_multi_hub_14",
+      "variant": "dir_g_lite",
+      "registers": 4,
+      "old_status": "PROVEN_FEASIBLE",
+      "reclassified_status": "PROVEN_FEASIBLE",
+      "timeout_reason": null,
+      "search_status": "PROVEN_FEASIBLE",
+      "exit_code": 0
+    },
+    {
+      "case": "famD_tiny_cycle_self_4",
+      "variant": "dir_g_lite",
+      "registers": 1,
+      "old_status": "RUNNER_ERROR_EXIT_2",
+      "reclassified_status": "UNSUPPORTED_REGISTER_ERROR",
+      "timeout_reason": null,
+      "search_status": null,
+      "exit_code": 2
+    },
+    {
+      "case": "famC_small_random_nontwin_16",
+      "variant": "dir_g_lite",
+      "registers": 4,
+      "old_status": "SEARCH_LIMIT_REACHED",
+      "reclassified_status": "SEARCH_LIMIT_REACHED",
+      "timeout_reason": null,
+      "search_status": "SEARCH_LIMIT_REACHED",
+      "exit_code": 2
+    },
+    {
+      "case": "famA_tiny_pure_star_6_R1",
+      "variant": "o6",
+      "registers": 1,
+      "old_status": "RUNNER_ERROR_EXIT_2",
+      "reclassified_status": "UNSUPPORTED_REGISTER_ERROR",
+      "timeout_reason": null,
+      "search_status": null,
+      "exit_code": 2
+    },
+    {
+      "case": "famA_med_shared_consumer_24",
+      "variant": "dir_g_lite",
+      "registers": 4,
+      "old_status": "PROVEN_FEASIBLE",
+      "reclassified_status": "PROVEN_FEASIBLE",
+      "timeout_reason": null,
+      "search_status": "PROVEN_FEASIBLE",
+      "exit_code": 0
+    }
+  ]
+}
