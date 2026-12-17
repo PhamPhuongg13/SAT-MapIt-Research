@@ -1,0 +1,39 @@
+{
+  "work_package": "WP18 Direction H",
+  "base_commit": "f4af7deac14d9b201c9588935251f7b95c61c404",
+  "status": "exploratory_partial_negative",
+  "validation": {
+    "differential_oracle_cases": 20,
+    "passed": 20,
+    "stage6_validator": "passed on near_star-24: minimum II 5, independent_validation true",
+    "adversarial_exact_twin_control": "passed: edge-distance mismatch is excluded"
+  },
+  "h1_twin_encoding_counts": {
+    "scope": "twin-order clauses only; k=4 identical-domain twins, m=12 coordinates",
+    "ladder": {"primary_vars": 48, "auxiliary_vars": 30, "clauses": 120, "literal_occurrences": 240},
+    "pairwise": {"primary_vars": 48, "auxiliary_vars": 0, "clauses": 234, "literal_occurrences": 468},
+    "sat_conflicts": null,
+    "propagations": null,
+    "runtime_seconds": null,
+    "peak_rss_bytes": null,
+    "note": "No SAT solver A/B was run. Counts exclude the common O6 C3 body; pairwise clauses are O(k*m^2), while ladder auxiliaries and clauses are O(k*m)."
+  },
+  "requested_benchmarks": {
+    "near_star-24": {"run": false},
+    "high_fanout-24": {"run": false},
+    "long_preservation-24": {"run": false},
+    "sha11": {"run": false}
+  },
+  "h2_anonymous_twins": {
+    "result": "not implemented; negative feasibility finding",
+    "reason": "Occupancy multiplicities alone erase node identity. Reconstructing a representative requires preserving each operation's incoming/outgoing dependency incidences, folded-time value lifetimes, and per-value register assignment. Twin equivalence under the structural detector does not prove these reconstruction obligations for the complete C3 plus RA model."
+  },
+  "h3_repeated_motifs": {
+    "result": "not implemented",
+    "reason": "No exact component/subgraph isomorphism checker or verified automorphism-to-placement action was added. Similarity signatures are insufficient for hard pruning."
+  },
+  "h4_joint_space_time": {
+    "result": "not implemented; rejected for this pass",
+    "reason": "Time translation interacts with fixed iteration anchors, register wrap and live-in/live-out conditions; no verified stabilizer action was established."
+  }
+}

@@ -254,14 +254,17 @@ def build_sb_stab_filter(nodes, edges, connections, *, twin_nodes=(), pre_filter
 
 def iter_compact_c3_with_twin_sb(placements, var_info, edges, connections, II,
                                  start_var, *, variant="O6", twin_groups=(),
-                                 mode="full", stats=None):
-    """Yield O6 compact C3 clauses plus linear-size twin symmetry-breaking ladder."""
+                                 mode="full", stats=None, twin_encoding="ladder"):
+    """Yield O6 compact C3 clauses plus an exact ordering of structural twins."""
+    if twin_encoding not in ("ladder", "pairwise"):
+        raise ValueError("twin_encoding must be 'ladder' or 'pairwise'")
     local_stats = {} if stats is None else stats
     yield from iter_compact_c3_clauses(
         placements, var_info, edges, connections, II, start_var,
         variant=variant, mode=mode, stats=local_stats,
     )
     nxt = local_stats["next_var"]
+    c3_next = nxt
     sb_clauses = 0
     applied_groups = []
 
@@ -305,7 +308,16 @@ def iter_compact_c3_with_twin_sb(placements, var_info, edges, connections, II,
                 yield [-lits[i][j]]
                 sb_clauses += 1
 
-        # Exact O(k*m) prefix-sum ladder enforcing idx(v_0) < idx(v_1) < ... < idx(v_{k-1}).
+        # One-hot placements make pairwise forbidden inversions an exact lex order.
+        if twin_encoding == "pairwise":
+            for i in range(k - 1):
+                for a in range(m):
+                    for b in range(a + 1):
+                        yield [-lits[i][a], -lits[i + 1][b]]
+                        sb_clauses += 1
+            continue
+
+        # Exact O(k*m) prefix-sum ladder enforcing increasing coordinate indices.
         for i in range(k - 1):
             lo, hi = i, m - k + i
             p = {j: nxt + (j - lo) for j in range(lo, hi + 1)}
@@ -326,6 +338,8 @@ def iter_compact_c3_with_twin_sb(placements, var_info, edges, connections, II,
     local_stats["next_var"] = nxt
     local_stats["twin_sb_groups"] = applied_groups
     local_stats["twin_sb_clauses"] = sb_clauses
+    local_stats["twin_sb_encoding"] = twin_encoding
+    local_stats["twin_sb_aux_vars"] = nxt - c3_next
 
 
 def solve_o6_sb_min_ii(nodes, edges, connections, register_count=None, *,
