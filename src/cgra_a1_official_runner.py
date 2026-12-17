@@ -31,7 +31,7 @@ VARIANTS = ("o0", "o6", "o6_prog", "o9", "exact_temporal_o6", "adaptive",
             "o6_sb_twin", "o6_sb_stab", "o6_sb", "o6_b2_sb", "dir_i",
             "dir_g", "dir_g_bbound_sbtwin", "dir_g_selb_sbtwin",
             "o6_h2_anon", "o6_h3_quotient", "o6_h4a", "o6_h4b", "o6_h4ab",
-            "o6_aut_sb", "o6_b", "dir_g_lite", "dir_g_lite_v2",
+            "o6_aut_sb", "o6_b_pure_star", "dir_g_lite", "dir_g_lite_v2",
             "dir_g_lite_v2_nostab", "dir_g_bound_sbtwin")
 CUSTOM_VARIANTS = {}
 
@@ -232,7 +232,7 @@ def _solve(variant, nodes, edges, links, model, registers, max_ii, ra_timeout,
             nodes, edges, links, registers, min_ii=1, max_ii=max_ii,
             wall_timeout=wall_timeout, ra_timeout_seconds=ra_timeout,
         )
-    if variant == "o6_b":
+    if variant == "o6_b_pure_star":
         from src.cgra_bt_direction_b_fanout import solve_fanout_aware_min_ii
         return solve_fanout_aware_min_ii(
             nodes, edges, links, registers, min_ii=1, max_ii=max_ii,
