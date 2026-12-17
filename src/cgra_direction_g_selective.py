@@ -3,6 +3,95 @@
 from src.cgra_bt_direction_b_fanout import solve_fanout_aware_min_ii
 from src.cgra_min_ii_verified import _checked_graph, _checked_connections
 from src.cgra_symmetry_breaking import detect_structural_twin_groups, solve_o6_sb_min_ii
+from src.cgra_domain_stage6 import tight_offset_time_domains
+
+
+def _matching_size(candidates):
+    """Maximum consumer-to-slot matching for one relaxed producer view."""
+    owners = {}
+
+    def augment(consumer, seen):
+        for slot in candidates[consumer]:
+            if slot in seen:
+                continue
+            seen.add(slot)
+            if slot not in owners or augment(owners[slot], seen):
+                owners[slot] = consumer
+                return True
+        return False
+
+    return sum(augment(consumer, set()) for consumer in candidates)
+
+
+def _producer_capacity(node, consumers, edges, links, II, domains):
+    """Relaxed maximum fanout assignable for a fixed producer at this II."""
+    outgoing = [(u, v, d) for u, v, d in edges if u == node and v != node]
+    best = 0
+    for source_time in domains[node]:
+        for source_pe in links:
+            for overwrite in range(1, II + 1):
+                candidates = {}
+                for consumer in consumers:
+                    slots = set()
+                    for target_time in domains[consumer]:
+                        slot = (source_pe, source_time % II)
+                        deltas = [target_time + d * II - source_time
+                                  for u, v, d in outgoing if v == consumer]
+                        if len(deltas) != sum(v == consumer for _, v, _ in outgoing):
+                            continue
+                        for target_pe in links:
+                            if target_pe == source_pe:
+                                if any(not (overwrite <= delta < II) for delta in deltas):
+                                    continue
+                            else:
+                                if target_pe not in links[source_pe]:
+                                    continue
+                                if any(not (1 <= delta <= II and delta <= overwrite)
+                                       for delta in deltas):
+                                    continue
+                            if any(not 1 <= delta <= II for delta in deltas):
+                                continue
+                            candidate_slot = (target_pe, target_time % II)
+                            if candidate_slot != slot:
+                                slots.add(candidate_slot)
+                    candidates[consumer] = slots
+                best = max(best, _matching_size(candidates))
+                if best == len(consumers):
+                    return best
+    return best
+
+
+def certified_fanout_lower_bound(nodes, edges, links, min_ii=1, max_ii=12):
+    """Return the first II not refuted by a certified per-producer fanout test.
+
+    The test is a relaxation of a complete mapping: for each producer it keeps
+    its tight time domain, PE topology, one-slot-per-cycle occupancy among the
+    producer and its distinct consumers, edge delays, and a common overwrite
+    window. Other nodes are omitted, so a surviving II is not claimed feasible.
+    """
+    from src.cgra_min_ii_verified import _check_int
+    _check_int(min_ii, 1, "min_ii")
+    _check_int(max_ii, min_ii, "max_ii")
+    nodes, edges = _checked_graph(nodes, edges)
+    links = _checked_connections(links)
+    fans = {node: set() for node in nodes}
+    for source, destination, _ in edges:
+        if source != destination:
+            fans[source].add(destination)
+    for II in range(min_ii, max_ii + 1):
+        domains, _, _ = tight_offset_time_domains(nodes, edges, II)
+        if domains is None:
+            continue
+        impossible = False
+        for node, consumers in fans.items():
+            if consumers and _producer_capacity(
+                node, consumers, edges, links, II, domains
+            ) < len(consumers):
+                impossible = True
+                break
+        if not impossible:
+            return II
+    return max_ii + 1
 
 
 def structural_features(nodes, edges, connections):
@@ -51,18 +140,23 @@ def solve_direction_g_min_ii(nodes, edges, connections, register_count=None, *,
     links = _checked_connections(connections)
     features = structural_features(nodes, edges, links)
     trace = {"direction_g": {**features, "primary_backend": None, "fallback": None}}
-    fanout_lb = min_ii
-    if features["pure_star"]:
-        pe_capacity = max((len(set(v) - {p}) for p, v in links.items()), default=0)
-        fanout_lb = max(min_ii, (len(nodes) + pe_capacity - 2) // pe_capacity) if pe_capacity else max(min_ii, len(nodes))
-        trace["direction_g"]["fanout_lower_bound"] = fanout_lb
-        if fanout_lb > max_ii and mode != "full":
-            return {"status": "SEARCH_LIMIT_REACHED", "minimum_ii": None,
-                    "mapping": None, "certified_lb": fanout_lb,
-                    "runtime_feature_trace": trace}
+    fanout_lb = certified_fanout_lower_bound(nodes, edges, links, min_ii, max_ii)
+    trace["direction_g"]["fanout_lower_bound"] = fanout_lb
+    if fanout_lb > max_ii:
+        return {"status": "SEARCH_LIMIT_REACHED", "minimum_ii": None,
+                "mapping": None, "certified_lb": fanout_lb,
+                "runtime_feature_trace": trace}
 
     # The B construction is exact for a verified zero-distance pure star.
-    if features["pure_star"] and mode == "full":
+    constructive_star = False
+    if features["pure_star"]:
+        hub = next(node for node in nodes if all((node, leaf, 0) in edges
+                         for leaf in nodes if leaf != node))
+        constructive_star = set(edges) == {(hub, leaf, 0) for leaf in nodes if leaf != hub}
+        capacity = max((len(set(neighbors) - {pe}) for pe, neighbors in links.items()), default=0)
+        constructive_star = constructive_star and capacity > 0 and len(nodes) - 1 <= capacity * max_ii
+    if (features["pure_star"] and mode in ("full", "lite")
+            and (mode == "full" or constructive_star)):
         candidate = solve_fanout_aware_min_ii(
             nodes, edges, links, register_count, min_ii=min_ii, max_ii=max_ii,
             ra_timeout_seconds=ra_timeout_seconds,
@@ -71,18 +165,17 @@ def solve_direction_g_min_ii(nodes, edges, connections, register_count=None, *,
             candidate.setdefault("runtime_feature_trace", {}).update(trace)
             candidate["runtime_feature_trace"]["direction_g"]["primary_backend"] = "pure_star_construct"
             return candidate
-        trace["direction_g"]["fallback"] = "pure_star_result_unresolved"
-        if fanout_lb > max_ii:
+        if candidate.get("runtime_feature_trace", {}).get("ra_calls", 0):
             candidate.setdefault("runtime_feature_trace", {}).update(trace)
-            candidate["runtime_feature_trace"]["direction_g"]["primary_backend"] = "certified_fanout_bound"
+            candidate["runtime_feature_trace"]["direction_g"]["fallback"] = "star_register_allocation_unresolved"
             return candidate
+        trace["direction_g"]["fallback"] = "pure_star_result_unresolved"
 
     twins = detect_structural_twin_groups(nodes, edges)
     small_twins = not twins or max(map(len, twins)) <= 3
-    use_stab = small_twins if enable_stab_sb is None else enable_stab_sb
+    use_stab = (False if mode in ("bound_sbtwin", "lite") else
+                small_twins if enable_stab_sb is None else enable_stab_sb)
     use_b2 = mode in ("full", "selb") and features["select_b2"]
-    if mode == "bbound":
-        use_b2 = False
     result = solve_o6_sb_min_ii(
         nodes, edges, links, register_count, min_ii=max(min_ii, fanout_lb), max_ii=max_ii,
         ra_timeout_seconds=ra_timeout_seconds, enable_twin_sb=True,
@@ -94,3 +187,14 @@ def solve_direction_g_min_ii(nodes, edges, connections, register_count=None, *,
         "stab_enabled": use_stab, "twin_group_sizes": [len(g) for g in twins],
     })
     return result
+
+
+def dir_g_lite(nodes, edges, links, register_count=None, **kwargs):
+    """G-Lite: certified lower bounds, pure-star construction, then O6+Twin."""
+    return solve_direction_g_min_ii(nodes, edges, links, register_count, mode="lite", **kwargs)
+
+
+def dir_g_bound_sbtwin(nodes, edges, links, register_count=None, **kwargs):
+    """Certified lower bounds followed by O6 with SB-Twin only."""
+    return solve_direction_g_min_ii(nodes, edges, links, register_count,
+                                    mode="bound_sbtwin", **kwargs)
