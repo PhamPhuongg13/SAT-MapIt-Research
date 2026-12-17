@@ -94,6 +94,123 @@ def certified_fanout_lower_bound(nodes, edges, links, min_ii=1, max_ii=12):
     return max_ii + 1
 
 
+def _matching_size_budgeted(candidates, budget=256):
+    """Return an exact match size, or None when the work budget is exhausted."""
+    owners, work = {}, 0
+
+    def augment(consumer, seen):
+        nonlocal work
+        for slot in candidates[consumer]:
+            work += 1
+            if work > budget:
+                return None
+            if slot in seen:
+                continue
+            seen.add(slot)
+            if slot not in owners:
+                owners[slot] = consumer
+                return True
+            result = augment(owners[slot], seen)
+            if result is None:
+                return None
+            if result:
+                owners[slot] = consumer
+                return True
+        return False
+
+    count = 0
+    for consumer in candidates:
+        result = augment(consumer, set())
+        if result is None:
+            return None
+        count += result
+    return count
+
+
+def _producer_capacity_v2(node, consumers, edges, links, II, domains):
+    """Exact relaxed capacity with safe identical-view and budget fallbacks."""
+    outgoing = [(u, v, d) for u, v, d in edges if u == node and v != node]
+    best, match_cache = 0, {}
+    for source_time in domains[node]:
+        for source_pe in links:
+            for overwrite in range(1, II + 1):
+                candidates = {}
+                for consumer in consumers:
+                    slots = set()
+                    deltas_for_consumer = [d for u, v, d in outgoing if v == consumer]
+                    for target_time in domains[consumer]:
+                        deltas = [target_time + d * II - source_time
+                                  for d in deltas_for_consumer]
+                        if not deltas:
+                            continue
+                        for target_pe in links:
+                            if target_pe == source_pe:
+                                if any(not (overwrite <= delta < II) for delta in deltas):
+                                    continue
+                            elif (target_pe not in links[source_pe]
+                                  or any(not (1 <= delta <= II and delta <= overwrite)
+                                         for delta in deltas)):
+                                continue
+                            if any(not 1 <= delta <= II for delta in deltas):
+                                continue
+                            slot = (target_pe, target_time % II)
+                            if slot != (source_pe, source_time % II):
+                                slots.add(slot)
+                    candidates[consumer] = slots
+                # Identical induced bipartite graphs have identical matching sizes;
+                # this key does not assume any PE automorphism or topology symmetry.
+                key = tuple((consumer, tuple(sorted(candidates[consumer])))
+                            for consumer in consumers)
+                if key not in match_cache:
+                    size = _matching_size_budgeted(candidates)
+                    match_cache[key] = (_matching_size(candidates) if size is None else size)
+                best = max(best, match_cache[key])
+                if best == len(consumers):
+                    return best
+    return best
+
+
+def certified_fanout_lower_bound_v2(nodes, edges, links, min_ii=1, max_ii=12):
+    """Certified fanout bound with analytical skips and exact matching fallback."""
+    from src.cgra_min_ii_verified import _check_int
+    _check_int(min_ii, 1, "min_ii")
+    _check_int(max_ii, min_ii, "max_ii")
+    nodes, edges = _checked_graph(nodes, edges)
+    links = _checked_connections(links)
+    fans = {node: set() for node in nodes}
+    for source, destination, _ in edges:
+        if source != destination:
+            fans[source].add(destination)
+    max_pe_degree = max((len(neighbors - {pe}) for pe, neighbors in links.items()), default=0)
+    for II in range(min_ii, max_ii + 1):
+        domains, _, _ = tight_offset_time_domains(nodes, edges, II)
+        if domains is None:
+            continue
+        impossible = False
+        for node, consumers in fans.items():
+            if not consumers:
+                continue
+            # At most II target phases on each adjacent PE and II on the source PE,
+            # minus the producer's occupied slot. This is an upper bound even on
+            # asymmetric topologies and tight domains.
+            reachable_slots = max(
+                ((len(neighbors - {pe}) + 1) * II - 1
+                 for pe, neighbors in links.items()), default=0
+            )
+            if len(consumers) > reachable_slots:
+                impossible = True
+                break
+            # Small fanouts cannot exceed the cheap per-PE bottleneck threshold.
+            if len(consumers) <= max_pe_degree + 1:
+                continue
+            if _producer_capacity_v2(node, consumers, edges, links, II, domains) < len(consumers):
+                impossible = True
+                break
+        if not impossible:
+            return II
+    return max_ii + 1
+
+
 def structural_features(nodes, edges, connections):
     """Return relabeling-invariant graph/topology features used for dispatch."""
     out = {n: set() for n in nodes}
@@ -185,6 +302,65 @@ def solve_direction_g_min_ii(nodes, edges, connections, register_count=None, *,
     result["runtime_feature_trace"]["direction_g"].update({
         "primary_backend": "o6_sb_twin", "b2_enabled": use_b2,
         "stab_enabled": use_stab, "twin_group_sizes": [len(g) for g in twins],
+    })
+    return result
+
+
+def solve_direction_g_lite_min_ii(nodes, edges, connections, register_count=None, **kwargs):
+    """WP27 baseline entry point retained for direct v1/v2 comparisons."""
+    return solve_direction_g_min_ii(nodes, edges, connections, register_count,
+                                    mode="lite", **kwargs)
+
+
+def solve_direction_g_lite_v2_min_ii(nodes, edges, connections, register_count=None, *,
+                                      min_ii=1, max_ii=12, ra_timeout_seconds=25.0,
+                                      pass_cap=32, **kwargs):
+    """G-Lite v2: direct star construction, then a selectively exact fanout bound."""
+    try:
+        nodes, edges = _checked_graph(nodes, edges)
+    except ValueError as error:
+        if str(error) != "zero-distance dependencies must form a DAG":
+            raise
+        return {"status": "SEARCH_LIMIT_REACHED", "minimum_ii": None,
+                "certified_lb": max_ii + 1, "mapping": None,
+                "runtime_feature_trace": {"zero_distance_cycle_certificate": True,
+                                          "direction_g_v2": {"primary_backend": "structural_certificate"}}}
+    links = _checked_connections(connections)
+    features = structural_features(nodes, edges, links)
+    trace = {"direction_g_v2": {**features, "primary_backend": None,
+                                 "fallback": None}}
+    if features["pure_star"]:
+        candidate = solve_fanout_aware_min_ii(
+            nodes, edges, links, register_count, min_ii=min_ii, max_ii=max_ii,
+            ra_timeout_seconds=ra_timeout_seconds,
+        )
+        if candidate.get("minimum_ii") is not None:
+            candidate.setdefault("runtime_feature_trace", {}).update(trace)
+            candidate["runtime_feature_trace"]["direction_g_v2"]["primary_backend"] = "pure_star_construct"
+            return candidate
+        if candidate.get("runtime_feature_trace", {}).get("ra_calls", 0):
+            candidate.setdefault("runtime_feature_trace", {}).update(trace)
+            candidate["runtime_feature_trace"]["direction_g_v2"]["fallback"] = "star_register_allocation_unresolved"
+            return candidate
+
+    fanout_lb = certified_fanout_lower_bound_v2(nodes, edges, links, min_ii, max_ii)
+    trace["direction_g_v2"]["fanout_lower_bound"] = fanout_lb
+    if fanout_lb > max_ii:
+        return {"status": "SEARCH_LIMIT_REACHED", "minimum_ii": None,
+                "mapping": None, "certified_lb": fanout_lb,
+                "runtime_feature_trace": trace}
+    twins = detect_structural_twin_groups(nodes, edges)
+    use_stab = not twins or max(map(len, twins)) <= 3
+    result = solve_o6_sb_min_ii(
+        nodes, edges, links, register_count, min_ii=max(min_ii, fanout_lb),
+        max_ii=max_ii, ra_timeout_seconds=ra_timeout_seconds,
+        enable_twin_sb=True, enable_stab_sb=use_stab, enable_b2=False,
+        pass_cap=pass_cap, **kwargs,
+    )
+    result.setdefault("runtime_feature_trace", {}).update(trace)
+    result["runtime_feature_trace"]["direction_g_v2"].update({
+        "primary_backend": "o6_sb_twin", "stab_enabled": use_stab,
+        "twin_group_sizes": [len(group) for group in twins],
     })
     return result
 
