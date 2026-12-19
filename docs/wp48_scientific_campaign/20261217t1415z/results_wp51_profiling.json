@@ -1,0 +1,93 @@
+{
+  "rows": [
+    {
+      "case": "BitCount",
+      "pure_star": false,
+      "fanout_lb": 3,
+      "minimum_ii": 3,
+      "features_s": 2e-05,
+      "fanout_lb_s": 0.00015,
+      "twins_s": 2e-05,
+      "o6_sb_s": 0.00704,
+      "total_s": 0.00722,
+      "o6_sb_pct": 97.42,
+      "fanout_lb_pct": 2.05
+    },
+    {
+      "case": "GSM",
+      "pure_star": false,
+      "fanout_lb": 3,
+      "minimum_ii": 4,
+      "features_s": 2e-05,
+      "fanout_lb_s": 0.00028,
+      "twins_s": 4e-05,
+      "o6_sb_s": 0.04166,
+      "total_s": 0.042,
+      "o6_sb_pct": 99.19,
+      "fanout_lb_pct": 0.68
+    },
+    {
+      "case": "wp29_connected_near_star_24",
+      "pure_star": false,
+      "fanout_lb": 5,
+      "minimum_ii": 5,
+      "features_s": 4e-05,
+      "fanout_lb_s": 0.01949,
+      "twins_s": 5e-05,
+      "o6_sb_s": 0.03257,
+      "total_s": 0.05215,
+      "o6_sb_pct": 62.46,
+      "fanout_lb_pct": 37.37
+    },
+    {
+      "case": "high_fanout-24",
+      "pure_star": true,
+      "minimum_ii": 6,
+      "features_s": 3e-05,
+      "pure_star_s": 0.00018,
+      "fanout_lb_s": 0.0,
+      "twins_s": 0.0,
+      "o6_sb_s": 0.0,
+      "total_s": 0.00021
+    },
+    {
+      "case": "famA_med_shared_consumer_24",
+      "pure_star": false,
+      "fanout_lb": 3,
+      "minimum_ii": 6,
+      "features_s": 2e-05,
+      "fanout_lb_s": 0.00135,
+      "twins_s": 6e-05,
+      "o6_sb_s": 2.6582,
+      "total_s": 2.65962,
+      "o6_sb_pct": 99.95,
+      "fanout_lb_pct": 0.05
+    },
+    {
+      "case": "long_preservation-24",
+      "pure_star": false,
+      "fanout_lb": 2,
+      "minimum_ii": 8,
+      "features_s": 3e-05,
+      "fanout_lb_s": 0.00142,
+      "twins_s": 6e-05,
+      "o6_sb_s": 0.5586,
+      "total_s": 0.56011,
+      "o6_sb_pct": 99.73,
+      "fanout_lb_pct": 0.25
+    },
+    {
+      "case": "scale_24",
+      "pure_star": false,
+      "fanout_lb": 4,
+      "minimum_ii": 9,
+      "features_s": 2e-05,
+      "fanout_lb_s": 0.00091,
+      "twins_s": 5e-05,
+      "o6_sb_s": 1.19733,
+      "total_s": 1.19831,
+      "o6_sb_pct": 99.92,
+      "fanout_lb_pct": 0.08
+    }
+  ]
+}
