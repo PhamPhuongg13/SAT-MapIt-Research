@@ -1,0 +1,1055 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hồ sơ Nghiệm thu G-Lite v2 (v0.6-glite-v2-rc1) — SAT-MapIt Research</title>
+  <style>
+    :root {
+      --bg: #F8FAFC;
+      --card: #FFFFFF;
+      --ink: #0F172A;
+      --muted: #475569;
+      --border: #E2E8F0;
+      --primary: #0F4C81;
+      --emerald: #059669;
+      --amber: #D97706;
+      --red: #DC2626;
+      --sky: #0284C7;
+      --radius: 12px;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.65;
+      font-size: 15.5px;
+    }
+    .layout {
+      display: grid;
+      grid-template-columns: 260px minmax(0, 1fr);
+      max-width: 1320px;
+      margin: 0 auto;
+      gap: 24px;
+      padding: 20px;
+    }
+    aside.toc {
+      position: sticky;
+      top: 20px;
+      align-self: start;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      max-height: calc(100vh - 40px);
+      overflow-y: auto;
+    }
+    aside.toc h3 {
+      margin: 0 0 12px 0;
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+    }
+    aside.toc a {
+      display: block;
+      padding: 6px 8px;
+      margin: 2px 0;
+      border-radius: 6px;
+      color: #334155;
+      text-decoration: none;
+      font-size: 13.5px;
+    }
+    aside.toc a:hover { background: #EFF6FF; color: var(--primary); }
+    main { min-width: 0; }
+    .hero {
+      background: linear-gradient(135deg, #0F172A 0%, #1E3A5F 60%, #0D6E6E 100%);
+      color: #FFFFFF;
+      border-radius: 16px;
+      padding: 28px 30px;
+      margin-bottom: 22px;
+    }
+    .hero .eyebrow {
+      display: inline-block;
+      background: rgba(255,255,255,0.14);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      margin-bottom: 10px;
+    }
+    .hero h1 { margin: 0 0 8px 0; font-size: 26px; line-height: 1.25; }
+    .hero p { margin: 0; color: #E2E8F0; font-size: 15px; max-width: 820px; }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+      gap: 14px;
+      margin: 18px 0 24px 0;
+    }
+    .kpi {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      box-shadow: 0 1px 2px rgba(15,23,42,0.03);
+    }
+    .kpi .label { font-size: 12px; color: var(--muted); font-weight: 600; text-transform: uppercase; }
+    .kpi .value { font-size: 24px; font-weight: 800; color: var(--ink); margin: 4px 0; }
+    .kpi .sub { font-size: 12.5px; color: var(--muted); }
+    .kpi.good .value { color: var(--emerald); }
+    section.card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px 26px;
+      margin-bottom: 20px;
+      box-shadow: 0 1px 2px rgba(15,23,42,0.03);
+    }
+    section.card h2 {
+      margin: 0 0 14px 0;
+      font-size: 20px;
+      color: #0F172A;
+      border-bottom: 2px solid #F1F5F9;
+      padding-bottom: 8px;
+    }
+    section.card h3 { margin: 18px 0 8px 0; font-size: 16px; color: #1E293B; }
+    .analogy {
+      background: #F0FDF4;
+      border-left: 4px solid var(--emerald);
+      padding: 14px 16px;
+      border-radius: 0 8px 8px 0;
+      margin: 12px 0 16px 0;
+      font-size: 14.5px;
+    }
+    .analogy strong { color: #065F46; }
+    .callout-warn {
+      background: #FFFBEB;
+      border-left: 4px solid var(--amber);
+      padding: 14px 16px;
+      border-radius: 0 8px 8px 0;
+      margin: 12px 0 16px 0;
+      font-size: 14.5px;
+    }
+    .glossary-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+    }
+    .gcard {
+      background: #F8FAFC;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+    }
+    .gcard .term { font-weight: 700; color: var(--primary); font-size: 14.5px; margin-bottom: 4px; }
+    .gcard .desc { font-size: 13.5px; color: #334155; }
+    .figure-wrap {
+      margin: 16px 0;
+      overflow-x: auto;
+      text-align: center;
+    }
+    .figure-wrap svg { max-width: 100%; height: auto; }
+    .table-wrap { overflow-x: auto; margin: 12px 0; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+    }
+    th, td {
+      padding: 9px 10px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+      vertical-align: top;
+    }
+    th { background: #F1F5F9; font-weight: 700; color: #1E293B; white-space: nowrap; }
+    td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    tr.row-highlight { background: #ECFDF5; }
+    code {
+      background: #F1F5F9;
+      padding: 1px 5px;
+      border-radius: 4px;
+      font-size: 0.9em;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+    .badge {
+      display: inline-block;
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      vertical-align: middle;
+    }
+    .badge-green { background: #D1FAE5; color: #065F46; }
+    .badge-red { background: #FEE2E2; color: #991B1B; }
+    .badge-amber { background: #FEF3C7; color: #92400E; }
+    .badge-slate { background: #E2E8F0; color: #334155; }
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .tab-btn {
+      border: 1px solid var(--border);
+      background: #F8FAFC;
+      color: #334155;
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 13.5px;
+      cursor: pointer;
+    }
+    .tab-btn.active {
+      background: var(--primary);
+      color: #FFFFFF;
+      border-color: var(--primary);
+    }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 12px 0;
+      align-items: center;
+    }
+    .filters select, .filters input {
+      padding: 7px 10px;
+      border: 1px solid #CBD5E1;
+      border-radius: 8px;
+      font-size: 13.5px;
+      background: #FFFFFF;
+    }
+    .checklist li { margin: 8px 0; }
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 12.5px;
+      padding: 18px 0 30px 0;
+    }
+    @media (max-width: 920px) {
+      .layout { grid-template-columns: 1fr; padding: 12px; }
+      aside.toc { position: static; max-height: none; }
+      section.card { padding: 18px 16px; }
+      .hero { padding: 20px 18px; }
+      .hero h1 { font-size: 21px; }
+    }
+    @media print {
+      aside.toc, .filters, .tabs { display: none; }
+      .tab-panel { display: block !important; }
+      .layout { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+<div class="layout">
+  <aside class="toc">
+    <h3>Mục lục đọc nhanh</h3>
+    <a href="#glossary">0. Từ điển ví dụ đời thường</a>
+    <a href="#story">1. Hành trình Stage 1 → 6</a>
+    <a href="#algorithm">2. Cách G-Lite v2 hoạt động</a>
+    <a href="#experiments">3. Bảng thực nghiệm WP41–WP52</a>
+    <a href="#holdout-cases">4. Khám phá 23 ca Holdout V3</a>
+    <a href="#gaps">5. Kết quả âm &amp; Lỗ hổng v3</a>
+    <a href="#errata">6. Đính chính 4 điểm WP55</a>
+    <a href="#paper">7. Khung bài báo &amp; Nghiệm thu</a>
+  </aside>
+
+  <main>
+    <div class="hero">
+      <div class="eyebrow">HỒ SƠ NGHIỆM THU • v0.6-glite-v2-rc1 • APPROVED_POST_HOLDOUT_EVIDENCE</div>
+      <h1>Thuật toán Ánh xạ CGRA G-Lite v2 (<code>dir_g_lite_v2_nostab</code>)</h1>
+      <p>Báo cáo tổng hợp dễ hiểu, giải thích từng khái niệm bằng trực giác trước khi vào số liệu. Toàn bộ bảng và 6 biểu đồ dưới đây được sinh tự động 100% từ 8 tệp dữ liệu JSON bất biến (WP41 → WP52) với mã nguồn <code>src/</code> đóng băng hoàn toàn tại <code>6bf3ffa1e</code>.</p>
+    </div>
+
+    <div class="kpi-grid">
+      <div class="kpi good">
+        <div class="label">Chứng minh lý thuyết (WP48)</div>
+        <div class="value">14 / 14 PROVED</div>
+        <div class="sub">Kiểm toán độc lập trong mô hình M_abstract</div>
+      </div>
+      <div class="kpi good">
+        <div class="label">Đề thi thật Holdout V3 (WP52)</div>
+        <div class="value">50/115 (10/23)</div>
+        <div class="sub">Mean PAR-2 34.27s (O6: 37.54s)</div>
+      </div>
+      <div class="kpi good">
+        <div class="label">Độ tin cậy nghiệm (WP55)</div>
+        <div class="value">205 / 205 PASS</div>
+        <div class="sub">0 nghiệm sai • 0 OOM • 0 RA_TIMEOUT</div>
+      </div>
+      <div class="kpi">
+        <div class="label">Đỉnh RAM cgroup v2</div>
+        <div class="value">414.2 MiB</div>
+        <div class="sub">Chỉ ~5.1% trần 8,192 MiB (520/520 cô lập)</div>
+      </div>
+    </div>
+
+    <section class="card" id="glossary">
+      <h2>0. Hiểu bài toán trong 3 phút (Giải thích trước khi dùng thuật ngữ)</h2>
+      <div class="analogy">
+        <strong>Hình dung đơn giản nhất:</strong> Hãy coi chip <strong>CGRA</strong> như một <strong>bàn cờ có 16 ô máy tính nhỏ (PE)</strong>, mỗi ô có một chiếc tủ chứa <code>R</code> ngăn (<strong>thanh ghi cục bộ</strong>). Công việc của trình biên dịch là xếp các phép tính trong một vòng lặp (<strong>DFG</strong>) lên bàn cờ sao cho cứ mỗi <strong><code>II</code> nhịp đồng hồ</strong> lại đưa được một lượt vòng lặp mới vào chạy gối đầu như dây chuyền lắp ráp — không ai đụng chỗ và không ai xóa mất dữ liệu của người khác. <strong><code>II</code> càng nhỏ, mạch chạy càng nhanh!</strong>
+      </div>
+      <div class="glossary-grid">
+        <div class="gcard"><div class="term">SAT / CNF (Máy giải Sudoku khổng lồ)</div><div class="desc">Dịch mọi luật xếp lịch thành hàng nghìn câu điều kiện Đúng/Sai rồi giao bộ giải <code>Glucose3</code> tìm lịch hợp lệ.</div></div>
+        <div class="gcard"><div class="term">Nén O6 (Chuông báo ghi đè)</div><div class="desc">Thay vì kiểm tra từng cặp vị trí (gây tràn RAM 8 GiB ở Stage 4), O6 đặt ngưỡng ghi đè sớm nhất → gọn gấp bội mà giữ đúng 100% logic.</div></div>
+        <div class="gcard"><div class="term">Pure-Star (Phát bài hình sao)</div><div class="desc">Khi 1 nút phát dữ liệu cho nhiều nút con độc lập, xếp thẳng bằng công thức toán học trong &lt;0.04s thay vì để SAT mò hàng tỷ hoán đổi.</div></div>
+        <div class="gcard"><div class="term">Fanout Bound (Đếm ghế trước)</div><div class="desc">Dùng ghép cặp (matching) đếm xem quanh PE nguồn có đủ khe trống cho các nút con không; nếu thiếu thì bỏ qua mức <code>II</code> đó ngay.</div></div>
+        <div class="gcard"><div class="term">SB-Twin (Xếp thứ tự anh em sinh đôi)</div><div class="desc">Các nút có đầu vào/ra giống hệt nhau được xếp theo thứ tự cố định để máy giải không thử lặp lại các hoán đổi trùng nhau.</div></div>
+        <div class="gcard"><div class="term">Frozen Holdout &amp; PAR-2</div><div class="desc">Holdout là "đề thi thật niêm phong" chỉ chạy 1 lần sau khi khóa code. PAR-2 lấy thời gian thật nếu xong, phạt gấp đôi (60s) nếu hết giờ 30s.</div></div>
+      </div>
+    </section>
+
+    <section class="card" id="story">
+      <h2>1. Chúng ta đã đi từ đâu đến đây? (Stage 1 → Stage 6)</h2>
+      <p>Khởi đầu từ bài báo gốc <em>SAT-MapIt</em> (DATE 2023 / JETC 2024), dự án đi qua 6 chặng tuần tự với nguyên tắc <strong>"đúng trước, nhanh sau"</strong>:</p>
+      <ol>
+        <li><strong>Stage 1–4 (Xây nền toán học sạch — <code>APPROVED</code>):</strong> Kiểm định 18 phương trình, chứng minh đường chân trời hữu hạn đủ <em>H</em><sup>*</sup>, chuẩn hóa cấp phát thanh ghi <code>M_abstract</code>, và tìm ra lỗi thực tế trong bản Official (bảo toàn cạnh ngược, KMS không đầy đủ, thứ tự nút ở <code>getStartingII()</code>).</li>
+        <li><strong>Stage 5 (Đối chứng thực nghiệm — <code>APPROVED</code>):</strong> Chạy 145 lượt trên VM <code>cgra</code>, tách rạch ròi ranh giới mô hình vật lý (<code>H-01</code>: lệnh rẽ nhánh <code>beq</code> tại <code>II-1</code>), đồng thời phát hiện điểm nghẽn chí mạng của Stage 4 là <strong>tràn RAM 8 GiB (OOM)</strong>.</li>
+        <li><strong>Stage 6 / WP01–WP55 (Đột phá G-Lite v2 &amp; Thi Holdout V3 — <code>APPROVED_POST_HOLDOUT_EVIDENCE</code>):</strong> Nén <code>O6</code> gỡ sạch OOM, phát triển <strong>G-Lite v2</strong>, sàng lọc thẳng tay các ý tưởng kém (<code>H3</code>, <code>H4</code>, <code>Aut-SB</code>, <code>SB-Stab</code>), chứng minh lý thuyết <code>14/14 PROVED</code> (WP48), và thi ngoài mẫu <strong>520 trials</strong> trên VM <code>cgra</code> (WP52).</li>
+      </ol>
+      <div class="callout-warn">
+        <strong>Ranh giới khoa học giữ nguyên trung thực:</strong> Toàn bộ chứng minh và số liệu áp dụng cho mô hình trừu tượng <code>M_abstract</code> (<code>A1</code>, độ trễ 1 chu kỳ, kết nối trực tiếp, <code>R</code> thanh ghi cục bộ) — <strong>không</strong> đồng nhất với trình biên dịch vật lý đầy đủ (<code>SAT-MapIt Original</code> được đánh dấu <code>NOT_COMPARABLE</code>). Ngoài <code>resource_saturation-16</code> (<code>II=1</code>), các ca giải được khác báo cáo theo <code>verified_feasible_ii</code> (<code>independently_certified_minimum_ii = null</code>).
+      </div>
+    </section>
+
+    <section class="card" id="algorithm">
+      <h2>2. Kiến trúc G-Lite v2 &amp; Vì sao chốt <code>dir_g_lite_v2_nostab</code></h2>
+      <p>Bản chuẩn khuyến nghị <strong><code>dir_g_lite_v2_nostab</code></strong> giữ trọn 3 vũ khí đã được chứng minh hiệu quả (nhánh nhanh <code>Pure-Star</code>, cận dưới <code>Fanout Bound v2</code>, và giải SAT nén <code>O6 + SB-Twin</code>) đồng thời <strong>tắt cơ chế phụ <code>SB-Stab</code></strong> vì cả 3 đợt đo độc lập (WP41, WP43, WP52) đều xác nhận <code>SB-Stab</code> không giải thêm ca nào mà chỉ cộng thêm độ trễ.</p>
+      <div class="figure-wrap"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 426" width="960" height="426" role="img" aria-label="Kiến trúc G-Lite v2 và Tầng Kiểm định Độc lập">
+  <title>Kiến trúc G-Lite v2 và Tầng Kiểm định Độc lập</title>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+    </marker>
+    <marker id="arrowGreen" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#059669"/>
+    </marker>
+  </defs>
+  <rect width="960" height="426" rx="12" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.2"/>
+  <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+
+    <text x="480" y="34" text-anchor="middle" font-size="18" font-weight="700" fill="#0F172A">Hình 1. Kiến trúc chọn lọc của G-Lite v2 (No-Stab) và Tầng Kiểm định Độc lập</text>
+    <text x="480" y="55" text-anchor="middle" font-size="12.5" fill="#475569">Mọi thành phần đã được chứng minh độc lập 14/14 PROVED (WP48) trong mô hình M_abstract (A1)</text>
+
+    <!-- Input Box -->
+    <rect x="28" y="92" width="150" height="84" rx="10" fill="#F1F5F9" stroke="#334155" stroke-width="1.5"/>
+    <text x="103" y="118" text-anchor="middle" font-size="13" font-weight="700" fill="#0F172A">Đầu vào bài toán</text>
+    <text x="103" y="138" text-anchor="middle" font-size="11.5" fill="#334155">Đồ thị vòng lặp (DFG)</text>
+    <text x="103" y="155" text-anchor="middle" font-size="11.5" fill="#334155">Lưới CGRA + R thanh ghi</text>
+
+    <!-- Arrow 1 -->
+    <line x1="178" y1="134" x2="218" y2="134" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+
+    <!-- Feature Extractor -->
+    <rect x="220" y="92" width="166" height="84" rx="10" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5"/>
+    <text x="303" y="116" text-anchor="middle" font-size="13" font-weight="700" fill="#1E3A8A">1. Phân tích cấu trúc</text>
+    <text x="303" y="136" text-anchor="middle" font-size="11.5" fill="#1E40AF">Nhận diện hình sao thuần</text>
+    <text x="303" y="153" text-anchor="middle" font-size="11.5" fill="#1E40AF">&amp; nhóm sinh đôi (Twins)</text>
+    <text x="303" y="169" text-anchor="middle" font-size="10.5" fill="#64748B">(&lt; 0.05 ms)</text>
+
+    <!-- Branch Top: Pure-Star -->
+    <path d="M 386 114 L 430 114 L 430 96 L 462 96" fill="none" stroke="#059669" stroke-width="2" marker-end="url(#arrowGreen)"/>
+    <text x="424" y="88" text-anchor="middle" font-size="10.5" font-weight="600" fill="#047857">Nếu là Pure-Star</text>
+
+    <rect x="464" y="68" width="234" height="66" rx="10" fill="#ECFDF5" stroke="#059669" stroke-width="1.8"/>
+    <text x="581" y="91" text-anchor="middle" font-size="13" font-weight="700" fill="#065F46">2A. Nhánh nhanh Pure-Star</text>
+    <text x="581" y="109" text-anchor="middle" font-size="11.5" fill="#047857">Xếp lịch trực tiếp bằng công thức tối ưu</text>
+    <text x="581" y="125" text-anchor="middle" font-size="11" font-weight="600" fill="#059669">Nhanh hơn 22.5x – 175.2x (0.04s)</text>
+
+    <!-- Branch Bottom: General DFG -->
+    <path d="M 386 154 L 430 154 L 430 202 L 462 202" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+    <text x="415" y="192" text-anchor="middle" font-size="10.5" font-weight="600" fill="#475569">Đồ thị tổng quát</text>
+
+    <rect x="464" y="156" width="234" height="82" rx="10" fill="#FFFBEB" stroke="#D97706" stroke-width="1.6"/>
+    <text x="581" y="179" text-anchor="middle" font-size="13" font-weight="700" fill="#92400E">2B. Cận dưới Fanout (v2)</text>
+    <text x="581" y="197" text-anchor="middle" font-size="11.5" fill="#78350F">Đếm chỗ trống qua ghép cặp (Matching)</text>
+    <text x="581" y="213" text-anchor="middle" font-size="11.5" fill="#78350F">Bỏ qua sớm các II chắc chắn thiếu chỗ</text>
+    <text x="581" y="229" text-anchor="middle" font-size="10.5" fill="#92400E">Có fallback chính xác — không cắt nhầm</text>
+
+    <!-- Arrow to Step 3 -->
+    <line x1="581" y1="238" x2="581" y2="268" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+
+    <!-- Step 3: O6 + SB-Twin -->
+    <rect x="464" y="270" width="234" height="92" rx="10" fill="#F0F9FF" stroke="#0284C7" stroke-width="1.8"/>
+    <text x="581" y="293" text-anchor="middle" font-size="13" font-weight="700" fill="#075985">3. Giải SAT nén O6 + SB-Twin</text>
+    <text x="581" y="311" text-anchor="middle" font-size="11.5" fill="#0369A1">• Nén bảo toàn O6 (gỡ tràn RAM 8 GiB)</text>
+    <text x="581" y="328" text-anchor="middle" font-size="11.5" fill="#0369A1">• Phá đối xứng cặp sinh đôi (SB-Twin)</text>
+    <text x="581" y="345" text-anchor="middle" font-size="11.5" fill="#0369A1">• Tắt SB-Stab (No-Stab) → gọn &amp; nhanh hơn</text>
+
+    <!-- Merge Arrows to Validator -->
+    <path d="M 698 101 L 742 101 L 742 194 L 764 194" fill="none" stroke="#059669" stroke-width="2" marker-end="url(#arrowGreen)"/>
+    <path d="M 698 316 L 742 316 L 742 224 L 764 224" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+
+    <!-- Independent Validator -->
+    <rect x="766" y="138" width="168" height="142" rx="10" fill="#FAF5FF" stroke="#7C3AED" stroke-width="1.8"/>
+    <text x="850" y="164" text-anchor="middle" font-size="13" font-weight="700" fill="#4C1D95">4. Kiểm định kép</text>
+    <text x="850" y="182" text-anchor="middle" font-size="11.5" fill="#5B21B6">(Độc lập, không gọi solver)</text>
+    <line x1="784" y1="192" x2="916" y2="192" stroke="#DDD6FE" stroke-width="1"/>
+    <text x="850" y="212" text-anchor="middle" font-size="11.5" fill="#3B0764">✓ strict_ra_validator</text>
+    <text x="850" y="230" text-anchor="middle" font-size="11.5" fill="#3B0764">✓ stage6_validator</text>
+    <text x="850" y="252" text-anchor="middle" font-size="11.5" font-weight="700" fill="#059669">205/205 WP52 hợp lệ</text>
+    <text x="850" y="269" text-anchor="middle" font-size="11" fill="#047857">(0 nghiệm sai)</text>
+
+    <!-- Bottom Note Banner -->
+    <rect x="28" y="378" width="906" height="32" rx="6" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>
+    <text x="481" y="399" text-anchor="middle" font-size="11.5" fill="#334155">Lưu ý phạm vi: Toàn bộ hệ thống vận hành trong mô hình trừu tượng M_abstract (A1, độ trễ 1 chu kỳ, kết nối trực tiếp, R thanh ghi cục bộ).</text>
+    
+  </g>
+</svg>
+</div>
+    </section>
+
+    <section class="card" id="experiments">
+      <h2>3. Tổng hợp Kết quả Thực nghiệm (WP41 → WP43 → WP50 → WP52)</h2>
+      <p>Chọn từng tab bên dưới để xem đầy đủ dữ liệu đã được kiểm định từ giai đoạn phát triển đến "đề thi thật" Holdout V3:</p>
+      <div class="tabs">
+        <button class="tab-btn active" onclick="showTab('tab-wp52', this)">WP52 Holdout Chính (460 trials)</button>
+        <button class="tab-btn" onclick="showTab('tab-wp52sp', this)">WP52 set_phases (60 trials)</button>
+        <button class="tab-btn" onclick="showTab('tab-wp43', this)">WP43 Linux Dev (300 trials)</button>
+        <button class="tab-btn" onclick="showTab('tab-wp41', this)">WP41 Ablation (13 biến thể)</button>
+        <button class="tab-btn" onclick="showTab('tab-wp50', this)">WP50 Pilot 7 DFG tác giả</button>
+      </div>
+
+      <div id="tab-wp52" class="tab-panel active">
+        <div class="figure-wrap"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 408" width="960" height="408" role="img" aria-label="Kết quả WP52 Frozen V3 Holdout">
+  <title>Kết quả WP52 Frozen V3 Holdout</title>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+    </marker>
+    <marker id="arrowGreen" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#059669"/>
+    </marker>
+  </defs>
+  <rect width="960" height="408" rx="12" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.2"/>
+  <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+<text x="480" y="30" text-anchor="middle" font-size="17.5" font-weight="700" fill="#0F172A">Hình 3. Kết quả Chính thức trên Đề thi thật — Frozen Holdout V3 (WP52, 460 trials)</text>
+<text x="480" y="50" text-anchor="middle" font-size="12" fill="#475569">G-Lite v2 (No-Stab) đạt PAR-2 thấp nhất (34.27s) và giải 50/115 trials (10/23 ca), vượt O6 (45/115, 37.54s)</text>
+  <rect x="95" y="66" width="12" height="12" rx="2" fill="#64748B"/>
+  <text x="112" y="76" font-size="11" fill="#334155">O6 (nền tảng nén C3)</text>
+  <rect x="300" y="66" width="12" height="12" rx="2" fill="#D97706"/>
+  <text x="317" y="76" font-size="11" fill="#334155">O6 + SB-Twin</text>
+  <rect x="505" y="66" width="12" height="12" rx="2" fill="#0284C7"/>
+  <text x="522" y="76" font-size="11" fill="#334155">G-Lite v2 (có SB-Stab)</text>
+  <rect x="710" y="66" width="12" height="12" rx="2" fill="#059669"/>
+  <text x="727" y="76" font-size="11" fill="#334155">G-Lite v2 chuẩn (No-Stab)</text>
+<rect x="22" y="92" width="536" height="296" rx="10" fill="#F8FAFC" stroke="#E2E8F0"/>
+<text x="290" y="112" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0F172A">A. Mean PAR-2 theo phân tầng (thấp hơn = tốt hơn, phạt 60s)</text>
+  <line x1="78" y1="330.0" x2="540" y2="330.0" stroke="#E2E8F0" stroke-dasharray="3,3"/>
+  <text x="70" y="334.0" text-anchor="end" font-size="10.5" fill="#64748B">0s</text>
+  <line x1="78" y1="277.5" x2="540" y2="277.5" stroke="#E2E8F0" stroke-dasharray="3,3"/>
+  <text x="70" y="281.5" text-anchor="end" font-size="10.5" fill="#64748B">15s</text>
+  <line x1="78" y1="225.0" x2="540" y2="225.0" stroke="#E2E8F0" stroke-dasharray="3,3"/>
+  <text x="70" y="229.0" text-anchor="end" font-size="10.5" fill="#64748B">30s</text>
+  <line x1="78" y1="172.5" x2="540" y2="172.5" stroke="#E2E8F0" stroke-dasharray="3,3"/>
+  <text x="70" y="176.5" text-anchor="end" font-size="10.5" fill="#64748B">45s</text>
+  <line x1="78" y1="120.0" x2="540" y2="120.0" stroke="#E2E8F0" stroke-dasharray="3,3"/>
+  <text x="70" y="124.0" text-anchor="end" font-size="10.5" fill="#64748B">60s</text>
+  <text x="155" y="348" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1E293B">Toàn bộ Holdout</text>
+  <text x="155" y="363" text-anchor="middle" font-size="10.5" fill="#64748B">(N=23, 460 trials)</text>
+  <rect x="97" y="198.6" width="26" height="131.4" rx="3" fill="#64748B"/>
+  <text x="110.0" y="193.6" text-anchor="middle" font-size="9.5" font-weight="600" fill="#1E293B">37.5</text>
+  <rect x="127" y="209.2" width="26" height="120.8" rx="3" fill="#D97706"/>
+  <text x="140.0" y="204.2" text-anchor="middle" font-size="9.5" font-weight="600" fill="#1E293B">34.5</text>
+  <rect x="157" y="210.0" width="26" height="120.0" rx="3" fill="#0284C7"/>
+  <text x="170.0" y="205.0" text-anchor="middle" font-size="9.5" font-weight="600" fill="#1E293B">34.3</text>
+  <rect x="187" y="210.0" width="26" height="120.0" rx="3" fill="#059669"/>
+  <text x="200.0" y="205.0" text-anchor="middle" font-size="9.5" font-weight="600" fill="#1E293B">34.3</text>
+  <text x="315" y="348" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1E293B">18 ca mới hoàn toàn</text>
+  <text x="315" y="363" text-anchor="middle" font-size="10.5" fill="#64748B">(360 trials)</text>
+  <rect x="257" y="208.8" width="26" height="121.2" rx="3" fill="#64748B"/>
+  <text x="270.0" y="203.8" text-anchor="middle" font-size="9.5" font-weight="600" fill="#1E293B">34.6</text>
+  <rect x="287" y="222.3" width="26" height="107.7" rx="3" fill="#D97706"/>
+  <text x="300.0" y="217.3" text-anchor="middle" font-size="9.5" font-weight="600" fill="#1E293B">30.8</text>
+  <rect x="317" y="223.6" width="26" height="106.4" rx="3" fill="#0284C7"/>
+  <text x="330.0" y="218.6" text-anchor="middle" font-size="9.5" font-weight="600" fill="#1E293B">30.4</text>
+  <rect x="347" y="223.6" width="26" height="106.4" rx="3" fill="#059669"/>
+  <text x="360.0" y="218.6" text-anchor="middle" font-size="9.5" font-weight="600" fill="#1E293B">30.4</text>
+  <text x="475" y="348" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1E293B">5 ca lịch sử 16/12</text>
+  <text x="475" y="363" text-anchor="middle" font-size="10.5" fill="#64748B">(100 trials)</text>
+  <rect x="417" y="161.7" width="26" height="168.3" rx="3" fill="#64748B"/>
+  <text x="430.0" y="156.7" text-anchor="middle" font-size="9.5" font-weight="600" fill="#1E293B">48.1</text>
+  <rect x="447" y="161.7" width="26" height="168.3" rx="3" fill="#D97706"/>
+  <text x="460.0" y="156.7" text-anchor="middle" font-size="9.5" font-weight="600" fill="#1E293B">48.1</text>
+  <rect x="477" y="161.1" width="26" height="168.9" rx="3" fill="#0284C7"/>
+  <text x="490.0" y="156.1" text-anchor="middle" font-size="9.5" font-weight="600" fill="#1E293B">48.3</text>
+  <rect x="507" y="161.1" width="26" height="168.9" rx="3" fill="#059669"/>
+  <text x="520.0" y="156.1" text-anchor="middle" font-size="9.5" font-weight="600" fill="#1E293B">48.3</text>
+<rect x="572" y="92" width="366" height="296" rx="10" fill="#F8FAFC" stroke="#E2E8F0"/>
+<text x="755" y="112" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0F172A">B. Tỷ lệ giải được &amp; Trung vị thời gian (N=23)</text>
+  <text x="588" y="135" font-size="11.5" font-weight="700" fill="#0F172A">O6 (nền tảng nén C3)</text>
+  <rect x="588" y="141" width="230" height="18" rx="4" fill="#E2E8F0"/>
+  <rect x="588" y="141" width="90.0" height="18" rx="4" fill="#64748B"/>
+  <text x="826" y="154" font-size="11" font-weight="700" fill="#1E293B">45/115 (9/23)</text>
+  <text x="594" y="154" font-size="10" font-weight="700" fill="#FFFFFF">39.1%  |  trung vị 0.239s</text>
+  <text x="588" y="187" font-size="11.5" font-weight="700" fill="#0F172A">O6 + SB-Twin</text>
+  <rect x="588" y="193" width="230" height="18" rx="4" fill="#E2E8F0"/>
+  <rect x="588" y="193" width="100.0" height="18" rx="4" fill="#D97706"/>
+  <text x="826" y="206" font-size="11" font-weight="700" fill="#1E293B">50/115 (10/23)</text>
+  <text x="594" y="206" font-size="10" font-weight="700" fill="#FFFFFF">43.5%  |  trung vị 0.625s</text>
+  <text x="588" y="239" font-size="11.5" font-weight="700" fill="#0F172A">G-Lite v2 (có SB-Stab)</text>
+  <rect x="588" y="245" width="230" height="18" rx="4" fill="#E2E8F0"/>
+  <rect x="588" y="245" width="100.0" height="18" rx="4" fill="#0284C7"/>
+  <text x="826" y="258" font-size="11" font-weight="700" fill="#1E293B">50/115 (10/23)</text>
+  <text x="594" y="258" font-size="10" font-weight="700" fill="#FFFFFF">43.5%  |  trung vị 0.387s</text>
+  <text x="588" y="291" font-size="11.5" font-weight="700" fill="#0F172A">G-Lite v2 chuẩn (No-Stab)</text>
+  <rect x="588" y="297" width="230" height="18" rx="4" fill="#E2E8F0"/>
+  <rect x="588" y="297" width="100.0" height="18" rx="4" fill="#059669"/>
+  <text x="826" y="310" font-size="11" font-weight="700" fill="#1E293B">50/115 (10/23)</text>
+  <text x="594" y="310" font-size="10" font-weight="700" fill="#FFFFFF">43.5%  |  trung vị 0.360s</text>
+<rect x="588" y="338" width="334" height="38" rx="6" fill="#EFF6FF" stroke="#BFDBFE"/>
+<text x="755" y="354" text-anchor="middle" font-size="10.8" font-weight="700" fill="#1E40AF">Hợp bổ trợ {O6, G-Lite v2}: giải được 11/23 ca (10/18 ca mới)</text>
+<text x="755" y="369" text-anchor="middle" font-size="10.2" fill="#1D4ED8">0 nghiệm sai (205/205 hợp lệ) • 0 OOM • 0 RA_TIMEOUT</text>
+
+  </g>
+</svg>
+</div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Phân tầng</th><th>Biến thể</th><th class="num">Giải được</th><th class="num">Mean PAR-2</th><th class="num">Trung vị nội</th><th class="num">RAM cgroup (Med / Max)</th></tr></thead>
+            <tbody><tr><td>Toàn bộ Holdout (N=23)</td><td><code>o6</code></td><td class='num'><strong>45/115</strong> (9 ca)</td><td class='num'><strong>37.5441s</strong></td><td class='num'>0.2390s</td><td class='num'>85.3 / 412.9 MiB</td></tr><tr><td>Toàn bộ Holdout (N=23)</td><td><code>o6_sb_twin</code></td><td class='num'><strong>50/115</strong> (10 ca)</td><td class='num'><strong>34.5273s</strong></td><td class='num'>0.6245s</td><td class='num'>32.3 / 414.2 MiB</td></tr><tr><td>Toàn bộ Holdout (N=23)</td><td><code>dir_g_lite_v2</code></td><td class='num'><strong>50/115</strong> (10 ca)</td><td class='num'><strong>34.2805s</strong></td><td class='num'>0.3871s</td><td class='num'>28.5 / 411.0 MiB</td></tr><tr class='row-highlight'><td>Toàn bộ Holdout (N=23)</td><td><code>dir_g_lite_v2_nostab</code></td><td class='num'><strong>50/115</strong> (10 ca)</td><td class='num'><strong>34.2733s</strong></td><td class='num'>0.3598s</td><td class='num'>28.5 / 411.8 MiB</td></tr><tr><td>18 ca mới hoàn toàn</td><td><code>o6</code></td><td class='num'><strong>40/90</strong> (8 ca)</td><td class='num'><strong>34.6180s</strong></td><td class='num'>0.4444s</td><td class='num'>62.7 / 219.2 MiB</td></tr><tr><td>18 ca mới hoàn toàn</td><td><code>o6_sb_twin</code></td><td class='num'><strong>45/90</strong> (9 ca)</td><td class='num'><strong>30.7630s</strong></td><td class='num'>0.6506s</td><td class='num'>30.3 / 217.5 MiB</td></tr><tr><td>18 ca mới hoàn toàn</td><td><code>dir_g_lite_v2</code></td><td class='num'><strong>45/90</strong> (9 ca)</td><td class='num'><strong>30.4000s</strong></td><td class='num'>0.1869s</td><td class='num'>25.9 / 218.0 MiB</td></tr><tr><td>18 ca mới hoàn toàn</td><td><code>dir_g_lite_v2_nostab</code></td><td class='num'><strong>45/90</strong> (9 ca)</td><td class='num'><strong>30.3907s</strong></td><td class='num'>0.1252s</td><td class='num'>25.9 / 217.4 MiB</td></tr><tr><td>5 ca lịch sử 16/12</td><td><code>o6</code></td><td class='num'><strong>5/25</strong> (1 ca)</td><td class='num'><strong>48.0783s</strong></td><td class='num'>0.2390s</td><td class='num'>207.7 / 412.9 MiB</td></tr><tr><td>5 ca lịch sử 16/12</td><td><code>o6_sb_twin</code></td><td class='num'><strong>5/25</strong> (1 ca)</td><td class='num'><strong>48.0788s</strong></td><td class='num'>0.2444s</td><td class='num'>207.5 / 414.2 MiB</td></tr><tr><td>5 ca lịch sử 16/12</td><td><code>dir_g_lite_v2</code></td><td class='num'><strong>5/25</strong> (1 ca)</td><td class='num'><strong>48.2502s</strong></td><td class='num'>1.1060s</td><td class='num'>208.1 / 411.0 MiB</td></tr><tr><td>5 ca lịch sử 16/12</td><td><code>dir_g_lite_v2_nostab</code></td><td class='num'><strong>5/25</strong> (1 ca)</td><td class='num'><strong>48.2505s</strong></td><td class='num'>1.0970s</td><td class='num'>210.7 / 411.8 MiB</td></tr></tbody>
+          </table>
+        </div>
+        <div class="figure-wrap"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 534" width="960" height="534" role="img" aria-label="Bản đồ 10 Họ cấu trúc V3 Holdout">
+  <title>Bản đồ 10 Họ cấu trúc V3 Holdout</title>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+    </marker>
+    <marker id="arrowGreen" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#059669"/>
+    </marker>
+  </defs>
+  <rect width="960" height="534" rx="12" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.2"/>
+  <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+<text x="480" y="30" text-anchor="middle" font-size="17.5" font-weight="700" fill="#0F172A">Hình 4. Bản đồ 10 Họ cấu trúc V3 Holdout — Điểm mạnh &amp; Điểm yếu của từng thuật toán</text>
+<text x="480" y="51" text-anchor="middle" font-size="12" fill="#475569">Xanh lá: giải 100%  •  Vàng: giải một phần  •  Đỏ: hết giờ (TIMEOUT)  •  Xám: UNSAT cấu trúc dưới max_ii (*)</text>
+  <rect x="310" y="70" width="148" height="32" rx="5" fill="#1E293B"/>
+  <text x="384.0" y="90" text-anchor="middle" font-size="11" font-weight="700" fill="#FFFFFF">o6</text>
+  <rect x="465" y="70" width="148" height="32" rx="5" fill="#1E293B"/>
+  <text x="539.0" y="90" text-anchor="middle" font-size="11" font-weight="700" fill="#FFFFFF">o6_sb_twin</text>
+  <rect x="620" y="70" width="148" height="32" rx="5" fill="#1E293B"/>
+  <text x="694.0" y="90" text-anchor="middle" font-size="11" font-weight="700" fill="#FFFFFF">dir_g_lite_v2</text>
+  <rect x="775" y="70" width="148" height="32" rx="5" fill="#1E293B"/>
+  <text x="849.0" y="90" text-anchor="middle" font-size="11" font-weight="700" fill="#FFFFFF">dir_g_lite_v2_nostab</text>
+  <text x="300" y="130" text-anchor="end" font-size="11.5" font-weight="600" fill="#0F172A">high_fanout (2 ca — hình sao)</text>
+  <rect x="310" y="110" width="148" height="30" rx="5" fill="#FEE2E2" stroke="#FFFFFF" stroke-width="1"/>
+  <text x="384.0" y="129" text-anchor="middle" font-size="10.8" font-weight="700" fill="#991B1B">0/10</text>
+  <rect x="465" y="110" width="148" height="30" rx="5" fill="#D1FAE5" stroke="#FFFFFF" stroke-width="1"/>
+  <text x="539.0" y="129" text-anchor="middle" font-size="10.8" font-weight="700" fill="#065F46">10/10 (3.86s)</text>
+  <rect x="620" y="110" width="148" height="30" rx="5" fill="#D1FAE5" stroke="#FFFFFF" stroke-width="1"/>
+  <text x="694.0" y="129" text-anchor="middle" font-size="10.8" font-weight="700" fill="#065F46">10/10 (0.038s ★)</text>
+  <rect x="775" y="110" width="148" height="30" rx="5" fill="#D1FAE5" stroke="#FFFFFF" stroke-width="1"/>
+  <text x="849.0" y="129" text-anchor="middle" font-size="10.8" font-weight="700" fill="#065F46">10/10 (0.039s ★)</text>
+  <text x="300" y="166" text-anchor="end" font-size="11.5" font-weight="600" fill="#0F172A">dependent_planted_feasible (3 ca)</text>
+  <rect x="310" y="146" width="148" height="30" rx="5" fill="#D1FAE5" stroke="#FFFFFF" stroke-width="1"/>
+  <text x="384.0" y="165" text-anchor="middle" font-size="10.8" font-weight="700" fill="#065F46">15/15 (0.06s)</text>
+  <rect x="465" y="146" width="148" height="30" rx="5" fill="#D1FAE5" stroke="#FFFFFF" stroke-width="1"/>
+  <text x="539.0" y="165" text-anchor="middle" font-size="10.8" font-weight="700" fill="#065F46">15/15 (0.06s)</text>
+  <rect x="620" y="146" width="148" height="30" rx="5" fill="#D1FAE5" stroke="#FFFFFF" stroke-width="1"/>
+  <text x="694.0" y="165" text-anchor="middle" font-size="10.8" font-weight="700" fill="#065F46">15/15 (0.11s)</text>
+  <rect x="775" y="146" width="148" height="30" rx="5" fill="#D1FAE5" stroke="#FFFFFF" stroke-width="1"/>
+  <text x="849.0" y="165" text-anchor="middle" font-size="10.8" font-weight="700" fill="#065F46">15/15 (0.10s)</text>
+  <text x="300" y="202" text-anchor="end" font-size="11.5" font-weight="600" fill="#0F172A">topology_constrained (1 ca)</text>
+  <rect x="310" y="182" width="148" height="30" rx="5" fill="#D1FAE5" stroke="#FFFFFF" stroke-width="1"/>
+  <text x="384.0" y="201" text-anchor="middle" font-size="10.8" font-weight="700" fill="#065F46">5/5 (2.38s)</text>
+  <rect x="465" y="182" width="148" height="30" rx="5" fill="#D1FAE5" stroke="#FFFFFF" stroke-width="1"/>
+  <text x="539.0" y="201" text-anchor="middle" font-size="10.8" font-weight="700" fill="#065F46">5/5 (2.43s)</text>
+  <rect x="620" y="182" width="148" height="30" rx="5" fill="#D1FAE5" stroke="#FFFFFF" stroke-width="1"/>
+  <text x="694.0" y="201" text-anchor="middle" font-size="10.8" font-weight="700" fill="#065F46">5/5 (2.60s)</text>
+  <rect x="775" y="182" width="148" height="30" rx="5" fill="#D1FAE5" stroke="#FFFFFF" stroke-width="1"/>
+  <text x="849.0" y="201" text-anchor="middle" font-size="10.8" font-weight="700" fill="#065F46">5/5 (2.49s)</text>
+  <text x="300" y="238" text-anchor="end" font-size="11.5" font-weight="600" fill="#0F172A">resource_saturation (2 ca)</text>
+  <rect x="310" y="218" width="148" height="30" rx="5" fill="#FEF3C7" stroke="#FFFFFF" stroke-width="1"/>
+  <text x="384.0" y="237" text-anchor="middle" font-size="10.8" font-weight="700" fill="#92400E">5/10 (0.12s)</text>
+  <rect x="465" y="218" width="148" height="30" rx="5" fill="#FEF3C7" stroke="#FFFFFF" stroke-width="1"/>
+  <text x="539.0" y="237" text-anchor="middle" font-size="10.8" font-weight="700" fill="#92400E">5/10 (0.12s)</text>
+  <rect x="620" y="218" width="148" height="30" rx="5" fill="#FEF3C7" stroke="#FFFFFF" stroke-width="1"/>
+  <text x="694.0" y="237" text-anchor="middle" font-size="10.8" font-weight="700" fill="#92400E">5/10 (0.19s)</text>
+  <rect x="775" y="218" width="148" height="30" rx="5" fill="#FEF3C7" stroke="#FFFFFF" stroke-width="1"/>
+  <text x="849.0" y="237" text-anchor="middle" font-size="10.8" font-weight="700" fill="#92400E">5/10 (0.13s)</text>
+  <text x="300" y="274" text-anchor="end" font-size="11.5" font-weight="600" fill="#0F172A">register_pressure_stress (4 ca)</text>
+  <rect x="310" y="254" width="148" height="30" rx="5" fill="#FEF3C7" stroke="#FFFFFF" stroke-width="1"/>
+  <text x="384.0" y="273" text-anchor="middle" font-size="10.8" font-weight="700" fill="#92400E">10/20 (7.44s ★)</text>
+  <rect x="465" y="254" width="148" height="30" rx="5" fill="#FEF3C7" stroke="#FFFFFF" stroke-width="1"/>
+  <text x="539.0" y="273" text-anchor="middle" font-size="10.8" font-weight="700" fill="#92400E">5/20 (0.59s)</text>
+  <rect x="620" y="254" width="148" height="30" rx="5" fill="#FEF3C7" stroke="#FFFFFF" stroke-width="1"/>
+  <text x="694.0" y="273" text-anchor="middle" font-size="10.8" font-weight="700" fill="#92400E">5/20 (0.60s)</text>
+  <rect x="775" y="254" width="148" height="30" rx="5" fill="#FEF3C7" stroke="#FFFFFF" stroke-width="1"/>
+  <text x="849.0" y="273" text-anchor="middle" font-size="10.8" font-weight="700" fill="#92400E">5/20 (0.60s)</text>
+  <text x="300" y="310" text-anchor="end" font-size="11.5" font-weight="600" fill="#0F172A">long_preservation (3 ca)</text>
+  <rect x="310" y="290" width="148" height="30" rx="5" fill="#FEF3C7" stroke="#FFFFFF" stroke-width="1"/>
+  <text x="384.0" y="309" text-anchor="middle" font-size="10.8" font-weight="700" fill="#92400E">5/15 (3.73s)</text>
+  <rect x="465" y="290" width="148" height="30" rx="5" fill="#FEF3C7" stroke="#FFFFFF" stroke-width="1"/>
+  <text x="539.0" y="309" text-anchor="middle" font-size="10.8" font-weight="700" fill="#92400E">5/15 (0.65s)</text>
+  <rect x="620" y="290" width="148" height="30" rx="5" fill="#FEF3C7" stroke="#FFFFFF" stroke-width="1"/>
+  <text x="694.0" y="309" text-anchor="middle" font-size="10.8" font-weight="700" fill="#92400E">5/15 (0.65s)</text>
+  <rect x="775" y="290" width="148" height="30" rx="5" fill="#FEF3C7" stroke="#FFFFFF" stroke-width="1"/>
+  <text x="849.0" y="309" text-anchor="middle" font-size="10.8" font-weight="700" fill="#92400E">5/15 (0.66s)</text>
+  <text x="300" y="346" text-anchor="end" font-size="11.5" font-weight="600" fill="#0F172A">sparse_recurrence (2 ca)</text>
+  <rect x="310" y="326" width="148" height="30" rx="5" fill="#FEF3C7" stroke="#FFFFFF" stroke-width="1"/>
+  <text x="384.0" y="345" text-anchor="middle" font-size="10.8" font-weight="700" fill="#92400E">5/10 (0.24s)</text>
+  <rect x="465" y="326" width="148" height="30" rx="5" fill="#FEF3C7" stroke="#FFFFFF" stroke-width="1"/>
+  <text x="539.0" y="345" text-anchor="middle" font-size="10.8" font-weight="700" fill="#92400E">5/10 (0.24s)</text>
+  <rect x="620" y="326" width="148" height="30" rx="5" fill="#FEF3C7" stroke="#FFFFFF" stroke-width="1"/>
+  <text x="694.0" y="345" text-anchor="middle" font-size="10.8" font-weight="700" fill="#92400E">5/10 (1.11s)</text>
+  <rect x="775" y="326" width="148" height="30" rx="5" fill="#FEF3C7" stroke="#FFFFFF" stroke-width="1"/>
+  <text x="849.0" y="345" text-anchor="middle" font-size="10.8" font-weight="700" fill="#92400E">5/10 (1.10s)</text>
+  <text x="300" y="382" text-anchor="end" font-size="11.5" font-weight="600" fill="#0F172A">dense_dependency (3 ca)</text>
+  <rect x="310" y="362" width="148" height="30" rx="5" fill="#FEE2E2" stroke="#FFFFFF" stroke-width="1"/>
+  <text x="384.0" y="381" text-anchor="middle" font-size="10.8" font-weight="700" fill="#991B1B">0/15</text>
+  <rect x="465" y="362" width="148" height="30" rx="5" fill="#FEE2E2" stroke="#FFFFFF" stroke-width="1"/>
+  <text x="539.0" y="381" text-anchor="middle" font-size="10.8" font-weight="700" fill="#991B1B">0/15</text>
+  <rect x="620" y="362" width="148" height="30" rx="5" fill="#FEE2E2" stroke="#FFFFFF" stroke-width="1"/>
+  <text x="694.0" y="381" text-anchor="middle" font-size="10.8" font-weight="700" fill="#991B1B">0/15</text>
+  <rect x="775" y="362" width="148" height="30" rx="5" fill="#FEE2E2" stroke="#FFFFFF" stroke-width="1"/>
+  <text x="849.0" y="381" text-anchor="middle" font-size="10.8" font-weight="700" fill="#991B1B">0/15</text>
+  <text x="300" y="418" text-anchor="end" font-size="11.5" font-weight="600" fill="#0F172A">mixed_architecture (2 ca, UNSAT*)</text>
+  <rect x="310" y="398" width="148" height="30" rx="5" fill="#E2E8F0" stroke="#FFFFFF" stroke-width="1"/>
+  <text x="384.0" y="417" text-anchor="middle" font-size="10.8" font-weight="700" fill="#475569">0/10</text>
+  <rect x="465" y="398" width="148" height="30" rx="5" fill="#E2E8F0" stroke="#FFFFFF" stroke-width="1"/>
+  <text x="539.0" y="417" text-anchor="middle" font-size="10.8" font-weight="700" fill="#475569">0/10</text>
+  <rect x="620" y="398" width="148" height="30" rx="5" fill="#E2E8F0" stroke="#FFFFFF" stroke-width="1"/>
+  <text x="694.0" y="417" text-anchor="middle" font-size="10.8" font-weight="700" fill="#475569">0/10</text>
+  <rect x="775" y="398" width="148" height="30" rx="5" fill="#E2E8F0" stroke="#FFFFFF" stroke-width="1"/>
+  <text x="849.0" y="417" text-anchor="middle" font-size="10.8" font-weight="700" fill="#475569">0/10</text>
+  <text x="300" y="454" text-anchor="end" font-size="11.5" font-weight="600" fill="#0F172A">tight_lb_unsat (1 ca, UNSAT*)</text>
+  <rect x="310" y="434" width="148" height="30" rx="5" fill="#E2E8F0" stroke="#FFFFFF" stroke-width="1"/>
+  <text x="384.0" y="453" text-anchor="middle" font-size="10.8" font-weight="700" fill="#475569">0/5</text>
+  <rect x="465" y="434" width="148" height="30" rx="5" fill="#E2E8F0" stroke="#FFFFFF" stroke-width="1"/>
+  <text x="539.0" y="453" text-anchor="middle" font-size="10.8" font-weight="700" fill="#475569">0/5</text>
+  <rect x="620" y="434" width="148" height="30" rx="5" fill="#E2E8F0" stroke="#FFFFFF" stroke-width="1"/>
+  <text x="694.0" y="453" text-anchor="middle" font-size="10.8" font-weight="700" fill="#475569">0/5</text>
+  <rect x="775" y="434" width="148" height="30" rx="5" fill="#E2E8F0" stroke="#FFFFFF" stroke-width="1"/>
+  <text x="849.0" y="453" text-anchor="middle" font-size="10.8" font-weight="700" fill="#475569">0/5</text>
+<rect x="26" y="476" width="908" height="44" rx="8" fill="#FFF7ED" stroke="#FED7AA"/>
+<text x="40" y="495" font-size="11" font-weight="700" fill="#9A3412">Phát hiện đối nghịch quan trọng (★):</text>
+<text x="242" y="495" font-size="11" fill="#7C2D12">G-Lite v2 thắng áp đảo trên high_fanout (0.038s vs O6 TIMEOUT, nhanh hơn O6+SB-Twin 22.5x–175.2x);</text>
+<text x="40" y="512" font-size="11" fill="#7C2D12">ngược lại O6 thắng trên register_pressure_stress-64 (16 nhóm twin, R=4) do SB-Twin siết quá chặt khi có quá nhiều nhóm sinh đôi.</text>
+
+  </g>
+</svg>
+</div>
+      </div>
+
+      <div id="tab-wp52sp" class="tab-panel">
+        <p>Thí nghiệm đo độ nhạy quỹ đạo tìm kiếm bằng <code>Solver.set_phases</code> (5 seed <code>101..505</code>) trên 6 ca khó khóa trước — <strong>tách biệt hoàn toàn</strong> khỏi bảng PAR-2 nhánh chính (<code>solver_seed_applied = true</code> trên 60/60 trials).</p>
+        <div class="figure-wrap"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 352" width="960" height="352" role="img" aria-label="Phân tích độ nhạy set_phases WP52">
+  <title>Phân tích độ nhạy set_phases WP52</title>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+    </marker>
+    <marker id="arrowGreen" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#059669"/>
+    </marker>
+  </defs>
+  <rect width="960" height="352" rx="12" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.2"/>
+  <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+<text x="480" y="30" text-anchor="middle" font-size="17.5" font-weight="700" fill="#0F172A">Hình 6. Nhánh Độ nhạy Phụ (set_phases) — Thời gian &amp; Đa dạng Quỹ đạo trên topology_constrained-48</text>
+<text x="480" y="50" text-anchor="middle" font-size="12" fill="#475569">Tách biệt hoàn toàn khỏi bảng PAR-2 nhánh chính (60 trials: 10/10 giải được trên ca này, 40 TIMEOUT, 10 UNSAT cấu trúc)</text>
+<rect x="190" y="66" width="12" height="12" rx="2" fill="#0284C7"/><text x="208" y="76" font-size="11" fill="#334155">G-Lite v2 (có SB-Stab)</text>
+<rect x="370" y="66" width="12" height="12" rx="2" fill="#059669"/><text x="388" y="76" font-size="11" fill="#334155">G-Lite v2 chuẩn (No-Stab)</text>
+<rect x="22" y="96" width="608" height="236" rx="10" fill="#F8FAFC" stroke="#E2E8F0"/>
+  <line x1="76" y1="292.0" x2="620" y2="292.0" stroke="#E2E8F0" stroke-dasharray="3,3"/>
+  <text x="68" y="296.0" text-anchor="end" font-size="10.5" fill="#64748B">0s</text>
+  <line x1="76" y1="256.0" x2="620" y2="256.0" stroke="#E2E8F0" stroke-dasharray="3,3"/>
+  <text x="68" y="260.0" text-anchor="end" font-size="10.5" fill="#64748B">1s</text>
+  <line x1="76" y1="220.0" x2="620" y2="220.0" stroke="#E2E8F0" stroke-dasharray="3,3"/>
+  <text x="68" y="224.0" text-anchor="end" font-size="10.5" fill="#64748B">2s</text>
+  <line x1="76" y1="184.0" x2="620" y2="184.0" stroke="#E2E8F0" stroke-dasharray="3,3"/>
+  <text x="68" y="188.0" text-anchor="end" font-size="10.5" fill="#64748B">3s</text>
+  <line x1="76" y1="148.0" x2="620" y2="148.0" stroke="#E2E8F0" stroke-dasharray="3,3"/>
+  <text x="68" y="152.0" text-anchor="end" font-size="10.5" fill="#64748B">4s</text>
+  <line x1="76" y1="112.0" x2="620" y2="112.0" stroke="#E2E8F0" stroke-dasharray="3,3"/>
+  <text x="68" y="116.0" text-anchor="end" font-size="10.5" fill="#64748B">5s</text>
+  <rect x="95" y="194.9" width="34" height="97.1" rx="4" fill="#0284C7"/>
+  <text x="112.0" y="189.9" text-anchor="middle" font-size="10" font-weight="600" fill="#075985">2.70s</text>
+  <rect x="135" y="200.3" width="34" height="91.7" rx="4" fill="#059669"/>
+  <text x="152.0" y="195.3" text-anchor="middle" font-size="10" font-weight="600" fill="#065F46">2.55s</text>
+  <text x="132" y="310" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0F172A">Seed 101</text>
+  <text x="132" y="325" text-anchor="middle" font-size="9.5" fill="#64748B">171 xung đột</text>
+  <rect x="203" y="180.1" width="34" height="111.9" rx="4" fill="#0284C7"/>
+  <text x="220.0" y="175.1" text-anchor="middle" font-size="10" font-weight="600" fill="#075985">3.11s</text>
+  <rect x="243" y="184.9" width="34" height="107.1" rx="4" fill="#059669"/>
+  <text x="260.0" y="179.9" text-anchor="middle" font-size="10" font-weight="600" fill="#065F46">2.98s</text>
+  <text x="240" y="310" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0F172A">Seed 202</text>
+  <text x="240" y="325" text-anchor="middle" font-size="9.5" fill="#64748B">2,203 xung đột</text>
+  <rect x="311" y="188.3" width="34" height="103.7" rx="4" fill="#0284C7"/>
+  <text x="328.0" y="183.3" text-anchor="middle" font-size="10" font-weight="600" fill="#075985">2.88s</text>
+  <rect x="351" y="192.5" width="34" height="99.5" rx="4" fill="#059669"/>
+  <text x="368.0" y="187.5" text-anchor="middle" font-size="10" font-weight="600" fill="#065F46">2.76s</text>
+  <text x="348" y="310" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0F172A">Seed 303</text>
+  <text x="348" y="325" text-anchor="middle" font-size="9.5" fill="#64748B">1,150 xung đột</text>
+  <rect x="419" y="194.3" width="34" height="97.7" rx="4" fill="#0284C7"/>
+  <text x="436.0" y="189.3" text-anchor="middle" font-size="10" font-weight="600" fill="#075985">2.71s</text>
+  <rect x="459" y="199.1" width="34" height="92.9" rx="4" fill="#059669"/>
+  <text x="476.0" y="194.1" text-anchor="middle" font-size="10" font-weight="600" fill="#065F46">2.58s</text>
+  <text x="456" y="310" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0F172A">Seed 404</text>
+  <text x="456" y="325" text-anchor="middle" font-size="9.5" fill="#64748B">545 xung đột</text>
+  <rect x="527" y="194.8" width="34" height="97.2" rx="4" fill="#0284C7"/>
+  <text x="544.0" y="189.8" text-anchor="middle" font-size="10" font-weight="600" fill="#075985">2.70s</text>
+  <rect x="567" y="199.2" width="34" height="92.8" rx="4" fill="#059669"/>
+  <text x="584.0" y="194.2" text-anchor="middle" font-size="10" font-weight="600" fill="#065F46">2.58s</text>
+  <text x="564" y="310" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0F172A">Seed 505</text>
+  <text x="564" y="325" text-anchor="middle" font-size="9.5" fill="#64748B">603 xung đột</text>
+
+    <rect x="646" y="96" width="290" height="236" rx="10" fill="#F8FAFC" stroke="#CBD5E1"/>
+    <text x="664" y="122" font-size="12.5" font-weight="700" fill="#0F172A">Ý nghĩa thí nghiệm tách riêng</text>
+    <text x="664" y="144" font-size="11" fill="#334155">• Nhánh chính (g3 mặc định) hoàn toàn</text>
+    <text x="674" y="160" font-size="11" fill="#334155">xác định (solver_seed_applied = false).</text>
+    <text x="664" y="182" font-size="11" fill="#334155">• Nhánh set_phases bơm pha khởi tạo</text>
+    <text x="674" y="198" font-size="11" fill="#334155">ngẫu nhiên theo 5 hạt giống 101..505.</text>
+    <text x="664" y="220" font-size="11" font-weight="700" fill="#065F46">• Trên topology_constrained-48:</text>
+    <text x="674" y="236" font-size="11" fill="#047857">5/5 quỹ đạo &amp; 5/5 nghiệm khác nhau,</text>
+    <text x="674" y="252" font-size="11" fill="#047857">cùng đạt II=3 hợp lệ (10/10 PASS).</text>
+    <text x="664" y="274" font-size="11" fill="#334155">• No-Stab nhanh hơn v2 đều đặn ~0.14s</text>
+    <text x="674" y="290" font-size="11" fill="#334155">với cùng số xung đột → chứng minh trực</text>
+    <text x="674" y="306" font-size="11" fill="#334155">tiếp chi phí thừa của SB-Stab.</text>
+    
+  </g>
+</svg>
+</div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Biến thể</th><th class="num">Seed</th><th class="num">II hợp lệ</th><th class="num">Thời gian (wall)</th><th class="num">Xung đột</th><th class="num">Quyết định</th><th>Model Prefix</th></tr></thead>
+            <tbody><tr><td><code>dir_g_lite_v2</code></td><td class='num'><code>101</code></td><td class='num'>II = 3</td><td class='num'>2.6976s</td><td class='num'>171</td><td class='num'>6,980</td><td><code>51a71e83a6cf</code></td></tr><tr><td><code>dir_g_lite_v2</code></td><td class='num'><code>202</code></td><td class='num'>II = 3</td><td class='num'>3.1089s</td><td class='num'>2,203</td><td class='num'>22,932</td><td><code>a17aeec29614</code></td></tr><tr><td><code>dir_g_lite_v2</code></td><td class='num'><code>303</code></td><td class='num'>II = 3</td><td class='num'>2.8819s</td><td class='num'>1,150</td><td class='num'>9,617</td><td><code>fc0245660abf</code></td></tr><tr><td><code>dir_g_lite_v2</code></td><td class='num'><code>404</code></td><td class='num'>II = 3</td><td class='num'>2.7130s</td><td class='num'>545</td><td class='num'>14,083</td><td><code>258b5de84dc9</code></td></tr><tr><td><code>dir_g_lite_v2</code></td><td class='num'><code>505</code></td><td class='num'>II = 3</td><td class='num'>2.6989s</td><td class='num'>603</td><td class='num'>11,435</td><td><code>4f061ed86685</code></td></tr><tr><td><code>dir_g_lite_v2_nostab</code></td><td class='num'><code>101</code></td><td class='num'>II = 3</td><td class='num'>2.5483s</td><td class='num'>171</td><td class='num'>6,980</td><td><code>51a71e83a6cf</code></td></tr><tr><td><code>dir_g_lite_v2_nostab</code></td><td class='num'><code>202</code></td><td class='num'>II = 3</td><td class='num'>2.9756s</td><td class='num'>2,203</td><td class='num'>22,932</td><td><code>a17aeec29614</code></td></tr><tr><td><code>dir_g_lite_v2_nostab</code></td><td class='num'><code>303</code></td><td class='num'>II = 3</td><td class='num'>2.7633s</td><td class='num'>1,150</td><td class='num'>9,617</td><td><code>fc0245660abf</code></td></tr><tr><td><code>dir_g_lite_v2_nostab</code></td><td class='num'><code>404</code></td><td class='num'>II = 3</td><td class='num'>2.5804s</td><td class='num'>545</td><td class='num'>14,083</td><td><code>258b5de84dc9</code></td></tr><tr><td><code>dir_g_lite_v2_nostab</code></td><td class='num'><code>505</code></td><td class='num'>II = 3</td><td class='num'>2.5783s</td><td class='num'>603</td><td class='num'>11,435</td><td><code>4f061ed86685</code></td></tr></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div id="tab-wp43" class="tab-panel">
+        <p>Đợt chạy phát triển trên GCP VM <code>cgra</code> (12 bài tập × 5 biến thể × 5 lặp = 300 trials, trần 12s, cgroup v2 cô lập từng trial).</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Biến thể</th><th class="num">Giải được</th><th class="num">Mean PAR-2</th><th class="num">Trung vị nội</th><th class="num">Trung vị RAM cgroup</th></tr></thead>
+            <tbody><tr class='row-highlight'><td><code>dir_g_lite_v2_nostab</code></td><td class='num'><strong>55/60</strong></td><td class='num'><strong>3.07214s</strong></td><td class='num'>0.06446s</td><td class='num'>21.02 MiB</td></tr><tr><td><code>dir_g_lite_v2</code></td><td class='num'><strong>55/60</strong></td><td class='num'><strong>3.06842s</strong></td><td class='num'>0.06420s</td><td class='num'>20.81 MiB</td></tr><tr><td><code>o6_sb_twin</code></td><td class='num'><strong>55/60</strong></td><td class='num'><strong>3.15626s</strong></td><td class='num'>0.16241s</td><td class='num'>26.71 MiB</td></tr><tr><td><code>dir_g_bound_sbtwin</code></td><td class='num'><strong>55/60</strong></td><td class='num'><strong>3.16899s</strong></td><td class='num'>0.17130s</td><td class='num'>26.24 MiB</td></tr><tr><td><code>o6</code></td><td class='num'><strong>40/60</strong></td><td class='num'><strong>8.80314s</strong></td><td class='num'>0.05566s</td><td class='num'>20.58 MiB</td></tr></tbody>
+          </table>
+        </div>
+        <div class="figure-wrap"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 470" width="960" height="470" role="img" aria-label="So sánh WP41 Ablation và WP43 Linux Development">
+  <title>So sánh WP41 Ablation và WP43 Linux Development</title>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+    </marker>
+    <marker id="arrowGreen" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#059669"/>
+    </marker>
+  </defs>
+  <rect width="960" height="470" rx="12" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.2"/>
+  <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+<text x="480" y="32" text-anchor="middle" font-size="17.5" font-weight="700" fill="#0F172A">Hình 2. Thực nghiệm phát triển: WP41 (13 biến thể) và WP43 trên Linux (300 trials)</text>
+<text x="480" y="53" text-anchor="middle" font-size="12" fill="#475569">Điểm PAR-2 càng THẤP càng tốt (phạt 2× thời gian trần nếu hết giờ). Màu đỏ = kết quả âm của H3/H4.</text>
+<rect x="20" y="68" width="474" height="384" rx="10" fill="#F8FAFC" stroke="#E2E8F0"/>
+<text x="257" y="88" text-anchor="middle" font-size="13" font-weight="700" fill="#0F172A">A. WP41 Ablation (104 trials, 8 bài tập phát triển, trần 8s)</text>
+  <text x="172" y="110" text-anchor="end" font-size="11" font-weight="700" fill="#1E293B">dir_g_lite_v2_nostab</text>
+  <rect x="180" y="98" width="28.1" height="16" rx="3" fill="#059669"/>
+  <text x="214.1" y="110" font-size="10.5" fill="#334155">1.96s (8/8)</text>
+  <text x="172" y="136" text-anchor="end" font-size="11" font-weight="400" fill="#1E293B">o6_sb_twin</text>
+  <rect x="180" y="124" width="28.9" height="16" rx="3" fill="#94A3B8"/>
+  <text x="214.9" y="136" font-size="10.5" fill="#334155">2.01s (8/8)</text>
+  <text x="172" y="162" text-anchor="end" font-size="11" font-weight="400" fill="#1E293B">o6_sb</text>
+  <rect x="180" y="150" width="29.3" height="16" rx="3" fill="#94A3B8"/>
+  <text x="215.3" y="162" font-size="10.5" fill="#334155">2.04s (8/8)</text>
+  <text x="172" y="188" text-anchor="end" font-size="11" font-weight="400" fill="#1E293B">dir_g_bound_sbtwin</text>
+  <rect x="180" y="176" width="31.7" height="16" rx="3" fill="#94A3B8"/>
+  <text x="217.7" y="188" font-size="10.5" fill="#334155">2.20s (8/8)</text>
+  <text x="172" y="214" text-anchor="end" font-size="11" font-weight="700" fill="#1E293B">dir_g_lite_v2</text>
+  <rect x="180" y="202" width="36.0" height="16" rx="3" fill="#0284C7"/>
+  <text x="222.0" y="214" font-size="10.5" fill="#334155">2.51s (8/8)</text>
+  <text x="172" y="240" text-anchor="end" font-size="11" font-weight="400" fill="#1E293B">dir_g_lite</text>
+  <rect x="180" y="228" width="40.7" height="16" rx="3" fill="#94A3B8"/>
+  <text x="226.7" y="240" font-size="10.5" fill="#334155">2.83s (8/8)</text>
+  <text x="172" y="266" text-anchor="end" font-size="11" font-weight="400" fill="#1E293B">o6_b</text>
+  <rect x="180" y="254" width="50.4" height="16" rx="3" fill="#94A3B8"/>
+  <text x="236.4" y="266" font-size="10.5" fill="#334155">3.51s (7/8)</text>
+  <text x="172" y="292" text-anchor="end" font-size="11" font-weight="400" fill="#1E293B">o6_aut_sb</text>
+  <rect x="180" y="280" width="85.5" height="16" rx="3" fill="#94A3B8"/>
+  <text x="271.5" y="292" font-size="10.5" fill="#334155">5.95s (6/8)</text>
+  <text x="172" y="318" text-anchor="end" font-size="11" font-weight="700" fill="#1E293B">o6</text>
+  <rect x="180" y="306" width="106.6" height="16" rx="3" fill="#64748B"/>
+  <text x="292.6" y="318" font-size="10.5" fill="#334155">7.42s (5/8)</text>
+  <text x="172" y="344" text-anchor="end" font-size="11" font-weight="400" fill="#1E293B">o6_h4b</text>
+  <rect x="180" y="332" width="173.5" height="16" rx="3" fill="#DC2626"/>
+  <text x="359.5" y="344" font-size="10.5" fill="#334155">12.07s (2/8)</text>
+  <text x="172" y="370" text-anchor="end" font-size="11" font-weight="400" fill="#1E293B">o6_h4a</text>
+  <rect x="180" y="358" width="174.2" height="16" rx="3" fill="#DC2626"/>
+  <text x="360.2" y="370" font-size="10.5" fill="#334155">12.12s (2/8)</text>
+  <text x="172" y="396" text-anchor="end" font-size="11" font-weight="400" fill="#1E293B">o6_h4ab</text>
+  <rect x="180" y="384" width="174.2" height="16" rx="3" fill="#DC2626"/>
+  <text x="360.2" y="396" font-size="10.5" fill="#334155">12.12s (2/8)</text>
+  <text x="172" y="422" text-anchor="end" font-size="11" font-weight="400" fill="#1E293B">o6_h3_quotient</text>
+  <rect x="180" y="410" width="201.9" height="16" rx="3" fill="#DC2626"/>
+  <text x="387.9" y="422" font-size="10.5" fill="#334155">14.05s (1/8)</text>
+<rect x="514" y="68" width="426" height="384" rx="10" fill="#F8FAFC" stroke="#E2E8F0"/>
+<text x="727" y="88" text-anchor="middle" font-size="13" font-weight="700" fill="#0F172A">B. WP43 Linux cgroup v2 (300 trials, trần 12s)</text>
+  <text x="540" y="124" font-size="12" font-weight="700" fill="#0F172A">dir_g_lite_v2_nostab</text>
+  <rect x="540" y="130" width="72.2" height="20" rx="4" fill="#059669"/>
+  <text x="620.2" y="145" font-size="11.5" font-weight="600" fill="#1E293B">3.07s  |  55/60 giải được</text>
+  <text x="540" y="176" font-size="12" font-weight="700" fill="#0F172A">dir_g_lite_v2</text>
+  <rect x="540" y="182" width="72.1" height="20" rx="4" fill="#0284C7"/>
+  <text x="620.1" y="197" font-size="11.5" font-weight="600" fill="#1E293B">3.07s  |  55/60 giải được</text>
+  <text x="540" y="228" font-size="12" font-weight="700" fill="#0F172A">o6_sb_twin</text>
+  <rect x="540" y="234" width="74.2" height="20" rx="4" fill="#D97706"/>
+  <text x="622.2" y="249" font-size="11.5" font-weight="600" fill="#1E293B">3.16s  |  55/60 giải được</text>
+  <text x="540" y="280" font-size="12" font-weight="700" fill="#0F172A">dir_g_bound_sbtwin</text>
+  <rect x="540" y="286" width="74.5" height="20" rx="4" fill="#94A3B8"/>
+  <text x="622.5" y="301" font-size="11.5" font-weight="600" fill="#1E293B">3.17s  |  55/60 giải được</text>
+  <text x="540" y="332" font-size="12" font-weight="700" fill="#0F172A">o6</text>
+  <rect x="540" y="338" width="206.9" height="20" rx="4" fill="#64748B"/>
+  <text x="754.9" y="353" font-size="11.5" font-weight="600" fill="#1E293B">8.80s  |  40/60 giải được</text>
+<rect x="536" y="382" width="382" height="54" rx="8" fill="#ECFDF5" stroke="#A7F3D0"/>
+<text x="550" y="403" font-size="11.5" font-weight="700" fill="#065F46">Kết luận giai đoạn phát triển (Dev):</text>
+<text x="550" y="422" font-size="11" fill="#047857">G-Lite v2 (No-Stab) giảm PAR-2 từ 8.80s xuống 3.07s (-65%), giải 55/60.</text>
+
+  </g>
+</svg>
+</div>
+      </div>
+
+      <div id="tab-wp41" class="tab-panel">
+        <p>Sàng lọc 13 biến thể trên 8 bài tập phát triển (104 trials, trần 8s) — cho thấy rõ kết quả âm của nhóm thương số <code>H3</code>/<code>H4</code> (chỉ giải 1–2/8) và <code>o6_aut_sb</code> (6/8).</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Biến thể</th><th class="num">Giải được</th><th class="num">Mean PAR-2</th><th class="num">Trung vị nội</th></tr></thead>
+            <tbody><tr><td><code>dir_g_lite_v2_nostab</code> <span class="badge badge-green">Chuẩn khuyến nghị</span></td><td class='num'>8/8</td><td class='num'><strong>1.9553s</strong></td><td class='num'>0.3400s</td></tr><tr><td><code>o6_sb_twin</code> </td><td class='num'>8/8</td><td class='num'><strong>2.0136s</strong></td><td class='num'>0.8258s</td></tr><tr><td><code>o6_sb</code> </td><td class='num'>8/8</td><td class='num'><strong>2.0372s</strong></td><td class='num'>0.8461s</td></tr><tr><td><code>dir_g_bound_sbtwin</code> </td><td class='num'>8/8</td><td class='num'><strong>2.2044s</strong></td><td class='num'>1.1283s</td></tr><tr><td><code>dir_g_lite_v2</code> </td><td class='num'>8/8</td><td class='num'><strong>2.5077s</strong></td><td class='num'>0.3459s</td></tr><tr><td><code>dir_g_lite</code> </td><td class='num'>8/8</td><td class='num'><strong>2.8302s</strong></td><td class='num'>0.8940s</td></tr><tr><td><code>o6_b</code> </td><td class='num'>7/8</td><td class='num'><strong>3.5070s</strong></td><td class='num'>0.2814s</td></tr><tr><td><code>o6_aut_sb</code> </td><td class='num'>6/8</td><td class='num'><strong>5.9470s</strong></td><td class='num'>2.0055s</td></tr><tr><td><code>o6</code> <span class="badge badge-slate">Nền tảng</span></td><td class='num'>5/8</td><td class='num'><strong>7.4165s</strong></td><td class='num'>0.2965s</td></tr><tr><td><code>o6_h4b</code> <span class="badge badge-red">Kết quả âm</span></td><td class='num'>2/8</td><td class='num'><strong>12.0695s</strong></td><td class='num'>0.0328s</td></tr><tr><td><code>o6_h4a</code> <span class="badge badge-red">Kết quả âm</span></td><td class='num'>2/8</td><td class='num'><strong>12.1150s</strong></td><td class='num'>0.2107s</td></tr><tr><td><code>o6_h4ab</code> <span class="badge badge-red">Kết quả âm</span></td><td class='num'>2/8</td><td class='num'><strong>12.1194s</strong></td><td class='num'>0.2104s</td></tr><tr><td><code>o6_h3_quotient</code> <span class="badge badge-red">Kết quả âm</span></td><td class='num'>1/8</td><td class='num'><strong>14.0482s</strong></td><td class='num'>0.1633s</td></tr></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div id="tab-wp50" class="tab-panel">
+        <p>Pilot 35 trials trên 7 DFG của tác giả bài báo gốc (4×4 Torus, R=10). Mọi lượt chạy <code>SAT-MapIt Original</code> được đánh dấu tách biệt <code>NOT_COMPARABLE</code> do khác hợp đồng vật lý.</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>DFG tác giả</th><th class="num">o6</th><th class="num">o6_sb_twin</th><th class="num">dir_g_lite_v2</th><th class="num">dir_g_lite_v2_nostab</th><th class="num">SAT-MapIt Original</th></tr></thead>
+            <tbody><tr><td><code>BitCount</code></td><td class='num'>3</td><td class='num'>3</td><td class='num'>3</td><td class='num'><strong>3</strong></td><td class='num'>4 <span class='badge badge-amber'>NOT_COMPARABLE</span></td></tr><tr><td><code>GSM</code></td><td class='num'>4</td><td class='num'>4</td><td class='num'>4</td><td class='num'><strong>4</strong></td><td class='num'>4 <span class='badge badge-amber'>NOT_COMPARABLE</span></td></tr><tr><td><code>ReverseBits</code></td><td class='num'>3</td><td class='num'>3</td><td class='num'>3</td><td class='num'><strong>3</strong></td><td class='num'>3 <span class='badge badge-amber'>NOT_COMPARABLE</span></td></tr><tr><td><code>SHA1</code></td><td class='num'>3</td><td class='num'>3</td><td class='num'>3</td><td class='num'><strong>3</strong></td><td class='num'>3 <span class='badge badge-amber'>NOT_COMPARABLE</span></td></tr><tr><td><code>SHA2</code></td><td class='num'>8</td><td class='num'>8</td><td class='num'>8</td><td class='num'><strong>8</strong></td><td class='num'>8 <span class='badge badge-amber'>NOT_COMPARABLE</span></td></tr><tr><td><code>StringSearch</code></td><td class='num'>2</td><td class='num'>2</td><td class='num'>2</td><td class='num'><strong>2</strong></td><td class='num'>2 <span class='badge badge-amber'>NOT_COMPARABLE</span></td></tr><tr><td><code>sha11</code></td><td class='num'>8</td><td class='num'>8</td><td class='num'>8</td><td class='num'><strong>8</strong></td><td class='num'>8 <span class='badge badge-amber'>NOT_COMPARABLE</span></td></tr></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="card" id="holdout-cases">
+      <h2>4. Khám phá Tương tác toàn bộ 23 ca Holdout V3 (WP52)</h2>
+      <p>Dùng bộ lọc dưới đây để kiểm tra nhanh từng họ cấu trúc, tách riêng <strong>18 ca mới hoàn toàn</strong> với <strong>5 ca lịch sử 16/12</strong>, hoặc xem những ca nào bị timeout:</p>
+      <div class="filters">
+        <select id="f-family" onchange="renderCases()"><option value="ALL">Tất cả 10 họ cấu trúc</option><option value="dense_dependency">dense_dependency</option><option value="dependent_planted_feasible">dependent_planted_feasible</option><option value="high_fanout">high_fanout</option><option value="long_preservation">long_preservation</option><option value="mixed_architecture">mixed_architecture</option><option value="register_pressure_stress">register_pressure_stress</option><option value="resource_saturation">resource_saturation</option><option value="sparse_recurrence">sparse_recurrence</option><option value="tight_lb_unsat_candidate">tight_lb_unsat_candidate</option><option value="topology_constrained_placement">topology_constrained_placement</option></select>
+        <select id="f-split" onchange="renderCases()">
+          <option value="ALL">Tất cả 23 ca</option>
+          <option value="FRESH">Chỉ 18 ca mới hoàn toàn</option>
+          <option value="HIST">Chỉ 5 ca lịch sử 16/12</option>
+        </select>
+        <select id="f-outcome" onchange="renderCases()">
+          <option value="ALL">Mọi kết quả</option>
+          <option value="SOLVED_ANY">Có ít nhất 1 thuật toán giải được (11 ca)</option>
+          <option value="DIFF">Có chênh lệch giữa O6 và G-Lite v2 (3 ca)</option>
+          <option value="TIMEOUT_ALL">Cả 4 đều TIMEOUT (8 ca)</option>
+          <option value="UNSAT_LIMIT">SEARCH_LIMIT / UNSAT cấu trúc (4 ca)</option>
+        </select>
+        <input id="f-search" type="text" placeholder="Tìm tên ca..." oninput="renderCases()" />
+        <span id="f-count" style="font-size:13px;color:#475569;font-weight:600;"></span>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Ca Holdout</th><th>Nút/Cạnh</th><th>Kiến trúc</th><th>Phân tầng</th><th>o6</th><th>o6_sb_twin</th><th>dir_g_lite_v2</th><th>dir_g_lite_v2_nostab</th></tr></thead>
+          <tbody id="cases-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card" id="gaps">
+      <h2>5. Nhìn thẳng vào Lỗ hổng &amp; Lộ trình Tối ưu v3 (WP51 + WP54)</h2>
+      <div class="analogy">
+        <strong>Vì sao <code>SB-Twin</code> lại thua <code>O6</code> trên <code>register_pressure_stress-64</code>?</strong> Hãy hình dung xếp 16 nhóm anh em sinh đôi đứng nghiêm ngặt theo thứ tự chữ cái trong một căn phòng chỉ có <strong>4 ngăn tủ (<code>R=4</code>)</strong>: luật thứ tự cứng nhắc vô tình chặn mất nhiều cách đổi chỗ linh hoạt để né trùng ngăn tủ, khiến máy giải hết giờ 30s — trong khi <code>O6</code> không bị trói tay lại giải xong trong 14.7 giây!
+      </div>
+      <div class="figure-wrap"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 420" width="960" height="420" role="img" aria-label="Bộ nhớ cgroup v2 và Profiling WP51">
+  <title>Bộ nhớ cgroup v2 và Profiling WP51</title>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+    </marker>
+    <marker id="arrowGreen" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#059669"/>
+    </marker>
+  </defs>
+  <rect width="960" height="420" rx="12" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.2"/>
+  <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+<text x="480" y="30" text-anchor="middle" font-size="17.5" font-weight="700" fill="#0F172A">Hình 5. Tiêu thụ RAM cgroup v2 (WP52) và Phân tích Tỷ trọng Thời gian theo Pha (WP51)</text>
+<text x="480" y="50" text-anchor="middle" font-size="12" fill="#475569">Nút thắt KHÔNG nằm ở RAM (chỉ dùng ≤5.1% trần 8 GiB, 0 OOM) mà nằm 97.4%–99.95% ở pha giải SAT (o6_sb)</text>
+<rect x="22" y="70" width="446" height="332" rx="10" fill="#F8FAFC" stroke="#E2E8F0"/>
+<text x="245" y="92" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0F172A">A. Bộ nhớ cgroup v2 cô lập từng trial (WP52, 460 trials)</text>
+  <text x="42" y="118" font-size="11.5" font-weight="700" fill="#0F172A">O6 (nền tảng nén C3)</text>
+  <rect x="42" y="125" width="320" height="16" rx="3" fill="#E2E8F0"/>
+  <rect x="42" y="125" width="264.3" height="16" rx="3" fill="#BAE6FD"/>
+  <rect x="42" y="125" width="54.6" height="16" rx="3" fill="#64748B"/>
+  <text x="42" y="155" font-size="10.5" fill="#475569">Trung vị: <tspan font-weight="700" fill="#0F172A">85.3 MiB</tspan>  |  Đỉnh cao nhất: <tspan font-weight="700" fill="#0369A1">412.9 MiB</tspan> (~5.0% trần 8 GiB)</text>
+  <text x="42" y="176" font-size="11.5" font-weight="700" fill="#0F172A">O6 + SB-Twin</text>
+  <rect x="42" y="183" width="320" height="16" rx="3" fill="#E2E8F0"/>
+  <rect x="42" y="183" width="265.1" height="16" rx="3" fill="#BAE6FD"/>
+  <rect x="42" y="183" width="20.6" height="16" rx="3" fill="#D97706"/>
+  <text x="42" y="213" font-size="10.5" fill="#475569">Trung vị: <tspan font-weight="700" fill="#0F172A">32.3 MiB</tspan>  |  Đỉnh cao nhất: <tspan font-weight="700" fill="#0369A1">414.2 MiB</tspan> (~5.1% trần 8 GiB)</text>
+  <text x="42" y="234" font-size="11.5" font-weight="700" fill="#0F172A">G-Lite v2 (có SB-Stab)</text>
+  <rect x="42" y="241" width="320" height="16" rx="3" fill="#E2E8F0"/>
+  <rect x="42" y="241" width="263.0" height="16" rx="3" fill="#BAE6FD"/>
+  <rect x="42" y="241" width="18.2" height="16" rx="3" fill="#0284C7"/>
+  <text x="42" y="271" font-size="10.5" fill="#475569">Trung vị: <tspan font-weight="700" fill="#0F172A">28.5 MiB</tspan>  |  Đỉnh cao nhất: <tspan font-weight="700" fill="#0369A1">411.0 MiB</tspan> (~5.0% trần 8 GiB)</text>
+  <text x="42" y="292" font-size="11.5" font-weight="700" fill="#0F172A">G-Lite v2 chuẩn (No-Stab)</text>
+  <rect x="42" y="299" width="320" height="16" rx="3" fill="#E2E8F0"/>
+  <rect x="42" y="299" width="263.6" height="16" rx="3" fill="#BAE6FD"/>
+  <rect x="42" y="299" width="18.2" height="16" rx="3" fill="#059669"/>
+  <text x="42" y="329" font-size="10.5" fill="#475569">Trung vị: <tspan font-weight="700" fill="#0F172A">28.5 MiB</tspan>  |  Đỉnh cao nhất: <tspan font-weight="700" fill="#0369A1">411.8 MiB</tspan> (~5.0% trần 8 GiB)</text>
+<rect x="42" y="352" width="406" height="34" rx="6" fill="#ECFDF5" stroke="#A7F3D0"/>
+<text x="245" y="373" text-anchor="middle" font-size="11" font-weight="700" fill="#065F46">Đỉnh toàn cục: 414.22 MiB / 8,192 MiB (0 OOM trên cả 520 trials)</text>
+<rect x="486" y="70" width="452" height="332" rx="10" fill="#F8FAFC" stroke="#E2E8F0"/>
+<text x="712" y="92" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0F172A">B. Tỷ trọng thời gian chạy từng pha (WP51 Profiling)</text>
+  <text x="510" y="122" font-size="10.8" font-weight="600" fill="#1E293B">BitCount</text>
+  <rect x="510.0" y="126" width="1.3" height="14" rx="2" fill="#059669"/>
+  <rect x="511.3" y="126" width="4.9" height="14" rx="2" fill="#D97706"/>
+  <rect x="516.2" y="126" width="233.8" height="14" rx="2" fill="#2563EB"/>
+  <text x="758.0" y="137" font-size="10" fill="#334155">o6_sb 97.4% | lb 2.0% (0.007s)</text>
+  <text x="510" y="160" font-size="10.8" font-weight="600" fill="#1E293B">GSM</text>
+  <rect x="510.0" y="164" width="1.6" height="14" rx="2" fill="#D97706"/>
+  <rect x="511.6" y="164" width="238.1" height="14" rx="2" fill="#2563EB"/>
+  <text x="758.0" y="175" font-size="10" fill="#334155">o6_sb 99.2% | lb 0.7% (0.042s)</text>
+  <text x="510" y="198" font-size="10.8" font-weight="600" fill="#1E293B">wp29_connected_near_star_24</text>
+  <rect x="510.0" y="202" width="89.7" height="14" rx="2" fill="#D97706"/>
+  <rect x="599.7" y="202" width="149.9" height="14" rx="2" fill="#2563EB"/>
+  <text x="758.0" y="213" font-size="10" fill="#334155">o6_sb 62.5% | lb 37.4% (0.052s)</text>
+  <text x="510" y="236" font-size="10.8" font-weight="600" fill="#1E293B">high_fanout-24</text>
+  <rect x="510.0" y="240" width="240.0" height="14" rx="2" fill="#059669"/>
+  <text x="758.0" y="251" font-size="10" fill="#334155">Pure-Star (0.21 ms)</text>
+  <text x="510" y="274" font-size="10.8" font-weight="600" fill="#1E293B">famA_med_shared_consumer_24</text>
+  <rect x="510.0" y="278" width="239.9" height="14" rx="2" fill="#2563EB"/>
+  <text x="758.0" y="289" font-size="10" fill="#334155">o6_sb 100.0% | lb 0.1% (2.660s)</text>
+  <text x="510" y="312" font-size="10.8" font-weight="600" fill="#1E293B">long_preservation-24</text>
+  <rect x="510.0" y="316" width="0.6" height="14" rx="2" fill="#D97706"/>
+  <rect x="510.6" y="316" width="239.4" height="14" rx="2" fill="#2563EB"/>
+  <text x="758.0" y="327" font-size="10" fill="#334155">o6_sb 99.7% | lb 0.2% (0.560s)</text>
+  <text x="510" y="350" font-size="10.8" font-weight="600" fill="#1E293B">scale_24</text>
+  <rect x="510.0" y="354" width="239.8" height="14" rx="2" fill="#2563EB"/>
+  <text x="758.0" y="365" font-size="10" fill="#334155">o6_sb 99.9% | lb 0.1% (1.198s)</text>
+<rect x="510" y="382" width="10" height="10" rx="2" fill="#059669"/><text x="525" y="391" font-size="10.2" fill="#334155">Pure-Star</text>
+<rect x="595" y="382" width="10" height="10" rx="2" fill="#D97706"/><text x="610" y="391" font-size="10.2" fill="#334155">fanout_lb</text>
+<rect x="680" y="382" width="10" height="10" rx="2" fill="#2563EB"/><text x="695" y="391" font-size="10.2" fill="#334155">o6_sb (CDCL SAT)</text>
+
+  </g>
+</svg>
+</div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Ưu tiên</th><th>Lỗ hổng phát hiện từ WP52/WP54</th><th>Hướng tối ưu v3 (trên Holdout V4 mới)</th><th>Tác động</th></tr></thead>
+          <tbody>
+            <tr><td><strong>1</strong></td><td>Hồi quy <code>SB-Twin</code> khi có nhiều nhóm twin (<code>8–16</code> nhóm) dưới <code>R=4</code>.</td><td>Tắt/ngưỡng hóa <code>SB-Twin</code> khi <code>len(twin_groups) &gt;= 6</code> và <code>R &lt;= 4</code>, hoặc portfolio <code>{o6, G-Lite}</code>.</td><td><span class="badge badge-green">Cao (+1 ca, ~3.2x)</span></td></tr>
+            <tr><td><strong>2</strong></td><td>Vòng lặp Python <code>fanout_lb_v2</code> từ <code>II=1..128</code> tốn thừa ~0.90s ở <code>II=128</code>.</td><td>Bắt đầu từ <code>max(min_ii, ResMII, RecMII)</code> &amp; bỏ qua sớm khi <code>max_out_degree &lt;= max_pe_degree + 1</code>.</td><td><span class="badge badge-green">Trung bình–Cao</span></td></tr>
+            <tr><td><strong>3</strong></td><td><code>SB-Stab</code> không giải thêm ca nào qua cả WP41/WP43/WP52.</td><td>Tắt mặc định <code>SB-Stab</code> ở bản v3 để gọn mã và giảm độ trễ.</td><td><span class="badge badge-slate">Nhẹ &amp; sạch</span></td></tr>
+            <tr><td><strong>4</strong></td><td>8 ca <code>WALL_TIMEOUT</code> ở pha SAT <code>o6_sb</code> (&gt;97% thời gian) &amp; thiếu chứng chỉ UNSAT cho <code>II &gt;= 2</code>.</td><td>Bắt sớm chu trình âm, SAT gia tăng (incremental CNF) &amp; xuất chứng chỉ DRAT/UNSAT.</td><td><span class="badge badge-amber">Rất cao (dài hạn)</span></td></tr>
+            <tr><td><strong>5</strong></td><td>3 ca V3 (<code>sparse_recurrence-64</code>, <code>mixed_architecture-16/96</code>) là UNSAT cấu trúc nhưng manifest gán <code>target_ii=1/2</code>.</td><td>Kiểm định tĩnh <code>RecMII</code> &amp; <code>difference_negative_cycle</code> khi tạo bộ <strong>Holdout V4 mới</strong>.</td><td><span class="badge badge-green">Bắt buộc cho V4</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card" id="errata">
+      <h2>6. Bảng Đính chính 4 ghi nhận nhỏ từ Kiểm toán Độc lập WP55</h2>
+      <p>Để giữ nguyên vẹn 100% <code>1,462/1,462</code> tệp WP52–WP55 đã khóa <code>SHA256SUMS</code>, bốn điểm văn phong/làm tròn nhỏ phi chặn mà kiểm toán viên độc lập WP55 phát hiện được ghi rõ tại đây:</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>#</th><th>Vị trí gốc</th><th>Điểm cần làm rõ</th></tr></thead>
+          <tbody>
+            <tr><td>1</td><td><code>WP54 §2 (dòng 55)</code></td><td>Số <code>9</code> ca <code>II &gt;= 2</code> không có chứng chỉ UNSAT áp dụng cho từng biến thể đơn lẻ (<code>10 = 1 + 9</code>); trên hợp cả 4 biến thể (<code>11/23</code> ca) có <strong><code>10</code></strong> ca như vậy (gồm thêm <code>register_pressure_stress-64</code> do <code>o6</code> giải tại <code>II=4</code>).</td></tr>
+            <tr><td>2</td><td><code>WP52 §2.4 (dòng 141)</code></td><td>Chú thích <code>~0.88s</code> trên <code>dependent_planted_feasible-128</code> là chênh lệch inner với <code>o6_sb_twin</code> (<code>+0.880s</code>); chênh lệch inner chính xác so với <code>o6</code> là <strong><code>+0.898291s</code></strong> (~<code>0.90s</code>). Mọi ô bảng đều chính xác tới 6 chữ số thập phân.</td></tr>
+            <tr><td>3</td><td><code>WP52 §3.2 (dòng 184)</code></td><td>Bảng 3.2 giữ thứ tự chạy trộn trong JSON; Bảng 3.3 và Hình 6 ở đây đã sắp gọn theo đúng thứ tự hạt giống <code>101 → 505</code>.</td></tr>
+            <tr><td>4</td><td><code>WP54 §1.2 (dòng 28)</code></td><td><code>(10, 15, d=1)</code> là <strong>cạnh liên-vòng lặp hướng tiến theo chỉ số</strong> (không phải cạnh ngược chỉ số); chứng minh chu trình âm 6 cạnh (<code>0 &lt;= -5</code>, UNSAT với mọi <code>II &gt;= 1</code>) hoàn toàn chính xác.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card" id="paper">
+      <h2>7. Khung Bài báo Chặng 6 &amp; Checklist Ký duyệt Nghiệm thu</h2>
+      <p>Kiểm toán độc lập WP55 đã cấp phán quyết <strong><code>APPROVED_POST_HOLDOUT_EVIDENCE</code> / <code>READY_FOR_PAPER_DRAFTING_M_ABSTRACT_SCOPE</code></strong>. Các tiêu chí kỹ thuật đã hoàn tất 12/12:</p>
+      <ul class="checklist">
+        <li>✅ <strong>Đóng băng <code>src/</code>:</strong> <code>0</code> dòng thay đổi kể từ <code>6bf3ffa1e</code> (bảo toàn <code>14/14 PROVED</code> của WP48).</li>
+        <li>✅ <strong>Tái lập &amp; Kiểm định kép:</strong> WP46 (<code>2,741/2,741</code> SHA-256, <code>333/333</code> witnesses) + WP52 (<code>205/205</code> witnesses hợp lệ, <code>0</code> sai, <code>74+</code> pytest PASS).</li>
+        <li>✅ <strong>Hạ tầng VM an toàn:</strong> <code>520/520</code> cô lập cgroup v2 <code>MemoryMax=8G</code>; VM <code>cgra</code> đã xác nhận <code>TERMINATED</code> (<code>2h 39m 58s</code>).</li>
+        <li>✅ <strong>Chốt release sạch:</strong> Nhánh <code>release/glite-v2-acceptance</code> · Tag <code>v0.6-glite-v2-rc1</code> · <code>main</code> giữ nguyên chờ bạn ký duyệt tại <code>ACCEPTANCE_CHECKLIST_VI.md</code>.</li>
+      </ul>
+    </section>
+
+    <footer>
+      Sinh tự động bởi <code>scripts/build_glite_v2_acceptance_package.py</code> từ 8 tệp JSON bất biến • Commit cơ sở: <code>72d2c2800</code> • Frozen <code>src/</code>: <code>6bf3ffa1e</code>
+    </footer>
+  </main>
+</div>
+
+<script>
+const WP52_CASES = [{"case_id": "dense_dependency-128", "family": "dense_dependency", "nodes": 128, "edges": 502, "arch": "4x4 king", "target_ii": 9, "max_ii": 30, "dec16_historical": true, "variants": {"o6": {"solved": 0, "total": 5, "status": "WALL_TIMEOUT", "verified_ii": null, "certified_ii": null, "median_inner_s": null, "median_wall_s": null, "max_cgroup_mib": 412.9062}, "o6_sb_twin": {"solved": 0, "total": 5, "status": "WALL_TIMEOUT", "verified_ii": null, "certified_ii": null, "median_inner_s": null, "median_wall_s": null, "max_cgroup_mib": 414.2227}, "dir_g_lite_v2": {"solved": 0, "total": 5, "status": "WALL_TIMEOUT", "verified_ii": null, "certified_ii": null, "median_inner_s": null, "median_wall_s": null, "max_cgroup_mib": 410.9883}, "dir_g_lite_v2_nostab": {"solved": 0, "total": 5, "status": "WALL_TIMEOUT", "verified_ii": null, "certified_ii": null, "median_inner_s": null, "median_wall_s": null, "max_cgroup_mib": 411.8047}}}, {"case_id": "dense_dependency-64", "family": "dense_dependency", "nodes": 64, "edges": 246, "arch": "2x2 mesh", "target_ii": 1, "max_ii": 30, "dec16_historical": true, "variants": {"o6": {"solved": 0, "total": 5, "status": "WALL_TIMEOUT", "verified_ii": null, "certified_ii": null, "median_inner_s": null, "median_wall_s": null, "max_cgroup_mib": 208.418}, "o6_sb_twin": {"solved": 0, "total": 5, "status": "WALL_TIMEOUT", "verified_ii": null, "certified_ii": null, "median_inner_s": null, "median_wall_s": null, "max_cgroup_mib": 207.6523}, "dir_g_lite_v2": {"solved": 0, "total": 5, "status": "WALL_TIMEOUT", "verified_ii": null, "certified_ii": null, "median_inner_s": null, "median_wall_s": null, "max_cgroup_mib": 208.125}, "dir_g_lite_v2_nostab": {"solved": 0, "total": 5, "status": "WALL_TIMEOUT", "verified_ii": null, "certified_ii": null, "median_inner_s": null, "median_wall_s": null, "max_cgroup_mib": 210.8828}}}, {"case_id": "dense_dependency-96", "family": "dense_dependency", "nodes": 96, "edges": 374, "arch": "3x3 torus", "target_ii": 11, "max_ii": 30, "dec16_historical": true, "variants": {"o6": {"solved": 0, "total": 5, "status": "WALL_TIMEOUT", "verified_ii": null, "certified_ii": null, "median_inner_s": null, "median_wall_s": null, "max_cgroup_mib": 275.7812}, "o6_sb_twin": {"solved": 0, "total": 5, "status": "WALL_TIMEOUT", "verified_ii": null, "certified_ii": null, "median_inner_s": null, "median_wall_s": null, "max_cgroup_mib": 275.6094}, "dir_g_lite_v2": {"solved": 0, "total": 5, "status": "WALL_TIMEOUT", "verified_ii": null, "certified_ii": null, "median_inner_s": null, "median_wall_s": null, "max_cgroup_mib": 273.2539}, "dir_g_lite_v2_nostab": {"solved": 0, "total": 5, "status": "WALL_TIMEOUT", "verified_ii": null, "certified_ii": null, "median_inner_s": null, "median_wall_s": null, "max_cgroup_mib": 275.7148}}}, {"case_id": "dependent_planted_feasible-128", "family": "dependent_planted_feasible", "nodes": 128, "edges": 128, "arch": "6x6 mesh", "target_ii": 256, "max_ii": 256, "dec16_historical": false, "variants": {"o6": {"solved": 5, "total": 5, "status": "PROVEN_FEASIBLE", "verified_ii": 128, "certified_ii": null, "median_inner_s": 0.711778, "median_wall_s": 0.86424, "max_cgroup_mib": 35.9961}, "o6_sb_twin": {"solved": 5, "total": 5, "status": "PROVEN_FEASIBLE", "verified_ii": 128, "certified_ii": null, "median_inner_s": 0.729712, "median_wall_s": 0.880026, "max_cgroup_mib": 34.9375}, "dir_g_lite_v2": {"solved": 5, "total": 5, "status": "PROVEN_FEASIBLE", "verified_ii": 128, "certified_ii": null, "median_inner_s": 1.610069, "median_wall_s": 1.750624, "max_cgroup_mib": 36.9102}, "dir_g_lite_v2_nostab": {"solved": 5, "total": 5, "status": "PROVEN_FEASIBLE", "verified_ii": 128, "certified_ii": null, "median_inner_s": 1.60636, "median_wall_s": 1.758116, "max_cgroup_mib": 36.6172}}}, {"case_id": "dependent_planted_feasible-16", "family": "dependent_planted_feasible", "nodes": 16, "edges": 16, "arch": "4x4 king", "target_ii": 32, "max_ii": 32, "dec16_historical": false, "variants": {"o6": {"solved": 5, "total": 5, "status": "PROVEN_FEASIBLE", "verified_ii": 16, "certified_ii": null, "median_inner_s": 0.057836, "median_wall_s": 0.197261, "max_cgroup_mib": 16.5586}, "o6_sb_twin": {"solved": 5, "total": 5, "status": "PROVEN_FEASIBLE", "verified_ii": 16, "certified_ii": null, "median_inner_s": 0.056122, "median_wall_s": 0.194461, "max_cgroup_mib": 16.4766}, "dir_g_lite_v2": {"solved": 5, "total": 5, "status": "PROVEN_FEASIBLE", "verified_ii": 16, "certified_ii": null, "median_inner_s": 0.060371, "median_wall_s": 0.200386, "max_cgroup_mib": 16.6211}, "dir_g_lite_v2_nostab": {"solved": 5, "total": 5, "status": "PROVEN_FEASIBLE", "verified_ii": 16, "certified_ii": null, "median_inner_s": 0.060549, "median_wall_s": 0.202515, "max_cgroup_mib": 22.6445}}}, {"case_id": "dependent_planted_feasible-48", "family": "dependent_planted_feasible", "nodes": 48, "edges": 48, "arch": "2x2 mesh", "target_ii": 96, "max_ii": 96, "dec16_historical": false, "variants": {"o6": {"solved": 5, "total": 5, "status": "PROVEN_FEASIBLE", "verified_ii": 48, "certified_ii": null, "median_inner_s": 0.062574, "median_wall_s": 0.209307, "max_cgroup_mib": 22.7109}, "o6_sb_twin": {"solved": 5, "total": 5, "status": "PROVEN_FEASIBLE", "verified_ii": 48, "certified_ii": null, "median_inner_s": 0.063681, "median_wall_s": 0.206262, "max_cgroup_mib": 26.4648}, "dir_g_lite_v2": {"solved": 5, "total": 5, "status": "PROVEN_FEASIBLE", "verified_ii": 48, "certified_ii": null, "median_inner_s": 0.107246, "median_wall_s": 0.255892, "max_cgroup_mib": 16.4414}, "dir_g_lite_v2_nostab": {"solved": 5, "total": 5, "status": "PROVEN_FEASIBLE", "verified_ii": 48, "certified_ii": null, "median_inner_s": 0.103404, "median_wall_s": 0.249966, "max_cgroup_mib": 17.7852}}}, {"case_id": "high_fanout-64", "family": "high_fanout", "nodes": 64, "edges": 63, "arch": "3x3 torus", "target_ii": 8, "max_ii": 30, "dec16_historical": false, "variants": {"o6": {"solved": 0, "total": 5, "status": "WALL_TIMEOUT", "verified_ii": null, "certified_ii": null, "median_inner_s": null, "median_wall_s": null, "max_cgroup_mib": 139.2344}, "o6_sb_twin": {"solved": 5, "total": 5, "status": "PROVEN_FEASIBLE", "verified_ii": 16, "certified_ii": null, "median_inner_s": 0.847643, "median_wall_s": 0.994699, "max_cgroup_mib": 35.5664}, "dir_g_lite_v2": {"solved": 5, "total": 5, "status": "PROVEN_FEASIBLE", "verified_ii": 16, "certified_ii": null, "median_inner_s": 0.037699, "median_wall_s": 0.181655, "max_cgroup_mib": 18.4023}, "dir_g_lite_v2_nostab": {"solved": 5, "total": 5, "status": "PROVEN_FEASIBLE", "verified_ii": 16, "certified_ii": null, "median_inner_s": 0.03848, "median_wall_s": 0.184374, "max_cgroup_mib": 18.125}}}, {"case_id": "high_fanout-96", "family": "high_fanout", "nodes": 96, "edges": 95, "arch": "4x4 king", "target_ii": 7, "max_ii": 30, "dec16_historical": false, "variants": {"o6": {"solved": 0, "total": 5, "status": "WALL_TIMEOUT", "verified_ii": null, "certified_ii": null, "median_inner_s": null, "median_wall_s": null, "max_cgroup_mib": 115.6914}, "o6_sb_twin": {"solved": 5, "total": 5, "status": "PROVEN_FEASIBLE", "verified_ii": 12, "certified_ii": null, "median_inner_s": 6.926446, "median_wall_s": 7.077506, "max_cgroup_mib": 73.5586}, "dir_g_lite_v2": {"solved": 5, "total": 5, "status": "PROVEN_FEASIBLE", "verified_ii": 12, "certified_ii": null, "median_inner_s": 0.039528, "median_wall_s": 0.184489, "max_cgroup_mib": 18.0742}, "dir_g_lite_v2_nostab": {"solved": 5, "total": 5, "status": "PROVEN_FEASIBLE", "verified_ii": 12, "certified_ii": null, "median_inner_s": 0.039682, "median_wall_s": 0.184239, "max_cgroup_mib": 19.0117}}}, {"case_id": "long_preservation-16", "family": "long_preservation", "nodes": 16, "edges": 16, "arch": "6x6 mesh", "target_ii": 2, "max_ii": 30, "dec16_historical": false, "variants": {"o6": {"solved": 5, "total": 5, "status": "PROVEN_FEASIBLE", "verified_ii": 4, "certified_ii": null, "median_inner_s": 3.725441, "median_wall_s": 3.873458, "max_cgroup_mib": 40.0977}, "o6_sb_twin": {"solved": 5, "total": 5, "status": "PROVEN_FEASIBLE", "verified_ii": 4, "certified_ii": null, "median_inner_s": 0.650567, "median_wall_s": 0.798264, "max_cgroup_mib": 29.9609}, "dir_g_lite_v2": {"solved": 5, "total": 5, "status": "PROVEN_FEASIBLE", "verified_ii": 4, "certified_ii": null, "median_inner_s": 0.653894, "median_wall_s": 0.801829, "max_cgroup_mib": 30.3516}, "dir_g_lite_v2_nostab": {"solved": 5, "total": 5, "status": "PROVEN_FEASIBLE", "verified_ii": 4, "certified_ii": null, "median_inner_s": 0.655723, "median_wall_s": 0.801408, "max_cgroup_mib": 29.9727}}}, {"case_id": "long_preservation-32", "family": "long_preservation", "nodes": 32, "edges": 32, "arch": "2x2 mesh", "target_ii": 1, "max_ii": 30, "dec16_historical": false, "variants": {"o6": {"solved": 0, "total": 5, "status": "WALL_TIMEOUT", "verified_ii": null, "certified_ii": null, "median_inner_s": null, "median_wall_s": null, "max_cgroup_mib": 122.1289}, "o6_sb_twin": {"solved": 0, "total": 5, "status": "WALL_TIMEOUT", "verified_ii": null, "certified_ii": null, "median_inner_s": null, "median_wall_s": null, "max_cgroup_mib": 25.2422}, "dir_g_lite_v2": {"solved": 0, "total": 5, "status": "WALL_TIMEOUT", "verified_ii": null, "certified_ii": null, "median_inner_s": null, "median_wall_s": null, "max_cgroup_mib": 25.3086}, "dir_g_lite_v2_nostab": {"solved": 0, "total": 5, "status": "WALL_TIMEOUT", "verified_ii": null, "certified_ii": null, "median_inner_s": null, "median_wall_s": null, "max_cgroup_mib": 25.3906}}}, {"case_id": "long_preservation-64", "family": "long_preservation", "nodes": 64, "edges": 64, "arch": "4x4 king", "target_ii": 5, "max_ii": 30, "dec16_historical": false, "variants": {"o6": {"solved": 0, "total": 5, "status": "WALL_TIMEOUT", "verified_ii": null, "certified_ii": null, "median_inner_s": null, "median_wall_s": null, "max_cgroup_mib": 125.3555}, "o6_sb_twin": {"solved": 0, "total": 5, "status": "WALL_TIMEOUT", "verified_ii": null, "certified_ii": null, "median_inner_s": null, "median_wall_s": null, "max_cgroup_mib": 88.668}, "dir_g_lite_v2": {"solved": 0, "total": 5, "status": "WALL_TIMEOUT", "verified_ii": null, "certified_ii": null, "median_inner_s": null, "median_wall_s": null, "max_cgroup_mib": 87.8281}, "dir_g_lite_v2_nostab": {"solved": 0, "total": 5, "status": "WALL_TIMEOUT", "verified_ii": null, "certified_ii": null, "median_inner_s": null, "median_wall_s": null, "max_cgroup_mib": 87.9453}}}, {"case_id": "mixed_architecture-16", "family": "mixed_architecture", "nodes": 16, "edges": 26, "arch": "8x8 torus", "target_ii": 1, "max_ii": 30, "dec16_historical": false, "variants": {"o6": {"solved": 0, "total": 5, "status": "SEARCH_LIMIT_REACHED", "verified_ii": null, "certified_ii": null, "median_inner_s": null, "median_wall_s": null, "max_cgroup_mib": 15.7617}, "o6_sb_twin": {"solved": 0, "total": 5, "status": "SEARCH_LIMIT_REACHED", "verified_ii": null, "certified_ii": null, "median_inner_s": null, "median_wall_s": null, "max_cgroup_mib": 15.7266}, "dir_g_lite_v2": {"solved": 0, "total": 5, "status": "SEARCH_LIMIT_REACHED", "verified_ii": null, "certified_ii": null, "median_inner_s": null, "median_wall_s": null, "max_cgroup_mib": 15.6016}, "dir_g_lite_v2_nostab": {"solved": 0, "total": 5, "status": "SEARCH_LIMIT_REACHED", "verified_ii": null, "certified_ii": null, "median_inner_s": null, "median_wall_s": null, "max_cgroup_mib": 15.4648}}}, {"case_id": "mixed_architecture-96", "family": "mixed_architecture", "nodes": 96, "edges": 186, "arch": "8x8 torus", "target_ii": 2, "max_ii": 30, "dec16_historical": false, "variants": {"o6": {"solved": 0, "total": 5, "status": "SEARCH_LIMIT_REACHED", "verified_ii": null, "certified_ii": null, "median_inner_s": null, "median_wall_s": null, "max_cgroup_mib": 16.1914}, "o6_sb_twin": {"solved": 0, "total": 5, "status": "SEARCH_LIMIT_REACHED", "verified_ii": null, "certified_ii": null, "median_inner_s": null, "median_wall_s": null, "max_cgroup_mib": 16.2383}, "dir_g_lite_v2": {"solved": 0, "total": 5, "status": "SEARCH_LIMIT_REACHED", "verified_ii": null, "certified_ii": null, "median_inner_s": null, "median_wall_s": null, "max_cgroup_mib": 15.8281}, "dir_g_lite_v2_nostab": {"solved": 0, "total": 5, "status": "SEARCH_LIMIT_REACHED", "verified_ii": null, "certified_ii": null, "median_inner_s": null, "median_wall_s": null, "max_cgroup_mib": 15.8281}}}, {"case_id": "register_pressure_stress-128", "family": "register_pressure_stress", "nodes": 128, "edges": 256, "arch": "3x3 torus", "target_ii": 16, "max_ii": 30, "dec16_historical": false, "variants": {"o6": {"solved": 0, "total": 5, "status": "WALL_TIMEOUT", "verified_ii": null, "certified_ii": null, "median_inner_s": null, "median_wall_s": null, "max_cgroup_mib": 196.0469}, "o6_sb_twin": {"solved": 0, "total": 5, "status": "WALL_TIMEOUT", "verified_ii": null, "certified_ii": null, "median_inner_s": null, "median_wall_s": null, "max_cgroup_mib": 204.0234}, "dir_g_lite_v2": {"solved": 0, "total": 5, "status": "WALL_TIMEOUT", "verified_ii": null, "certified_ii": null, "median_inner_s": null, "median_wall_s": null, "max_cgroup_mib": 204.1211}, "dir_g_lite_v2_nostab": {"solved": 0, "total": 5, "status": "WALL_TIMEOUT", "verified_ii": null, "certified_ii": null, "median_inner_s": null, "median_wall_s": null, "max_cgroup_mib": 204.0938}}}, {"case_id": "register_pressure_stress-32", "family": "register_pressure_stress", "nodes": 32, "edges": 64, "arch": "4x4 king", "target_ii": 3, "max_ii": 30, "dec16_historical": false, "variants": {"o6": {"solved": 5, "total": 5, "status": "PROVEN_FEASIBLE", "verified_ii": 2, "certified_ii": null, "median_inner_s": 0.183132, "median_wall_s": 0.330617, "max_cgroup_mib": 24.793}, "o6_sb_twin": {"solved": 5, "total": 5, "status": "PROVEN_FEASIBLE", "verified_ii": 2, "certified_ii": null, "median_inner_s": 0.592718, "median_wall_s": 0.74114, "max_cgroup_mib": 30.3906}, "dir_g_lite_v2": {"solved": 5, "total": 5, "status": "PROVEN_FEASIBLE", "verified_ii": 2, "certified_ii": null, "median_inner_s": 0.59574, "median_wall_s": 0.74917, "max_cgroup_mib": 29.582}, "dir_g_lite_v2_nostab": {"solved": 5, "total": 5, "status": "PROVEN_FEASIBLE", "verified_ii": 2, "certified_ii": null, "median_inner_s": 0.595001, "median_wall_s": 0.745208, "max_cgroup_mib": 29.6484}}}, {"case_id": "register_pressure_stress-48", "family": "register_pressure_stress", "nodes": 48, "edges": 96, "arch": "6x6 mesh", "target_ii": 2, "max_ii": 30, "dec16_historical": false, "variants": {"o6": {"solved": 0, "total": 5, "status": "WALL_TIMEOUT", "verified_ii": null, "certified_ii": null, "median_inner_s": null, "median_wall_s": null, "max_cgroup_mib": 134.2695}, "o6_sb_twin": {"solved": 0, "total": 5, "status": "WALL_TIMEOUT", "verified_ii": null, "certified_ii": null, "median_inner_s": null, "median_wall_s": null, "max_cgroup_mib": 144.75}, "dir_g_lite_v2": {"solved": 0, "total": 5, "status": "WALL_TIMEOUT", "verified_ii": null, "certified_ii": null, "median_inner_s": null, "median_wall_s": null, "max_cgroup_mib": 139.0977}, "dir_g_lite_v2_nostab": {"solved": 0, "total": 5, "status": "WALL_TIMEOUT", "verified_ii": null, "certified_ii": null, "median_inner_s": null, "median_wall_s": null, "max_cgroup_mib": 143.8047}}}, {"case_id": "register_pressure_stress-64", "family": "register_pressure_stress", "nodes": 64, "edges": 128, "arch": "8x8 torus", "target_ii": 1, "max_ii": 30, "dec16_historical": false, "variants": {"o6": {"solved": 5, "total": 5, "status": "PROVEN_FEASIBLE", "verified_ii": 4, "certified_ii": null, "median_inner_s": 14.723638, "median_wall_s": 14.879994, "max_cgroup_mib": 149.0781}, "o6_sb_twin": {"solved": 0, "total": 5, "status": "WALL_TIMEOUT", "verified_ii": null, "certified_ii": null, "median_inner_s": null, "median_wall_s": null, "max_cgroup_mib": 179.793}, "dir_g_lite_v2": {"solved": 0, "total": 5, "status": "WALL_TIMEOUT", "verified_ii": null, "certified_ii": null, "median_inner_s": null, "median_wall_s": null, "max_cgroup_mib": 179.7031}, "dir_g_lite_v2_nostab": {"solved": 0, "total": 5, "status": "WALL_TIMEOUT", "verified_ii": null, "certified_ii": null, "median_inner_s": null, "median_wall_s": null, "max_cgroup_mib": 180.0039}}}, {"case_id": "resource_saturation-16", "family": "resource_saturation", "nodes": 16, "edges": 15, "arch": "8x8 torus", "target_ii": 1, "max_ii": 30, "dec16_historical": false, "variants": {"o6": {"solved": 5, "total": 5, "status": "PROVEN_FEASIBLE", "verified_ii": 1, "certified_ii": 1, "median_inner_s": 0.120112, "median_wall_s": 0.265942, "max_cgroup_mib": 24.0195}, "o6_sb_twin": {"solved": 5, "total": 5, "status": "PROVEN_FEASIBLE", "verified_ii": 1, "certified_ii": 1, "median_inner_s": 0.121748, "median_wall_s": 0.266953, "max_cgroup_mib": 23.9453}, "dir_g_lite_v2": {"solved": 5, "total": 5, "status": "PROVEN_FEASIBLE", "verified_ii": 1, "certified_ii": 1, "median_inner_s": 0.186853, "median_wall_s": 0.33103, "max_cgroup_mib": 24.2031}, "dir_g_lite_v2_nostab": {"solved": 5, "total": 5, "status": "PROVEN_FEASIBLE", "verified_ii": 1, "certified_ii": 1, "median_inner_s": 0.125154, "median_wall_s": 0.270932, "max_cgroup_mib": 24.0781}}}, {"case_id": "resource_saturation-64", "family": "resource_saturation", "nodes": 64, "edges": 63, "arch": "6x6 mesh", "target_ii": 2, "max_ii": 30, "dec16_historical": false, "variants": {"o6": {"solved": 0, "total": 5, "status": "WALL_TIMEOUT", "verified_ii": null, "certified_ii": null, "median_inner_s": null, "median_wall_s": null, "max_cgroup_mib": 219.1719}, "o6_sb_twin": {"solved": 0, "total": 5, "status": "WALL_TIMEOUT", "verified_ii": null, "certified_ii": null, "median_inner_s": null, "median_wall_s": null, "max_cgroup_mib": 217.4609}, "dir_g_lite_v2": {"solved": 0, "total": 5, "status": "WALL_TIMEOUT", "verified_ii": null, "certified_ii": null, "median_inner_s": null, "median_wall_s": null, "max_cgroup_mib": 218.0039}, "dir_g_lite_v2_nostab": {"solved": 0, "total": 5, "status": "WALL_TIMEOUT", "verified_ii": null, "certified_ii": null, "median_inner_s": null, "median_wall_s": null, "max_cgroup_mib": 217.4414}}}, {"case_id": "sparse_recurrence-128", "family": "sparse_recurrence", "nodes": 128, "edges": 128, "arch": "3x3 torus", "target_ii": 128, "max_ii": 128, "dec16_historical": true, "variants": {"o6": {"solved": 5, "total": 5, "status": "PROVEN_FEASIBLE", "verified_ii": 128, "certified_ii": null, "median_inner_s": 0.238951, "median_wall_s": 0.393969, "max_cgroup_mib": 25.8789}, "o6_sb_twin": {"solved": 5, "total": 5, "status": "PROVEN_FEASIBLE", "verified_ii": 128, "certified_ii": null, "median_inner_s": 0.244394, "median_wall_s": 0.392696, "max_cgroup_mib": 25.9102}, "dir_g_lite_v2": {"solved": 5, "total": 5, "status": "PROVEN_FEASIBLE", "verified_ii": 128, "certified_ii": null, "median_inner_s": 1.106035, "median_wall_s": 1.258566, "max_cgroup_mib": 24.8984}, "dir_g_lite_v2_nostab": {"solved": 5, "total": 5, "status": "PROVEN_FEASIBLE", "verified_ii": 128, "certified_ii": null, "median_inner_s": 1.097012, "median_wall_s": 1.24442, "max_cgroup_mib": 26.0273}}}, {"case_id": "sparse_recurrence-64", "family": "sparse_recurrence", "nodes": 64, "edges": 64, "arch": "8x8 torus", "target_ii": 1, "max_ii": 30, "dec16_historical": true, "variants": {"o6": {"solved": 0, "total": 5, "status": "SEARCH_LIMIT_REACHED", "verified_ii": null, "certified_ii": null, "median_inner_s": null, "median_wall_s": null, "max_cgroup_mib": 15.7578}, "o6_sb_twin": {"solved": 0, "total": 5, "status": "SEARCH_LIMIT_REACHED", "verified_ii": null, "certified_ii": null, "median_inner_s": null, "median_wall_s": null, "max_cgroup_mib": 15.7109}, "dir_g_lite_v2": {"solved": 0, "total": 5, "status": "SEARCH_LIMIT_REACHED", "verified_ii": null, "certified_ii": null, "median_inner_s": null, "median_wall_s": null, "max_cgroup_mib": 15.6992}, "dir_g_lite_v2_nostab": {"solved": 0, "total": 5, "status": "SEARCH_LIMIT_REACHED", "verified_ii": null, "certified_ii": null, "median_inner_s": null, "median_wall_s": null, "max_cgroup_mib": 15.6992}}}, {"case_id": "tight_lb_unsat_candidate-128", "family": "tight_lb_unsat_candidate", "nodes": 128, "edges": 129, "arch": "8x8 torus", "target_ii": 1, "max_ii": 30, "dec16_historical": false, "variants": {"o6": {"solved": 0, "total": 5, "status": "SEARCH_LIMIT_REACHED", "verified_ii": null, "certified_ii": null, "median_inner_s": null, "median_wall_s": null, "max_cgroup_mib": 15.8828}, "o6_sb_twin": {"solved": 0, "total": 5, "status": "SEARCH_LIMIT_REACHED", "verified_ii": null, "certified_ii": null, "median_inner_s": null, "median_wall_s": null, "max_cgroup_mib": 15.8711}, "dir_g_lite_v2": {"solved": 0, "total": 5, "status": "SEARCH_LIMIT_REACHED", "verified_ii": null, "certified_ii": null, "median_inner_s": null, "median_wall_s": null, "max_cgroup_mib": 15.8555}, "dir_g_lite_v2_nostab": {"solved": 0, "total": 5, "status": "SEARCH_LIMIT_REACHED", "verified_ii": null, "certified_ii": null, "median_inner_s": null, "median_wall_s": null, "max_cgroup_mib": 15.8516}}}, {"case_id": "topology_constrained_placement-48", "family": "topology_constrained_placement", "nodes": 48, "edges": 70, "arch": "8x8 torus", "target_ii": 1, "max_ii": 30, "dec16_historical": false, "variants": {"o6": {"solved": 5, "total": 5, "status": "PROVEN_FEASIBLE", "verified_ii": 3, "certified_ii": null, "median_inner_s": 2.377442, "median_wall_s": 2.52661, "max_cgroup_mib": 85.3711}, "o6_sb_twin": {"solved": 5, "total": 5, "status": "PROVEN_FEASIBLE", "verified_ii": 3, "certified_ii": null, "median_inner_s": 2.428064, "median_wall_s": 2.584604, "max_cgroup_mib": 86.2188}, "dir_g_lite_v2": {"solved": 5, "total": 5, "status": "PROVEN_FEASIBLE", "verified_ii": 3, "certified_ii": null, "median_inner_s": 2.604235, "median_wall_s": 2.750478, "max_cgroup_mib": 86.4219}, "dir_g_lite_v2_nostab": {"solved": 5, "total": 5, "status": "PROVEN_FEASIBLE", "verified_ii": 3, "certified_ii": null, "median_inner_s": 2.492314, "median_wall_s": 2.642658, "max_cgroup_mib": 85.3242}}}];
+const VARIANTS = ["o6", "o6_sb_twin", "dir_g_lite_v2", "dir_g_lite_v2_nostab"];
+
+function showTab(id, btn) {
+  document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  btn.classList.add('active');
+}
+
+function fmtCell(vinfo) {
+  if (vinfo.solved > 0) {
+    const star = vinfo.certified_ii !== null ? ' ★' : '';
+    return `<span class="badge badge-green">II=${vinfo.verified_ii}${star}</span> <small>${vinfo.median_inner_s.toFixed(3)}s</small>`;
+  }
+  if (vinfo.status === 'WALL_TIMEOUT') {
+    return `<span class="badge badge-red">TIMEOUT</span>`;
+  }
+  return `<span class="badge badge-slate">LIMIT/UNSAT</span>`;
+}
+
+function renderCases() {
+  const fam = document.getElementById('f-family').value;
+  const split = document.getElementById('f-split').value;
+  const outcome = document.getElementById('f-outcome').value;
+  const q = document.getElementById('f-search').value.trim().toLowerCase();
+
+  const filtered = WP52_CASES.filter(c => {
+    if (fam !== 'ALL' && c.family !== fam) return false;
+    if (split === 'FRESH' && c.dec16_historical) return false;
+    if (split === 'HIST' && !c.dec16_historical) return false;
+    if (q && !c.case_id.toLowerCase().includes(q) && !c.family.toLowerCase().includes(q)) return false;
+    const solvedAny = VARIANTS.some(v => c.variants[v].solved > 0);
+    const allTimeout = VARIANTS.every(v => c.variants[v].status === 'WALL_TIMEOUT');
+    const allLimit = VARIANTS.every(v => c.variants[v].status === 'SEARCH_LIMIT_REACHED');
+    const o6s = c.variants['o6'].solved > 0;
+    const gls = c.variants['dir_g_lite_v2_nostab'].solved > 0;
+    if (outcome === 'SOLVED_ANY' && !solvedAny) return false;
+    if (outcome === 'DIFF' && (o6s === gls)) return false;
+    if (outcome === 'TIMEOUT_ALL' && !allTimeout) return false;
+    if (outcome === 'UNSAT_LIMIT' && !allLimit) return false;
+    return true;
+  });
+
+  document.getElementById('f-count').textContent = `Hiển thị ${filtered.length} / ${WP52_CASES.length} ca`;
+  const tbody = document.getElementById('cases-tbody');
+  tbody.innerHTML = filtered.map(c => {
+    const splitBadge = c.dec16_historical
+      ? '<span class="badge badge-amber">Lịch sử 16/12</span>'
+      : '<span class="badge badge-green">Mới 100%</span>';
+    return `<tr>
+      <td><code>${c.case_id}</code></td>
+      <td class="num">${c.nodes}/${c.edges}</td>
+      <td>${c.arch}</td>
+      <td>${splitBadge}</td>
+      <td>${fmtCell(c.variants.o6)}</td>
+      <td>${fmtCell(c.variants.o6_sb_twin)}</td>
+      <td>${fmtCell(c.variants.dir_g_lite_v2)}</td>
+      <td>${fmtCell(c.variants.dir_g_lite_v2_nostab)}</td>
+    </tr>`;
+  }).join('');
+}
+renderCases();
+</script>
+</body>
+</html>

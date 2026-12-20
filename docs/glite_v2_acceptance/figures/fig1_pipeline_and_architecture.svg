@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 426" width="960" height="426" role="img" aria-label="Kiến trúc G-Lite v2 và Tầng Kiểm định Độc lập">
+  <title>Kiến trúc G-Lite v2 và Tầng Kiểm định Độc lập</title>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+    </marker>
+    <marker id="arrowGreen" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#059669"/>
+    </marker>
+  </defs>
+  <rect width="960" height="426" rx="12" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.2"/>
+  <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+
+    <text x="480" y="34" text-anchor="middle" font-size="18" font-weight="700" fill="#0F172A">Hình 1. Kiến trúc chọn lọc của G-Lite v2 (No-Stab) và Tầng Kiểm định Độc lập</text>
+    <text x="480" y="55" text-anchor="middle" font-size="12.5" fill="#475569">Mọi thành phần đã được chứng minh độc lập 14/14 PROVED (WP48) trong mô hình M_abstract (A1)</text>
+
+    <!-- Input Box -->
+    <rect x="28" y="92" width="150" height="84" rx="10" fill="#F1F5F9" stroke="#334155" stroke-width="1.5"/>
+    <text x="103" y="118" text-anchor="middle" font-size="13" font-weight="700" fill="#0F172A">Đầu vào bài toán</text>
+    <text x="103" y="138" text-anchor="middle" font-size="11.5" fill="#334155">Đồ thị vòng lặp (DFG)</text>
+    <text x="103" y="155" text-anchor="middle" font-size="11.5" fill="#334155">Lưới CGRA + R thanh ghi</text>
+
+    <!-- Arrow 1 -->
+    <line x1="178" y1="134" x2="218" y2="134" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+
+    <!-- Feature Extractor -->
+    <rect x="220" y="92" width="166" height="84" rx="10" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5"/>
+    <text x="303" y="116" text-anchor="middle" font-size="13" font-weight="700" fill="#1E3A8A">1. Phân tích cấu trúc</text>
+    <text x="303" y="136" text-anchor="middle" font-size="11.5" fill="#1E40AF">Nhận diện hình sao thuần</text>
+    <text x="303" y="153" text-anchor="middle" font-size="11.5" fill="#1E40AF">&amp; nhóm sinh đôi (Twins)</text>
+    <text x="303" y="169" text-anchor="middle" font-size="10.5" fill="#64748B">(&lt; 0.05 ms)</text>
+
+    <!-- Branch Top: Pure-Star -->
+    <path d="M 386 114 L 430 114 L 430 96 L 462 96" fill="none" stroke="#059669" stroke-width="2" marker-end="url(#arrowGreen)"/>
+    <text x="424" y="88" text-anchor="middle" font-size="10.5" font-weight="600" fill="#047857">Nếu là Pure-Star</text>
+
+    <rect x="464" y="68" width="234" height="66" rx="10" fill="#ECFDF5" stroke="#059669" stroke-width="1.8"/>
+    <text x="581" y="91" text-anchor="middle" font-size="13" font-weight="700" fill="#065F46">2A. Nhánh nhanh Pure-Star</text>
+    <text x="581" y="109" text-anchor="middle" font-size="11.5" fill="#047857">Xếp lịch trực tiếp bằng công thức tối ưu</text>
+    <text x="581" y="125" text-anchor="middle" font-size="11" font-weight="600" fill="#059669">Nhanh hơn 22.5x – 175.2x (0.04s)</text>
+
+    <!-- Branch Bottom: General DFG -->
+    <path d="M 386 154 L 430 154 L 430 202 L 462 202" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+    <text x="415" y="192" text-anchor="middle" font-size="10.5" font-weight="600" fill="#475569">Đồ thị tổng quát</text>
+
+    <rect x="464" y="156" width="234" height="82" rx="10" fill="#FFFBEB" stroke="#D97706" stroke-width="1.6"/>
+    <text x="581" y="179" text-anchor="middle" font-size="13" font-weight="700" fill="#92400E">2B. Cận dưới Fanout (v2)</text>
+    <text x="581" y="197" text-anchor="middle" font-size="11.5" fill="#78350F">Đếm chỗ trống qua ghép cặp (Matching)</text>
+    <text x="581" y="213" text-anchor="middle" font-size="11.5" fill="#78350F">Bỏ qua sớm các II chắc chắn thiếu chỗ</text>
+    <text x="581" y="229" text-anchor="middle" font-size="10.5" fill="#92400E">Có fallback chính xác — không cắt nhầm</text>
+
+    <!-- Arrow to Step 3 -->
+    <line x1="581" y1="238" x2="581" y2="268" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+
+    <!-- Step 3: O6 + SB-Twin -->
+    <rect x="464" y="270" width="234" height="92" rx="10" fill="#F0F9FF" stroke="#0284C7" stroke-width="1.8"/>
+    <text x="581" y="293" text-anchor="middle" font-size="13" font-weight="700" fill="#075985">3. Giải SAT nén O6 + SB-Twin</text>
+    <text x="581" y="311" text-anchor="middle" font-size="11.5" fill="#0369A1">• Nén bảo toàn O6 (gỡ tràn RAM 8 GiB)</text>
+    <text x="581" y="328" text-anchor="middle" font-size="11.5" fill="#0369A1">• Phá đối xứng cặp sinh đôi (SB-Twin)</text>
+    <text x="581" y="345" text-anchor="middle" font-size="11.5" fill="#0369A1">• Tắt SB-Stab (No-Stab) → gọn &amp; nhanh hơn</text>
+
+    <!-- Merge Arrows to Validator -->
+    <path d="M 698 101 L 742 101 L 742 194 L 764 194" fill="none" stroke="#059669" stroke-width="2" marker-end="url(#arrowGreen)"/>
+    <path d="M 698 316 L 742 316 L 742 224 L 764 224" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+
+    <!-- Independent Validator -->
+    <rect x="766" y="138" width="168" height="142" rx="10" fill="#FAF5FF" stroke="#7C3AED" stroke-width="1.8"/>
+    <text x="850" y="164" text-anchor="middle" font-size="13" font-weight="700" fill="#4C1D95">4. Kiểm định kép</text>
+    <text x="850" y="182" text-anchor="middle" font-size="11.5" fill="#5B21B6">(Độc lập, không gọi solver)</text>
+    <line x1="784" y1="192" x2="916" y2="192" stroke="#DDD6FE" stroke-width="1"/>
+    <text x="850" y="212" text-anchor="middle" font-size="11.5" fill="#3B0764">✓ strict_ra_validator</text>
+    <text x="850" y="230" text-anchor="middle" font-size="11.5" fill="#3B0764">✓ stage6_validator</text>
+    <text x="850" y="252" text-anchor="middle" font-size="11.5" font-weight="700" fill="#059669">205/205 WP52 hợp lệ</text>
+    <text x="850" y="269" text-anchor="middle" font-size="11" fill="#047857">(0 nghiệm sai)</text>
+
+    <!-- Bottom Note Banner -->
+    <rect x="28" y="378" width="906" height="32" rx="6" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>
+    <text x="481" y="399" text-anchor="middle" font-size="11.5" fill="#334155">Lưu ý phạm vi: Toàn bộ hệ thống vận hành trong mô hình trừu tượng M_abstract (A1, độ trễ 1 chu kỳ, kết nối trực tiếp, R thanh ghi cục bộ).</text>
+    
+  </g>
+</svg>
