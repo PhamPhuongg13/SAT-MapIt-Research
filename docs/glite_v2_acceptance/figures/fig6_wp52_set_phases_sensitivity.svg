@@ -10,10 +10,10 @@
   </defs>
   <rect width="960" height="352" rx="12" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.2"/>
   <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
-<text x="480" y="30" text-anchor="middle" font-size="17.5" font-weight="700" fill="#0F172A">Hình 6. Nhánh Độ nhạy Phụ (set_phases) — Thời gian &amp; Đa dạng Quỹ đạo trên topology_constrained-48</text>
-<text x="480" y="50" text-anchor="middle" font-size="12" fill="#475569">Tách biệt hoàn toàn khỏi bảng PAR-2 nhánh chính (60 trials: 10/10 giải được trên ca này, 40 TIMEOUT, 10 UNSAT cấu trúc)</text>
-<rect x="190" y="66" width="12" height="12" rx="2" fill="#0284C7"/><text x="208" y="76" font-size="11" fill="#334155">G-Lite v2 (có SB-Stab)</text>
-<rect x="370" y="66" width="12" height="12" rx="2" fill="#059669"/><text x="388" y="76" font-size="11" fill="#334155">G-Lite v2 chuẩn (No-Stab)</text>
+<text x="480" y="30" text-anchor="middle" font-size="17.5" font-weight="700" fill="#0F172A">Hình 6. Độ nhạy pha khởi tạo (set_phases) trên topology_constrained_placement-48</text>
+<text x="480" y="50" text-anchor="middle" font-size="12" fill="#475569">60 trials tách riêng: 10/10 giải được trên ca này, 40 WALL_TIMEOUT trên 4 ca nặng, 10 SEARCH_LIMIT trên mixed_architecture-96</text>
+<rect x="190" y="66" width="12" height="12" rx="2" fill="#0284C7"/><text x="208" y="76" font-size="11" fill="#334155">dir_g_lite_v2 (có SB-Stab)</text>
+<rect x="385" y="66" width="12" height="12" rx="2" fill="#059669"/><text x="403" y="76" font-size="11" fill="#334155">dir_g_lite_v2_nostab (chuẩn)</text>
 <rect x="22" y="96" width="608" height="236" rx="10" fill="#F8FAFC" stroke="#E2E8F0"/>
   <line x1="76" y1="292.0" x2="620" y2="292.0" stroke="#E2E8F0" stroke-dasharray="3,3"/>
   <text x="68" y="296.0" text-anchor="end" font-size="10.5" fill="#64748B">0s</text>
@@ -59,17 +59,16 @@
   <text x="564" y="325" text-anchor="middle" font-size="9.5" fill="#64748B">603 xung đột</text>
 
     <rect x="646" y="96" width="290" height="236" rx="10" fill="#F8FAFC" stroke="#CBD5E1"/>
-    <text x="664" y="122" font-size="12.5" font-weight="700" fill="#0F172A">Ý nghĩa thí nghiệm tách riêng</text>
-    <text x="664" y="144" font-size="11" fill="#334155">• Nhánh chính (g3 mặc định) hoàn toàn</text>
-    <text x="674" y="160" font-size="11" fill="#334155">xác định (solver_seed_applied = false).</text>
-    <text x="664" y="182" font-size="11" fill="#334155">• Nhánh set_phases bơm pha khởi tạo</text>
-    <text x="674" y="198" font-size="11" fill="#334155">ngẫu nhiên theo 5 hạt giống 101..505.</text>
-    <text x="664" y="220" font-size="11" font-weight="700" fill="#065F46">• Trên topology_constrained-48:</text>
-    <text x="674" y="236" font-size="11" fill="#047857">5/5 quỹ đạo &amp; 5/5 nghiệm khác nhau,</text>
-    <text x="674" y="252" font-size="11" fill="#047857">cùng đạt II=3 hợp lệ (10/10 PASS).</text>
-    <text x="664" y="274" font-size="11" fill="#334155">• No-Stab nhanh hơn v2 đều đặn ~0.14s</text>
-    <text x="674" y="290" font-size="11" fill="#334155">với cùng số xung đột → chứng minh trực</text>
-    <text x="674" y="306" font-size="11" fill="#334155">tiếp chi phí thừa của SB-Stab.</text>
+    <text x="664" y="122" font-size="12.5" font-weight="700" fill="#0F172A">Kết quả nhánh phụ set_phases</text>
+    <text x="664" y="146" font-size="11" fill="#334155">Nhánh chính (g3 mặc định) chạy xác định</text>
+    <text x="664" y="162" font-size="11" fill="#334155">(solver_seed_applied = false).</text>
+    <text x="664" y="186" font-size="11" fill="#334155">Nhánh phụ gọi Solver.set_phases theo</text>
+    <text x="664" y="202" font-size="11" fill="#334155">5 seed 101..505 (tách khỏi PAR-2 chính).</text>
+    <text x="664" y="226" font-size="11" font-weight="700" fill="#065F46">Trên topology_constrained-48:</text>
+    <text x="664" y="242" font-size="11" fill="#047857">5/5 quỹ đạo và 5/5 nghiệm khác nhau,</text>
+    <text x="664" y="258" font-size="11" fill="#047857">tất cả đều đạt II = 3 hợp lệ (10/10).</text>
+    <text x="664" y="282" font-size="11" fill="#334155">No-Stab nhanh hơn v2 đều ~0.14s với</text>
+    <text x="664" y="298" font-size="11" fill="#334155">cùng số xung đột (do bỏ chi phí SB-Stab).</text>
     
   </g>
 </svg>

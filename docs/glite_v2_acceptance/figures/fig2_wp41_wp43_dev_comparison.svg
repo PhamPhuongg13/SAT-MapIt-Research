@@ -10,10 +10,10 @@
   </defs>
   <rect width="960" height="470" rx="12" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.2"/>
   <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
-<text x="480" y="32" text-anchor="middle" font-size="17.5" font-weight="700" fill="#0F172A">Hình 2. Thực nghiệm phát triển: WP41 (13 biến thể) và WP43 trên Linux (300 trials)</text>
-<text x="480" y="53" text-anchor="middle" font-size="12" fill="#475569">Điểm PAR-2 càng THẤP càng tốt (phạt 2× thời gian trần nếu hết giờ). Màu đỏ = kết quả âm của H3/H4.</text>
+<text x="480" y="32" text-anchor="middle" font-size="17.5" font-weight="700" fill="#0F172A">Hình 2. So sánh trên tập phát triển: WP41 (13 biến thể) và WP43 trên Linux (300 trials)</text>
+<text x="480" y="53" text-anchor="middle" font-size="12" fill="#475569">PAR-2 thấp hơn là tốt hơn (hết giờ bị phạt 2x thời gian giới hạn). Các thanh màu đỏ là nhóm H3/H4 thất bại.</text>
 <rect x="20" y="68" width="474" height="384" rx="10" fill="#F8FAFC" stroke="#E2E8F0"/>
-<text x="257" y="88" text-anchor="middle" font-size="13" font-weight="700" fill="#0F172A">A. WP41 Ablation (104 trials, 8 bài tập phát triển, trần 8s)</text>
+<text x="257" y="88" text-anchor="middle" font-size="13" font-weight="700" fill="#0F172A">A. WP41 Ablation (104 trials, 8 ca dev, giới hạn 8s)</text>
   <text x="172" y="110" text-anchor="end" font-size="11" font-weight="700" fill="#1E293B">dir_g_lite_v2_nostab</text>
   <rect x="180" y="98" width="28.1" height="16" rx="3" fill="#059669"/>
   <text x="214.1" y="110" font-size="10.5" fill="#334155">1.96s (8/8)</text>
@@ -54,25 +54,25 @@
   <rect x="180" y="410" width="201.9" height="16" rx="3" fill="#DC2626"/>
   <text x="387.9" y="422" font-size="10.5" fill="#334155">14.05s (1/8)</text>
 <rect x="514" y="68" width="426" height="384" rx="10" fill="#F8FAFC" stroke="#E2E8F0"/>
-<text x="727" y="88" text-anchor="middle" font-size="13" font-weight="700" fill="#0F172A">B. WP43 Linux cgroup v2 (300 trials, trần 12s)</text>
+<text x="727" y="88" text-anchor="middle" font-size="13" font-weight="700" fill="#0F172A">B. WP43 Linux cgroup v2 (300 trials, giới hạn 12s)</text>
   <text x="540" y="124" font-size="12" font-weight="700" fill="#0F172A">dir_g_lite_v2_nostab</text>
   <rect x="540" y="130" width="72.2" height="20" rx="4" fill="#059669"/>
-  <text x="620.2" y="145" font-size="11.5" font-weight="600" fill="#1E293B">3.07s  |  55/60 giải được</text>
+  <text x="620.2" y="145" font-size="11.5" font-weight="600" fill="#1E293B">3.07s | 55/60 giải được</text>
   <text x="540" y="176" font-size="12" font-weight="700" fill="#0F172A">dir_g_lite_v2</text>
   <rect x="540" y="182" width="72.1" height="20" rx="4" fill="#0284C7"/>
-  <text x="620.1" y="197" font-size="11.5" font-weight="600" fill="#1E293B">3.07s  |  55/60 giải được</text>
+  <text x="620.1" y="197" font-size="11.5" font-weight="600" fill="#1E293B">3.07s | 55/60 giải được</text>
   <text x="540" y="228" font-size="12" font-weight="700" fill="#0F172A">o6_sb_twin</text>
   <rect x="540" y="234" width="74.2" height="20" rx="4" fill="#D97706"/>
-  <text x="622.2" y="249" font-size="11.5" font-weight="600" fill="#1E293B">3.16s  |  55/60 giải được</text>
+  <text x="622.2" y="249" font-size="11.5" font-weight="600" fill="#1E293B">3.16s | 55/60 giải được</text>
   <text x="540" y="280" font-size="12" font-weight="700" fill="#0F172A">dir_g_bound_sbtwin</text>
   <rect x="540" y="286" width="74.5" height="20" rx="4" fill="#94A3B8"/>
-  <text x="622.5" y="301" font-size="11.5" font-weight="600" fill="#1E293B">3.17s  |  55/60 giải được</text>
+  <text x="622.5" y="301" font-size="11.5" font-weight="600" fill="#1E293B">3.17s | 55/60 giải được</text>
   <text x="540" y="332" font-size="12" font-weight="700" fill="#0F172A">o6</text>
   <rect x="540" y="338" width="206.9" height="20" rx="4" fill="#64748B"/>
-  <text x="754.9" y="353" font-size="11.5" font-weight="600" fill="#1E293B">8.80s  |  40/60 giải được</text>
+  <text x="754.9" y="353" font-size="11.5" font-weight="600" fill="#1E293B">8.80s | 40/60 giải được</text>
 <rect x="536" y="382" width="382" height="54" rx="8" fill="#ECFDF5" stroke="#A7F3D0"/>
-<text x="550" y="403" font-size="11.5" font-weight="700" fill="#065F46">Kết luận giai đoạn phát triển (Dev):</text>
-<text x="550" y="422" font-size="11" fill="#047857">G-Lite v2 (No-Stab) giảm PAR-2 từ 8.80s xuống 3.07s (-65%), giải 55/60.</text>
+<text x="550" y="403" font-size="11.5" font-weight="700" fill="#065F46">Tóm tắt WP43 (Linux dev):</text>
+<text x="550" y="422" font-size="11" fill="#047857">dir_g_lite_v2_nostab giảm PAR-2 từ 8.80s xuống 3.07s (55/60 giải được).</text>
 
   </g>
 </svg>

@@ -1,7 +1,7 @@
 {
   "canonical_variant": "dir_g_lite_v2_nostab",
   "frozen_src_commit": "6bf3ffa1e",
-  "git_head_at_build": "72d2c2800f93eb0fd7e8ad919edae336c66fba6c",
+  "git_head_at_build": "3ef7de660fc472afe0e0d90cc726119f0285c84e",
   "release_tag_target": "v0.6-glite-v2-rc1",
   "schema_version": 1,
   "source_sha256": {

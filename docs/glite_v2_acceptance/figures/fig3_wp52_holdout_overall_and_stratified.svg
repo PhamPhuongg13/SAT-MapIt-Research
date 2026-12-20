@@ -10,18 +10,18 @@
   </defs>
   <rect width="960" height="408" rx="12" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.2"/>
   <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
-<text x="480" y="30" text-anchor="middle" font-size="17.5" font-weight="700" fill="#0F172A">Hình 3. Kết quả Chính thức trên Đề thi thật — Frozen Holdout V3 (WP52, 460 trials)</text>
-<text x="480" y="50" text-anchor="middle" font-size="12" fill="#475569">G-Lite v2 (No-Stab) đạt PAR-2 thấp nhất (34.27s) và giải 50/115 trials (10/23 ca), vượt O6 (45/115, 37.54s)</text>
+<text x="480" y="30" text-anchor="middle" font-size="17.5" font-weight="700" fill="#0F172A">Hình 3. Kết quả đánh giá trên tập Holdout V3 đóng băng (WP52, 460 trials)</text>
+<text x="480" y="50" text-anchor="middle" font-size="12" fill="#475569">dir_g_lite_v2_nostab đạt PAR-2 thấp nhất (34.27s) và giải 50/115 trials (10/23 ca), cao hơn o6 (45/115, 37.54s)</text>
   <rect x="95" y="66" width="12" height="12" rx="2" fill="#64748B"/>
-  <text x="112" y="76" font-size="11" fill="#334155">O6 (nền tảng nén C3)</text>
+  <text x="112" y="76" font-size="11" fill="#334155">o6 (nén C3)</text>
   <rect x="300" y="66" width="12" height="12" rx="2" fill="#D97706"/>
-  <text x="317" y="76" font-size="11" fill="#334155">O6 + SB-Twin</text>
+  <text x="317" y="76" font-size="11" fill="#334155">o6_sb_twin</text>
   <rect x="505" y="66" width="12" height="12" rx="2" fill="#0284C7"/>
-  <text x="522" y="76" font-size="11" fill="#334155">G-Lite v2 (có SB-Stab)</text>
+  <text x="522" y="76" font-size="11" fill="#334155">dir_g_lite_v2 (có SB-Stab)</text>
   <rect x="710" y="66" width="12" height="12" rx="2" fill="#059669"/>
-  <text x="727" y="76" font-size="11" fill="#334155">G-Lite v2 chuẩn (No-Stab)</text>
+  <text x="727" y="76" font-size="11" fill="#334155">dir_g_lite_v2_nostab (chuẩn)</text>
 <rect x="22" y="92" width="536" height="296" rx="10" fill="#F8FAFC" stroke="#E2E8F0"/>
-<text x="290" y="112" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0F172A">A. Mean PAR-2 theo phân tầng (thấp hơn = tốt hơn, phạt 60s)</text>
+<text x="290" y="112" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0F172A">A. Mean PAR-2 theo phân tầng (phạt 60s khi hết giờ)</text>
   <line x1="78" y1="330.0" x2="540" y2="330.0" stroke="#E2E8F0" stroke-dasharray="3,3"/>
   <text x="70" y="334.0" text-anchor="end" font-size="10.5" fill="#64748B">0s</text>
   <line x1="78" y1="277.5" x2="540" y2="277.5" stroke="#E2E8F0" stroke-dasharray="3,3"/>
@@ -63,30 +63,30 @@
   <rect x="507" y="161.1" width="26" height="168.9" rx="3" fill="#059669"/>
   <text x="520.0" y="156.1" text-anchor="middle" font-size="9.5" font-weight="600" fill="#1E293B">48.3</text>
 <rect x="572" y="92" width="366" height="296" rx="10" fill="#F8FAFC" stroke="#E2E8F0"/>
-<text x="755" y="112" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0F172A">B. Tỷ lệ giải được &amp; Trung vị thời gian (N=23)</text>
-  <text x="588" y="135" font-size="11.5" font-weight="700" fill="#0F172A">O6 (nền tảng nén C3)</text>
+<text x="755" y="112" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0F172A">B. Số lượt giải được và trung vị thời gian (N=23)</text>
+  <text x="588" y="135" font-size="11.5" font-weight="700" fill="#0F172A">o6 (nén C3)</text>
   <rect x="588" y="141" width="230" height="18" rx="4" fill="#E2E8F0"/>
   <rect x="588" y="141" width="90.0" height="18" rx="4" fill="#64748B"/>
   <text x="826" y="154" font-size="11" font-weight="700" fill="#1E293B">45/115 (9/23)</text>
-  <text x="594" y="154" font-size="10" font-weight="700" fill="#FFFFFF">39.1%  |  trung vị 0.239s</text>
-  <text x="588" y="187" font-size="11.5" font-weight="700" fill="#0F172A">O6 + SB-Twin</text>
+  <text x="594" y="154" font-size="10" font-weight="700" fill="#FFFFFF">39.1% | trung vị 0.239s</text>
+  <text x="588" y="187" font-size="11.5" font-weight="700" fill="#0F172A">o6_sb_twin</text>
   <rect x="588" y="193" width="230" height="18" rx="4" fill="#E2E8F0"/>
   <rect x="588" y="193" width="100.0" height="18" rx="4" fill="#D97706"/>
   <text x="826" y="206" font-size="11" font-weight="700" fill="#1E293B">50/115 (10/23)</text>
-  <text x="594" y="206" font-size="10" font-weight="700" fill="#FFFFFF">43.5%  |  trung vị 0.625s</text>
-  <text x="588" y="239" font-size="11.5" font-weight="700" fill="#0F172A">G-Lite v2 (có SB-Stab)</text>
+  <text x="594" y="206" font-size="10" font-weight="700" fill="#FFFFFF">43.5% | trung vị 0.625s</text>
+  <text x="588" y="239" font-size="11.5" font-weight="700" fill="#0F172A">dir_g_lite_v2 (có SB-Stab)</text>
   <rect x="588" y="245" width="230" height="18" rx="4" fill="#E2E8F0"/>
   <rect x="588" y="245" width="100.0" height="18" rx="4" fill="#0284C7"/>
   <text x="826" y="258" font-size="11" font-weight="700" fill="#1E293B">50/115 (10/23)</text>
-  <text x="594" y="258" font-size="10" font-weight="700" fill="#FFFFFF">43.5%  |  trung vị 0.387s</text>
-  <text x="588" y="291" font-size="11.5" font-weight="700" fill="#0F172A">G-Lite v2 chuẩn (No-Stab)</text>
+  <text x="594" y="258" font-size="10" font-weight="700" fill="#FFFFFF">43.5% | trung vị 0.387s</text>
+  <text x="588" y="291" font-size="11.5" font-weight="700" fill="#0F172A">dir_g_lite_v2_nostab (chuẩn)</text>
   <rect x="588" y="297" width="230" height="18" rx="4" fill="#E2E8F0"/>
   <rect x="588" y="297" width="100.0" height="18" rx="4" fill="#059669"/>
   <text x="826" y="310" font-size="11" font-weight="700" fill="#1E293B">50/115 (10/23)</text>
-  <text x="594" y="310" font-size="10" font-weight="700" fill="#FFFFFF">43.5%  |  trung vị 0.360s</text>
+  <text x="594" y="310" font-size="10" font-weight="700" fill="#FFFFFF">43.5% | trung vị 0.360s</text>
 <rect x="588" y="338" width="334" height="38" rx="6" fill="#EFF6FF" stroke="#BFDBFE"/>
-<text x="755" y="354" text-anchor="middle" font-size="10.8" font-weight="700" fill="#1E40AF">Hợp bổ trợ {O6, G-Lite v2}: giải được 11/23 ca (10/18 ca mới)</text>
-<text x="755" y="369" text-anchor="middle" font-size="10.2" fill="#1D4ED8">0 nghiệm sai (205/205 hợp lệ) • 0 OOM • 0 RA_TIMEOUT</text>
+<text x="755" y="354" text-anchor="middle" font-size="10.8" font-weight="700" fill="#1E40AF">Hợp kết quả {{o6, dir_g_lite_v2_nostab}}: 11/23 ca (10/18 ca mới)</text>
+<text x="755" y="369" text-anchor="middle" font-size="10.2" fill="#1D4ED8">205/205 nghiệm hợp lệ, 0 OOM, 0 RA_TIMEOUT</text>
 
   </g>
 </svg>
