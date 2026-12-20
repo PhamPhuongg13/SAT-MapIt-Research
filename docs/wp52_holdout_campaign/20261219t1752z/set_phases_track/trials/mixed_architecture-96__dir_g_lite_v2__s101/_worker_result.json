@@ -1,0 +1,46 @@
+{
+  "canonical_topology_hash": "1e9866a2630bdfd491c7f9991b22881ff4b6a4516857b499b249f7f33caa7292",
+  "independent_minimum_ii_proof": null,
+  "independent_validation": false,
+  "independently_certified_minimum_ii": null,
+  "inner_time_seconds": 0.26848553200034075,
+  "minimum_ii": null,
+  "phase_seeding_mode": "pysat_set_phases",
+  "python_tracemalloc_peak_bytes": 157768,
+  "runtime_feature_trace": {
+    "direction_g_v2": {
+      "edge_density": 0.020394736842105264,
+      "fallback": null,
+      "fanout_lower_bound": 31,
+      "max_out_degree": 2,
+      "max_pe_degree": 4,
+      "primary_backend": null,
+      "pure_star": false,
+      "select_b2": false
+    }
+  },
+  "sat_calls": 0,
+  "search_reason": null,
+  "search_status": "SEARCH_LIMIT_REACHED",
+  "seed": 101,
+  "set_phases_invocations": 0,
+  "solver_config": {
+    "max_ii": 30,
+    "model": "A1",
+    "phase_seeding_mode": "pysat_set_phases",
+    "ra_timeout_seconds": 2.0,
+    "register_count": 4,
+    "seed": 101,
+    "variant": "dir_g_lite_v2"
+  },
+  "solver_reported_minimum_ii": null,
+  "solver_seed_applied": true,
+  "total_conflicts": 0,
+  "total_decisions": 0,
+  "unresolved_ii": null,
+  "validator_exit_code": null,
+  "validator_stderr": "",
+  "validator_stdout": "",
+  "verified_feasible_ii": null,
+  "witness_artifact": null
+}

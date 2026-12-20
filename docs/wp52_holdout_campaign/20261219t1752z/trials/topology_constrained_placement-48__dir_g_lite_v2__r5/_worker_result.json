@@ -1,0 +1,65 @@
+{
+  "canonical_topology_hash": "1e9866a2630bdfd491c7f9991b22881ff4b6a4516857b499b249f7f33caa7292",
+  "independent_minimum_ii_proof": null,
+  "independent_validation": true,
+  "independently_certified_minimum_ii": null,
+  "inner_time_seconds": 2.6467869530006283,
+  "minimum_ii": 3,
+  "python_tracemalloc_peak_bytes": 23095587,
+  "runtime_feature_trace": {
+    "c3_generators": {
+      "2": "custom_eager",
+      "3": "custom_eager"
+    },
+    "cegar_cuts": 0,
+    "certified_lb_calls": 1,
+    "direction_f_sb": {
+      "enable_b2": false,
+      "enable_stab_sb": true,
+      "enable_twin_sb": true,
+      "twin_group_sizes": []
+    },
+    "direction_g_v2": {
+      "edge_density": 0.03102836879432624,
+      "fallback": null,
+      "fanout_lower_bound": 2,
+      "max_out_degree": 2,
+      "max_pe_degree": 4,
+      "primary_backend": "o6_sb_twin",
+      "pure_star": false,
+      "select_b2": false,
+      "stab_enabled": true,
+      "twin_group_sizes": []
+    },
+    "hall_checks": 2,
+    "hall_pruned_iis": [],
+    "hall_removed_literals": 0,
+    "policy_decisions": {
+      "2": "factorized_streaming",
+      "3": "factorized_streaming"
+    },
+    "policy_override": "always_eager",
+    "ra_calls": 1,
+    "ra_cuts_g05": 0
+  },
+  "search_reason": null,
+  "search_status": "PROVEN_FEASIBLE",
+  "solver_config": {
+    "max_ii": 30,
+    "model": "A1",
+    "portfolio_trace": null,
+    "ra_timeout_seconds": 2.0,
+    "register_count": 4,
+    "temporal_budget_assignments": 4,
+    "temporal_budget_seconds": 2.0,
+    "variant": "dir_g_lite_v2"
+  },
+  "solver_reported_minimum_ii": 3,
+  "solver_seed_applied": false,
+  "unresolved_ii": null,
+  "validator_exit_code": 0,
+  "validator_stderr": "",
+  "validator_stdout": "{\"checked_edge_channels\": 70, \"checked_ir_producers\": 0, \"ii\": 3, \"status\": \"VALID_M_ABSTRACT_RA_WITNESS\"}\n",
+  "verified_feasible_ii": 3,
+  "witness_artifact": "/home/phamvuphuong2008/wp52_eval/run_20261219t1752z/trials/topology_constrained_placement-48__dir_g_lite_v2__r5/witness.json"
+}

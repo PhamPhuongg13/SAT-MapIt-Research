@@ -1,0 +1,45 @@
+{
+  "canonical_topology_hash": "1e9866a2630bdfd491c7f9991b22881ff4b6a4516857b499b249f7f33caa7292",
+  "independent_minimum_ii_proof": "validated feasible II=1 and positive-II domain lower bound",
+  "independent_validation": true,
+  "independently_certified_minimum_ii": 1,
+  "inner_time_seconds": 0.1201124079998408,
+  "minimum_ii": 1,
+  "python_tracemalloc_peak_bytes": 4327062,
+  "runtime_feature_trace": {
+    "c3_generators": {
+      "1": "custom_eager"
+    },
+    "cegar_cuts": 0,
+    "certified_lb_calls": 1,
+    "hall_checks": 1,
+    "hall_pruned_iis": [],
+    "hall_removed_literals": 0,
+    "policy_decisions": {
+      "1": "factorized_streaming"
+    },
+    "policy_override": "always_eager",
+    "ra_calls": 1,
+    "ra_cuts_g05": 0
+  },
+  "search_reason": null,
+  "search_status": "PROVEN_FEASIBLE",
+  "solver_config": {
+    "max_ii": 30,
+    "model": "A1",
+    "portfolio_trace": null,
+    "ra_timeout_seconds": 2.0,
+    "register_count": 4,
+    "temporal_budget_assignments": 4,
+    "temporal_budget_seconds": 2.0,
+    "variant": "o6"
+  },
+  "solver_reported_minimum_ii": 1,
+  "solver_seed_applied": false,
+  "unresolved_ii": null,
+  "validator_exit_code": 0,
+  "validator_stderr": "",
+  "validator_stdout": "{\"checked_edge_channels\": 15, \"checked_ir_producers\": 0, \"ii\": 1, \"status\": \"VALID_M_ABSTRACT_RA_WITNESS\"}\n",
+  "verified_feasible_ii": 1,
+  "witness_artifact": "/home/phamvuphuong2008/wp52_eval/run_20261219t1752z/trials/resource_saturation-16__o6__r4/witness.json"
+}

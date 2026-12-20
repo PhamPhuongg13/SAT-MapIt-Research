@@ -1,0 +1,45 @@
+{
+  "canonical_topology_hash": "533ca9290491be583925d0a8a9209b1cac0f748a06eee1fae5bd4e5f0f0ada52",
+  "independent_minimum_ii_proof": null,
+  "independent_validation": true,
+  "independently_certified_minimum_ii": null,
+  "inner_time_seconds": 0.2407554159999563,
+  "minimum_ii": 128,
+  "python_tracemalloc_peak_bytes": 4994449,
+  "runtime_feature_trace": {
+    "c3_generators": {
+      "128": "custom_eager"
+    },
+    "cegar_cuts": 0,
+    "certified_lb_calls": 1,
+    "hall_checks": 1,
+    "hall_pruned_iis": [],
+    "hall_removed_literals": 0,
+    "policy_decisions": {
+      "128": "factorized_streaming"
+    },
+    "policy_override": "always_eager",
+    "ra_calls": 1,
+    "ra_cuts_g05": 0
+  },
+  "search_reason": null,
+  "search_status": "PROVEN_FEASIBLE",
+  "solver_config": {
+    "max_ii": 128,
+    "model": "A1",
+    "portfolio_trace": null,
+    "ra_timeout_seconds": 2.0,
+    "register_count": 4,
+    "temporal_budget_assignments": 4,
+    "temporal_budget_seconds": 2.0,
+    "variant": "o6"
+  },
+  "solver_reported_minimum_ii": 128,
+  "solver_seed_applied": false,
+  "unresolved_ii": null,
+  "validator_exit_code": 0,
+  "validator_stderr": "",
+  "validator_stdout": "{\"checked_edge_channels\": 128, \"checked_ir_producers\": 0, \"ii\": 128, \"status\": \"VALID_M_ABSTRACT_RA_WITNESS\"}\n",
+  "verified_feasible_ii": 128,
+  "witness_artifact": "/home/phamvuphuong2008/wp52_eval/run_20261219t1752z/trials/sparse_recurrence-128__o6__r1/witness.json"
+}

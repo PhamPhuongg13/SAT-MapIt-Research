@@ -1,0 +1,131 @@
+{
+  "high_trial": {
+    "architecture": "preflight",
+    "cgroup_identity": "satmapit-trial-1632-38009e50ee.scope",
+    "cgroup_isolated": true,
+    "cgroup_memory_max_bytes": 8589934592,
+    "cgroup_path": "/user.slice/user-1002.slice/user@1002.service/app.slice/satmapit-trial-1632-38009e50ee.scope",
+    "cgroup_peak_bytes": 70066176,
+    "cgroup_peak_timestamp_utc": "2026-12-19T17:54:25.793482+00:00",
+    "cgroup_worker_membership_verified": true,
+    "command": [
+      "/home/phamvuphuong2008/CGRA-Research/environment/research/bin/python",
+      "-c",
+      "import time; b=bytearray(64*1024*1024); b[0]=1; b[-1]=1; time.sleep(0.18)"
+    ],
+    "commit_sha": "e3e519c14b6e56de2054c8f6f5a6c4ed07a6d8ac",
+    "dependency_versions": {
+      "pytest": "9.2.0",
+      "python": "3.10.12",
+      "python-sat": "1.9.dev27"
+    },
+    "dirty_worktree": false,
+    "exit_status": 0,
+    "host_info": {
+      "machine": "x86_64",
+      "python": "3.10.12",
+      "release": "6.8.0-1077-gcp",
+      "system": "Linux"
+    },
+    "independent_validation": null,
+    "initiation_interval": null,
+    "inner_time_seconds": null,
+    "input_sha256": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356",
+    "max_ii": null,
+    "minimum_ii": null,
+    "process_tree_peak_bytes": 75636736,
+    "python_alloc_peak_bytes": null,
+    "register_count": null,
+    "rss_sampling_interval_seconds": 0.05,
+    "schema_version": 2,
+    "search_status": null,
+    "seed": null,
+    "solver_config": {},
+    "solver_seed_applied": false,
+    "solver_versions": {
+      "python-sat": "1.9.dev27",
+      "worker_command": "python"
+    },
+    "stderr": "",
+    "timeout_class": "none",
+    "timeout_reason": null,
+    "validator_exit_code": null,
+    "validator_output": null,
+    "wall_time_seconds": 0.24871224200001052,
+    "witness_artifact": null,
+    "witness_sha256": null,
+    "worker_last_rss_bytes": 75636736,
+    "worker_peak_rss_bytes": 75636736,
+    "worker_sampled_rss_bytes": 75636736,
+    "worker_vmhwm_bytes": 75636736
+  },
+  "low_trial": {
+    "architecture": "preflight",
+    "cgroup_identity": "satmapit-trial-1632-8a74a01d2c.scope",
+    "cgroup_isolated": true,
+    "cgroup_memory_max_bytes": 8589934592,
+    "cgroup_path": "/user.slice/user-1002.slice/user@1002.service/app.slice/satmapit-trial-1632-8a74a01d2c.scope",
+    "cgroup_peak_bytes": 4034560,
+    "cgroup_peak_timestamp_utc": "2026-12-19T17:54:26.006595+00:00",
+    "cgroup_worker_membership_verified": true,
+    "command": [
+      "/home/phamvuphuong2008/CGRA-Research/environment/research/bin/python",
+      "-c",
+      "import time; b=bytearray(1*1024*1024); b[0]=1; b[-1]=1; time.sleep(0.18)"
+    ],
+    "commit_sha": "e3e519c14b6e56de2054c8f6f5a6c4ed07a6d8ac",
+    "dependency_versions": {
+      "pytest": "9.2.0",
+      "python": "3.10.12",
+      "python-sat": "1.9.dev27"
+    },
+    "dirty_worktree": false,
+    "exit_status": 0,
+    "host_info": {
+      "machine": "x86_64",
+      "python": "3.10.12",
+      "release": "6.8.0-1077-gcp",
+      "system": "Linux"
+    },
+    "independent_validation": null,
+    "initiation_interval": null,
+    "inner_time_seconds": null,
+    "input_sha256": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356",
+    "max_ii": null,
+    "minimum_ii": null,
+    "process_tree_peak_bytes": 9527296,
+    "python_alloc_peak_bytes": null,
+    "register_count": null,
+    "rss_sampling_interval_seconds": 0.05,
+    "schema_version": 2,
+    "search_status": null,
+    "seed": null,
+    "solver_config": {},
+    "solver_seed_applied": false,
+    "solver_versions": {
+      "python-sat": "1.9.dev27",
+      "worker_command": "python"
+    },
+    "stderr": "",
+    "timeout_class": "none",
+    "timeout_reason": null,
+    "validator_exit_code": null,
+    "validator_output": null,
+    "wall_time_seconds": 0.2107326630000017,
+    "witness_artifact": null,
+    "witness_sha256": null,
+    "worker_last_rss_bytes": 9527296,
+    "worker_peak_rss_bytes": 9527296,
+    "worker_sampled_rss_bytes": 9527296,
+    "worker_vmhwm_bytes": 9527296
+  },
+  "memory_max_bytes": 8589934592,
+  "outer_scope_check": {
+    "cgroup_path": "/user.slice/user-1002.slice/user@1002.service/app.slice/run-r8a0f84304c684f0183a6a9fffd63af52.scope",
+    "cpus_allowed_list": "0",
+    "memory_max_bytes": 8589934592
+  },
+  "preflight_passed": true,
+  "schema_version": 1,
+  "timestamp_utc": "2026-12-19T17:54:25.478086+00:00"
+}

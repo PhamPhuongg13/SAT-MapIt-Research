@@ -1,0 +1,24 @@
+{
+  "created_at_utc": "2026-12-19T17:54:26.103739+00:00",
+  "git_head": "e3e519c14b6e56de2054c8f6f5a6c4ed07a6d8ac",
+  "holdout_sha256": "ff8346e8b7edd6be483d6cb0ace5362d619fa5f8a22e51a97bde856ff12d0592",
+  "host_metadata": {
+    "cpu_count": 8,
+    "hostname": "cgra",
+    "machine": "x86_64",
+    "processor": "x86_64",
+    "python": "3.10.12",
+    "release": "6.8.0-1077-gcp",
+    "system": "Linux",
+    "systemd_run_available": true,
+    "taskset_available": true
+  },
+  "manifest_sha256": "132ccb5edcd9356d8a2a7c8a44414c79eca0add8944962c76f4e5beb90af3d7d",
+  "ra_timeout_s": 2.0,
+  "register_count": 4,
+  "schema_version": 1,
+  "smoke_dev": false,
+  "track": "all",
+  "wall_timeout_s": 30.0,
+  "work_package": "WP52"
+}
