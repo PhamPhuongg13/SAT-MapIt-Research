@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build the unified, plain-language G-Lite v2 Acceptance Package (v0.6-glite-v2-rc1).
+"""Build the unified G-Lite v2 Acceptance Package (v0.6-glite-v2-rc1).
 
 All quantitative metrics, tables, and vector SVG charts are extracted directly from
 the 8 immutable campaign JSON artifacts (zero manual number copying).
@@ -34,7 +34,7 @@ SOURCE_FILES = {
 
 PRIMARY_VARIANTS = ("o6", "o6_sb_twin", "dir_g_lite_v2", "dir_g_lite_v2_nostab")
 VARIANT_LABELS = {
-    "o6": "o6 (nén C3)",
+    "o6": "o6 (compact C3)",
     "o6_sb_twin": "o6_sb_twin",
     "dir_g_lite_v2": "dir_g_lite_v2 (có SB-Stab)",
     "dir_g_lite_v2_nostab": "dir_g_lite_v2_nostab (chuẩn)",
@@ -269,7 +269,7 @@ def build_snapshot(data: dict[str, Any], hashes: dict[str, str], git_head: str) 
 
 
 # ---------------------------------------------------------------------------
-# SVG GENERATORS (Clean, direct Vietnamese labels)
+# SVG GENERATORS (Natural Vietnamese + standard English CS terms)
 # ---------------------------------------------------------------------------
 
 SVG_FONT = "-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif"
@@ -298,63 +298,63 @@ def _svg_wrap(w: int, h: int, title: str, body: str) -> str:
 
 def gen_fig1_architecture() -> str:
     body = """
-    <text x="480" y="34" text-anchor="middle" font-size="18" font-weight="700" fill="#0F172A">Hình 1. Luồng xử lý của G-Lite v2 (No-Stab) và lớp kiểm định độc lập</text>
-    <text x="480" y="55" text-anchor="middle" font-size="12.5" fill="#475569">14 thành phần đã được kiểm toán chứng minh độc lập (WP48) trong mô hình M_abstract (A1)</text>
+    <text x="480" y="34" text-anchor="middle" font-size="18" font-weight="700" fill="#0F172A">Hình 1. Pipeline của G-Lite v2 (No-Stab) và lớp validation độc lập</text>
+    <text x="480" y="55" text-anchor="middle" font-size="12.5" fill="#475569">14 thành phần đã được proof audit độc lập (WP48) trong model M_abstract (A1)</text>
 
     <rect x="28" y="92" width="150" height="84" rx="10" fill="#F1F5F9" stroke="#334155" stroke-width="1.5"/>
-    <text x="103" y="118" text-anchor="middle" font-size="13" font-weight="700" fill="#0F172A">Đầu vào</text>
-    <text x="103" y="138" text-anchor="middle" font-size="11.5" fill="#334155">Đồ thị vòng lặp (DFG)</text>
-    <text x="103" y="155" text-anchor="middle" font-size="11.5" fill="#334155">Topology CGRA + R thanh ghi</text>
+    <text x="103" y="118" text-anchor="middle" font-size="13" font-weight="700" fill="#0F172A">Input</text>
+    <text x="103" y="138" text-anchor="middle" font-size="11.5" fill="#334155">DFG (nodes, edges, d)</text>
+    <text x="103" y="155" text-anchor="middle" font-size="11.5" fill="#334155">CGRA topology + R regs</text>
 
     <line x1="178" y1="134" x2="218" y2="134" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
 
     <rect x="220" y="92" width="166" height="84" rx="10" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5"/>
-    <text x="303" y="116" text-anchor="middle" font-size="13" font-weight="700" fill="#1E3A8A">1. Trích đặc trưng</text>
-    <text x="303" y="136" text-anchor="middle" font-size="11.5" fill="#1E40AF">Kiểm tra cấu trúc pure-star</text>
-    <text x="303" y="153" text-anchor="middle" font-size="11.5" fill="#1E40AF">Tìm các nhóm nút đối xứng</text>
+    <text x="303" y="116" text-anchor="middle" font-size="13" font-weight="700" fill="#1E3A8A">1. Feature extraction</text>
+    <text x="303" y="136" text-anchor="middle" font-size="11.5" fill="#1E40AF">Check pure-star graph</text>
+    <text x="303" y="153" text-anchor="middle" font-size="11.5" fill="#1E40AF">Detect structural twins</text>
     <text x="303" y="169" text-anchor="middle" font-size="10.5" fill="#64748B">(dưới 0.05 ms)</text>
 
     <path d="M 386 114 L 430 114 L 430 96 L 462 96" fill="none" stroke="#059669" stroke-width="2" marker-end="url(#arrowGreen)"/>
     <text x="424" y="88" text-anchor="middle" font-size="10.5" font-weight="600" fill="#047857">Nếu pure-star</text>
 
     <rect x="464" y="68" width="234" height="66" rx="10" fill="#ECFDF5" stroke="#059669" stroke-width="1.8"/>
-    <text x="581" y="91" text-anchor="middle" font-size="13" font-weight="700" fill="#065F46">2A. Xếp lịch trực tiếp pure-star</text>
-    <text x="581" y="109" text-anchor="middle" font-size="11.5" fill="#047857">Gán trực tiếp nút lá lên các PE lân cận</text>
+    <text x="581" y="91" text-anchor="middle" font-size="13" font-weight="700" fill="#065F46">2A. Pure-star fast path</text>
+    <text x="581" y="109" text-anchor="middle" font-size="11.5" fill="#047857">Construct trực tiếp không qua SAT</text>
     <text x="581" y="125" text-anchor="middle" font-size="11" font-weight="600" fill="#059669">0.038s (nhanh hơn 22.5x đến 175.2x)</text>
 
     <path d="M 386 154 L 430 154 L 430 202 L 462 202" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
-    <text x="415" y="192" text-anchor="middle" font-size="10.5" font-weight="600" fill="#475569">Đồ thị tổng quát</text>
+    <text x="415" y="192" text-anchor="middle" font-size="10.5" font-weight="600" fill="#475569">General DFG</text>
 
     <rect x="464" y="156" width="234" height="82" rx="10" fill="#FFFBEB" stroke="#D97706" stroke-width="1.6"/>
-    <text x="581" y="179" text-anchor="middle" font-size="13" font-weight="700" fill="#92400E">2B. Cận dưới fanout (v2)</text>
-    <text x="581" y="197" text-anchor="middle" font-size="11.5" fill="#78350F">Kiểm tra sức chứa bằng ghép cặp hai phía</text>
-    <text x="581" y="213" text-anchor="middle" font-size="11.5" fill="#78350F">Loại sớm các mức II không đủ khe kề</text>
-    <text x="581" y="229" text-anchor="middle" font-size="10.5" fill="#92400E">Có fallback chính xác nếu hết ngân sách</text>
+    <text x="581" y="179" text-anchor="middle" font-size="13" font-weight="700" fill="#92400E">2B. Fanout lower bound (v2)</text>
+    <text x="581" y="197" text-anchor="middle" font-size="11.5" fill="#78350F">Bipartite matching kiểm tra capacity</text>
+    <text x="581" y="213" text-anchor="middle" font-size="11.5" fill="#78350F">Skip sớm các mức II không đủ slot kề</text>
+    <text x="581" y="229" text-anchor="middle" font-size="10.5" fill="#92400E">Có exact fallback khi vượt budget</text>
 
     <line x1="581" y1="238" x2="581" y2="268" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
 
     <rect x="464" y="270" width="234" height="92" rx="10" fill="#F0F9FF" stroke="#0284C7" stroke-width="1.8"/>
-    <text x="581" y="293" text-anchor="middle" font-size="13" font-weight="700" fill="#075985">3. Giải SAT nén O6 + SB-Twin</text>
-    <text x="581" y="311" text-anchor="middle" font-size="11.5" fill="#0369A1">Nén điều kiện bảo toàn theo ngưỡng (O6)</text>
-    <text x="581" y="328" text-anchor="middle" font-size="11.5" fill="#0369A1">Áp thứ tự cho nút đối xứng (SB-Twin)</text>
-    <text x="581" y="345" text-anchor="middle" font-size="11.5" fill="#0369A1">Tắt SB-Stab do không có lợi ích ròng</text>
+    <text x="581" y="293" text-anchor="middle" font-size="13" font-weight="700" fill="#075985">3. O6 SAT + SB-Twin + RA</text>
+    <text x="581" y="311" text-anchor="middle" font-size="11.5" fill="#0369A1">O6 threshold preservation (compact C3)</text>
+    <text x="581" y="328" text-anchor="middle" font-size="11.5" fill="#0369A1">SB-Twin symmetry breaking (ladder)</text>
+    <text x="581" y="345" text-anchor="middle" font-size="11.5" fill="#0369A1">Tắt SB-Stab (không có net gain)</text>
 
     <path d="M 698 101 L 742 101 L 742 194 L 764 194" fill="none" stroke="#059669" stroke-width="2" marker-end="url(#arrowGreen)"/>
     <path d="M 698 316 L 742 316 L 742 224 L 764 224" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
 
     <rect x="766" y="138" width="168" height="142" rx="10" fill="#FAF5FF" stroke="#7C3AED" stroke-width="1.8"/>
-    <text x="850" y="164" text-anchor="middle" font-size="13" font-weight="700" fill="#4C1D95">4. Kiểm định kép</text>
+    <text x="850" y="164" text-anchor="middle" font-size="13" font-weight="700" fill="#4C1D95">4. Dual validation</text>
     <text x="850" y="182" text-anchor="middle" font-size="11.5" fill="#5B21B6">(Độc lập, không gọi solver)</text>
     <line x1="784" y1="192" x2="916" y2="192" stroke="#DDD6FE" stroke-width="1"/>
     <text x="850" y="212" text-anchor="middle" font-size="11.5" fill="#3B0764">strict_ra_validator</text>
     <text x="850" y="230" text-anchor="middle" font-size="11.5" fill="#3B0764">stage6_validator</text>
-    <text x="850" y="252" text-anchor="middle" font-size="11.5" font-weight="700" fill="#059669">205/205 WP52 hợp lệ</text>
-    <text x="850" y="269" text-anchor="middle" font-size="11" fill="#047857">(0 nghiệm sai)</text>
+    <text x="850" y="252" text-anchor="middle" font-size="11.5" font-weight="700" fill="#059669">205/205 WP52 valid</text>
+    <text x="850" y="269" text-anchor="middle" font-size="11" fill="#047857">(0 invalid witness)</text>
 
     <rect x="28" y="378" width="906" height="32" rx="6" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>
-    <text x="481" y="399" text-anchor="middle" font-size="11.5" fill="#334155">Phạm vi áp dụng: mô hình M_abstract (A1, độ trễ 1 chu kỳ, kết nối trực tiếp, R thanh ghi cục bộ trên mỗi PE).</text>
+    <text x="481" y="399" text-anchor="middle" font-size="11.5" fill="#334155">Scope: model M_abstract (A1, unit latency, direct links, R local registers mỗi PE).</text>
     """
-    return _svg_wrap(960, 426, "Luồng xử lý của G-Lite v2 và lớp kiểm định độc lập", body)
+    return _svg_wrap(960, 426, "Pipeline của G-Lite v2 và lớp validation độc lập", body)
 
 
 def gen_fig2_dev_wp41_wp43(snap: dict[str, Any]) -> str:
@@ -405,21 +405,21 @@ def gen_fig2_dev_wp41_wp43(snap: dict[str, Any]) -> str:
         right_bars.append(
             f'  <text x="540" y="{y + 12}" font-size="12" font-weight="700" fill="#0F172A">{_esc(vname)}</text>\n'
             f'  <rect x="540" y="{y + 18}" width="{bw:.1f}" height="20" rx="4" fill="{color}"/>\n'
-            f'  <text x="{548 + bw:.1f}" y="{y + 33}" font-size="11.5" font-weight="600" fill="#1E293B">{par2:.2f}s | {solved}/{tot} giải được</text>'
+            f'  <text x="{548 + bw:.1f}" y="{y + 33}" font-size="11.5" font-weight="600" fill="#1E293B">{par2:.2f}s | {solved}/{tot} solved</text>'
         )
 
     body = (
-        '<text x="480" y="32" text-anchor="middle" font-size="17.5" font-weight="700" fill="#0F172A">Hình 2. So sánh trên tập phát triển: WP41 (13 biến thể) và WP43 trên Linux (300 trials)</text>\n'
-        '<text x="480" y="53" text-anchor="middle" font-size="12" fill="#475569">PAR-2 thấp hơn là tốt hơn (hết giờ bị phạt 2x thời gian giới hạn). Các thanh màu đỏ là nhóm H3/H4 thất bại.</text>\n'
+        '<text x="480" y="32" text-anchor="middle" font-size="17.5" font-weight="700" fill="#0F172A">Hình 2. So sánh trên dev set: WP41 (13 variants) và WP43 Linux (300 trials)</text>\n'
+        '<text x="480" y="53" text-anchor="middle" font-size="12" fill="#475569">PAR-2 thấp hơn là tốt hơn (timeout bị phạt 2x limit). Các thanh đỏ là nhóm H3/H4 quotient thất bại.</text>\n'
         '<rect x="20" y="68" width="474" height="384" rx="10" fill="#F8FAFC" stroke="#E2E8F0"/>\n'
-        '<text x="257" y="88" text-anchor="middle" font-size="13" font-weight="700" fill="#0F172A">A. WP41 Ablation (104 trials, 8 ca dev, giới hạn 8s)</text>\n'
+        '<text x="257" y="88" text-anchor="middle" font-size="13" font-weight="700" fill="#0F172A">A. WP41 Ablation (104 trials, 8 dev cases, timeout 8s)</text>\n'
         + "\n".join(left_bars) + "\n"
         '<rect x="514" y="68" width="426" height="384" rx="10" fill="#F8FAFC" stroke="#E2E8F0"/>\n'
-        '<text x="727" y="88" text-anchor="middle" font-size="13" font-weight="700" fill="#0F172A">B. WP43 Linux cgroup v2 (300 trials, giới hạn 12s)</text>\n'
+        '<text x="727" y="88" text-anchor="middle" font-size="13" font-weight="700" fill="#0F172A">B. WP43 Linux cgroup v2 (300 trials, timeout 12s)</text>\n'
         + "\n".join(right_bars) + "\n"
         '<rect x="536" y="382" width="382" height="54" rx="8" fill="#ECFDF5" stroke="#A7F3D0"/>\n'
         '<text x="550" y="403" font-size="11.5" font-weight="700" fill="#065F46">Tóm tắt WP43 (Linux dev):</text>\n'
-        '<text x="550" y="422" font-size="11" fill="#047857">dir_g_lite_v2_nostab giảm PAR-2 từ 8.80s xuống 3.07s (55/60 giải được).</text>\n'
+        '<text x="550" y="422" font-size="11" fill="#047857">dir_g_lite_v2_nostab giảm PAR-2 từ 8.80s xuống 3.07s (55/60 solved).</text>\n'
     )
     return _svg_wrap(960, 470, "So sánh WP41 Ablation và WP43 Linux Development", body)
 
@@ -431,7 +431,7 @@ def gen_fig3_wp52_overall(snap: dict[str, Any]) -> str:
 
     groups = [
         ("Toàn bộ Holdout\n(N=23, 460 trials)", overall),
-        ("18 ca mới hoàn toàn\n(360 trials)", fresh),
+        ("18 fresh cases\n(360 trials)", fresh),
         ("5 ca lịch sử 16/12\n(100 trials)", hist),
     ]
     bars_a = []
@@ -480,7 +480,7 @@ def gen_fig3_wp52_overall(snap: dict[str, Any]) -> str:
             f'  <rect x="588" y="{y + 6}" width="230" height="18" rx="4" fill="#E2E8F0"/>\n'
             f'  <rect x="588" y="{y + 6}" width="{w:.1f}" height="18" rx="4" fill="{VARIANT_COLORS[v]}"/>\n'
             f'  <text x="826" y="{y + 19}" font-size="11" font-weight="700" fill="#1E293B">{solved}/{tot} ({uniq}/23)</text>\n'
-            f'  <text x="594" y="{y + 19}" font-size="10" font-weight="700" fill="#FFFFFF">{pct:.1f}% | trung vị {med_in:.3f}s</text>'
+            f'  <text x="594" y="{y + 19}" font-size="10" font-weight="700" fill="#FFFFFF">{pct:.1f}% | inner {med_in:.3f}s</text>'
         )
 
     legend = []
@@ -493,18 +493,18 @@ def gen_fig3_wp52_overall(snap: dict[str, Any]) -> str:
         lx += 205
 
     body = (
-        '<text x="480" y="30" text-anchor="middle" font-size="17.5" font-weight="700" fill="#0F172A">Hình 3. Kết quả đánh giá trên tập Holdout V3 đóng băng (WP52, 460 trials)</text>\n'
-        '<text x="480" y="50" text-anchor="middle" font-size="12" fill="#475569">dir_g_lite_v2_nostab đạt PAR-2 thấp nhất (34.27s) và giải 50/115 trials (10/23 ca), cao hơn o6 (45/115, 37.54s)</text>\n'
+        '<text x="480" y="30" text-anchor="middle" font-size="17.5" font-weight="700" fill="#0F172A">Hình 3. Kết quả trên Frozen Holdout V3 (WP52, 460 trials)</text>\n'
+        '<text x="480" y="50" text-anchor="middle" font-size="12" fill="#475569">dir_g_lite_v2_nostab đạt PAR-2 thấp nhất (34.27s) và giải 50/115 trials (10/23 cases), vượt o6 (45/115, 37.54s)</text>\n'
         + "\n".join(legend) + "\n"
         '<rect x="22" y="92" width="536" height="296" rx="10" fill="#F8FAFC" stroke="#E2E8F0"/>\n'
-        '<text x="290" y="112" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0F172A">A. Mean PAR-2 theo phân tầng (phạt 60s khi hết giờ)</text>\n'
+        '<text x="290" y="112" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0F172A">A. Mean PAR-2 theo phân tầng (penalty 60s khi timeout)</text>\n'
         + "\n".join(bars_a) + "\n"
         '<rect x="572" y="92" width="366" height="296" rx="10" fill="#F8FAFC" stroke="#E2E8F0"/>\n'
-        '<text x="755" y="112" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0F172A">B. Số lượt giải được và trung vị thời gian (N=23)</text>\n'
+        '<text x="755" y="112" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0F172A">B. Solved count và median inner time (N=23)</text>\n'
         + "\n".join(bars_b) + "\n"
         '<rect x="588" y="338" width="334" height="38" rx="6" fill="#EFF6FF" stroke="#BFDBFE"/>\n'
-        '<text x="755" y="354" text-anchor="middle" font-size="10.8" font-weight="700" fill="#1E40AF">Hợp kết quả {{o6, dir_g_lite_v2_nostab}}: 11/23 ca (10/18 ca mới)</text>\n'
-        '<text x="755" y="369" text-anchor="middle" font-size="10.2" fill="#1D4ED8">205/205 nghiệm hợp lệ, 0 OOM, 0 RA_TIMEOUT</text>\n'
+        '<text x="755" y="354" text-anchor="middle" font-size="10.8" font-weight="700" fill="#1E40AF">Portfolio union {o6, dir_g_lite_v2_nostab}: 11/23 cases (10/18 fresh)</text>\n'
+        '<text x="755" y="369" text-anchor="middle" font-size="10.2" fill="#1D4ED8">205/205 valid witnesses, 0 OOM, 0 RA_TIMEOUT</text>\n'
     )
     return _svg_wrap(960, 408, "Kết quả WP52 Frozen V3 Holdout", body)
 
@@ -512,16 +512,16 @@ def gen_fig3_wp52_overall(snap: dict[str, Any]) -> str:
 def gen_fig4_family_heatmap(snap: dict[str, Any]) -> str:
     fams = snap["wp52"]["summary_by_family"]
     fam_order = [
-        ("high_fanout", "high_fanout (2 ca, pure-star)"),
-        ("dependent_planted_feasible", "dependent_planted_feasible (3 ca)"),
-        ("topology_constrained_placement", "topology_constrained (1 ca)"),
-        ("resource_saturation", "resource_saturation (2 ca)"),
-        ("register_pressure_stress", "register_pressure_stress (4 ca)"),
-        ("long_preservation", "long_preservation (3 ca)"),
-        ("sparse_recurrence", "sparse_recurrence (2 ca)"),
-        ("dense_dependency", "dense_dependency (3 ca)"),
-        ("mixed_architecture", "mixed_architecture (2 ca, UNSAT*)"),
-        ("tight_lb_unsat_candidate", "tight_lb_unsat (1 ca, UNSAT*)"),
+        ("high_fanout", "high_fanout (2 cases, pure-star)"),
+        ("dependent_planted_feasible", "dependent_planted_feasible (3 cases)"),
+        ("topology_constrained_placement", "topology_constrained (1 case)"),
+        ("resource_saturation", "resource_saturation (2 cases)"),
+        ("register_pressure_stress", "register_pressure_stress (4 cases)"),
+        ("long_preservation", "long_preservation (3 cases)"),
+        ("sparse_recurrence", "sparse_recurrence (2 cases)"),
+        ("dense_dependency", "dense_dependency (3 cases)"),
+        ("mixed_architecture", "mixed_architecture (2 cases, UNSAT*)"),
+        ("tight_lb_unsat_candidate", "tight_lb_unsat (1 case, UNSAT*)"),
     ]
     rows_svg = []
     col_x = [310, 465, 620, 775]
@@ -564,15 +564,15 @@ def gen_fig4_family_heatmap(snap: dict[str, Any]) -> str:
             )
 
     body = (
-        '<text x="480" y="30" text-anchor="middle" font-size="17.5" font-weight="700" fill="#0F172A">Hình 4. Kết quả theo 10 họ cấu trúc trong Holdout V3</text>\n'
-        '<text x="480" y="51" text-anchor="middle" font-size="12" fill="#475569">Xanh lá: giải 100%, Vàng: giải một phần, Đỏ: hết giờ 30s, Xám: UNSAT cấu trúc dưới max_ii (*)</text>\n'
+        '<text x="480" y="30" text-anchor="middle" font-size="17.5" font-weight="700" fill="#0F172A">Hình 4. Kết quả theo 10 family trong Holdout V3</text>\n'
+        '<text x="480" y="51" text-anchor="middle" font-size="12" fill="#475569">Xanh lá: solved 100%, Vàng: solved một phần, Đỏ: timeout 30s, Xám: structural UNSAT dưới max_ii (*)</text>\n'
         + "\n".join(rows_svg) + "\n"
         '<rect x="26" y="476" width="908" height="44" rx="8" fill="#FFF7ED" stroke="#FED7AA"/>\n'
-        '<text x="40" y="495" font-size="11" font-weight="700" fill="#9A3412">Điểm bổ trợ chính:</text>\n'
-        '<text x="165" y="495" font-size="11" fill="#7C2D12">G-Lite v2 giải high_fanout trong 0.038s (o6 hết giờ, nhanh hơn o6_sb_twin 22.5x đến 175.2x).</text>\n'
-        '<text x="40" y="512" font-size="11" fill="#7C2D12">Ngược lại, o6 giải được register_pressure_stress-64 (16 nhóm twin, R=4) trong 14.7s, còn ba biến thể bật SB-Twin hết giờ 30s.</text>\n'
+        '<text x="40" y="495" font-size="11" font-weight="700" fill="#9A3412">Trade-off chính:</text>\n'
+        '<text x="148" y="495" font-size="11" fill="#7C2D12">G-Lite v2 giải high_fanout trong 0.038s (o6 timeout, nhanh hơn o6_sb_twin 22.5x đến 175.2x).</text>\n'
+        '<text x="40" y="512" font-size="11" fill="#7C2D12">Ngược lại, o6 giải được register_pressure_stress-64 (16 twin groups, R=4) trong 14.7s, còn ba variant bật SB-Twin timeout 30s.</text>\n'
     )
-    return _svg_wrap(960, 534, "Kết quả theo 10 họ cấu trúc Holdout V3", body)
+    return _svg_wrap(960, 534, "Kết quả theo 10 family Holdout V3", body)
 
 
 def gen_fig5_memory_and_profiling(snap: dict[str, Any]) -> str:
@@ -591,7 +591,7 @@ def gen_fig5_memory_and_profiling(snap: dict[str, Any]) -> str:
             f'  <rect x="42" y="{y + 7}" width="320" height="16" rx="3" fill="#E2E8F0"/>\n'
             f'  <rect x="42" y="{y + 7}" width="{w_mx:.1f}" height="16" rx="3" fill="#BAE6FD"/>\n'
             f'  <rect x="42" y="{y + 7}" width="{w_med:.1f}" height="16" rx="3" fill="{VARIANT_COLORS[v]}"/>\n'
-            f'  <text x="42" y="{y + 37}" font-size="10.5" fill="#475569">Trung vị: <tspan font-weight="700" fill="#0F172A">{med:.1f} MiB</tspan> | Đỉnh cao nhất: <tspan font-weight="700" fill="#0369A1">{mx:.1f} MiB</tspan> ({100*mx/8192:.1f}% trần 8 GiB)</text>'
+            f'  <text x="42" y="{y + 37}" font-size="10.5" fill="#475569">Median: <tspan font-weight="700" fill="#0F172A">{med:.1f} MiB</tspan> | Max: <tspan font-weight="700" fill="#0369A1">{mx:.1f} MiB</tspan> ({100*mx/8192:.1f}% limit 8 GiB)</text>'
         )
 
     prof = snap["wp51"]["rows"]
@@ -632,21 +632,21 @@ def gen_fig5_memory_and_profiling(snap: dict[str, Any]) -> str:
         )
 
     body = (
-        '<text x="480" y="30" text-anchor="middle" font-size="17.5" font-weight="700" fill="#0F172A">Hình 5. Đỉnh RAM cgroup v2 (WP52) và tỷ trọng thời gian theo pha (WP51)</text>\n'
-        '<text x="480" y="50" text-anchor="middle" font-size="12" fill="#475569">Lượng RAM chỉ dùng tối đa 5.1% trần 8 GiB (0 OOM). Thời gian chạy tập trung 97.4% đến 99.95% ở pha giải SAT (o6_sb).</text>\n'
+        '<text x="480" y="30" text-anchor="middle" font-size="17.5" font-weight="700" fill="#0F172A">Hình 5. Peak RAM cgroup v2 (WP52) và phase profiling (WP51)</text>\n'
+        '<text x="480" y="50" text-anchor="middle" font-size="12" fill="#475569">RAM chỉ dùng tối đa 5.1% limit 8 GiB (0 OOM). Thời gian chạy tập trung 97.4% đến 99.95% ở phase SAT (o6_sb).</text>\n'
         '<rect x="22" y="70" width="446" height="332" rx="10" fill="#F8FAFC" stroke="#E2E8F0"/>\n'
-        '<text x="245" y="92" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0F172A">A. Đỉnh bộ nhớ cgroup v2 từng lượt chạy (WP52, 460 trials)</text>\n'
+        '<text x="245" y="92" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0F172A">A. Peak RAM cgroup v2 từng trial (WP52, 460 trials)</text>\n'
         + "\n".join(left_svg) + "\n"
         '<rect x="42" y="352" width="406" height="34" rx="6" fill="#ECFDF5" stroke="#A7F3D0"/>\n'
-        '<text x="245" y="373" text-anchor="middle" font-size="11" font-weight="700" fill="#065F46">Đỉnh cao nhất toàn đợt: 414.22 MiB / 8,192 MiB (0 OOM trên 520 trials)</text>\n'
+        '<text x="245" y="373" text-anchor="middle" font-size="11" font-weight="700" fill="#065F46">Global max peak: 414.22 MiB / 8,192 MiB (0 OOM trên 520 trials)</text>\n'
         '<rect x="486" y="70" width="452" height="332" rx="10" fill="#F8FAFC" stroke="#E2E8F0"/>\n'
-        '<text x="712" y="92" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0F172A">B. Tỷ trọng thời gian từng pha (WP51 profiling)</text>\n'
+        '<text x="712" y="92" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0F172A">B. Tỷ trọng runtime từng phase (WP51 profiling)</text>\n'
         + "\n".join(right_svg) + "\n"
         '<rect x="510" y="382" width="10" height="10" rx="2" fill="#059669"/><text x="525" y="391" font-size="10.2" fill="#334155">pure_star</text>\n'
         '<rect x="595" y="382" width="10" height="10" rx="2" fill="#D97706"/><text x="610" y="391" font-size="10.2" fill="#334155">fanout_lb</text>\n'
         '<rect x="680" y="382" width="10" height="10" rx="2" fill="#2563EB"/><text x="695" y="391" font-size="10.2" fill="#334155">o6_sb (SAT)</text>\n'
     )
-    return _svg_wrap(960, 420, "Đỉnh RAM cgroup v2 và Profiling WP51", body)
+    return _svg_wrap(960, 420, "Peak RAM cgroup v2 và Phase Profiling WP51", body)
 
 
 def gen_fig6_set_phases(snap: dict[str, Any]) -> str:
@@ -681,37 +681,37 @@ def gen_fig6_set_phases(snap: dict[str, Any]) -> str:
             f'  <rect x="{x2}" y="{base_y - h_ns:.1f}" width="{bw}" height="{h_ns:.1f}" rx="4" fill="#059669"/>\n'
             f'  <text x="{x2 + bw/2:.1f}" y="{base_y - h_ns - 5:.1f}" text-anchor="middle" font-size="10" font-weight="600" fill="#065F46">{r_ns["wall_s"]:.2f}s</text>\n'
             f'  <text x="{cx}" y="{base_y + 18}" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0F172A">Seed {seed}</text>\n'
-            f'  <text x="{cx}" y="{base_y + 33}" text-anchor="middle" font-size="9.5" fill="#64748B">{r_ns["conflicts"]:,} xung đột</text>'
+            f'  <text x="{cx}" y="{base_y + 33}" text-anchor="middle" font-size="9.5" fill="#64748B">{r_ns["conflicts"]:,} conflicts</text>'
         )
 
     side = """
     <rect x="646" y="96" width="290" height="236" rx="10" fill="#F8FAFC" stroke="#CBD5E1"/>
-    <text x="664" y="122" font-size="12.5" font-weight="700" fill="#0F172A">Kết quả nhánh phụ set_phases</text>
-    <text x="664" y="146" font-size="11" fill="#334155">Nhánh chính (g3 mặc định) chạy xác định</text>
+    <text x="664" y="122" font-size="12.5" font-weight="700" fill="#0F172A">Tóm tắt nhánh phụ set_phases</text>
+    <text x="664" y="146" font-size="11" fill="#334155">Primary track (default g3) chạy xác định</text>
     <text x="664" y="162" font-size="11" fill="#334155">(solver_seed_applied = false).</text>
-    <text x="664" y="186" font-size="11" fill="#334155">Nhánh phụ gọi Solver.set_phases theo</text>
-    <text x="664" y="202" font-size="11" fill="#334155">5 seed 101..505 (tách khỏi PAR-2 chính).</text>
+    <text x="664" y="186" font-size="11" fill="#334155">Secondary track gọi Solver.set_phases với</text>
+    <text x="664" y="202" font-size="11" fill="#334155">5 seeds 101..505 (tách khỏi PAR-2 chính).</text>
     <text x="664" y="226" font-size="11" font-weight="700" fill="#065F46">Trên topology_constrained-48:</text>
-    <text x="664" y="242" font-size="11" fill="#047857">5/5 quỹ đạo và 5/5 nghiệm khác nhau,</text>
-    <text x="664" y="258" font-size="11" fill="#047857">tất cả đều đạt II = 3 hợp lệ (10/10).</text>
+    <text x="664" y="242" font-size="11" fill="#047857">5/5 trajectories và 5/5 models khác nhau,</text>
+    <text x="664" y="258" font-size="11" fill="#047857">tất cả đều đạt II = 3 valid (10/10).</text>
     <text x="664" y="282" font-size="11" fill="#334155">No-Stab nhanh hơn v2 đều ~0.14s với</text>
-    <text x="664" y="298" font-size="11" fill="#334155">cùng số xung đột (do bỏ chi phí SB-Stab).</text>
+    <text x="664" y="298" font-size="11" fill="#334155">cùng số conflicts (bỏ overhead SB-Stab).</text>
     """
 
     body = (
-        '<text x="480" y="30" text-anchor="middle" font-size="17.5" font-weight="700" fill="#0F172A">Hình 6. Độ nhạy pha khởi tạo (set_phases) trên topology_constrained_placement-48</text>\n'
-        '<text x="480" y="50" text-anchor="middle" font-size="12" fill="#475569">60 trials tách riêng: 10/10 giải được trên ca này, 40 WALL_TIMEOUT trên 4 ca nặng, 10 SEARCH_LIMIT trên mixed_architecture-96</text>\n'
+        '<text x="480" y="30" text-anchor="middle" font-size="17.5" font-weight="700" fill="#0F172A">Hình 6. Phase-seeding sensitivity (set_phases) trên topology_constrained_placement-48</text>\n'
+        '<text x="480" y="50" text-anchor="middle" font-size="12" fill="#475569">60 trials tách riêng: 10/10 solved trên case này, 40 WALL_TIMEOUT trên 4 ca nặng, 10 SEARCH_LIMIT trên mixed_architecture-96</text>\n'
         '<rect x="190" y="66" width="12" height="12" rx="2" fill="#0284C7"/><text x="208" y="76" font-size="11" fill="#334155">dir_g_lite_v2 (có SB-Stab)</text>\n'
         '<rect x="385" y="66" width="12" height="12" rx="2" fill="#059669"/><text x="403" y="76" font-size="11" fill="#334155">dir_g_lite_v2_nostab (chuẩn)</text>\n'
         '<rect x="22" y="96" width="608" height="236" rx="10" fill="#F8FAFC" stroke="#E2E8F0"/>\n'
         + "\n".join(bars) + "\n"
         + side
     )
-    return _svg_wrap(960, 352, "Phân tích độ nhạy set_phases WP52", body)
+    return _svg_wrap(960, 352, "Phase-seeding sensitivity set_phases WP52", body)
 
 
 # ---------------------------------------------------------------------------
-# HUMANIZED MARKDOWN GENERATORS (Natural, direct, explanation-before-jargon)
+# NATURAL VIETNAMESE + ENGLISH CS TERMINOLOGY MARKDOWN GENERATORS
 # ---------------------------------------------------------------------------
 
 def render_start_here_md(snap: dict[str, Any]) -> str:
@@ -721,49 +721,49 @@ def render_start_here_md(snap: dict[str, Any]) -> str:
     cg = snap["wp52"]["cgroup_proof"]
     return f"""# Hướng dẫn đọc và nghiệm thu bản G-Lite v2 (`v0.6-glite-v2-rc1`)
 
-Trang này tổng hợp nhanh các tài liệu cần mở và kết quả chính của bản tối ưu G-Lite v2 trước khi bạn quyết định duyệt merge về `main`.
+Trang này tóm tắt nhanh các tài liệu cần xem và kết quả chính của bản tối ưu G-Lite v2 trước khi bạn duyệt merge về `main`.
 
 ## Các tài liệu trong gói nghiệm thu
 
 | Tài liệu | Nội dung |
 |---|---|
-| [GLITE_V2_ACCEPTANCE_REPORT_VI.html](./GLITE_V2_ACCEPTANCE_REPORT_VI.html) | Bản web 1 tệp chứa toàn bộ báo cáo, 6 biểu đồ vector và bảng lọc tương tác 23 ca holdout. |
+| [GLITE_V2_ACCEPTANCE_REPORT_VI.html](./GLITE_V2_ACCEPTANCE_REPORT_VI.html) | Bản web 1 file gồm toàn bộ báo cáo, 6 biểu đồ SVG và bảng lọc tương tác 23 holdout cases. |
 | [GLITE_V2_ACCEPTANCE_DOSSIER_VI.md](./GLITE_V2_ACCEPTANCE_DOSSIER_VI.md) | Hồ sơ nghiên cứu đầy đủ 8 chương dạng Markdown. |
-| [ACCEPTANCE_CHECKLIST_VI.md](./ACCEPTANCE_CHECKLIST_VI.md) | Bảng kiểm 12 tiêu chí kỹ thuật và phần xác nhận nghiệm thu. |
-| [DATA_SNAPSHOT.json](./DATA_SNAPSHOT.json) và [SHA256SUMS](./SHA256SUMS) | Bản chụp số liệu máy đọc từ 8 tệp JSON gốc và mã kiểm tra toàn vẹn. |
+| [ACCEPTANCE_CHECKLIST_VI.md](./ACCEPTANCE_CHECKLIST_VI.md) | Checklist 12 tiêu chí kỹ thuật và phần xác nhận nghiệm thu. |
+| [DATA_SNAPSHOT.json](./DATA_SNAPSHOT.json) và [SHA256SUMS](./SHA256SUMS) | Snapshot số liệu trích từ 8 file JSON gốc và checksum kiểm tra toàn vẹn. |
 
-## Tóm tắt vấn đề và kết quả chính
+## Tóm tắt bài toán và kết quả chính
 
-Khi biên dịch một vòng lặp phần mềm lên kiến trúc CGRA (mảng gồm nhiều phần tử xử lý nhỏ nối lưới với nhau, mỗi phần tử có `R` thanh ghi cục bộ), trình biên dịch cần xếp từng phép toán vào đúng vị trí phần tử xử lý và đúng chu kỳ đồng hồ sao cho các vòng lặp kế tiếp chạy gối đầu với khoảng cách ngắn nhất. Khoảng cách tính bằng số chu kỳ giữa hai lượt lặp liên tiếp gọi là khoảng khởi tạo (`II`). Giá trị `II` càng nhỏ thì mạch xử lý càng nhanh.
+Khi compile một vòng lặp xuống chip CGRA (mảng gồm nhiều PE nối lưới với nhau, mỗi PE có `R` local registers), compiler cần map từng operation vào đúng PE và đúng clock cycle sao cho các iteration kế tiếp chạy gối đầu với khoảng cách ngắn nhất. Khoảng cách tính bằng số cycle giữa hai iteration liên tiếp gọi là `II` (Initiation Interval). `II` càng nhỏ thì throughput càng cao.
 
-Ở phiên bản Stage 4 trước đây, bộ mã hóa SAT thuần đúng về mặt toán học nhưng sinh ra hàng triệu mệnh đề bảo toàn dữ liệu nên thường chạm trần 8 GiB RAM (OOM) trên các đồ thị vừa và lớn. Bản **G-Lite v2** (cấu hình chuẩn đề xuất: `dir_g_lite_v2_nostab`) giải quyết nút thắt này bằng bốn thay đổi chính:
+Ở bản Stage 4 trước đây, bộ mã hóa SAT thuần đúng về mặt toán học nhưng sinh ra hàng triệu mệnh đề cho ràng buộc data preservation nên thường bị tràn 8 GiB RAM (OOM) trên các DFG vừa và lớn. Bản **G-Lite v2** (cấu hình chuẩn đề xuất: `dir_g_lite_v2_nostab`) xử lý vấn đề này bằng bốn thay đổi:
 
-1. Nén ràng buộc bảo toàn theo ngưỡng thời gian (`O6`), giảm mạnh số mệnh đề mà giữ nguyên tương đương logic, xóa sạch lỗi tràn RAM (đỉnh cao nhất trên 520 lượt chạy holdout là `{snap["wp52"]["primary_global_cgroup_max_mib"]:.2f} MiB` trên trần `8,192 MiB`).
-2. Thêm nhánh xếp lịch trực tiếp cho cấu trúc hình sao thuần (`pure-star`), giúp giải `high_fanout-64` và `high_fanout-96` trong khoảng `0.038s` thay vì hết giờ 30 giây.
-3. Tính cận dưới sức chứa theo số nhánh ra (`certified_fanout_lower_bound_v2`) bằng ghép cặp hai phía để loại sớm các mức `II` không đủ khe trống trước khi gọi SAT.
-4. Phá đối xứng cho các nhóm nút có cấu trúc vào/ra giống hệt nhau (`SB-Twin`), đồng thời tắt cơ chế phụ `SB-Stab` vì thực nghiệm qua ba chiến dịch đều cho thấy `SB-Stab` không giải thêm được bài nào.
+1. Nén ràng buộc preservation theo ngưỡng thời gian (`O6` threshold preservation), giảm mạnh kích thước CNF mà vẫn giữ tương đương logic, xóa sạch OOM (peak RAM cao nhất trên 520 holdout trials là `{snap["wp52"]["primary_global_cgroup_max_mib"]:.2f} MiB` so với limit `8,192 MiB`).
+2. Thêm nhánh construct trực tiếp cho đồ thị hình sao thuần (`pure-star`), giải `high_fanout-64` và `high_fanout-96` trong khoảng `0.038s` thay vì timeout 30s.
+3. Tính fanout lower bound (`certified_fanout_lower_bound_v2`) bằng bipartite matching để skip sớm các mức `II` không đủ slot kề trước khi gọi SAT.
+4. Áp symmetry breaking cho các nhóm nút có tập cạnh vào/ra giống hệt nhau (`SB-Twin`), đồng thời tắt `SB-Stab` vì cả ba đợt đo đều cho thấy `SB-Stab` không giải thêm được case nào.
 
-| Giai đoạn kiểm chứng | Thiết lập | `o6` | `o6_sb_twin` | `dir_g_lite_v2` | `dir_g_lite_v2_nostab` (chuẩn) |
+| Giai đoạn | Thiết lập | `o6` | `o6_sb_twin` | `dir_g_lite_v2` | `dir_g_lite_v2_nostab` (chuẩn) |
 |---|---|---:|---:|---:|---:|
-| Chứng minh lý thuyết (WP47-48) | Kiểm toán độc lập trong `M_abstract` | - | - | 14/14 PROVED | 14/14 PROVED |
-| Tập phát triển Linux (WP43) | 300 trials, VM `cgra`, cgroup v2, giới hạn 12s | 40/60 (`8.80s`) | 55/60 (`3.16s`) | 55/60 (`3.07s`) | 55/60 (`{w43["dir_g_lite_v2_nostab"]["par2_mean_s"]:.2f}s`) |
-| Holdout V3 đóng băng (WP52, N=23) | 460 trials, VM `cgra`, giới hạn 30s, `R=4` | 45/115 (`{w52["o6"]["par2_mean_s"]:.2f}s`) | 50/115 (`{w52["o6_sb_twin"]["par2_mean_s"]:.2f}s`) | 50/115 (`{w52["dir_g_lite_v2"]["par2_mean_s"]:.2f}s`) | 50/115 (`{w52["dir_g_lite_v2_nostab"]["par2_mean_s"]:.2f}s`) |
-| Phân tầng 18 ca Holdout mới | 360 trials chưa từng chạy trước WP52 | 40/90 (`{w52_f["o6"]["par2_mean_s"]:.2f}s`) | 45/90 (`{w52_f["o6_sb_twin"]["par2_mean_s"]:.2f}s`) | 45/90 (`{w52_f["dir_g_lite_v2"]["par2_mean_s"]:.2f}s`) | 45/90 (`{w52_f["dir_g_lite_v2_nostab"]["par2_mean_s"]:.2f}s`) |
-| Kiểm định nghiệm (WP52 + WP55) | Chạy lại validator độc lập không gọi solver | 0 sai | 0 sai | 0 sai | 205/205 hợp lệ (0 sai) |
+| Proof audit (WP47-48) | Audit độc lập trong `M_abstract` | - | - | 14/14 PROVED | 14/14 PROVED |
+| Linux dev set (WP43) | 300 trials, VM `cgra`, cgroup v2, timeout 12s | 40/60 (`8.80s`) | 55/60 (`3.16s`) | 55/60 (`3.07s`) | 55/60 (`{w43["dir_g_lite_v2_nostab"]["par2_mean_s"]:.2f}s`) |
+| Frozen Holdout V3 (WP52, N=23) | 460 trials, VM `cgra`, timeout 30s, `R=4` | 45/115 (`{w52["o6"]["par2_mean_s"]:.2f}s`) | 50/115 (`{w52["o6_sb_twin"]["par2_mean_s"]:.2f}s`) | 50/115 (`{w52["dir_g_lite_v2"]["par2_mean_s"]:.2f}s`) | 50/115 (`{w52["dir_g_lite_v2_nostab"]["par2_mean_s"]:.2f}s`) |
+| 18 fresh holdout cases | 360 trials chưa từng chạy trước WP52 | 40/90 (`{w52_f["o6"]["par2_mean_s"]:.2f}s`) | 45/90 (`{w52_f["o6_sb_twin"]["par2_mean_s"]:.2f}s`) | 45/90 (`{w52_f["dir_g_lite_v2"]["par2_mean_s"]:.2f}s`) | 45/90 (`{w52_f["dir_g_lite_v2_nostab"]["par2_mean_s"]:.2f}s`) |
+| Witness validation (WP52 + WP55) | Re-validate độc lập không gọi solver | 0 invalid | 0 invalid | 0 invalid | 205/205 valid (0 invalid) |
 
-Số trong ngoặc là điểm `Mean PAR-2` (thời gian chạy thật nếu giải xong, phạt gấp đôi giới hạn thời gian nếu hết giờ; càng thấp càng tốt). Cơ chế cô lập RAM cgroup v2 đã được kiểm tra trước khi chạy trên CPU `{cg["cpus_allowed"]}` với trần `8 GiB` (đỉnh bộ nhớ giảm từ `{cg["high_peak_mib"]:.2f} MiB` xuống `{cg["low_peak_mib"]:.2f} MiB` giữa hai scope riêng).
+Số trong ngoặc là `Mean PAR-2` (thời gian thật nếu solved, phạt 2x timeout nếu không giải được; càng thấp càng tốt). Preflight cgroup v2 trên CPU `{cg["cpus_allowed"]}` với `MemoryMax = 8 GiB` đã xác minh peak giảm từ `{cg["high_peak_mib"]:.2f} MiB` xuống `{cg["low_peak_mib"]:.2f} MiB` giữa hai scope riêng.
 
 ## Ba giới hạn cần giữ rõ khi nghiệm thu
 
-1. Mọi chứng minh và kết quả đo thuộc mô hình trừu tượng `M_abstract` (`A1`, độ trễ 1 chu kỳ, kết nối trực tiếp, `R` thanh ghi cục bộ). Các yếu tố của trình biên dịch vật lý đầy đủ như mã lệnh cụ thể, ép lệnh rẽ nhánh `beq` ở chu kỳ cuối `II - 1`, sinh hợp ngữ hoặc định tuyến nhiều chặng nằm ngoài phạm vi này. Vì vậy `SAT-MapIt Original` được đánh dấu là `NOT_COMPARABLE`.
-2. Ngoại trừ `resource_saturation-16` (`II = 1`), 10 ca giải được còn lại (`II >= 2`) được ghi nhận là `verified_feasible_ii` (nghiệm hợp lệ đã qua kiểm định kép), còn trường `independently_certified_minimum_ii` giữ giá trị `null` vì chưa có chứng chỉ UNSAT độc lập cho mọi `II` nhỏ hơn.
-3. Trên `register_pressure_stress-64` (16 nhóm twin cỡ 4, `R = 4`), cả ba biến thể bật `SB-Twin` đều hết giờ 30s trong khi `o6` giải được trong 14.7s. Ở `II = 128`, vòng lặp `fanout_lb_v2` cộng khoảng `0.90s` chi phí Python. Ngoài ra, tập Holdout V3 đã được mở một lần trong WP52 nên bất kỳ cải tiến thuật toán v3 nào về sau phải đánh giá trên một tập Holdout V4 mới.
+1. Mọi chứng minh và benchmark đều thuộc model trừu tượng `M_abstract` (`A1`: unit latency, direct links, `R` local registers mỗi PE). Các ràng buộc của physical ISA như opcode, ép branch `beq` ở cycle cuối `II - 1`, sinh assembly hay multi-hop routing nằm ngoài scope này. Vì vậy `SAT-MapIt Original` được gắn nhãn `NOT_COMPARABLE`.
+2. Ngoại trừ `resource_saturation-16` (`II = 1`), 10 solved cases còn lại (`II >= 2`) được ghi nhận là `verified_feasible_ii` (witness hợp lệ qua dual validator), còn `independently_certified_minimum_ii` giữ `null` vì chưa có UNSAT certificate độc lập cho mọi `II` nhỏ hơn.
+3. Trên `register_pressure_stress-64` (16 twin groups cỡ 4, `R = 4`), cả ba variant bật `SB-Twin` đều timeout 30s trong khi `o6` giải được trong 14.7s. Ở `II = 128`, vòng lặp `fanout_lb_v2` cộng thêm khoảng `0.90s` Python overhead. Ngoài ra, tập Holdout V3 đã tiêu thụ trong WP52 nên mọi tối ưu v3 về sau bắt buộc phải đánh giá trên một tập Holdout V4 mới.
 
 ## Trạng thái Git hiện tại
 
-- Nhánh đóng gói: `release/glite-v2-acceptance`, tag ứng viên `v0.6-glite-v2-rc1`.
+- Branch đóng gói: `release/glite-v2-acceptance`, tag `v0.6-glite-v2-rc1`.
 - Mã nguồn `src/`: 0 dòng thay đổi kể từ commit `6bf3ffa1e`.
-- Kiểm toán độc lập WP55: `APPROVED_POST_HOLDOUT_EVIDENCE` và `READY_FOR_PAPER_DRAFTING_M_ABSTRACT_SCOPE`.
+- Audit độc lập WP55: `APPROVED_POST_HOLDOUT_EVIDENCE` và `READY_FOR_PAPER_DRAFTING_M_ABSTRACT_SCOPE`.
 - Nhánh `main`: chưa merge, chờ bạn xác nhận tại [ACCEPTANCE_CHECKLIST_VI.md](./ACCEPTANCE_CHECKLIST_VI.md).
 """
 
@@ -782,7 +782,7 @@ def render_dossier_md(snap: dict[str, Any]) -> str:
 
     wp41_rows_md = []
     for vname, st in sorted(w41.items(), key=lambda kv: kv[1]["par2_mean_s"]):
-        tag = " (chuẩn)" if vname == "dir_g_lite_v2_nostab" else (" (kết quả âm)" if vname in ("o6_h3_quotient", "o6_h4a", "o6_h4b", "o6_h4ab") else "")
+        tag = " (chuẩn)" if vname == "dir_g_lite_v2_nostab" else (" (negative)" if vname in ("o6_h3_quotient", "o6_h4a", "o6_h4b", "o6_h4ab") else "")
         wp41_rows_md.append(
             f"| `{vname}`{tag} | {st['solved_count']}/{st['total']} | `{st['par2_mean_s']:.4f}s` | `{_fmt(st['median_inner_s'], 4, 's')}` |"
         )
@@ -805,16 +805,16 @@ def render_dossier_md(snap: dict[str, Any]) -> str:
 
     fam_rows_md = []
     fam_labels = {
-        "high_fanout": "`high_fanout` (2 ca, pure-star)",
-        "dependent_planted_feasible": "`dependent_planted_feasible` (3 ca)",
-        "topology_constrained_placement": "`topology_constrained_placement` (1 ca)",
-        "resource_saturation": "`resource_saturation` (2 ca)",
-        "register_pressure_stress": "`register_pressure_stress` (4 ca)",
-        "long_preservation": "`long_preservation` (3 ca)",
-        "sparse_recurrence": "`sparse_recurrence` (2 ca)",
-        "dense_dependency": "`dense_dependency` (3 ca)",
-        "mixed_architecture": "`mixed_architecture` (2 ca, UNSAT cấu trúc*)",
-        "tight_lb_unsat_candidate": "`tight_lb_unsat_candidate` (1 ca, UNSAT*)",
+        "high_fanout": "`high_fanout` (2 cases, pure-star)",
+        "dependent_planted_feasible": "`dependent_planted_feasible` (3 cases)",
+        "topology_constrained_placement": "`topology_constrained_placement` (1 case)",
+        "resource_saturation": "`resource_saturation` (2 cases)",
+        "register_pressure_stress": "`register_pressure_stress` (4 cases)",
+        "long_preservation": "`long_preservation` (3 cases)",
+        "sparse_recurrence": "`sparse_recurrence` (2 cases)",
+        "dense_dependency": "`dense_dependency` (3 cases)",
+        "mixed_architecture": "`mixed_architecture` (2 cases, structural UNSAT*)",
+        "tight_lb_unsat_candidate": "`tight_lb_unsat_candidate` (1 case, UNSAT*)",
     }
     for fk, label in fam_labels.items():
         fd = w52["summary_by_family"][fk]
@@ -828,7 +828,7 @@ def render_dossier_md(snap: dict[str, Any]) -> str:
 
     case_rows_md = []
     for r in w52["cases"]:
-        tag = "Lịch sử 16/12" if r["dec16_historical"] else "Mới"
+        tag = "Lịch sử 16/12" if r["dec16_historical"] else "Fresh"
         def _vcell(v: str) -> str:
             x = r["variants"][v]
             if x["solved"] > 0:
@@ -857,222 +857,222 @@ def render_dossier_md(snap: dict[str, Any]) -> str:
                 f"| `{r['case']}` | Không | `II={r['minimum_ii']}` | `{r['fanout_lb_pct']:.2f}%` | `{r['o6_sb_pct']:.2f}%` | `{r['total_s']:.4f}s` |"
             )
 
-    return f"""# Hồ sơ nghiệm thu thuật toán ánh xạ CGRA G-Lite v2 (`v0.6-glite-v2-rc1`)
+    return f"""# Hồ sơ nghiệm thu thuật toán mapping CGRA G-Lite v2 (`v0.6-glite-v2-rc1`)
 
-Cấu hình chuẩn đề xuất: `dir_g_lite_v2_nostab` (trình bày song song cùng `dir_g_lite_v2`, `o6_sb_twin` và `o6`).  
-Nhánh đóng gói: `release/glite-v2-acceptance`, tag ứng viên `v0.6-glite-v2-rc1`, mã nguồn `src/` giữ nguyên từ commit `6bf3ffa1e`.  
-Phán quyết kiểm toán độc lập WP55: `APPROVED_POST_HOLDOUT_EVIDENCE` và `READY_FOR_PAPER_DRAFTING_M_ABSTRACT_SCOPE`.
+Canonical variant đề xuất: `dir_g_lite_v2_nostab` (so sánh song song cùng `dir_g_lite_v2`, `o6_sb_twin` và `o6`).  
+Release branch: `release/glite-v2-acceptance`, tag `v0.6-glite-v2-rc1`, `src/` đóng băng tại commit `6bf3ffa1e`.  
+Audit độc lập WP55: `APPROVED_POST_HOLDOUT_EVIDENCE` và `READY_FOR_PAPER_DRAFTING_M_ABSTRACT_SCOPE`.
 
-## Các khái niệm chính cần nắm trước khi đọc số liệu
+## Các khái niệm nền trước khi đọc số liệu
 
-Để chạy các vòng lặp tính toán trên chip tiết kiệm năng lượng dạng mảng tái cấu hình hạt thô (CGRA, gồm nhiều phần tử xử lý nhỏ gọi là PE nối thành lưới Mesh, Torus hoặc King, mỗi PE có `R` thanh ghi cục bộ), trình biên dịch biểu diễn thân vòng lặp thành một đồ thị luồng dữ liệu (DFG). Mỗi nút trong DFG là một phép toán, còn mỗi cạnh có hướng thể hiện sự phụ thuộc dữ liệu kèm khoảng cách lặp `d` (`d = 0` nếu dùng ngay trong cùng lượt lặp, `d >= 1` nếu dùng cho lượt lặp sau).
+Khi compile các vòng lặp tính toán xuống kiến trúc CGRA (mảng gồm nhiều PE nối theo topology Mesh, Torus hoặc King, mỗi PE có `R` local registers), thân vòng lặp được biểu diễn thành một DFG (Data Flow Graph). Mỗi node là một operation, còn mỗi directed edge biểu diễn phụ thuộc dữ liệu kèm iteration distance `d` (`d = 0` dùng trong cùng iteration, `d >= 1` dùng cho iteration sau).
 
-Mục tiêu của bài toán ánh xạ tuần hoàn (modulo scheduling) là chọn PE và chu kỳ thực thi cho từng nút sao cho các lượt lặp liên tiếp chạy gối đầu mà không xung đột tài nguyên hay ghi đè dữ liệu. Khoảng cách tính bằng số chu kỳ đồng hồ giữa hai lượt lặp liên tiếp gọi là khoảng khởi tạo (`II`, Initiation Interval). Giá trị `II` càng nhỏ thì thông lượng tính toán càng cao.
+Mục tiêu của modulo scheduling là gán PE và clock cycle cho từng node để các iteration liên tiếp chạy gối đầu mà không xung đột tài nguyên hay ghi đè dữ liệu. Khoảng cách tính bằng số cycle giữa hai iteration liên tiếp gọi là `II` (Initiation Interval). `II` càng nhỏ thì throughput càng cao.
 
-Để tìm lịch chính xác thay vì chỉ dùng heuristic, họ phương pháp SAT-MapIt dịch toàn bộ điều kiện xếp lịch thành một công thức logic dạng chuẩn hội (CNF) rồi dùng bộ giải SAT (`Glucose3` qua PySAT) để tìm nghiệm. Trong quá trình đánh giá thực nghiệm, báo cáo dùng thêm bốn khái niệm đo lường:
+Để tìm lịch chính xác thay vì chỉ dùng heuristic, họ phương pháp SAT-MapIt chuyển toàn bộ ràng buộc placement, routing trực tiếp và data preservation sang công thức CNF rồi gọi SAT solver (`Glucose3` qua PySAT). Phần đánh giá thực nghiệm dùng thêm bốn khái niệm đo lường:
 
-- Tập phát triển (`Dev`, WP41 và WP43) là các bài toán dùng trong quá trình thiết kế và sàng lọc thuật toán. Tập holdout đóng băng (`Frozen Holdout V3`, WP52) là 23 bài toán tách riêng và chỉ mở chạy một lần sau khi khóa toàn bộ mã nguồn `src/`, nhằm kiểm tra khả năng tổng quát ngoài mẫu.
-- `PAR-2` (Penalized Average Runtime-2) tính bằng thời gian chạy thật nếu thuật toán giải hợp lệ trong hạn, và bằng 2 lần giới hạn thời gian nếu hết giờ hoặc không giải được (ví dụ giới hạn 30s thì phạt 60s). Chỉ số `PAR-2` càng thấp càng tốt.
-- `cgroup v2` là cơ chế của nhân Linux cho phép chạy từng lượt thử trong một nhóm tiến trình cô lập riêng với giới hạn bộ nhớ cứng (`MemoryMax = 8 GiB`), đảm bảo đỉnh RAM đo được của lượt này không bị cộng dồn từ lượt trước.
-- `verified_feasible_ii` là giá trị `II` đã tìm được lịch hợp lệ và vượt qua hai trình kiểm định độc lập. `independently_certified_minimum_ii` chỉ có giá trị khi có thêm bằng chứng độc lập loại trừ toàn bộ các `II` nhỏ hơn (hiện chỉ tự động đạt tại `II = 1`, còn với `II >= 2` giữ giá trị `null`).
+- Dev set (WP41 và WP43) là tập bài toán dùng để thiết kế và chọn lọc thuật toán. Frozen Holdout V3 (WP52) là 23 cases tách riêng, chỉ chạy một lần sau khi freeze toàn bộ `src/` để kiểm tra khả năng tổng quát ngoài mẫu.
+- `PAR-2` (Penalized Average Runtime-2) lấy wall time thật nếu solver tìm được nghiệm hợp lệ trong hạn, và phạt 2 lần timeout nếu không giải được (timeout 30s thì phạt 60s). `PAR-2` càng thấp càng tốt.
+- `cgroup v2` là cơ chế của Linux kernel giúp chạy mỗi trial trong một scope cô lập riêng với giới hạn bộ nhớ cứng (`MemoryMax = 8 GiB`), tránh việc peak RAM của trial trước bị tính sang trial sau.
+- `verified_feasible_ii` là mức `II` đã có witness hợp lệ qua hai validator độc lập. `independently_certified_minimum_ii` chỉ khác `null` khi có thêm chứng chỉ độc lập loại trừ mọi `II` nhỏ hơn (hiện chỉ tự động đạt ở `II = 1`, còn với `II >= 2` giữ `null`).
 
 ## Chương 1. Tiến trình nghiên cứu từ Stage 1 đến Stage 6
 
-Công trình bắt đầu từ việc tái lập bài báo SAT-MapIt (Tirelli et al., DATE 2023 và JETC 2024) và đi qua 6 chặng kiểm định độc lập:
+Công trình bắt đầu từ việc reproduce bài báo SAT-MapIt (Tirelli et al., DATE 2023 và JETC 2024) qua 6 chặng kiểm định độc lập:
 
 | Chặng | Nội dung thực hiện | Kết quả và bằng chứng chính | Trạng thái |
 |---|---|---|---|
-| Stage 1 (`v0.1`) | Kiểm định 18 phương trình trong bài báo | Xác nhận 8 phương trình đúng, đính chính 10 phương trình; tìm thấy lỗi bảo toàn back-edge trong mã Official (`82c3099`). 114/114 tests PASS. | APPROVED |
-| Stage 2 (`v0.2`) | Đúng đắn ánh xạ tại `II` cố định | Chứng minh cửa sổ KMS theo đường găng không đầy đủ toàn cục; chứng minh đường chân trời hữu hạn đủ $H^*$. 149/149 tests PASS. | APPROVED |
-| Stage 3 | Đúng đắn cấp phát thanh ghi (RA) | Tách 4 mô hình (`M_abstract` và các mô hình vật lý), dựng 9 phản ví dụ (`RA-CE-001..009`), đối chiếu tĩnh RTL `OpenEdgeCGRA`. 197 tests PASS, 26/26 mutants killed. | APPROVED |
-| Stage 4 | Tìm `II` nhỏ nhất có xét thanh ghi | Xây thuật toán tìm exact minimum-II trong `M_abstract`; phát hiện lỗi phụ thuộc thứ tự nút ở `getStartingII()` của Official. 256/256 tests PASS. | APPROVED (92/100) |
-| Stage 5 | Đối chứng thực nghiệm với Official và Lite | Chạy 145 lượt trên VM `cgra`; làm rõ khác biệt hợp đồng vật lý `H-01` (`beq` ở `II-1`) và xác định nút thắt tràn 8 GiB RAM (OOM) của Stage 4. | APPROVED (94/100) |
-| Stage 6 (WP01-WP55) | Tối ưu O6 và G-Lite v2, chứng minh và chạy Holdout V3 | Gỡ sạch OOM bằng nén `O6`, xây G-Lite v2, chứng minh 14/14 `PROVED` (WP48), chạy 520/520 trials Holdout V3 (WP52), kiểm toán độc lập WP55 (0 lỗi chặn). | APPROVED_POST_HOLDOUT_EVIDENCE |
+| Stage 1 (`v0.1`) | Audit 18 phương trình trong paper | Xác nhận 8 phương trình đúng, đính chính 10 phương trình; phát hiện bug back-edge preservation trong mã Official (`82c3099`). 114/114 tests PASS. | APPROVED |
+| Stage 2 (`v0.2`) | Audit fixed-II mapping | Chứng minh critical-path KMS không complete toàn cục; chứng minh sufficient finite horizon $H^*$. 149/149 tests PASS. | APPROVED |
+| Stage 3 | Audit register allocation (RA) | Tách 4 model (`M_abstract` và các physical model), dựng 9 counterexamples (`RA-CE-001..009`), đối chiếu tĩnh RTL `OpenEdgeCGRA`. 197 tests PASS, 26/26 mutants killed. | APPROVED |
+| Stage 4 | Exact minimum-II search | Xây thuật toán tìm exact minimum-II trong `M_abstract`; phát hiện bug phụ thuộc thứ tự node trong `getStartingII()` của Official. 256/256 tests PASS. | APPROVED (92/100) |
+| Stage 5 | Benchmark đối chứng Official và Lite | Chạy 145 trials trên VM `cgra`; làm rõ khác biệt physical contract `H-01` (`beq` ở `II-1`) và xác định bottleneck OOM 8 GiB của Stage 4. | APPROVED (94/100) |
+| Stage 6 (WP01-WP55) | Tối ưu O6 và G-Lite v2, proof audit và Holdout V3 | Gỡ sạch OOM bằng nén `O6`, xây G-Lite v2, chứng minh 14/14 `PROVED` (WP48), chạy 520/520 Holdout V3 trials (WP52), audit độc lập WP55 (0 blocking defects). | APPROVED_POST_HOLDOUT_EVIDENCE |
 
-## Chương 2. Mô hình toán học `M_abstract` và ranh giới so sánh
+## Chương 2. Model toán học `M_abstract` và ranh giới so sánh
 
-Toàn bộ chứng minh lý thuyết và kết quả đo trong gói này áp dụng cho mô hình trừu tượng `M_abstract` (hợp đồng `A1`): mỗi phép toán có độ trễ 1 chu kỳ, mỗi khe `(PE, chu kỳ mod II)` chỉ chứa tối đa 1 phép toán (ràng buộc C1 và C2), dữ liệu đi trực tiếp qua cạnh có hướng của topology hoặc lưu lại trên cùng PE trong `R` thanh ghi cục bộ với quy tắc đọc trước ghi (`read_before_write`) và không bị ghi đè trong các chu kỳ trung gian nghiêm ngặt (C3). Khả năng cấp phát thanh ghi được quyết định bằng tô màu đồ thị giao thoa (`register_allocator_verified.py`) và kiểm tra lại bằng hai trình chấm độc lập không gọi solver (`strict_ra_validator` và `stage6_validator`).
+Toàn bộ chứng minh lý thuyết và benchmark trong gói này áp dụng cho model trừu tượng `M_abstract` (contract `A1`): mỗi operation có unit latency (1 cycle), mỗi slot `(PE, cycle mod II)` chứa tối đa 1 operation (C1 và C2), dữ liệu truyền trực tiếp qua directed link của topology hoặc lưu lại trên cùng PE bằng `R` local registers với quy tắc `read-before-write` và không bị overwrite ở các cycle trung gian nghiêm ngặt (C3). Register allocation được kiểm tra chính xác bằng interference graph coloring (`register_allocator_verified.py`) và re-validate bởi hai validator độc lập không gọi solver (`strict_ra_validator` và `stage6_validator`).
 
-Mô hình này không bao gồm mã lệnh cụ thể (`opcode`), hằng số, chuyển tiếp đầu/cuối vòng lặp (`Init`, `Prolog`, `Epilog`, `Fini`), ràng buộc ép lệnh rẽ nhánh `beq` ở đúng chu kỳ `II - 1`, sinh hợp ngữ vật lý đích đơn hoặc định tuyến nhiều chặng. Vì khác hợp đồng phần cứng, mọi lượt chạy của `SAT-MapIt Original` ở WP50 đều được đánh dấu `NOT_COMPARABLE` và không gộp chung vào tỷ lệ thắng thua với `M_abstract`.
+Model này không bao gồm opcode, constants, `Init`/`Prolog`/`Epilog`/`Fini`, ràng buộc ép branch `beq` ở cycle cuối `II - 1`, sinh assembly vật lý hay multi-hop routing. Vì khác hardware contract, toàn bộ lượt chạy `SAT-MapIt Original` ở WP50 được đánh dấu `NOT_COMPARABLE` và tách khỏi bảng so sánh `M_abstract`.
 
-## Chương 3. Cơ chế của G-Lite v2 và kết quả chứng minh WP47-WP48
+## Chương 3. Cơ chế của G-Lite v2 và kết quả proof audit WP47-WP48
 
-![Hình 1. Luồng xử lý của G-Lite v2 và lớp kiểm định độc lập](./figures/fig1_pipeline_and_architecture.svg)
+![Hình 1. Pipeline của G-Lite v2 và lớp validation độc lập](./figures/fig1_pipeline_and_architecture.svg)
 
-Phiên bản Stage 4 gặp hai vấn đề thực tế: kích thước công thức CNF phình to gây tràn 8 GiB RAM, và bộ giải SAT mất nhiều thời gian thử các hoán đổi vị trí tương đương nhau. G-Lite v2 giải quyết hai vấn đề này qua bốn thành phần:
+Bản Stage 4 có hai điểm nghẽn chính: công thức CNF phình to gây OOM 8 GiB, và SAT solver tốn nhiều thời gian duyệt các hoán vị placement tương đương nhau. G-Lite v2 giải quyết hai điểm này bằng bốn thành phần:
 
-1. Nén ràng buộc bảo toàn `O6` (`src/cgra_compact_o456.py`): thay vì sinh mệnh đề kiểm tra theo từng cặp vị trí cho mỗi cạnh phụ thuộc, `O6` biểu diễn điều kiện không bị ghi đè theo ngưỡng thời gian ghi đè sớm nhất trên cùng PE. Cách mã hóa này giữ tương đương logic với C3 gốc nhưng giảm mạnh số mệnh đề, đưa đỉnh bộ nhớ tối đa trên toàn bộ 520 lượt holdout xuống còn `{w52["primary_global_cgroup_max_mib"]:.2f} MiB`.
-2. Nhánh xếp lịch trực tiếp `pure-star` (`src/cgra_direction_g_selective.py`): khi đồ thị là hình sao thuần (một nút trung tâm phát trực tiếp tới $F$ nút lá độc lập, khoảng cách `d = 0`), với topology có bậc ra cực đại $D$, cận dưới cần là $\\lceil F/D \\rceil$. Thuật toán xếp thẳng nút trung tâm ở chu kỳ 0 và phân bổ các nút lá vào các PE hàng xóm theo độ trễ `1..II` mà không cần gọi SAT và không dùng thanh ghi cục bộ nào. Trên `high_fanout-64` và `high_fanout-96`, nhánh này chạy hết khoảng `0.038s`, nhanh hơn `o6_sb_twin` từ 22.5 lần đến 175.2 lần.
-3. Cận dưới sức chứa `certified_fanout_lower_bound_v2`: với đồ thị tổng quát, trước khi dựng CNF tại một mức `II`, thuật toán dựng đồ thị hai phía nối các nút đích với các khe `(PE, chu kỳ)` reachable có xét đến lệnh ghi đè sớm nhất và cạnh song song. Nếu ghép cặp cực đại nhỏ hơn số nút đích thì mức `II` đó vô nghiệm và được bỏ qua. Khi vượt ngân sách 256 bước trong bộ ghép có giới hạn, hàm tự chuyển sang bộ ghép chính xác không giới hạn để tránh loại nhầm `II` khả thi.
-4. Phá đối xứng `SB-Twin` (`src/cgra_symmetry_breaking.py`) và quyết định tắt `SB-Stab`: các nút có cùng tập cạnh vào/ra kèm khoảng cách (nhóm structural twins) và cùng miền đặt hợp lệ sẽ được áp thứ tự tăng dần dạng bậc thang (ladder) để bộ giải chỉ xét một đại diện hoán vị. Riêng cơ chế phụ `SB-Stab` (cắt theo quỹ đạo hàng xóm của nút neo) đã được đo qua cả WP41, WP43 và WP52 và không giải thêm được ca nào, trong khi làm tăng nhẹ độ trễ. Vì vậy `dir_g_lite_v2_nostab` được chọn làm cấu hình chuẩn.
+1. O6 threshold preservation (`src/cgra_compact_o456.py`): thay vì sinh mệnh đề kiểm tra theo từng cặp placement cho mỗi edge, `O6` biểu diễn điều kiện không bị overwrite theo ngưỡng thời gian ghi đè sớm nhất trên cùng PE. Cách mã hóa này giữ tương đương logic với C3 gốc nhưng giảm mạnh kích thước CNF, đưa peak RAM tối đa trên cả 520 holdout trials xuống `{w52["primary_global_cgroup_max_mib"]:.2f} MiB`.
+2. Direct pure-star construction (`src/cgra_direction_g_selective.py`): khi DFG là hình sao thuần (1 hub phát trực tiếp tới $F$ nút lá độc lập với `d = 0`), với topology có max out-degree $D$, cận dưới cần là $\\lceil F/D \\rceil$. Thuật toán đặt hub ở cycle 0 và gán trực tiếp các nút lá lên neighbor PEs theo delay `1..II`, không cần gọi SAT và không tốn local register. Trên `high_fanout-64` và `high_fanout-96`, nhánh này chạy khoảng `0.038s`, nhanh hơn `o6_sb_twin` từ 22.5x đến 175.2x.
+3. Fanout lower bound (`certified_fanout_lower_bound_v2`): với DFG tổng quát, trước khi dựng CNF ở một mức `II`, thuật toán dựng đồ thị hai phía nối các consumer với các slot `(PE, cycle)` reachable có tính đến first-overwrite và parallel edges. Nếu maximum matching nhỏ hơn số consumer thì mức `II` đó vô nghiệm và được skip. Nếu vượt budget 256 bước, hàm fallback sang exact matching không giới hạn để đảm bảo không bao giờ skip nhầm `II` khả thi.
+4. `SB-Twin` symmetry breaking (`src/cgra_symmetry_breaking.py`) và quyết định tắt `SB-Stab`: các node có cùng tập cạnh vào/ra kèm distance (nhóm structural twins) và cùng domain hợp lệ được áp ladder ordering để solver chỉ xét một đại diện. Cơ chế phụ `SB-Stab` (pruning theo stabilizer orbits của anchor PE) đã được đo qua cả WP41, WP43 và WP52 nhưng không giải thêm case nào mà chỉ cộng thêm overhead. Do đó `dir_g_lite_v2_nostab` được chọn làm canonical variant.
 
-Báo cáo kiểm toán lý thuyết độc lập WP48 (`WP48_INDEPENDENT_PROOF_REVIEW_VI.md`) đã đối chiếu trực tiếp chứng minh với mã nguồn đóng băng và xác nhận toàn bộ 14/14 thành phần của G-Lite v2 đạt mức `PROVED` trong `M_abstract`, đi kèm bộ kiểm thử đối kháng với oracle (240 kiểm tra fixed-II A0 và 16 kiểm tra pure-star A1) không tìm thấy phản ví dụ nào.
+Báo cáo proof audit độc lập WP48 (`WP48_INDEPENDENT_PROOF_REVIEW_VI.md`) đã đối chiếu chứng minh với source code đóng băng và xếp 14/14 thành phần của G-Lite v2 đạt `PROVED` trong `M_abstract`, đi kèm adversarial oracle tests (240 kiểm tra fixed-II A0 và 16 kiểm tra pure-star A1) không tìm thấy counterexample.
 
-## Chương 4. Kết quả trên tập phát triển (WP41, WP43) và đối chiếu prior art (WP49, WP50)
+## Chương 4. Kết quả trên dev set (WP41, WP43) và đối chiếu prior art (WP49, WP50)
 
-![Hình 2. So sánh trên tập phát triển WP41 và WP43](./figures/fig2_wp41_wp43_dev_comparison.svg)
+![Hình 2. So sánh trên dev set WP41 và WP43](./figures/fig2_wp41_wp43_dev_comparison.svg)
 
-### Sàng lọc 13 biến thể ở WP41 (104 trials, 8 bài tập, giới hạn 8s)
+### Ablation 13 variants ở WP41 (104 trials, 8 dev cases, timeout 8s)
 
-| Biến thể | Giải được | Mean PAR-2 | Trung vị thời gian lõi |
+| Variant | Solved | Mean PAR-2 | Median inner time |
 |---|---:|---:|---:|
 {chr(10).join(wp41_rows_md)}
 
-Kết quả WP41 loại bỏ rõ ràng nhóm mã hóa thương số vô danh (`o6_h3_quotient`, `o6_h4a/b/ab`): trên đồ thị 24 nút chúng sinh từ `24,124` đến `75,682` cắt lười (lazy C3 cuts) và chỉ giải được 1 đến 2 trên 8 bài. Biến thể tự đẳng cấu tổng quát `o6_aut_sb` cũng chỉ giải 6/8. Trong nhóm giải đủ 8/8, `dir_g_lite_v2_nostab` đạt PAR-2 thấp nhất (`1.9553s`), so với `7.4165s` của `o6` (5/8).
+Kết quả WP41 cho thấy nhóm quotient encoding (`o6_h3_quotient`, `o6_h4a/b/ab`) không scale tốt trên đồ thị 24 nút: chúng sinh từ `24,124` đến `75,682` lazy C3 cuts và chỉ giải được 1 đến 2 trên 8 cases. Variant `o6_aut_sb` (general automorphism symmetry breaking) cũng chỉ giải 6/8. Trong nhóm giải đủ 8/8, `dir_g_lite_v2_nostab` có PAR-2 thấp nhất (`1.9553s`), so với `7.4165s` của `o6` (5/8).
 
-### Kiểm chứng trên Linux cgroup v2 ở WP43 (300 trials, giới hạn 12s)
+### Linux dev campaign ở WP43 (300 trials, timeout 12s)
 
-| Biến thể | Giải được (60 trials) | Mean PAR-2 | Trung vị thời gian lõi | Trung vị RAM cgroup |
+| Variant | Solved (60 trials) | Mean PAR-2 | Median inner time | Median cgroup RAM |
 |---|---:|---:|---:|---:|
 {chr(10).join(wp43_rows_md)}
 
-Tất cả 300 lượt chạy trên VM `cgra` đều gắn CPU 0 (`taskset -c 0`) và nằm trong 300 scope cgroup v2 riêng biệt (157/299 lần chuyển giảm đỉnh RAM). Toàn bộ 260/260 nghiệm tìm được đều qua kiểm định độc lập (0 nghiệm sai). G-Lite v2 giải `high_fanout-24` trong `0.043s` so với `1.189s` của `o6_sb_twin` (nhanh hơn 27.7 lần) và giảm PAR-2 chung từ `8.80s` xuống `3.07s`.
+Toàn bộ 300 trials trên VM `cgra` chạy với `taskset -c 0` trong 300 isolated cgroup v2 scopes riêng biệt (157/299 bước chuyển giảm peak RAM). Tất cả 260/260 witnesses đều qua independent validation (0 invalid). G-Lite v2 giải `high_fanout-24` trong `0.043s` so với `1.189s` của `o6_sb_twin` (nhanh hơn 27.7x) và giảm PAR-2 chung từ `8.80s` xuống `3.07s`.
 
-### Kiểm tra tính ngẫu nhiên của bộ giải (WP49) và pilot 7 DFG tác giả (WP50)
+### Kiểm tra solver randomization (WP49) và pilot 7 author DFGs (WP50)
 
-Ở WP49, phép thử trực tiếp trên `{w49["backends_tested"]}/{w49["backends_tested"]}` backend PySAT `{w49["pysat_version"]}` (`g3`, `g4`, `g42`, `cd153`, `cd195`, `m22`, `mc`, `lgl`) cho thấy `{w49["backends_effective_configure"]}/{w49["backends_tested"]}` thay đổi quỹ đạo tìm kiếm khi truyền seed qua `Solver.configure` (`oracle_sanity_ii = {w49["oracle_sanity_ii"]}`). Vì vậy, 5 lần lặp mặc định của `g3` trong WP43 và WP52 được ghi nhận đúng bản chất là lặp đo phương sai hệ thống xác định (`solver_seed_applied = false`). Để tạo đa dạng quỹ đạo thực sự, ta phải dùng `Solver.set_phases` ở nhánh thí nghiệm tách riêng.
+Ở WP49, phép thử trên `{w49["backends_tested"]}/{w49["backends_tested"]}` backend PySAT `{w49["pysat_version"]}` (`g3`, `g4`, `g42`, `cd153`, `cd195`, `m22`, `mc`, `lgl`) cho thấy `{w49["backends_effective_configure"]}/{w49["backends_tested"]}` thay đổi search trajectory khi truyền seed qua `Solver.configure` (`oracle_sanity_ii = {w49["oracle_sanity_ii"]}`). Vì vậy 5 lần chạy lặp của default `g3` ở WP43 và WP52 được gọi đúng bản chất là repeated deterministic runs để đo system variance (`solver_seed_applied = false`). Thí nghiệm thay đổi search trajectory thực sự bằng `Solver.set_phases` được tách riêng.
 
-Ở WP50 ({w50["summary"]["trial_count"]} trials: {w50["summary"]["comparable_trials"]} lượt `M_abstract` và {w50["summary"]["not_comparable_trials"]} lượt `NOT_COMPARABLE`), bốn biến thể trong repo đạt `28/28` nghiệm hợp lệ trên 7 DFG của tác giả gốc (lưới 4x4 Torus, `R = 10`):
+Ở WP50 ({w50["summary"]["trial_count"]} trials: {w50["summary"]["comparable_trials"]} lượt `M_abstract` và {w50["summary"]["not_comparable_trials"]} lượt `NOT_COMPARABLE`), bốn variant trong repo đạt `28/28` valid witnesses trên 7 DFG của tác giả gốc (4x4 Torus, `R = 10`):
 
-| DFG tác giả | `o6` | `o6_sb_twin` | `dir_g_lite_v2` | `dir_g_lite_v2_nostab` | `SAT-MapIt Original` |
+| Author DFG | `o6` | `o6_sb_twin` | `dir_g_lite_v2` | `dir_g_lite_v2_nostab` | `SAT-MapIt Original` |
 |---|---:|---:|---:|---:|---:|
 {chr(10).join(wp50_rows_md)}
 
-Chênh lệch trên `BitCount` (`II = 3` so với `4`) xuất phát từ sự khác nhau về mô hình (bản Original khóa lệnh rẽ nhánh `beq` ở chu kỳ cuối và sinh hợp ngữ vật lý), nên không được tính là kết quả thắng trên cùng mô hình. `MonoMap` (DATE 2025) và `SAT-MapIt-Lite` được đối chiếu qua ma trận 12 trục từ bài báo và mã nguồn công khai, chưa chạy lại ngang hàng trong pilot này.
+Chênh lệch trên `BitCount` (`II = 3` so với `4`) đến từ khác biệt hardware contract (Original ép `beq` ở cycle cuối và sinh assembly), nên không tính là kết quả thắng trên cùng model. `MonoMap` (DATE 2025) và `SAT-MapIt-Lite` được đối chiếu qua ma trận 12 trục từ paper và source code công khai, chưa benchmark lại trên cùng `M_abstract` trong pilot này.
 
-## Chương 5. Kết quả đánh giá trên tập Holdout V3 đóng băng (WP52)
+## Chương 5. Kết quả trên Frozen Holdout V3 (WP52)
 
-Tập Holdout V3 gồm 23 đồ thị kích thước từ 16 đến 128 nút (`HOLDOUT_FREEZE_MANIFEST.json`, `holdout_sha256: {w52["holdout_sha256"][:16]}...`). Toàn bộ mã nguồn `src/` giữ nguyên tại `6bf3ffa1e` và giao thức chạy được khóa trước trong WP51 (đã kiểm toán ở WP53). Chiến dịch chạy trên GCP VM `cgra` (`c4-highcpu-8`, Linux `6.8.0-1077-gcp`, `taskset -c 0`, `systemd-run --user --scope`, `MemoryMax = 8 GiB`, `R = 4`, `wall_timeout = 30.0s`, `ra_timeout = 2.0s`, phạt `PAR-2 = 60.0s`).
+Tập Holdout V3 gồm 23 đồ thị từ 16 đến 128 nút (`HOLDOUT_FREEZE_MANIFEST.json`, `holdout_sha256: {w52["holdout_sha256"][:16]}...`). Toàn bộ `src/` giữ đóng băng tại `6bf3ffa1e` và protocol được preregister trước trong WP51 (audit ở WP53). Campaign chạy trên GCP VM `cgra` (`c4-highcpu-8`, Linux `6.8.0-1077-gcp`, `taskset -c 0`, `systemd-run --user --scope`, `MemoryMax = 8 GiB`, `R = 4`, `wall_timeout = 30.0s`, `ra_timeout = 2.0s`, `PAR-2 penalty = 60.0s`).
 
-Chiến dịch hoàn tất đủ 520/520 trials (460 nhánh chính và 60 nhánh phụ `set_phases`) trong 119 phút 14 giây. Sau khi tải dữ liệu về máy cục bộ, `scripts/verify_wp52_evidence.py` đã tái kiểm định toàn bộ 205/205 nghiệm tìm được (0 nghiệm sai), và VM `cgra` đã tắt về trạng thái `TERMINATED` với tổng thời gian bật 2 giờ 39 phút 58 giây (dưới giới hạn 5.5 giờ).
+Campaign hoàn tất 520/520 trials (460 primary track và 60 secondary `set_phases` track) trong 119 phút 14 giây. Sau khi harvest về local, `scripts/verify_wp52_evidence.py` đã re-validate toàn bộ 205/205 witnesses (0 invalid), và VM `cgra` đã tắt về trạng thái `TERMINATED` với tổng uptime 2 giờ 39 phút 58 giây (dưới cap 5.5 giờ).
 
-![Hình 3. Kết quả đánh giá trên tập Holdout V3 đóng băng](./figures/fig3_wp52_holdout_overall_and_stratified.svg)
+![Hình 3. Kết quả trên Frozen Holdout V3](./figures/fig3_wp52_holdout_overall_and_stratified.svg)
 
-### Nhánh chính: tổng hợp `N = 23` (460 trials) và phân tầng 18 ca mới so với 5 ca lịch sử
+### Primary track: tổng hợp `N = 23` (460 trials) và phân tầng 18 fresh cases so với 5 historical cases
 
-| Nhóm đánh giá | Biến thể | Giải được | Ca duy nhất | Mean PAR-2 | Trung vị nội (`inner`) | RAM cgroup (trung vị / đỉnh) |
+| Phân tầng | Variant | Solved | Unique cases | Mean PAR-2 | Median inner time | cgroup RAM (median / max) |
 |---|---|---:|---:|---:|---:|---:|
 | Toàn bộ Holdout (N=23) | `o6` | {ov["o6"]["solved_count"]}/115 | {ov["o6"]["unique_cases_solved"]}/23 | `{ov["o6"]["par2_mean_s"]:.4f}s` | `{ov["o6"]["median_inner_s"]:.4f}s` | `{ov["o6"]["median_cgroup_mib"]:.1f}` / `{ov["o6"]["max_cgroup_mib"]:.1f} MiB` |
 | Toàn bộ Holdout (N=23) | `o6_sb_twin` | {ov["o6_sb_twin"]["solved_count"]}/115 | {ov["o6_sb_twin"]["unique_cases_solved"]}/23 | `{ov["o6_sb_twin"]["par2_mean_s"]:.4f}s` | `{ov["o6_sb_twin"]["median_inner_s"]:.4f}s` | `{ov["o6_sb_twin"]["median_cgroup_mib"]:.1f}` / `{ov["o6_sb_twin"]["max_cgroup_mib"]:.1f} MiB` |
 | Toàn bộ Holdout (N=23) | `dir_g_lite_v2` | {ov["dir_g_lite_v2"]["solved_count"]}/115 | {ov["dir_g_lite_v2"]["unique_cases_solved"]}/23 | `{ov["dir_g_lite_v2"]["par2_mean_s"]:.4f}s` | `{ov["dir_g_lite_v2"]["median_inner_s"]:.4f}s` | `{ov["dir_g_lite_v2"]["median_cgroup_mib"]:.1f}` / `{ov["dir_g_lite_v2"]["max_cgroup_mib"]:.1f} MiB` |
 | Toàn bộ Holdout (N=23) | `dir_g_lite_v2_nostab` | {ov["dir_g_lite_v2_nostab"]["solved_count"]}/115 | {ov["dir_g_lite_v2_nostab"]["unique_cases_solved"]}/23 | `{ov["dir_g_lite_v2_nostab"]["par2_mean_s"]:.4f}s` | `{ov["dir_g_lite_v2_nostab"]["median_inner_s"]:.4f}s` | `{ov["dir_g_lite_v2_nostab"]["median_cgroup_mib"]:.1f}` / `{ov["dir_g_lite_v2_nostab"]["max_cgroup_mib"]:.1f} MiB` |
-| 18 ca mới hoàn toàn | `o6` | {fr["o6"]["solved_count"]}/90 | {fr["o6"]["unique_cases_solved"]}/18 | `{fr["o6"]["par2_mean_s"]:.4f}s` | `{fr["o6"]["median_inner_s"]:.4f}s` | `{fr["o6"]["median_cgroup_mib"]:.1f}` / `{fr["o6"]["max_cgroup_mib"]:.1f} MiB` |
-| 18 ca mới hoàn toàn | `dir_g_lite_v2_nostab` | {fr["dir_g_lite_v2_nostab"]["solved_count"]}/90 | {fr["dir_g_lite_v2_nostab"]["unique_cases_solved"]}/18 | `{fr["dir_g_lite_v2_nostab"]["par2_mean_s"]:.4f}s` | `{fr["dir_g_lite_v2_nostab"]["median_inner_s"]:.4f}s` | `{fr["dir_g_lite_v2_nostab"]["median_cgroup_mib"]:.1f}` / `{fr["dir_g_lite_v2_nostab"]["max_cgroup_mib"]:.1f} MiB` |
+| 18 fresh cases | `o6` | {fr["o6"]["solved_count"]}/90 | {fr["o6"]["unique_cases_solved"]}/18 | `{fr["o6"]["par2_mean_s"]:.4f}s` | `{fr["o6"]["median_inner_s"]:.4f}s` | `{fr["o6"]["median_cgroup_mib"]:.1f}` / `{fr["o6"]["max_cgroup_mib"]:.1f} MiB` |
+| 18 fresh cases | `dir_g_lite_v2_nostab` | {fr["dir_g_lite_v2_nostab"]["solved_count"]}/90 | {fr["dir_g_lite_v2_nostab"]["unique_cases_solved"]}/18 | `{fr["dir_g_lite_v2_nostab"]["par2_mean_s"]:.4f}s` | `{fr["dir_g_lite_v2_nostab"]["median_inner_s"]:.4f}s` | `{fr["dir_g_lite_v2_nostab"]["median_cgroup_mib"]:.1f}` / `{fr["dir_g_lite_v2_nostab"]["max_cgroup_mib"]:.1f} MiB` |
 | 5 ca lịch sử 16/12 | `o6` so với `dir_g_lite_v2_nostab` | {hi["o6"]["solved_count"]}/25 so với {hi["dir_g_lite_v2_nostab"]["solved_count"]}/25 | 1/5 so với 1/5 | `{hi["o6"]["par2_mean_s"]:.4f}s` so với `{hi["dir_g_lite_v2_nostab"]["par2_mean_s"]:.4f}s` | `{hi["o6"]["median_inner_s"]:.4f}s` so với `{hi["dir_g_lite_v2_nostab"]["median_inner_s"]:.4f}s` | 208 / 412 MiB |
 
-Trong 460 lượt chạy nhánh chính có `{w52["primary_status_counts"].get("PROVEN_FEASIBLE", 0)}` lượt `PROVEN_FEASIBLE` (42.39%), `{w52["primary_status_counts"].get("WALL_TIMEOUT", 0)}` lượt `WALL_TIMEOUT` (40.22%), `{w52["primary_status_counts"].get("SEARCH_LIMIT_REACHED", 0)}` lượt `SEARCH_LIMIT_REACHED` (17.39%), và 0 lượt `OOM`, `RA_TIMEOUT` hoặc nghiệm sai. Hợp kết quả của `o6` và `dir_g_lite_v2_nostab` giải được `{len(w52["portfolio_union_solved_cases"])}/23` ca duy nhất (`{len(w52["portfolio_union_solved_fresh"])}/18` ca mới).
+Trong 460 primary trials có `{w52["primary_status_counts"].get("PROVEN_FEASIBLE", 0)}` `PROVEN_FEASIBLE` (42.39%), `{w52["primary_status_counts"].get("WALL_TIMEOUT", 0)}` `WALL_TIMEOUT` (40.22%), `{w52["primary_status_counts"].get("SEARCH_LIMIT_REACHED", 0)}` `SEARCH_LIMIT_REACHED` (17.39%), và 0 `OOM`, `RA_TIMEOUT` hoặc invalid witness. Portfolio union của `o6` và `dir_g_lite_v2_nostab` giải được `{len(w52["portfolio_union_solved_cases"])}/23` unique cases (`{len(w52["portfolio_union_solved_fresh"])}/18` fresh).
 
-### Phân rã theo 10 họ cấu trúc và bảng 23 ca Holdout
+### Phân rã theo 10 family và bảng 23 Holdout cases
 
-![Hình 4. Kết quả theo 10 họ cấu trúc Holdout V3](./figures/fig4_wp52_family_heatmap.svg)
+![Hình 4. Kết quả theo 10 family Holdout V3](./figures/fig4_wp52_family_heatmap.svg)
 
-| Họ cấu trúc | `o6` | `o6_sb_twin` | `dir_g_lite_v2` | `dir_g_lite_v2_nostab` |
+| Family | `o6` | `o6_sb_twin` | `dir_g_lite_v2` | `dir_g_lite_v2_nostab` |
 |---|---|---|---|---|
 {chr(10).join(fam_rows_md)}
 
 <details>
-<summary>Bảng chi tiết 23 ca Holdout V3 (chỉ resource_saturation-16 đạt chứng chỉ tối ưu độc lập tại II = 1)</summary>
+<summary>Bảng chi tiết 23 Holdout V3 cases (chỉ resource_saturation-16 có certified minimum II tại II = 1)</summary>
 
-| Ca Holdout | Nút/Cạnh | Kiến trúc | Phân tầng | `o6` | `o6_sb_twin` | `dir_g_lite_v2` | `dir_g_lite_v2_nostab` |
+| Case ID | Nodes/Edges | Topology | Split | `o6` | `o6_sb_twin` | `dir_g_lite_v2` | `dir_g_lite_v2_nostab` |
 |---|---|---|---|---|---|---|---|
 {chr(10).join(case_rows_md)}
 
 </details>
 
-### Nhánh phụ tách riêng: độ nhạy pha khởi tạo `set_phases` (60 trials)
+### Secondary track tách riêng: `set_phases` sensitivity (60 trials)
 
-![Hình 6. Độ nhạy pha khởi tạo set_phases trên topology_constrained_placement-48](./figures/fig6_wp52_set_phases_sensitivity.svg)
+![Hình 6. Phase-seeding sensitivity set_phases trên topology_constrained_placement-48](./figures/fig6_wp52_set_phases_sensitivity.svg)
 
-Nhánh phụ chạy trên 6 ca khó đã khóa trước với 2 biến thể (`dir_g_lite_v2`, `dir_g_lite_v2_nostab`) và 5 seed (`101..505`), tách hoàn toàn khỏi PAR-2 nhánh chính (`solver_seed_applied = true` trên 60/60 trials). Trong 60 lượt chạy có 10 lượt giải được trên `topology_constrained_placement-48`, 40 lượt `WALL_TIMEOUT` trên 4 ca lớn (`dense_dependency-64`, `long_preservation-64`, `register_pressure_stress-64`, `resource_saturation-64`), và 10 lượt `SEARCH_LIMIT_REACHED` trên `mixed_architecture-96` do UNSAT cấu trúc:
+Nhánh phụ chạy trên 6 hard cases đã khóa trước với 2 variants (`dir_g_lite_v2`, `dir_g_lite_v2_nostab`) và 5 seeds (`101..505`), tách hoàn toàn khỏi PAR-2 nhánh chính (`solver_seed_applied = true` trên 60/60 trials). Có 10 trials solved trên `topology_constrained_placement-48`, 40 `WALL_TIMEOUT` trên 4 cases lớn (`dense_dependency-64`, `long_preservation-64`, `register_pressure_stress-64`, `resource_saturation-64`), và 10 `SEARCH_LIMIT_REACHED` trên `mixed_architecture-96` do structural UNSAT:
 
-| Biến thể | Seed | `verified_feasible_ii` | Thời gian tường (`wall`) | Số xung đột | Số quyết định | Prefix model SHA-256 |
+| Variant | Seed | `verified_feasible_ii` | Wall time | Conflicts | Decisions | Model SHA-256 prefix |
 |---|---:|---|---:|---:|---:|---|
 {chr(10).join(sp_rows_md)}
 
-### Đánh giá ba giả thuyết đăng ký trước (WP51)
+### Đánh giá 3 giả thuyết đăng ký trước (WP51)
 
-- `H_primary_1` (`dir_g_lite_v2*` so với `o6`): kết quả mang tính đánh đổi (MIXED / TRADE-OFF). `dir_g_lite_v2_nostab` giải nhiều hơn `+5` trials (`+1` ca duy nhất) và giảm PAR-2 `{hm["H_primary_1"]["dir_g_lite_v2_nostab"]["par2_mean_delta_vs_o6_s"]:.4f}s` với 0 nghiệm sai. Ngược lại, trên 40 cặp cùng giải được, trung vị tỷ số tốc độ nội chỉ đạt `{hm["H_primary_1"]["dir_g_lite_v2_nostab"]["paired_inner_speedup_median"]:.3f}x` do overhead của `fanout_lb_v2` ở `II = 128` và hồi quy `SB-Twin` trên `register_pressure_stress-32`.
-- `H_primary_2` (hiệu ứng của `SB-Stab`): xác nhận không có lợi ích ròng ngoài mẫu. `dir_g_lite_v2_nostab` giải bằng số ca (`50/115`) và có PAR-2 tốt hơn nhẹ (`-0.0072s`) so với `dir_g_lite_v2`.
-- `H_secondary_set_phases`: xác nhận trên 1/6 ca giải được (`topology_constrained_placement-48`), tạo ra 5/5 thống kê xung đột và 5/5 nghiệm khác nhau, tất cả đều hợp lệ ở `II = 3`.
+- `H_primary_1` (`dir_g_lite_v2*` so với `o6`): kết quả có trade-off (MIXED / TRADE-OFF). `dir_g_lite_v2_nostab` giải nhiều hơn `+5` trials (`+1` unique case) và giảm PAR-2 `{hm["H_primary_1"]["dir_g_lite_v2_nostab"]["par2_mean_delta_vs_o6_s"]:.4f}s` với 0 invalid witness. Ngược lại, trên 40 cặp cùng solved, median paired inner speedup chỉ đạt `{hm["H_primary_1"]["dir_g_lite_v2_nostab"]["paired_inner_speedup_median"]:.3f}x` do overhead của `fanout_lb_v2` ở `II = 128` và hồi quy `SB-Twin` trên `register_pressure_stress-32`.
+- `H_primary_2` (hiệu ứng của `SB-Stab`): xác nhận không có net gain ngoài mẫu. `dir_g_lite_v2_nostab` giải bằng số trials (`50/115`) và có PAR-2 tốt hơn nhẹ (`-0.0072s`) so với `dir_g_lite_v2`.
+- `H_secondary_set_phases`: xác nhận trên 1/6 solved case (`topology_constrained_placement-48`), sinh ra 5/5 conflict stats và 5/5 models khác nhau, tất cả đều valid ở `II = 3`.
 
-## Chương 6. Lỗ hổng thực nghiệm và các hướng tối ưu cho thế hệ v3 (WP51 và WP54)
+## Chương 6. Lỗ hổng thực nghiệm và các hướng tối ưu cho vòng v3 (WP51 và WP54)
 
-![Hình 5. Đỉnh RAM cgroup v2 WP52 và tỷ trọng thời gian theo pha WP51](./figures/fig5_memory_and_profiling.svg)
+![Hình 5. Peak RAM cgroup v2 WP52 và Phase Profiling WP51](./figures/fig5_memory_and_profiling.svg)
 
-### Phân rã thời gian chạy theo pha (WP51 profiling)
+### Phase profiling (WP51)
 
-| Bài toán | Nhánh `pure_star` | `II` | Tỷ trọng `fanout_lb` | Tỷ trọng `o6_sb` | Tổng thời gian |
+| Benchmark | Nhánh `pure_star` | `II` | `fanout_lb` (%) | `o6_sb` (%) | Total time |
 |---|---|---|---:|---:|---:|
 {chr(10).join(prof_rows_md)}
 
-### Năm vấn đề nổi bật từ WP52/WP54 và hướng xử lý ở vòng v3
+### Năm vấn đề chính từ WP52/WP54 và đề xuất cho v3
 
-| Thứ tự | Vấn đề quan sát được | Đề xuất tối ưu v3 (chỉ chạy trên Holdout V4 mới) | Tác động dự kiến | Rủi ro chứng minh |
+| Thứ tự | Vấn đề quan sát được | Đề xuất tối ưu v3 (chỉ chạy trên Holdout V4 mới) | Tác động dự kiến | Rủi ro proof |
 |---:|---|---|---|---|
-| 1 | Hồi quy `SB-Twin` khi có 8 đến 16 nhóm twin cỡ 4 kèm `R = 4` (`o6` giải `register_pressure_stress-64` trong 14.7s, còn ba biến thể `SB-Twin` hết giờ 30s). | Chỉ bật `SB-Twin` khi số nhóm twin dưới ngưỡng (ví dụ dưới 6 nhóm khi `R <= 4`), hoặc dùng portfolio `{{o6, dir_g_lite_v2_nostab}}`. | Cao (+1 ca và nhanh khoảng 3.2 lần ở `-32`, giữ nguyên kết quả `high_fanout`). | Thấp (giảm symmetry breaking vẫn bảo toàn soundness). |
-| 2 | `certified_fanout_lower_bound_v2` lặp `Bellman-Ford` + `APSP` từ `II = 1` tới `128`, gây chậm hơn `o6` khoảng `0.87s` đến `0.90s` trên `dependent_planted_feasible-128` và `sparse_recurrence-128`. | Bắt đầu vòng lặp từ `max(min_ii, ResMII, RecMII)` và bỏ qua sớm khi `max_out_degree <= max_pe_degree + 1`. | Trung bình đến cao (cắt khoảng `0.90s` chi phí cố định ở `II` lớn). | Thấp. |
-| 3 | `SB-Stab` không giải thêm ca nào ở cả WP41, WP43, WP52 và cộng đều ~`0.14s` trên `topology_constrained_placement-48`. | Tắt mặc định `SB-Stab` (`enable_stab_sb = False`). | Giảm độ trễ nhỏ và đơn giản hóa mã cần chứng minh. | Rất thấp. |
-| 4 | 8 ca hết giờ 30s trên cả 4 biến thể (`dense_dependency-64/96/128`, `long_preservation-32/64`, `register_pressure_stress-48/128`, `resource_saturation-64`) và thiếu chứng chỉ UNSAT cho `II >= 2`. | Bắt sớm `difference_negative_cycle`, nén thêm C3 hoặc tái sử dụng mệnh đề học được giữa các mức `II` liên tiếp (incremental SAT), và xuất chứng chỉ DRAT cho các mức `II` vô nghiệm. | Rất cao (tác động trực tiếp vào phần chiếm 97.4% đến 99.95% thời gian chạy). | Cao (cần chứng minh lại và bổ sung trình kiểm định DRAT). |
-| 5 | 3 ca trong manifest V3 (`sparse_recurrence-64` có `RecMII = 64 > 30`; `mixed_architecture-16/96` chứa chu trình âm `difference_negative_cycle` vô nghiệm tại mọi `II >= 1`) bị gán nhầm `target_ii = 1/2`. | Kiểm tra tĩnh `RecMII`, `ResMII` và `difference_negative_cycle` ngay khi sinh bộ Holdout V4 mới. | Loại bỏ nhiễu nhãn khi đánh giá các phiên bản sau. | Thấp. |
+| 1 | Hồi quy `SB-Twin` khi có 8 đến 16 twin groups cỡ 4 kèm `R = 4` (`o6` giải `register_pressure_stress-64` trong 14.7s, còn ba variant `SB-Twin` timeout 30s). | Chỉ bật `SB-Twin` khi số twin groups dưới ngưỡng (ví dụ dưới 6 nhóm khi `R <= 4`), hoặc chạy portfolio `{{o6, dir_g_lite_v2_nostab}}`. | Cao (+1 case và nhanh khoảng 3.2x ở `-32`, giữ nguyên kết quả `high_fanout`). | Thấp (giảm symmetry breaking vẫn giữ soundness). |
+| 2 | `certified_fanout_lower_bound_v2` lặp `Bellman-Ford` + `APSP` từ `II = 1` tới `128`, gây chậm hơn `o6` khoảng `0.87s` đến `0.90s` trên `dependent_planted_feasible-128` và `sparse_recurrence-128`. | Khởi đầu vòng lặp từ `max(min_ii, ResMII, RecMII)` và skip sớm khi `max_out_degree <= max_pe_degree + 1`. | Trung bình đến cao (cắt khoảng `0.90s` fixed overhead ở `II` lớn). | Thấp. |
+| 3 | `SB-Stab` không giải thêm case nào qua WP41, WP43, WP52 và cộng đều ~`0.14s` trên `topology_constrained_placement-48`. | Tắt mặc định `SB-Stab` (`enable_stab_sb = False`). | Giảm overhead nhỏ và đơn giản hóa code cần chứng minh. | Rất thấp. |
+| 4 | 8 cases timeout 30s trên cả 4 variants (`dense_dependency-64/96/128`, `long_preservation-32/64`, `register_pressure_stress-48/128`, `resource_saturation-64`) và thiếu UNSAT certificate cho `II >= 2`. | Detect sớm `difference_negative_cycle`, nén thêm C3 hoặc dùng incremental SAT qua các mức `II`, và xuất DRAT certificate cho các mức `II` vô nghiệm. | Rất cao (đánh trực tiếp vào phase chiếm 97.4% đến 99.95% runtime). | Cao (cần proof audit lại và bổ sung DRAT verifier). |
+| 5 | 3 cases trong manifest V3 (`sparse_recurrence-64` có `RecMII = 64 > 30`; `mixed_architecture-16/96` chứa `difference_negative_cycle` vô nghiệm ở mọi `II >= 1`) bị gán `target_ii = 1/2`. | Chạy static check `RecMII`, `ResMII` và `difference_negative_cycle` khi tạo bộ Holdout V4 mới. | Loại bỏ nhiễu nhãn manifest khi benchmark v3. | Thấp. |
 
-Tập Holdout V3 đã dùng trong WP52 nên toàn bộ mã `src/` giữ nguyên đóng băng. Nếu sau này triển khai các đề xuất v3 ở trên, chúng phải nằm trên nhánh mới và đánh giá trên một tập Holdout V4 đóng băng hoàn toàn mới.
+Holdout V3 đã tiêu thụ trong WP52 nên toàn bộ `src/` giữ đóng băng. Mọi cải tiến v3 nếu triển khai về sau bắt buộc phải làm trên nhánh mới và đánh giá trên một tập Holdout V4 mới hoàn toàn.
 
-## Chương 7. Bốn điểm đính chính nhỏ từ kiểm toán độc lập WP55
+## Chương 7. Bốn điểm đính chính nhỏ từ audit độc lập WP55
 
-Kiểm toán viên độc lập WP55 xác nhận 0 lỗi chặn và 0/92 sai lệch ô số liệu trên bảng WP52, đồng thời ghi nhận 4 điểm chi tiết nhỏ về diễn đạt và làm tròn. Các tệp WP52 và WP54 gốc vẫn giữ nguyên để không phá vỡ 1,462 mã kiểm tra `SHA256SUMS`; bốn điểm đính chính được tổng hợp tại đây:
+Audit độc lập WP55 xác nhận 0 blocking defects và 0/92 sai lệch ô số liệu trong bảng WP52, đồng thời ghi nhận 4 điểm nhỏ về diễn đạt và làm tròn. Các file WP52 và WP54 gốc vẫn giữ nguyên để không làm lệch 1,462 `SHA256SUMS`; bốn điểm đính chính được tổng hợp tại đây:
 
 | # | Vị trí gốc | Nội dung đính chính |
 |---:|---|---|
-| 1 | `WP54 §2 mục 2 (dòng 55)` | Con số 9 ca `II >= 2` có `independently_certified_minimum_ii = null` đúng cho từng biến thể đơn lẻ (`10 = 1 + 9`). Tính trên hợp cả 4 biến thể (`11/23` ca duy nhất), có 10 ca `II >= 2` như vậy (thêm `register_pressure_stress-64` do riêng `o6` giải tại `II = 4`). |
-| 2 | `WP52 §2.4 (dòng 141)` | Chú thích `~0.88s` trên `dependent_planted_feasible-128` tương ứng chênh lệch inner với `o6_sb_twin` (`+0.880s`). Chênh lệch inner chính xác của `dir_g_lite_v2` so với `o6` là `+0.898291s` (~`0.90s`, khớp WP54 dòng 44), còn chênh lệch wall là `+0.886384s`. Toàn bộ ô bảng đều chính xác tới 6 chữ số thập phân. |
-| 3 | `WP52 §3.2 (dòng 184-185)` | Danh sách `conflicts`/`decisions` ở Bảng 3.2 giữ thứ tự chạy trộn từ JSON; Bảng 3.3 và Hình 6 đã sắp lại theo đúng thứ tự hạt giống `101..505`. |
-| 4 | `WP54 §1.2 mục 3 (dòng 28)` | Cạnh `(10, 15, d = 1)` là cạnh liên-vòng lặp hướng tiến theo chỉ số (không phải cạnh ngược chỉ số). Chứng minh chu trình âm 6 cạnh (`0 <= -5`, UNSAT tại mọi `II >= 1`) hoàn toàn chính xác, và `mixed_architecture-96` chứa 91 chu trình dạng này. |
+| 1 | `WP54 §2 mục 2 (dòng 55)` | Con số 9 cases `II >= 2` có `independently_certified_minimum_ii = null` đúng cho từng variant đơn lẻ (`10 = 1 + 9`). Tính trên union cả 4 variants (`11/23` unique cases), có 10 cases `II >= 2` như vậy (thêm `register_pressure_stress-64` do riêng `o6` giải tại `II = 4`). |
+| 2 | `WP52 §2.4 (dòng 141)` | Ghi chú `~0.88s` trên `dependent_planted_feasible-128` là chênh lệch inner time so với `o6_sb_twin` (`+0.880s`). Chênh lệch inner time chính xác của `dir_g_lite_v2` so với `o6` là `+0.898291s` (~`0.90s`, khớp WP54 dòng 44), còn chênh lệch wall time là `+0.886384s`. Mọi ô bảng đều chính xác tới 6 chữ số thập phân. |
+| 3 | `WP52 §3.2 (dòng 184-185)` | Danh sách `conflicts`/`decisions` ở Bảng 3.2 giữ thứ tự chạy shuffle từ JSON; Bảng 3.3 và Hình 6 đã sort lại theo thứ tự seed `101..505`. |
+| 4 | `WP54 §1.2 mục 3 (dòng 28)` | Edge `(10, 15, d = 1)` là inter-iteration edge hướng tiến theo index (không phải back-edge theo index). Chứng minh negative cycle 6 cạnh (`0 <= -5`, UNSAT với mọi `II >= 1`) vẫn hoàn toàn chính xác, và `mixed_architecture-96` có 91 cycle dạng này. |
 
-## Chương 8. Khung bài báo đề xuất cho Chặng 6 (phạm vi `M_abstract`)
+## Chương 8. Paper blueprint cho Chặng 6 (scope `M_abstract`)
 
-Nếu bạn chốt bản `gv2` này để chuyển sang viết bài báo trong phạm vi `M_abstract`, bố cục gồm 6 phần chính: (1) bài toán modulo scheduling trên CGRA và các vấn đề đúng đắn/OOM phát hiện khi tái lập SAT-MapIt (Stage 1-5); (2) định nghĩa mô hình `M_abstract` (`A1`), đường chân trời đủ $H^*$ và ranh giới với Physical ISA; (3) công thức nén `O6`, kiến trúc chọn lọc G-Lite v2 (`No-Stab`) và 14 định lý `PROVED` (WP48); (4) giao thức tiền đăng ký WP51, cô lập cgroup v2 `MemoryMax = 8 GiB`, kiểm tra ngẫu nhiên solver WP49 và ranh giới `NOT_COMPARABLE` WP50; (5) kết quả trên tập phát triển (WP41, WP43), tập Holdout V3 (WP52), kết quả âm (`H3`, `H4`, `Aut-SB`, `SB-Stab`, hồi quy `SB-Twin` ở `R = 4`) và độ nhạy `set_phases`; (6) giới hạn phạm vi và hướng phát triển v3 trên Holdout V4.
+Nếu chốt bản `gv2` để viết paper trong scope `M_abstract`, dàn ý gồm 6 phần: (1) bài toán CGRA modulo scheduling và các lỗi đúng đắn/OOM phát hiện khi reproduce SAT-MapIt (Stage 1-5); (2) model `M_abstract` (`A1`), sufficient finite horizon $H^*$ và ranh giới với physical ISA; (3) O6 threshold preservation, G-Lite v2 (`No-Stab`) và 14 định lý `PROVED` (WP48); (4) preregistered protocol WP51, cgroup v2 `MemoryMax = 8 GiB`, solver randomization audit WP49 và ranh giới `NOT_COMPARABLE` WP50; (5) kết quả trên dev set (WP41, WP43), Holdout V3 (WP52), negative results (`H3`, `H4`, `Aut-SB`, `SB-Stab`, hồi quy `SB-Twin` ở `R = 4`) và `set_phases` sensitivity; (6) threats to validity và hướng v3 trên Holdout V4.
 
-| Tuyên bố dự kiến | Mức độ cho phép | Bằng chứng khóa gốc |
+| Claim dự kiến | Mức độ cho phép | Bằng chứng khóa gốc |
 |---|---|---|
-| Nén `O6` loại bỏ lỗi OOM 8 GiB trong `M_abstract` | Được phép | WP43 (0/300 OOM) và WP52 (0/520 OOM, đỉnh `414.22 MiB` / `8,192 MiB`). |
-| G-Lite v2 (`No-Stab`) sound và đã kiểm định đầy đủ trong `M_abstract` | Được phép | WP48 (14/14 `PROVED`), WP46 (333/333 witnesses), WP52 (205/205 witnesses, 0 sai), 79/79 pytest PASS. |
-| G-Lite v2 (`No-Stab`) giảm PAR-2 và giải nhiều ca hơn `o6` trên cả Dev và Holdout V3 | Được phép (kèm trade-off) | WP43 (`55/60`, `3.07s` so với `40/60`, `8.80s`); WP52 (`50/115`, `34.27s` so với `45/115`, `37.54s`), nêu rõ trade-off trên `register_pressure_stress-64` và `II = 128`. |
-| `H3`, `H4`, `Aut-SB` và `SB-Stab` không hiệu quả trên quy mô lớn | Được phép (kết quả âm) | WP39, WP40, WP41 (`1-2/8` cho H3/H4, `6/8` cho Aut-SB), WP43 và WP52 (`nostab >= v2`). |
-| Vượt trội `SAT-MapIt Original` / `MonoMap` trên phần cứng vật lý hoặc chứng nhận minimum-II toàn cục | Không được tuyên bố | Ngoài phạm vi `M_abstract` (`NOT_COMPARABLE`) và `independently_certified_minimum_ii = null` cho `II >= 2`. |
+| Nén `O6` loại bỏ OOM 8 GiB trong `M_abstract` | Được phép | WP43 (0/300 OOM) và WP52 (0/520 OOM, peak `414.22 MiB` / `8,192 MiB`). |
+| G-Lite v2 (`No-Stab`) sound và đã validate đầy đủ trong `M_abstract` | Được phép | WP48 (14/14 `PROVED`), WP46 (333/333 witnesses), WP52 (205/205 witnesses, 0 invalid), 79/79 pytest PASS. |
+| G-Lite v2 (`No-Stab`) giảm PAR-2 và solved nhiều hơn `o6` trên cả Dev và Holdout V3 | Được phép (kèm trade-off) | WP43 (`55/60`, `3.07s` so với `40/60`, `8.80s`); WP52 (`50/115`, `34.27s` so với `45/115`, `37.54s`), nêu rõ trade-off trên `register_pressure_stress-64` và `II = 128`. |
+| `H3`, `H4`, `Aut-SB` và `SB-Stab` không hiệu quả ở quy mô lớn | Được phép (negative results) | WP39, WP40, WP41 (`1-2/8` cho H3/H4, `6/8` cho Aut-SB), WP43 và WP52 (`nostab >= v2`). |
+| Vượt `SAT-MapIt Original` / `MonoMap` trên physical ISA hoặc certified global minimum-II | Không được claim | Ngoài scope `M_abstract` (`NOT_COMPARABLE`) và `independently_certified_minimum_ii = null` cho `II >= 2`. |
 """
 
 
 def render_checklist_md(snap: dict[str, Any]) -> str:
     w52 = snap["wp52"]
-    return f"""# Bảng kiểm nghiệm thu bản G-Lite v2 (`v0.6-glite-v2-rc1`)
+    return f"""# Checklist nghiệm thu bản G-Lite v2 (`v0.6-glite-v2-rc1`)
 
 ## 12 tiêu chí kỹ thuật và khoa học đã xác minh
 
 | # | Tiêu chí | Trạng thái | Bằng chứng |
 |---:|---|---|---|
-| 1 | Đóng băng mã nguồn solver `src/` | [x] ĐẠT | `git diff 6bf3ffa1e..HEAD -- src/` trả về 0 dòng thay đổi. |
-| 2 | Toàn vẹn dữ liệu phát triển WP38-WP45 (WP46) | [x] ĐẠT | `audit_wp46_evidence.py`: 2,741/2,741 SHA-256 khớp, 333/333 witnesses hợp lệ. |
-| 3 | Chứng minh lý thuyết G-Lite v2 (WP47-WP48) | [x] ĐẠT | 14/14 thành phần `PROVED` trong `M_abstract`, 0 phản ví dụ. |
-| 4 | Trung thực ngẫu nhiên bộ giải (WP49) | [x] ĐẠT | 0/8 backend nhận `configure` seed; `solver_seed_applied = false` trên 460/460 nhánh chính. |
-| 5 | Ranh giới đối chiếu prior art (WP50) | [x] ĐẠT | `SAT-MapIt Original` gắn nhãn `NOT_COMPARABLE`; số liệu bài báo tách khỏi JSON thực nghiệm. |
-| 6 | Giao thức tiền đăng ký Holdout (WP51 + WP53) | [x] ĐẠT | Khóa 23 ca V3 (`holdout_sha256: {w52["holdout_sha256"][:16]}...`), 118/118 `SHA256SUMS` WP48-WP53 OK. |
-| 7 | Thực thi Holdout V3 trên Linux VM `cgra` (WP52) | [x] ĐẠT | 460/460 nhánh chính và 60/60 nhánh `set_phases` (520/520 `cgroup_isolated = true`, `MemoryMax = 8 GiB`, 0 OOM). |
-| 8 | Tắt máy GCP VM `cgra` | [x] ĐẠT | `VM_SHUTDOWN_REPORT_WP52.md` xác nhận `gcloud` trạng thái `TERMINATED` (uptime 2h 39m 58s). |
-| 9 | Tái kiểm định kép 100% witness WP52 | [x] ĐẠT | `verify_wp52_evidence.py` (0 import `src.*`): 205/205 hợp lệ, 0 sai, 0 lỗi. |
-| 10 | Phân tích lỗ hổng và lộ trình v3 tách biệt (WP54) | [x] ĐẠT | Tách khỏi WP52, giữ `src/` bất biến, yêu cầu dùng Holdout V4 mới nếu tối ưu thêm. |
-| 11 | Kiểm toán độc lập hậu-Holdout (WP55) | [x] ĐẠT | Phán quyết `APPROVED_POST_HOLDOUT_EVIDENCE` / `READY_FOR_PAPER_DRAFTING_M_ABSTRACT_SCOPE`; 1,462/1,462 `SHA256SUMS` WP52-WP55 OK. |
-| 12 | Nhất quán gói hồ sơ nghiệm thu | [x] ĐẠT | 6/6 SVG hợp lệ, tích hợp đủ 4 điểm đính chính WP55, 79/79 pytest PASS và 11/11 `SHA256SUMS` gói nghiệm thu OK. |
+| 1 | Đóng băng source `src/` | [x] PASS | `git diff 6bf3ffa1e..HEAD -- src/` trả về 0 dòng thay đổi. |
+| 2 | Toàn vẹn dữ liệu dev WP38-WP45 (WP46) | [x] PASS | `audit_wp46_evidence.py`: 2,741/2,741 SHA-256 khớp, 333/333 witnesses valid. |
+| 3 | Proof audit G-Lite v2 (WP47-WP48) | [x] PASS | 14/14 thành phần `PROVED` trong `M_abstract`, 0 counterexamples. |
+| 4 | Trung thực solver randomization (WP49) | [x] PASS | 0/8 backend nhận `configure` seed; `solver_seed_applied = false` trên 460/460 primary trials. |
+| 5 | Ranh giới đối chiếu prior art (WP50) | [x] PASS | `SAT-MapIt Original` gắn nhãn `NOT_COMPARABLE`; paper numbers tách khỏi pilot JSON. |
+| 6 | Preregistration Holdout (WP51 + WP53) | [x] PASS | Khóa 23 V3 cases (`holdout_sha256: {w52["holdout_sha256"][:16]}...`), 118/118 `SHA256SUMS` WP48-WP53 OK. |
+| 7 | Chạy Holdout V3 trên Linux VM `cgra` (WP52) | [x] PASS | 460/460 primary và 60/60 `set_phases` (520/520 `cgroup_isolated = true`, `MemoryMax = 8 GiB`, 0 OOM). |
+| 8 | Tắt GCP VM `cgra` | [x] PASS | `VM_SHUTDOWN_REPORT_WP52.md` xác nhận `gcloud` status `TERMINATED` (uptime 2h 39m 58s). |
+| 9 | Re-validate độc lập 100% witness WP52 | [x] PASS | `verify_wp52_evidence.py` (0 import `src.*`): 205/205 valid, 0 invalid, 0 errors. |
+| 10 | Gap analysis và roadmap v3 tách biệt (WP54) | [x] PASS | Tách khỏi WP52, giữ `src/` bất biến, yêu cầu Holdout V4 mới nếu tối ưu thêm. |
+| 11 | Audit độc lập hậu-Holdout (WP55) | [x] PASS | Verdict `APPROVED_POST_HOLDOUT_EVIDENCE` / `READY_FOR_PAPER_DRAFTING_M_ABSTRACT_SCOPE`; 1,462/1,462 `SHA256SUMS` WP52-WP55 OK. |
+| 12 | Nhất quán gói nghiệm thu | [x] PASS | 6/6 SVG valid, tích hợp đủ 4 điểm đính chính WP55, 79/79 pytest PASS và 11/11 `SHA256SUMS` gói nghiệm thu OK. |
 
-## Phần xác nhận của Chủ nhiệm Nghiên cứu
+## Phần xác nhận của Principal Investigator
 
-- [ ] Phê duyệt nghiệm thu bản G-Lite v2 (`v0.6-glite-v2-rc1`) với cấu hình chuẩn `dir_g_lite_v2_nostab`.
+- [ ] Duyệt nghiệm thu bản G-Lite v2 (`v0.6-glite-v2-rc1`) với canonical variant `dir_g_lite_v2_nostab`.
 - [ ] Merge `release/glite-v2-acceptance` về `main`, cập nhật `README.md` và `docs/research_roadmap.md`, gắn tag chính thức `v0.6-glite-v2`.
-- [ ] Chọn bước tiếp theo sau nghiệm thu: chuyển sang Chặng 6 (viết bài báo trong phạm vi `M_abstract`) hoặc mở nhánh nghiên cứu mới cho vòng tối ưu v3 kèm bộ Holdout V4.
+- [ ] Chọn bước tiếp theo: sang Chặng 6 (viết paper trong scope `M_abstract`) hoặc mở nhánh mới cho vòng tối ưu v3 kèm Holdout V4.
 """
 
 
 # ---------------------------------------------------------------------------
-# STANDALONE INTERACTIVE HTML GENERATOR (Clean, direct prose, mobile friendly)
+# STANDALONE INTERACTIVE HTML GENERATOR
 # ---------------------------------------------------------------------------
 
 def render_interactive_html(snap: dict[str, Any], svgs: dict[str, str]) -> str:
@@ -1092,9 +1092,9 @@ def render_interactive_html(snap: dict[str, Any], svgs: dict[str, str]) -> str:
         if vname == "dir_g_lite_v2_nostab":
             badge = '<span class="badge badge-green">Chuẩn</span>'
         elif vname in ("o6_h3_quotient", "o6_h4a", "o6_h4b", "o6_h4ab"):
-            badge = '<span class="badge badge-red">Kết quả âm</span>'
+            badge = '<span class="badge badge-red">Negative</span>'
         elif vname == "o6":
-            badge = '<span class="badge badge-slate">Nền tảng</span>'
+            badge = '<span class="badge badge-slate">Baseline</span>'
         wp41_html_rows.append(
             f"<tr><td><code>{_esc(vname)}</code> {badge}</td>"
             f"<td class='num'>{st['solved_count']}/{st['total']}</td>"
@@ -1130,7 +1130,7 @@ def render_interactive_html(snap: dict[str, Any], svgs: dict[str, str]) -> str:
     wp52_ov_rows = []
     for label, gdict in (
         ("Toàn bộ Holdout (N=23)", ov),
-        ("18 ca mới hoàn toàn", fr),
+        ("18 fresh cases", fr),
         ("5 ca lịch sử 16/12", hi),
     ):
         for v in PRIMARY_VARIANTS:
@@ -1138,7 +1138,7 @@ def render_interactive_html(snap: dict[str, Any], svgs: dict[str, str]) -> str:
             hl = " class='row-highlight'" if (v == "dir_g_lite_v2_nostab" and "N=23" in label) else ""
             wp52_ov_rows.append(
                 f"<tr{hl}><td>{_esc(label)}</td><td><code>{_esc(v)}</code></td>"
-                f"<td class='num'><strong>{st['solved_count']}/{st['total_trials']}</strong> ({st['unique_cases_solved']} ca)</td>"
+                f"<td class='num'><strong>{st['solved_count']}/{st['total_trials']}</strong> ({st['unique_cases_solved']} cases)</td>"
                 f"<td class='num'><strong>{st['par2_mean_s']:.4f}s</strong></td>"
                 f"<td class='num'>{_fmt(st['median_inner_s'], 4, 's')}</td>"
                 f"<td class='num'>{st['median_cgroup_mib']:.1f} / {st['max_cgroup_mib']:.1f} MiB</td></tr>"
@@ -1409,94 +1409,94 @@ def render_interactive_html(snap: dict[str, Any], svgs: dict[str, str]) -> str:
 <div class="layout">
   <aside class="toc">
     <h3>Mục lục</h3>
-    <a href="#concepts">0. Bài toán và các thuật ngữ</a>
+    <a href="#concepts">0. Bài toán và thuật ngữ</a>
     <a href="#story">1. Tiến trình Stage 1 đến Stage 6</a>
-    <a href="#algorithm">2. Cơ chế của G-Lite v2</a>
-    <a href="#experiments">3. Kết quả thực nghiệm WP41-WP52</a>
-    <a href="#holdout-cases">4. Chi tiết 23 ca Holdout V3</a>
-    <a href="#gaps">5. Lỗ hổng và hướng tối ưu v3</a>
-    <a href="#errata">6. Đính chính 4 điểm từ WP55</a>
-    <a href="#paper">7. Khung bài báo và nghiệm thu</a>
+    <a href="#algorithm">2. Cơ chế G-Lite v2</a>
+    <a href="#experiments">3. Kết quả WP41-WP52</a>
+    <a href="#holdout-cases">4. Chi tiết 23 Holdout cases</a>
+    <a href="#gaps">5. Lỗ hổng và hướng v3</a>
+    <a href="#errata">6. Đính chính WP55</a>
+    <a href="#paper">7. Paper blueprint và nghiệm thu</a>
   </aside>
 
   <main>
     <div class="hero">
       <div class="eyebrow">v0.6-glite-v2-rc1 | APPROVED_POST_HOLDOUT_EVIDENCE</div>
-      <h1>Hồ sơ nghiệm thu thuật toán ánh xạ CGRA G-Lite v2 (<code>dir_g_lite_v2_nostab</code>)</h1>
-      <p>Tổng hợp toàn bộ thiết kế thuật toán, chứng minh lý thuyết (WP48), thực nghiệm phát triển (WP41, WP43), đánh giá ngoài mẫu trên tập Holdout V3 đóng băng (WP52) và chẩn đoán lỗ hổng hậu-holdout (WP54). Mã nguồn <code>src/</code> giữ nguyên tại <code>6bf3ffa1e</code>.</p>
+      <h1>Hồ sơ nghiệm thu thuật toán mapping CGRA G-Lite v2 (<code>dir_g_lite_v2_nostab</code>)</h1>
+      <p>Tổng hợp thiết kế thuật toán, proof audit (WP48), benchmark trên dev set (WP41, WP43), đánh giá trên Frozen Holdout V3 (WP52) và gap analysis hậu-holdout (WP54). Source <code>src/</code> đóng băng tại <code>6bf3ffa1e</code>.</p>
     </div>
 
     <div class="kpi-grid">
       <div class="kpi good">
-        <div class="label">Chứng minh lý thuyết (WP48)</div>
+        <div class="label">Proof audit (WP48)</div>
         <div class="value">14 / 14 PROVED</div>
-        <div class="sub">Kiểm toán độc lập trong mô hình M_abstract</div>
+        <div class="sub">Audit độc lập trong model M_abstract</div>
       </div>
       <div class="kpi good">
-        <div class="label">Holdout V3 đóng băng (WP52)</div>
+        <div class="label">Frozen Holdout V3 (WP52)</div>
         <div class="value">{ov["dir_g_lite_v2_nostab"]["solved_count"]}/115 ({ov["dir_g_lite_v2_nostab"]["unique_cases_solved"]}/23)</div>
         <div class="sub">Mean PAR-2 {ov["dir_g_lite_v2_nostab"]["par2_mean_s"]:.2f}s (o6: {ov["o6"]["par2_mean_s"]:.2f}s)</div>
       </div>
       <div class="kpi good">
-        <div class="label">Kiểm định độc lập (WP55)</div>
+        <div class="label">Dual validation (WP55)</div>
         <div class="value">205 / 205 PASS</div>
-        <div class="sub">0 nghiệm sai, 0 OOM, 0 RA_TIMEOUT</div>
+        <div class="sub">0 invalid witness, 0 OOM, 0 RA_TIMEOUT</div>
       </div>
       <div class="kpi">
-        <div class="label">Đỉnh RAM cgroup v2</div>
+        <div class="label">Peak RAM cgroup v2</div>
         <div class="value">{w52["primary_global_cgroup_max_mib"]:.1f} MiB</div>
-        <div class="sub">{100*w52["primary_global_cgroup_max_mib"]/8192:.1f}% trần 8,192 MiB (520/520 cô lập)</div>
+        <div class="sub">{100*w52["primary_global_cgroup_max_mib"]/8192:.1f}% limit 8,192 MiB (520/520 isolated)</div>
       </div>
     </div>
 
     <section class="card" id="concepts">
-      <h2>0. Bài toán đang giải và các thuật ngữ cần biết</h2>
-      <p>Khi biên dịch một vòng lặp phần mềm xuống kiến trúc <strong>CGRA</strong> (mảng gồm nhiều phần tử xử lý nhỏ gọi là <strong>PE</strong> nối với nhau theo lưới Mesh, Torus hoặc King, mỗi PE có <code>R</code> thanh ghi cục bộ), thân vòng lặp được biểu diễn dưới dạng đồ thị luồng dữ liệu (<strong>DFG</strong>). Mỗi nút là một phép toán, còn mỗi cạnh có hướng biểu diễn phụ thuộc dữ liệu cùng khoảng cách lặp <code>d</code> (<code>d = 0</code> dùng trong cùng lượt lặp, <code>d &gt;= 1</code> dùng ở lượt lặp sau).</p>
-      <p>Mục tiêu của bài toán lập lịch tuần hoàn (<em>modulo scheduling</em>) là gán cho mỗi phép toán một PE và một chu kỳ thực thi sao cho các lượt lặp liên tiếp chạy gối đầu mà không đụng tài nguyên hay ghi đè dữ liệu. Khoảng cách tính bằng số chu kỳ giữa hai lượt lặp liên tiếp gọi là <strong>khoảng khởi tạo (<code>II</code>)</strong>. Giá trị <code>II</code> càng nhỏ thì mạch xử lý càng nhanh.</p>
+      <h2>0. Bài toán đang giải và các thuật ngữ chính</h2>
+      <p>Khi compile một vòng lặp xuống kiến trúc <strong>CGRA</strong> (mảng gồm nhiều <strong>PE</strong> nối theo topology Mesh, Torus hoặc King, mỗi PE có <code>R</code> local registers), thân vòng lặp được biểu diễn thành một <strong>DFG</strong> (Data Flow Graph). Mỗi node là một operation, còn mỗi directed edge biểu diễn phụ thuộc dữ liệu kèm iteration distance <code>d</code> (<code>d = 0</code> dùng trong cùng iteration, <code>d &gt;= 1</code> dùng ở iteration sau).</p>
+      <p>Mục tiêu của <strong>modulo scheduling</strong> là gán cho mỗi operation một PE và một clock cycle sao cho các iteration liên tiếp chạy gối đầu mà không xung đột tài nguyên hay ghi đè dữ liệu. Khoảng cách tính bằng số cycle giữa hai iteration liên tiếp gọi là <strong><code>II</code> (Initiation Interval)</strong>. <code>II</code> càng nhỏ thì throughput của mạch càng cao.</p>
       <div class="glossary-grid">
-        <div class="gcard"><div class="term">Mã hóa SAT / CNF (Glucose3)</div><div class="desc">Dịch toàn bộ ràng buộc vị trí, kết nối và bảo toàn dữ liệu thành các mệnh đề logic Đúng/Sai rồi giao bộ giải SAT tìm một lịch hợp lệ tại từng mức <code>II</code>.</div></div>
-        <div class="gcard"><div class="term">Nén bảo toàn O6</div><div class="desc">Thay cách kiểm tra từng cặp vị trí (gây bùng nổ mệnh đề và tràn 8 GiB RAM ở Stage 4) bằng điều kiện theo ngưỡng thời gian ghi đè sớm nhất trên cùng PE, giữ tương đương logic.</div></div>
-        <div class="gcard"><div class="term">Nhánh pure-star</div><div class="desc">Khi một nút trung tâm truyền dữ liệu trực tiếp tới nhiều nút lá độc lập (không có cạnh giữa các nút lá), thuật toán xếp lịch trực tiếp bằng công thức toán học thay vì gọi SAT.</div></div>
-        <div class="gcard"><div class="term">Cận dưới fanout (v2)</div><div class="desc">Dùng ghép cặp hai phía để kiểm tra các PE kề có đủ khe thời gian trống cho toàn bộ nút đích hay không. Nếu thiếu chỗ, thuật toán bỏ qua mức <code>II</code> đó mà không dựng CNF.</div></div>
-        <div class="gcard"><div class="term">Phá đối xứng SB-Twin</div><div class="desc">Các nút có tập cạnh vào/ra giống hệt nhau (structural twins) được áp thứ tự tăng dần để bộ giải không lặp lại các hoán vị tương đương nhau.</div></div>
-        <div class="gcard"><div class="term">Holdout V3, PAR-2 và cgroup v2</div><div class="desc">Holdout V3 là 23 đồ thị tách riêng chỉ chạy 1 lần sau khi khóa code. PAR-2 tính thời gian thật nếu giải được và phạt 2 lần giới hạn thời gian (60s) nếu hết giờ 30s. cgroup v2 cô lập RAM riêng cho từng lượt chạy dưới trần 8 GiB.</div></div>
+        <div class="gcard"><div class="term">SAT / CNF (Glucose3)</div><div class="desc">Dịch toàn bộ ràng buộc placement, connectivity và data preservation thành các mệnh đề CNF rồi giao SAT solver tìm lịch hợp lệ tại từng mức <code>II</code>.</div></div>
+        <div class="gcard"><div class="term">O6 threshold preservation</div><div class="desc">Thay cách kiểm tra từng cặp placement (gây bùng nổ CNF và OOM 8 GiB ở Stage 4) bằng điều kiện theo ngưỡng overwrite sớm nhất trên cùng PE, giữ tương đương logic.</div></div>
+        <div class="gcard"><div class="term">Pure-star fast path</div><div class="desc">Khi 1 hub truyền dữ liệu trực tiếp tới nhiều nút lá độc lập (không có edge giữa các nút lá), thuật toán xếp lịch trực tiếp bằng công thức tối ưu mà không cần gọi SAT.</div></div>
+        <div class="gcard"><div class="term">Fanout lower bound (v2)</div><div class="desc">Dùng bipartite matching kiểm tra các neighbor PEs có đủ slot trống cho toàn bộ consumer hay không. Nếu thiếu chỗ, thuật toán skip mức <code>II</code> đó mà không dựng CNF.</div></div>
+        <div class="gcard"><div class="term">SB-Twin symmetry breaking</div><div class="desc">Các node có tập cạnh vào/ra giống hệt nhau (structural twins) được áp thứ tự tăng dần để solver không lặp lại các hoán vị tương đương nhau.</div></div>
+        <div class="gcard"><div class="term">Holdout V3, PAR-2 và cgroup v2</div><div class="desc">Holdout V3 là 23 cases tách riêng chỉ chạy 1 lần sau khi freeze code. PAR-2 lấy wall time thật nếu solved và phạt 2x timeout (60s) nếu timeout 30s. cgroup v2 cô lập RAM từng trial dưới limit 8 GiB.</div></div>
       </div>
     </section>
 
     <section class="card" id="story">
       <h2>1. Tiến trình nghiên cứu từ Stage 1 đến Stage 6</h2>
-      <p>Công trình xuất phát từ việc tái lập bài báo <em>SAT-MapIt</em> (DATE 2023 và JETC 2024) theo lộ trình kiểm chứng đúng đắn trước khi tối ưu hiệu năng:</p>
+      <p>Công trình xuất phát từ việc reproduce bài báo <em>SAT-MapIt</em> (DATE 2023 và JETC 2024), kiểm chứng correctness trước rồi mới tối ưu hiệu năng:</p>
       <ol>
-        <li><strong>Stage 1 đến Stage 4 (APPROVED):</strong> Kiểm định 18 phương trình trong bài báo (đính chính 10 phương trình), chứng minh đường chân trời hữu hạn đủ <em>H</em><sup>*</sup>, chuẩn hóa cấp phát thanh ghi trong <code>M_abstract</code> và phát hiện các lỗi thực tế trong mã Official (lỗi bảo toàn back-edge, KMS thiếu nghiệm và lỗi phụ thuộc thứ tự nút ở <code>getStartingII()</code>).</li>
-        <li><strong>Stage 5 (APPROVED):</strong> Chạy đối chứng 145 lượt trên VM <code>cgra</code> với Official và Lite, làm rõ sự khác biệt mô hình vật lý (<code>H-01</code>: lệnh rẽ nhánh <code>beq</code> tại chu kỳ cuối <code>II - 1</code>) và xác định giới hạn lớn nhất của Stage 4 là tràn 8 GiB RAM (OOM).</li>
-        <li><strong>Stage 6 / WP01 đến WP55 (APPROVED_POST_HOLDOUT_EVIDENCE):</strong> Nén <code>O6</code> gỡ sạch OOM, xây dựng G-Lite v2, loại bỏ các nhánh không hiệu quả (<code>H3</code>, <code>H4</code>, <code>Aut-SB</code>, <code>SB-Stab</code>), chứng minh lý thuyết <code>14/14 PROVED</code> (WP48) và chạy đánh giá ngoài mẫu 520 trials trên VM <code>cgra</code> (WP52).</li>
+        <li><strong>Stage 1 đến Stage 4 (APPROVED):</strong> Audit 18 phương trình trong paper (đính chính 10 phương trình), chứng minh sufficient finite horizon <em>H</em><sup>*</sup>, chuẩn hóa register allocation trong <code>M_abstract</code> và phát hiện các bug thực tế trong mã Official (back-edge preservation, KMS thiếu nghiệm và bug phụ thuộc thứ tự node ở <code>getStartingII()</code>).</li>
+        <li><strong>Stage 5 (APPROVED):</strong> Benchmark đối chứng 145 trials trên VM <code>cgra</code> với Official và Lite, làm rõ khác biệt physical contract (<code>H-01</code>: ép branch <code>beq</code> ở cycle cuối <code>II - 1</code>) và xác định bottleneck lớn nhất của Stage 4 là OOM 8 GiB.</li>
+        <li><strong>Stage 6 / WP01 đến WP55 (APPROVED_POST_HOLDOUT_EVIDENCE):</strong> Nén <code>O6</code> gỡ sạch OOM, xây dựng G-Lite v2, loại các nhánh kém hiệu quả (<code>H3</code>, <code>H4</code>, <code>Aut-SB</code>, <code>SB-Stab</code>), proof audit <code>14/14 PROVED</code> (WP48) và chạy 520 holdout trials trên VM <code>cgra</code> (WP52).</li>
       </ol>
       <div class="callout-warn">
-        <strong>Phạm vi mô hình:</strong> Toàn bộ chứng minh và thực nghiệm áp dụng cho mô hình trừu tượng <code>M_abstract</code> (hợp đồng <code>A1</code>: độ trễ 1 chu kỳ, kết nối trực tiếp, <code>R</code> thanh ghi cục bộ trên mỗi PE), chưa bao gồm sinh hợp ngữ vật lý, gán opcode, cố định nhánh <code>beq</code> ở <code>II - 1</code> hay định tuyến nhiều chặng. Do đó <code>SAT-MapIt Original</code> được đánh dấu <code>NOT_COMPARABLE</code>. Ngoại trừ <code>resource_saturation-16</code> (<code>II = 1</code>), các ca giải được khác báo cáo theo <code>verified_feasible_ii</code> với <code>independently_certified_minimum_ii = null</code>.
+        <strong>Model scope:</strong> Toàn bộ chứng minh và benchmark áp dụng cho model trừu tượng <code>M_abstract</code> (contract <code>A1</code>: unit latency, direct links, <code>R</code> local registers mỗi PE), chưa gồm opcode, ép branch <code>beq</code> ở <code>II - 1</code>, sinh assembly hay multi-hop routing. Vì vậy <code>SAT-MapIt Original</code> được đánh dấu <code>NOT_COMPARABLE</code>. Ngoại trừ <code>resource_saturation-16</code> (<code>II = 1</code>), các solved cases khác báo cáo theo <code>verified_feasible_ii</code> với <code>independently_certified_minimum_ii = null</code>.
       </div>
     </section>
 
     <section class="card" id="algorithm">
       <h2>2. Cơ chế của G-Lite v2 và lý do chọn <code>dir_g_lite_v2_nostab</code></h2>
-      <p>Cấu hình chuẩn <code>dir_g_lite_v2_nostab</code> kết hợp nhánh xếp trực tiếp <code>pure-star</code>, cận dưới <code>certified_fanout_lower_bound_v2</code> và bộ giải SAT nén <code>O6 + SB-Twin</code>. Cơ chế phụ <code>SB-Stab</code> (cắt theo quỹ đạo hàng xóm của nút neo) được tắt đi vì qua cả WP41, WP43 và WP52 nó không giải thêm được ca nào mà chỉ cộng thêm độ trễ.</p>
+      <p>Canonical variant <code>dir_g_lite_v2_nostab</code> kết hợp direct pure-star construction, <code>certified_fanout_lower_bound_v2</code> và <code>O6 + SB-Twin</code>. Cơ chế phụ <code>SB-Stab</code> (pruning theo stabilizer orbits của anchor PE) được tắt đi vì qua cả WP41, WP43 và WP52 nó không giải thêm case nào mà chỉ cộng thêm overhead.</p>
       <div class="figure-wrap">{svgs["fig1"]}</div>
     </section>
 
     <section class="card" id="experiments">
       <h2>3. Kết quả thực nghiệm (WP41, WP43, WP50 và WP52)</h2>
       <div class="tabs">
-        <button class="tab-btn active" onclick="showTab('tab-wp52', this)">WP52 Holdout chính (460 trials)</button>
+        <button class="tab-btn active" onclick="showTab('tab-wp52', this)">WP52 Holdout primary (460 trials)</button>
         <button class="tab-btn" onclick="showTab('tab-wp52sp', this)">WP52 set_phases (60 trials)</button>
-        <button class="tab-btn" onclick="showTab('tab-wp43', this)">WP43 Linux Dev (300 trials)</button>
-        <button class="tab-btn" onclick="showTab('tab-wp41', this)">WP41 Ablation (13 biến thể)</button>
-        <button class="tab-btn" onclick="showTab('tab-wp50', this)">WP50 Pilot 7 DFG tác giả</button>
+        <button class="tab-btn" onclick="showTab('tab-wp43', this)">WP43 Linux dev (300 trials)</button>
+        <button class="tab-btn" onclick="showTab('tab-wp41', this)">WP41 Ablation (13 variants)</button>
+        <button class="tab-btn" onclick="showTab('tab-wp50', this)">WP50 Pilot 7 author DFGs</button>
       </div>
 
       <div id="tab-wp52" class="tab-panel active">
         <div class="figure-wrap">{svgs["fig3"]}</div>
         <div class="table-wrap">
           <table>
-            <thead><tr><th>Phân tầng</th><th>Biến thể</th><th class="num">Giải được</th><th class="num">Mean PAR-2</th><th class="num">Trung vị nội</th><th class="num">RAM cgroup (Med / Max)</th></tr></thead>
+            <thead><tr><th>Phân tầng</th><th>Variant</th><th class="num">Solved</th><th class="num">Mean PAR-2</th><th class="num">Median inner</th><th class="num">cgroup RAM (Med / Max)</th></tr></thead>
             <tbody>{"".join(wp52_ov_rows)}</tbody>
           </table>
         </div>
@@ -1504,21 +1504,21 @@ def render_interactive_html(snap: dict[str, Any], svgs: dict[str, str]) -> str:
       </div>
 
       <div id="tab-wp52sp" class="tab-panel">
-        <p>Thí nghiệm đo độ nhạy quỹ đạo tìm kiếm bằng <code>Solver.set_phases</code> (5 seed <code>101..505</code>) trên 6 ca khó đã khóa trước, tách riêng khỏi bảng PAR-2 nhánh chính (<code>solver_seed_applied = true</code> trên 60/60 trials).</p>
+        <p>Thí nghiệm đo độ nhạy search trajectory bằng <code>Solver.set_phases</code> (5 seeds <code>101..505</code>) trên 6 hard cases đã khóa trước, tách riêng khỏi bảng PAR-2 nhánh chính (<code>solver_seed_applied = true</code> trên 60/60 trials).</p>
         <div class="figure-wrap">{svgs["fig6"]}</div>
         <div class="table-wrap">
           <table>
-            <thead><tr><th>Biến thể</th><th class="num">Seed</th><th class="num">II hợp lệ</th><th class="num">Thời gian (wall)</th><th class="num">Xung đột</th><th class="num">Quyết định</th><th>Model Prefix</th></tr></thead>
+            <thead><tr><th>Variant</th><th class="num">Seed</th><th class="num">Valid II</th><th class="num">Wall time</th><th class="num">Conflicts</th><th class="num">Decisions</th><th>Model Prefix</th></tr></thead>
             <tbody>{"".join(sp_html_rows)}</tbody>
           </table>
         </div>
       </div>
 
       <div id="tab-wp43" class="tab-panel">
-        <p>Đợt chạy phát triển trên GCP VM <code>cgra</code> (12 bài tập, 5 biến thể, 5 lặp = 300 trials, giới hạn 12s, cgroup v2 cô lập từng trial).</p>
+        <p>Linux dev campaign trên GCP VM <code>cgra</code> (12 cases, 5 variants, 5 reps = 300 trials, timeout 12s, cgroup v2 isolated từng trial).</p>
         <div class="table-wrap">
           <table>
-            <thead><tr><th>Biến thể</th><th class="num">Giải được</th><th class="num">Mean PAR-2</th><th class="num">Trung vị nội</th><th class="num">Trung vị RAM cgroup</th></tr></thead>
+            <thead><tr><th>Variant</th><th class="num">Solved</th><th class="num">Mean PAR-2</th><th class="num">Median inner</th><th class="num">Median cgroup RAM</th></tr></thead>
             <tbody>{"".join(wp43_html_rows)}</tbody>
           </table>
         </div>
@@ -1526,20 +1526,20 @@ def render_interactive_html(snap: dict[str, Any], svgs: dict[str, str]) -> str:
       </div>
 
       <div id="tab-wp41" class="tab-panel">
-        <p>Sàng lọc 13 biến thể trên 8 bài tập phát triển (104 trials, giới hạn 8s). Nhóm mã hóa thương số <code>H3</code>/<code>H4</code> chỉ giải 1 đến 2 trên 8 ca do bùng nổ cắt lười (lazy C3 cuts), còn <code>o6_aut_sb</code> giải 6/8.</p>
+        <p>Ablation 13 variants trên 8 dev cases (104 trials, timeout 8s). Nhóm quotient encoding <code>H3</code>/<code>H4</code> chỉ giải 1 đến 2 trên 8 cases do bùng nổ lazy C3 cuts, còn <code>o6_aut_sb</code> giải 6/8.</p>
         <div class="table-wrap">
           <table>
-            <thead><tr><th>Biến thể</th><th class="num">Giải được</th><th class="num">Mean PAR-2</th><th class="num">Trung vị nội</th></tr></thead>
+            <thead><tr><th>Variant</th><th class="num">Solved</th><th class="num">Mean PAR-2</th><th class="num">Median inner</th></tr></thead>
             <tbody>{"".join(wp41_html_rows)}</tbody>
           </table>
         </div>
       </div>
 
       <div id="tab-wp50" class="tab-panel">
-        <p>Pilot 35 trials trên 7 DFG của tác giả bài báo gốc (4x4 Torus, R = 10). Mọi lượt chạy <code>SAT-MapIt Original</code> được đánh dấu <code>NOT_COMPARABLE</code> do khác hợp đồng vật lý.</p>
+        <p>Pilot 35 trials trên 7 author DFGs (4x4 Torus, R = 10). Mọi lượt chạy <code>SAT-MapIt Original</code> được đánh dấu <code>NOT_COMPARABLE</code> do khác hardware contract.</p>
         <div class="table-wrap">
           <table>
-            <thead><tr><th>DFG tác giả</th><th class="num">o6</th><th class="num">o6_sb_twin</th><th class="num">dir_g_lite_v2</th><th class="num">dir_g_lite_v2_nostab</th><th class="num">SAT-MapIt Original</th></tr></thead>
+            <thead><tr><th>Author DFG</th><th class="num">o6</th><th class="num">o6_sb_twin</th><th class="num">dir_g_lite_v2</th><th class="num">dir_g_lite_v2_nostab</th><th class="num">SAT-MapIt Original</th></tr></thead>
             <tbody>{"".join(wp50_html_rows)}</tbody>
           </table>
         </div>
@@ -1547,27 +1547,27 @@ def render_interactive_html(snap: dict[str, Any], svgs: dict[str, str]) -> str:
     </section>
 
     <section class="card" id="holdout-cases">
-      <h2>4. Chi tiết 23 ca Holdout V3 (WP52)</h2>
+      <h2>4. Chi tiết 23 Holdout V3 cases (WP52)</h2>
       <div class="filters">
-        <select id="f-family" onchange="renderCases()"><option value="ALL">Tất cả 10 họ cấu trúc</option>{families_options}</select>
+        <select id="f-family" onchange="renderCases()"><option value="ALL">Tất cả 10 families</option>{families_options}</select>
         <select id="f-split" onchange="renderCases()">
-          <option value="ALL">Tất cả 23 ca</option>
-          <option value="FRESH">18 ca mới hoàn toàn</option>
+          <option value="ALL">Tất cả 23 cases</option>
+          <option value="FRESH">18 fresh cases</option>
           <option value="HIST">5 ca lịch sử 16/12</option>
         </select>
         <select id="f-outcome" onchange="renderCases()">
           <option value="ALL">Mọi kết quả</option>
-          <option value="SOLVED_ANY">Ít nhất 1 thuật toán giải được (11 ca)</option>
-          <option value="DIFF">Khác kết quả giữa o6 và G-Lite v2 (3 ca)</option>
-          <option value="TIMEOUT_ALL">Cả 4 đều TIMEOUT (8 ca)</option>
-          <option value="UNSAT_LIMIT">SEARCH_LIMIT / UNSAT cấu trúc (4 ca)</option>
+          <option value="SOLVED_ANY">Ít nhất 1 variant solved (11 cases)</option>
+          <option value="DIFF">Khác kết quả giữa o6 và G-Lite v2 (3 cases)</option>
+          <option value="TIMEOUT_ALL">Cả 4 đều TIMEOUT (8 cases)</option>
+          <option value="UNSAT_LIMIT">SEARCH_LIMIT / structural UNSAT (4 cases)</option>
         </select>
-        <input id="f-search" type="text" placeholder="Tìm tên ca..." oninput="renderCases()" />
+        <input id="f-search" type="text" placeholder="Tìm case ID..." oninput="renderCases()" />
         <span id="f-count" style="font-size:13px;color:#475569;font-weight:600;"></span>
       </div>
       <div class="table-wrap">
         <table>
-          <thead><tr><th>Ca Holdout</th><th>Nút/Cạnh</th><th>Kiến trúc</th><th>Phân tầng</th><th>o6</th><th>o6_sb_twin</th><th>dir_g_lite_v2</th><th>dir_g_lite_v2_nostab</th></tr></thead>
+          <thead><tr><th>Case ID</th><th>Nodes/Edges</th><th>Topology</th><th>Split</th><th>o6</th><th>o6_sb_twin</th><th>dir_g_lite_v2</th><th>dir_g_lite_v2_nostab</th></tr></thead>
           <tbody id="cases-tbody"></tbody>
         </table>
       </div>
@@ -1576,52 +1576,52 @@ def render_interactive_html(snap: dict[str, Any], svgs: dict[str, str]) -> str:
     <section class="card" id="gaps">
       <h2>5. Lỗ hổng thực nghiệm và các hướng tối ưu v3 (WP51 và WP54)</h2>
       <div class="note-box">
-        <strong>Nguyên nhân <code>SB-Twin</code> thua <code>o6</code> trên <code>register_pressure_stress-64</code>:</strong> Khi đồ thị có đồng thời 8 đến 16 nhóm twin nhỏ cỡ 4 trong điều kiện chỉ có 4 thanh ghi cục bộ mỗi PE (<code>R = 4</code>), các ràng buộc thứ tự bậc thang trên toàn bộ nhóm làm thu hẹp bậc tự do chọn hoán vị tương thích với cả kết nối C3 và cấp phát thanh ghi. Trên <code>register_pressure_stress-64</code>, <code>o6</code> giải được 5/5 lần ở <code>II = 4</code> trong 14.7 giây, còn ba biến thể bật <code>SB-Twin</code> hết giờ 30 giây.
+        <strong>Nguyên nhân <code>SB-Twin</code> thua <code>o6</code> trên <code>register_pressure_stress-64</code>:</strong> Khi đồ thị có đồng thời 8 đến 16 twin groups cỡ 4 trong điều kiện chỉ có 4 local registers mỗi PE (<code>R = 4</code>), các ràng buộc ladder ordering trên toàn bộ nhóm làm giảm độ linh hoạt khi chọn hoán vị tương thích đồng thời với C3 và register allocation. Trên <code>register_pressure_stress-64</code>, <code>o6</code> giải được 5/5 lần ở <code>II = 4</code> trong 14.7s, còn ba variant bật <code>SB-Twin</code> timeout 30s.
       </div>
       <div class="figure-wrap">{svgs["fig5"]}</div>
       <div class="table-wrap">
         <table>
-          <thead><tr><th>Ưu tiên</th><th>Lỗ hổng quan sát từ WP52/WP54</th><th>Hướng tối ưu v3 (đánh giá trên Holdout V4 mới)</th><th>Tác động dự kiến</th></tr></thead>
+          <thead><tr><th>Ưu tiên</th><th>Lỗ hổng quan sát từ WP52/WP54</th><th>Hướng tối ưu v3 (trên Holdout V4 mới)</th><th>Tác động dự kiến</th></tr></thead>
           <tbody>
-            <tr><td><strong>1</strong></td><td>Hồi quy <code>SB-Twin</code> khi có nhiều nhóm twin (8 đến 16 nhóm) dưới <code>R = 4</code>.</td><td>Tắt hoặc giới hạn <code>SB-Twin</code> khi <code>len(twin_groups) &gt;= 6</code> và <code>R &lt;= 4</code>, hoặc dùng portfolio <code>{{o6, G-Lite}}</code>.</td><td><span class="badge badge-green">Cao (+1 ca, ~3.2x)</span></td></tr>
-            <tr><td><strong>2</strong></td><td>Vòng lặp Python <code>fanout_lb_v2</code> từ <code>II = 1..128</code> tốn thêm ~0.90s ở <code>II = 128</code>.</td><td>Bắt đầu từ <code>max(min_ii, ResMII, RecMII)</code> và bỏ qua sớm khi <code>max_out_degree &lt;= max_pe_degree + 1</code>.</td><td><span class="badge badge-green">Trung bình đến cao</span></td></tr>
-            <tr><td><strong>3</strong></td><td><code>SB-Stab</code> không giải thêm ca nào qua WP41, WP43 và WP52.</td><td>Tắt mặc định <code>SB-Stab</code> ở bản v3 để giảm độ trễ và đơn giản hóa mã nguồn.</td><td><span class="badge badge-slate">Nhẹ và gọn</span></td></tr>
-            <tr><td><strong>4</strong></td><td>8 ca <code>WALL_TIMEOUT</code> ở pha SAT <code>o6_sb</code> (97.4% đến 99.95% thời gian) và thiếu chứng chỉ UNSAT cho <code>II &gt;= 2</code>.</td><td>Bắt sớm chu trình âm, dùng incremental CNF qua các mức <code>II</code> và xuất chứng chỉ DRAT/UNSAT.</td><td><span class="badge badge-amber">Rất cao (dài hạn)</span></td></tr>
-            <tr><td><strong>5</strong></td><td>3 ca V3 (<code>sparse_recurrence-64</code>, <code>mixed_architecture-16/96</code>) là UNSAT cấu trúc nhưng manifest gán <code>target_ii = 1/2</code>.</td><td>Kiểm định tĩnh <code>RecMII</code> và <code>difference_negative_cycle</code> trước khi đóng băng bộ <strong>Holdout V4 mới</strong>.</td><td><span class="badge badge-green">Bắt buộc cho V4</span></td></tr>
+            <tr><td><strong>1</strong></td><td>Hồi quy <code>SB-Twin</code> khi có nhiều twin groups (8 đến 16 nhóm) dưới <code>R = 4</code>.</td><td>Tắt hoặc giới hạn <code>SB-Twin</code> khi <code>len(twin_groups) &gt;= 6</code> và <code>R &lt;= 4</code>, hoặc dùng portfolio <code>{{o6, G-Lite}}</code>.</td><td><span class="badge badge-green">Cao (+1 case, ~3.2x)</span></td></tr>
+            <tr><td><strong>2</strong></td><td>Vòng lặp Python <code>fanout_lb_v2</code> từ <code>II = 1..128</code> tốn thêm ~0.90s ở <code>II = 128</code>.</td><td>Bắt đầu từ <code>max(min_ii, ResMII, RecMII)</code> và skip sớm khi <code>max_out_degree &lt;= max_pe_degree + 1</code>.</td><td><span class="badge badge-green">Trung bình đến cao</span></td></tr>
+            <tr><td><strong>3</strong></td><td><code>SB-Stab</code> không giải thêm case nào qua WP41, WP43 và WP52.</td><td>Tắt mặc định <code>SB-Stab</code> ở bản v3 để giảm overhead và đơn giản hóa codebase.</td><td><span class="badge badge-slate">Nhẹ và gọn</span></td></tr>
+            <tr><td><strong>4</strong></td><td>8 cases <code>WALL_TIMEOUT</code> ở SAT phase <code>o6_sb</code> (97.4% đến 99.95% runtime) và thiếu UNSAT certificate cho <code>II &gt;= 2</code>.</td><td>Detect sớm negative cycle, dùng incremental CNF qua các mức <code>II</code> và xuất DRAT certificate.</td><td><span class="badge badge-amber">Rất cao (dài hạn)</span></td></tr>
+            <tr><td><strong>5</strong></td><td>3 V3 cases (<code>sparse_recurrence-64</code>, <code>mixed_architecture-16/96</code>) là structural UNSAT nhưng manifest gán <code>target_ii = 1/2</code>.</td><td>Chạy static check <code>RecMII</code> và <code>difference_negative_cycle</code> trước khi freeze bộ <strong>Holdout V4 mới</strong>.</td><td><span class="badge badge-green">Bắt buộc cho V4</span></td></tr>
           </tbody>
         </table>
       </div>
     </section>
 
     <section class="card" id="errata">
-      <h2>6. Bốn điểm đính chính nhỏ từ kiểm toán độc lập WP55</h2>
-      <p>Các tệp WP52 và WP54 gốc vẫn giữ nguyên để không làm sai lệch 1,462 mã kiểm tra <code>SHA256SUMS</code>. Bốn điểm nhỏ phi chặn mà kiểm toán viên WP55 ghi nhận được tổng hợp lại ở đây:</p>
+      <h2>6. Bốn điểm đính chính nhỏ từ audit độc lập WP55</h2>
+      <p>Các file WP52 và WP54 gốc vẫn giữ nguyên để không làm lệch 1,462 checksums <code>SHA256SUMS</code>. Bốn điểm nhỏ phi chặn mà auditor WP55 ghi nhận được tổng hợp ở đây:</p>
       <div class="table-wrap">
         <table>
           <thead><tr><th>#</th><th>Vị trí gốc</th><th>Nội dung đính chính</th></tr></thead>
           <tbody>
-            <tr><td>1</td><td><code>WP54 §2 (dòng 55)</code></td><td>Số <code>9</code> ca <code>II &gt;= 2</code> có <code>independently_certified_minimum_ii = null</code> đúng trên từng biến thể đơn lẻ (<code>10 = 1 + 9</code>). Trên hợp cả 4 biến thể (<code>11/23</code> ca), có <strong><code>10</code></strong> ca như vậy (thêm <code>register_pressure_stress-64</code> do <code>o6</code> giải tại <code>II = 4</code>).</td></tr>
-            <tr><td>2</td><td><code>WP52 §2.4 (dòng 141)</code></td><td>Chú thích <code>~0.88s</code> trên <code>dependent_planted_feasible-128</code> là chênh lệch inner so với <code>o6_sb_twin</code> (<code>+0.880s</code>). Chênh lệch inner chính xác so với <code>o6</code> là <strong><code>+0.898291s</code></strong> (~<code>0.90s</code>). Mọi ô trong bảng đều chính xác tới 6 chữ số thập phân.</td></tr>
-            <tr><td>3</td><td><code>WP52 §3.2 (dòng 184)</code></td><td>Bảng 3.2 giữ thứ tự chạy trộn trong JSON; Bảng 3.3 và Hình 6 ở đây đã sắp lại theo đúng thứ tự hạt giống <code>101..505</code>.</td></tr>
-            <tr><td>4</td><td><code>WP54 §1.2 (dòng 28)</code></td><td><code>(10, 15, d = 1)</code> là cạnh liên-vòng lặp hướng tiến theo chỉ số (không phải cạnh ngược chỉ số). Chứng minh chu trình âm 6 cạnh (<code>0 &lt;= -5</code>, UNSAT tại mọi <code>II &gt;= 1</code>) vẫn hoàn toàn chính xác.</td></tr>
+            <tr><td>1</td><td><code>WP54 §2 (dòng 55)</code></td><td>Số <code>9</code> cases <code>II &gt;= 2</code> có <code>independently_certified_minimum_ii = null</code> đúng trên từng variant đơn lẻ (<code>10 = 1 + 9</code>). Trên union cả 4 variants (<code>11/23</code> cases), có <strong><code>10</code></strong> cases như vậy (thêm <code>register_pressure_stress-64</code> do <code>o6</code> giải tại <code>II = 4</code>).</td></tr>
+            <tr><td>2</td><td><code>WP52 §2.4 (dòng 141)</code></td><td>Ghi chú <code>~0.88s</code> trên <code>dependent_planted_feasible-128</code> là chênh lệch inner time so với <code>o6_sb_twin</code> (<code>+0.880s</code>). Chênh lệch inner time chính xác so với <code>o6</code> là <strong><code>+0.898291s</code></strong> (~<code>0.90s</code>). Mọi ô trong bảng đều chính xác tới 6 chữ số thập phân.</td></tr>
+            <tr><td>3</td><td><code>WP52 §3.2 (dòng 184)</code></td><td>Bảng 3.2 giữ thứ tự shuffle trong JSON; Bảng 3.3 và Hình 6 ở đây đã sort lại theo thứ tự seed <code>101..505</code>.</td></tr>
+            <tr><td>4</td><td><code>WP54 §1.2 (dòng 28)</code></td><td><code>(10, 15, d = 1)</code> là inter-iteration edge hướng tiến theo index (không phải back-edge theo index). Chứng minh negative cycle 6 cạnh (<code>0 &lt;= -5</code>, UNSAT với mọi <code>II &gt;= 1</code>) vẫn hoàn toàn chính xác.</td></tr>
           </tbody>
         </table>
       </div>
     </section>
 
     <section class="card" id="paper">
-      <h2>7. Khung bài báo Chặng 6 và trạng thái nghiệm thu</h2>
-      <p>Kiểm toán độc lập WP55 cấp phán quyết <strong><code>APPROVED_POST_HOLDOUT_EVIDENCE</code></strong> và <strong><code>READY_FOR_PAPER_DRAFTING_M_ABSTRACT_SCOPE</code></strong>. Các điều kiện kỹ thuật đã hoàn tất 12/12:</p>
+      <h2>7. Paper blueprint Chặng 6 và trạng thái nghiệm thu</h2>
+      <p>Audit độc lập WP55 cấp verdict <strong><code>APPROVED_POST_HOLDOUT_EVIDENCE</code></strong> và <strong><code>READY_FOR_PAPER_DRAFTING_M_ABSTRACT_SCOPE</code></strong>. Các điều kiện kỹ thuật đã hoàn tất 12/12:</p>
       <ul class="checklist">
-        <li>Đóng băng <code>src/</code>: 0 dòng thay đổi kể từ <code>6bf3ffa1e</code> (giữ nguyên 14/14 <code>PROVED</code> của WP48).</li>
-        <li>Kiểm định độc lập: WP46 (2,741/2,741 SHA-256, 333/333 witnesses), WP52 (205/205 witnesses hợp lệ, 0 sai) và 79/79 pytest PASS.</li>
-        <li>Hạ tầng VM: 520/520 lượt cô lập cgroup v2 <code>MemoryMax = 8 GiB</code>; VM <code>cgra</code> đã xác nhận <code>TERMINATED</code> (tổng uptime 2h 39m 58s).</li>
-        <li>Quản trị Git: nhánh <code>release/glite-v2-acceptance</code>, tag <code>v0.6-glite-v2-rc1</code>; nhánh <code>main</code> giữ nguyên chờ bạn xác nhận tại <code>ACCEPTANCE_CHECKLIST_VI.md</code>.</li>
+        <li>Source freeze <code>src/</code>: 0 dòng thay đổi kể từ <code>6bf3ffa1e</code> (giữ nguyên 14/14 <code>PROVED</code> của WP48).</li>
+        <li>Independent validation: WP46 (2,741/2,741 SHA-256, 333/333 witnesses), WP52 (205/205 valid witnesses, 0 invalid) và 79/79 pytest PASS.</li>
+        <li>VM lifecycle: 520/520 cgroup v2 isolated <code>MemoryMax = 8 GiB</code>; VM <code>cgra</code> đã xác nhận <code>TERMINATED</code> (uptime 2h 39m 58s).</li>
+        <li>Git release: branch <code>release/glite-v2-acceptance</code>, tag <code>v0.6-glite-v2-rc1</code>; nhánh <code>main</code> giữ nguyên chờ bạn xác nhận tại <code>ACCEPTANCE_CHECKLIST_VI.md</code>.</li>
       </ul>
     </section>
 
     <footer>
-      Dữ liệu rút từ 8 tệp JSON bất biến (WP41-WP52) | Commit gốc: <code>{snap["git_head_at_build"][:9]}</code> | Frozen <code>src/</code>: <code>6bf3ffa1e</code>
+      Dữ liệu rút từ 8 file JSON bất biến (WP41-WP52) | Base commit: <code>{snap["git_head_at_build"][:9]}</code> | Frozen <code>src/</code>: <code>6bf3ffa1e</code>
     </footer>
   </main>
 </div>
@@ -1671,12 +1671,12 @@ function renderCases() {{
     return true;
   }});
 
-  document.getElementById('f-count').textContent = `Hiển thị ${{filtered.length}} / ${{WP52_CASES.length}} ca`;
+  document.getElementById('f-count').textContent = `Hiển thị ${{filtered.length}} / ${{WP52_CASES.length}} cases`;
   const tbody = document.getElementById('cases-tbody');
   tbody.innerHTML = filtered.map(c => {{
     const splitBadge = c.dec16_historical
       ? '<span class="badge badge-amber">Lịch sử 16/12</span>'
-      : '<span class="badge badge-green">Mới</span>';
+      : '<span class="badge badge-green">Fresh</span>';
     return `<tr>
       <td><code>${{c.case_id}}</code></td>
       <td class="num">${{c.nodes}}/${{c.edges}}</td>
